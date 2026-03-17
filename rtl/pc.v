@@ -1,62 +1,53 @@
 //////////////////////////////////////////     PC BLOCK (TOP)   ///////////////////////////////////////////
 
 module pc (
-    input  wire        CLK,
-    input  wire        RST,
+    input  wire        clk,
+    input  wire        rst,
 
-    // Freeze control
-    input  wire        PC_FREEZE,        // single bit
-    input  wire        Buffer_full,      // single bit
+    input  wire        pc_freeze,
+    input  wire        buffer_full,
 
-    // PC source inputs
-    input  wire [31:0] MRET_PC,
-    input  wire [31:0] TRAP_PC,
-    input  wire [31:0] PC_TARGET,
-    input  wire [31:0] JALR_PC,
+    input  wire [31:0] mret_pc,
+    input  wire [31:0] trap_pc,
+    input  wire [31:0] pc_target,
+    input  wire [31:0] jalr_pc,
 
-    // PC select control
-    input  wire [2:0]  PC_SRC,
+    input  wire [2:0]  pc_src,
 
-    // Outputs
-    output wire [31:0] PC_Current,       // from PC REG
-    output wire [31:0] PC_NEXT           // from adder (PC + 4)
+    output wire [31:0] pc_current,
+    output wire [31:0] pc_next
 );
 
-    // Internal wires
-    wire [31:0] pc_in;                   // MUX output → PC REG input
-    wire        NEWPC_FREEZE;            // OR gate output
+    wire [31:0] pc_in;
+    wire        newpc_freeze;
 
-    // OR gate
     or_gate U1 (
-        .PC_FREEZE     (PC_FREEZE),
-        .Buffer_full   (Buffer_full),
-        .NEWPC_FREEZE  (NEWPC_FREEZE)
+        .pc_freeze    (pc_freeze),
+        .buffer_full  (buffer_full),
+        .newpc_freeze (newpc_freeze)
     );
 
-    // PC MUX — PC_NEXT feeds back from adder
-    PC_MUX U2 (
-        .MRET_PC   (MRET_PC),
-        .TRAP_PC   (TRAP_PC),
-        .PC_NEXT   (PC_NEXT),            // feedback from adder
-        .PC_TARGET (PC_TARGET),
-        .JALR_PC   (JALR_PC),
-        .PC_SRC    (PC_SRC),
+    pc_mux U2 (
+        .mret_pc   (mret_pc),
+        .trap_pc   (trap_pc),
+        .pc_next   (pc_next),
+        .pc_target (pc_target),
+        .jalr_pc   (jalr_pc),
+        .pc_src    (pc_src),
         .pc_in     (pc_in)
     );
 
-    // PC Register
-    PC_REG U3 (
-        .CLK          (CLK),
-        .RST          (RST),
-        .NEWPC_FREEZE (NEWPC_FREEZE),
+    pc_reg U3 (
+        .clk          (clk),
+        .rst          (rst),
+        .newpc_freeze (newpc_freeze),
         .pc_in        (pc_in),
-        .PC_Current   (PC_Current)
+        .pc_current   (pc_current)
     );
 
-    // PC + 4 Adder
-    PC_ADDER U4 (
-        .PC_Current (PC_Current),
-        .PC_NEXT    (PC_NEXT)
+    pc_adder U4 (
+        .pc_current (pc_current),
+        .pc_next    (pc_next)
     );
 
 endmodule
@@ -65,36 +56,36 @@ endmodule
 //////////////////////////////////////////     OR GATE          ///////////////////////////////////////////
 
 module or_gate (
-    input  wire PC_FREEZE,
-    input  wire Buffer_full,
-    output wire NEWPC_FREEZE
+    input  wire pc_freeze,
+    input  wire buffer_full,
+    output wire newpc_freeze
 );
 
-    assign NEWPC_FREEZE = PC_FREEZE | Buffer_full;
+    assign newpc_freeze = pc_freeze | buffer_full;
 
 endmodule
 
 
 //////////////////////////////////////////     PC MUX           ///////////////////////////////////////////
 
-module PC_MUX (
-    input  wire [31:0] MRET_PC,
-    input  wire [31:0] TRAP_PC,
-    input  wire [31:0] PC_NEXT,          // PC + 4 from adder
-    input  wire [31:0] PC_TARGET,
-    input  wire [31:0] JALR_PC,
-    input  wire [2:0]  PC_SRC,
+module pc_mux (
+    input  wire [31:0] mret_pc,
+    input  wire [31:0] trap_pc,
+    input  wire [31:0] pc_next,
+    input  wire [31:0] pc_target,
+    input  wire [31:0] jalr_pc,
+    input  wire [2:0]  pc_src,
     output reg  [31:0] pc_in
 );
 
     always @(*) begin
-        case (PC_SRC)
-            3'b000: pc_in = PC_NEXT;     // PC + 4 (normal flow)
-            3'b001: pc_in = PC_TARGET;   // branch target
-            3'b010: pc_in = JALR_PC;     // JALR
-            3'b011: pc_in = MRET_PC;     // return from trap
-            3'b100: pc_in = TRAP_PC;     // trap handler
-            default: pc_in = PC_NEXT;    // default = PC + 4
+        case (pc_src)
+            3'b000: pc_in = pc_next;
+            3'b001: pc_in = pc_target;
+            3'b010: pc_in = jalr_pc;
+            3'b011: pc_in = mret_pc;
+            3'b100: pc_in = trap_pc;
+            default: pc_in = pc_next;
         endcase
     end
 
@@ -103,20 +94,19 @@ endmodule
 
 //////////////////////////////////////////     PC REGISTER      ///////////////////////////////////////////
 
-module PC_REG (
-    input  wire        CLK,
-    input  wire        RST,
-    input  wire        NEWPC_FREEZE,     // hold when 1
+module pc_reg (
+    input  wire        clk,
+    input  wire        rst,
+    input  wire        newpc_freeze,
     input  wire [31:0] pc_in,
-    output reg  [31:0] PC_Current
+    output reg  [31:0] pc_current
 );
 
-    always @(posedge CLK or posedge RST) begin
-        if (RST)
-            PC_Current <= 32'h00000000;  // reset to 0
-        else if (!NEWPC_FREEZE)          // only update when NOT frozen
-            PC_Current <= pc_in;
-        // if NEWPC_FREEZE = 1, PC holds its value (implicit)
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            pc_current <= 32'h00000000;
+        else if (!newpc_freeze)
+            pc_current <= pc_in;
     end
 
 endmodule
@@ -124,11 +114,11 @@ endmodule
 
 //////////////////////////////////////////     PC + 4 ADDER     ///////////////////////////////////////////
 
-module PC_ADDER (
-    input  wire [31:0] PC_Current,
-    output wire [31:0] PC_NEXT
+module pc_adder (
+    input  wire [31:0] pc_current,
+    output wire [31:0] pc_next
 );
 
-    assign PC_NEXT = PC_Current + 32'd4;
+    assign pc_next = pc_current + 32'd4;
 
 endmodule
