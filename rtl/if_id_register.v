@@ -1,40 +1,43 @@
 module if_id_register(
-    input wire [31:0] instr_out_in,
-    input wire [31:0] Pc_out_in,
-    input wire [31:0] PC_NEXT_IN,
-    input wire Buffer_Empty_in,
-    input wire RST,
-    input wire CLK,
-    input wire IF/ID_FLUSH(MUX),
-    input wire IF/ID_STALL,
-    output reg [31:0] INST_OUT,
-    output reg [31:0] PC_out,
-    output reg [31:0] PC_NEXT,
-    output reg Buffer_Empty'
-    output reg [4:0] INST_19_15,
-    output reg [4:0] INST_24_20);
-always @ (posedge CLK or posedge RST)
- begin
-     if(RST) begin                          // Starts from the first
-           Buffer_Empty <= 1'b1;
-           INST_out <= 32'b0;
-           PC_out <= 32'b0;
-           PC_NEXT <= 32'b0;
-     end 
-     else if (IF/ID_FLUSH(MUX)) begin        // Clears all the instructions
-           Buffer_Empty <= 1'b1;
-           INST_out <= 32'b0;
-           PC_out <= 32'b0;
-           PC_NEXT <= 32'b0;
-     end
-     else if (!IF/ID_STALL) begin            // Retain the current instruction
-           Buffer_Empty <= Buffer_Empty_in;
-           INST_out <= INST_out_in;
-           PC_out <= PC_out_in;
-           PC_NEXT <= PC_NEXT_IN;
-     end
-  end
-assign INST_19_15 = INST_out[19:15];
-assign INST_24_20 = INST_out[24:20] 
+    input  wire [31:0] instr_out_in,
+    input  wire [31:0] pc_out_in,
+    input  wire [31:0] pc_next_in,
+    input  wire        buffer_empty_in,
+    input  wire        rst,
+    input  wire        clk,
+    input  wire        if_id_flush_mux,
+    input  wire        if_id_stall,
+
+    output reg  [31:0] instr_out,
+    output reg  [31:0] pc_out,
+    output reg  [31:0] pc_next,
+    output reg         buffer_empty,
+    output wire [4:0]  instr_19_15,
+    output wire [4:0]  instr_24_20
+);
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        buffer_empty <= 1'b1;
+        instr_out    <= 32'b0;
+        pc_out       <= 32'b0;
+        pc_next      <= 32'b0;
+    end 
+    else if (if_id_flush) begin
+        buffer_empty <= 1'b1;
+        instr_out    <= 32'b0;
+        pc_out       <= 32'b0;
+        pc_next      <= 32'b0;
+    end
+    else if (!if_id_stall) begin
+        buffer_empty <= buffer_empty_in;
+        instr_out    <= instr_out_in;
+        pc_out       <= pc_out_in;
+        pc_next      <= pc_next_in;
+    end
+end
+
+assign instr_19_15 = instr_out[19:15];
+assign instr_24_20 = instr_out[24:20];
+
 endmodule
-         
