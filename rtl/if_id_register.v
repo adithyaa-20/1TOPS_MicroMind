@@ -5,7 +5,7 @@ module if_id_register(
     input  wire        buffer_empty_in,
     input  wire        rst,
     input  wire        clk,
-    input  wire        if_id_flush_mux,
+    input  wire        if_id_flush,
     input  wire        if_id_stall,
 
     output reg  [31:0] instr_out,
