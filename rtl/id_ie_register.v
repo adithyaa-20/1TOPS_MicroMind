@@ -50,8 +50,8 @@ always @(posedge clk or posedge rst) begin
         pc_next_ie    <= 32'b0;
     end
 
-    else if (id_ie_flush_mux) begin      // Clears all the values
-        op_code_ie    <= 6'b0;
+    else if (id_ie_flush) begin      // Clears all the values
+        op_code_ie    <= 7'b0;
         fn_3_ie       <= 3'b0;
         result_src_ie <= 3'b0;
         mem_wr_ie     <= 1'b0;
