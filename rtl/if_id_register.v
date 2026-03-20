@@ -16,8 +16,8 @@ module if_id_register(
     output wire [4:0]  instr_24_20
 );
 
-always @(posedge clk or posedge rst) begin
-    if (rst) begin
+always @(posedge clk or negedge rst) begin
+    if (!rst) begin
         buffer_empty <= 1'b1;
         instr_out    <= 32'b0;
         pc_out       <= 32'b0;

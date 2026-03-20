@@ -32,8 +32,8 @@ module id_ie_register(
     output reg  [31:0] pc_next_ie
 );
 
-always @(posedge clk or posedge rst) begin
-    if (rst) begin
+always @(posedge clk or negedge rst) begin
+    if (!rst) begin
         op_code_ie    <= 7'b0;
         fn_3_ie       <= 3'b0;
         result_src_ie <= 3'b0;
