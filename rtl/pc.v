@@ -102,8 +102,8 @@ module pc_reg (
     output reg  [31:0] pc_current
 );
 
-    always @(posedge clk or posedge rst) begin
-        if (rst)
+    always @(posedge clk or negedge rst) begin
+        if (!rst)
             pc_current <= 32'h00000000;
         else if (!newpc_freeze)
             pc_current <= pc_in;
