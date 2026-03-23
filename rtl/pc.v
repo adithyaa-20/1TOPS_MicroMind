@@ -46,7 +46,6 @@ module pc (
     );
 
     pc_adder U4 (
-        .rst        (rst),
         .pc_current (pc_current),
         .pc_next    (pc_next)
     );
@@ -120,6 +119,6 @@ module pc_adder (
     output wire [31:0] pc_next
 );
 
-   assign pc_next = rst ? 32'h00000000 : (pc_current + 32'd4);
+    assign pc_next = pc_current + 32'd4;
 
 endmodule
