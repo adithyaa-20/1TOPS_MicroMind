@@ -3580,7 +3580,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 
 Source File(s) : 
 
-/home/tops/verification/block_level/control_unit/ControlUnit_tb_top.sv
+/home/tops/1TOPS_MicroMind/block_level/control_unit/ControlUnit_tb_top.sv
 
 Module self-instances :
 
@@ -3786,7 +3786,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.68  96.07 100.00 100.00 --      92.31 100.00 
+ 97.75  96.43 100.00 100.00 --      92.31 100.00 
 
 
 Module : 
@@ -3805,7 +3805,7 @@ Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
 100.00 --     --     100.00 --     --     --     cu_vif 
- 98.98  98.19 100.00 100.00 --      96.72 100.00 dut    
+ 99.02  98.37 100.00 100.00 --      96.72 100.00 dut    
 
 
 
@@ -3815,16 +3815,16 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : ControlUnit
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.73  98.19 100.00 100.00 --      96.72 --     
+ 98.77  98.37 100.00 100.00 --      96.72 --     
 
 Source File(s) : 
 
-/home/tops/verification/block_level/control_unit/ControlUnit.v
+/home/tops/1TOPS_MicroMind/block_level/control_unit/ControlUnit.v
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
- 98.73  98.19 100.00 100.00 --      96.72 --     cu_tb_top.dut 
+ 98.77  98.37 100.00 100.00 --      96.72 --     cu_tb_top.dut 
 
 
 
@@ -3832,8 +3832,8 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : ControlUnit
 
              Line No.   Total   Covered  Percent
-TOTAL                      166      163    98.19
-ALWAYS             30      166      163    98.19
+TOTAL                      184      181    98.37
+ALWAYS             30      184      181    98.37
 
 29                          // default values
 30         1/1              mem_wr     = 1'b0;
@@ -3870,233 +3870,260 @@ ALWAYS             30      166      163    98.19
 61         1/1                          else if (fn_7 == `FUNCT7_ALT) begin
 62         1/1                              alu_ctrl   = `ALU_SUB;
 63         1/1                              result_src = `RESULT_ALU;
-64                                      end
-                        MISSING_ELSE
-65                                  end
-66                      
-67                                  `FUNCT3_1: begin
-68         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-69         1/1                              alu_ctrl   = `ALU_SLL;
-70         1/1                              result_src = `RESULT_ALU;
-71                                      end
-72         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-73         1/1                              alu_ctrl   = `ALU_MULH;
-74         1/1                              result_src = `RESULT_MD;
+64                                   	end
+65                      		else begin
+66         1/1                       		result_src = `RESULT_ALU;
+67         1/1                       		alu_ctrl = `ALU_DEFAULT;
+68                          		end
+69                                  end
+70                      
+71                                  `FUNCT3_1: begin
+72         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+73         1/1                              alu_ctrl   = `ALU_SLL;
+74         1/1                              result_src = `RESULT_ALU;
 75                                      end
-                        MISSING_ELSE
-76                                  end
-77                      
-78                                  `FUNCT3_2: begin
-79         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-80         1/1                              alu_ctrl   = `ALU_SLT;
-81         1/1                              result_src = `RESULT_ALU;
-82                                      end
-83         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-84         1/1                              alu_ctrl   = `ALU_MULSU;
-85         1/1                              result_src = `RESULT_MD;
-86                                      end
-                        MISSING_ELSE
-87                                  end
-88                      
-89                                  `FUNCT3_3: begin
-90         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-91         1/1                              alu_ctrl   = `ALU_SLTU;
-92         1/1                              result_src = `RESULT_ALU;
-93                                      end
-94         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-95         1/1                              alu_ctrl   = `ALU_MULU;
-96         1/1                              result_src = `RESULT_MD;
-97                                      end
-                        MISSING_ELSE
-98                                  end
-99                      
-100                                 `FUNCT3_4: begin
-101        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-102        1/1                              alu_ctrl   = `ALU_XOR;
-103        1/1                              result_src = `RESULT_ALU;
-104                                     end
-105        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-106        1/1                              alu_ctrl   = `ALU_DIV;
-107        1/1                              result_src = `RESULT_MD;
-108                                     end
-                        MISSING_ELSE
-109                                 end
-110                     
-111                                 `FUNCT3_5: begin
-112        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-113        1/1                              alu_ctrl   = `ALU_SRL;
-114        1/1                              result_src = `RESULT_ALU;
-115                                     end
-116        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-117        1/1                              alu_ctrl   = `ALU_DIVU;
-118        1/1                              result_src = `RESULT_MD;
-119                                     end
-120        1/1                          else if (fn_7 == `FUNCT7_ALT) begin
-121        1/1                              alu_ctrl   = `ALU_SRA;
-122        1/1                              result_src = `RESULT_ALU;
-123                                     end
-                        MISSING_ELSE
-124                                 end
-125                     
-126                                 `FUNCT3_6: begin
-127        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-128        1/1                              alu_ctrl   = `ALU_OR;
-129        1/1                              result_src = `RESULT_ALU;
-130                                     end
-131        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-132        1/1                              alu_ctrl   = `ALU_REM;
-133        1/1                              result_src = `RESULT_MD;
-134                                     end
-                        MISSING_ELSE
-135                                 end
-136                     
-137                                 `FUNCT3_7: begin
-138        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-139        1/1                              alu_ctrl   = `ALU_AND;
-140        1/1                              result_src = `RESULT_ALU;
-141                                     end
-142        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-143        1/1                              alu_ctrl   = `ALU_REMU;
-144        1/1                              result_src = `RESULT_MD;
-145                                     end
-                        MISSING_ELSE
-146                                 end
-147                     
-148                                 default: begin
-149        0/1     ==>                  alu_ctrl   = `ALU_DEFAULT;
-150        0/1     ==>                  result_src = `RESULT_ALU;
-151                                 end
-152                             endcase
-153                         end
-154                     
-155                         // I-TYPE
-156        1/1              else if (op_code == `OPCODE_ITYPE) begin
-157        1/1                  reg_wr     = 1'b1;
-158        1/1                  alu_src    = 1'b1;
-159        1/1                  use_rs1    = 1'b1;
-160        1/1                  imm_src    = `IMM_ITYPE;
-161        1/1                  result_src = `RESULT_ALU;
-162        1/1                  op_code_id = op_code;
-163        1/1                  fn_3_id    = fn_3;
+76         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+77         1/1                              alu_ctrl   = `ALU_MULH;
+78         1/1                              result_src = `RESULT_MD;
+79                                      end
+80                      		else begin
+81         1/1                       		result_src = `RESULT_ALU;
+82         1/1                       		alu_ctrl = `ALU_DEFAULT;
+83                          		end
+84                                  end
+85                      
+86                                  `FUNCT3_2: begin
+87         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+88         1/1                              alu_ctrl   = `ALU_SLT;
+89         1/1                              result_src = `RESULT_ALU;
+90                                      end
+91         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+92         1/1                              alu_ctrl   = `ALU_MULSU;
+93         1/1                              result_src = `RESULT_MD;
+94                                      end
+95                      		else begin
+96         1/1                       		result_src = `RESULT_ALU;
+97         1/1                       		alu_ctrl = `ALU_DEFAULT;
+98                          		end
+99                                  end
+100                     
+101                                 `FUNCT3_3: begin
+102        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+103        1/1                              alu_ctrl   = `ALU_SLTU;
+104        1/1                              result_src = `RESULT_ALU;
+105                                     end
+106        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+107        1/1                              alu_ctrl   = `ALU_MULU;
+108        1/1                              result_src = `RESULT_MD;
+109                                     end
+110                     		else begin
+111        1/1                       		result_src = `RESULT_ALU;
+112        1/1                       		alu_ctrl = `ALU_DEFAULT;
+113                         		end
+114                                 end
+115                     
+116                                 `FUNCT3_4: begin
+117        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+118        1/1                              alu_ctrl   = `ALU_XOR;
+119        1/1                              result_src = `RESULT_ALU;
+120                                     end
+121        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+122        1/1                              alu_ctrl   = `ALU_DIV;
+123        1/1                              result_src = `RESULT_MD;
+124                                     end
+125                     		else begin
+126        1/1                       		result_src = `RESULT_ALU;
+127        1/1                       		alu_ctrl = `ALU_DEFAULT;
+128                         		end
+129                                 end
+130                     
+131                                 `FUNCT3_5: begin
+132        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+133        1/1                              alu_ctrl   = `ALU_SRL;
+134        1/1                              result_src = `RESULT_ALU;
+135                                     end
+136        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+137        1/1                              alu_ctrl   = `ALU_DIVU;
+138        1/1                              result_src = `RESULT_MD;
+139                                     end
+140        1/1                          else if (fn_7 == `FUNCT7_ALT) begin
+141        1/1                              alu_ctrl   = `ALU_SRA;
+142        1/1                              result_src = `RESULT_ALU;
+143                                     end
+144                     		else begin
+145        1/1                       		result_src = `RESULT_ALU;
+146        1/1                       		alu_ctrl = `ALU_DEFAULT;
+147                         		end
+148                                 end
+149                     
+150                                 `FUNCT3_6: begin
+151        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+152        1/1                              alu_ctrl   = `ALU_OR;
+153        1/1                              result_src = `RESULT_ALU;
+154                                     end
+155        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+156        1/1                              alu_ctrl   = `ALU_REM;
+157        1/1                              result_src = `RESULT_MD;
+158                                     end
+159                     		else begin
+160        1/1                       		result_src = `RESULT_ALU;
+161        1/1                       		alu_ctrl = `ALU_DEFAULT;
+162                         		end
+163                                 end
 164                     
-165        1/1                  case (fn_3)
-166        1/1                      `FUNCT3_0: alu_ctrl = `ALU_ADDI;
-167        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SLLI;
-168        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SLTI;
-169        1/1                      `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
-170        1/1                      `FUNCT3_4: alu_ctrl = `ALU_XORI;
-171                                 `FUNCT3_5: begin
-172        1/1                          if (fn_7 == `FUNCT7_NORMAL)
-173        1/1                              alu_ctrl = `ALU_SRLI;
-174        1/1                          else if (fn_7 == `FUNCT7_ALT)
-175        1/1                              alu_ctrl = `ALU_SRAI;
-176                                     else
-177        1/1                              alu_ctrl = `ALU_DEFAULT;
+165                                 `FUNCT3_7: begin
+166        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+167        1/1                              alu_ctrl   = `ALU_AND;
+168        1/1                              result_src = `RESULT_ALU;
+169                                     end
+170        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+171        1/1                              alu_ctrl   = `ALU_REMU;
+172        1/1                              result_src = `RESULT_MD;
+173                                     end
+174                     		else begin
+175        1/1                       		result_src = `RESULT_ALU;
+176        1/1                       		alu_ctrl = `ALU_DEFAULT;
+177                         		end
 178                                 end
-179        1/1                      `FUNCT3_6: alu_ctrl = `ALU_ORI;
-180        1/1                      `FUNCT3_7: alu_ctrl = `ALU_ANDI;
-181        0/1     ==>              default:   alu_ctrl = `ALU_DEFAULT;
-182                             endcase
-183                         end
-184                     
-185                         // LOAD
-186        1/1              else if (op_code == `OPCODE_LTYPE) begin
-187        1/1                  reg_wr     = 1'b1;
-188        1/1                  mem_r      = 1'b1;
-189        1/1                  alu_src    = 1'b1;
-190        1/1                  use_rs1    = 1'b1;
-191        1/1                  imm_src    = `IMM_ITYPE;
-192        1/1                  result_src = `RESULT_MEM;
-193        1/1                  op_code_id = op_code;
-194        1/1                  fn_3_id    = fn_3;
-195                     
-196        1/1                  case (fn_3)
-197        1/1                      `FUNCT3_0: alu_ctrl = `ALU_LB;
-198        1/1                      `FUNCT3_1: alu_ctrl = `ALU_LH;
-199        1/1                      `FUNCT3_2: alu_ctrl = `ALU_LW;
-200        1/1                      `FUNCT3_4: alu_ctrl = `ALU_LBU;
-201        1/1                      `FUNCT3_5: alu_ctrl = `ALU_LHU;
-202        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
-203                             endcase
-204                         end
-205                     
-206                         // STORE
-207        1/1              else if (op_code == `OPCODE_STYPE) begin
-208        1/1                  mem_wr     = 1'b1;
-209        1/1                  alu_src    = 1'b1;
-210        1/1                  use_rs1    = 1'b1;
-211        1/1                  use_rs2    = 1'b1;
-212        1/1                  imm_src    = `IMM_STYPE;
-213        1/1                  op_code_id = op_code;
-214        1/1                  fn_3_id    = fn_3;
-215                     
-216        1/1                  case (fn_3)
-217        1/1                      `FUNCT3_0: alu_ctrl = `ALU_SB;
-218        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SH;
-219        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SW;
-220        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
-221                             endcase
-222                         end
-223                     
-224                         // BRANCH
-225        1/1              else if (op_code == `OPCODE_BTYPE) begin
-226        1/1                  alu_src    = 1'b0;
-227        1/1                  use_rs1    = 1'b1;
-228        1/1                  use_rs2    = 1'b1;
-229        1/1                  imm_src    = `IMM_BTYPE;
-230        1/1                  op_code_id = op_code;
-231        1/1                  fn_3_id    = fn_3;
-232                     
-233        1/1                  case (fn_3)
-234        1/1                      `FUNCT3_0: alu_ctrl = `ALU_BEQ;
-235        1/1                      `FUNCT3_1: alu_ctrl = `ALU_BNE;
-236        1/1                      `FUNCT3_4: alu_ctrl = `ALU_BLT;
-237        1/1                      `FUNCT3_5: alu_ctrl = `ALU_BGE;
-238        1/1                      `FUNCT3_6: alu_ctrl = `ALU_BLTU;
-239        1/1                      `FUNCT3_7: alu_ctrl = `ALU_BGEU;
-240        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
-241                             endcase
-242                         end
-243                     
-244                         // LUI
-245        1/1              else if (op_code == `OPCODE_LUI) begin
-246        1/1                  reg_wr     = 1'b1;
-247        1/1                  imm_src    = `IMM_LUI;
-248        1/1                  result_src = `RESULT_IMM_EX;
-249        1/1                  op_code_id = op_code;
-250                         end
-251                     
-252                         // AUIPC
-253        1/1              else if (op_code == `OPCODE_AUIPC) begin
-254        1/1                  reg_wr     = 1'b1;
-255        1/1                  imm_src    = `IMM_AUIPC;
-256        1/1                  result_src = `RESULT_TARGET;
-257        1/1                  op_code_id = op_code;
-258                         end
-259                     
-260                         // JAL
-261        1/1              else if (op_code == `OPCODE_JAL) begin
-262        1/1                  reg_wr     = 1'b1;
-263        1/1                  imm_src    = `IMM_JAL;
-264        1/1                  result_src = `RESULT_NEXT_ADDR;
-265        1/1                  op_code_id = op_code;
-266                         end
-267                     
-268                         // JALR
-269        1/1              else if (op_code == `OPCODE_JALR) begin
-270        1/1                  if (fn_3 == `FUNCT3_0) begin
-271        1/1                      reg_wr     = 1'b1;
-272        1/1                      alu_src    = 1'b1;
-273        1/1                      use_rs1    = 1'b1;
-274        1/1                      imm_src    = `IMM_JALR;
-275        1/1                      result_src = `RESULT_NEXT_ADDR;
-276        1/1                      op_code_id = op_code;
-277        1/1                      fn_3_id    = fn_3;
-278        1/1                      alu_ctrl   = `ALU_JALR;
-279                             end
+179                     
+180                                 default: begin
+181        0/1     ==>                  alu_ctrl   = `ALU_DEFAULT;
+182        0/1     ==>                  result_src = `RESULT_ALU;
+183                                 end
+184                             endcase
+185                         end
+186                     
+187                         // I-TYPE
+188        1/1              else if (op_code == `OPCODE_ITYPE) begin
+189        1/1                  reg_wr     = 1'b1;
+190        1/1                  alu_src    = 1'b1;
+191        1/1                  use_rs1    = 1'b1;
+192        1/1                  imm_src    = `IMM_ITYPE;
+193        1/1                  result_src = `RESULT_ALU;
+194        1/1                  op_code_id = op_code;
+195        1/1                  fn_3_id    = fn_3;
+196                     
+197        1/1                  case (fn_3)
+198        1/1                      `FUNCT3_0: alu_ctrl = `ALU_ADDI;
+199        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SLLI;
+200        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SLTI;
+201        1/1                      `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
+202        1/1                      `FUNCT3_4: alu_ctrl = `ALU_XORI;
+203                                 `FUNCT3_5: begin
+204        1/1                          if (fn_7 == `FUNCT7_NORMAL)
+205        1/1                              alu_ctrl = `ALU_SRLI;
+206        1/1                          else if (fn_7 == `FUNCT7_ALT)
+207        1/1                              alu_ctrl = `ALU_SRAI;
+208                                     else
+209        1/1                              alu_ctrl = `ALU_DEFAULT;
+210                                 end
+211        1/1                      `FUNCT3_6: alu_ctrl = `ALU_ORI;
+212        1/1                      `FUNCT3_7: alu_ctrl = `ALU_ANDI;
+213        0/1     ==>              default:   alu_ctrl = `ALU_DEFAULT;
+214                             endcase
+215                         end
+216                     
+217                         // LOAD
+218        1/1              else if (op_code == `OPCODE_LTYPE) begin
+219        1/1                  reg_wr     = 1'b1;
+220        1/1                  mem_r      = 1'b1;
+221        1/1                  alu_src    = 1'b1;
+222        1/1                  use_rs1    = 1'b1;
+223        1/1                  imm_src    = `IMM_ITYPE;
+224        1/1                  result_src = `RESULT_MEM;
+225        1/1                  op_code_id = op_code;
+226        1/1                  fn_3_id    = fn_3;
+227                     
+228        1/1                  case (fn_3)
+229        1/1                      `FUNCT3_0: alu_ctrl = `ALU_LB;
+230        1/1                      `FUNCT3_1: alu_ctrl = `ALU_LH;
+231        1/1                      `FUNCT3_2: alu_ctrl = `ALU_LW;
+232        1/1                      `FUNCT3_4: alu_ctrl = `ALU_LBU;
+233        1/1                      `FUNCT3_5: alu_ctrl = `ALU_LHU;
+234        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
+235                             endcase
+236                         end
+237                     
+238                         // STORE
+239        1/1              else if (op_code == `OPCODE_STYPE) begin
+240        1/1                  mem_wr     = 1'b1;
+241        1/1                  alu_src    = 1'b1;
+242        1/1                  use_rs1    = 1'b1;
+243        1/1                  use_rs2    = 1'b1;
+244        1/1                  imm_src    = `IMM_STYPE;
+245        1/1                  op_code_id = op_code;
+246        1/1                  fn_3_id    = fn_3;
+247                     
+248        1/1                  case (fn_3)
+249        1/1                      `FUNCT3_0: alu_ctrl = `ALU_SB;
+250        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SH;
+251        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SW;
+252        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
+253                             endcase
+254                         end
+255                     
+256                         // BRANCH
+257        1/1              else if (op_code == `OPCODE_BTYPE) begin
+258        1/1                  alu_src    = 1'b0;
+259        1/1                  use_rs1    = 1'b1;
+260        1/1                  use_rs2    = 1'b1;
+261        1/1                  imm_src    = `IMM_BTYPE;
+262        1/1                  op_code_id = op_code;
+263        1/1                  fn_3_id    = fn_3;
+264                     
+265        1/1                  case (fn_3)
+266        1/1                      `FUNCT3_0: alu_ctrl = `ALU_BEQ;
+267        1/1                      `FUNCT3_1: alu_ctrl = `ALU_BNE;
+268        1/1                      `FUNCT3_4: alu_ctrl = `ALU_BLT;
+269        1/1                      `FUNCT3_5: alu_ctrl = `ALU_BGE;
+270        1/1                      `FUNCT3_6: alu_ctrl = `ALU_BLTU;
+271        1/1                      `FUNCT3_7: alu_ctrl = `ALU_BGEU;
+272        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
+273                             endcase
+274                         end
+275                     
+276                         // LUI
+277        1/1              else if (op_code == `OPCODE_LUI) begin
+278        1/1                  reg_wr     = 1'b1;
+279        1/1                  imm_src    = `IMM_LUI;
+280        1/1                  result_src = `RESULT_IMM_EX;
+281        1/1                  op_code_id = op_code;
+282                         end
+283                     
+284                         // AUIPC
+285        1/1              else if (op_code == `OPCODE_AUIPC) begin
+286        1/1                  reg_wr     = 1'b1;
+287        1/1                  imm_src    = `IMM_AUIPC;
+288        1/1                  result_src = `RESULT_TARGET;
+289        1/1                  op_code_id = op_code;
+290                         end
+291                     
+292                         // JAL
+293        1/1              else if (op_code == `OPCODE_JAL) begin
+294        1/1                  reg_wr     = 1'b1;
+295        1/1                  imm_src    = `IMM_JAL;
+296        1/1                  result_src = `RESULT_NEXT_ADDR;
+297        1/1                  op_code_id = op_code;
+298                         end
+299                     
+300                         // JALR
+301        1/1              else if (op_code == `OPCODE_JALR) begin
+302        1/1                  if (fn_3 == `FUNCT3_0) begin
+303        1/1                      reg_wr     = 1'b1;
+304        1/1                      alu_src    = 1'b1;
+305        1/1                      use_rs1    = 1'b1;
+306        1/1                      imm_src    = `IMM_JALR;
+307        1/1                      result_src = `RESULT_NEXT_ADDR;
+308        1/1                      op_code_id = op_code;
+309        1/1                      fn_3_id    = fn_3;
+310        1/1                      alu_ctrl   = `ALU_JALR;
+311                             end
                         MISSING_ELSE
-280                         end
-                        MISSING_ELSE
+312                         end
+313                     
+314                         else begin
+315        1/1          	     result_src = `RESULT_ALU;
+316        1/1          	     alu_ctrl = `ALU_DEFAULT;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : ControlUnit
@@ -4139,23 +4166,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       68
- EXPRESSION (fn_7 == 7'b0)
-            -------1------
-
--1- Status
- 0  Covered
- 1  Covered
-
  LINE       72
- EXPRESSION (fn_7 == 7'b1)
-            -------1------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       79
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4163,7 +4174,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       83
+ LINE       76
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4171,7 +4182,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       90
+ LINE       87
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4179,7 +4190,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       94
+ LINE       91
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4187,7 +4198,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       101
+ LINE       102
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4195,7 +4206,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       105
+ LINE       106
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4203,7 +4214,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       112
+ LINE       117
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4211,7 +4222,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       116
+ LINE       121
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4219,7 +4230,23 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       120
+ LINE       132
+ EXPRESSION (fn_7 == 7'b0)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       136
+ EXPRESSION (fn_7 == 7'b1)
+            -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       140
  EXPRESSION (fn_7 == 7'b0100000)
             ----------1---------
 
@@ -4227,7 +4254,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       127
+ LINE       151
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4235,7 +4262,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       131
+ LINE       155
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4243,7 +4270,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       138
+ LINE       166
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4251,7 +4278,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       142
+ LINE       170
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4259,7 +4286,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       156
+ LINE       188
  EXPRESSION (op_code == 7'b0010011)
             -----------1-----------
 
@@ -4267,7 +4294,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       172
+ LINE       204
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4275,7 +4302,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       174
+ LINE       206
  EXPRESSION (fn_7 == 7'b0100000)
             ----------1---------
 
@@ -4283,7 +4310,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       186
+ LINE       218
  EXPRESSION (op_code == 7'b0000011)
             -----------1-----------
 
@@ -4291,7 +4318,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       207
+ LINE       239
  EXPRESSION (op_code == 7'b0100011)
             -----------1-----------
 
@@ -4299,7 +4326,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       225
+ LINE       257
  EXPRESSION (op_code == 7'b1100011)
             -----------1-----------
 
@@ -4307,7 +4334,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       245
+ LINE       277
  EXPRESSION (op_code == 7'b0110111)
             -----------1-----------
 
@@ -4315,7 +4342,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       253
+ LINE       285
  EXPRESSION (op_code == 7'b0010111)
             -----------1-----------
 
@@ -4323,7 +4350,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       261
+ LINE       293
  EXPRESSION (op_code == 7'b1101111)
             -----------1-----------
 
@@ -4331,7 +4358,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       269
+ LINE       301
  EXPRESSION (op_code == 7'b1100111)
             -----------1-----------
 
@@ -4339,7 +4366,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       270
+ LINE       302
  EXPRESSION (fn_3 == 3'b0)
             -------1------
 
@@ -4415,321 +4442,347 @@ IF       43       61    59      96.72
 62                             alu_ctrl   = `ALU_SUB;
                                ==>
 63                             result_src = `RESULT_ALU;
-64                         end
-                           MISSING_ELSE
-                           ==>
-65                     end
-66         
-67                     `FUNCT3_1: begin
-68                         if (fn_7 == `FUNCT7_NORMAL) begin
+64                      	end
+65         		else begin
+66                      		result_src = `RESULT_ALU;
+                        		==>
+67                      		alu_ctrl = `ALU_DEFAULT;
+68             		end
+69                     end
+70         
+71                     `FUNCT3_1: begin
+72                         if (fn_7 == `FUNCT7_NORMAL) begin
                            -6-  
-69                             alu_ctrl   = `ALU_SLL;
+73                             alu_ctrl   = `ALU_SLL;
                                ==>
-70                             result_src = `RESULT_ALU;
-71                         end
-72                         else if (fn_7 == `FUNCT7_MEXT) begin
-                                -7-  
-73                             alu_ctrl   = `ALU_MULH;
-                               ==>
-74                             result_src = `RESULT_MD;
+74                             result_src = `RESULT_ALU;
 75                         end
-                           MISSING_ELSE
-                           ==>
-76                     end
-77         
-78                     `FUNCT3_2: begin
-79                         if (fn_7 == `FUNCT7_NORMAL) begin
+76                         else if (fn_7 == `FUNCT7_MEXT) begin
+                                -7-  
+77                             alu_ctrl   = `ALU_MULH;
+                               ==>
+78                             result_src = `RESULT_MD;
+79                         end
+80         		else begin
+81                      		result_src = `RESULT_ALU;
+                        		==>
+82                      		alu_ctrl = `ALU_DEFAULT;
+83             		end
+84                     end
+85         
+86                     `FUNCT3_2: begin
+87                         if (fn_7 == `FUNCT7_NORMAL) begin
                            -8-  
-80                             alu_ctrl   = `ALU_SLT;
+88                             alu_ctrl   = `ALU_SLT;
                                ==>
-81                             result_src = `RESULT_ALU;
-82                         end
-83                         else if (fn_7 == `FUNCT7_MEXT) begin
+89                             result_src = `RESULT_ALU;
+90                         end
+91                         else if (fn_7 == `FUNCT7_MEXT) begin
                                 -9-  
-84                             alu_ctrl   = `ALU_MULSU;
+92                             alu_ctrl   = `ALU_MULSU;
                                ==>
-85                             result_src = `RESULT_MD;
-86                         end
-                           MISSING_ELSE
-                           ==>
-87                     end
-88         
-89                     `FUNCT3_3: begin
-90                         if (fn_7 == `FUNCT7_NORMAL) begin
+93                             result_src = `RESULT_MD;
+94                         end
+95         		else begin
+96                      		result_src = `RESULT_ALU;
+                        		==>
+97                      		alu_ctrl = `ALU_DEFAULT;
+98             		end
+99                     end
+100        
+101                    `FUNCT3_3: begin
+102                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -10-  
-91                             alu_ctrl   = `ALU_SLTU;
+103                            alu_ctrl   = `ALU_SLTU;
                                ==>
-92                             result_src = `RESULT_ALU;
-93                         end
-94                         else if (fn_7 == `FUNCT7_MEXT) begin
+104                            result_src = `RESULT_ALU;
+105                        end
+106                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -11-  
-95                             alu_ctrl   = `ALU_MULU;
+107                            alu_ctrl   = `ALU_MULU;
                                ==>
-96                             result_src = `RESULT_MD;
-97                         end
-                           MISSING_ELSE
-                           ==>
-98                     end
-99         
-100                    `FUNCT3_4: begin
-101                        if (fn_7 == `FUNCT7_NORMAL) begin
+108                            result_src = `RESULT_MD;
+109                        end
+110        		else begin
+111                     		result_src = `RESULT_ALU;
+                        		==>
+112                     		alu_ctrl = `ALU_DEFAULT;
+113            		end
+114                    end
+115        
+116                    `FUNCT3_4: begin
+117                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -12-  
-102                            alu_ctrl   = `ALU_XOR;
+118                            alu_ctrl   = `ALU_XOR;
                                ==>
-103                            result_src = `RESULT_ALU;
-104                        end
-105                        else if (fn_7 == `FUNCT7_MEXT) begin
+119                            result_src = `RESULT_ALU;
+120                        end
+121                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -13-  
-106                            alu_ctrl   = `ALU_DIV;
+122                            alu_ctrl   = `ALU_DIV;
                                ==>
-107                            result_src = `RESULT_MD;
-108                        end
-                           MISSING_ELSE
-                           ==>
-109                    end
-110        
-111                    `FUNCT3_5: begin
-112                        if (fn_7 == `FUNCT7_NORMAL) begin
+123                            result_src = `RESULT_MD;
+124                        end
+125        		else begin
+126                     		result_src = `RESULT_ALU;
+                        		==>
+127                     		alu_ctrl = `ALU_DEFAULT;
+128            		end
+129                    end
+130        
+131                    `FUNCT3_5: begin
+132                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -14-  
-113                            alu_ctrl   = `ALU_SRL;
+133                            alu_ctrl   = `ALU_SRL;
                                ==>
-114                            result_src = `RESULT_ALU;
-115                        end
-116                        else if (fn_7 == `FUNCT7_MEXT) begin
+134                            result_src = `RESULT_ALU;
+135                        end
+136                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -15-  
-117                            alu_ctrl   = `ALU_DIVU;
+137                            alu_ctrl   = `ALU_DIVU;
                                ==>
-118                            result_src = `RESULT_MD;
-119                        end
-120                        else if (fn_7 == `FUNCT7_ALT) begin
+138                            result_src = `RESULT_MD;
+139                        end
+140                        else if (fn_7 == `FUNCT7_ALT) begin
                                 -16-  
-121                            alu_ctrl   = `ALU_SRA;
+141                            alu_ctrl   = `ALU_SRA;
                                ==>
-122                            result_src = `RESULT_ALU;
-123                        end
-                           MISSING_ELSE
-                           ==>
-124                    end
-125        
-126                    `FUNCT3_6: begin
-127                        if (fn_7 == `FUNCT7_NORMAL) begin
+142                            result_src = `RESULT_ALU;
+143                        end
+144        		else begin
+145                     		result_src = `RESULT_ALU;
+                        		==>
+146                     		alu_ctrl = `ALU_DEFAULT;
+147            		end
+148                    end
+149        
+150                    `FUNCT3_6: begin
+151                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -17-  
-128                            alu_ctrl   = `ALU_OR;
+152                            alu_ctrl   = `ALU_OR;
                                ==>
-129                            result_src = `RESULT_ALU;
-130                        end
-131                        else if (fn_7 == `FUNCT7_MEXT) begin
+153                            result_src = `RESULT_ALU;
+154                        end
+155                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -18-  
-132                            alu_ctrl   = `ALU_REM;
+156                            alu_ctrl   = `ALU_REM;
                                ==>
-133                            result_src = `RESULT_MD;
-134                        end
-                           MISSING_ELSE
-                           ==>
-135                    end
-136        
-137                    `FUNCT3_7: begin
-138                        if (fn_7 == `FUNCT7_NORMAL) begin
-                           -19-  
-139                            alu_ctrl   = `ALU_AND;
-                               ==>
-140                            result_src = `RESULT_ALU;
-141                        end
-142                        else if (fn_7 == `FUNCT7_MEXT) begin
-                                -20-  
-143                            alu_ctrl   = `ALU_REMU;
-                               ==>
-144                            result_src = `RESULT_MD;
-145                        end
-                           MISSING_ELSE
-                           ==>
-146                    end
-147        
-148                    default: begin
-149                        alu_ctrl   = `ALU_DEFAULT;
-                           ==>
-150                        result_src = `RESULT_ALU;
-151                    end
-152                endcase
-153            end
-154        
-155            // I-TYPE
-156            else if (op_code == `OPCODE_ITYPE) begin
-                    -21-  
-157                reg_wr     = 1'b1;
-158                alu_src    = 1'b1;
-159                use_rs1    = 1'b1;
-160                imm_src    = `IMM_ITYPE;
-161                result_src = `RESULT_ALU;
-162                op_code_id = op_code;
-163                fn_3_id    = fn_3;
+157                            result_src = `RESULT_MD;
+158                        end
+159        		else begin
+160                     		result_src = `RESULT_ALU;
+                        		==>
+161                     		alu_ctrl = `ALU_DEFAULT;
+162            		end
+163                    end
 164        
-165                case (fn_3)
-                   -22-  
-166                    `FUNCT3_0: alu_ctrl = `ALU_ADDI;
-                       ==>
-167                    `FUNCT3_1: alu_ctrl = `ALU_SLLI;
-                       ==>
-168                    `FUNCT3_2: alu_ctrl = `ALU_SLTI;
-                       ==>
-169                    `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
-                       ==>
-170                    `FUNCT3_4: alu_ctrl = `ALU_XORI;
-                       ==>
-171                    `FUNCT3_5: begin
-172                        if (fn_7 == `FUNCT7_NORMAL)
-                           -23-  
-173                            alu_ctrl = `ALU_SRLI;
+165                    `FUNCT3_7: begin
+166                        if (fn_7 == `FUNCT7_NORMAL) begin
+                           -19-  
+167                            alu_ctrl   = `ALU_AND;
                                ==>
-174                        else if (fn_7 == `FUNCT7_ALT)
-                                -24-  
-175                            alu_ctrl = `ALU_SRAI;
+168                            result_src = `RESULT_ALU;
+169                        end
+170                        else if (fn_7 == `FUNCT7_MEXT) begin
+                                -20-  
+171                            alu_ctrl   = `ALU_REMU;
                                ==>
-176                        else
-177                            alu_ctrl = `ALU_DEFAULT;
-                               ==>
+172                            result_src = `RESULT_MD;
+173                        end
+174        		else begin
+175                     		result_src = `RESULT_ALU;
+                        		==>
+176                     		alu_ctrl = `ALU_DEFAULT;
+177            		end
 178                    end
-179                    `FUNCT3_6: alu_ctrl = `ALU_ORI;
+179        
+180                    default: begin
+181                        alu_ctrl   = `ALU_DEFAULT;
+                           ==>
+182                        result_src = `RESULT_ALU;
+183                    end
+184                endcase
+185            end
+186        
+187            // I-TYPE
+188            else if (op_code == `OPCODE_ITYPE) begin
+                    -21-  
+189                reg_wr     = 1'b1;
+190                alu_src    = 1'b1;
+191                use_rs1    = 1'b1;
+192                imm_src    = `IMM_ITYPE;
+193                result_src = `RESULT_ALU;
+194                op_code_id = op_code;
+195                fn_3_id    = fn_3;
+196        
+197                case (fn_3)
+                   -22-  
+198                    `FUNCT3_0: alu_ctrl = `ALU_ADDI;
                        ==>
-180                    `FUNCT3_7: alu_ctrl = `ALU_ANDI;
+199                    `FUNCT3_1: alu_ctrl = `ALU_SLLI;
                        ==>
-181                    default:   alu_ctrl = `ALU_DEFAULT;
+200                    `FUNCT3_2: alu_ctrl = `ALU_SLTI;
                        ==>
-182                endcase
-183            end
-184        
-185            // LOAD
-186            else if (op_code == `OPCODE_LTYPE) begin
+201                    `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
+                       ==>
+202                    `FUNCT3_4: alu_ctrl = `ALU_XORI;
+                       ==>
+203                    `FUNCT3_5: begin
+204                        if (fn_7 == `FUNCT7_NORMAL)
+                           -23-  
+205                            alu_ctrl = `ALU_SRLI;
+                               ==>
+206                        else if (fn_7 == `FUNCT7_ALT)
+                                -24-  
+207                            alu_ctrl = `ALU_SRAI;
+                               ==>
+208                        else
+209                            alu_ctrl = `ALU_DEFAULT;
+                               ==>
+210                    end
+211                    `FUNCT3_6: alu_ctrl = `ALU_ORI;
+                       ==>
+212                    `FUNCT3_7: alu_ctrl = `ALU_ANDI;
+                       ==>
+213                    default:   alu_ctrl = `ALU_DEFAULT;
+                       ==>
+214                endcase
+215            end
+216        
+217            // LOAD
+218            else if (op_code == `OPCODE_LTYPE) begin
                     -25-  
-187                reg_wr     = 1'b1;
-188                mem_r      = 1'b1;
-189                alu_src    = 1'b1;
-190                use_rs1    = 1'b1;
-191                imm_src    = `IMM_ITYPE;
-192                result_src = `RESULT_MEM;
-193                op_code_id = op_code;
-194                fn_3_id    = fn_3;
-195        
-196                case (fn_3)
+219                reg_wr     = 1'b1;
+220                mem_r      = 1'b1;
+221                alu_src    = 1'b1;
+222                use_rs1    = 1'b1;
+223                imm_src    = `IMM_ITYPE;
+224                result_src = `RESULT_MEM;
+225                op_code_id = op_code;
+226                fn_3_id    = fn_3;
+227        
+228                case (fn_3)
                    -26-  
-197                    `FUNCT3_0: alu_ctrl = `ALU_LB;
+229                    `FUNCT3_0: alu_ctrl = `ALU_LB;
                        ==>
-198                    `FUNCT3_1: alu_ctrl = `ALU_LH;
+230                    `FUNCT3_1: alu_ctrl = `ALU_LH;
                        ==>
-199                    `FUNCT3_2: alu_ctrl = `ALU_LW;
+231                    `FUNCT3_2: alu_ctrl = `ALU_LW;
                        ==>
-200                    `FUNCT3_4: alu_ctrl = `ALU_LBU;
+232                    `FUNCT3_4: alu_ctrl = `ALU_LBU;
                        ==>
-201                    `FUNCT3_5: alu_ctrl = `ALU_LHU;
+233                    `FUNCT3_5: alu_ctrl = `ALU_LHU;
                        ==>
-202                    default:   alu_ctrl = `ALU_DEFAULT;
+234                    default:   alu_ctrl = `ALU_DEFAULT;
                        ==>
-203                endcase
-204            end
-205        
-206            // STORE
-207            else if (op_code == `OPCODE_STYPE) begin
+235                endcase
+236            end
+237        
+238            // STORE
+239            else if (op_code == `OPCODE_STYPE) begin
                     -27-  
-208                mem_wr     = 1'b1;
-209                alu_src    = 1'b1;
-210                use_rs1    = 1'b1;
-211                use_rs2    = 1'b1;
-212                imm_src    = `IMM_STYPE;
-213                op_code_id = op_code;
-214                fn_3_id    = fn_3;
-215        
-216                case (fn_3)
+240                mem_wr     = 1'b1;
+241                alu_src    = 1'b1;
+242                use_rs1    = 1'b1;
+243                use_rs2    = 1'b1;
+244                imm_src    = `IMM_STYPE;
+245                op_code_id = op_code;
+246                fn_3_id    = fn_3;
+247        
+248                case (fn_3)
                    -28-  
-217                    `FUNCT3_0: alu_ctrl = `ALU_SB;
+249                    `FUNCT3_0: alu_ctrl = `ALU_SB;
                        ==>
-218                    `FUNCT3_1: alu_ctrl = `ALU_SH;
+250                    `FUNCT3_1: alu_ctrl = `ALU_SH;
                        ==>
-219                    `FUNCT3_2: alu_ctrl = `ALU_SW;
+251                    `FUNCT3_2: alu_ctrl = `ALU_SW;
                        ==>
-220                    default:   alu_ctrl = `ALU_DEFAULT;
+252                    default:   alu_ctrl = `ALU_DEFAULT;
                        ==>
-221                endcase
-222            end
-223        
-224            // BRANCH
-225            else if (op_code == `OPCODE_BTYPE) begin
+253                endcase
+254            end
+255        
+256            // BRANCH
+257            else if (op_code == `OPCODE_BTYPE) begin
                     -29-  
-226                alu_src    = 1'b0;
-227                use_rs1    = 1'b1;
-228                use_rs2    = 1'b1;
-229                imm_src    = `IMM_BTYPE;
-230                op_code_id = op_code;
-231                fn_3_id    = fn_3;
-232        
-233                case (fn_3)
+258                alu_src    = 1'b0;
+259                use_rs1    = 1'b1;
+260                use_rs2    = 1'b1;
+261                imm_src    = `IMM_BTYPE;
+262                op_code_id = op_code;
+263                fn_3_id    = fn_3;
+264        
+265                case (fn_3)
                    -30-  
-234                    `FUNCT3_0: alu_ctrl = `ALU_BEQ;
+266                    `FUNCT3_0: alu_ctrl = `ALU_BEQ;
                        ==>
-235                    `FUNCT3_1: alu_ctrl = `ALU_BNE;
+267                    `FUNCT3_1: alu_ctrl = `ALU_BNE;
                        ==>
-236                    `FUNCT3_4: alu_ctrl = `ALU_BLT;
+268                    `FUNCT3_4: alu_ctrl = `ALU_BLT;
                        ==>
-237                    `FUNCT3_5: alu_ctrl = `ALU_BGE;
+269                    `FUNCT3_5: alu_ctrl = `ALU_BGE;
                        ==>
-238                    `FUNCT3_6: alu_ctrl = `ALU_BLTU;
+270                    `FUNCT3_6: alu_ctrl = `ALU_BLTU;
                        ==>
-239                    `FUNCT3_7: alu_ctrl = `ALU_BGEU;
+271                    `FUNCT3_7: alu_ctrl = `ALU_BGEU;
                        ==>
-240                    default:   alu_ctrl = `ALU_DEFAULT;
+272                    default:   alu_ctrl = `ALU_DEFAULT;
                        ==>
-241                endcase
-242            end
-243        
-244            // LUI
-245            else if (op_code == `OPCODE_LUI) begin
+273                endcase
+274            end
+275        
+276            // LUI
+277            else if (op_code == `OPCODE_LUI) begin
                     -31-  
-246                reg_wr     = 1'b1;
+278                reg_wr     = 1'b1;
                    ==>
-247                imm_src    = `IMM_LUI;
-248                result_src = `RESULT_IMM_EX;
-249                op_code_id = op_code;
-250            end
-251        
-252            // AUIPC
-253            else if (op_code == `OPCODE_AUIPC) begin
+279                imm_src    = `IMM_LUI;
+280                result_src = `RESULT_IMM_EX;
+281                op_code_id = op_code;
+282            end
+283        
+284            // AUIPC
+285            else if (op_code == `OPCODE_AUIPC) begin
                     -32-  
-254                reg_wr     = 1'b1;
+286                reg_wr     = 1'b1;
                    ==>
-255                imm_src    = `IMM_AUIPC;
-256                result_src = `RESULT_TARGET;
-257                op_code_id = op_code;
-258            end
-259        
-260            // JAL
-261            else if (op_code == `OPCODE_JAL) begin
+287                imm_src    = `IMM_AUIPC;
+288                result_src = `RESULT_TARGET;
+289                op_code_id = op_code;
+290            end
+291        
+292            // JAL
+293            else if (op_code == `OPCODE_JAL) begin
                     -33-  
-262                reg_wr     = 1'b1;
+294                reg_wr     = 1'b1;
                    ==>
-263                imm_src    = `IMM_JAL;
-264                result_src = `RESULT_NEXT_ADDR;
-265                op_code_id = op_code;
-266            end
-267        
-268            // JALR
-269            else if (op_code == `OPCODE_JALR) begin
+295                imm_src    = `IMM_JAL;
+296                result_src = `RESULT_NEXT_ADDR;
+297                op_code_id = op_code;
+298            end
+299        
+300            // JALR
+301            else if (op_code == `OPCODE_JALR) begin
                     -34-  
-270                if (fn_3 == `FUNCT3_0) begin
+302                if (fn_3 == `FUNCT3_0) begin
                    -35-  
-271                    reg_wr     = 1'b1;
+303                    reg_wr     = 1'b1;
                        ==>
-272                    alu_src    = 1'b1;
-273                    use_rs1    = 1'b1;
-274                    imm_src    = `IMM_JALR;
-275                    result_src = `RESULT_NEXT_ADDR;
-276                    op_code_id = op_code;
-277                    fn_3_id    = fn_3;
-278                    alu_ctrl   = `ALU_JALR;
-279                end
+304                    alu_src    = 1'b1;
+305                    use_rs1    = 1'b1;
+306                    imm_src    = `IMM_JALR;
+307                    result_src = `RESULT_NEXT_ADDR;
+308                    op_code_id = op_code;
+309                    fn_3_id    = fn_3;
+310                    alu_ctrl   = `ALU_JALR;
+311                end
                    MISSING_ELSE
                    ==>
-280            end
-               MISSING_ELSE
-               ==>
+312            end
+313        
+314            else begin
+315        	     result_src = `RESULT_ALU;
+           	     ==>
 
 Branches:
 
@@ -4805,19 +4858,19 @@ Module Instance : cu_tb_top.dut
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.73  98.19 100.00 100.00 --      96.72 --     
+ 98.77  98.37 100.00 100.00 --      96.72 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.98  98.19 100.00 100.00 --      96.72 100.00 
+ 99.02  98.37 100.00 100.00 --      96.72 100.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
- 98.73  98.19 100.00 100.00 --      96.72 --     ControlUnit 
+ 98.77  98.37 100.00 100.00 --      96.72 --     ControlUnit 
 
 
 Parent : 
@@ -4879,7 +4932,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 
 Source File(s) : 
 
-/home/tops/verification/block_level/control_unit/ControlUnit_if.sv
+/home/tops/1TOPS_MicroMind/block_level/control_unit/ControlUnit_if.sv
 
 Module self-instances :
 
@@ -4976,7 +5029,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 
 Source File(s) : 
 
-/home/tops/verification/block_level/control_unit/ControlUnit_assertion.sv
+/home/tops/1TOPS_MicroMind/block_level/control_unit/ControlUnit_assertion.sv
 
 Module self-instances :
 
@@ -5244,7 +5297,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 98.73  98.19 100.00 100.00 --      96.72 --     dut  
+ 98.77  98.37 100.00 100.00 --      96.72 --     dut  
 
 
 Subtrees :

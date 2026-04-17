@@ -294,6 +294,7 @@ class extend_unit_full_test extends riscv_base_test #(extend_unit_env);
         extend_unit_altsign_seq   a_seq;
         extend_unit_rand_seq      rnd_seq;
 	extend_unit_undef_seq     u_seq;
+	extend_unit_extreme_cross_seq ext_seq;
 
         phase.raise_objection(this);
 
@@ -342,13 +343,17 @@ class extend_unit_full_test extends riscv_base_test #(extend_unit_env);
            rnd_seq.start(env.agt.sqr);
 
 
-	    `uvm_info("EXT_FULL_TEST", "=== Phase 10: Undefined imm_src (100 txns) ===", UVM_LOW)
+	    `uvm_info("EXT_FULL_TEST", "=== Phase 10: Extreme cross coverage (12 txns) ===", UVM_LOW)
+            ext_seq = extend_unit_extreme_cross_seq::type_id::create("ext_seq");
+            ext_seq.start(env.agt.sqr);
+
+            `uvm_info("EXT_FULL_TEST", "=== Phase 11: Undefined imm_src (100 txns) ===", UVM_LOW)
             u_seq = extend_unit_undef_seq::type_id::create("u_seq");
             u_seq.num_txns = 100;
             u_seq.start(env.agt.sqr);
+
         phase.drop_objection(this);
     endtask
-
 endclass : extend_unit_full_test
 
 `endif // EXTEND_UNIT_TEST_SV

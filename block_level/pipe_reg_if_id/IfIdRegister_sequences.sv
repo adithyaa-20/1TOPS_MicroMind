@@ -920,6 +920,28 @@ class IfIdRegister_tc408_seq extends IfIdRegister_base_seq;
     endtask
 endclass : IfIdRegister_tc408_seq
 
+// ============================================================
+// TC-404b — rst_n=0 AND flush=1 held THROUGH posedge clk
+// Specifically targets COV_A15 (0 hits).
+// The driver must apply these values BEFORE the rising edge
+// so the assertion's @(posedge clk) samples them simultaneously.
+// ============================================================
+class IfIdRegister_tc404b_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc404b_seq)
+    function new(string name = "IfIdRegister_tc404b_seq");
+        super.new(name);
+    endfunction
+    task body();
+        // First put something in the register
+        send_normal(32'hDEAD_BEEF, 32'h0040_0010, 32'h0040_0014, 1'b0);
+        // Now assert rst_n=0 AND flush=1 simultaneously — 3 cycles
+        // to ensure posedge clk samples both asserted
+        repeat(3) send_reset(.flush_val(1'b1));
+        // Deassert both cleanly
+        send_reset(.flush_val(1'b0));
+        send_normal(32'h0000_0013, 32'h0040_0020, 32'h0040_0024, 1'b0);
+    endtask
+endclass : IfIdRegister_tc404b_seq
 
 // ============================================================
 // TC-501 — rst_n without clock (driver holds clock)
@@ -1134,5 +1156,208 @@ class IfIdRegister_tc603_seq extends IfIdRegister_base_seq;
     endtask
 endclass : IfIdRegister_tc603_seq
 
+// ============================================================
+// TC-701 — All 4 branch combos in rapid succession
+// Hits every leaf of the if-else tree in one sequence.
+// Targets: Line, Condition, Branch coverage
+// ============================================================
+class IfIdRegister_tc701_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc701_seq)
+    function new(string name = "IfIdRegister_tc701_seq");
+        super.new(name);
+    endfunction
+    task body();
+        repeat(5) begin
+            // Branch 1: rst_n=0 (async reset path)
+            send_reset(.flush_val(1'b0));
+            // Branch 2: flush=1, rst_n=1
+            send_flush(32'hDEAD_BEEF, 32'h0040_0010, 32'h0040_0014, 1'b0);
+            // Branch 3: stall=1, flush=0, rst_n=1
+            send_normal(32'hAAAA_AAAA, 32'h0040_0000, 32'h0040_0004, 1'b0);
+            send_stall(32'h1111_1111, 32'h0040_0100, 32'h0040_0104, 1'b0);
+            // Branch 4: normal capture (flush=0, stall=0, rst_n=1)
+            send_normal(32'h0000_0033, 32'h0040_0008, 32'h0040_000C, 1'b0);
+            // Branch 4b: normal with buffer_empty_in=1
+            send_normal(32'h0000_0013, 32'h0040_000C, 32'h0040_0010, 1'b1);
+        end
+    endtask
+endclass : IfIdRegister_tc701_seq
+
+// ============================================================
+// TC-702 — flush=1 AND stall=1 simultaneously (flush wins)
+// RTL: flush_mux branch taken before stall check.
+// This is the most commonly missed branch.
+// ============================================================
+class IfIdRegister_tc702_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc702_seq)
+    function new(string name = "IfIdRegister_tc702_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IfIdRegister_seq_item tx;
+        // Load a known value first
+        send_normal(32'hCAFE_BABE, 32'h0040_0080, 32'h0040_0084, 1'b0);
+        // Now flush=1 AND stall=1 — flush must win
+        repeat(10) begin
+            tx = IfIdRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            tx.stall_off_c.constraint_mode(0);
+            tx.flush_stall_mutex_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val       == 1'b1;
+                if_id_flush_mux == 1'b1;
+                if_id_stall     == 1'b1;  // BOTH asserted
+                pc_out_in[1:0]  == 2'b00;
+                pc_next_in[1:0] == 2'b00;
+            }) `uvm_fatal("IFID_SEQ","TC-702: randomize() failed")
+            tx.op_mode = IFID_FLUSH;  // flush wins
+            finish_item(tx);
+        end
+        send_normal(32'h0000_0033, 32'h0040_0090, 32'h0040_0094, 1'b0);
+    endtask
+endclass : IfIdRegister_tc702_seq
+
+// ============================================================
+// TC-703 — Exhaustive buffer_empty_in transitions
+// Covers all buffer_empty branches in normal capture path.
+// ============================================================
+class IfIdRegister_tc703_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc703_seq)
+    function new(string name = "IfIdRegister_tc703_seq");
+        super.new(name);
+    endfunction
+    task body();
+        // 0→1→0→1 transitions with different instructions
+        send_normal(32'hAAAA_0001, 32'h0040_0000, 32'h0040_0004, 1'b0);
+        send_normal(32'hBBBB_0002, 32'h0040_0004, 32'h0040_0008, 1'b1);
+        send_normal(32'hCCCC_0003, 32'h0040_0008, 32'h0040_000C, 1'b0);
+        send_normal(32'hDDDD_0004, 32'h0040_000C, 32'h0040_0010, 1'b1);
+        // Same during flush — buffer_empty always becomes 1
+        send_flush(32'hEEEE_0005, 32'h0040_0010, 32'h0040_0014, 1'b0);
+        send_flush(32'hFFFF_0006, 32'h0040_0014, 32'h0040_0018, 1'b1);
+        // Same during stall — buffer_empty held
+        send_normal(32'h1111_0007, 32'h0040_0018, 32'h0040_001C, 1'b0);
+        send_stall(32'h2222_0008, 32'h0040_001C, 32'h0040_0020, 1'b1);
+        send_stall(32'h3333_0009, 32'h0040_0020, 32'h0040_0024, 1'b0);
+    endtask
+endclass : IfIdRegister_tc703_seq
+
+// ============================================================
+// TC-704 — Reset→Flush→Stall→Normal state machine walk
+// Exercises every transition between operating modes.
+// Targets condition coverage on the rst_n/flush/stall signals.
+// ============================================================
+class IfIdRegister_tc704_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc704_seq)
+    function new(string name = "IfIdRegister_tc704_seq");
+        super.new(name);
+    endfunction
+    task body();
+        // Walk: RST → NORMAL → FLUSH → NORMAL → STALL → NORMAL → RST
+        repeat(3) begin
+            send_reset();
+            send_normal(32'h0000_0013, 32'h0040_0000, 32'h0040_0004, 1'b0);
+            send_flush(32'hDEAD_CAFE, 32'h0040_0010, 32'h0040_0014, 1'b0);
+            send_normal(32'h0000_0033, 32'h0040_0010, 32'h0040_0014, 1'b0);
+            send_stall(32'hBEEF_DEAD, 32'h0040_0020, 32'h0040_0024, 1'b0);
+            send_stall(32'hCAFE_BABE, 32'h0040_0030, 32'h0040_0034, 1'b1);
+            send_normal(32'hABCD_EF01, 32'h0040_0040, 32'h0040_0044, 1'b0);
+            send_reset(.flush_val(1'b1)); // COV_A15
+        end
+    endtask
+endclass : IfIdRegister_tc704_seq
+
+// ============================================================
+// TC-705 — Exhaustive condition matrix
+// Drives every combination of {rst_n, flush, stall} that the
+// RTL condition evaluator needs to see true AND false.
+// Targets COND coverage (currently 3.88%).
+// ============================================================
+class IfIdRegister_tc705_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc705_seq)
+    function new(string name = "IfIdRegister_tc705_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IfIdRegister_seq_item tx;
+        // Helper to send any combo with flush_stall_mutex disabled
+        // Combo 1: rst_n=0, flush=0, stall=0
+        send_reset(.flush_val(1'b0));
+        // Combo 2: rst_n=0, flush=1, stall=0  (COV_A15)
+        send_reset(.flush_val(1'b1));
+        // Combo 3: rst_n=0, flush=0, stall=1
+        begin
+            tx = IfIdRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            tx.stall_off_c.constraint_mode(0);
+            tx.flush_stall_mutex_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val       == 1'b0;
+                if_id_flush_mux == 1'b0;
+                if_id_stall     == 1'b1;
+            }) `uvm_fatal("IFID_SEQ","TC-705 combo3: randomize() failed")
+            tx.op_mode = IFID_RESET;
+            finish_item(tx);
+        end
+        // Combo 4: rst_n=0, flush=1, stall=1
+        begin
+            tx = IfIdRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            tx.stall_off_c.constraint_mode(0);
+            tx.flush_stall_mutex_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val       == 1'b0;
+                if_id_flush_mux == 1'b1;
+                if_id_stall     == 1'b1;
+            }) `uvm_fatal("IFID_SEQ","TC-705 combo4: randomize() failed")
+            tx.op_mode = IFID_RESET;
+            finish_item(tx);
+        end
+        // Combo 5: rst_n=1, flush=1, stall=0  (normal flush)
+        send_flush(32'hDEAD_BEEF, 32'h0040_0010, 32'h0040_0014, 1'b0);
+        // Combo 6: rst_n=1, flush=1, stall=1  (flush wins over stall)
+        begin
+            tx = IfIdRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            tx.stall_off_c.constraint_mode(0);
+            tx.flush_stall_mutex_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val       == 1'b1;
+                if_id_flush_mux == 1'b1;
+                if_id_stall     == 1'b1;
+                pc_out_in[1:0]  == 2'b00;
+                pc_next_in[1:0] == 2'b00;
+            }) `uvm_fatal("IFID_SEQ","TC-705 combo6: randomize() failed")
+            tx.op_mode = IFID_FLUSH;
+            finish_item(tx);
+        end
+        // Combo 7: rst_n=1, flush=0, stall=1  (pure stall)
+        send_normal(32'hAAAA_AAAA, 32'h0040_0000, 32'h0040_0004, 1'b0);
+        send_stall(32'h1234_5678, 32'h0040_0100, 32'h0040_0104, 1'b0);
+        // Combo 8: rst_n=1, flush=0, stall=0  (normal capture)
+        send_normal(32'h0000_0033, 32'h0040_0008, 32'h0040_000C, 1'b0);
+        // Repeat each combo 5x to ensure condition evaluator sees
+        // both T and F for each sub-expression independently
+        repeat(5) begin
+            send_reset(.flush_val(1'b0));
+            send_reset(.flush_val(1'b1));
+            send_flush(32'hFFFF_0001, 32'h0040_0020, 32'h0040_0024, 1'b0);
+            send_flush(32'hFFFF_0002, 32'h0040_0024, 32'h0040_0028, 1'b1);
+            send_stall(32'h0000_0013, 32'h0040_0028, 32'h0040_002C, 1'b0);
+            send_stall(32'h0000_0013, 32'h0040_002C, 32'h0040_0030, 1'b1);
+            send_normal(32'h0000_0013, 32'h0040_0030, 32'h0040_0034, 1'b0);
+            send_normal(32'h0000_0013, 32'h0040_0034, 32'h0040_0038, 1'b1);
+        end
+        `uvm_info("IFID_SEQ","TC-705: condition matrix complete",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc705_seq
 
 `endif // IFIDREGISTER_SEQUENCES_SV

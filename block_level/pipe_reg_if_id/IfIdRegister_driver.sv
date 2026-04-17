@@ -50,6 +50,7 @@ class IfIdRegister_driver extends uvm_driver #(IfIdRegister_seq_item);
     // ─────────────────────────────────────────────────────────
     // RUN PHASE
     // ─────────────────────────────────────────────────────────
+   
     task run_phase(uvm_phase phase);
         init_signals();
         forever begin

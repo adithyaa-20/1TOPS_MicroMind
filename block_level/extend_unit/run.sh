@@ -27,9 +27,10 @@ vcs -sverilog -full64 -ntb_opts uvm-1.2 \
 # ── Step 3: Coverage Report ──────────────────────────────────
 # '-instance' focuses the final score ONLY on your hardware block
 urg -dir simv_ext.vdb \
-    -instance extend_unit_tb_top.u_extend_unit \
-    -report coverage_report \
-    -format text
+    
+    -format both \
+    -report coverage_report 
+    
 
 echo "============================================"
 echo "Final Coverage Dashboard:"

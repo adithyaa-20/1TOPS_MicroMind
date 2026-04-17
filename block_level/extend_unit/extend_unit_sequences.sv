@@ -462,5 +462,51 @@ class extend_unit_altsign_seq extends riscv_base_sequence #(extend_unit_seq_item
     endtask
 
 endclass : extend_unit_altsign_seq
+// =============================================================
+// 11. EXTREME CROSS SEQUENCE — TC-D11
+//     12 directed txns to hit cx_type_extreme missing bins
+// =============================================================
+class extend_unit_extreme_cross_seq extends riscv_base_sequence #(extend_unit_seq_item);
 
+    `uvm_object_utils(extend_unit_extreme_cross_seq)
+
+    function new(string name = "extend_unit_extreme_cross_seq");
+        super.new(name);
+    endfunction
+
+    task send_extreme(bit [2:0] src, bit [31:7] imm_val);
+        extend_unit_seq_item tx;
+        tx = extend_unit_seq_item::type_id::create("tx");
+        start_item(tx);
+        tx.c_sign_dist.constraint_mode(0);
+        if (!tx.randomize() with {
+                imm_src == src;
+                imm     == imm_val;
+            })
+            `uvm_fatal("EXT_EXT_SEQ", "Extreme cross randomization failed")
+        finish_item(tx);
+    endtask
+
+    virtual task body();
+
+        // max_pos_i (25'h0FFE00) x 6 missing types
+        send_extreme(`I_JALR,  25'h0FFE00);
+        send_extreme(`J_TYPE,  25'h0FFE00);
+        send_extreme(`U_AUIPC, 25'h0FFE00);
+        send_extreme(`U_LUI,   25'h0FFE00);
+        send_extreme(`B_TYPE,  25'h0FFE00);
+        send_extreme(`S_TYPE,  25'h0FFE00);
+
+        // max_neg_i (25'h1800000) x 6 missing types
+        send_extreme(`I_JALR,  25'h1800000);
+        send_extreme(`J_TYPE,  25'h1800000);
+        send_extreme(`U_AUIPC, 25'h1800000);
+        send_extreme(`U_LUI,   25'h1800000);
+        send_extreme(`B_TYPE,  25'h1800000);
+        send_extreme(`S_TYPE,  25'h1800000);
+
+        `uvm_info("EXT_EXT_SEQ", "Extreme cross sequence done: 12 transactions", UVM_LOW)
+    endtask
+
+endclass : extend_unit_extreme_cross_seq
 `endif // EXTEND_UNIT_SEQUENCES_SV

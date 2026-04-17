@@ -2,12 +2,21 @@
 `define HEADER_VH
 
 // ============================================================
-// OPCODES (7-bit)
+// OPCODES (7-bit) — MATCHING ControlUnit
 // ============================================================
+`define OPCODE_RTYPE       7'b0110011
+`define OPCODE_ITYPE       7'b0010011
+`define OPCODE_LTYPE       7'b0000011
+`define OPCODE_STYPE       7'b0100011
+`define OPCODE_BTYPE       7'b1100011
 `define OPCODE_LUI         7'b0110111
 `define OPCODE_AUIPC       7'b0010111
-`define OPCODE_ENV         7'b1110011
+`define OPCODE_JAL         7'b1101111
+`define OPCODE_JALR        7'b1100111
+`define OPCODE_SYSTEM      7'b1110011
+
 `define OPCODE_DEFAULT     7'b0000000
+
 
 // ============================================================
 // FUNCT7 (7-bit)
@@ -15,6 +24,7 @@
 `define FUNCT7_NORMAL      7'b0000000
 `define FUNCT7_MEXT        7'b0000001
 `define FUNCT7_ALT         7'b0100000
+
 
 // ============================================================
 // FUNCT3 (3-bit)
@@ -28,6 +38,7 @@
 `define FUNCT3_6           3'b110
 `define FUNCT3_7           3'b111
 
+
 // ============================================================
 // RESULT SOURCE (3-bit)
 // ============================================================
@@ -38,6 +49,7 @@
 `define RESULT_IMM_EX      3'b100
 `define RESULT_MD          3'b101
 `define RESULT_CSR         3'b110
+
 
 // ============================================================
 // IMMEDIATE SOURCE (3-bit)
@@ -50,20 +62,23 @@
 `define IMM_JAL            3'b101
 `define IMM_JALR           3'b110
 
-// ============================================================
-// PC SOURCE (3-bit)
-// ============================================================
-`define PC_SRC_WIDTH       3
-`define PC_NEXT            3'b000
-`define PC_TARGET          3'b001
-`define PC_JALR            3'b010
-`define PC_MRET            3'b011
-`define PC_TRAP            3'b100
 
 // ============================================================
-// ALU OPERATIONS — R-TYPE (6-bit)
+// PC SOURCE (3-bit) — REMOVE DUPLICATES
+// ============================================================
+`define PC_NEXT_IN         3'd0
+`define PC_TARGET          3'd1
+`define PC_JALR            3'd2
+`define PC_MRET            3'd3
+`define PC_TRAP            3'd4
+
+
+// ============================================================
+// ALU OPERATIONS (6-bit)
 // ============================================================
 `define ALU_DEFAULT        6'd0
+
+// R-TYPE
 `define ALU_ADD            6'd1
 `define ALU_SUB            6'd2
 `define ALU_XOR            6'd3
@@ -75,9 +90,7 @@
 `define ALU_SLT            6'd9
 `define ALU_SLTU           6'd10
 
-// ============================================================
-// ALU OPERATIONS — I-TYPE (6-bit)
-// ============================================================
+// I-TYPE
 `define ALU_ADDI           6'd11
 `define ALU_XORI           6'd12
 `define ALU_ORI            6'd13
@@ -88,25 +101,19 @@
 `define ALU_SLTI           6'd18
 `define ALU_SLTIU          6'd19
 
-// ============================================================
-// ALU OPERATIONS — LOAD (6-bit)
-// ============================================================
+// LOAD
 `define ALU_LB             6'd20
 `define ALU_LH             6'd21
 `define ALU_LW             6'd22
 `define ALU_LBU            6'd23
 `define ALU_LHU            6'd24
 
-// ============================================================
-// ALU OPERATIONS — STORE (6-bit)
-// ============================================================
+// STORE
 `define ALU_SB             6'd25
 `define ALU_SH             6'd26
 `define ALU_SW             6'd27
 
-// ============================================================
-// ALU OPERATIONS — BRANCH (6-bit)
-// ============================================================
+// BRANCH
 `define ALU_BEQ            6'd28
 `define ALU_BNE            6'd29
 `define ALU_BLT            6'd30
@@ -114,31 +121,17 @@
 `define ALU_BLTU           6'd32
 `define ALU_BGEU           6'd33
 
-// ============================================================
-// ALU OPERATIONS — JUMP (6-bit)
-// ============================================================
+// JUMP
 `define ALU_JALR           6'd34
 
-// ============================================================
-// ALU OPERATIONS — M-EXTENSION (6-bit)
-// ============================================================
+// M-EXTENSION
 `define ALU_MUL            6'd35
 `define ALU_DIV            6'd36
 `define ALU_REM            6'd37
 `define ALU_REMU           6'd38
 `define ALU_MULH           6'd39
 `define ALU_DIVU           6'd40
-`define ALU_MULSU         6'd41
-`define ALU_MULU          6'd42
-
-// ============================================================
-// PC_SRC VALUES (3-bit)
-// ============================================================
-
-`define PC_NEXT_IN   3'd0
-`define PC_TARGET    3'd1
-`define JALR_PC      3'd2
-`define MRET_PC      3'd3
-`define TRAP_PC      3'd4
+`define ALU_MULSU          6'd41
+`define ALU_MULU           6'd42
 
 `endif

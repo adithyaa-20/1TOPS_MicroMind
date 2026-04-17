@@ -127,6 +127,9 @@ endclass
 `IFID_TEST(IfIdRegister_tc407_test,  IfIdRegister_tc407_seq)
 `IFID_TEST(IfIdRegister_tc408_test,  IfIdRegister_tc408_seq)
 
+//--TC-404b-------------------------------------------------------
+`IFID_TEST(IfIdRegister_tc404b_test, IfIdRegister_tc404b_seq)
+
 // ── Error TC-501..504 ─────────────────────────────────────────
 `IFID_TEST(IfIdRegister_tc501_test,  IfIdRegister_tc501_seq)
 `IFID_TEST(IfIdRegister_tc502_test,  IfIdRegister_tc502_seq)
@@ -138,6 +141,12 @@ endclass
 `IFID_TEST(IfIdRegister_tc602_test,  IfIdRegister_tc602_seq)
 `IFID_TEST(IfIdRegister_tc603_test,  IfIdRegister_tc603_seq)
 
+//--TC-701...704--------------------------------------------------
+`IFID_TEST(IfIdRegister_tc701_test, IfIdRegister_tc701_seq)
+`IFID_TEST(IfIdRegister_tc702_test, IfIdRegister_tc702_seq)
+`IFID_TEST(IfIdRegister_tc703_test, IfIdRegister_tc703_seq)
+`IFID_TEST(IfIdRegister_tc704_test, IfIdRegister_tc704_seq)
+`IFID_TEST(IfIdRegister_tc705_test, IfIdRegister_tc705_seq)
 
 // ============================================================
 // FULL REGRESSION TEST
@@ -195,8 +204,9 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
         run_seq(IfIdRegister_tc406_seq::type_id::create("s406"));
         run_seq(IfIdRegister_tc407_seq::type_id::create("s407"));
         run_seq(IfIdRegister_tc408_seq::type_id::create("s408"));
-
-        run_seq(IfIdRegister_tc501_seq::type_id::create("s501"));
+        run_seq(IfIdRegister_tc404b_seq::type_id::create("s404b"));
+        
+	run_seq(IfIdRegister_tc501_seq::type_id::create("s501"));
         run_seq(IfIdRegister_tc502_seq::type_id::create("s502"));
         run_seq(IfIdRegister_tc503_seq::type_id::create("s503"));
         run_seq(IfIdRegister_tc504_seq::type_id::create("s504"));
@@ -205,7 +215,13 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
         run_seq(IfIdRegister_tc602_seq::type_id::create("s602"));
         run_seq(IfIdRegister_tc603_seq::type_id::create("s603"));
 
-        `uvm_info("IFID_TEST","===== REGRESSION COMPLETE =====",UVM_LOW)
+	run_seq(IfIdRegister_tc701_seq::type_id::create("s701"));
+        run_seq(IfIdRegister_tc702_seq::type_id::create("s702"));
+        run_seq(IfIdRegister_tc703_seq::type_id::create("s703"));
+        run_seq(IfIdRegister_tc704_seq::type_id::create("s704"));
+        run_seq(IfIdRegister_tc705_seq::type_id::create("s705"));
+        
+	`uvm_info("IFID_TEST","===== REGRESSION COMPLETE =====",UVM_LOW)
         phase.drop_objection(this, "Regression done");
     endtask
 

@@ -1,9 +1,9 @@
 Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+../common_riscv.sv +incdir+. \
 IfIdRegister_if.sv IfIdRegister.v ../common_riscv.sv/riscv_pkg.sv IfIdRegister_tb_top.sv \
--debug_access+all -cm line+cond+fsm+tgl+branch+assert +define+UVM_NO_DPI -o simv_IfId \
--l compile.log
+-debug_access+all -cm line+cond+fsm+tgl+branch+assert -cm_dir simv_IfId.vdb +define+UVM_NO_DPI \
+-o simv_IfId -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Fri Apr 17 10:11:41 2026
+         Version U-2023.03_Full64 -- Fri Apr 17 11:55:50 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -514,19 +514,34 @@ IfIdRegister_tb_top.sv, 97
 
 Starting vcs inline pass...
 11 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling package _vcs_DPI_package
+recompiling package uvm_pkg
+recompiling package _vcs_msglog
+recompiling module uvm_custom_install_recording
 recompiling module uvm_custom_install_verdi_recording
-	However, due to incremental compilation, only 1 module needs to be compiled. 
+recompiling module IfIdRegister_if
+recompiling module IfIdRegister
+recompiling package riscv_pkg
+recompiling module IfIdRegister_assertions
+recompiling module IfIdRegister_tb_top
+All of 11 modules done
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
+-c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/dpi/uvm_dpi.cc
+g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
+-c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp \
+
 if [ -x ../simv_IfId ]; then chmod a-x ../simv_IfId; fi
 g++  -o ../simv_IfId      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_IfId.daidir -Wl,-rpath=./simv_IfId.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_61653_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
-rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
--lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
--luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+_265727_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
+rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
+-lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative \
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
 -lvcsucli    -Wl,-no-whole-archive       ./../simv_IfId.daidir/vc_hdrs.o  _vcs_pli_stub_.o \
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_IfId up to date
-CPU time: 3.221 seconds to compile + .145 seconds to elab + .211 seconds to link
+CPU time: 5.319 seconds to compile + .134 seconds to elab + .405 seconds to link
