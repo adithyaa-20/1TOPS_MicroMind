@@ -1,0 +1,4545 @@
+===============================================================================
+Module : uvm_pkg
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+  0.00 --     --     --     --     --       0.00 
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
+
+Module self-instances :
+
+SCORE LINE COND TOGGLE FSM BRANCH ASSERT NAME 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : uvm_pkg
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       2     0         0.00    0                 0.00    
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            2     0         0.00    0                 0.00    
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                                            Attempts Real Successes Failures Incomplete 
+\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1  0        0              0        0          
+\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1 0        0              0        0          
+
+
+===============================================================================
+Module : uvm_custom_install_verdi_recording
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+  3.10   4.91   3.03   0.00 --       4.48 --     
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                               
+  3.10   4.91   3.03   0.00 --       4.48 --     uvm_custom_install_verdi_recording 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : uvm_custom_install_verdi_recording
+
+             Line No.   Total   Covered  Percent
+TOTAL                      428       21     4.91
+ROUTINE           115        1        0     0.00
+INITIAL           136       84       21    25.00
+ROUTINE            50        9        0     0.00
+ROUTINE            67        9        0     0.00
+ROUTINE            49        5        0     0.00
+ROUTINE           131        5        0     0.00
+ROUTINE           140        5        0     0.00
+ROUTINE           149        5        0     0.00
+ROUTINE            19        5        0     0.00
+ROUTINE            34        8        0     0.00
+ROUTINE            98        4        0     0.00
+ROUTINE           110       14        0     0.00
+ROUTINE           139        1        0     0.00
+ROUTINE           147        1        0     0.00
+ROUTINE           157        1        0     0.00
+ROUTINE           173        1        0     0.00
+ROUTINE           350       36        0     0.00
+ROUTINE           433       67        0     0.00
+ROUTINE           564       88        0     0.00
+ROUTINE           723       31        0     0.00
+ROUTINE           786       48        0     0.00
+
+114                     `ifdef VCS
+115        0/1     ==>  import "DPI-C" function string getenv(input string env_name);
+116                     `endif
+117                        `include "uvm_verdi_pli.svh" //Hide dumper tasks inside this module
+118                        static uvm_cmdline_processor clp;
+119                        string tr_args[$];
+120                        uvm_coreservice_t cs;
+121                        uvm_verdi_tr_database verdi_db;
+122                        uvm_factory factory;
+123                     `ifndef UVM_VERDI_NO_FACTORY_RECORDING
+124                        uvm_verdi_factory verdi_factory;
+125                     `endif
+126                        process p;
+127                        string rand_state;
+128                     `ifdef VCS
+129                        string env_str,vc_env_str="",sanity_file_name="";
+130                        int file_handle=0, is_sanity_exist=0, is_vpd_record = 0;
+131                        string env_vcs_home = "", env_vcs_uvm_home ="";
+132                        int is_vcs_home_exist = 0, is_vcs_uvm_home_exist = 0;
+133                     `endif 
+134                     
+135                        initial begin
+136        1/1               p = process::self();
+137        1/1               if (p != null)
+138        1/1                   rand_state = p.get_randstate();
+                   ==>  MISSING_ELSE
+139        1/1               verdi_clp = verdi_cmdline_processor::get_inst();
+140        1/1               clp = uvm_cmdline_processor::get_inst();
+141        1/1               pli_inst = uvm_verdi_pli::get_inst();
+142        1/1               cs = uvm_coreservice_t::get();
+143                     `ifdef VCS
+144        1/1               env_vcs_home = getenv("VCS_HOME");
+145        1/1               if (env_vcs_home!="")
+146        1/1                   is_vcs_home_exist = 1;
+                   ==>  MISSING_ELSE
+147        1/1               env_vcs_uvm_home = getenv("VCS_UVM_HOME");
+148        1/1               if (env_vcs_uvm_home!="")
+149        0/1     ==>           is_vcs_uvm_home_exist = 1;
+                        MISSING_ELSE
+150        1/1               if (clp.get_arg_matches("+UVM_VPD_RECORD", tr_args))
+151        0/1     ==>           is_vpd_record = 1;
+                        MISSING_ELSE
+152        1/1               env_str = getenv("SNPS_SIM_DEFAULT_GUI");
+153        1/1               vc_env_str = getenv("VC_HOME");
+154        1/1               if (vc_env_str!="")begin
+155        0/1     ==>           sanity_file_name = {vc_env_str,"/etc/.sanity"};
+156        0/1     ==>           file_handle = $fopen(sanity_file_name,"r");
+157        0/1     ==>           if (file_handle!=0) begin
+158        0/1     ==>               if (is_vpd_record)
+159        0/1     ==>                   is_sanity_exist = 0;
+160                                  else
+161        0/1     ==>                   is_sanity_exist = 1;
+162        0/1     ==>               $fclose(file_handle);
+163                              end
+                   ==>  MISSING_ELSE
+164                          end
+                        MISSING_ELSE
+165                     `endif 
+166                     
+167                     `ifndef UVM_NO_VERDI_RECORD
+168        1/1               if (verdi_clp.is_verdi_trace_ral()) begin
+169                              uvm_root r_obj;
+170                              // 9001338477
+171                              string verb_settings[$];
+172                              string verb_string;
+173                              int verb_count;
+174                              //
+175                     
+176                              // 9001338477
+177        0/1     ==>           verb_count = clp.get_arg_values("+UVM_VERBOSITY=",verb_settings);
+178        0/1     ==>           if (verb_count > 0) begin
+179        0/1     ==>               verb_string = verb_settings[0];
+180        0/1     ==>               case(verb_string)
+181        0/1     ==>                "UVM_NONE"    : user_verbosity = UVM_NONE;
+182        0/1     ==>                "NONE"        : user_verbosity = UVM_NONE;
+183        0/1     ==>                "UVM_LOW"     : user_verbosity = UVM_LOW;
+184        0/1     ==>                "LOW"         : user_verbosity = UVM_LOW;
+185        0/1     ==>                "UVM_MEDIUM"  : user_verbosity = UVM_MEDIUM;
+186        0/1     ==>                "MEDIUM"      : user_verbosity = UVM_MEDIUM;
+187        0/1     ==>                "UVM_HIGH"    : user_verbosity = UVM_HIGH;
+188        0/1     ==>                "HIGH"        : user_verbosity = UVM_HIGH;
+189        0/1     ==>                "UVM_FULL"    : user_verbosity = UVM_FULL;
+190        0/1     ==>                "FULL"        : user_verbosity = UVM_FULL;
+191        0/1     ==>                "UVM_DEBUG"   : user_verbosity = UVM_DEBUG;
+192        0/1     ==>                "DEBUG"       : user_verbosity = UVM_DEBUG;
+193                                   default       : begin
+194        0/1     ==>                  user_verbosity = verb_string.atoi();
+195        0/1     ==>                  if(user_verbosity > 0)
+196        0/1     ==>                     uvm_report_info("NSTVERB", $sformatf("Non-standard verbosity value, using provided '%0d'.", user_verbosity), UVM_NONE);
+                   ==>  MISSING_ELSE
+197        0/1     ==>                  if(user_verbosity == 0) begin
+198        0/1     ==>                     user_verbosity = UVM_MEDIUM;
+199        0/1     ==>                     uvm_report_warning("ILLVERB", "Illegal verbosity value, using default of UVM_MEDIUM.", UVM_NONE);
+200                                     end
+                   ==>  MISSING_ELSE
+201                                   end
+202                                 endcase
+203                              end
+                   ==>  MISSING_ELSE
+204                              //
+205        0/1     ==>           r_obj = uvm_root::get();
+206        0/1     ==>           r_obj.set_report_id_verbosity("RegModel", UVM_HIGH);
+207        0/1     ==>           r_obj.set_report_id_verbosity("uvm_reg_map", UVM_FULL);
+208                          end
+                        MISSING_ELSE
+209                     `endif
+210                     
+211                          // Register the verdi_catcher to dump messages into FSDB
+212                     `ifdef VCS
+213        1/1               if ((clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+214                              ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&(env_str=="verdi"))
+215                              ||verdi_clp.is_verdi_trace_fac()||verdi_clp.is_verdi_trace_msg()||verdi_clp.is_verdi_trace_uvm_aware()
+216                              ||verdi_clp.is_verdi_trace_ral()||verdi_clp.is_verdi_trace_dht()
+217                              ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args) && verdi_clp.is_minus_gui_verdi())
+218                              ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&is_sanity_exist)
+219                              ||verdi_clp.is_verdi_trace_ralwave()||verdi_clp.is_verdi_trace_compwave())
+220                          begin
+221                     `else
+222                          if ((clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+223                              ||verdi_clp.is_verdi_trace_fac()||verdi_clp.is_verdi_trace_msg()
+224                              ||verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_ral()
+225                              ||verdi_clp.is_verdi_trace_dht())
+226                          begin
+227                     `endif
+228                            static verdi_report_catcher _verdi_catcher;
+229                     
+230        0/1     ==>         _verdi_catcher = new();
+231        0/1     ==>         uvm_report_cb::add(null,_verdi_catcher);
+232        0/1     ==>         if (verdi_clp.is_verdi_trace_compwave()||verdi_clp.is_verdi_trace_dht()
+233                                ||verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_ral()) begin
+234                                uvm_dhier_component dhier_comp;
+235                     
+236        0/1     ==>             dhier_comp = new("DHIER_COMP", uvm_root::get());
+237                            end
+                   ==>  MISSING_ELSE
+238                     `ifdef VCS
+239                            // 9001375412 Allow user to set dumping level
+240        0/1     ==>         if (verdi_clp.is_verdi_trace_ralwave()) begin
+241                                static string val_str="";
+242                     
+243        0/1     ==>             void'(verdi_clp.get_arg_value("+UVM_OBJ_DUMP_LEVEL=", val_str)); 
+244        0/1     ==>             if (is_vcs_uvm_home_exist)
+245        0/1     ==>                 pli_inst.dump_class_object_by_file("${VCS_UVM_HOME}/verdi/register.config",val_str);
+246        0/1     ==>             else if (is_vcs_home_exist)
+247        0/1     ==>                 pli_inst.dump_class_object_by_file("${VCS_HOME}/etc/uvm-1.2/verdi/register.config",val_str); 
+                   ==>  MISSING_ELSE
+248                            end 
+                   ==>  MISSING_ELSE
+249                            //
+250                            // 9001375412 Allow user to set dumping level
+251        0/1     ==>         if (verdi_clp.is_verdi_trace_compwave()) begin
+252                                static string val_str="";
+253                     
+254        0/1     ==>             void'(verdi_clp.get_arg_value("+UVM_OBJ_DUMP_LEVEL=", val_str));
+255        0/1     ==>             if (is_vcs_uvm_home_exist)
+256        0/1     ==>                 pli_inst.dump_comp_object_by_file("${VCS_UVM_HOME}/verdi/component.config",val_str);
+257        0/1     ==>             else if (is_vcs_home_exist)
+258        0/1     ==>                 pli_inst.dump_comp_object_by_file("${VCS_HOME}/etc/uvm-1.2/verdi/component.config",val_str);
+                   ==>  MISSING_ELSE
+259                            end
+                   ==>  MISSING_ELSE
+260                            //
+261                     `endif
+262        0/1     ==>         if (verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_fac()) begin
+263        0/1     ==>             factory = cs.get_factory();
+264                     `ifndef UVM_VERDI_NO_FACTORY_RECORDING
+265                                // create new factory
+266        0/1     ==>             verdi_factory = new();
+267                                // set the delegate
+268        0/1     ==>             verdi_factory.delegate=factory;
+269                                // enable new factory
+270        0/1     ==>             cs.set_factory(verdi_factory);
+271                     `endif
+272                            end
+                   ==>  MISSING_ELSE
+273                          end
+                        MISSING_ELSE
+274                     
+275                          // Register the uvm_verdi_recorder to record transactions into FSDB
+276                     `ifdef VCS
+277        1/1               if ((clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+278                              ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&(env_str=="verdi"))
+279                              ||verdi_clp.is_verdi_trace_tlm()
+280                              ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&verdi_clp.is_minus_gui_verdi())
+281                              ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&is_sanity_exist))
+282                          begin
+283                     `else
+284                          if ((clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+285                              ||verdi_clp.is_verdi_trace_tlm())
+286                          begin
+287                     `endif
+288        0/1     ==>           verdi_db = new();
+289        0/1     ==>           cs.set_default_tr_database(verdi_db);
+290        0/1     ==>           if (clp.get_arg_matches("+UVM_DISABLE_AUTO_COMPONENT", tr_args)) begin
+291        0/2     ==>               `uvm_info("VERDI_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM)
+uvm_info("VERDI_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM):
+291.1                   `ifdef ZEMI4UVM 
+291.2                         (* zemi4_uvm_attribute=1 *) 
+291.3                      `endif 
+291.4                      begin 
+291.5      0/1     ==>       if (uvm_report_enabled(UVM_MEDIUM,UVM_INFO,"VERDI_TR_AUTO")) 
+291.6      0/1     ==>         uvm_report_info ("VERDI_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM, "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv", 291, "", 1); 
+291.7                      end
+                   ==>  MISSING_ELSE
+292                              end
+293                              else begin
+294        0/2     ==>               `uvm_info("VERDI_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM)
+uvm_info("VERDI_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM):
+294.1                   `ifdef ZEMI4UVM 
+294.2                         (* zemi4_uvm_attribute=1 *) 
+294.3                      `endif 
+294.4                      begin 
+294.5      0/1     ==>       if (uvm_report_enabled(UVM_MEDIUM,UVM_INFO,"VERDI_TR_AUTO")) 
+294.6      0/1     ==>         uvm_report_info ("VERDI_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM, "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv", 294, "", 1); 
+294.7                      end
+                   ==>  MISSING_ELSE
+295        0/1     ==>               uvm_config_db#(uvm_bitstream_t)::set(uvm_root::get(), "*", "recording_detail", UVM_FULL);
+296                              end
+297                          end
+                        MISSING_ELSE
+298        1/1               if (p != null)
+299        1/1                   p.set_randstate(rand_state);
+                   ==>  MISSING_ELSE
+
+  FILE: /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_verdi_tr_database.svh
+50         0/1     ==>      if (!plusargs_tested) begin
+51         0/1     ==>          if (verdi_clp.is_verdi_trace_tlm()) begin
+52         0/1     ==>              enable_port_recording = 1;
+53         0/1     ==>              if (verdi_clp.is_verdi_trace_imp())
+54         0/1     ==>                  enable_imp_port_recording = 1 ;
+                   ==>  MISSING_ELSE
+55                              end
+                   ==>  MISSING_ELSE
+56         0/1     ==>          if (clp.get_arg_matches("+verdi_recorder_debug",trace_args))
+57         0/1     ==>              enable_verdi_debug = 1;
+                   ==>  MISSING_ELSE
+58         0/1     ==>          plusargs_tested = 1;
+59                          end
+                   ==>  MISSING_ELSE
+60         0/1     ==>      return plusargs_tested;
+61                      endfunction
+62                      
+63                      function bit test_tlm2_port_plusargs ();
+64                          static verdi_cmdline_processor verdi_clp = verdi_cmdline_processor::get_inst();
+65                          static uvm_cmdline_processor clp = uvm_cmdline_processor::get_inst();
+66                          string trace_args[$];
+67         0/1     ==>      if (!plusargs_tested) begin
+68         0/1     ==>          if (verdi_clp.is_verdi_trace_tlm2()) begin
+69         0/1     ==>              enable_tlm2_port_recording = 1;
+70         0/1     ==>              if (verdi_clp.is_verdi_trace_imp())
+71         0/1     ==>                  enable_imp_port_recording = 1 ;
+                   ==>  MISSING_ELSE
+72                              end
+                   ==>  MISSING_ELSE
+73         0/1     ==>          if (clp.get_arg_matches("+verdi_recorder_debug",trace_args))
+74         0/1     ==>              enable_verdi_debug = 1;
+                   ==>  MISSING_ELSE
+75         0/1     ==>          plusargs_tested = 1;
+76                          end
+                   ==>  MISSING_ELSE
+77         0/1     ==>      return plusargs_tested;
+
+  FILE: /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/./dpi/uvm_verdi_dpi.svh
+49         0/1     ==>        if(is_error_printed) 
+50         0/1     ==>           return "";
+                   ==>  MISSING_ELSE
+51         0/1     ==>        is_error_printed = 1; 
+52         0/1     ==>        uvm_report_info("UVM_VERDI_DPI",
+53                               ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+54         0/1     ==>        return "";
+55                         endfunction
+56                      
+57                         function int check_is_sequencer();
+58                            if(is_error_printed) 
+59                               return 0;
+60                            is_error_printed = 1; 
+61                            uvm_report_info("UVM_VERDI_DPI",
+62                               ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+63                            return 0;
+64                         endfunction
+65                       
+66                         function string verdi_dump_resource_value(input string rsrc, output chandle rtn_str_ptr);
+67                            if(is_error_printed) 
+68                               return "";
+69                            is_error_printed = 1; 
+70                            uvm_report_info("UVM_VERDI_DPI",
+71                               ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+72                            return "";
+73                         endfunction
+74                      
+75                         function int verdi_dump_component_interface(input string scope_name, input int streamId);
+76                            if(is_error_printed) 
+77                               return 0;
+78                            is_error_printed = 1; 
+79                      
+80                            uvm_report_info("UVM_VERDI_DPI",
+81                               ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+82                            return 0;
+83                         endfunction
+84                      
+85                         function string verdi_upper_scope(input string inst_scope_name, output chandle upper_scope_pointer);
+86                            if(is_error_printed) 
+87                               return "";
+88                            is_error_printed = 1; 
+89                            uvm_report_info("UVM_VERDI_DPI",
+90                               ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+91                            return "";
+92                         endfunction
+93                      
+94                         function string verdi_dpi_get_c_string_by_chandle(input chandle c_str_ptr);
+95                            if(is_error_printed) 
+96                               return "";
+97                            is_error_printed = 1; 
+98                            uvm_report_info("UVM_VERDI_DPI",
+99                               ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+100                           return "";
+101                        endfunction
+102                     
+103                        function void verdi_dpi_free_c_string_by_chandle(input chandle c_str_ptr);
+104                           if(is_error_printed) 
+105                              return;
+106                           is_error_printed = 1; 
+107                           uvm_report_info("UVM_VERDI_DPI",
+108                              ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+109                           return;
+110                        endfunction
+111                     
+112                        function void verdi_dhier_interface_by_comp_hier(input string var_name);
+113                           if(is_error_printed) 
+114                              return;
+115                           is_error_printed = 1; 
+116                           uvm_report_info("UVM_VERDI_DPI",
+117                              ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+118                           return;
+119                        endfunction
+120                     
+121                        function void verdi_dhier_interface_by_classdefn(input string var_name);
+122                           if(is_error_printed) 
+123                              return;
+124                           is_error_printed = 1; 
+125                           uvm_report_info("UVM_VERDI_DPI",
+126                              ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+127                           return;
+128                        endfunction 
+129                     
+130                        function void retrieve_reg_def_class(input string var_name, int stream_handle, input int is_objid_only=0); 
+131        0/1     ==>        if(is_error_printed) 
+132        0/1     ==>           return;
+                   ==>  MISSING_ELSE
+133        0/1     ==>        is_error_printed = 1; 
+134        0/1     ==>        uvm_report_info("UVM_VERDI_DPI",
+135                              ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+136        0/1     ==>        return;
+137                        endfunction
+138                     
+139                        function string retrieve_def_class(input string var_name, output int objid);
+140        0/1     ==>        if(is_error_printed) 
+141        0/1     ==>           return "";
+                   ==>  MISSING_ELSE
+142        0/1     ==>        is_error_printed = 1; 
+143        0/1     ==>        uvm_report_info("UVM_VERDI_DPI",
+144                              ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+145        0/1     ==>        return "";
+146                        endfunction
+147                     
+148                        function int record_reg_decl_name(input int handle, input string parent_var_name, input string var_name, input string obj_name);
+149        0/1     ==>        if(is_error_printed) 
+150        0/1     ==>           return 0;
+                   ==>  MISSING_ELSE
+151        0/1     ==>        is_error_printed = 1; 
+152        0/1     ==>        uvm_report_info("UVM_VERDI_DPI",
+153                              ($sformatf("uvm_verdi DPI routines are compiled off. Recompile without +define+UVM_NO_VERDI_DPI")));
+154        0/1     ==>        return 0;
+
+  FILE: /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_verdi_reg_recording.sv
+19         0/1     ==>     new_reg_name = remove_array_index(reg_name, _ptr);
+20                      
+21         0/1     ==>     if(g_visited_regname.exists(parent_handle) &&
+22                            g_visited_regname[parent_handle].exists(new_reg_name))
+23         0/1     ==>        return;
+                   ==>  MISSING_ELSE
+24                       
+25         0/1     ==>     g_visited_regname[parent_handle][new_reg_name] = 1'b1;
+26                      
+27         0/1     ==>     g_refclass_id[class_name][new_reg_name] = id; 
+28                      endfunction
+29                      
+30                      function automatic int find_refclass_id(input uvm_object parent_handle, input string class_name, input string reg_name);
+31                         string _reg_name_wo_range;
+32                         chandle _ptr;
+33                      
+34         0/1     ==>     _reg_name_wo_range = remove_array_index(reg_name, _ptr);
+35                      
+36         0/1     ==>     if(g_visited_regname.exists(parent_handle) &&
+37                            g_visited_regname[parent_handle].exists(_reg_name_wo_range)) begin
+38                      
+39         0/1     ==>        if(g_refclass_id.exists(class_name) &&
+40                               g_refclass_id[class_name].exists(_reg_name_wo_range))
+41         0/1     ==>           g_refclass_id[class_name].delete(_reg_name_wo_range);
+                   ==>  MISSING_ELSE
+42                      
+43         0/1     ==>        return 0;
+44                         end
+                   ==>  MISSING_ELSE
+45                      
+46                      
+47         0/1     ==>     if(g_refclass_id.exists(class_name) && g_refclass_id[class_name].exists(_reg_name_wo_range)) begin
+48         0/1     ==>        return g_refclass_id[class_name][_reg_name_wo_range];
+49                         end
+                   ==>  MISSING_ELSE
+50                      
+51         0/1     ==>     return 0;
+52                      endfunction
+53                      
+54                      function automatic uvm_reg_map_info retrieve_mem_map_info(uvm_reg_map _map, uvm_mem _mem);
+55                         uvm_reg_map _parent_map;
+56                         uvm_reg_map_info _map_info;
+57                      
+58                         _map_info = null;
+59                         _parent_map = _map.get_parent_map();
+60                      
+61                         while(_parent_map!= null) begin
+62                            _map = _parent_map;
+63                            _map_info = _map.get_mem_map_info(_mem, 0);
+64                      
+65                            if(_map_info)
+66                               return _map_info;
+67                      
+68                            _parent_map = _map.get_parent_map();
+69                         end
+70                         
+71                         return null;
+72                      endfunction
+73                      
+74                      function automatic uvm_reg_map_info retrieve_reg_map_info(uvm_reg_map _map, uvm_reg _reg);
+75                         uvm_reg_map _parent_map;
+76                         uvm_reg_map_info _map_info;
+77                      
+78                         _map_info = null;
+79                         _parent_map = _map.get_parent_map();
+80                      
+81                         while(_parent_map!= null) begin
+82                            _map = _parent_map;
+83                            _map_info = _map.get_reg_map_info(_reg, 0);
+84                      
+85                            if(_map_info)
+86                               return _map_info;
+87                      
+88                            _parent_map = _map.get_parent_map();
+89                         end
+90                         
+91                         return null;
+92                      endfunction
+93                      
+94                      
+95                      function automatic bit has_blk_hdl_path(uvm_reg_block _blk);
+96                         uvm_reg_block _parent_blk;
+97                      
+98         0/1     ==>     _parent_blk = _blk.get_parent();
+99                      
+100        0/1     ==>     if(_parent_blk == null)
+101        0/1     ==>        return _blk.has_hdl_path();
+102                        else
+103        0/1     ==>        return has_blk_hdl_path(_parent_blk) & _blk.has_hdl_path();
+104                     endfunction
+105                     
+106                     function int pli_reghier_begin_event(input string streamN);
+107                        string comp_stream, des_str;
+108                        longint unsigned streamId, handle; 
+109                     
+110        0/1     ==>     streamId = 0;
+111        0/1     ==>     handle = 0;
+112        0/1     ==>     $sformat(comp_stream, "UVM.REG_HIER.%0s", streamN);
+113                     
+114        0/1     ==>     if (!streamArrByName.exists(comp_stream)) begin
+115                     // 9001353389
+116                     `ifdef VERDI_REPLACE_DPI_WITH_PLI
+117                            des_str = "+description+type=register";
+118                     `else
+119        0/1     ==>         des_str = "type=register";
+120                     `endif
+121        0/1     ==>         streamId = pli_inst.create_stream_begin(comp_stream,des_str);
+122        0/1     ==>         streamArrByName[comp_stream] = streamId;
+123        0/1     ==>         pli_inst.create_stream_end(streamId);
+124                        end else begin
+125        0/1     ==>         streamId = streamArrByName[comp_stream];
+126                        end
+127                     
+128        0/1     ==>     handle = pli_inst.begin_tr(streamId,"+type+message");
+129                     
+130        0/1     ==>     if (handle==0) begin
+131        0/1     ==>         $display("Failed to create transaction!\n");
+132        0/1     ==>         return 0;
+133                        end
+                   ==>  MISSING_ELSE
+134                     
+135        0/1     ==>     return handle;
+136                     endfunction
+137                     
+138                     function void pli_reghier_set_label(input int handle, input string label);
+139        0/1     ==>     pli_inst.set_label(handle, label);
+140                     endfunction
+141                     
+142                     function void pli_reghier_add_attribute_string(input int handle, input string attrName, input string valName);
+143                     // 6000025017
+144                     `ifdef VERDI_REPLACE_DPI_WITH_PLI
+145                        pli_inst.add_attribute_string(handle, $sformatf("%0s", valName), $sformatf("+name+%0s", attrName), "+numbit+0");
+146                     `else
+147        0/1     ==>     pli_inst.add_attribute_string(handle, $sformatf("%0s", valName), $sformatf("%0s", attrName), "");
+148                     `endif
+149                     //
+150                     endfunction
+151                     
+152                     function void pli_reghier_add_attribute_int(input int handle, input string attr_name, input int attr_value);
+153                     // 6000025017
+154                     `ifdef VERDI_REPLACE_DPI_WITH_PLI
+155                        pli_inst.add_attribute_int(handle, attr_value, $sformatf("+name+%0s", attr_name));
+156                     `else
+157        0/1     ==>     pli_inst.add_attribute_int(handle, attr_value, $sformatf("%0s", attr_name));
+158                     `endif
+159                     //
+160                     endfunction
+161                     
+162                     function void pli_reghier_add_attribute_logic(input int handle, input string attr_name, input logic [1023:0] attr_value, input string radix, input integer numbits=1024);
+163                     // 6000025017
+164                     `ifdef VERDI_REPLACE_DPI_WITH_PLI
+165                        pli_inst.add_attribute_logic(handle, attr_value, $sformatf("+name+%0s", attr_name), radix, $sformatf("+numbit+%0d", numbits));
+166                     `else
+167                        pli_inst.add_attribute_logic(handle, attr_value, $sformatf("%0s", attr_name), radix, $sformatf("%0d", numbits));
+168                     `endif
+169                     // 
+170                     endfunction
+171                     
+172                     function void pli_reghier_end_event(input int handle); 
+173        0/1     ==>     pli_inst.end_tr(handle);
+174                     
+175                     endfunction
+176                     
+177                     function automatic void record_reghier_map(uvm_reg_map _map); begin
+178                        uvm_reg _regs[$], _reg;
+179                        uvm_reg_field _fields[$], _field;
+180                        uvm_mem _mems[$], _mem;
+181                        int _handle;
+182                        string _full_name, _address, _regid, _label_name;
+183                        uvm_sequencer_base _sequencer;
+184                        uvm_reg_map _parent_map;
+185                        uvm_reg_block _parent_blk;
+186                        uvm_reg_addr_t _base_addr;
+187                        int _decl;
+188                        bit _need_end_event;
+189                        int g_policy_id[string]; 
+190                     
+191                        _need_end_event = 1'b0;
+192                        _decl = 0;
+193                        _full_name = _map.get_full_name();
+194                        _handle = pli_reghier_begin_event(_full_name);
+195                     
+196                        _parent_map = _map.get_parent_map();
+197                        _parent_blk = _map.get_parent();
+198                     
+199                        if(_parent_blk) 
+200                           $sformat(_label_name, "MAP_%0d_%0d", _map.get_inst_id(), _parent_blk.get_inst_id());
+201                        else
+202                           $sformat(_label_name, "MAP_%0d_", _map.get_inst_id());
+203                     
+204                        pli_reghier_set_label(_handle, _label_name);
+205                     
+206                        pli_reghier_add_attribute_string(_handle, "name", _full_name);
+207                        if(_parent_blk) begin
+208                           if (!verdi_clp.is_verdi_trace_no_decl())
+209                               _decl = record_reg_decl_name(_handle, "_parent_blk", "_map", _map.get_name());
+210                        end
+211                     
+212                        if(_parent_map) begin
+213                           pli_reghier_add_attribute_int(_handle, "parent_map_id", _parent_map.get_inst_id());
+214                        end
+215                     
+216                        retrieve_reg_def_class("_map", _handle);
+217                     
+218                        pli_reghier_add_attribute_int(_handle, "bus_width_in_bytes", _map.get_n_bytes());
+219                     
+220                        _base_addr = _map.get_base_addr();
+221                        pli_reghier_add_attribute_logic(_handle, "base_address",  _base_addr, "+radix+hex", $size(_base_addr));
+222                     
+223                        _sequencer = _map.get_sequencer();
+224                     
+225                        if(_sequencer !=null)
+226                           pli_reghier_add_attribute_string(_handle, "sequencer", _sequencer.get_full_name());
+227                     
+228                        pli_reghier_end_event(_handle);
+229                        
+230                        _map.get_registers(_regs, UVM_NO_HIER);
+231                     
+232                        _need_end_event = 1'b0;
+233                        if(_regs.size()>0) begin
+234                           _need_end_event = 1'b1;
+235                           _handle = pli_reghier_begin_event(_full_name);
+236                           pli_reghier_set_label(_handle, _label_name);
+237                           //pli_reghier_add_attribute_int(_handle, "inst_id", _map.get_inst_id());
+238                        end
+239                       
+240                        while(_regs.size() > 0) begin
+241                           uvm_reg_addr_t _addr, _offset;
+242                           uvm_reg_map_info _map_info;
+243                           string _right;
+244                           uvm_map_access_recorder _inst;
+245                     
+246                           _reg = _regs.pop_front();
+247                     
+248                           if(_map) 
+249                              _map_info = _map.get_reg_map_info(_reg, 0); 
+250                           
+251                           if(_map_info==null) 
+252                              _map_info = retrieve_reg_map_info(_map, _reg);
+253                     
+254                           if(_map_info!=null && !_map_info.unmapped) begin
+255                     
+256                              _right = _reg.get_rights(_map);
+257                     
+258                              if(!g_policy_id.exists(_right)) begin
+259                                 int _policy_size;
+260                     
+261                                 _policy_size = g_policy_id.size();
+262                                 pli_reghier_add_attribute_string(_handle, $sformatf("policy_%0d", (_policy_size+1)), _right);
+263                                 g_policy_id[_right] = _policy_size+1;
+264                              end
+265                              pli_reghier_add_attribute_int(_handle, $sformatf("reg_%0d_access_policy_id", _reg.get_inst_id()), g_policy_id[_right]);
+266                     
+267                              _addr = _reg.get_address(_map);
+268                              _inst = uvm_map_access_recorder::get_inst();
+269                              _inst.insert_register(_addr, _map.get_full_name(), _reg);
+270                     
+271                              pli_reghier_add_attribute_logic(_handle, $sformatf("reg_%0d_address", _reg.get_inst_id()),  _addr, "+radix+hex", $size(_addr));
+272                     
+273                              _offset = _reg.get_offset(_map);
+274                              pli_reghier_add_attribute_logic(_handle, $sformatf("reg_%0d_offset", _reg.get_inst_id()), _offset, "+radix+hex", $size(_offset));
+275                     
+276                              _reg.get_fields(_fields);
+277                              while(_fields.size() > 0) begin
+278                           
+279                                 _field = _fields.pop_front(); 
+280                                 _right = _field.get_access(_map);
+281                      
+282                                 if(!g_policy_id.exists(_right)) begin
+283                                    int _policy_size;
+284                     
+285                                    _policy_size = g_policy_id.size();
+286                                    pli_reghier_add_attribute_string(_handle, $sformatf("policy_%0d", (_policy_size+1)), _right);
+287                                    g_policy_id[_right] = _policy_size+1;
+288                                 end
+289                                 pli_reghier_add_attribute_int(_handle, $sformatf("field_%0d_access_policy_id", _field.get_inst_id()), g_policy_id[_right]);
+290                           
+291                              end
+292                           end
+293                        end
+294                        
+295                        if(_need_end_event==1'b1)
+296                           pli_reghier_end_event(_handle);
+297                        
+298                        _map.get_memories(_mems, UVM_NO_HIER);
+299                        _need_end_event =1'b0;
+300                        if(_mems.size() > 0) begin
+301                           _need_end_event =1'b1;
+302                           _handle = pli_reghier_begin_event(_full_name);
+303                           pli_reghier_set_label(_handle, _label_name);
+304                           //pli_reghier_add_attribute_int(_handle, "inst_id", _map.get_inst_id());
+305                        end
+306                     
+307                        while(_mems.size() > 0) begin
+308                           uvm_reg_addr_t _addr, _offset;
+309                           uvm_reg_map_info _map_info;
+310                           uvm_map_access_recorder _inst;
+311                     
+312                           _mem = _mems.pop_front(); 
+313                     
+314                           if(_map)
+315                              _map_info = _map.get_mem_map_info(_mem, 0);
+316                     
+317                           if(_map_info==null)
+318                              _map_info = retrieve_mem_map_info(_map, _mem);
+319                     
+320                           if(_map_info!=null && !_map_info.unmapped) begin
+321                              $sformat(_regid, "mem_%0d_access_policy", _mem.get_inst_id()); 
+322                              pli_reghier_add_attribute_string(_handle, _regid, _mem.get_access(_map));
+323                     
+324                              _addr = _mem.get_address(0, _map); // base address
+325                              _inst = uvm_map_access_recorder::get_inst();
+326                              _inst.insert_register(_addr, _map.get_full_name(), _mem);
+327                      
+328                              $sformat(_regid, "mem_%0d_address", _mem.get_inst_id()); 
+329                              pli_reghier_add_attribute_logic(_handle, _regid,  _addr, "+radix+hex", $size(_addr));
+330                        
+331                        
+332                              _offset = _mem.get_offset(0, _map); // base offset 
+333                              $sformat(_regid, "mem_%0d_offset", _mem.get_inst_id()); 
+334                              pli_reghier_add_attribute_logic(_handle, _regid,  _offset, "+radix+hex", $size(_offset));
+335                           end
+336                        end
+337                     
+338                        if(_need_end_event==1'b1)
+339                           pli_reghier_end_event(_handle);
+340                     
+341                     end
+342                     endfunction
+343                     
+344                     function automatic void record_reghier_field(uvm_reg_field _field, string _stream_name, int refId); begin
+345                        int _handle, _objid;
+346                        uvm_reg _parent_reg;
+347                        uvm_reg_block _parent_blk;
+348                        uvm_reg_file _parent_regfile;
+349                     
+350        0/1     ==>     int _decl, _classRefId=0;
+351                        string _field_class_name;
+352                        uvm_reg_field _cur_field;
+353                        static verdi_cmdline_processor verdi_clp = verdi_cmdline_processor::get_inst();
+354                        static int g_fieldclass_bit_lsb[string][int][int];
+355                     
+356        0/1     ==>     _handle = pli_reghier_begin_event(_stream_name);
+357                     
+358        0/1     ==>     _parent_reg = _field.get_parent();
+359                     
+360        0/1     ==>     _decl = 0;
+361        0/1     ==>     if(refId!=0) begin
+362        0/1     ==>        _decl= 1;
+363                        end
+                   ==>  MISSING_ELSE
+364                       
+365        0/1     ==>     if((_parent_reg!=null) && refId==0) begin
+366        0/1     ==>        if (!verdi_clp.is_verdi_trace_no_decl())
+367        0/1     ==>            _decl = record_reg_decl_name(_handle, "_parent_reg", "_field", _field.get_name());
+                   ==>  MISSING_ELSE
+368                        end
+                   ==>  MISSING_ELSE
+369                     
+370        0/1     ==>     if(_parent_reg)
+371        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("FIELD_%0d_%0d", _field.get_inst_id(), _parent_reg.get_inst_id()));
+372                        else
+373        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("FIELD_%0d_", _field.get_inst_id()));
+374                     
+375        0/1     ==>     _cur_field = _field;
+376        0/1     ==>     _field_class_name = retrieve_def_class("_cur_field", _objid);
+377                     
+378        0/1     ==>     if(_field_class_name.len()>0 && 
+379                           g_fieldclass_bit_lsb.exists(_field_class_name) &&
+380                           g_fieldclass_bit_lsb[_field_class_name].exists(_field.get_n_bits()) &&
+381                           g_fieldclass_bit_lsb[_field_class_name][_field.get_n_bits()].exists(_field.get_lsb_pos())) begin
+382                     
+383        0/1     ==>        _classRefId = g_fieldclass_bit_lsb[_field_class_name][_field.get_n_bits()][_field.get_lsb_pos()];
+384                     
+385                        end else begin
+386        0/1     ==>        g_fieldclass_bit_lsb[_field_class_name][_field.get_n_bits()][_field.get_lsb_pos()] = _field.get_inst_id();
+387                        end 
+388                     
+389        0/1     ==>     if(refId!=0 && refId!=_classRefId) 
+390        0/1     ==>        pli_reghier_add_attribute_int(_handle, "reference_declaration_inst_id", refId);
+                   ==>  MISSING_ELSE
+391        0/1     ==>     if(_classRefId!=0 && _classRefId!=refId)
+392        0/1     ==>        pli_reghier_add_attribute_int(_handle, "reference_class_inst_id", _classRefId);
+                   ==>  MISSING_ELSE
+393        0/1     ==>     if(refId!=0 && refId==_classRefId)
+394        0/1     ==>        pli_reghier_add_attribute_int(_handle, "reference_class_declaration_inst_id", _classRefId);
+                   ==>  MISSING_ELSE
+395                       
+396                     
+397        0/1     ==>     if(_classRefId==0) begin
+398        0/1     ==>        pli_reghier_add_attribute_int(_handle, "num_bits", _field.get_n_bits());
+399        0/1     ==>        pli_reghier_add_attribute_int(_handle, "lsb_pos", _field.get_lsb_pos());
+400                        end
+                   ==>  MISSING_ELSE
+401                     
+402        0/1     ==>     pli_reghier_add_attribute_string(_handle, "name", $sformatf("%s.%s.%s", _stream_name, _parent_reg.get_name(), _field.get_name()));
+403                     
+404        0/1     ==>     if(_decl==0 && _parent_reg!=null) begin
+405        0/1     ==>        _parent_blk = _parent_reg.get_parent();
+406        0/1     ==>        if (!verdi_clp.is_verdi_trace_no_decl())
+407        0/1     ==>           _decl = record_reg_decl_name(_handle, "_parent_blk", "_field", _field.get_name());
+                   ==>  MISSING_ELSE
+408                        end
+                   ==>  MISSING_ELSE
+409                     
+410        0/1     ==>     if(_classRefId==0)
+411        0/1     ==>        retrieve_reg_def_class("_field", _handle);
+412                     `ifdef VCS
+413        0/1     ==>     else if(_objid!=0)
+414        0/1     ==>        pli_reghier_add_attribute_string(_handle, "snps_object_id", $sformatf("\\%s @%0d", _field_class_name, _objid));
+                   ==>  MISSING_ELSE
+415                     `endif
+416                     
+417        0/1     ==>     pli_reghier_end_event(_handle);
+418                     
+419                     end
+420                     endfunction
+421                     
+422                     function automatic string record_reghier_regfile(uvm_reg_file _regfile); begin
+423                        uvm_reg_block _top_blk;
+424                        uvm_reg_file _parent_regfile;
+425                        int _handle, _num_hdl;
+426                        string _full_name;
+427                        string _hdl_paths[$], _hdl, _hdl_attr, _blk_class_name, _regfile_class_name, _cur_regfile_class_name;
+428                        int _decl, _refId, _objid;
+429                        uvm_reg_file _cur_regfile;
+430                        static verdi_cmdline_processor verdi_clp = verdi_cmdline_processor::get_inst();
+431                        static int g_regfile_class[string];
+432                     
+433        0/1     ==>     _decl = 0;   
+434        0/1     ==>     _num_hdl = 0;
+435        0/1     ==>     _regfile_class_name = "";
+436                     
+437        0/1     ==>     if(g_visited_regfile.exists(_regfile)) begin
+438        0/1     ==>        return g_visited_regfile[_regfile];
+439                        end
+                   ==>  MISSING_ELSE
+440                     
+441        0/1     ==>     _parent_regfile = _regfile.get_regfile();
+442        0/1     ==>     _top_blk = _regfile.get_parent();
+443                     
+444                        
+445        0/1     ==>     _refId = 0;
+446        0/1     ==>     if(_parent_regfile!=null && g_regfile_handle_class_name.exists(_parent_regfile)) begin
+447        0/1     ==>        _regfile_class_name = g_regfile_handle_class_name[_parent_regfile];
+448                        end
+                   ==>  MISSING_ELSE
+449                     
+450        0/1     ==>     if(_parent_regfile!=null && _regfile_class_name.len()==0) begin
+451        0/1     ==>        _regfile_class_name = retrieve_def_class("_parent_regfile", _objid);
+452        0/1     ==>        if(_regfile_class_name.len() > 0)
+453        0/1     ==>           g_regfile_handle_class_name[_parent_regfile] = _regfile_class_name;
+                   ==>  MISSING_ELSE
+454                        end
+                   ==>  MISSING_ELSE
+455                     
+456        0/1     ==>     if(_regfile_class_name.len() > 0)
+457        0/1     ==>        _refId = find_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _regfile.get_name());
+                   ==>  MISSING_ELSE
+458                     
+459        0/1     ==>     _blk_class_name = "";
+460        0/1     ==>     if(_refId==0) begin
+461        0/1     ==>        _blk_class_name = retrieve_def_class("_top_blk", _objid);
+462        0/1     ==>        _refId = find_refclass_id(uvm_object'(_top_blk), _blk_class_name, _regfile.get_name());
+463                        end
+                   ==>  MISSING_ELSE
+464                     
+465        0/1     ==>     if(_parent_regfile) begin
+466                     
+467        0/1     ==>        _full_name = record_reghier_regfile(_parent_regfile);
+468        0/1     ==>        _full_name = {_full_name, ".", _regfile.get_name()};
+469                     
+470        0/1     ==>        g_visited_regfile[_regfile] = _full_name;
+471        0/1     ==>        _handle = pli_reghier_begin_event(_full_name);
+472                     
+473        0/1     ==>        if (!verdi_clp.is_verdi_trace_no_decl() && _refId==0) begin
+474        0/1     ==>            _decl = record_reg_decl_name(_handle, "_parent_regfile", "_regfile", _regfile.get_name());
+475        0/1     ==>            if(_decl) 
+476        0/1     ==>               insert_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _regfile.get_name(), _regfile.get_inst_id());
+                   ==>  MISSING_ELSE
+477                               
+478        0/1     ==>            if(_decl==0 && _top_blk!=null) begin
+479        0/1     ==>               _decl = record_reg_decl_name(_handle, "_top_blk", "_regfile", _regfile.get_name());
+480        0/1     ==>               if(_decl)
+481        0/1     ==>                  insert_refclass_id(uvm_object'(_top_blk), _blk_class_name, _regfile.get_name(), _regfile.get_inst_id());
+                   ==>  MISSING_ELSE
+482                               end
+                   ==>  MISSING_ELSE
+483                     
+484                           end
+                   ==>  MISSING_ELSE
+485                        end else begin
+486        0/1     ==>        _full_name = _regfile.get_full_name();
+487        0/1     ==>        g_visited_regfile[_regfile] = _full_name;
+488        0/1     ==>        _handle = pli_reghier_begin_event(_full_name);
+489                     
+490        0/1     ==>        if(_top_blk) begin
+491        0/1     ==>           if (!verdi_clp.is_verdi_trace_no_decl() && _refId==0) begin
+492        0/1     ==>               _decl = record_reg_decl_name(_handle, "_top_blk", "_regfile", _regfile.get_name());
+493        0/1     ==>               if(_decl)
+494        0/1     ==>                  insert_refclass_id(uvm_object'(_top_blk), _blk_class_name, _regfile.get_name(), _regfile.get_inst_id());
+                   ==>  MISSING_ELSE
+495                              end
+                   ==>  MISSING_ELSE
+496                           end
+                   ==>  MISSING_ELSE
+497                        end
+498                        
+499        0/1     ==>     if(_parent_regfile) begin
+500        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("REGFILE_%0d_%0d", _regfile.get_inst_id(), _parent_regfile.get_inst_id()));
+501        0/1     ==>     end else if(_top_blk) begin
+502        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("REGFILE_%0d_%0d", _regfile.get_inst_id(), _top_blk.get_inst_id()));
+503                        end else begin
+504        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("REGFILE_%0d_", _regfile.get_inst_id()));
+505                        end
+506                     
+507        0/1     ==>     pli_reghier_add_attribute_string(_handle, "name", _full_name);
+508                     
+509        0/1     ==>     _objid = 0;
+510        0/1     ==>     if(_refId!=0) begin
+511        0/1     ==>        pli_reghier_add_attribute_int(_handle, "reference_class_declaration_inst_id", _refId);
+512        0/1     ==>        retrieve_reg_def_class("_regfile", _handle, 1);
+513                        end else begin
+514                     
+515        0/1     ==>        _cur_regfile = _regfile;
+516        0/1     ==>        _cur_regfile_class_name = retrieve_def_class("_cur_regfile", _objid); 
+517                     
+518        0/1     ==>        if(_cur_regfile_class_name.len()>0 && g_regfile_class.exists(_cur_regfile_class_name)) begin
+519                     
+520        0/1     ==>           pli_reghier_add_attribute_int(_handle, "reference_class_inst_id", g_regfile_class[_cur_regfile_class_name]);
+521        0/1     ==>           pli_reghier_add_attribute_string(_handle, "snps_object_id", $sformatf("\\%s @%0d", _cur_regfile_class_name, _objid));
+522                     
+523                           end else begin
+524                     
+525        0/1     ==>           g_regfile_class[_cur_regfile_class_name] = _regfile.get_inst_id();
+526        0/1     ==>           retrieve_reg_def_class("_regfile", _handle);
+527                     
+528                           end
+529                        end
+530                     
+531        0/1     ==>     if (_regfile.has_hdl_path())
+532        0/1     ==>         _regfile.get_hdl_path(_hdl_paths);
+                   ==>  MISSING_ELSE
+533                     
+534        0/1     ==>     while(_hdl_paths.size() > 0 ) begin
+535        0/1     ==>        _hdl = _hdl_paths.pop_front();
+536        0/1     ==>        if(_hdl.len()>0) begin
+537        0/1     ==>           $sformat(_hdl_attr, "hdl_path_%0d", _num_hdl++);
+538        0/1     ==>           pli_reghier_add_attribute_string(_handle, _hdl_attr, _hdl);
+539                           end
+                   ==>  MISSING_ELSE
+540                        end
+                   ==>  WHILE_FALSE
+541        0/1     ==>     pli_reghier_end_event(_handle);
+542                     
+543        0/1     ==>     return _full_name;
+544                     end
+545                     endfunction
+546                     
+547                     function automatic void record_reghier_reg(uvm_reg _reg); begin
+548                        uvm_reg _cur_reg;
+549                        uvm_reg_file _parent_regfile;
+550                        uvm_reg_block _parent_blk;
+551                        string _stream_name, _reg_name, _label_name, _class_name;
+552                        uvm_reg_field _fields[$], _field;
+553                        uvm_reg_map _default_map;
+554                     
+555                        uvm_hdl_path_concat _hdl_paths[$], _hdl_path;
+556                        uvm_hdl_path_slice _hdl_slice;
+557                        string _hdl, _hdl_attr_name, _reg_class_name, _blk_class_name, _regfile_class_name;
+558                        int _hdl_offset, _hdl_size, _hdl_idx, _slice_idx;
+559                        int _handle, _inst_id;
+560                        int _decl, _refId, _classRefId, _objid;
+561                        static verdi_cmdline_processor verdi_clp = verdi_cmdline_processor::get_inst();
+562                        static int g_regclass_bits[string][int];
+563                     
+564        0/1     ==>     _hdl_idx = 0;
+565        0/1     ==>     _slice_idx = 0;
+566        0/1     ==>     _decl = 0;
+567        0/1     ==>     _regfile_class_name = "";
+568        0/1     ==>     _blk_class_name = "";
+569                     
+570                        // Handle regfiles
+571        0/1     ==>     _parent_regfile = _reg.get_regfile();
+572        0/1     ==>     _parent_blk = _reg.get_parent();
+573                     
+574        0/1     ==>     _refId = 0;
+575        0/1     ==>     _inst_id = _reg.get_inst_id(); 
+576                     
+577        0/1     ==>     if(_parent_regfile!=null && g_regfile_handle_class_name.exists(_parent_regfile)) begin
+578        0/1     ==>        _regfile_class_name = g_regfile_handle_class_name[_parent_regfile];
+579                        end
+                   ==>  MISSING_ELSE
+580                     
+581        0/1     ==>     if(_parent_regfile!=null && _regfile_class_name.len()==0) begin
+582        0/1     ==>        _regfile_class_name = retrieve_def_class("_parent_regfile", _objid);
+583        0/1     ==>        g_regfile_handle_class_name[_parent_regfile] = _regfile_class_name;
+584                        end
+                   ==>  MISSING_ELSE
+585                     
+586        0/1     ==>     if(_regfile_class_name.len() > 0) 
+587        0/1     ==>        _refId = find_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _reg.get_name());
+                   ==>  MISSING_ELSE
+588                     
+589        0/1     ==>     if(_refId==0 && (_parent_blk!=null)) begin
+590        0/1     ==>        if(g_regblk_handle_class_name.exists(_parent_blk)) begin
+591        0/1     ==>           _blk_class_name = g_regblk_handle_class_name[_parent_blk];
+592                           end else begin
+593        0/1     ==>           _blk_class_name = retrieve_def_class("_parent_blk", _objid);
+594        0/1     ==>           g_regblk_handle_class_name[_parent_blk] = _blk_class_name;
+595                           end
+596        0/1     ==>        _refId = find_refclass_id(uvm_object'(_parent_blk), _blk_class_name, _reg.get_name());
+597                        end
+                   ==>  MISSING_ELSE
+598                     
+599        0/1     ==>     if(_parent_regfile) begin
+600                     
+601        0/1     ==>        _stream_name = record_reghier_regfile(_parent_regfile);
+602        0/1     ==>        _handle = pli_reghier_begin_event(_stream_name);
+603                     
+604        0/1     ==>        if (!verdi_clp.is_verdi_trace_no_decl() && _refId==0) begin
+605        0/1     ==>            _decl = record_reg_decl_name(_handle, "_parent_regfile", "_reg", _reg.get_name());
+606        0/1     ==>            if(_decl)
+607        0/1     ==>               insert_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _reg.get_name(), _inst_id);
+                   ==>  MISSING_ELSE
+608                           end 
+                   ==>  MISSING_ELSE
+609                     
+610                        end else begin
+611        0/1     ==>        _stream_name = _parent_blk.get_full_name();
+612        0/1     ==>        _handle = pli_reghier_begin_event(_stream_name);
+613                        end
+614                     
+615                     
+616        0/1     ==>     if(_parent_blk!=null && _decl==0 && _refId==0) begin
+617        0/1     ==>        if (!verdi_clp.is_verdi_trace_no_decl()) begin
+618        0/1     ==>            _decl = record_reg_decl_name(_handle, "_parent_blk", "_reg", _reg.get_name());
+619        0/1     ==>            if(_decl)
+620        0/1     ==>               insert_refclass_id(uvm_object'(_parent_blk), _blk_class_name, _reg.get_name(), _inst_id);
+                   ==>  MISSING_ELSE
+621                           end
+                   ==>  MISSING_ELSE
+622                        end
+                   ==>  MISSING_ELSE
+623                     
+624        0/1     ==>     _cur_reg = _reg;
+625        0/1     ==>     _reg_class_name = retrieve_def_class("_cur_reg", _objid);
+626                     
+627        0/1     ==>     _classRefId = 0;
+628        0/1     ==>     if(_reg_class_name.len()>0 && g_regclass_bits.exists(_reg_class_name) && g_regclass_bits[_reg_class_name].exists(_reg.get_n_bits())) begin
+629        0/1     ==>        _classRefId = g_regclass_bits[_reg_class_name][_reg.get_n_bits()];
+630                        end else begin
+631        0/1     ==>        g_regclass_bits[_reg_class_name][_reg.get_n_bits()] = _inst_id;
+632                        end
+633                     
+634        0/1     ==>     if(_refId!=0 && _classRefId!=_refId)
+635        0/1     ==>        pli_reghier_add_attribute_int(_handle, "reference_declaration_inst_id", _refId);
+                   ==>  MISSING_ELSE
+636        0/1     ==>     if(_classRefId!=0 && _classRefId!=_refId)
+637        0/1     ==>        pli_reghier_add_attribute_int(_handle, "reference_class_inst_id", _classRefId);
+                   ==>  MISSING_ELSE
+638        0/1     ==>     if(_refId!=0 && _classRefId==_refId)
+639        0/1     ==>        pli_reghier_add_attribute_int(_handle, "reference_class_declaration_inst_id", _classRefId);
+                   ==>  MISSING_ELSE
+640                     
+641        0/1     ==>     _default_map = _reg.get_default_map();
+642                     
+643        0/1     ==>     if(_parent_regfile!=null && _default_map!=null) begin
+644        0/1     ==>        $sformat(_label_name, "REG_%0d_%0d_%0d", _inst_id, _parent_regfile.get_inst_id(), _default_map.get_inst_id());
+645        0/1     ==>     end else if(_parent_blk) begin
+646        0/1     ==>        if (_default_map)
+647        0/1     ==>            $sformat(_label_name, "REG_%0d_%0d_%0d", _inst_id, _parent_blk.get_inst_id(), _default_map.get_inst_id());
+648                           else
+649        0/1     ==>            $sformat(_label_name, "REG_%0d_%0d", _inst_id, _parent_blk.get_inst_id());
+650                        end else begin
+651        0/1     ==>        if (_default_map)
+652        0/1     ==>            $sformat(_label_name, "REG_%0d__%0d", _inst_id, _default_map.get_inst_id());
+653                           else
+654        0/1     ==>            $sformat(_label_name, "REG_%0d", _inst_id);
+655                        end
+656                     
+657        0/1     ==>     pli_reghier_set_label(_handle, _label_name);
+658                     
+659        0/1     ==>     if(_classRefId==0)
+660        0/1     ==>        pli_reghier_add_attribute_int(_handle, "num_bits", _reg.get_n_bits());
+                   ==>  MISSING_ELSE
+661                     
+662        0/1     ==>     $sformat(_reg_name, "%s.%s", _stream_name, _reg.get_name());
+663        0/1     ==>     pli_reghier_add_attribute_string(_handle, "name", _reg_name);
+664                     
+665                     
+666        0/1     ==>     if(_classRefId==0)
+667        0/1     ==>        retrieve_reg_def_class("_reg", _handle);
+668                     `ifdef VCS
+669        0/1     ==>     else if(_objid!=0)
+670        0/1     ==>        pli_reghier_add_attribute_string(_handle, "snps_object_id", $sformatf("\\%s @%0d", _reg_class_name, _objid));
+                   ==>  MISSING_ELSE
+671                     `endif
+672                     
+673        0/1     ==>     if (_reg.has_hdl_path())
+674        0/1     ==>         _reg.get_hdl_path(_hdl_paths);
+                   ==>  MISSING_ELSE
+675                     
+676        0/1     ==>     while(_hdl_paths.size() > 0) begin
+677        0/1     ==>        _hdl_path = _hdl_paths.pop_front();
+678        0/1     ==>        for(_slice_idx=0; _slice_idx < _hdl_path.slices.size(); _slice_idx++) begin
+679        0/1     ==>           $sformat(_hdl_attr_name, "hdl_slice_path_%0d_%0d", _hdl_idx, _slice_idx);
+680        0/1     ==>           pli_reghier_add_attribute_string(_handle, _hdl_attr_name, _hdl_path.slices[_slice_idx].path);
+681        0/1     ==>           $sformat(_hdl_attr_name, "hdl_slice_offset_%0d_%0d", _hdl_idx, _slice_idx);
+682        0/1     ==>           pli_reghier_add_attribute_int(_handle, _hdl_attr_name, _hdl_path.slices[_slice_idx].offset);
+683        0/1     ==>           $sformat(_hdl_attr_name, "hdl_slice_size_%0d_%0d", _hdl_idx, _slice_idx);
+684        0/1     ==>           pli_reghier_add_attribute_int(_handle, _hdl_attr_name, _hdl_path.slices[_slice_idx].size);
+685                           end
+686        0/1     ==>        _hdl_idx++;
+687                        end
+                   ==>  WHILE_FALSE
+688                     
+689        0/1     ==>     pli_reghier_end_event(_handle);
+690                     
+691                     
+692                        // Iterate reg fields
+693        0/1     ==>     _refId = 0;
+694                     
+695        0/1     ==>     _reg.get_fields(_fields);
+696                     
+697        0/1     ==>     while(_fields.size() > 0) begin
+698        0/1     ==>        _field = _fields.pop_front(); 
+699                     
+700        0/1     ==>        _refId = find_refclass_id(uvm_object'(_reg), _reg_class_name, _field.get_name());
+701        0/1     ==>        if(_refId==0)
+702        0/1     ==>           insert_refclass_id(uvm_object'(_reg), _reg_class_name, _field.get_name(), _field.get_inst_id());
+                   ==>  MISSING_ELSE
+703        0/1     ==>        record_reghier_field(_field, _stream_name, _refId);
+704                        end
+705                     
+706                       
+707                     end
+708                     endfunction
+709                     
+710                     function automatic void record_reghier_mem(uvm_mem _mem); begin
+711                        string _mem_name, _blk_name;
+712                        int _handle;
+713                        uvm_reg_block _parent_blk;
+714                        uvm_reg_map _default_map;
+715                     
+716                        uvm_hdl_path_concat _hdl_paths[$], _hdl_path;
+717                        uvm_hdl_path_slice _hdl_slice;
+718                        string _hdl, _hdl_attr_name;
+719                        int _hdl_offset, _hdl_size, _hdl_idx, _slice_idx;
+720                        int _decl;
+721                        static verdi_cmdline_processor verdi_clp = verdi_cmdline_processor::get_inst(); 
+722                     
+723        0/1     ==>     _hdl_idx = 0;
+724        0/1     ==>     _slice_idx = 0;
+725        0/1     ==>     _mem_name = _mem.get_full_name();
+726        0/1     ==>     _parent_blk = _mem.get_parent();
+727        0/1     ==>     _blk_name = _parent_blk.get_full_name();
+728        0/1     ==>     _decl = 0;
+729                     
+730        0/1     ==>     _handle = pli_reghier_begin_event(_mem_name);
+731                     
+732        0/1     ==>     if (!verdi_clp.is_verdi_trace_no_decl())
+733        0/1     ==>         _decl = record_reg_decl_name(_handle, "_parent_blk", "_mem", _mem.get_name());
+                   ==>  MISSING_ELSE
+734                       
+735        0/1     ==>     _default_map = _mem.get_default_map();
+736                     
+737        0/1     ==>     if(_parent_blk!=null && _default_map!=null) begin
+738        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("MEM_%0d_%0d_%0d", _mem.get_inst_id(), _parent_blk.get_inst_id(), _default_map.get_inst_id()));
+739        0/1     ==>     end else if(_default_map) begin
+740        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("MEM_%0d__%0d", _mem.get_inst_id(), _default_map.get_inst_id()));
+741                        end
+                   ==>  MISSING_ELSE
+742                     
+743        0/1     ==>     pli_reghier_add_attribute_string(_handle, "name", _mem_name);
+744        0/1     ==>     pli_reghier_add_attribute_int(_handle, "width_in_bits", _mem.get_n_bits());
+745        0/1     ==>     pli_reghier_add_attribute_int(_handle, "memory_size", _mem.get_size());
+746                     
+747        0/1     ==>     retrieve_reg_def_class("_mem", _handle);
+748                     
+749                     
+750        0/1     ==>     if (_mem.has_hdl_path()) 
+751        0/1     ==>         _mem.get_hdl_path(_hdl_paths);
+                   ==>  MISSING_ELSE
+752                     
+753        0/1     ==>     while(_hdl_paths.size() > 0) begin
+754        0/1     ==>        _hdl_path = _hdl_paths.pop_front();
+755        0/1     ==>        for(_slice_idx=0; _slice_idx < _hdl_path.slices.size(); _slice_idx++) begin
+756        0/1     ==>           $sformat(_hdl_attr_name, "hdl_slice_path_%0d_%0d", _hdl_idx, _slice_idx);
+757        0/1     ==>           pli_reghier_add_attribute_string(_handle, _hdl_attr_name, _hdl_path.slices[_slice_idx].path);
+758        0/1     ==>           $sformat(_hdl_attr_name, "hdl_slice_offset_%0d_%0d", _hdl_idx, _slice_idx);
+759        0/1     ==>           pli_reghier_add_attribute_int(_handle, _hdl_attr_name, _hdl_path.slices[_slice_idx].offset);
+760        0/1     ==>           $sformat(_hdl_attr_name, "hdl_slice_size_%0d_%0d", _hdl_idx, _slice_idx);
+761        0/1     ==>           pli_reghier_add_attribute_int(_handle, _hdl_attr_name, _hdl_path.slices[_slice_idx].size);
+762                           end
+763        0/1     ==>        _hdl_idx++;
+764                        end
+                   ==>  WHILE_FALSE
+765                     
+766        0/1     ==>     pli_reghier_end_event(_handle);
+767                      
+768                     end
+769                     endfunction
+770                     
+771                     function automatic void record_reghier_blk(uvm_reg_block _blk); begin
+772                        uvm_reg _regs[$], _reg;
+773                        //uvm_reg_map _maps[$], _map;
+774                        uvm_reg_block  _blks[$], _parent_blk, _sub_blk;
+775                        uvm_mem _mems[$], _mem;
+776                        int _handle, _num_hdl;
+777                        string _hdl_path, _block_name;
+778                        uvm_reg_map _default_map;
+779                        string _hdl_paths[$], _hdl, _hdl_attr;
+780                        int _decl;
+781                        static int max_reg_dump_limit = 5000;
+782                        static int max_reg_dump_limit_check = 0;
+783                        static int dumped_reg_num=0;
+784                        static int is_limit_message_recorded=0;
+785                     
+786        0/1     ==>     _num_hdl = 0;
+787        0/1     ==>     _decl = 0;
+788                     
+789                        // Record Block Attributes
+790        0/1     ==>     _block_name = _blk.get_full_name();
+791        0/1     ==>     _handle = pli_reghier_begin_event(_block_name);
+792                     
+793        0/1     ==>     _default_map = _blk.get_default_map();
+794                     
+795        0/1     ==>     _parent_blk = _blk.get_parent();
+796        0/1     ==>     if(_parent_blk!=null && _default_map!=null) begin
+797        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("BLOCK_%0d_%0d_%0d", _blk.get_inst_id(), _parent_blk.get_inst_id(), _default_map.get_inst_id()));
+798        0/1     ==>     end else if(_default_map) begin
+799        0/1     ==>        pli_reghier_set_label(_handle, $sformatf("BLOCK_%0d__%0d", _blk.get_inst_id(), _default_map.get_inst_id()));
+800                        end
+                   ==>  MISSING_ELSE
+801                     
+802        0/1     ==>     pli_reghier_add_attribute_string(_handle, "name", _block_name);
+803                     
+804        0/1     ==>     _parent_blk = _blk.get_parent();
+805        0/1     ==>     if(_parent_blk) begin
+806                     
+807        0/1     ==>        if (!verdi_clp.is_verdi_trace_no_decl())
+808        0/1     ==>            _decl = record_reg_decl_name(_handle, "_parent_blk", "_blk", _blk.get_name());
+                   ==>  MISSING_ELSE
+809                     
+810                        end
+                   ==>  MISSING_ELSE
+811                     
+812                     
+813        0/1     ==>     retrieve_reg_def_class("_blk", _handle);
+814                     
+815                     
+816        0/1     ==>     if (_blk.is_hdl_path_root() || has_blk_hdl_path(_blk))
+817        0/1     ==>         _blk.get_full_hdl_path(_hdl_paths);
+                   ==>  MISSING_ELSE
+818        0/1     ==>     while(_hdl_paths.size() > 0 ) begin
+819        0/1     ==>        _hdl = _hdl_paths.pop_front();
+820        0/1     ==>        if(_hdl.len()>0) begin 
+821        0/1     ==>           $sformat(_hdl_attr, "hdl_path_%0d", _num_hdl++);
+822        0/1     ==>           pli_reghier_add_attribute_string(_handle, _hdl_attr, _hdl);
+823                           end
+                   ==>  MISSING_ELSE
+824                        end
+                   ==>  WHILE_FALSE
+825                     
+826        0/1     ==>     pli_reghier_end_event(_handle);
+827                     
+828        0/1     ==>     _hdl_path = "";
+829                       
+830                        // Iterate registers
+831        0/1     ==>     if(max_reg_dump_limit_check==0) begin
+832                           uvm_cmdline_processor clp;
+833                           string val_str;
+834                     
+835        0/1     ==>        val_str = "";
+836        0/1     ==>        max_reg_dump_limit_check = 1;
+837        0/1     ==>        clp = uvm_cmdline_processor::get_inst();
+838        0/1     ==>        if (clp.get_arg_value("+UVM_REG_DUMP_LIMIT=", val_str))
+839        0/1     ==>            max_reg_dump_limit = val_str.atoi();
+                   ==>  MISSING_ELSE
+840                     
+841                        end
+                   ==>  MISSING_ELSE
+842                     
+843        0/1     ==>     if(verdi_clp.is_verdi_trace_ral() && (dumped_reg_num < max_reg_dump_limit||max_reg_dump_limit==0)) 
+844        0/1     ==>        _blk.get_registers(_regs, UVM_NO_HIER);
+                   ==>  MISSING_ELSE
+845                     
+846                     
+847        0/1     ==>     while(_regs.size() > 0) begin
+848        0/1     ==>        int _refId=0;
+849                     
+850        0/1     ==>        _reg = _regs.pop_front();
+851                        
+852        0/1     ==>        if(verdi_clp.is_verdi_trace_ral() && (dumped_reg_num < max_reg_dump_limit||max_reg_dump_limit==0)) begin
+853        0/1     ==>           record_reghier_reg(_reg);
+854        0/1     ==>           dumped_reg_num++;
+855        0/1     ==>        end else if(is_limit_message_recorded==0) begin
+856        0/1     ==>           _handle = pli_reghier_begin_event("max_reg_recorded");
+857        0/1     ==>           is_limit_message_recorded = 1;
+858        0/1     ==>          pli_reghier_set_label(_handle, $sformatf("MAX_%0d_REG_RECORDED", max_reg_dump_limit));
+859        0/1     ==>          pli_reghier_end_event(_handle);
+860                              
+861                           end
+                   ==>  MISSING_ELSE
+862                        end
+                   ==>  WHILE_FALSE
+863                     
+864        0/1     ==>     _blk.get_memories(_mems, UVM_NO_HIER);
+865        0/1     ==>     while(_mems.size() > 0) begin
+866        0/1     ==>        _mem = _mems.pop_front();
+867        0/1     ==>        record_reghier_mem(_mem);
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : uvm_custom_install_verdi_recording
+
+               Total   Covered  Percent
+Conditions         99        3     3.03
+Logical            99        3     3.03
+Non-Logical         0        0
+Event               0        0
+
+ LINE       130
+ EXPRESSION (handle == 0)
+            ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       361
+ EXPRESSION (refId != 0)
+            ------1-----
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       389
+ EXPRESSION ((refId != 0) && (refId != _classRefId))
+             ------1-----    -----------2----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       389
+ SUB-EXPRESSION (refId != 0)
+                ------1-----
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       389
+ SUB-EXPRESSION (refId != _classRefId)
+                -----------1----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       391
+ EXPRESSION ((_classRefId != 0) && (_classRefId != refId))
+             ---------1--------    -----------2----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       391
+ SUB-EXPRESSION (_classRefId != 0)
+                ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       391
+ SUB-EXPRESSION (_classRefId != refId)
+                -----------1----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       393
+ EXPRESSION ((refId != 0) && (refId == _classRefId))
+             ------1-----    -----------2----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       393
+ SUB-EXPRESSION (refId != 0)
+                ------1-----
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       393
+ SUB-EXPRESSION (refId == _classRefId)
+                -----------1----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       397
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       404
+ EXPRESSION ((_decl == 0) && (_parent_reg != null))
+             ------1-----    ----------2----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       404
+ SUB-EXPRESSION (_decl == 0)
+                ------1-----
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       404
+ SUB-EXPRESSION (_parent_reg != null)
+                ----------1----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       410
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       413
+ EXPRESSION (_objid != 0)
+            ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       460
+ EXPRESSION (_refId == 0)
+            ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       478
+ EXPRESSION ((_decl == 0) && (_top_blk != null))
+             ------1-----    ---------2--------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       478
+ SUB-EXPRESSION (_decl == 0)
+                ------1-----
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       478
+ SUB-EXPRESSION (_top_blk != null)
+                ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       510
+ EXPRESSION (_refId != 0)
+            ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       589
+ EXPRESSION ((_refId == 0) && (_parent_blk != null))
+             ------1------    ----------2----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       589
+ SUB-EXPRESSION (_refId == 0)
+                ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       589
+ SUB-EXPRESSION (_parent_blk != null)
+                ----------1----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       634
+ EXPRESSION ((_refId != 0) && (_classRefId != _refId))
+             ------1------    -----------2-----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       634
+ SUB-EXPRESSION (_refId != 0)
+                ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       634
+ SUB-EXPRESSION (_classRefId != _refId)
+                -----------1-----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       636
+ EXPRESSION ((_classRefId != 0) && (_classRefId != _refId))
+             ---------1--------    -----------2-----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       636
+ SUB-EXPRESSION (_classRefId != 0)
+                ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       636
+ SUB-EXPRESSION (_classRefId != _refId)
+                -----------1-----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       638
+ EXPRESSION ((_refId != 0) && (_classRefId == _refId))
+             ------1------    -----------2-----------
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Not Covered
+ 1   1  Not Covered
+
+ LINE       638
+ SUB-EXPRESSION (_refId != 0)
+                ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       638
+ SUB-EXPRESSION (_classRefId == _refId)
+                -----------1-----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       659
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       666
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       669
+ EXPRESSION (_objid != 0)
+            ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       701
+ EXPRESSION (_refId == 0)
+            ------1------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       831
+ EXPRESSION (max_reg_dump_limit_check == 0)
+            ---------------1---------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       855
+ EXPRESSION (is_limit_message_recorded == 0)
+            ----------------1---------------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       145
+ EXPRESSION (env_vcs_home != "\000")
+            ------------1-----------
+
+-1- Status
+ 0  Not Covered
+ 1  Covered
+
+ LINE       148
+ EXPRESSION (env_vcs_uvm_home != "\000")
+            --------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       154
+ EXPRESSION (vc_env_str != "\000")
+            -----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       157
+ EXPRESSION (file_handle != 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+ LINE       197
+ EXPRESSION (user_verbosity == 0)
+            ----------1----------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : uvm_custom_install_verdi_recording
+                Total Covered Percent 
+Totals          6     0       0.00    
+Total Bits      12    0       0.00    
+Total Bits 0->1 6     0       0.00    
+Total Bits 1->0 6     0       0.00    
+
+                             
+Signals          6  0 0.00   
+Signal Bits      12 0 0.00   
+Signal Bits 0->1 6  0 0.00   
+Signal Bits 1->0 6  0 0.00   
+
+Signal Details
+                           Toggle Toggle 1->0 Toggle 0->1 
+hooks_version_flag         No     No          No          
+plusargs_tested            No     No          No          
+enable_verdi_debug         No     No          No          
+enable_port_recording      No     No          No          
+enable_tlm2_port_recording No     No          No          
+enable_imp_port_recording  No     No          No          
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uvm_custom_install_verdi_recording
+         Line No. Total Covered Percent 
+Branches          201   9       4.48    
+IF       137      2     1       50.00   
+IF       145      2     1       50.00   
+IF       148      2     1       50.00   
+IF       150      2     1       50.00   
+IF       154      4     1       25.00   
+IF       168      18    1       5.56    
+IF       213      13    1       7.69    
+IF       277      5     1       20.00   
+IF       298      2     1       50.00   
+IF       50       6     0       0.00    
+IF       67       6     0       0.00    
+IF       49       2     0       0.00    
+IF       131      2     0       0.00    
+IF       140      2     0       0.00    
+IF       149      2     0       0.00    
+IF       21       2     0       0.00    
+IF       36       3     0       0.00    
+IF       47       2     0       0.00    
+IF       100      2     0       0.00    
+IF       114      2     0       0.00    
+IF       130      2     0       0.00    
+IF       361      2     0       0.00    
+IF       365      3     0       0.00    
+IF       370      2     0       0.00    
+IF       378      2     0       0.00    
+IF       389      2     0       0.00    
+IF       391      2     0       0.00    
+IF       393      2     0       0.00    
+IF       397      2     0       0.00    
+IF       404      3     0       0.00    
+IF       410      3     0       0.00    
+IF       437      2     0       0.00    
+IF       446      2     0       0.00    
+IF       450      3     0       0.00    
+IF       456      2     0       0.00    
+IF       460      2     0       0.00    
+IF       465      10    0       0.00    
+IF       499      3     0       0.00    
+IF       510      3     0       0.00    
+IF       531      2     0       0.00    
+IF       536      2     0       0.00    
+IF       577      2     0       0.00    
+IF       581      2     0       0.00    
+IF       586      2     0       0.00    
+IF       589      3     0       0.00    
+IF       599      4     0       0.00    
+IF       616      4     0       0.00    
+IF       628      2     0       0.00    
+IF       634      2     0       0.00    
+IF       636      2     0       0.00    
+IF       638      2     0       0.00    
+IF       643      5     0       0.00    
+IF       659      2     0       0.00    
+IF       666      3     0       0.00    
+IF       673      2     0       0.00    
+IF       701      2     0       0.00    
+IF       732      2     0       0.00    
+IF       737      3     0       0.00    
+IF       750      2     0       0.00    
+IF       796      3     0       0.00    
+IF       805      3     0       0.00    
+IF       816      2     0       0.00    
+IF       820      2     0       0.00    
+IF       831      3     0       0.00    
+IF       843      2     0       0.00    
+IF       852      3     0       0.00    
+
+
+137             if (p != null)
+                -1-  
+138                 rand_state = p.get_randstate();
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Covered     
+0   Not Covered 
+
+
+145             if (env_vcs_home!="")
+                -1-  
+146                 is_vcs_home_exist = 1;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Covered     
+0   Not Covered 
+
+
+148             if (env_vcs_uvm_home!="")
+                -1-  
+149                 is_vcs_uvm_home_exist = 1;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Covered     
+
+
+150             if (clp.get_arg_matches("+UVM_VPD_RECORD", tr_args))
+                -1-  
+151                 is_vpd_record = 1;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Covered     
+
+
+154             if (vc_env_str!="")begin
+                -1-  
+155                 sanity_file_name = {vc_env_str,"/etc/.sanity"};
+156                 file_handle = $fopen(sanity_file_name,"r");
+157                 if (file_handle!=0) begin
+                    -2-  
+158                     if (is_vpd_record)
+                        -3-  
+159                         is_sanity_exist = 0;
+                            ==>
+160                     else
+161                         is_sanity_exist = 1;
+                            ==>
+162                     $fclose(file_handle);
+163                 end
+                    MISSING_ELSE
+                    ==>
+164             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- Status      
+1   1   1   Not Covered 
+1   1   0   Not Covered 
+1   0   -   Not Covered 
+0   -   -   Covered     
+
+
+168             if (verdi_clp.is_verdi_trace_ral()) begin
+                -1-  
+169                 uvm_root r_obj;
+170                 // 9001338477
+171                 string verb_settings[$];
+172                 string verb_string;
+173                 int verb_count;
+174                 //
+175        
+176                 // 9001338477
+177                 verb_count = clp.get_arg_values("+UVM_VERBOSITY=",verb_settings);
+178                 if (verb_count > 0) begin
+                    -2-  
+179                     verb_string = verb_settings[0];
+180                     case(verb_string)
+                        -3-  
+181                      "UVM_NONE"    : user_verbosity = UVM_NONE;
+                         ==>
+182                      "NONE"        : user_verbosity = UVM_NONE;
+                         ==>
+183                      "UVM_LOW"     : user_verbosity = UVM_LOW;
+                         ==>
+184                      "LOW"         : user_verbosity = UVM_LOW;
+                         ==>
+185                      "UVM_MEDIUM"  : user_verbosity = UVM_MEDIUM;
+                         ==>
+186                      "MEDIUM"      : user_verbosity = UVM_MEDIUM;
+                         ==>
+187                      "UVM_HIGH"    : user_verbosity = UVM_HIGH;
+                         ==>
+188                      "HIGH"        : user_verbosity = UVM_HIGH;
+                         ==>
+189                      "UVM_FULL"    : user_verbosity = UVM_FULL;
+                         ==>
+190                      "FULL"        : user_verbosity = UVM_FULL;
+                         ==>
+191                      "UVM_DEBUG"   : user_verbosity = UVM_DEBUG;
+                         ==>
+192                      "DEBUG"       : user_verbosity = UVM_DEBUG;
+                         ==>
+193                      default       : begin
+194                        user_verbosity = verb_string.atoi();
+195                        if(user_verbosity > 0)
+                           -4-  
+196                           uvm_report_info("NSTVERB", $sformatf("Non-standard verbosity value, using provided '%0d'.", user_verbosity), UVM_NONE);
+                              ==>
+                              MISSING_ELSE
+                              ==>
+197                        if(user_verbosity == 0) begin
+                           -5-  
+198                           user_verbosity = UVM_MEDIUM;
+                              ==>
+199                           uvm_report_warning("ILLVERB", "Illegal verbosity value, using default of UVM_MEDIUM.", UVM_NONE);
+200                        end
+                           MISSING_ELSE
+                           ==>
+201                      end
+202                    endcase
+203                 end
+                    MISSING_ELSE
+                    ==>
+204                 //
+205                 r_obj = uvm_root::get();
+206                 r_obj.set_report_id_verbosity("RegModel", UVM_HIGH);
+207                 r_obj.set_report_id_verbosity("uvm_reg_map", UVM_FULL);
+208             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3-           -4- -5- Status      
+1   1   "UVM_NONE"    -   -   Not Covered 
+1   1   "NONE"        -   -   Not Covered 
+1   1   "UVM_LOW"     -   -   Not Covered 
+1   1   "LOW"         -   -   Not Covered 
+1   1   "UVM_MEDIUM"  -   -   Not Covered 
+1   1   "MEDIUM"      -   -   Not Covered 
+1   1   "UVM_HIGH"    -   -   Not Covered 
+1   1   "HIGH"        -   -   Not Covered 
+1   1   "UVM_FULL"    -   -   Not Covered 
+1   1   "FULL"        -   -   Not Covered 
+1   1   "UVM_DEBUG"   -   -   Not Covered 
+1   1   "DEBUG"       -   -   Not Covered 
+1   1   default       1   -   Not Covered 
+1   1   default       0   -   Not Covered 
+1   1   default       -   1   Not Covered 
+1   1   default       -   0   Not Covered 
+1   0   -             -   -   Not Covered 
+0   -   -             -   -   Covered     
+
+
+213             if ((clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+                -1-  
+214                 ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&(env_str=="verdi"))
+215                 ||verdi_clp.is_verdi_trace_fac()||verdi_clp.is_verdi_trace_msg()||verdi_clp.is_verdi_trace_uvm_aware()
+216                 ||verdi_clp.is_verdi_trace_ral()||verdi_clp.is_verdi_trace_dht()
+217                 ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args) && verdi_clp.is_minus_gui_verdi())
+218                 ||(clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&&is_sanity_exist)
+219                 ||verdi_clp.is_verdi_trace_ralwave()||verdi_clp.is_verdi_trace_compwave())
+220             begin
+221        `else
+222             if ((clp.get_arg_matches("+UVM_LOG_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+223                 ||verdi_clp.is_verdi_trace_fac()||verdi_clp.is_verdi_trace_msg()
+224                 ||verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_ral()
+225                 ||verdi_clp.is_verdi_trace_dht())
+226             begin
+227        `endif
+228               static verdi_report_catcher _verdi_catcher;
+229        
+230               _verdi_catcher = new();
+231               uvm_report_cb::add(null,_verdi_catcher);
+232               if (verdi_clp.is_verdi_trace_compwave()||verdi_clp.is_verdi_trace_dht()
+                  -2-  
+233                   ||verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_ral()) begin
+234                   uvm_dhier_component dhier_comp;
+235        
+236                   dhier_comp = new("DHIER_COMP", uvm_root::get());
+                      ==>
+237               end
+                  MISSING_ELSE
+                  ==>
+238        `ifdef VCS
+239               // 9001375412 Allow user to set dumping level
+240               if (verdi_clp.is_verdi_trace_ralwave()) begin
+                  -3-  
+241                   static string val_str="";
+242        
+243                   void'(verdi_clp.get_arg_value("+UVM_OBJ_DUMP_LEVEL=", val_str)); 
+244                   if (is_vcs_uvm_home_exist)
+                      -4-  
+245                       pli_inst.dump_class_object_by_file("${VCS_UVM_HOME}/verdi/register.config",val_str);
+                          ==>
+246                   else if (is_vcs_home_exist)
+                           -5-  
+247                       pli_inst.dump_class_object_by_file("${VCS_HOME}/etc/uvm-1.2/verdi/register.config",val_str); 
+                          ==>
+                          MISSING_ELSE
+                          ==>
+248               end 
+                  MISSING_ELSE
+                  ==>
+249               //
+250               // 9001375412 Allow user to set dumping level
+251               if (verdi_clp.is_verdi_trace_compwave()) begin
+                  -6-  
+252                   static string val_str="";
+253        
+254                   void'(verdi_clp.get_arg_value("+UVM_OBJ_DUMP_LEVEL=", val_str));
+255                   if (is_vcs_uvm_home_exist)
+                      -7-  
+256                       pli_inst.dump_comp_object_by_file("${VCS_UVM_HOME}/verdi/component.config",val_str);
+                          ==>
+257                   else if (is_vcs_home_exist)
+                           -8-  
+258                       pli_inst.dump_comp_object_by_file("${VCS_HOME}/etc/uvm-1.2/verdi/component.config",val_str);
+                          ==>
+                          MISSING_ELSE
+                          ==>
+259               end
+                  MISSING_ELSE
+                  ==>
+260               //
+261        `endif
+262               if (verdi_clp.is_verdi_trace_uvm_aware()||verdi_clp.is_verdi_trace_fac()) begin
+                  -9-  
+263                   factory = cs.get_factory();
+                      ==>
+264        `ifndef UVM_VERDI_NO_FACTORY_RECORDING
+265                   // create new factory
+266                   verdi_factory = new();
+267                   // set the delegate
+268                   verdi_factory.delegate=factory;
+269                   // enable new factory
+270                   cs.set_factory(verdi_factory);
+271        `endif
+272               end
+                  MISSING_ELSE
+                  ==>
+273             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- -4- -5- -6- -7- -8- -9- Status      
+1   1   -   -   -   -   -   -   -   Not Covered 
+1   0   -   -   -   -   -   -   -   Not Covered 
+1   -   1   1   -   -   -   -   -   Not Covered 
+1   -   1   0   1   -   -   -   -   Not Covered 
+1   -   1   0   0   -   -   -   -   Not Covered 
+1   -   0   -   -   -   -   -   -   Not Covered 
+1   -   -   -   -   1   1   -   -   Not Covered 
+1   -   -   -   -   1   0   1   -   Not Covered 
+1   -   -   -   -   1   0   0   -   Not Covered 
+1   -   -   -   -   0   -   -   -   Not Covered 
+1   -   -   -   -   -   -   -   1   Not Covered 
+1   -   -   -   -   -   -   -   0   Not Covered 
+0   -   -   -   -   -   -   -   -   Covered     
+
+
+277             if ((clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+                -1-  
+278                 ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&(env_str=="verdi"))
+279                 ||verdi_clp.is_verdi_trace_tlm()
+280                 ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&verdi_clp.is_minus_gui_verdi())
+281                 ||(clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&&is_sanity_exist))
+282             begin
+283        `else
+284             if ((clp.get_arg_matches("+UVM_TR_RECORD", tr_args)&& (!clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)))
+285                 ||verdi_clp.is_verdi_trace_tlm())
+286             begin
+287        `endif
+288                 verdi_db = new();
+289                 cs.set_default_tr_database(verdi_db);
+290                 if (clp.get_arg_matches("+UVM_DISABLE_AUTO_COMPONENT", tr_args)) begin
+                    -2-  
+291                     `uvm_info("VERDI_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM)
+                        -3-                                                                                                                                                                                           
+                        ==>
+                        MISSING_ELSE
+                        ==>
+292                 end
+293                 else begin
+294                     `uvm_info("VERDI_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM)
+                        -4-                                                                                                                                                                                                                                     
+                        ==>
+                        MISSING_ELSE
+                        ==>
+295                     uvm_config_db#(uvm_bitstream_t)::set(uvm_root::get(), "*", "recording_detail", UVM_FULL);
+296                 end
+297             end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   1   1   -   Not Covered 
+1   1   0   -   Not Covered 
+1   0   -   1   Not Covered 
+1   0   -   0   Not Covered 
+0   -   -   -   Covered     
+
+
+298             if (p != null)
+                -1-  
+299                 p.set_randstate(rand_state);
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Covered     
+0   Not Covered 
+
+
+50             if (!plusargs_tested) begin
+               -1-  
+51                 if (verdi_clp.is_verdi_trace_tlm()) begin
+                   -2-  
+52                     enable_port_recording = 1;
+53                     if (verdi_clp.is_verdi_trace_imp())
+                       -3-  
+54                         enable_imp_port_recording = 1 ;
+                           ==>
+                           MISSING_ELSE
+                           ==>
+55                 end
+                   MISSING_ELSE
+                   ==>
+56                 if (clp.get_arg_matches("+verdi_recorder_debug",trace_args))
+                   -4-  
+57                     enable_verdi_debug = 1;
+                       ==>
+                       MISSING_ELSE
+                       ==>
+58                 plusargs_tested = 1;
+59             end
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   1   1   -   Not Covered 
+1   1   0   -   Not Covered 
+1   0   -   -   Not Covered 
+1   -   -   1   Not Covered 
+1   -   -   0   Not Covered 
+0   -   -   -   Not Covered 
+
+
+67             if (!plusargs_tested) begin
+               -1-  
+68                 if (verdi_clp.is_verdi_trace_tlm2()) begin
+                   -2-  
+69                     enable_tlm2_port_recording = 1;
+70                     if (verdi_clp.is_verdi_trace_imp())
+                       -3-  
+71                         enable_imp_port_recording = 1 ;
+                           ==>
+                           MISSING_ELSE
+                           ==>
+72                 end
+                   MISSING_ELSE
+                   ==>
+73                 if (clp.get_arg_matches("+verdi_recorder_debug",trace_args))
+                   -4-  
+74                     enable_verdi_debug = 1;
+                       ==>
+                       MISSING_ELSE
+                       ==>
+75                 plusargs_tested = 1;
+76             end
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   1   1   -   Not Covered 
+1   1   0   -   Not Covered 
+1   0   -   -   Not Covered 
+1   -   -   1   Not Covered 
+1   -   -   0   Not Covered 
+0   -   -   -   Not Covered 
+
+
+49               if(is_error_printed) 
+                 -1-  
+50                  return "";
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+131              if(is_error_printed) 
+                 -1-  
+132                 return;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+140              if(is_error_printed) 
+                 -1-  
+141                 return "";
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+149              if(is_error_printed) 
+                 -1-  
+150                 return 0;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+21            if(g_visited_regname.exists(parent_handle) &&
+              -1-  
+22               g_visited_regname[parent_handle].exists(new_reg_name))
+23               return;
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+36            if(g_visited_regname.exists(parent_handle) &&
+              -1-  
+37               g_visited_regname[parent_handle].exists(_reg_name_wo_range)) begin
+38         
+39               if(g_refclass_id.exists(class_name) &&
+                 -2-  
+40                  g_refclass_id[class_name].exists(_reg_name_wo_range))
+41                  g_refclass_id[class_name].delete(_reg_name_wo_range);
+                    ==>
+                    MISSING_ELSE
+                    ==>
+42         
+43               return 0;
+44            end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Not Covered 
+
+
+47            if(g_refclass_id.exists(class_name) && g_refclass_id[class_name].exists(_reg_name_wo_range)) begin
+              -1-  
+48               return g_refclass_id[class_name][_reg_name_wo_range];
+                 ==>
+49            end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+100           if(_parent_blk == null)
+              -1-  
+101              return _blk.has_hdl_path();
+                 ==>
+102           else
+103              return has_blk_hdl_path(_parent_blk) & _blk.has_hdl_path();
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+114           if (!streamArrByName.exists(comp_stream)) begin
+              -1-  
+115        // 9001353389
+116        `ifdef VERDI_REPLACE_DPI_WITH_PLI
+117               des_str = "+description+type=register";
+118        `else
+119               des_str = "type=register";
+                  ==>
+120        `endif
+121               streamId = pli_inst.create_stream_begin(comp_stream,des_str);
+122               streamArrByName[comp_stream] = streamId;
+123               pli_inst.create_stream_end(streamId);
+124           end else begin
+125               streamId = streamArrByName[comp_stream];
+                  ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+130           if (handle==0) begin
+              -1-  
+131               $display("Failed to create transaction!\n");
+                  ==>
+132               return 0;
+133           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+361           if(refId!=0) begin
+              -1-  
+362              _decl= 1;
+                 ==>
+363           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+365           if((_parent_reg!=null) && refId==0) begin
+              -1-  
+366              if (!verdi_clp.is_verdi_trace_no_decl())
+                 -2-  
+367                  _decl = record_reg_decl_name(_handle, "_parent_reg", "_field", _field.get_name());
+                     ==>
+                     MISSING_ELSE
+                     ==>
+368           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Not Covered 
+
+
+370           if(_parent_reg)
+              -1-  
+371              pli_reghier_set_label(_handle, $sformatf("FIELD_%0d_%0d", _field.get_inst_id(), _parent_reg.get_inst_id()));
+                 ==>
+372           else
+373              pli_reghier_set_label(_handle, $sformatf("FIELD_%0d_", _field.get_inst_id()));
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+378           if(_field_class_name.len()>0 && 
+              -1-  
+379              g_fieldclass_bit_lsb.exists(_field_class_name) &&
+380              g_fieldclass_bit_lsb[_field_class_name].exists(_field.get_n_bits()) &&
+381              g_fieldclass_bit_lsb[_field_class_name][_field.get_n_bits()].exists(_field.get_lsb_pos())) begin
+382        
+383              _classRefId = g_fieldclass_bit_lsb[_field_class_name][_field.get_n_bits()][_field.get_lsb_pos()];
+                 ==>
+384        
+385           end else begin
+386              g_fieldclass_bit_lsb[_field_class_name][_field.get_n_bits()][_field.get_lsb_pos()] = _field.get_inst_id();
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+389           if(refId!=0 && refId!=_classRefId) 
+              -1-  
+390              pli_reghier_add_attribute_int(_handle, "reference_declaration_inst_id", refId);
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+391           if(_classRefId!=0 && _classRefId!=refId)
+              -1-  
+392              pli_reghier_add_attribute_int(_handle, "reference_class_inst_id", _classRefId);
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+393           if(refId!=0 && refId==_classRefId)
+              -1-  
+394              pli_reghier_add_attribute_int(_handle, "reference_class_declaration_inst_id", _classRefId);
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+397           if(_classRefId==0) begin
+              -1-  
+398              pli_reghier_add_attribute_int(_handle, "num_bits", _field.get_n_bits());
+                 ==>
+399              pli_reghier_add_attribute_int(_handle, "lsb_pos", _field.get_lsb_pos());
+400           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+404           if(_decl==0 && _parent_reg!=null) begin
+              -1-  
+405              _parent_blk = _parent_reg.get_parent();
+406              if (!verdi_clp.is_verdi_trace_no_decl())
+                 -2-  
+407                 _decl = record_reg_decl_name(_handle, "_parent_blk", "_field", _field.get_name());
+                    ==>
+                    MISSING_ELSE
+                    ==>
+408           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Not Covered 
+
+
+410           if(_classRefId==0)
+              -1-  
+411              retrieve_reg_def_class("_field", _handle);
+                 ==>
+412        `ifdef VCS
+413           else if(_objid!=0)
+                   -2-  
+414              pli_reghier_add_attribute_string(_handle, "snps_object_id", $sformatf("\\%s @%0d", _field_class_name, _objid));
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- -2- Status      
+1   -   Not Covered 
+0   1   Not Covered 
+0   0   Not Covered 
+
+
+437           if(g_visited_regfile.exists(_regfile)) begin
+              -1-  
+438              return g_visited_regfile[_regfile];
+                 ==>
+439           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+446           if(_parent_regfile!=null && g_regfile_handle_class_name.exists(_parent_regfile)) begin
+              -1-  
+447              _regfile_class_name = g_regfile_handle_class_name[_parent_regfile];
+                 ==>
+448           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+450           if(_parent_regfile!=null && _regfile_class_name.len()==0) begin
+              -1-  
+451              _regfile_class_name = retrieve_def_class("_parent_regfile", _objid);
+452              if(_regfile_class_name.len() > 0)
+                 -2-  
+453                 g_regfile_handle_class_name[_parent_regfile] = _regfile_class_name;
+                    ==>
+                    MISSING_ELSE
+                    ==>
+454           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Not Covered 
+
+
+456           if(_regfile_class_name.len() > 0)
+              -1-  
+457              _refId = find_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _regfile.get_name());
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+460           if(_refId==0) begin
+              -1-  
+461              _blk_class_name = retrieve_def_class("_top_blk", _objid);
+                 ==>
+462              _refId = find_refclass_id(uvm_object'(_top_blk), _blk_class_name, _regfile.get_name());
+463           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+465           if(_parent_regfile) begin
+              -1-  
+466        
+467              _full_name = record_reghier_regfile(_parent_regfile);
+468              _full_name = {_full_name, ".", _regfile.get_name()};
+469        
+470              g_visited_regfile[_regfile] = _full_name;
+471              _handle = pli_reghier_begin_event(_full_name);
+472        
+473              if (!verdi_clp.is_verdi_trace_no_decl() && _refId==0) begin
+                 -2-  
+474                  _decl = record_reg_decl_name(_handle, "_parent_regfile", "_regfile", _regfile.get_name());
+475                  if(_decl) 
+                     -3-  
+476                     insert_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _regfile.get_name(), _regfile.get_inst_id());
+                        ==>
+                        MISSING_ELSE
+                        ==>
+477                  
+478                  if(_decl==0 && _top_blk!=null) begin
+                     -4-  
+479                     _decl = record_reg_decl_name(_handle, "_top_blk", "_regfile", _regfile.get_name());
+480                     if(_decl)
+                        -5-  
+481                        insert_refclass_id(uvm_object'(_top_blk), _blk_class_name, _regfile.get_name(), _regfile.get_inst_id());
+                           ==>
+                           MISSING_ELSE
+                           ==>
+482                  end
+                     MISSING_ELSE
+                     ==>
+483        
+484              end
+                 MISSING_ELSE
+                 ==>
+485           end else begin
+486              _full_name = _regfile.get_full_name();
+487              g_visited_regfile[_regfile] = _full_name;
+488              _handle = pli_reghier_begin_event(_full_name);
+489        
+490              if(_top_blk) begin
+                 -6-  
+491                 if (!verdi_clp.is_verdi_trace_no_decl() && _refId==0) begin
+                    -7-  
+492                     _decl = record_reg_decl_name(_handle, "_top_blk", "_regfile", _regfile.get_name());
+493                     if(_decl)
+                        -8-  
+494                        insert_refclass_id(uvm_object'(_top_blk), _blk_class_name, _regfile.get_name(), _regfile.get_inst_id());
+                           ==>
+                           MISSING_ELSE
+                           ==>
+495                 end
+                    MISSING_ELSE
+                    ==>
+496              end
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- -2- -3- -4- -5- -6- -7- -8- Status      
+1   1   1   -   -   -   -   -   Not Covered 
+1   1   0   -   -   -   -   -   Not Covered 
+1   1   -   1   1   -   -   -   Not Covered 
+1   1   -   1   0   -   -   -   Not Covered 
+1   1   -   0   -   -   -   -   Not Covered 
+1   0   -   -   -   -   -   -   Not Covered 
+0   -   -   -   -   1   1   1   Not Covered 
+0   -   -   -   -   1   1   0   Not Covered 
+0   -   -   -   -   1   0   -   Not Covered 
+0   -   -   -   -   0   -   -   Not Covered 
+
+
+499           if(_parent_regfile) begin
+              -1-  
+500              pli_reghier_set_label(_handle, $sformatf("REGFILE_%0d_%0d", _regfile.get_inst_id(), _parent_regfile.get_inst_id()));
+                 ==>
+501           end else if(_top_blk) begin
+                       -2-  
+502              pli_reghier_set_label(_handle, $sformatf("REGFILE_%0d_%0d", _regfile.get_inst_id(), _top_blk.get_inst_id()));
+                 ==>
+503           end else begin
+504              pli_reghier_set_label(_handle, $sformatf("REGFILE_%0d_", _regfile.get_inst_id()));
+                 ==>
+
+Branches:
+
+-1- -2- Status      
+1   -   Not Covered 
+0   1   Not Covered 
+0   0   Not Covered 
+
+
+510           if(_refId!=0) begin
+              -1-  
+511              pli_reghier_add_attribute_int(_handle, "reference_class_declaration_inst_id", _refId);
+                 ==>
+512              retrieve_reg_def_class("_regfile", _handle, 1);
+513           end else begin
+514        
+515              _cur_regfile = _regfile;
+516              _cur_regfile_class_name = retrieve_def_class("_cur_regfile", _objid); 
+517        
+518              if(_cur_regfile_class_name.len()>0 && g_regfile_class.exists(_cur_regfile_class_name)) begin
+                 -2-  
+519        
+520                 pli_reghier_add_attribute_int(_handle, "reference_class_inst_id", g_regfile_class[_cur_regfile_class_name]);
+                    ==>
+521                 pli_reghier_add_attribute_string(_handle, "snps_object_id", $sformatf("\\%s @%0d", _cur_regfile_class_name, _objid));
+522        
+523              end else begin
+524        
+525                 g_regfile_class[_cur_regfile_class_name] = _regfile.get_inst_id();
+                    ==>
+
+Branches:
+
+-1- -2- Status      
+1   -   Not Covered 
+0   1   Not Covered 
+0   0   Not Covered 
+
+
+531           if (_regfile.has_hdl_path())
+              -1-  
+532               _regfile.get_hdl_path(_hdl_paths);
+                  ==>
+                  MISSING_ELSE
+                  ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+536              if(_hdl.len()>0) begin
+                 -1-  
+537                 $sformat(_hdl_attr, "hdl_path_%0d", _num_hdl++);
+                    ==>
+538                 pli_reghier_add_attribute_string(_handle, _hdl_attr, _hdl);
+539              end
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+577           if(_parent_regfile!=null && g_regfile_handle_class_name.exists(_parent_regfile)) begin
+              -1-  
+578              _regfile_class_name = g_regfile_handle_class_name[_parent_regfile];
+                 ==>
+579           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+581           if(_parent_regfile!=null && _regfile_class_name.len()==0) begin
+              -1-  
+582              _regfile_class_name = retrieve_def_class("_parent_regfile", _objid);
+                 ==>
+583              g_regfile_handle_class_name[_parent_regfile] = _regfile_class_name;
+584           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+586           if(_regfile_class_name.len() > 0) 
+              -1-  
+587              _refId = find_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _reg.get_name());
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+589           if(_refId==0 && (_parent_blk!=null)) begin
+              -1-  
+590              if(g_regblk_handle_class_name.exists(_parent_blk)) begin
+                 -2-  
+591                 _blk_class_name = g_regblk_handle_class_name[_parent_blk];
+                    ==>
+592              end else begin
+593                 _blk_class_name = retrieve_def_class("_parent_blk", _objid);
+                    ==>
+594                 g_regblk_handle_class_name[_parent_blk] = _blk_class_name;
+595              end
+596              _refId = find_refclass_id(uvm_object'(_parent_blk), _blk_class_name, _reg.get_name());
+597           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Not Covered 
+
+
+599           if(_parent_regfile) begin
+              -1-  
+600        
+601              _stream_name = record_reghier_regfile(_parent_regfile);
+602              _handle = pli_reghier_begin_event(_stream_name);
+603        
+604              if (!verdi_clp.is_verdi_trace_no_decl() && _refId==0) begin
+                 -2-  
+605                  _decl = record_reg_decl_name(_handle, "_parent_regfile", "_reg", _reg.get_name());
+606                  if(_decl)
+                     -3-  
+607                     insert_refclass_id(uvm_object'(_parent_regfile), _regfile_class_name, _reg.get_name(), _inst_id);
+                        ==>
+                        MISSING_ELSE
+                        ==>
+608              end 
+                 MISSING_ELSE
+                 ==>
+609        
+610           end else begin
+611              _stream_name = _parent_blk.get_full_name();
+                 ==>
+
+Branches:
+
+-1- -2- -3- Status      
+1   1   1   Not Covered 
+1   1   0   Not Covered 
+1   0   -   Not Covered 
+0   -   -   Not Covered 
+
+
+616           if(_parent_blk!=null && _decl==0 && _refId==0) begin
+              -1-  
+617              if (!verdi_clp.is_verdi_trace_no_decl()) begin
+                 -2-  
+618                  _decl = record_reg_decl_name(_handle, "_parent_blk", "_reg", _reg.get_name());
+619                  if(_decl)
+                     -3-  
+620                     insert_refclass_id(uvm_object'(_parent_blk), _blk_class_name, _reg.get_name(), _inst_id);
+                        ==>
+                        MISSING_ELSE
+                        ==>
+621              end
+                 MISSING_ELSE
+                 ==>
+622           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- -3- Status      
+1   1   1   Not Covered 
+1   1   0   Not Covered 
+1   0   -   Not Covered 
+0   -   -   Not Covered 
+
+
+628           if(_reg_class_name.len()>0 && g_regclass_bits.exists(_reg_class_name) && g_regclass_bits[_reg_class_name].exists(_reg.get_n_bits())) begin
+              -1-  
+629              _classRefId = g_regclass_bits[_reg_class_name][_reg.get_n_bits()];
+                 ==>
+630           end else begin
+631              g_regclass_bits[_reg_class_name][_reg.get_n_bits()] = _inst_id;
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+634           if(_refId!=0 && _classRefId!=_refId)
+              -1-  
+635              pli_reghier_add_attribute_int(_handle, "reference_declaration_inst_id", _refId);
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+636           if(_classRefId!=0 && _classRefId!=_refId)
+              -1-  
+637              pli_reghier_add_attribute_int(_handle, "reference_class_inst_id", _classRefId);
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+638           if(_refId!=0 && _classRefId==_refId)
+              -1-  
+639              pli_reghier_add_attribute_int(_handle, "reference_class_declaration_inst_id", _classRefId);
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+643           if(_parent_regfile!=null && _default_map!=null) begin
+              -1-  
+644              $sformat(_label_name, "REG_%0d_%0d_%0d", _inst_id, _parent_regfile.get_inst_id(), _default_map.get_inst_id());
+                 ==>
+645           end else if(_parent_blk) begin
+                       -2-  
+646              if (_default_map)
+                 -3-  
+647                  $sformat(_label_name, "REG_%0d_%0d_%0d", _inst_id, _parent_blk.get_inst_id(), _default_map.get_inst_id());
+                     ==>
+648              else
+649                  $sformat(_label_name, "REG_%0d_%0d", _inst_id, _parent_blk.get_inst_id());
+                     ==>
+650           end else begin
+651              if (_default_map)
+                 -4-  
+652                  $sformat(_label_name, "REG_%0d__%0d", _inst_id, _default_map.get_inst_id());
+                     ==>
+653              else
+654                  $sformat(_label_name, "REG_%0d", _inst_id);
+                     ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   -   -   -   Not Covered 
+0   1   1   -   Not Covered 
+0   1   0   -   Not Covered 
+0   0   -   1   Not Covered 
+0   0   -   0   Not Covered 
+
+
+659           if(_classRefId==0)
+              -1-  
+660              pli_reghier_add_attribute_int(_handle, "num_bits", _reg.get_n_bits());
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+666           if(_classRefId==0)
+              -1-  
+667              retrieve_reg_def_class("_reg", _handle);
+                 ==>
+668        `ifdef VCS
+669           else if(_objid!=0)
+                   -2-  
+670              pli_reghier_add_attribute_string(_handle, "snps_object_id", $sformatf("\\%s @%0d", _reg_class_name, _objid));
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- -2- Status      
+1   -   Not Covered 
+0   1   Not Covered 
+0   0   Not Covered 
+
+
+673           if (_reg.has_hdl_path())
+              -1-  
+674               _reg.get_hdl_path(_hdl_paths);
+                  ==>
+                  MISSING_ELSE
+                  ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+701              if(_refId==0)
+                 -1-  
+702                 insert_refclass_id(uvm_object'(_reg), _reg_class_name, _field.get_name(), _field.get_inst_id());
+                    ==>
+                    MISSING_ELSE
+                    ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+732           if (!verdi_clp.is_verdi_trace_no_decl())
+              -1-  
+733               _decl = record_reg_decl_name(_handle, "_parent_blk", "_mem", _mem.get_name());
+                  ==>
+                  MISSING_ELSE
+                  ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+737           if(_parent_blk!=null && _default_map!=null) begin
+              -1-  
+738              pli_reghier_set_label(_handle, $sformatf("MEM_%0d_%0d_%0d", _mem.get_inst_id(), _parent_blk.get_inst_id(), _default_map.get_inst_id()));
+                 ==>
+739           end else if(_default_map) begin
+                       -2-  
+740              pli_reghier_set_label(_handle, $sformatf("MEM_%0d__%0d", _mem.get_inst_id(), _default_map.get_inst_id()));
+                 ==>
+741           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   -   Not Covered 
+0   1   Not Covered 
+0   0   Not Covered 
+
+
+750           if (_mem.has_hdl_path()) 
+              -1-  
+751               _mem.get_hdl_path(_hdl_paths);
+                  ==>
+                  MISSING_ELSE
+                  ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+796           if(_parent_blk!=null && _default_map!=null) begin
+              -1-  
+797              pli_reghier_set_label(_handle, $sformatf("BLOCK_%0d_%0d_%0d", _blk.get_inst_id(), _parent_blk.get_inst_id(), _default_map.get_inst_id()));
+                 ==>
+798           end else if(_default_map) begin
+                       -2-  
+799              pli_reghier_set_label(_handle, $sformatf("BLOCK_%0d__%0d", _blk.get_inst_id(), _default_map.get_inst_id()));
+                 ==>
+800           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   -   Not Covered 
+0   1   Not Covered 
+0   0   Not Covered 
+
+
+805           if(_parent_blk) begin
+              -1-  
+806        
+807              if (!verdi_clp.is_verdi_trace_no_decl())
+                 -2-  
+808                  _decl = record_reg_decl_name(_handle, "_parent_blk", "_blk", _blk.get_name());
+                     ==>
+                     MISSING_ELSE
+                     ==>
+809        
+810           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Not Covered 
+
+
+816           if (_blk.is_hdl_path_root() || has_blk_hdl_path(_blk))
+              -1-  
+817               _blk.get_full_hdl_path(_hdl_paths);
+                  ==>
+                  MISSING_ELSE
+                  ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+820              if(_hdl.len()>0) begin 
+                 -1-  
+821                 $sformat(_hdl_attr, "hdl_path_%0d", _num_hdl++);
+                    ==>
+822                 pli_reghier_add_attribute_string(_handle, _hdl_attr, _hdl);
+823              end
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+831           if(max_reg_dump_limit_check==0) begin
+              -1-  
+832              uvm_cmdline_processor clp;
+833              string val_str;
+834        
+835              val_str = "";
+836              max_reg_dump_limit_check = 1;
+837              clp = uvm_cmdline_processor::get_inst();
+838              if (clp.get_arg_value("+UVM_REG_DUMP_LIMIT=", val_str))
+                 -2-  
+839                  max_reg_dump_limit = val_str.atoi();
+                     ==>
+                     MISSING_ELSE
+                     ==>
+840        
+841           end
+              MISSING_ELSE
+              ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Not Covered 
+
+
+843           if(verdi_clp.is_verdi_trace_ral() && (dumped_reg_num < max_reg_dump_limit||max_reg_dump_limit==0)) 
+              -1-  
+844              _blk.get_registers(_regs, UVM_NO_HIER);
+                 ==>
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+852              if(verdi_clp.is_verdi_trace_ral() && (dumped_reg_num < max_reg_dump_limit||max_reg_dump_limit==0)) begin
+                 -1-  
+853                 record_reghier_reg(_reg);
+                    ==>
+854                 dumped_reg_num++;
+855              end else if(is_limit_message_recorded==0) begin
+                          -2-  
+856                 _handle = pli_reghier_begin_event("max_reg_recorded");
+                    ==>
+857                 is_limit_message_recorded = 1;
+858                pli_reghier_set_label(_handle, $sformatf("MAX_%0d_REG_RECORDED", max_reg_dump_limit));
+859                pli_reghier_end_event(_handle);
+860                 
+861              end
+                 MISSING_ELSE
+                 ==>
+
+Branches:
+
+-1- -2- Status      
+1   -   Not Covered 
+0   1   Not Covered 
+0   0   Not Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_custom_install_verdi_recording
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+  3.10   4.91   3.03   0.00 --       4.48 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+  3.10   4.91   3.03   0.00 --       4.48 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                               
+  3.10   4.91   3.03   0.00 --       4.48 --     uvm_custom_install_verdi_recording 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : uvm_custom_install_recording
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 28.94  31.82  25.00 --     --      30.00 --     
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                         
+ 28.94  31.82  25.00 --     --      30.00 --     uvm_custom_install_recording 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : uvm_custom_install_recording
+
+             Line No.   Total   Covered  Percent
+TOTAL                       22        7    31.82
+ROUTINE            41        1        0     0.00
+INITIAL            56       21        7    33.33
+
+40                      
+41         0/1     ==>   import "DPI-C" function string getenv(input string env_name);
+42                      
+43                       `include "uvm_vcs_recorder.svh"
+44                       `include "uvm_vcs_record_interface.sv"
+45                      `endif
+46                      
+47                         uvm_cmdline_processor clp;
+48                         string tr_args[$];
+49                         uvm_coreservice_t cs;
+50                         uvm_vcs_tr_database vcs_db;
+51                         string env_str,vc_env_str="",sanity_file_name="";
+52                         int file_handle=0, is_sanity_exist=0;
+53                           
+54                         initial begin
+55                      
+56         1/1               clp = uvm_cmdline_processor::get_inst();
+57         1/1               cs = uvm_coreservice_t::get();
+58         1/1               env_str = getenv("SNPS_SIM_DEFAULT_GUI");
+59         1/1               vc_env_str = getenv("VC_HOME");
+60         1/1               if (vc_env_str!="")begin
+61         0/1     ==>           sanity_file_name = {vc_env_str,"/etc/.sanity"};
+62         0/1     ==>           file_handle = $fopen(sanity_file_name,"r");
+63         0/1     ==>           if (file_handle!=0) begin
+64         0/1     ==>               is_sanity_exist = 1;
+65         0/1     ==>               $fclose(file_handle);
+66                               end
+                   ==>  MISSING_ELSE
+67                           end
+                        MISSING_ELSE
+68                      
+69                           // Register the vcs_smartlog_catcher to dump messages into VPD
+70         1/1               if (clp.get_arg_matches("+UVM_LOG_RECORD", tr_args) && (clp.get_arg_matches("+UVM_VPD_RECORD", tr_args) 
+71                                                                                  && (env_str != "verdi") && !is_sanity_exist)) begin
+72                             static vcs_smartlog_catcher _vcs_catcher = new();
+73         0/1     ==>         uvm_report_cb::add(null,_vcs_catcher);
+74                           end
+                        MISSING_ELSE
+75                      
+76                           // Register the uvm_vcs_recorder to record transactions into VPD
+77         1/1               if (clp.get_arg_matches("+UVM_TR_RECORD", tr_args) && (clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)
+78                                                                                  && (env_str != "verdi")&& !is_sanity_exist)) begin
+79         0/1     ==>        vcs_db = new();
+80         0/1     ==>        cs.set_default_tr_database(vcs_db);
+81         0/1     ==>        if (clp.get_arg_matches("+UVM_DISABLE_AUTO_COMPONENT", tr_args)) begin
+82         0/2     ==>  	 `uvm_info("VCS_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM)
+uvm_info("VCS_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM):
+82.1                    `ifdef ZEMI4UVM 
+82.2                          (* zemi4_uvm_attribute=1 *) 
+82.3                       `endif 
+82.4                       begin 
+82.5       0/1     ==>       if (uvm_report_enabled(UVM_MEDIUM,UVM_INFO,"VCS_TR_AUTO")) 
+82.6       0/1     ==>         uvm_report_info ("VCS_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM, "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv", 82, "", 1); 
+82.7                       end
+                   ==>  MISSING_ELSE
+83                            end
+84                            else begin
+85         0/2     ==>  	 `uvm_info("VCS_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM)
+uvm_info("VCS_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM):
+85.1                    `ifdef ZEMI4UVM 
+85.2                          (* zemi4_uvm_attribute=1 *) 
+85.3                       `endif 
+85.4                       begin 
+85.5       0/1     ==>       if (uvm_report_enabled(UVM_MEDIUM,UVM_INFO,"VCS_TR_AUTO")) 
+85.6       0/1     ==>         uvm_report_info ("VCS_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM, "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv", 85, "", 1); 
+85.7                       end
+                   ==>  MISSING_ELSE
+86         0/1     ==>  	  uvm_config_db#(uvm_bitstream_t)::set(uvm_root::get(), "*", "recording_detail", UVM_FULL);
+87                            end
+88                           end
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : uvm_custom_install_recording
+
+               Total   Covered  Percent
+Conditions          4        1    25.00
+Logical             4        1    25.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       60
+ EXPRESSION (vc_env_str != "\000")
+            -----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       63
+ EXPRESSION (file_handle != 0)
+            ---------1--------
+
+-1- Status
+ 0  Not Covered
+ 1  Not Covered
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : uvm_custom_install_recording
+         Line No. Total Covered Percent 
+Branches          10    3       30.00   
+IF       60       3     1       33.33   
+IF       70       2     1       50.00   
+IF       77       5     1       20.00   
+
+
+60              if (vc_env_str!="")begin
+                -1-  
+61                  sanity_file_name = {vc_env_str,"/etc/.sanity"};
+62                  file_handle = $fopen(sanity_file_name,"r");
+63                  if (file_handle!=0) begin
+                    -2-  
+64                      is_sanity_exist = 1;
+                        ==>
+65                      $fclose(file_handle);
+66                  end
+                    MISSING_ELSE
+                    ==>
+67              end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Not Covered 
+0   -   Covered     
+
+
+70              if (clp.get_arg_matches("+UVM_LOG_RECORD", tr_args) && (clp.get_arg_matches("+UVM_VPD_RECORD", tr_args) 
+                -1-  
+71                                                                     && (env_str != "verdi") && !is_sanity_exist)) begin
+72                static vcs_smartlog_catcher _vcs_catcher = new();
+73                uvm_report_cb::add(null,_vcs_catcher);
+                  ==>
+74              end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Covered     
+
+
+77              if (clp.get_arg_matches("+UVM_TR_RECORD", tr_args) && (clp.get_arg_matches("+UVM_VPD_RECORD", tr_args)
+                -1-  
+78                                                                     && (env_str != "verdi")&& !is_sanity_exist)) begin
+79               vcs_db = new();
+80               cs.set_default_tr_database(vcs_db);
+81               if (clp.get_arg_matches("+UVM_DISABLE_AUTO_COMPONENT", tr_args)) begin
+                 -2-  
+82         	 `uvm_info("VCS_TR_AUTO", "+UVM_DISABLE_AUTO_COMPONENT enabled but transaction recording enabled, usage model requires user to explicitly set recording_detail on components", UVM_MEDIUM)
+           	 -3-                                                                                                                                                                                         
+           	 ==>
+           	 MISSING_ELSE
+           	 ==>
+83               end
+84               else begin
+85         	 `uvm_info("VCS_TR_AUTO", "+UVM_TR_RECORD implicitly enables recording_details to UVM_FULL for all components. For explicit control use +UVM_DISABLE_AUTO_COMPONENT and set recording_detail on components accordingly", UVM_MEDIUM)
+           	 -4-                                                                                                                                                                                                                                   
+           	 ==>
+           	 MISSING_ELSE
+           	 ==>
+86         	  uvm_config_db#(uvm_bitstream_t)::set(uvm_root::get(), "*", "recording_detail", UVM_FULL);
+87               end
+88              end
+                MISSING_ELSE
+                ==>
+
+Branches:
+
+-1- -2- -3- -4- Status      
+1   1   1   -   Not Covered 
+1   1   0   -   Not Covered 
+1   0   -   1   Not Covered 
+1   0   -   0   Not Covered 
+0   -   -   -   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : uvm_custom_install_recording
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 28.94  31.82  25.00 --     --      30.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 28.94  31.82  25.00 --     --      30.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                         
+ 28.94  31.82  25.00 --     --      30.00 --     uvm_custom_install_recording 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 57.58  72.73 --     100.00 --       0.00 --     
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 57.58  72.73 --     100.00 --       0.00 --     top  
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : top
+
+             Line No.   Total   Covered  Percent
+TOTAL                       11        8    72.73
+INITIAL            42        1        1   100.00
+ALWAYS             43        2        2   100.00
+INITIAL            80        1        1   100.00
+INITIAL            99        2        2   100.00
+INITIAL           105        4        1    25.00
+INITIAL           118        1        1   100.00
+
+41                          reg clk;
+42         1/1              initial clk = 1'b0;
+43         2/2              always #5 clk = ~clk;  // 10ns = 100MHz
+44                      
+45                          // ── INTERFACE ────────────────────────────────────────────
+46                          pc_if pif(.clk(clk));
+47                      
+48                          // ── DUT ──────────────────────────────────────────────────
+49                          pc dut (
+50                              .clk        (pif.clk),
+51                              .rst        (pif.rst),
+52                              .pc_freeze  (pif.pc_freeze),
+53                              .buffer_full(pif.buffer_full),
+54                              .mret_pc    (pif.mret_pc),
+55                              .trap_pc    (pif.trap_pc),
+56                              .pc_target  (pif.pc_target),
+57                              .jalr_pc    (pif.jalr_pc),
+58                              .pc_src     (pif.pc_src),
+59                              .pc_current (pif.pc_current),
+60                              .pc_next    (pif.pc_next)
+61                          );
+62                      
+63                          // ── BIND SVA ─────────────────────────────────────────────
+64                          bind pc pc_assertions u_pc_assert (
+65                              .clk        (clk),
+66                              .rst        (rst),
+67                              .pc_freeze  (pc_freeze),
+68                              .buffer_full(buffer_full),
+69                              .mret_pc    (mret_pc),
+70                              .trap_pc    (trap_pc),
+71                              .pc_target  (pc_target),
+72                              .jalr_pc    (jalr_pc),
+73                              .pc_src     (pc_src),
+74                              .pc_current (pc_current),
+75                              .pc_next    (pc_next)
+76                          );
+77                      
+78                          // ── CONFIG_DB: VIRTUAL INTERFACE ─────────────────────────
+79                          initial begin
+80         1/1                  uvm_config_db #(virtual pc_if)::set(
+81                                  null,
+82                                  "uvm_test_top.*",
+83                                  "vif",
+84                                  pif
+85                              );
+86                          end
+87                      
+88                          // ── GTKWave WAVEFORM DUMP ─────────────────────────────────
+89                          // After simulation: gtkwave dump.vcd
+90                          // Steps:
+91                          //  1. In GTKWave: File -> Open New Tab -> dump.vcd
+92                          //  2. Expand hierarchy: top -> dut (pc block)
+93                          //  3. Select signals: clk rst pc_freeze buffer_full
+94                          //                     pc_src pc_current pc_next
+95                          //                     pc_target jalr_pc mret_pc trap_pc
+96                          //  4. Click Append
+97                          //  5. Ctrl+Shift+F to zoom-fit
+98                          initial begin
+99         1/1                  $dumpfile("dump.vcd");
+100        1/1                  $dumpvars(0, top);
+101                         end
+102                     
+103                         // ── WATCHDOG ─────────────────────────────────────────────
+104                         initial begin
+105        1/2     ==>          #(500000 * 10);
+106        0/2     ==>          `uvm_fatal("WATCHDOG",
+        `uvm_fatal("WATCHDOG",:
+106.1                   `ifdef ZEMI4UVM 
+106.2                         (* zemi4_uvm_attribute=1 *) 
+106.3                      `endif 
+106.4                      begin 
+106.5      0/1     ==>       if (uvm_report_enabled(UVM_NONE,UVM_FATAL,"WATCHDOG")) 
+106.6      0/1     ==>         uvm_report_fatal ("WATCHDOG", "Simulation timeout — possible infinite loop", UVM_NONE, "top.sv", 106, "", 1); 
+106.7                      end
+                   ==>  MISSING_ELSE
+107                                 "Simulation timeout — possible infinite loop")
+108                         end
+109                     
+110                         // ── START TEST ───────────────────────────────────────────
+111                         // +UVM_TESTNAME=pc_all_tests_test  — all 31 TCs
+112                         // +UVM_TESTNAME=pc_sanity_test     — TC01 only
+113                         // +UVM_TESTNAME=pc_directed_test   — TC02-TC11
+114                         // +UVM_TESTNAME=pc_random_test     — TC12-TC13
+115                         // +UVM_TESTNAME=pc_corner_test     — TC18-TC24
+116                         // +UVM_TESTNAME=pc_stress_test     — TC29-TC31
+117                         initial begin
+118        1/1                  run_test("pc_all_tests_test");
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : top
+                Total Covered Percent 
+Totals          1     1       100.00  
+Total Bits      2     2       100.00  
+Total Bits 0->1 1     1       100.00  
+Total Bits 1->0 1     1       100.00  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      2 2 100.00 
+Signal Bits 0->1 1 1 100.00 
+Signal Bits 1->0 1 1 100.00 
+
+Signal Details
+    Toggle Toggle 1->0 Toggle 0->1 
+clk Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : top
+         Line No. Total Covered Percent 
+Branches          2     0       0.00    
+IF       106      2     0       0.00    
+
+
+106                `uvm_fatal("WATCHDOG",
+                   -1-                      
+                   ==>
+                   MISSING_ELSE
+                   ==>
+
+Branches:
+
+-1- Status      
+1   Not Covered 
+0   Not Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 57.58  72.73 --     100.00 --       0.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 90.43  86.36 100.00  93.96 --      81.82  90.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 57.58  72.73 --     100.00 --       0.00 --     top  
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 96.79 100.00 100.00  93.96 --     100.00  90.00 dut  
+ 93.97 --     --      93.97 --     --     --     pif  
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : pc_adder
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.75 --     --      93.75 --     --     --     
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 93.75 --     --      93.75 --     --     --     top.dut.U4 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : pc_adder
+                Total Covered Percent 
+Totals          2     0       0.00    
+Total Bits      128   120     93.75   
+Total Bits 0->1 64    60      93.75   
+Total Bits 1->0 64    60      93.75   
+
+                              
+Ports          2   0   0.00   
+Port Bits      128 120 93.75  
+Port Bits 0->1 64  60  93.75  
+Port Bits 1->0 64  60  93.75  
+
+Port Details
+                 Toggle Toggle 1->0 Toggle 0->1 Direction 
+pc_current[1:0]  No     No          No          INPUT     
+pc_current[31:2] Yes    Yes         Yes         INPUT     
+pc_next[1:0]     No     No          No          OUTPUT    
+pc_next[31:2]    Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top.dut.U4
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.75 --     --      93.75 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.75 --     --      93.75 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+ 93.75 --     --      93.75 --     --     --     pc_adder 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 93.97 --     --      93.97 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : pc
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.97 --     --      93.97 --     --     --     
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+ 93.97 --     --      93.97 --     --     --     top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : pc
+                Total Covered Percent 
+Totals          13    6       46.15   
+Total Bits      464   436     93.97   
+Total Bits 0->1 232   218     93.97   
+Total Bits 1->0 232   218     93.97   
+
+                              
+Ports          11  5   45.45  
+Port Bits      398 374 93.97  
+Port Bits 0->1 199 187 93.97  
+Port Bits 1->0 199 187 93.97  
+
+                              
+Signals          2  1  50.00  
+Signal Bits      66 62 93.94  
+Signal Bits 0->1 33 31 93.94  
+Signal Bits 1->0 33 31 93.94  
+
+Port Details
+                 Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk              Yes    Yes         Yes         INPUT     
+rst              Yes    Yes         Yes         INPUT     
+pc_freeze        Yes    Yes         Yes         INPUT     
+buffer_full      Yes    Yes         Yes         INPUT     
+mret_pc[1:0]     No     No          No          INPUT     
+mret_pc[31:2]    Yes    Yes         Yes         INPUT     
+trap_pc[1:0]     No     No          No          INPUT     
+trap_pc[31:2]    Yes    Yes         Yes         INPUT     
+pc_target[1:0]   No     No          No          INPUT     
+pc_target[31:2]  Yes    Yes         Yes         INPUT     
+jalr_pc[1:0]     No     No          No          INPUT     
+jalr_pc[31:2]    Yes    Yes         Yes         INPUT     
+pc_src[2:0]      Yes    Yes         Yes         INPUT     
+pc_current[1:0]  No     No          No          OUTPUT    
+pc_current[31:2] Yes    Yes         Yes         OUTPUT    
+pc_next[1:0]     No     No          No          OUTPUT    
+pc_next[31:2]    Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+             Toggle Toggle 1->0 Toggle 0->1 
+pc_in[1:0]   No     No          No          
+pc_in[31:2]  Yes    Yes         Yes         
+newpc_freeze Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top.dut
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.97 --     --      93.97 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 96.79 100.00 100.00  93.96 --     100.00  90.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 93.97 --     --      93.97 --     --     --     pc   
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 57.58  72.73 --     100.00 --       0.00 --     top  
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
+100.00 --     100.00 100.00 --     --     --     U1          
+ 97.95 100.00 --      93.85 --     100.00 --     U2          
+ 98.01 100.00 --      94.03 --     100.00 --     U3          
+ 93.75 --     --      93.75 --     --     --     U4          
+ 94.67 --     100.00  94.00 --     --      90.00 u_pc_assert 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : pc_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.97 --     --      93.97 --     --     --     
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc_if.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+ 93.97 --     --      93.97 --     --     --     top.pif 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : pc_if
+                Total Covered Percent 
+Totals          11    5       45.45   
+Total Bits      398   374     93.97   
+Total Bits 0->1 199   187     93.97   
+Total Bits 1->0 199   187     93.97   
+
+                          
+Ports          1 1 100.00 
+Port Bits      2 2 100.00 
+Port Bits 0->1 1 1 100.00 
+Port Bits 1->0 1 1 100.00 
+
+                                
+Signals          10  4   40.00  
+Signal Bits      396 372 93.94  
+Signal Bits 0->1 198 186 93.94  
+Signal Bits 1->0 198 186 93.94  
+
+Port Details
+    Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk Yes    Yes         Yes         INPUT     
+
+Signal Details
+                 Toggle Toggle 1->0 Toggle 0->1 
+rst              Yes    Yes         Yes         
+pc_freeze        Yes    Yes         Yes         
+buffer_full      Yes    Yes         Yes         
+mret_pc[1:0]     No     No          No          
+mret_pc[31:2]    Yes    Yes         Yes         
+trap_pc[1:0]     No     No          No          
+trap_pc[31:2]    Yes    Yes         Yes         
+pc_target[1:0]   No     No          No          
+pc_target[31:2]  Yes    Yes         Yes         
+jalr_pc[1:0]     No     No          No          
+jalr_pc[31:2]    Yes    Yes         Yes         
+pc_src[2:0]      Yes    Yes         Yes         
+pc_current[1:0]  No     No          No          
+pc_current[31:2] Yes    Yes         Yes         
+pc_next[1:0]     No     No          No          
+pc_next[31:2]    Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top.pif
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.97 --     --      93.97 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 93.97 --     --      93.97 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME  
+ 93.97 --     --      93.97 --     --     --     pc_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 57.58  72.73 --     100.00 --       0.00 --     top  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : pc_assertions
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 94.67 --     100.00  94.00 --     --      90.00 
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc_assertions.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+ 94.67 --     100.00  94.00 --     --      90.00 top.dut.u_pc_assert 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : pc_assertions
+
+               Total   Covered  Percent
+Conditions          3        3   100.00
+Logical             3        3   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       18
+ EXPRESSION (pc_freeze | buffer_full)
+             ----1----   -----2-----
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : pc_assertions
+                Total Covered Percent 
+Totals          12    6       50.00   
+Total Bits      400   376     94.00   
+Total Bits 0->1 200   188     94.00   
+Total Bits 1->0 200   188     94.00   
+
+                              
+Ports          11  5   45.45  
+Port Bits      398 374 93.97  
+Port Bits 0->1 199 187 93.97  
+Port Bits 1->0 199 187 93.97  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      2 2 100.00 
+Signal Bits 0->1 1 1 100.00 
+Signal Bits 1->0 1 1 100.00 
+
+Port Details
+                 Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk              Yes    Yes         Yes         INPUT     
+rst              Yes    Yes         Yes         INPUT     
+pc_freeze        Yes    Yes         Yes         INPUT     
+buffer_full      Yes    Yes         Yes         INPUT     
+mret_pc[1:0]     No     No          No          INPUT     
+mret_pc[31:2]    Yes    Yes         Yes         INPUT     
+trap_pc[1:0]     No     No          No          INPUT     
+trap_pc[31:2]    Yes    Yes         Yes         INPUT     
+pc_target[1:0]   No     No          No          INPUT     
+pc_target[31:2]  Yes    Yes         Yes         INPUT     
+jalr_pc[1:0]     No     No          No          INPUT     
+jalr_pc[31:2]    Yes    Yes         Yes         INPUT     
+pc_src[2:0]      Yes    Yes         Yes         INPUT     
+pc_current[1:0]  No     No          No          INPUT     
+pc_current[31:2] Yes    Yes         Yes         INPUT     
+pc_next[1:0]     No     No          No          INPUT     
+pc_next[31:2]    Yes    Yes         Yes         INPUT     
+
+Signal Details
+             Toggle Toggle 1->0 Toggle 0->1 
+newpc_freeze Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : pc_assertions
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       10    10        100.00  9                 90.00   
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            10    10        100.00  9                 90.00   
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                 Attempts Real Successes Failures Incomplete 
+A01_RESET_PC         920      0              15       0          
+A02_PC_NEXT_ADDER    920      887            0        0          
+A04_NO_XZ_PC_CURRENT 920      899            0        0          
+A05_NO_XZ_PC_NEXT    920      899            0        0          
+A06_SEQ_ADVANCE      920      355            0        0          
+A07_BRANCH_LOAD      920      108            0        1          
+A08_JALR_LOAD        920      103            0        0          
+A09_MRET_LOAD        920      89             0        0          
+A10_TRAP_LOAD        920      86             0        0          
+A11_OR_GATE          920      899            0        0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top.dut.u_pc_assert
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 94.67 --     100.00  94.00 --     --      90.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 94.67 --     100.00  94.00 --     --      90.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+ 94.67 --     100.00  94.00 --     --      90.00 pc_assertions 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 93.97 --     --      93.97 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : pc_mux
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.95 100.00 --      93.85 --     100.00 --     
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 97.95 100.00 --      93.85 --     100.00 --     top.dut.U2 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : pc_mux
+
+             Line No.   Total   Covered  Percent
+TOTAL                        7        7   100.00
+ALWAYS             82        7        7   100.00
+
+81                          always @(*) begin
+82         1/1                  case (pc_src)
+83         1/1                      3'b000: pc_in = pc_next;
+84         1/1                      3'b001: pc_in = pc_target;
+85         1/1                      3'b010: pc_in = jalr_pc;
+86         1/1                      3'b011: pc_in = mret_pc;
+87         1/1                      3'b100: pc_in = trap_pc;
+88         1/1                      default: pc_in = pc_next;
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : pc_mux
+                Total Covered Percent 
+Totals          7     1       14.29   
+Total Bits      390   366     93.85   
+Total Bits 0->1 195   183     93.85   
+Total Bits 1->0 195   183     93.85   
+
+                              
+Ports          7   1   14.29  
+Port Bits      390 366 93.85  
+Port Bits 0->1 195 183 93.85  
+Port Bits 1->0 195 183 93.85  
+
+Port Details
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+mret_pc[1:0]    No     No          No          INPUT     
+mret_pc[31:2]   Yes    Yes         Yes         INPUT     
+trap_pc[1:0]    No     No          No          INPUT     
+trap_pc[31:2]   Yes    Yes         Yes         INPUT     
+pc_next[1:0]    No     No          No          INPUT     
+pc_next[31:2]   Yes    Yes         Yes         INPUT     
+pc_target[1:0]  No     No          No          INPUT     
+pc_target[31:2] Yes    Yes         Yes         INPUT     
+jalr_pc[1:0]    No     No          No          INPUT     
+jalr_pc[31:2]   Yes    Yes         Yes         INPUT     
+pc_src[2:0]     Yes    Yes         Yes         INPUT     
+pc_in[1:0]      No     No          No          OUTPUT    
+pc_in[31:2]     Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : pc_mux
+         Line No. Total Covered Percent 
+Branches          6     6       100.00  
+CASE     82       6     6       100.00  
+
+
+82                 case (pc_src)
+                   -1-  
+83                     3'b000: pc_in = pc_next;
+                       ==>
+84                     3'b001: pc_in = pc_target;
+                       ==>
+85                     3'b010: pc_in = jalr_pc;
+                       ==>
+86                     3'b011: pc_in = mret_pc;
+                       ==>
+87                     3'b100: pc_in = trap_pc;
+                       ==>
+88                     default: pc_in = pc_next;
+                       ==>
+
+Branches:
+
+-1-     Status  
+3'b000  Covered 
+3'b001  Covered 
+3'b010  Covered 
+3'b011  Covered 
+3'b100  Covered 
+default Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top.dut.U2
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.95 100.00 --      93.85 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 97.95 100.00 --      93.85 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 97.95 100.00 --      93.85 --     100.00 --     pc_mux 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 93.97 --     --      93.97 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : pc_reg
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.01 100.00 --      94.03 --     100.00 --     
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 98.01 100.00 --      94.03 --     100.00 --     top.dut.U3 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : pc_reg
+
+             Line No.   Total   Covered  Percent
+TOTAL                        4        4   100.00
+ALWAYS            106        4        4   100.00
+
+105                         always @(posedge clk or posedge rst) begin
+106        1/1                  if (rst)
+107        1/1                      pc_current <= 32'h00000000;
+108        1/1                  else if (!newpc_freeze)
+109        1/1                      pc_current <= pc_in;
+                        MISSING_ELSE
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : pc_reg
+                Total Covered Percent 
+Totals          5     3       60.00   
+Total Bits      134   126     94.03   
+Total Bits 0->1 67    63      94.03   
+Total Bits 1->0 67    63      94.03   
+
+                              
+Ports          5   3   60.00  
+Port Bits      134 126 94.03  
+Port Bits 0->1 67  63  94.03  
+Port Bits 1->0 67  63  94.03  
+
+Port Details
+                 Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk              Yes    Yes         Yes         INPUT     
+rst              Yes    Yes         Yes         INPUT     
+newpc_freeze     Yes    Yes         Yes         INPUT     
+pc_in[1:0]       No     No          No          INPUT     
+pc_in[31:2]      Yes    Yes         Yes         INPUT     
+pc_current[1:0]  No     No          No          OUTPUT    
+pc_current[31:2] Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : pc_reg
+         Line No. Total Covered Percent 
+Branches          3     3       100.00  
+IF       106      3     3       100.00  
+
+
+106                if (rst)
+                   -1-  
+107                    pc_current <= 32'h00000000;
+                       ==>
+108                else if (!newpc_freeze)
+                        -2-  
+109                    pc_current <= pc_in;
+                       ==>
+                       MISSING_ELSE
+                       ==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top.dut.U3
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.01 100.00 --      94.03 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 98.01 100.00 --      94.03 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+ 98.01 100.00 --      94.03 --     100.00 --     pc_reg 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 93.97 --     --      93.97 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : or_gate
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     100.00 100.00 --     --     --     
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+100.00 --     100.00 100.00 --     --     --     top.dut.U1 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : or_gate
+
+               Total   Covered  Percent
+Conditions          3        3   100.00
+Logical             3        3   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       64
+ EXPRESSION (pc_freeze | buffer_full)
+             ----1----   -----2-----
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : or_gate
+                Total Covered Percent 
+Totals          3     3       100.00  
+Total Bits      6     6       100.00  
+Total Bits 0->1 3     3       100.00  
+Total Bits 1->0 3     3       100.00  
+
+                          
+Ports          3 3 100.00 
+Port Bits      6 6 100.00 
+Port Bits 0->1 3 3 100.00 
+Port Bits 1->0 3 3 100.00 
+
+Port Details
+             Toggle Toggle 1->0 Toggle 0->1 Direction 
+pc_freeze    Yes    Yes         Yes         INPUT     
+buffer_full  Yes    Yes         Yes         INPUT     
+newpc_freeze Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : top.dut.U1
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     100.00 100.00 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     100.00 100.00 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME    
+100.00 --     100.00 100.00 --     --     --     or_gate 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 93.97 --     --      93.97 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

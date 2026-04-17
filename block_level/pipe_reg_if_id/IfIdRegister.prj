@@ -1,0 +1,6 @@
+read_file -type verilog  if_id_register.v
+set_option top if_id_register
+set_option projectwdir .
+read_file -type sgdc if_id_register_sgdc.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top if_id_register

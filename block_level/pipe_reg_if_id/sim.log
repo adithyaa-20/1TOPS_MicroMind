@@ -1,0 +1,491 @@
+Command: /home/tops/verification/block_level/pipe_reg_if_id/./simv_IfId -cm line+cond+fsm+tgl+branch+assert -cm_dir simv_IfId.vdb -cm_name IfId_regression_v1 +UVM_TESTNAME=IfIdRegister_regression_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Apr 17 10:12 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test IfIdRegister_regression_test...
+UVM_INFO IfIdRegister_test.sv(39) @ 0: uvm_test_top [IFID_TEST] UVM Topology:
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------------
+Name                       Type                          Size  Value
+--------------------------------------------------------------------
+uvm_test_top               IfIdRegister_regression_test  -     @344 
+  env                      IfIdRegister_env              -     @357 
+    agt                    IfIdRegister_agent            -     @366 
+      drv                  IfIdRegister_driver           -     @541 
+        rsp_port           uvm_analysis_port             -     @560 
+        seq_item_port      uvm_seq_item_pull_port        -     @550 
+      mon                  IfIdRegister_monitor          -     @570 
+        ap_port            uvm_analysis_port             -     @580 
+      sqr                  IfIdRegister_sequencer        -     @404 
+        rsp_export         uvm_analysis_export           -     @413 
+        seq_item_export    uvm_seq_item_pull_imp         -     @531 
+        arbitration_queue  array                         0     -    
+        lock_queue         array                         0     -    
+        num_last_reqs      integral                      32    'd1  
+        num_last_rsps      integral                      32    'd1  
+    cov                    IfIdRegister_coverage         -     @384 
+      analysis_imp         uvm_analysis_imp              -     @393 
+    sbd                    IfIdRegister_scoreboard       -     @375 
+      ap_imp               uvm_analysis_imp              -     @596 
+--------------------------------------------------------------------
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO IfIdRegister_test.sv(156) @ 0: uvm_test_top [IFID_TEST] ===== REGRESSION START =====
+UVM_INFO IfIdRegister_test.sv(213) @ 0: uvm_test_top [IFID_TEST] Starting: s001
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 25: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#2 | actual=0x12153524 expected=0x00000013
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 25: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#2 | actual=0xc0895e81 expected=0x00000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 25: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#2 | actual=0x8484d609 expected=0x00000004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 35: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#3 | actual=0x06b97b0d expected=0x12153524
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 35: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#3 | actual=0x46df998d expected=0xc0895e81
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 35: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#3 | actual=0xb2c28465 expected=0x8484d609
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 35: uvm_test_top.env.sbd [IFID_SBD] FAIL | buffer_empty | tx#3 | actual=0x00000000 expected=0x00000001
+UVM_INFO IfIdRegister_driver.sv(79) @ 45: uvm_test_top.env.agt.drv [IFID_DRV] Init complete — rst_n deasserted
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 45: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#4 | actual=0x00f3e301 expected=0x06b97b0d
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 45: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#4 | actual=0x06d7cd0d expected=0x46df998d
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 45: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#4 | actual=0x3b23f176 expected=0xb2c28465
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 45: uvm_test_top.env.sbd [IFID_SBD] FAIL | buffer_empty | tx#4 | actual=0x00000001 expected=0x00000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 55: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#5 | actual=0x35deb72a expected=0x00f3e301
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 55: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#5 | actual=0xe762b6e0 expected=0x06d7cd0d
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 55: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#5 | actual=0x1b3096c4 expected=0x3b23f176
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 55: uvm_test_top.env.sbd [IFID_SBD] FAIL | buffer_empty | tx#5 | actual=0x00000000 expected=0x00000001
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 0s failed at 56s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 56: reporter [ASSERT] A-01: Async reset did not clear outputs
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 56s failed at 78s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 78: reporter [ASSERT] A-01: Async reset did not clear outputs
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 78s failed at 99s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 99: reporter [ASSERT] A-01: Async reset did not clear outputs
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 99s failed at 117s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 117: reporter [ASSERT] A-01: Async reset did not clear outputs
+UVM_INFO IfIdRegister_test.sv(216) @ 155: uvm_test_top [IFID_TEST] Finished: s001
+UVM_INFO IfIdRegister_test.sv(213) @ 155: uvm_test_top [IFID_TEST] Starting: s101
+Error: "IfIdRegister_tb_top.sv", 168: IfIdRegister_tb_top: at time 175
+FLUSH PRIORITY FAILED
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 175: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#22 | actual=0x6ce311ff expected=0x007302b3
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 175: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#22 | actual=0xfecb3160 expected=0x00400000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 175: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#22 | actual=0x784011bc expected=0x00400004
+UVM_INFO IfIdRegister_test.sv(216) @ 195: uvm_test_top [IFID_TEST] Finished: s101
+UVM_INFO IfIdRegister_test.sv(213) @ 195: uvm_test_top [IFID_TEST] Starting: s102
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 205: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#26 | actual=0x00000013 expected=0x00000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 205: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#26 | actual=0x00400020 expected=0xfecb3160
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 205: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#26 | actual=0x00400024 expected=0x784011bc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 215: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#27 | actual=0xea02daa4 expected=0x00000013
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 215: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#27 | actual=0x56345dfc expected=0x00400020
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 215: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#27 | actual=0xed7ab3a4 expected=0x00400024
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 215: uvm_test_top.env.sbd [IFID_SBD] FAIL | buffer_empty | tx#27 | actual=0x00000001 expected=0x00000000
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 176s failed at 216s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 216: reporter [ASSERT] A-01: Async reset did not clear outputs
+UVM_INFO IfIdRegister_test.sv(216) @ 226: uvm_test_top [IFID_TEST] Finished: s102
+UVM_INFO IfIdRegister_test.sv(213) @ 226: uvm_test_top [IFID_TEST] Starting: s103
+UVM_INFO IfIdRegister_test.sv(216) @ 235: uvm_test_top [IFID_TEST] Finished: s103
+UVM_INFO IfIdRegister_test.sv(213) @ 235: uvm_test_top [IFID_TEST] Starting: s104
+UVM_INFO IfIdRegister_test.sv(216) @ 245: uvm_test_top [IFID_TEST] Finished: s104
+UVM_INFO IfIdRegister_test.sv(213) @ 245: uvm_test_top [IFID_TEST] Starting: s105
+UVM_INFO IfIdRegister_test.sv(216) @ 265: uvm_test_top [IFID_TEST] Finished: s105
+UVM_INFO IfIdRegister_test.sv(213) @ 265: uvm_test_top [IFID_TEST] Starting: s106
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 275: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#34 | actual=0x00a1a423 expected=0x00412503
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 275: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#34 | actual=0x00400014 expected=0x00400010
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 275: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#34 | actual=0x00400018 expected=0x00400014
+UVM_INFO IfIdRegister_test.sv(216) @ 275: uvm_test_top [IFID_TEST] Finished: s106
+UVM_INFO IfIdRegister_test.sv(213) @ 275: uvm_test_top [IFID_TEST] Starting: s107
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 285: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#35 | actual=0xffffffff expected=0x00a1a423
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 285: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#35 | actual=0x00400000 expected=0x00400014
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 285: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#35 | actual=0x00400004 expected=0x00400018
+UVM_INFO IfIdRegister_test.sv(216) @ 285: uvm_test_top [IFID_TEST] Finished: s107
+UVM_INFO IfIdRegister_test.sv(213) @ 285: uvm_test_top [IFID_TEST] Starting: s108
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 295: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#36 | actual=0x00000000 expected=0xffffffff
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 295: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#36 | actual=0x00400008 expected=0x00400000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 295: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#36 | actual=0x0040000c expected=0x00400004
+UVM_INFO IfIdRegister_test.sv(216) @ 295: uvm_test_top [IFID_TEST] Finished: s108
+UVM_INFO IfIdRegister_test.sv(213) @ 295: uvm_test_top [IFID_TEST] Starting: s109
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 305: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#37 | actual=0x00000013 expected=0x00000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 305: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#37 | actual=0x00400010 expected=0x00400008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 305: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#37 | actual=0x00400014 expected=0x0040000c
+UVM_INFO IfIdRegister_test.sv(216) @ 305: uvm_test_top [IFID_TEST] Finished: s109
+UVM_INFO IfIdRegister_test.sv(213) @ 305: uvm_test_top [IFID_TEST] Starting: s110
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 315: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#38 | actual=0x00000033 expected=0x00000013
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 315: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#38 | actual=0x00400020 expected=0x00400010
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 315: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#38 | actual=0x00400024 expected=0x00400014
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 325: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#39 | actual=0x00000013 expected=0x00000033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 325: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#39 | actual=0x00400000 expected=0x00400020
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 325: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#39 | actual=0x00400004 expected=0x00400024
+UVM_INFO IfIdRegister_test.sv(216) @ 325: uvm_test_top [IFID_TEST] Finished: s110
+UVM_INFO IfIdRegister_test.sv(213) @ 325: uvm_test_top [IFID_TEST] Starting: s111
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 335: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#40 | actual=0x00400004 expected=0x00400000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 335: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#40 | actual=0x00400008 expected=0x00400004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 335: uvm_test_top.env.sbd [IFID_SBD] FAIL | buffer_empty | tx#40 | actual=0x00000001 expected=0x00000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 345: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#41 | actual=0x00000033 expected=0x00000013
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 345: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#41 | actual=0x00400000 expected=0x00400004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 345: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#41 | actual=0x00400004 expected=0x00400008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 345: uvm_test_top.env.sbd [IFID_SBD] FAIL | buffer_empty | tx#41 | actual=0x00000000 expected=0x00000001
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 355: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#42 | actual=0x00008033 expected=0x00000033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 355: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#42 | actual=0x00400004 expected=0x00400000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 355: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#42 | actual=0x00400008 expected=0x00400004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 365: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#43 | actual=0x00010033 expected=0x00008033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 365: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#43 | actual=0x00400008 expected=0x00400004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 365: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#43 | actual=0x0040000c expected=0x00400008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 375: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#44 | actual=0x00018033 expected=0x00010033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 375: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#44 | actual=0x0040000c expected=0x00400008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 375: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#44 | actual=0x00400010 expected=0x0040000c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 385: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#45 | actual=0x00020033 expected=0x00018033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 385: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#45 | actual=0x00400010 expected=0x0040000c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 385: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#45 | actual=0x00400014 expected=0x00400010
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 395: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#46 | actual=0x00028033 expected=0x00020033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 395: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#46 | actual=0x00400014 expected=0x00400010
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 395: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#46 | actual=0x00400018 expected=0x00400014
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 405: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#47 | actual=0x00030033 expected=0x00028033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 405: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#47 | actual=0x00400018 expected=0x00400014
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 405: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#47 | actual=0x0040001c expected=0x00400018
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 415: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#48 | actual=0x00038033 expected=0x00030033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 415: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#48 | actual=0x0040001c expected=0x00400018
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 415: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#48 | actual=0x00400020 expected=0x0040001c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 425: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#49 | actual=0x00040033 expected=0x00038033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 425: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#49 | actual=0x00400020 expected=0x0040001c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 425: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#49 | actual=0x00400024 expected=0x00400020
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 435: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#50 | actual=0x00048033 expected=0x00040033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 435: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#50 | actual=0x00400024 expected=0x00400020
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 435: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#50 | actual=0x00400028 expected=0x00400024
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 445: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#51 | actual=0x00050033 expected=0x00048033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 445: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#51 | actual=0x00400028 expected=0x00400024
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 445: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#51 | actual=0x0040002c expected=0x00400028
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 455: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#52 | actual=0x00058033 expected=0x00050033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 455: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#52 | actual=0x0040002c expected=0x00400028
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 455: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#52 | actual=0x00400030 expected=0x0040002c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 465: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#53 | actual=0x00060033 expected=0x00058033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 465: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#53 | actual=0x00400030 expected=0x0040002c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 465: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#53 | actual=0x00400034 expected=0x00400030
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 475: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#54 | actual=0x00068033 expected=0x00060033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 475: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#54 | actual=0x00400034 expected=0x00400030
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 475: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#54 | actual=0x00400038 expected=0x00400034
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 485: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#55 | actual=0x00070033 expected=0x00068033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 485: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#55 | actual=0x00400038 expected=0x00400034
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 485: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#55 | actual=0x0040003c expected=0x00400038
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 495: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#56 | actual=0x00078033 expected=0x00070033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 495: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#56 | actual=0x0040003c expected=0x00400038
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 495: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#56 | actual=0x00400040 expected=0x0040003c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 505: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#57 | actual=0x00080033 expected=0x00078033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 505: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#57 | actual=0x00400040 expected=0x0040003c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 505: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#57 | actual=0x00400044 expected=0x00400040
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 515: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#58 | actual=0x00088033 expected=0x00080033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 515: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#58 | actual=0x00400044 expected=0x00400040
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 515: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#58 | actual=0x00400048 expected=0x00400044
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 525: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#59 | actual=0x00090033 expected=0x00088033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 525: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#59 | actual=0x00400048 expected=0x00400044
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 525: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#59 | actual=0x0040004c expected=0x00400048
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 535: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#60 | actual=0x00098033 expected=0x00090033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 535: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#60 | actual=0x0040004c expected=0x00400048
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 535: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#60 | actual=0x00400050 expected=0x0040004c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 545: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#61 | actual=0x000a0033 expected=0x00098033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 545: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#61 | actual=0x00400050 expected=0x0040004c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 545: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#61 | actual=0x00400054 expected=0x00400050
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 555: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#62 | actual=0x000a8033 expected=0x000a0033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 555: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#62 | actual=0x00400054 expected=0x00400050
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 555: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#62 | actual=0x00400058 expected=0x00400054
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 565: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#63 | actual=0x000b0033 expected=0x000a8033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 565: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#63 | actual=0x00400058 expected=0x00400054
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 565: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#63 | actual=0x0040005c expected=0x00400058
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 575: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#64 | actual=0x000b8033 expected=0x000b0033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 575: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#64 | actual=0x0040005c expected=0x00400058
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 575: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#64 | actual=0x00400060 expected=0x0040005c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 585: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#65 | actual=0x000c0033 expected=0x000b8033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 585: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#65 | actual=0x00400060 expected=0x0040005c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 585: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#65 | actual=0x00400064 expected=0x00400060
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 595: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#66 | actual=0x000c8033 expected=0x000c0033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 595: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#66 | actual=0x00400064 expected=0x00400060
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 595: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#66 | actual=0x00400068 expected=0x00400064
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 605: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#67 | actual=0x000d0033 expected=0x000c8033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 605: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#67 | actual=0x00400068 expected=0x00400064
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 605: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#67 | actual=0x0040006c expected=0x00400068
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 615: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#68 | actual=0x000d8033 expected=0x000d0033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 615: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#68 | actual=0x0040006c expected=0x00400068
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 615: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#68 | actual=0x00400070 expected=0x0040006c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 625: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#69 | actual=0x000e0033 expected=0x000d8033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 625: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#69 | actual=0x00400070 expected=0x0040006c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 625: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#69 | actual=0x00400074 expected=0x00400070
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 635: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#70 | actual=0x000e8033 expected=0x000e0033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 635: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#70 | actual=0x00400074 expected=0x00400070
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 635: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#70 | actual=0x00400078 expected=0x00400074
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 645: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#71 | actual=0x000f0033 expected=0x000e8033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 645: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#71 | actual=0x00400078 expected=0x00400074
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 645: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#71 | actual=0x0040007c expected=0x00400078
+UVM_INFO IfIdRegister_test.sv(216) @ 645: uvm_test_top [IFID_TEST] Finished: s111
+UVM_INFO IfIdRegister_test.sv(213) @ 645: uvm_test_top [IFID_TEST] Starting: s112
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 655: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#72 | actual=0x000f8033 expected=0x000f0033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 655: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#72 | actual=0x0040007c expected=0x00400078
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 655: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#72 | actual=0x00400080 expected=0x0040007c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 665: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#73 | actual=0x00000033 expected=0x000f8033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 665: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#73 | actual=0x00400080 expected=0x0040007c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 665: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#73 | actual=0x00400084 expected=0x00400080
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 675: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#74 | actual=0x00100033 expected=0x00000033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 675: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#74 | actual=0x00400084 expected=0x00400080
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 675: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#74 | actual=0x00400088 expected=0x00400084
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 685: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#75 | actual=0x00200033 expected=0x00100033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 685: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#75 | actual=0x00400088 expected=0x00400084
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 685: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#75 | actual=0x0040008c expected=0x00400088
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 695: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#76 | actual=0x00300033 expected=0x00200033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 695: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#76 | actual=0x0040008c expected=0x00400088
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 695: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#76 | actual=0x00400090 expected=0x0040008c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 705: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#77 | actual=0x00400033 expected=0x00300033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 705: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#77 | actual=0x00400090 expected=0x0040008c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 705: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#77 | actual=0x00400094 expected=0x00400090
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 715: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#78 | actual=0x00500033 expected=0x00400033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 715: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#78 | actual=0x00400094 expected=0x00400090
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 715: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#78 | actual=0x00400098 expected=0x00400094
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 725: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#79 | actual=0x00600033 expected=0x00500033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 725: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#79 | actual=0x00400098 expected=0x00400094
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 725: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#79 | actual=0x0040009c expected=0x00400098
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 735: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#80 | actual=0x00700033 expected=0x00600033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 735: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#80 | actual=0x0040009c expected=0x00400098
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 735: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#80 | actual=0x004000a0 expected=0x0040009c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 745: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#81 | actual=0x00800033 expected=0x00700033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 745: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#81 | actual=0x004000a0 expected=0x0040009c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 745: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#81 | actual=0x004000a4 expected=0x004000a0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 755: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#82 | actual=0x00900033 expected=0x00800033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 755: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#82 | actual=0x004000a4 expected=0x004000a0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 755: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#82 | actual=0x004000a8 expected=0x004000a4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 765: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#83 | actual=0x00a00033 expected=0x00900033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 765: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#83 | actual=0x004000a8 expected=0x004000a4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 765: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#83 | actual=0x004000ac expected=0x004000a8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 775: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#84 | actual=0x00b00033 expected=0x00a00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 775: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#84 | actual=0x004000ac expected=0x004000a8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 775: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#84 | actual=0x004000b0 expected=0x004000ac
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 785: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#85 | actual=0x00c00033 expected=0x00b00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 785: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#85 | actual=0x004000b0 expected=0x004000ac
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 785: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#85 | actual=0x004000b4 expected=0x004000b0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 795: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#86 | actual=0x00d00033 expected=0x00c00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 795: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#86 | actual=0x004000b4 expected=0x004000b0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 795: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#86 | actual=0x004000b8 expected=0x004000b4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 805: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#87 | actual=0x00e00033 expected=0x00d00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 805: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#87 | actual=0x004000b8 expected=0x004000b4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 805: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#87 | actual=0x004000bc expected=0x004000b8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 815: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#88 | actual=0x00f00033 expected=0x00e00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 815: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#88 | actual=0x004000bc expected=0x004000b8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 815: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#88 | actual=0x004000c0 expected=0x004000bc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 825: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#89 | actual=0x01000033 expected=0x00f00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 825: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#89 | actual=0x004000c0 expected=0x004000bc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 825: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#89 | actual=0x004000c4 expected=0x004000c0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 835: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#90 | actual=0x01100033 expected=0x01000033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 835: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#90 | actual=0x004000c4 expected=0x004000c0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 835: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#90 | actual=0x004000c8 expected=0x004000c4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 845: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#91 | actual=0x01200033 expected=0x01100033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 845: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#91 | actual=0x004000c8 expected=0x004000c4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 845: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#91 | actual=0x004000cc expected=0x004000c8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 855: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#92 | actual=0x01300033 expected=0x01200033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 855: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#92 | actual=0x004000cc expected=0x004000c8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 855: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#92 | actual=0x004000d0 expected=0x004000cc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 865: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#93 | actual=0x01400033 expected=0x01300033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 865: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#93 | actual=0x004000d0 expected=0x004000cc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 865: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#93 | actual=0x004000d4 expected=0x004000d0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 875: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#94 | actual=0x01500033 expected=0x01400033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 875: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#94 | actual=0x004000d4 expected=0x004000d0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 875: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#94 | actual=0x004000d8 expected=0x004000d4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 885: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#95 | actual=0x01600033 expected=0x01500033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 885: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#95 | actual=0x004000d8 expected=0x004000d4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 885: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#95 | actual=0x004000dc expected=0x004000d8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 895: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#96 | actual=0x01700033 expected=0x01600033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 895: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#96 | actual=0x004000dc expected=0x004000d8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 895: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#96 | actual=0x004000e0 expected=0x004000dc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 905: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#97 | actual=0x01800033 expected=0x01700033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 905: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#97 | actual=0x004000e0 expected=0x004000dc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 905: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#97 | actual=0x004000e4 expected=0x004000e0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 915: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#98 | actual=0x01900033 expected=0x01800033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 915: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#98 | actual=0x004000e4 expected=0x004000e0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 915: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#98 | actual=0x004000e8 expected=0x004000e4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 925: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#99 | actual=0x01a00033 expected=0x01900033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 925: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#99 | actual=0x004000e8 expected=0x004000e4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 925: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#99 | actual=0x004000ec expected=0x004000e8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 935: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#100 | actual=0x01b00033 expected=0x01a00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 935: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#100 | actual=0x004000ec expected=0x004000e8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 935: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#100 | actual=0x004000f0 expected=0x004000ec
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 945: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#101 | actual=0x01c00033 expected=0x01b00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 945: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#101 | actual=0x004000f0 expected=0x004000ec
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 945: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#101 | actual=0x004000f4 expected=0x004000f0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 955: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#102 | actual=0x01d00033 expected=0x01c00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 955: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#102 | actual=0x004000f4 expected=0x004000f0
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 955: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#102 | actual=0x004000f8 expected=0x004000f4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 965: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#103 | actual=0x01e00033 expected=0x01d00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 965: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#103 | actual=0x004000f8 expected=0x004000f4
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 965: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#103 | actual=0x004000fc expected=0x004000f8
+UVM_INFO IfIdRegister_test.sv(216) @ 965: uvm_test_top [IFID_TEST] Finished: s112
+UVM_INFO IfIdRegister_test.sv(213) @ 965: uvm_test_top [IFID_TEST] Starting: s113
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 975: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#104 | actual=0x01f00033 expected=0x01e00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 975: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#104 | actual=0x004000fc expected=0x004000f8
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 975: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#104 | actual=0x00400100 expected=0x004000fc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 985: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#105 | actual=0xaaaa0001 expected=0x01f00033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 985: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#105 | actual=0x00400000 expected=0x004000fc
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 985: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#105 | actual=0x00400004 expected=0x00400100
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 995: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#106 | actual=0xbbbb0002 expected=0xaaaa0001
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 995: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#106 | actual=0x00400004 expected=0x00400000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 995: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#106 | actual=0x00400008 expected=0x00400004
+UVM_INFO IfIdRegister_test.sv(216) @ 995: uvm_test_top [IFID_TEST] Finished: s113
+UVM_INFO IfIdRegister_test.sv(213) @ 995: uvm_test_top [IFID_TEST] Starting: s114
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1005: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#107 | actual=0xcccc0003 expected=0xbbbb0002
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1005: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#107 | actual=0x00400008 expected=0x00400004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1005: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#107 | actual=0x0040000c expected=0x00400008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1005: uvm_test_top.env.sbd [IFID_SBD] FAIL | buffer_empty | tx#107 | actual=0x00000001 expected=0x00000000
+UVM_INFO IfIdRegister_test.sv(216) @ 1025: uvm_test_top [IFID_TEST] Finished: s114
+UVM_INFO IfIdRegister_test.sv(213) @ 1025: uvm_test_top [IFID_TEST] Starting: s115
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1035: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#110 | actual=0x67b999c5 expected=0x00000033
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1035: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#110 | actual=0x46559c10 expected=0x00400010
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1035: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#110 | actual=0xba5d2500 expected=0x00400014
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 216s failed at 1038s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 1038: reporter [ASSERT] A-01: Async reset did not clear outputs
+UVM_INFO IfIdRegister_test.sv(216) @ 1055: uvm_test_top [IFID_TEST] Finished: s115
+UVM_INFO IfIdRegister_test.sv(213) @ 1055: uvm_test_top [IFID_TEST] Starting: s116
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1075: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#115 | actual=0xabcdef01 expected=0x004000b3
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1075: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#115 | actual=0x00400040 expected=0x00400020
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1075: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#115 | actual=0x00400044 expected=0x00400024
+UVM_INFO IfIdRegister_test.sv(216) @ 1115: uvm_test_top [IFID_TEST] Finished: s116
+UVM_INFO IfIdRegister_test.sv(213) @ 1115: uvm_test_top [IFID_TEST] Starting: s117
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1125: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#120 | actual=0x55555555 expected=0xabcdef01
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1125: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#120 | actual=0x00400050 expected=0x00400040
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1125: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#120 | actual=0x00400054 expected=0x00400044
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1135: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#121 | actual=0xfacecafe expected=0x55555555
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1135: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#121 | actual=0x00400060 expected=0x00400050
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1135: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#121 | actual=0x00400064 expected=0x00400054
+UVM_INFO IfIdRegister_test.sv(216) @ 1145: uvm_test_top [IFID_TEST] Finished: s117
+UVM_INFO IfIdRegister_test.sv(213) @ 1145: uvm_test_top [IFID_TEST] Starting: s118
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1165: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#124 | actual=0x00000001 expected=0x00000013
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1165: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#124 | actual=0x00400000 expected=0x00400070
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1165: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#124 | actual=0x00400004 expected=0x00400074
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1175: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#125 | actual=0x00000002 expected=0x00000001
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1185: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#126 | actual=0x00000004 expected=0x00000002
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1195: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#127 | actual=0x00000008 expected=0x00000004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1205: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#128 | actual=0x00000010 expected=0x00000008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1215: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#129 | actual=0x00000020 expected=0x00000010
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1225: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#130 | actual=0x00000040 expected=0x00000020
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1235: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#131 | actual=0x00000080 expected=0x00000040
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1245: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#132 | actual=0x00000100 expected=0x00000080
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1255: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#133 | actual=0x00000200 expected=0x00000100
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1265: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#134 | actual=0x00000400 expected=0x00000200
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1275: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#135 | actual=0x00000800 expected=0x00000400
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1285: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#136 | actual=0x00001000 expected=0x00000800
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1295: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#137 | actual=0x00002000 expected=0x00001000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1305: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#138 | actual=0x00004000 expected=0x00002000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1315: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#139 | actual=0x00008000 expected=0x00004000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1325: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#140 | actual=0x00010000 expected=0x00008000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1335: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#141 | actual=0x00020000 expected=0x00010000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1345: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#142 | actual=0x00040000 expected=0x00020000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1355: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#143 | actual=0x00080000 expected=0x00040000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1365: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#144 | actual=0x00100000 expected=0x00080000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1375: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#145 | actual=0x00200000 expected=0x00100000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1385: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#146 | actual=0x00400000 expected=0x00200000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1395: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#147 | actual=0x00800000 expected=0x00400000
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 1038s failed at 1405s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 1405: reporter [ASSERT] A-01: Async reset did not clear outputs
+UVM_INFO IfIdRegister_test.sv(216) @ 1465: uvm_test_top [IFID_TEST] Finished: s118
+UVM_INFO IfIdRegister_test.sv(213) @ 1465: uvm_test_top [IFID_TEST] Starting: s119
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1475: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#161 | actual=0x80000000 expected=0x40000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1485: uvm_test_top.env.sbd [IFID_SBD] FAIL | instr_out | tx#162 | actual=0x00000013 expected=0x80000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1485: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#162 | actual=0x00000004 expected=0x00400000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1485: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#162 | actual=0x00000008 expected=0x00400004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1495: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#163 | actual=0x00000008 expected=0x00000004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1495: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#163 | actual=0x0000000c expected=0x00000008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1505: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#164 | actual=0x00000010 expected=0x00000008
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1505: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#164 | actual=0x00000014 expected=0x0000000c
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1515: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#165 | actual=0x00000020 expected=0x00000010
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1515: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#165 | actual=0x00000024 expected=0x00000014
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1525: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#166 | actual=0x00000040 expected=0x00000020
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1525: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#166 | actual=0x00000044 expected=0x00000024
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1535: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#167 | actual=0x00000080 expected=0x00000040
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1535: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#167 | actual=0x00000084 expected=0x00000044
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1545: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#168 | actual=0x00000100 expected=0x00000080
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1545: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#168 | actual=0x00000104 expected=0x00000084
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1555: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#169 | actual=0x00000200 expected=0x00000100
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1555: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#169 | actual=0x00000204 expected=0x00000104
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1595: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#175 | actual=0x00002000 expected=0x00001000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1595: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#175 | actual=0x00002004 expected=0x00001004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1605: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#176 | actual=0x00004000 expected=0x00002000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1605: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#176 | actual=0x00004004 expected=0x00002004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1615: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#177 | actual=0x00008000 expected=0x00004000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1615: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#177 | actual=0x00008004 expected=0x00004004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1625: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#178 | actual=0x00010000 expected=0x00008000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1625: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#178 | actual=0x00010004 expected=0x00008004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1635: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#179 | actual=0x00020000 expected=0x00010000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1635: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#179 | actual=0x00020004 expected=0x00010004
+=== CONDITION COVERAGE START ===
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1645: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#180 | actual=0x00040000 expected=0x00020000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1645: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#180 | actual=0x00040004 expected=0x00020004
+UVM_ERROR IfIdRegister_scoreboard.sv(188) @ 1646: uvm_test_top.env.sbd [IFID_SBD] FAIL | ASYNC_RESET | tx#181
+mode=IFID_RESET rst_n=0 flush=0 stall=1 instr=xxxxxxxx pc=xxxxxxxx pcn=xxxxxxxx buf=x
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1675: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#185 | actual=0x00200000 expected=0x00100000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1675: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#185 | actual=0x00200004 expected=0x00100004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1685: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#186 | actual=0x00400000 expected=0x00200000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1685: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#186 | actual=0x00400004 expected=0x00200004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1695: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#187 | actual=0x00800000 expected=0x00400000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1695: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#187 | actual=0x00800004 expected=0x00400004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1705: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#188 | actual=0x01000000 expected=0x00800000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1705: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#188 | actual=0x01000004 expected=0x00800004
+"IfIdRegister_assertions.sv", 66: IfIdRegister_tb_top.dut.u_assert.A_01: started at 1655s failed at 1715s
+	Offending '((((instr_out == 32'b0) && (pc_out == 32'b0)) && (pc_next == 32'b0)) && (buffer_empty == 1'b1))'
+UVM_ERROR IfIdRegister_assertions.sv(67) @ 1715: reporter [ASSERT] A-01: Async reset did not clear outputs
+=== CONDITION COVERAGE END ===
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1735: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#192 | actual=0x08000000 expected=0x04000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1735: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#192 | actual=0x08000004 expected=0x04000004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1745: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#193 | actual=0x10000000 expected=0x08000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1745: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#193 | actual=0x10000004 expected=0x08000004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1755: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#194 | actual=0x20000000 expected=0x10000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1755: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#194 | actual=0x20000004 expected=0x10000004
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1765: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#195 | actual=0x40000000 expected=0x20000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1765: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#195 | actual=0x40000004 expected=0x20000004
+UVM_INFO IfIdRegister_test.sv(216) @ 1765: uvm_test_top [IFID_TEST] Finished: s119
+UVM_INFO IfIdRegister_test.sv(213) @ 1765: uvm_test_top [IFID_TEST] Starting: s120
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1775: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_out | tx#196 | actual=0x80000000 expected=0x40000000
+UVM_ERROR IfIdRegister_scoreboard.sv(223) @ 1775: uvm_test_top.env.sbd [IFID_SBD] FAIL | pc_next | tx#196 | actual=0x80000004 expected=0x40000004
+$finish called from file "IfIdRegister_tb_top.sv", line 236.
+$finish at simulation time                 1785
+"IfIdRegister_assertions.sv", 77: IfIdRegister_tb_top.dut.u_assert.COV_A02, 178 attempts, 6 match
+"IfIdRegister_assertions.sv", 87: IfIdRegister_tb_top.dut.u_assert.COV_A03, 178 attempts, 136 match
+"IfIdRegister_assertions.sv", 97: IfIdRegister_tb_top.dut.u_assert.COV_A04, 178 attempts, 136 match
+"IfIdRegister_assertions.sv", 107: IfIdRegister_tb_top.dut.u_assert.COV_A05, 178 attempts, 136 match
+"IfIdRegister_assertions.sv", 118: IfIdRegister_tb_top.dut.u_assert.COV_A06, 178 attempts, 136 match
+"IfIdRegister_assertions.sv", 128: IfIdRegister_tb_top.dut.u_assert.COV_A07, 178 attempts, 4 match
+"IfIdRegister_assertions.sv", 138: IfIdRegister_tb_top.dut.u_assert.COV_A08, 178 attempts, 4 match
+"IfIdRegister_assertions.sv", 148: IfIdRegister_tb_top.dut.u_assert.COV_A09, 178 attempts, 4 match
+"IfIdRegister_assertions.sv", 158: IfIdRegister_tb_top.dut.u_assert.COV_A10, 178 attempts, 4 match
+"IfIdRegister_assertions.sv", 168: IfIdRegister_tb_top.dut.u_assert.COV_A11, 178 attempts, 6 match
+"IfIdRegister_assertions.sv", 178: IfIdRegister_tb_top.dut.u_assert.COV_A12, 178 attempts, 6 match
+"IfIdRegister_assertions.sv", 187: IfIdRegister_tb_top.dut.u_assert.COV_A13, 178 attempts, 6 match
+"IfIdRegister_assertions.sv", 196: IfIdRegister_tb_top.dut.u_assert.COV_A14, 178 attempts, 6 match
+"IfIdRegister_assertions.sv", 206: IfIdRegister_tb_top.dut.u_assert.COV_A15, 178 attempts, 0 match
+"IfIdRegister_assertions.sv", 216: IfIdRegister_tb_top.dut.u_assert.COV_A16, 178 attempts, 159 match
+"IfIdRegister_assertions.sv", 226: IfIdRegister_tb_top.dut.u_assert.COV_A17, 178 attempts, 159 match
+"IfIdRegister_assertions.sv", 261: IfIdRegister_tb_top.dut.u_assert.COV_A20, 178 attempts, 15 match
+"IfIdRegister_assertions.sv", 68: IfIdRegister_tb_top.dut.u_assert.COV_A01, 19 attempts, 10 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1785
+CPU Time:      0.220 seconds;       Data structure size:   0.6Mb
+Fri Apr 17 10:12:06 2026

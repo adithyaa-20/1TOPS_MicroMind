@@ -1,0 +1,633 @@
+Command: /home/tops/verification/pipeline_if_id/pc/./simv -cm line+cond+fsm+tgl+branch+assert +UVM_TESTNAME=pc_all_tests_test -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Mar 18 12:28 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test pc_all_tests_test...
+UVM_INFO riscv_base_test.sv(60) @ 0: uvm_test_top [BASE_TEST] UVM Component Topology:
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               pc_all_tests_test       -     @344 
+  env                      pc_env                  -     @357 
+    agt                    pc_agent                -     @552 
+      drv                  pc_driver               -     @727 
+        rsp_port           uvm_analysis_port       -     @746 
+        seq_item_port      uvm_seq_item_pull_port  -     @736 
+      mon                  pc_monitor              -     @756 
+        ap_port            uvm_analysis_port       -     @766 
+      sqr                  pc_sequencer            -     @590 
+        rsp_export         uvm_analysis_export     -     @599 
+        seq_item_export    uvm_seq_item_pull_imp   -     @717 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    cov                    pc_coverage             -     @570 
+      analysis_imp         uvm_analysis_imp        -     @579 
+    sbd                    pc_scoreboard           -     @561 
+      ap_imp               uvm_analysis_imp        -     @782 
+--------------------------------------------------------------
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO pc_tests.sv(140) @ 0: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC01_POWER_ON_RESET ═══
+UVM_INFO riscv_base_scoreboard.sv(128) @ 15: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#0 [PC] | actual=0x00000000 expected=0x00000000
+UVM_INFO riscv_base_scoreboard.sv(128) @ 35: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#1 [PC] | actual=0x00000000 expected=0x00000000
+UVM_INFO pc_driver.sv(39) @ 45: uvm_test_top.env.agt.drv [PC_DRV] Interface initialised-reset complete
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 55: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#2 [PC] | actual=0x00000004 expected=0x00000000
+UVM_INFO riscv_base_scoreboard.sv(128) @ 75: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#3 [PC] | actual=0x00000000 expected=0x00000000
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 95: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#4 [PC] | actual=0x00000008 expected=0x00000000
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 85s failed at 95s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 95: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#5 [PC] | actual=0x00000010 expected=0x00000004
+UVM_INFO pc_tests.sv(178) @ 115: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC01_POWER_ON_RESET ═══
+UVM_INFO pc_tests.sv(140) @ 115: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC02_SEQUENTIAL_INCREMENT ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#6 [PC] | actual=0x00000000 expected=0x00000008
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#7 [PC] | actual=0x00000008 expected=0x0000000c
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 145s failed at 155s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 155: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_INFO riscv_base_scoreboard.sv(128) @ 175: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#8 [PC] | actual=0x00000010 expected=0x00000010
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#9 [PC] | actual=0x00000018 expected=0x00000014
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#10 [PC] | actual=0x00000020 expected=0x00000018
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#11 [PC] | actual=0x00000028 expected=0x0000001c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#12 [PC] | actual=0x00000030 expected=0x00000020
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#13 [PC] | actual=0x00000038 expected=0x00000024
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#14 [PC] | actual=0x00000040 expected=0x00000028
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#15 [PC] | actual=0x00000048 expected=0x0000002c
+UVM_INFO pc_tests.sv(178) @ 325: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC02_SEQUENTIAL_INCREMENT ═══
+UVM_INFO pc_tests.sv(140) @ 325: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC03_BRANCH_TAKEN ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#16 [PC] | actual=0x00000050 expected=0x00000030
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#17 [PC] | actual=0x00000004 expected=0x00000034
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 355s failed at 365s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 365: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#18 [PC] | actual=0x0000000c expected=0x00000000
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#19 [PC] | actual=0x00000100 expected=0x00000004
+UVM_INFO pc_tests.sv(178) @ 405: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC03_BRANCH_TAKEN ═══
+UVM_INFO pc_tests.sv(140) @ 405: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC04_JALR_JUMP ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#20 [PC] | actual=0x00000108 expected=0x00000008
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#21 [PC] | actual=0x000001f4 expected=0x0000000c
+UVM_INFO pc_tests.sv(178) @ 445: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC04_JALR_JUMP ═══
+UVM_INFO pc_tests.sv(140) @ 445: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC05_MRET_RETURN ═══
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 435s failed at 445s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 445: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#22 [PC] | actual=0x000001fc expected=0x00000000
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#23 [PC] | actual=0x00000020 expected=0x00000004
+UVM_INFO pc_tests.sv(178) @ 485: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC05_MRET_RETURN ═══
+UVM_INFO pc_tests.sv(140) @ 485: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC06_TRAP_ENTRY ═══
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 475s failed at 485s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 485: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#24 [PC] | actual=0x00000028 expected=0x00000000
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#25 [PC] | actual=0x00000200 expected=0x00000004
+UVM_INFO pc_tests.sv(178) @ 525: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC06_TRAP_ENTRY ═══
+UVM_INFO pc_tests.sv(140) @ 525: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC07_PC_FREEZE_HOLD ═══
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 515s failed at 525s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 525: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#26 [PC] | actual=0x00000208 expected=0x00000000
+UVM_INFO riscv_base_scoreboard.sv(128) @ 555: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#27 [PC] | actual=0x00000004 expected=0x00000004
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 555s failed at 565s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 565: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#28 [PC] | actual=0x0000000c expected=0x00000000
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#29 [PC] | actual=0x00000014 expected=0x00000004
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#30 [PC] | actual=0x0000001c expected=0x00000008
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#31 [PC] | actual=0x00000020 expected=0x0000000c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#32 [PC] | actual=0x00000020 expected=0x00000010
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#33 [PC] | actual=0x00000020 expected=0x00000010
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#34 [PC] | actual=0x00000028 expected=0x00000010
+UVM_INFO pc_tests.sv(178) @ 695: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC07_PC_FREEZE_HOLD ═══
+UVM_INFO pc_tests.sv(140) @ 695: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC08_BUFFER_FULL_HOLD ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#35 [PC] | actual=0x00000000 expected=0x00000014
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#36 [PC] | actual=0x00000008 expected=0x00000018
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 725s failed at 735s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 735: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#37 [PC] | actual=0x00000010 expected=0x0000001c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#38 [PC] | actual=0x00000018 expected=0x00000020
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#39 [PC] | actual=0x00000020 expected=0x00000024
+UVM_INFO riscv_base_scoreboard.sv(128) @ 815: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#40 [PC] | actual=0x00000028 expected=0x00000028
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#41 [PC] | actual=0x00000030 expected=0x0000002c
+UVM_INFO riscv_base_scoreboard.sv(128) @ 855: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#42 [PC] | actual=0x00000030 expected=0x00000030
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#43 [PC] | actual=0x00000034 expected=0x00000030
+UVM_INFO pc_tests.sv(178) @ 875: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC08_BUFFER_FULL_HOLD ═══
+UVM_INFO pc_tests.sv(140) @ 875: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC09_FREEZE_THEN_RESUME ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#44 [PC] | actual=0x00000000 expected=0x00000030
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#45 [PC] | actual=0x00000008 expected=0x00000034
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 905s failed at 915s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 915: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#46 [PC] | actual=0x00000010 expected=0x00000038
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#47 [PC] | actual=0x00000018 expected=0x0000003c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#48 [PC] | actual=0x00000020 expected=0x00000040
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#49 [PC] | actual=0x00000028 expected=0x00000044
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#50 [PC] | actual=0x00000030 expected=0x00000048
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#51 [PC] | actual=0x00000038 expected=0x0000004c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#52 [PC] | actual=0x00000040 expected=0x00000050
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#53 [PC] | actual=0x00000040 expected=0x00000054
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#54 [PC] | actual=0x00000040 expected=0x00000054
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#55 [PC] | actual=0x00000048 expected=0x00000054
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#56 [PC] | actual=0x00000050 expected=0x00000058
+UVM_INFO pc_tests.sv(178) @ 1135: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC09_FREEZE_THEN_RESUME ═══
+UVM_INFO pc_tests.sv(140) @ 1135: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC10_RESET_DURING_RUN ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#57 [PC] | actual=0x00000000 expected=0x0000005c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#58 [PC] | actual=0x00000008 expected=0x00000060
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 1165s failed at 1175s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 1175: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#59 [PC] | actual=0x00000010 expected=0x00000064
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#60 [PC] | actual=0x00000018 expected=0x00000068
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#61 [PC] | actual=0x00000020 expected=0x0000006c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#62 [PC] | actual=0x00000028 expected=0x00000070
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#63 [PC] | actual=0x00000030 expected=0x00000074
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#64 [PC] | actual=0x00000038 expected=0x00000078
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#65 [PC] | actual=0x00000040 expected=0x0000007c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#66 [PC] | actual=0x00000048 expected=0x00000080
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#67 [PC] | actual=0x00000050 expected=0x00000084
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#68 [PC] | actual=0x00000004 expected=0x00000088
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 1375s failed at 1385s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 1385: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#69 [PC] | actual=0x0000000c expected=0x00000000
+UVM_INFO pc_tests.sv(178) @ 1405: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC10_RESET_DURING_RUN ═══
+UVM_INFO pc_tests.sv(140) @ 1405: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC11_PC_NEXT_ADDER_SANITY ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#70 [PC] | actual=0x00000014 expected=0x00000004
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#71 [PC] | actual=0x00000004 expected=0x00000008
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 1435s failed at 1445s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 1445: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#72 [PC] | actual=0x196045a4 expected=0x00000000
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#73 [PC] | actual=0x5a047260 expected=0x00000004
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#74 [PC] | actual=0xd115fcf0 expected=0xfa352590
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#75 [PC] | actual=0xe33be2a4 expected=0xf5b0a54c
+UVM_INFO pc_tests.sv(178) @ 1515: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC11_PC_NEXT_ADDER_SANITY ═══
+UVM_INFO pc_tests.sv(140) @ 1515: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC12_UNCONSTRAINED_RANDOM ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#76 [PC] | actual=0x00000000 expected=0x2041fe30
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#77 [PC] | actual=0xfbe7e480 expected=0x56bfa6c0
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 1545s failed at 1555s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 1555: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#78 [PC] | actual=0xfbe7e488 expected=0x88d7e894
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#79 [PC] | actual=0x3a481524 expected=0x88d7e898
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#80 [PC] | actual=0xc54d0c98 expected=0x3ce7c888
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#81 [PC] | actual=0xc54d0ca0 expected=0x3ce7c88c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#82 [PC] | actual=0xc54d0ca8 expected=0x3ce7c890
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#83 [PC] | actual=0x8ed6d9b4 expected=0x3ce7c894
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#84 [PC] | actual=0xbe0e82f8 expected=0x3ce7c898
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#85 [PC] | actual=0x640cbc80 expected=0x615642f8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#86 [PC] | actual=0x640cbc88 expected=0x615642fc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#87 [PC] | actual=0x2dbe99dc expected=0x61564300
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#88 [PC] | actual=0x2dbe99e4 expected=0x9ce2b7d0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#89 [PC] | actual=0x25998990 expected=0x9ce2b7d4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#90 [PC] | actual=0x25998998 expected=0x2599898c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#91 [PC] | actual=0xbd671588 expected=0x25998990
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#92 [PC] | actual=0xbd671590 expected=0x25998994
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#93 [PC] | actual=0x58badd30 expected=0x25998998
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#94 [PC] | actual=0xc20a8954 expected=0x40c9e278
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#95 [PC] | actual=0xc20a895c expected=0xc20a8950
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#96 [PC] | actual=0xc20a8964 expected=0xc20a8954
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#97 [PC] | actual=0xc20a896c expected=0xc20a8958
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#98 [PC] | actual=0x1005b58c expected=0xc20a895c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 1995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#99 [PC] | actual=0x00ae9aa4 expected=0xc20a8960
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#100 [PC] | actual=0x0ff76a48 expected=0x32e7a880
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#101 [PC] | actual=0x0e457b58 expected=0x32e7a884
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#102 [PC] | actual=0x0e457b60 expected=0x5a9c1aa0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#103 [PC] | actual=0x0e457b68 expected=0x5a9c1aa4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#104 [PC] | actual=0x88a93de4 expected=0x5a9c1aa8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#105 [PC] | actual=0x88a93dec expected=0x88a93de0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#106 [PC] | actual=0x01cbd8ac expected=0x88a93de4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#107 [PC] | actual=0x96bf08f0 expected=0x88a93de8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#108 [PC] | actual=0x6a0e85ac expected=0x96bf08ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#109 [PC] | actual=0xecc72484 expected=0x96bf08f0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#110 [PC] | actual=0x144eae0c expected=0xecc72480
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#111 [PC] | actual=0x144eae14 expected=0x144eae08
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#112 [PC] | actual=0x0f859aac expected=0x144eae0c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#113 [PC] | actual=0x2e73c5b4 expected=0x0f859aa8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#114 [PC] | actual=0x0f006528 expected=0x450e8de8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#115 [PC] | actual=0x5e074068 expected=0xdeca8694
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#116 [PC] | actual=0x5e074070 expected=0x5e074064
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#117 [PC] | actual=0x78679058 expected=0x5e074068
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#118 [PC] | actual=0x78679060 expected=0x78679054
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#119 [PC] | actual=0x541b7508 expected=0x78679058
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#120 [PC] | actual=0xd54ba1f8 expected=0x7867905c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#121 [PC] | actual=0xf944428c expected=0x78679060
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#122 [PC] | actual=0xdb3754f8 expected=0x109f73cc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#123 [PC] | actual=0xa470d62c expected=0xdb3754f4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#124 [PC] | actual=0xad15eea4 expected=0xdb3754f8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#125 [PC] | actual=0x4f21280c expected=0xb5d3f2a8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#126 [PC] | actual=0x4f212814 expected=0x4f212808
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#127 [PC] | actual=0xd0f79a58 expected=0x4f21280c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#128 [PC] | actual=0xd0f79a60 expected=0xd0f79a54
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#129 [PC] | actual=0x555bd038 expected=0xd0f79a58
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#130 [PC] | actual=0x555bd040 expected=0x555bd034
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#131 [PC] | actual=0x33a84a60 expected=0x555bd038
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#132 [PC] | actual=0x423ac1b8 expected=0x555bd03c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#133 [PC] | actual=0xe58d9764 expected=0x555bd040
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#134 [PC] | actual=0xe58d976c expected=0x555bd044
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#135 [PC] | actual=0xded9b34c expected=0x555bd048
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#136 [PC] | actual=0xded9b354 expected=0x555bd04c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#137 [PC] | actual=0x4a85ad38 expected=0x555bd050
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#138 [PC] | actual=0xd6542708 expected=0xff355040
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#139 [PC] | actual=0x2ae57844 expected=0xff355044
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#140 [PC] | actual=0x643b00ac expected=0x2ae57840
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#141 [PC] | actual=0x643b00b4 expected=0x387fe1d8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#142 [PC] | actual=0x643b00bc expected=0x387fe1dc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#143 [PC] | actual=0x643b00c4 expected=0x387fe1e0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#144 [PC] | actual=0x643b00cc expected=0x387fe1e4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#145 [PC] | actual=0x643b00d4 expected=0x387fe1e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#146 [PC] | actual=0x9b84d968 expected=0x387fe1ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#147 [PC] | actual=0xf7e7ce68 expected=0x9b84d964
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#148 [PC] | actual=0xf7e7ce70 expected=0x68c457b8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 2995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#149 [PC] | actual=0xf7e7ce78 expected=0x68c457bc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#150 [PC] | actual=0x1df4113c expected=0x68c457c0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#151 [PC] | actual=0xe3575408 expected=0x1df41138
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#152 [PC] | actual=0xe3575410 expected=0x1df4113c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#153 [PC] | actual=0xe3575418 expected=0x1df41140
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#154 [PC] | actual=0x723b5dfc expected=0x1df41144
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#155 [PC] | actual=0x8b5ffcbc expected=0x42a5ff14
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#156 [PC] | actual=0x25428a78 expected=0x42a5ff18
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#157 [PC] | actual=0x931017f0 expected=0xbeab7174
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#158 [PC] | actual=0x44837a48 expected=0x9a17c6dc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#159 [PC] | actual=0xfb0588a0 expected=0x9a17c6e0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#160 [PC] | actual=0x203bb75c expected=0xfb05889c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#161 [PC] | actual=0x5ab42ef4 expected=0x868c191c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#162 [PC] | actual=0x5ab42efc expected=0x767a1904
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#163 [PC] | actual=0x9e4ad96c expected=0x767a1908
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#164 [PC] | actual=0x6b897f84 expected=0x767a190c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#165 [PC] | actual=0x64e26f9c expected=0x6b897f80
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#166 [PC] | actual=0xf3e86554 expected=0x6b897f84
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#167 [PC] | actual=0xf3e8655c expected=0x65fd66ac
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#168 [PC] | actual=0xfc79e6f4 expected=0x65fd66b0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#169 [PC] | actual=0xfc79e6fc expected=0x8b6ecc54
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#170 [PC] | actual=0x386a1e04 expected=0x8b6ecc58
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#171 [PC] | actual=0x386a1e0c expected=0x39612970
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#172 [PC] | actual=0x1b3a6fa0 expected=0x39612974
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#173 [PC] | actual=0x1b3a6fa8 expected=0x39612978
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#174 [PC] | actual=0xdb3cb100 expected=0x3961297c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#175 [PC] | actual=0x4731eec8 expected=0xdb3cb0fc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#176 [PC] | actual=0xb945d38c expected=0x4731eec4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#177 [PC] | actual=0xf1cc31a0 expected=0xb945d388
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#178 [PC] | actual=0xf1cc31a8 expected=0xf1cc319c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#179 [PC] | actual=0xf1cc31b0 expected=0xf1cc31a0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#180 [PC] | actual=0x16c173e8 expected=0xf1cc31a4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#181 [PC] | actual=0xd6f77634 expected=0xf1cc31a8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#182 [PC] | actual=0xd6f7763c expected=0x6d292288
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#183 [PC] | actual=0x2ca46e88 expected=0x6d29228c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#184 [PC] | actual=0x593ebf68 expected=0x15765ac0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#185 [PC] | actual=0x5e1b0154 expected=0x593ebf64
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#186 [PC] | actual=0x5e1b015c expected=0x5e1b0150
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#187 [PC] | actual=0x5e1b0164 expected=0x5e1b0154
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#188 [PC] | actual=0x5e1b016c expected=0x5e1b0158
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#189 [PC] | actual=0x59723f50 expected=0x5e1b015c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#190 [PC] | actual=0x2a50545c expected=0x34612008
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#191 [PC] | actual=0x73d5a5fc expected=0x2a505458
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#192 [PC] | actual=0x73d5a604 expected=0x73d5a5f8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#193 [PC] | actual=0x73d5a60c expected=0x73d5a5fc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#194 [PC] | actual=0x2aff2cf8 expected=0x73d5a600
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#195 [PC] | actual=0x2aff2d00 expected=0x73d5a604
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#196 [PC] | actual=0x7b7f3738 expected=0x73d5a608
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#197 [PC] | actual=0x7b7f3740 expected=0x7b7f3734
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#198 [PC] | actual=0xed8681c4 expected=0x7b7f3738
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 3995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#199 [PC] | actual=0xed8681cc expected=0xed8681c0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#200 [PC] | actual=0xed8681d4 expected=0xed8681c4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#201 [PC] | actual=0x5523976c expected=0xed8681c8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#202 [PC] | actual=0xb61ecf18 expected=0xed8681cc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#203 [PC] | actual=0xb5b3eaf8 expected=0xf6461f50
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#204 [PC] | actual=0x82d16694 expected=0xf6461f54
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#205 [PC] | actual=0x82d1669c expected=0xf6461f58
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#206 [PC] | actual=0x613f5a30 expected=0xf6461f5c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#207 [PC] | actual=0x15b32840 expected=0xf6461f60
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#208 [PC] | actual=0x829d5d24 expected=0x15b3283c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#209 [PC] | actual=0xf3eb5b38 expected=0x15b32840
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#210 [PC] | actual=0xf3eb5b40 expected=0x15b32844
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#211 [PC] | actual=0x9b547a08 expected=0x15b32848
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#212 [PC] | actual=0xc466b7bc expected=0x15b3284c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#213 [PC] | actual=0xc466b7c4 expected=0x15b32850
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#214 [PC] | actual=0xc466b7cc expected=0x15b32854
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#215 [PC] | actual=0x3457754c expected=0x15b32858
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#216 [PC] | actual=0x06ce3e80 expected=0x15b3285c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#217 [PC] | actual=0x06ce3e88 expected=0x15b32860
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#218 [PC] | actual=0x06ce3e90 expected=0x15b32864
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#219 [PC] | actual=0x1c2eb4ec expected=0x15b32868
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#220 [PC] | actual=0x1c2eb4f4 expected=0x1c2eb4e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#221 [PC] | actual=0xb7564ea4 expected=0x1c2eb4ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#222 [PC] | actual=0xe2b72f7c expected=0x02569e4c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#223 [PC] | actual=0xe2b72f84 expected=0x02569e50
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#224 [PC] | actual=0xe2b72f8c expected=0x02569e54
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#225 [PC] | actual=0x7b2fbab4 expected=0x02569e58
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#226 [PC] | actual=0x7b2fbabc expected=0x02569e5c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#227 [PC] | actual=0x2d11329c expected=0x02569e60
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#228 [PC] | actual=0x925c7be4 expected=0x02569e64
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#229 [PC] | actual=0x0e096990 expected=0x02569e68
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#230 [PC] | actual=0x0e096998 expected=0x2041baa8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#231 [PC] | actual=0x60a23750 expected=0x2041baac
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#232 [PC] | actual=0x60a23758 expected=0x2041bab0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#233 [PC] | actual=0x365dc310 expected=0x2041bab4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#234 [PC] | actual=0x8d4e4184 expected=0x2041bab8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#235 [PC] | actual=0x8d4e418c expected=0x0610f1fc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#236 [PC] | actual=0x8d4e4194 expected=0x0610f200
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#237 [PC] | actual=0xa6a9bf20 expected=0x0610f204
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#238 [PC] | actual=0xa6a9bf28 expected=0x2b06ba54
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#239 [PC] | actual=0xa6a9bf30 expected=0x2b06ba58
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#240 [PC] | actual=0xa6a9bf38 expected=0x2b06ba5c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#241 [PC] | actual=0x035da828 expected=0x2b06ba60
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#242 [PC] | actual=0x035da830 expected=0x225d3b88
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#243 [PC] | actual=0x28c8b9dc expected=0x225d3b8c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#244 [PC] | actual=0x28c8b9e4 expected=0x225d3b90
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#245 [PC] | actual=0x898156a4 expected=0x225d3b94
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#246 [PC] | actual=0x898156ac expected=0x898156a0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#247 [PC] | actual=0x898156b4 expected=0x898156a4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#248 [PC] | actual=0x898156bc expected=0x898156a8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 4995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#249 [PC] | actual=0x22109c40 expected=0x898156ac
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#250 [PC] | actual=0x493185a0 expected=0x22109c3c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#251 [PC] | actual=0x493185a8 expected=0x22109c40
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#252 [PC] | actual=0xa63dc918 expected=0x22109c44
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#253 [PC] | actual=0xa63dc920 expected=0xa63dc914
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#254 [PC] | actual=0xa63dc928 expected=0xa63dc918
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#255 [PC] | actual=0xa5d63170 expected=0xa63dc91c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#256 [PC] | actual=0xa5d63178 expected=0xa5d6316c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#257 [PC] | actual=0xf8316ef0 expected=0xa5d63170
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#258 [PC] | actual=0x175e89e8 expected=0xbeed12cc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#259 [PC] | actual=0xaf0d1e94 expected=0x175e89e4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#260 [PC] | actual=0x2f07c3c8 expected=0x175e89e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#261 [PC] | actual=0x2f07c3d0 expected=0x175e89ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#262 [PC] | actual=0x4a487708 expected=0x175e89f0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#263 [PC] | actual=0x4a487710 expected=0x175e89f4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#264 [PC] | actual=0x216e14ec expected=0x175e89f8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#265 [PC] | actual=0x216e14f4 expected=0x175e89fc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#266 [PC] | actual=0x216e14fc expected=0x175e8a00
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#267 [PC] | actual=0x2b0feb54 expected=0x175e8a04
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#268 [PC] | actual=0x2b0feb5c expected=0xd6c23fa0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#269 [PC] | actual=0xf395f52c expected=0xd6c23fa4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#270 [PC] | actual=0x9fc6bd38 expected=0xf395f528
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#271 [PC] | actual=0xe30e5f7c expected=0xd5a63ce4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#272 [PC] | actual=0x438d9dd4 expected=0xe30e5f78
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#273 [PC] | actual=0xd5a499f4 expected=0xe30e5f7c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#274 [PC] | actual=0xa91ec410 expected=0xd5a499f0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#275 [PC] | actual=0x43c1d09c expected=0xa91ec40c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#276 [PC] | actual=0x95e9230c expected=0x43c1d098
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#277 [PC] | actual=0xd2e3d23c expected=0x43c1d09c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#278 [PC] | actual=0xb95eab94 expected=0xd2e3d238
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#279 [PC] | actual=0x6879fac8 expected=0xa0520200
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#280 [PC] | actual=0x6879fad0 expected=0x6879fac4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#281 [PC] | actual=0x56a4f1a8 expected=0x6879fac8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#282 [PC] | actual=0x56a4f1b0 expected=0x56a4f1a4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#283 [PC] | actual=0x56a4f1b8 expected=0x56a4f1a8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#284 [PC] | actual=0x56a4f1c0 expected=0x56a4f1ac
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#285 [PC] | actual=0xb1954a48 expected=0x56a4f1b0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#286 [PC] | actual=0xaeb73d68 expected=0xb1954a44
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#287 [PC] | actual=0x95f2e370 expected=0xb1954a48
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#288 [PC] | actual=0x4a5aa1f4 expected=0x95f2e36c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#289 [PC] | actual=0x8f2e54cc expected=0xf45b70e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#290 [PC] | actual=0xf355aa70 expected=0xf45b70ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#291 [PC] | actual=0x342db164 expected=0x833e0ccc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#292 [PC] | actual=0xf12dabd8 expected=0x833e0cd0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#293 [PC] | actual=0xf12dabe0 expected=0xf12dabd4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#294 [PC] | actual=0xf12dabe8 expected=0xf12dabd8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#295 [PC] | actual=0x3a3e4a9c expected=0xf12dabdc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#296 [PC] | actual=0xf533eccc expected=0xf12dabe0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#297 [PC] | actual=0xf533ecd4 expected=0x5d85abc8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#298 [PC] | actual=0x6bfc7d74 expected=0x5d85abcc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 5995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#299 [PC] | actual=0x6bfc7d7c expected=0x5d85abd0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#300 [PC] | actual=0x73005de8 expected=0x5d85abd4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#301 [PC] | actual=0x43f2167c expected=0x5d85abd8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#302 [PC] | actual=0xc42bd000 expected=0xc3979a44
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#303 [PC] | actual=0xaabba040 expected=0xc42bcffc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#304 [PC] | actual=0xaabba048 expected=0xaabba03c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#305 [PC] | actual=0x9f28a7e0 expected=0xaabba040
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#306 [PC] | actual=0x9ced12fc expected=0xaabba044
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#307 [PC] | actual=0x83d2852c expected=0x9ced12f8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#308 [PC] | actual=0x33b9b0b0 expected=0x83d28528
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#309 [PC] | actual=0x33b9b0b8 expected=0x83d2852c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#310 [PC] | actual=0xfa18fbd4 expected=0x83d28530
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#311 [PC] | actual=0x22fe13d0 expected=0x1668dff0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#312 [PC] | actual=0x27d9d3c8 expected=0x22fe13cc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#313 [PC] | actual=0x53621e60 expected=0x22fe13d0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#314 [PC] | actual=0x53621e68 expected=0x22fe13d4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#315 [PC] | actual=0xce1a46a4 expected=0x22fe13d8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#316 [PC] | actual=0xce1a46ac expected=0xce1a46a0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#317 [PC] | actual=0x2e5e6b0c expected=0xce1a46a4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#318 [PC] | actual=0x2e5e6b14 expected=0xce1a46a8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#319 [PC] | actual=0xaec9be60 expected=0xce1a46ac
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#320 [PC] | actual=0x845b41ac expected=0xce1a46b0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#321 [PC] | actual=0x845b41b4 expected=0xce1a46b4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#322 [PC] | actual=0x845b41bc expected=0xce1a46b8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#323 [PC] | actual=0xada415d4 expected=0xce1a46bc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#324 [PC] | actual=0x689349d4 expected=0xce1a46c0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#325 [PC] | actual=0x000643bc expected=0x689349d0
+UVM_INFO pc_tests.sv(178) @ 6525: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC12_UNCONSTRAINED_RANDOM ═══
+UVM_INFO pc_tests.sv(140) @ 6525: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC13_RANDOM_FREEZE_PATTERN ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#326 [PC] | actual=0x560779e0 expected=0x000643b8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#327 [PC] | actual=0x00000004 expected=0x560779dc
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 6555s failed at 6565s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 6565: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#328 [PC] | actual=0x1b46e484 expected=0x00000000
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#329 [PC] | actual=0x64148050 expected=0x07c8e858
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#330 [PC] | actual=0x8a978928 expected=0xdb4086b0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#331 [PC] | actual=0x033e3368 expected=0x5d544e68
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#332 [PC] | actual=0x5f0232b8 expected=0x86d8a5b0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#333 [PC] | actual=0x6f42dc44 expected=0x5f0232b4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#334 [PC] | actual=0xbb600eb0 expected=0x35032fb4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#335 [PC] | actual=0xbb600eb8 expected=0x35032fb8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#336 [PC] | actual=0x8b21c9d8 expected=0x35032fbc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#337 [PC] | actual=0xd83d3794 expected=0xdf7b71d8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#338 [PC] | actual=0x5446d014 expected=0xbd822df0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#339 [PC] | actual=0xed1553e4 expected=0xd8dedd1c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#340 [PC] | actual=0x741117a0 expected=0x4e0030c0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#341 [PC] | actual=0xa61d2e04 expected=0xfccd952c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#342 [PC] | actual=0x11602a54 expected=0xa61d2e00
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#343 [PC] | actual=0x6f108430 expected=0x183fcd34
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#344 [PC] | actual=0xcfd1e238 expected=0x7f6352e0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#345 [PC] | actual=0x83312adc expected=0xcfd1e234
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#346 [PC] | actual=0x6f3971b0 expected=0xcfd1e238
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#347 [PC] | actual=0xbc476134 expected=0xcfd1e23c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#348 [PC] | actual=0x8dd4f124 expected=0xa13d81a0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 6995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#349 [PC] | actual=0x7c57b5a0 expected=0xa13d81a4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#350 [PC] | actual=0x57f32c04 expected=0xb7920f20
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#351 [PC] | actual=0x6dff8d10 expected=0x57f32c00
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#352 [PC] | actual=0xb8d7aa28 expected=0xba319350
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#353 [PC] | actual=0x8e38785c expected=0xb8d7aa24
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#354 [PC] | actual=0x7d7a0290 expected=0x70204b14
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#355 [PC] | actual=0x503db838 expected=0xdaa2cf0c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#356 [PC] | actual=0x81129220 expected=0x5106c464
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#357 [PC] | actual=0xdb0802d4 expected=0xa9a538e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#358 [PC] | actual=0x8af70cb0 expected=0xec468cfc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#359 [PC] | actual=0x939c7bfc expected=0x8af70cac
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#360 [PC] | actual=0x939c7c04 expected=0x2691c43c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#361 [PC] | actual=0xbe4eb620 expected=0x2691c440
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#362 [PC] | actual=0xe24a673c expected=0xbe4eb61c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#363 [PC] | actual=0x177cbe60 expected=0xde331b68
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#364 [PC] | actual=0x38c25428 expected=0xde331b6c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#365 [PC] | actual=0x69a9a10c expected=0x38c25424
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#366 [PC] | actual=0xe12402a8 expected=0xfb0cf40c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#367 [PC] | actual=0x8de15c4c expected=0x7d9e85c8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#368 [PC] | actual=0xce98d8f0 expected=0x469307ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#369 [PC] | actual=0x35fe2258 expected=0xce98d8ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#370 [PC] | actual=0xb973a2f0 expected=0xdcf8d870
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#371 [PC] | actual=0x000d9078 expected=0x08ab3594
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#372 [PC] | actual=0x789ff6f0 expected=0xefdc428c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#373 [PC] | actual=0xd1a4ea98 expected=0xe5ff9738
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#374 [PC] | actual=0x9b65a244 expected=0x78fb8af8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#375 [PC] | actual=0x6c0c5624 expected=0x78fb8afc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#376 [PC] | actual=0xbab570f0 expected=0x78fb8b00
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#377 [PC] | actual=0x1c4ca0cc expected=0x241da2dc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#378 [PC] | actual=0x00e876e0 expected=0x0f4782e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#379 [PC] | actual=0xd0b8f3a8 expected=0x0f4782ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#380 [PC] | actual=0x71370964 expected=0x0f4782f0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#381 [PC] | actual=0x9233ca40 expected=0x906d9960
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#382 [PC] | actual=0xba4f7750 expected=0x9d19d05c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#383 [PC] | actual=0xf95bd490 expected=0xeef375c0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#384 [PC] | actual=0xf95bd498 expected=0xc7363ff0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#385 [PC] | actual=0xf1574f90 expected=0xc7363ff4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#386 [PC] | actual=0x66157e98 expected=0xf1574f8c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#387 [PC] | actual=0x9b98eb94 expected=0xb0208510
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#388 [PC] | actual=0x9532cce8 expected=0x2a308c6c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#389 [PC] | actual=0x2ce95580 expected=0x2a308c70
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#390 [PC] | actual=0xd7371a88 expected=0x2a308c74
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#391 [PC] | actual=0x7824efb8 expected=0x9ea36f04
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#392 [PC] | actual=0xd854f3ec expected=0x8dcd968c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#393 [PC] | actual=0x35c07804 expected=0xc56c184c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#394 [PC] | actual=0xd43cd8f4 expected=0x8bda1fe4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#395 [PC] | actual=0x09d4eb6c expected=0x32da2024
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#396 [PC] | actual=0x02f6fc1c expected=0xee66d1d8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#397 [PC] | actual=0xace8a11c expected=0xee66d1dc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#398 [PC] | actual=0xcbbc05ec expected=0xee66d1e0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 7995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#399 [PC] | actual=0x0dd06de0 expected=0xee66d1e4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#400 [PC] | actual=0x86db6264 expected=0x0dd06ddc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#401 [PC] | actual=0x2007fa88 expected=0xfc1a5430
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#402 [PC] | actual=0x568e0f18 expected=0x78542984
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#403 [PC] | actual=0x83202d0c expected=0xa6507788
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#404 [PC] | actual=0xb1d58e18 expected=0xadf743f0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#405 [PC] | actual=0x54263f00 expected=0xadf743f4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#406 [PC] | actual=0xba4df4d0 expected=0x5c07e7e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#407 [PC] | actual=0xf2a77600 expected=0xcfd093f8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#408 [PC] | actual=0x5dfd8a8c expected=0xbfc2833c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#409 [PC] | actual=0xc083a8dc expected=0xff189ebc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8215: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#410 [PC] | actual=0x81c55868 expected=0xa1cb1578
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8235: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#411 [PC] | actual=0x398cc91c expected=0xa1cb157c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8255: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#412 [PC] | actual=0xd886e744 expected=0x398cc918
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8275: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#413 [PC] | actual=0x3389ceb0 expected=0x3c0a80cc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8295: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#414 [PC] | actual=0x2df7a70c expected=0x3389ceac
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8315: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#415 [PC] | actual=0xa2239fcc expected=0xf4f31d5c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8335: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#416 [PC] | actual=0x4039c240 expected=0xa23c1e38
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8355: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#417 [PC] | actual=0x1f566984 expected=0x4039c23c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8375: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#418 [PC] | actual=0x0e41803c expected=0x1ca59a58
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8395: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#419 [PC] | actual=0xdc9ce418 expected=0xeb7ba5a8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8415: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#420 [PC] | actual=0x0dd8df44 expected=0xdc9ce414
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8435: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#421 [PC] | actual=0x0dd8df4c expected=0x0ab613e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8455: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#422 [PC] | actual=0x4a2d03c0 expected=0x0ab613ec
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8475: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#423 [PC] | actual=0xc783f3d4 expected=0x0ab613f0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8495: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#424 [PC] | actual=0x739058f8 expected=0x5c306f40
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8515: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#425 [PC] | actual=0x83daf5f4 expected=0x739058f4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8535: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#426 [PC] | actual=0xf33da73c expected=0x2d077314
+UVM_INFO pc_tests.sv(178) @ 8535: uvm_test_top [PC_ALL_TESTS] ═══ Completed TC13_RANDOM_FREEZE_PATTERN ═══
+UVM_INFO pc_tests.sv(140) @ 8535: uvm_test_top [PC_ALL_TESTS] ═══ Starting TC14_WEIGHTED_PC_SRC ═══
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8555: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#427 [PC] | actual=0x00000000 expected=0xb19412a0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8575: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#428 [PC] | actual=0x00000008 expected=0xf8296478
+"pc_assertions.sv", 29: top.dut.u_pc_assert.A01_RESET_PC: started at 8565s failed at 8575s
+	Offending '(pc_current == 32'b0)'
+UVM_ERROR pc_assertions.sv(31) @ 8575: reporter [A01_FAIL] A01: PC not 0x0 after reset
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8595: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#429 [PC] | actual=0x00000010 expected=0xf829647c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8615: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#430 [PC] | actual=0x00000018 expected=0xf8296480
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8635: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#431 [PC] | actual=0xb4fbe504 expected=0xf8296484
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8655: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#432 [PC] | actual=0x28300124 expected=0xb4fbe500
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8675: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#433 [PC] | actual=0x2830012c expected=0x29194df0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8695: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#434 [PC] | actual=0x28300134 expected=0x29194df4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8715: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#435 [PC] | actual=0x2830013c expected=0x29194df8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8735: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#436 [PC] | actual=0x28300144 expected=0x29194dfc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8755: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#437 [PC] | actual=0xaec820ec expected=0x29194e00
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8775: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#438 [PC] | actual=0xaec820f4 expected=0xe07e53e4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8795: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#439 [PC] | actual=0xfdfd3268 expected=0xe07e53e8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8815: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#440 [PC] | actual=0x72941454 expected=0x6f80ef98
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8835: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#441 [PC] | actual=0x5ca44c7c expected=0x67b84e48
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8855: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#442 [PC] | actual=0x5ca44c84 expected=0x5ca44c78
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8875: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#443 [PC] | actual=0x9eebf15c expected=0x5ca44c7c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8895: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#444 [PC] | actual=0x9eebf164 expected=0x9eebf158
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8915: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#445 [PC] | actual=0xfa93609c expected=0x9eebf15c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8935: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#446 [PC] | actual=0xe553f9e4 expected=0x9eebf160
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8955: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#447 [PC] | actual=0xe553f9ec expected=0xaa3a8438
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8975: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#448 [PC] | actual=0xd04791c4 expected=0xaa3a843c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 8995: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#449 [PC] | actual=0xd04791cc expected=0xd04791c0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9015: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#450 [PC] | actual=0x4ebb6460 expected=0xd04791c4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9035: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#451 [PC] | actual=0x4ebb6468 expected=0xa365a3f0
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9055: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#452 [PC] | actual=0xf4cd5668 expected=0xa365a3f4
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9075: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#453 [PC] | actual=0xf4cd5670 expected=0xa365a3f8
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9095: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#454 [PC] | actual=0xf4cd5678 expected=0xa365a3fc
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9115: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#455 [PC] | actual=0x00cca660 expected=0xa365a400
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9135: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#456 [PC] | actual=0x99a31cbc expected=0xa365a404
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9155: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#457 [PC] | actual=0x289c6230 expected=0xa365a408
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9175: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#458 [PC] | actual=0x289c6238 expected=0xa365a40c
+UVM_ERROR riscv_base_scoreboard.sv(136) @ 9195: uvm_test_top.env.sbd [SBD_FAIL] FAIL | tx#459 [PC] | actual=0xcd98331c expected=0xa365a410
+UVM_FATAL /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_phase.svh(1495) @ 9200: reporter [PH_TIMEOUT] Default timeout of 9200 hit, indicating a probable testbench issue
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 9200: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 9200: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   42
+UVM_WARNING :    0
+UVM_ERROR :  468
+UVM_FATAL :    1
+** Report counts by id
+[A01_FAIL]    15
+[BASE_TEST]     1
+[NO_DPI_TSTNAME]     1
+[PC_ALL_TESTS]    27
+[PC_DRV]     1
+[PH_TIMEOUT]     1
+[RNTST]     1
+[SBD_FAIL]   453
+[SBD_PASS]     7
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 135.
+$finish at simulation time                 9200
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 9200
+CPU Time:      0.240 seconds;       Data structure size:   0.6Mb
+Wed Mar 18 12:28:55 2026

@@ -1,0 +1,463 @@
+Group : $unit::pc_coverage::cg04_pc_values
+
+===============================================================================
+Group : $unit::pc_coverage::cg04_pc_values
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 63.89 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::pc_coverage::cg04_pc_values
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 9        3         6       63.89   
+
+
+Variables for Group  $unit::pc_coverage::cg04_pc_values
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_pc_current 4        1         3       75.00   100  1      1        0                    
+cp_pc_next    3        1         2       66.67   100  1      1        0                    
+cp_wrap       2        1         1       50.00   100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pc_current
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        1         3       75.00   
+
+
+User Defined Bins for cp_pc_current
+
+
+Uncovered bins
+
+NAME        COUNT AT LEAST NUMBER 
+max_aligned 0     1        1      
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+wrap      9     1        
+mid_range 26    1        
+zero      9     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pc_next
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        1         2       66.67   
+
+
+User Defined Bins for cp_pc_next
+
+
+Uncovered bins
+
+NAME     COUNT AT LEAST NUMBER 
+max_next 0     1        1      
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+mid_next  26    1        
+zero_next 9     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_wrap
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        1         1       50.00   
+
+
+User Defined Bins for cp_wrap
+
+
+Uncovered bins
+
+NAME          COUNT AT LEAST NUMBER 
+wrap_occurred 0     1        1      
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+no_wrap 460   1        
+
+
+Group : $unit::pc_coverage::cg03_rst
+
+===============================================================================
+Group : $unit::pc_coverage::cg03_rst
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 69.44 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::pc_coverage::cg03_rst
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 12       5         7       69.44   
+
+
+Variables for Group  $unit::pc_coverage::cg03_rst
+
+
+VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_rst          2        0         2       100.00  100  1      1        0                    
+cp_rst_with_src 6        4         2       33.33   100  1      1        0                    
+cp_rst_freeze   4        1         3       75.00   100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rst
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rst
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+deasserted 448   1        
+asserted   12    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rst_with_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 6        4         2       33.33   
+
+
+User Defined Bins for cp_rst_with_src
+
+
+Uncovered bins
+
+NAME            COUNT AT LEAST NUMBER 
+rst_with_trap   0     1        1      
+rst_with_mret   0     1        1      
+rst_with_jalr   0     1        1      
+rst_with_branch 0     1        1      
+
+
+Covered bins
+
+NAME         COUNT AT LEAST 
+no_rst       448   1        
+rst_with_seq 12    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rst_freeze
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        1         3       75.00   
+
+
+User Defined Bins for cp_rst_freeze
+
+
+Uncovered bins
+
+NAME           COUNT AT LEAST NUMBER 
+rst_and_freeze 0     1        1      
+
+
+Covered bins
+
+NAME        COUNT AT LEAST 
+rst_only    12    1        
+freeze_only 6     1        
+normal      442   1        
+
+
+Group : $unit::pc_coverage::cg01_pc_src
+
+===============================================================================
+Group : $unit::pc_coverage::cg01_pc_src
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 86.11 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::pc_coverage::cg01_pc_src
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   12       5         7       58.33   
+
+
+Variables for Group  $unit::pc_coverage::cg01_pc_src
+
+
+VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_pc_src 6        0         6       100.00  100  1      1        0                    
+cp_freeze 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::pc_coverage::cg01_pc_src
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_src_freeze 12       5         7       58.33   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pc_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 6        0         6       100.00  
+
+
+User Defined Bins for cp_pc_src
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+undef     66    1        
+trap      44    1        
+mret      43    1        
+jalr      51    1        
+branch    50    1        
+seq_fetch 206   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_freeze
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+frozen 6     1        
+active 454   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_src_freeze
+
+
+Samples crossed: cp_pc_src cp_freeze
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 12       5         7       58.33   5       
+
+
+Automatically Generated Cross Bins for cx_src_freeze
+
+
+Uncovered bins
+
+cp_pc_src                             cp_freeze COUNT AT LEAST NUMBER 
+[undef , trap , mret , jalr , branch] [frozen]  --    --       5      
+
+
+Covered bins
+
+cp_pc_src cp_freeze COUNT AT LEAST 
+undef     active    66    1        
+trap      active    44    1        
+mret      active    43    1        
+jalr      active    51    1        
+branch    active    50    1        
+seq_fetch active    200   1        
+seq_fetch frozen    6     1        
+
+
+Group : $unit::pc_coverage::cg02_freeze
+
+===============================================================================
+Group : $unit::pc_coverage::cg02_freeze
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 87.50 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/verification/pipeline_if_id/pc/pc_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::pc_coverage::cg02_freeze
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        1         7       91.67   
+Crosses   4        1         3       75.00   
+
+
+Variables for Group  $unit::pc_coverage::cg02_freeze
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_freeze     2        0         2       100.00  100  1      1        0                    
+cp_freeze_src 4        1         3       75.00   100  1      1        0                    
+cp_rst        2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::pc_coverage::cg02_freeze
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_freeze_rst 4        1         3       75.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_freeze
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+frozen 6     1        
+active 454   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        1         3       75.00   
+
+
+User Defined Bins for cp_freeze_src
+
+
+Uncovered bins
+
+NAME        COUNT AT LEAST NUMBER 
+both_freeze 0     1        1      
+
+
+Covered bins
+
+NAME           COUNT AT LEAST 
+buf_full_only  2     1        
+pc_freeze_only 4     1        
+no_freeze      454   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rst
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rst
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+deasserted 448   1        
+asserted   12    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_freeze_rst
+
+
+Samples crossed: cp_freeze cp_rst
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        1         3       75.00   1       
+
+
+Automatically Generated Cross Bins for cx_freeze_rst
+
+
+Uncovered bins
+
+cp_freeze cp_rst     COUNT AT LEAST NUMBER 
+[frozen]  [asserted] 0     1        1      
+
+
+Covered bins
+
+cp_freeze cp_rst     COUNT AT LEAST 
+frozen    deasserted 6     1        
+active    deasserted 442   1        
+active    asserted   12    1        
+
+

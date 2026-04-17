@@ -1,0 +1,6 @@
+read_file -type verilog IdIeRegister.v
+set_option top IdIeRegister
+set_option projectwdir .
+read_file -type sgdc IdIeRegister.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top IdIeRegister

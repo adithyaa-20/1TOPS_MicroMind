@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog if_id_register.v
+#BackRefFile:/home/tops/verification/pipeline_if_id/pipe_reg_if_id/if_id_register.prj #LineNumber:1
+read_file -type sgdc if_id_register_sgdc.sgdc
+
+##Common Options Section
+
+set_option top if_id_register
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

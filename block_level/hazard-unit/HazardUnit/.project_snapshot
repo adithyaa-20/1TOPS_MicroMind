@@ -1,0 +1,15 @@
+##Data Import Section
+
+read_file -type verilog HazardUnit.v
+#BackRefFile:/home/tops/verification/block_level/hazard-unit/HazardUnit.prj #LineNumber:1
+
+##Common Options Section
+
+set_option top HazardUnit
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

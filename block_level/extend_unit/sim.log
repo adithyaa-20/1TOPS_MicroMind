@@ -1,0 +1,117 @@
+Command: /home/tops/verification/block_level/extend_unit/./simv_ext -cm line+cond+fsm+tgl+branch+assert -cm_name extend_unit_full_v1 +UVM_TESTNAME=extend_unit_full_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=50000000,YES -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Apr 17 10:13 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test extend_unit_full_test...
+UVM_INFO ../common_riscv.sv/riscv_base_test.sv(60) @ 0: uvm_test_top [BASE_TEST] UVM Component Topology:
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               extend_unit_full_test   -     @344 
+  env                      extend_unit_env         -     @357 
+    agt                    extend_unit_agent       -     @366 
+      drv                  extend_unit_driver      -     @541 
+        rsp_port           uvm_analysis_port       -     @560 
+        seq_item_port      uvm_seq_item_pull_port  -     @550 
+      mon                  extend_unit_monitor     -     @570 
+        ap_port            uvm_analysis_port       -     @580 
+      sqr                  extend_unit_sequencer   -     @404 
+        rsp_export         uvm_analysis_export     -     @413 
+        seq_item_export    uvm_seq_item_pull_imp   -     @531 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    cov                    extend_unit_coverage    -     @384 
+      analysis_imp         uvm_analysis_imp        -     @393 
+    sbd                    extend_unit_scoreboard  -     @375 
+      ap_imp               uvm_analysis_imp        -     @596 
+--------------------------------------------------------------
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO extend_unit_test.sv(300) @ 0: uvm_test_top [EXT_FULL_TEST] === Phase 1: Directed corner cases ===
+UVM_INFO extend_unit_sequences.sv(154) @ 765: uvm_test_top.env.agt.sqr@@d_seq [EXT_DIR_SEQ] Directed + corner-case sequence done
+UVM_INFO extend_unit_test.sv(304) @ 765: uvm_test_top [EXT_FULL_TEST] === Phase 2: Per-type sweep (3500 txns) ===
+UVM_INFO extend_unit_sequences.sv(183) @ 765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=000 (500 txns)
+UVM_INFO extend_unit_sequences.sv(183) @ 10765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=001 (500 txns)
+UVM_INFO extend_unit_sequences.sv(183) @ 20765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=010 (500 txns)
+UVM_INFO extend_unit_sequences.sv(183) @ 30765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=011 (500 txns)
+UVM_INFO extend_unit_sequences.sv(183) @ 40765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=100 (500 txns)
+UVM_INFO extend_unit_sequences.sv(183) @ 50765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=101 (500 txns)
+UVM_INFO extend_unit_sequences.sv(183) @ 60765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=110 (500 txns)
+UVM_INFO extend_unit_sequences.sv(194) @ 70765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Per-type sweep done: 7 x 500 = 3500 transactions
+UVM_INFO extend_unit_test.sv(309) @ 70765: uvm_test_top [EXT_FULL_TEST] === Phase 3: Weighted distribution (1000 txns) ===
+UVM_INFO extend_unit_sequences.sv(236) @ 90765: uvm_test_top.env.agt.sqr@@w_seq [EXT_WEIGHTED_SEQ] Weighted sequence done: 1000 transactions
+UVM_INFO extend_unit_test.sv(314) @ 90765: uvm_test_top [EXT_FULL_TEST] === Phase 4: Sign bit stress (500 txns) ===
+UVM_INFO extend_unit_sequences.sv(272) @ 100765: uvm_test_top.env.agt.sqr@@s_seq [EXT_SIGN_SEQ] Sign bit stress done: 500 transactions
+UVM_INFO extend_unit_test.sv(319) @ 100765: uvm_test_top [EXT_FULL_TEST] === Phase 5: Back-to-back switch (700 txns) ===
+UVM_INFO extend_unit_sequences.sv(312) @ 114765: uvm_test_top.env.agt.sqr@@sw_seq [EXT_SWITCH_SEQ] Back-to-back switch done: 700 transactions
+UVM_INFO extend_unit_test.sv(324) @ 114765: uvm_test_top [EXT_FULL_TEST] === Phase 6: Rapid encoding switch (5000 txns) ===
+UVM_INFO extend_unit_sequences.sv(389) @ 214765: uvm_test_top.env.agt.sqr@@r_seq [EXT_RAPID_SEQ] Rapid encoding switch done: 5000 transactions
+UVM_INFO extend_unit_test.sv(329) @ 214765: uvm_test_top [EXT_FULL_TEST] === Phase 7: Long run single encoding (10000 txns) ===
+UVM_INFO extend_unit_sequences.sv(423) @ 414765: uvm_test_top.env.agt.sqr@@l_seq [EXT_LONGRUN_SEQ] Long run done: 10000 transactions
+UVM_INFO extend_unit_test.sv(334) @ 414765: uvm_test_top [EXT_FULL_TEST] === Phase 8: Alternating sign stress (2000 txns) ===
+UVM_INFO extend_unit_sequences.sv(459) @ 454765: uvm_test_top.env.agt.sqr@@a_seq [EXT_ALTSIGN_SEQ] Alternating sign stress done: 2000 transactions
+UVM_INFO extend_unit_test.sv(339) @ 454765: uvm_test_top [EXT_FULL_TEST] === Phase 9: Full random (2000 txns) ===
+UVM_INFO extend_unit_sequences.sv(48) @ 494765: uvm_test_top.env.agt.sqr@@rnd_seq [EXT_RAND_SEQ] Rand sequence done: 2000 transactions
+UVM_INFO extend_unit_test.sv(345) @ 494765: uvm_test_top [EXT_FULL_TEST] === Phase 10: Undefined imm_src (100 txns) ===
+
+Error-[FCIBH] Illegal bin hit
+/home/tops/verification/block_level/extend_unit/extend_unit_coverage.sv, 37
+$unit, "extend_unit_coverage::cg_extend"
+  VERIFICATION ERROR (FUNCTIONAL COVERAGE) : At time 494785, Illegal state bin
+  undef of coverpoint cp_imm_src in covergroup extend_unit_coverage::cg_extend
+  got hit with value 0x7
+  Covergroup Instance: extend_unit_tb_top.me.obj.cg_extend 
+  Design hierarchy: $unit
+
+#0 in \extend_unit_coverage::sample_coverage  at extend_unit_coverage.sv:110
+#1 in \riscv_base_coverage#($unit::extend_unit_seq_item)::write  at ../common_riscv.sv/riscv_base_coverage.sv:63
+#2 in \uvm_analysis_imp#($unit::extend_unit_seq_item,uvm_pkg::uvm_subscriber#($unit::extend_unit_seq_item))::write  at /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/tlm1/uvm_analysis_port.svh:125
+#3 in \uvm_analysis_port#($unit::extend_unit_seq_item)::write  at /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/tlm1/uvm_analysis_port.svh:80
+#4 in \riscv_base_monitor#($unit::extend_unit_seq_item)::run_phase  at ../common_riscv.sv/riscv_base_monitor.sv:79
+#5 in \uvm_run_phase::exec_task  at /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_common_phases.svh:269
+#6 in \uvm_task_phase::execute  at /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_task_phase.svh:152
+#7 in \uvm_phase::execute_phase  at /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_phase.svh:1414
+#8 in \uvm_phase::m_run_phases  at /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_phase.svh:2219
+"extend_unit_assertions.sv", 151: extend_unit_tb_top.u_extend_unit.u_ext_assert.C01_I_TYPE_SEEN, 49479 attempts, 24563 match
+"extend_unit_assertions.sv", 152: extend_unit_tb_top.u_extend_unit.u_ext_assert.C02_S_TYPE_SEEN, 49479 attempts, 4244 match
+"extend_unit_assertions.sv", 153: extend_unit_tb_top.u_extend_unit.u_ext_assert.C03_B_TYPE_SEEN, 49479 attempts, 4200 match
+"extend_unit_assertions.sv", 154: extend_unit_tb_top.u_extend_unit.u_ext_assert.C04_U_LUI_SEEN, 49479 attempts, 4114 match
+"extend_unit_assertions.sv", 155: extend_unit_tb_top.u_extend_unit.u_ext_assert.C05_U_AUIPC_SEEN, 49479 attempts, 4106 match
+"extend_unit_assertions.sv", 156: extend_unit_tb_top.u_extend_unit.u_ext_assert.C06_J_TYPE_SEEN, 49479 attempts, 4108 match
+"extend_unit_assertions.sv", 157: extend_unit_tb_top.u_extend_unit.u_ext_assert.C07_JALR_SEEN, 49479 attempts, 4142 match
+"extend_unit_assertions.sv", 158: extend_unit_tb_top.u_extend_unit.u_ext_assert.C08_SIGN_BIT_NEG, 49479 attempts, 24564 match
+"extend_unit_assertions.sv", 159: extend_unit_tb_top.u_extend_unit.u_ext_assert.C09_SIGN_BIT_POS, 49479 attempts, 24914 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 494785
+CPU Time:      1.490 seconds;       Data structure size:   0.6Mb
+Fri Apr 17 10:13:06 2026

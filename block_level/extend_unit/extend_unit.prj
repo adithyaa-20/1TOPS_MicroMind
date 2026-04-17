@@ -1,0 +1,18 @@
+## --- Design Reading Section ---
+# This tells SpyGlass which Verilog file to analyze
+read_file -type verilog extend_unit.v
+
+# This fixes the STX_VE_485 error by pointing to header.vh
+# If header.vh is in the same folder as this .prj file, use "."
+set_option incdir { . }
+
+## --- Project Configuration ---
+set_option top extend_unit
+set_option projectwdir .
+
+## --- Methodology and Goals ---
+# Setting methodology before the goal avoids the tool warnings you saw
+set_option active_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+
+# Now run the RTL Lint goal
+current_goal lint/lint_rtl -top extend_unit
