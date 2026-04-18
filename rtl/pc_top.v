@@ -43,13 +43,13 @@ module program_counter #(
     always @(*) begin
         new_pc = pc_next_in;
 
-        case (pc_src)
-            3'b000: new_pc = pc_next_in;
-            3'b001: new_pc = pc_target;
-            3'b010: new_pc = jalr_pc;
-            3'b011: new_pc = mret_pc;
-            3'b100: new_pc = trap_pc;
-            default: new_pc = pc_next_in;
+       case (pc_src)
+            `PC_NEXT   : new_pc = pc_next_in;
+            `PC_TARGET : new_pc = pc_target;
+            `PC_JALR   : new_pc = jalr_pc;
+            `PC_MRET   : new_pc = mret_pc;
+            `PC_TRAP   : new_pc = trap_pc;
+            default    : new_pc = pc_next_in;
         endcase
     end
 
