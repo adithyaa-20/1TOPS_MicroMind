@@ -1,0 +1,1221 @@
+Command: /home/tops/1TOPS_MicroMind/soc_integration/tb/sim/./simv +UVM_TESTNAME=UartBaudRate19200WithBreakingErrorTest +UVM_VERBOSITY=UVM_MEDIUM +UVM_TIMEOUT=500000000000,YES +ntb_random_seed=1 -assert disable_all -cm_dir UartBaudRate19200WithBreakingErrorTest/UartBaudRate19200WithBreakingErrorTest.vdb -l UartBaudRate19200WithBreakingErrorTest/UartBaudRate19200WithBreakingErrorTest.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Apr 22 13:27 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartTxAgentBfm/UartTxDriverBfm.sv(53) @ 0: reporter [UART_TRANSMITTER_DRIVER_BFM] UART_TRANSMITTER_DRIVER_BFM
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartTxAgentBfm/UartTxMonitorBfm.sv(33) @ 0: reporter [UART_TRANSMITTER_MONITOR_BFM] UART_TRANSMITTER_MONITOR_BFM
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartRxAgentBfm/UartRxDriverBfm.sv(62) @ 0: reporter [UART_RECIEVER_DRIVER_BFM] UART_RECIEVER_DRIVER_BFM
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartRxAgentBfm/UartRxMonitorBfm.sv(34) @ 0: reporter [UART_RECEIVER_MONITOR_BFM] UART_RECEIVER_MONITOR_BFM
+UVM_INFO @ 0: reporter [RNTST] Running test UartBaudRate19200WithBreakingErrorTest...
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartTxAgentBfm/UartTxAgentBfm.sv(16) @ 0: reporter [uart transmitter agent bfm] UART TRANSMITTER AGENT BFM
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartRxAgentBfm/UartRxAgentBfm.sv(16) @ 0: reporter [uart receiver agent bfm] UART RECEIVER AGENT BFM
+UVM_INFO @ 0: reporter [TIMOUTSET] '+UVM_TIMEOUT=500000000000,YES' provided on the command line is being applied.
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+-----------------------------------------------------------------------------------------
+Name                                  Type                                    Size  Value
+-----------------------------------------------------------------------------------------
+uvm_test_top                          UartBaudRate19200WithBreakingErrorTest  -     @357 
+  uartEnv                             UartEnv                                 -     @407 
+    uartRxAgent                       UartRxAgent                             -     @572 
+      uartRxAgentAnalysisPort         uvm_analysis_port                       -     @601 
+      uartRxCoverage                  UartRxCoverage                          -     @582 
+        analysis_imp                  uvm_analysis_imp                        -     @591 
+      uartRxMonitorProxy              UartRxMonitorProxy                      -     @611 
+        uartRxMonitorAnalysisPort     uvm_analysis_port                       -     @620 
+    uartScoreboard                    UartScoreboard                          -     @554 
+      uartScoreboardRxAnalysisExport  uvm_analysis_export                     -     @643 
+      uartScoreboardRxAnalysisFifo    uvm_tlm_analysis_fifo #(T)              -     @712 
+        analysis_export               uvm_analysis_imp                        -     @761 
+        get_ap                        uvm_analysis_port                       -     @751 
+        get_peek_export               uvm_get_peek_imp                        -     @731 
+        put_ap                        uvm_analysis_port                       -     @741 
+        put_export                    uvm_put_imp                             -     @721 
+      uartScoreboardTxAnalysisExport  uvm_analysis_export                     -     @633 
+      uartScoreboardTxAnalysisFifo    uvm_tlm_analysis_fifo #(T)              -     @653 
+        analysis_export               uvm_analysis_imp                        -     @702 
+        get_ap                        uvm_analysis_port                       -     @692 
+        get_peek_export               uvm_get_peek_imp                        -     @672 
+        put_ap                        uvm_analysis_port                       -     @682 
+        put_export                    uvm_put_imp                             -     @662 
+    uartTxAgent                       UartTxAgent                             -     @563 
+      uartTxAgentAnalysisPort         uvm_analysis_port                       -     @978 
+      uartTxCoverage                  UartTxCoverage                          -     @959 
+        analysis_imp                  uvm_analysis_imp                        -     @968 
+      uartTxDriverProxy               UartTxDriverProxy                       -     @793 
+        rsp_port                      uvm_analysis_port                       -     @812 
+        seq_item_port                 uvm_seq_item_pull_port                  -     @802 
+      uartTxMonitorProxy              UartTxMonitorProxy                      -     @774 
+        uartTxMonitorAnalysisPort     uvm_analysis_port                       -     @783 
+      uartTxSequencer                 UartTxSequencer                         -     @822 
+        rsp_export                    uvm_analysis_export                     -     @831 
+        seq_item_export               uvm_seq_item_pull_imp                   -     @949 
+        arbitration_queue             array                                   0     -    
+        lock_queue                    array                                   0     -    
+        num_last_reqs                 integral                                32    'd1  
+        num_last_rsps                 integral                                32    'd1  
+    uartVirtualSequencer              UartVirtualSequencer                    -     @417 
+      rsp_export                      uvm_analysis_export                     -     @426 
+      seq_item_export                 uvm_seq_item_pull_imp                   -     @544 
+      arbitration_queue               array                                   0     -    
+      lock_queue                      array                                   0     -    
+      num_last_reqs                   integral                                32    'd1  
+      num_last_rsps                   integral                                32    'd1  
+-----------------------------------------------------------------------------------------
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartTxAgentBfm/UartTxDriverBfm.sv(110) @ 15000: reporter [UART_TRANSMITTER_DRIVER_BFM] RESET DETECTED
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartTxAgentBfm/UartTxMonitorBfm.sv(85) @ 15000: reporter [UART_TRANSMITTER_MONITOR_BFM] system reset activated
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartRxAgentBfm/UartRxMonitorBfm.sv(86) @ 15000: reporter [UART_RECEIVER_MONITOR_BFM] system reset activated
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartTxAgentBfm/UartTxDriverBfm.sv(115) @ 65000: reporter [UART_TRANSMITTER_DRIVER_BFM] RESET DEASSERTED
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartTxAgentBfm/UartTxMonitorBfm.sv(88) @ 65000: reporter [UART_TRANSMITTER_MONITOR_BFM] system reset deactivated
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hdlTop/uartRxAgentBfm/UartRxMonitorBfm.sv(89) @ 65000: reporter [UART_RECEIVER_MONITOR_BFM] system reset deactivated
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1059                                                                                                             
+  begin_time                   time               64    65000                                                                                                             
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 65000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000000 as uartDataType is  
+
+[TB] DUT configured: 9600 baud, 8N1, FIFO enabled
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 506945000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= 00000000
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1148                                                                                                             
+  begin_time                   time               64    510205000                                                                                                         
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 510205000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:00000000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= 00000000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(200) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MATCH SUCCESSFUL
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 1005810000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:00000000
+ receivingData:00000000
+ tx parity:0 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:1 rx parityError:1
+ tx breakingError:1 rx breakingError:1
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 1018765000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= 00000000
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1224                                                                                                             
+  begin_time                   time               64    1022025000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 1022025000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 0000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:0000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1256                                                                                                             
+  begin_time                   time               64    1599045000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 1599045000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1288                                                                                                             
+  begin_time                   time               64    2071745000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 2071745000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:0001000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= x0001000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(154) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit mismatch = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(155) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(176) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] No parity
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(182) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Parity Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(194) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Breaking Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(204) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MISMATCH
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:00000000
+ receivingData:x0001000
+ tx parity:0 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:1 rx parityError:0
+ tx breakingError:1 rx breakingError:0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 2164590000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= x0000000
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1370                                                                                                             
+  begin_time                   time               64    2414045000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 2414045000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1402                                                                                                             
+  begin_time                   time               64    2886745000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 2886745000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =   
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1434                                                                                                             
+  begin_time                   time               64    3307285000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 3307285000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:000000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= xx000000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(176) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] No parity
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(182) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Parity Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(194) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Breaking Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(204) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MISMATCH
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:x0000000
+ receivingData:xx000000
+ tx parity:1 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:0 rx parityError:1
+ tx breakingError:0 rx breakingError:1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 3349410000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= xxx00000
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1516                                                                                                             
+  begin_time                   time               64    3734345000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 3734345000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1548                                                                                                             
+  begin_time                   time               64    4259205000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 4259205000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =   
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:000100
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= xx001000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(154) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit mismatch = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(155) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(170) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Parity mismatch
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(182) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Parity Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(204) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MISMATCH
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:xxx00000
+ receivingData:xx001000
+ tx parity:1 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:0 rx parityError:1
+ tx breakingError:0 rx breakingError:0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 4690470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= xxx00000
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1628                                                                                                             
+  begin_time                   time               64    4731905000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 4731905000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1660                                                                                                             
+  begin_time                   time               64    5201345000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 5201345000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1692                                                                                                             
+  begin_time                   time               64    5543645000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 5543645000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:00000000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= 00000000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(182) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Parity Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(204) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MISMATCH
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:xxx00000
+ receivingData:00000000
+ tx parity:0 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:0 rx parityError:1
+ tx breakingError:1 rx breakingError:1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 5653950000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= xx000000
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1770                                                                                                             
+  begin_time                   time               64    5885945000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 5885945000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1802                                                                                                             
+  begin_time                   time               64    6397765000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 6397765000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:00000000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= 00000000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(182) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Parity Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(204) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MISMATCH
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:xx000000
+ receivingData:00000000
+ tx parity:0 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:1 rx parityError:0
+ tx breakingError:1 rx breakingError:1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 6897360000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= xx000000
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1880                                                                                                             
+  begin_time                   time               64    7026945000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 7026945000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1912                                                                                                             
+  begin_time                   time               64    7369245000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 7369245000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 1
+	Parity error injection = 1
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:00000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= xxx00000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(200) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MATCH SUCCESSFUL
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:xx000000
+ receivingData:xxx00000
+ tx parity:0 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:0 rx parityError:0
+ tx breakingError:1 rx breakingError:1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 7587420000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= xx000000
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @1988                                                                                                             
+  begin_time                   time               64    7841945000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 7841945000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =  
+ 	Parity Type is     
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @2020                                                                                                             
+  begin_time                   time               64    8226625000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 8226625000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =   
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 00000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE RECEIVER PROXY IS:000000
+
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(135) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing receivingData= xx000000
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 7
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 6
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = x,RecievingData = x
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 5
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 4
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 3
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 2
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(160) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Bit Match = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(161) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] TransmissionData = 0,RecievingData = 0
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(176) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] No parity
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(182) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Parity Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(194) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Breaking Error Occured
+UVM_ERROR /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(204) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] PACKET MISMATCH
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(207) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+ transmissionData:xx000000
+ receivingData:xx000000
+ tx parity:1 rx parity:0
+ tx framingError:1 rx framingError:1
+ tx parityError:1 rx parityError:0
+ tx breakingError:0 rx breakingError:1
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(132) @ 8596470000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] Printing transmissionData= xx000000
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:00000000
+
+--------------------------------------------------------
+Name                           Type               Size  Value                                                                                                             
+--------------------------------------------------------
+req                            UartTxTransaction  -     @2102                                                                                                             
+  begin_time                   time               64    8751485000                                                                                                        
+  depth                        int                32    'd3                                                                                                               
+  parent sequence (name)       string             29    uartTxBaseSequenceWithPattern                                                                                     
+  parent sequence (full name)  string             114   uvm_test_top.uartEnv.uartVirtualSequencer.uartVirtualTransmissionSequenceWithPattern.uartTxBaseSequenceWithPattern
+  sequencer                    string             48    uvm_test_top.uartEnv.uartTxAgent.uartTxSequencer                                                                  
+  transmissionData[7]          integral           1     'b0                                                                                                               
+  transmissionData[6]          integral           1     'b0                                                                                                               
+  transmissionData[5]          integral           1     'b0                                                                                                               
+  transmissionData[4]          integral           1     'b0                                                                                                               
+  transmissionData[3]          integral           1     'b0                                                                                                               
+  transmissionData[2]          integral           1     'b0                                                                                                               
+  transmissionData[1]          integral           1     'b0                                                                                                               
+  transmissionData[0]          integral           1     'b0                                                                                                               
+  parity                       integral           1     'bx                                                                                                               
+--------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxDriverProxy.sv(81) @ 8751485000: uvm_test_top.uartEnv.uartTxAgent.uartTxDriverProxy [[DRIVER PROXY]] 
+**************************************************************************************************************************************
+************************************************************	THE TRANSMITTER CONFIG FIELDS	****************************************
+	UartDataType =  
+	The baudrate of Uart =   K  
+	The parity enable =   
+ 	Parity Type is    
+ 	No. of stop bits = 
+	Oversampling method = 
+	framing error injection = 0
+	Parity error injection = 0
+	Breaking error injection = 1
+*********************************************************************************************************************************
+The orginal data being generated is 00000000
+
+Data to be sent from the Transmitter is: 000000 as uartDataType is  
+
+THE PACKET RECEIVED BY THE TRANSMITTER PROXY IS:000000
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 9093785000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartRxAgent/UartRxCoverage.sv(152) @ 9093785000: uvm_test_top.uartEnv.uartRxAgent.uartRxCoverage [UartRxCoverage] ******************** UART RX Agent Coverage = 57.84 % *********************
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 1 Summary:
+ TransmissionData:00000000
+ RecievingData:00000000
+ Packet matched
+ Parity match
+ Parity Error match
+ Breaking Error match
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 2 Summary:
+ TransmissionData:00000000
+ RecievingData:00001000
+ Packet mismatched
+ Parity match
+ Parity Error mismatch
+ Breaking Error mismatch
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 3 Summary:
+ TransmissionData:00000000
+ RecievingData:00000000
+ Packet mismatched
+ Parity mismatch
+ Parity Error mismatch
+ Breaking Error mismatch
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 4 Summary:
+ TransmissionData:00000000
+ RecievingData:00001000
+ Packet mismatched
+ Parity mismatch
+ Parity Error mismatch
+ Breaking Error match
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 5 Summary:
+ TransmissionData:00000000
+ RecievingData:00000000
+ Packet mismatched
+ Parity match
+ Parity Error mismatch
+ Breaking Error match
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 6 Summary:
+ TransmissionData:00000000
+ RecievingData:00000000
+ Packet mismatched
+ Parity match
+ Parity Error mismatch
+ Breaking Error match
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 7 Summary:
+ TransmissionData:00000000
+ RecievingData:00000000
+ Packet matched
+ Parity match
+ Parity Error match
+ Breaking Error match
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartEnv/UartScoreboard.sv(228) @ 9093785000: uvm_test_top.uartEnv.uartScoreboard [UartScoreboard] 
+Packet 8 Summary:
+ TransmissionData:00000000
+ RecievingData:00000000
+ Packet mismatched
+ Parity match
+ Parity Error mismatch
+ Breaking Error mismatch
+ Framing Error match
+
+----------------------------------------------------------------------------------------------------------------------------------------
+UVM_INFO /home/tops/1TOPS_MicroMind/soc_integration/tb/uart/src/hvlTop/uartTxAgent/UartTxCoverage.sv(152) @ 9093785000: uvm_test_top.uartEnv.uartTxAgent.uartTxCoverage [UartTxCoverage] ******************** UART TX Agent Coverage = 60.11 % *********************
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 9093785000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  205
+UVM_WARNING :    0
+UVM_ERROR :   16
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[TEST_DONE]     1
+[TIMOUTSET]     1
+[UART_RECEIVER_MONITOR_BFM]     3
+[UART_RECIEVER_DRIVER_BFM]     1
+[UART_TRANSMITTER_DRIVER_BFM]     3
+[UART_TRANSMITTER_MONITOR_BFM]     3
+[UVM/RELNOTES]     1
+[UVMTOP]     1
+[UartRxCoverage]     1
+[UartScoreboard]   182
+[UartTxCoverage]     1
+[[DRIVER PROXY]]    20
+[uart receiver agent bfm]     1
+[uart transmitter agent bfm]     1
+
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time           9093785000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 9093785000 ps
+CPU Time:      0.910 seconds;       Data structure size:   0.7Mb
+Wed Apr 22 13:27:02 2026
