@@ -8,7 +8,7 @@ VSRC=..
 TARGET_ARCH=
 
 # Choose name of executable 
-PRODUCTBASE=$(VSRC)/simv_lsbclear
+PRODUCTBASE=/home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear
 
 PRODUCT=$(PRODUCTBASE)
 

@@ -15,7 +15,7 @@ vcs -sverilog -full64 -ntb_opts uvm-1.2 \
     -cm line+cond+fsm+tgl+branch+assert \
     -cm_tgl portsonly \
     -cm_dir simv_lsbclear.vdb \
-    -o simv_lsbclear \
+    -o $(pwd)/simv_lsbclear \
     2>&1 | tee compile.log
 
 if [ ${PIPESTATUS[0]} -ne 0 ]; then
