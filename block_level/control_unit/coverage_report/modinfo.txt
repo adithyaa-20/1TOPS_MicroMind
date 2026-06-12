@@ -3573,249 +3573,10 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : cu_tb_top
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 63.89  66.67 --     100.00 --      25.00 --     
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/control_unit/ControlUnit_tb_top.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
- 63.89  66.67 --     100.00 --      25.00 --     cu_tb_top 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : cu_tb_top
-
-             Line No.   Total   Covered  Percent
-TOTAL                       12        8    66.67
-INITIAL            73        1        1   100.00
-ALWAYS             74        2        2   100.00
-INITIAL           133        1        1   100.00
-INITIAL           147        5        1    20.00
-INITIAL           161        3        3   100.00
-
-72                      
-73         1/1              initial clk = 1'b0;
-74         2/2              always #(`CLK_PERIOD / 2) clk = ~clk;
-75                      
-76                          // ─────────────────────────────────────────────────────────
-77                          // INTERFACE INSTANTIATION
-78                          // ─────────────────────────────────────────────────────────
-79                          cu_if cu_vif (.clk(clk));
-80                      
-81                          // ─────────────────────────────────────────────────────────
-82                          // DUT INSTANTIATION
-83                          // Wire the interface signals to the DUT ports
-84                          // ─────────────────────────────────────────────────────────
-85                          ControlUnit dut (
-86                              // Inputs
-87                              .op_code    (cu_vif.op_code),
-88                              .fn_3       (cu_vif.fn_3),
-89                              .fn_7       (cu_vif.fn_7),
-90                              // Outputs
-91                              .op_code_id (cu_vif.op_code_id),
-92                              .fn_3_id    (cu_vif.fn_3_id),
-93                              .result_src (cu_vif.result_src),
-94                              .mem_wr     (cu_vif.mem_wr),
-95                              .mem_r      (cu_vif.mem_r),
-96                              .alu_ctrl   (cu_vif.alu_ctrl),
-97                              .alu_src    (cu_vif.alu_src),
-98                              .reg_wr     (cu_vif.reg_wr),
-99                              .use_rs1    (cu_vif.use_rs1),
-100                             .use_rs2    (cu_vif.use_rs2),
-101                             .imm_src    (cu_vif.imm_src)
-102                         );
-103                     
-104                         // ─────────────────────────────────────────────────────────
-105                         // BIND SVA ASSERTION MODULE TO DUT
-106                         // The assertion module observes DUT ports directly.
-107                         // Bound signals are wired via the interface for clock.
-108                         // ─────────────────────────────────────────────────────────
-109                         bind ControlUnit cu_assertions u_cu_assert (
-110                             .clk        (cu_tb_top.clk),
-111                             .op_code    (op_code),
-112                             .fn_3       (fn_3),
-113                             .fn_7       (fn_7),
-114                             .op_code_id (op_code_id),
-115                             .fn_3_id    (fn_3_id),
-116                             .result_src (result_src),
-117                             .mem_wr     (mem_wr),
-118                             .mem_r      (mem_r),
-119                             .alu_ctrl   (alu_ctrl),
-120                             .alu_src    (alu_src),
-121                             .reg_wr     (reg_wr),
-122                             .use_rs1    (use_rs1),
-123                             .use_rs2    (use_rs2),
-124                             .imm_src    (imm_src)
-125                         );
-126                     
-127                         // ─────────────────────────────────────────────────────────
-128                         // REGISTER VIRTUAL INTERFACE IN UVM CONFIG_DB
-129                         // Both the driver and monitor retrieve this by name "cu_vif"
-130                         // Empty path "" means available at any hierarchy depth
-131                         // ─────────────────────────────────────────────────────────
-132                         initial begin
-133        1/1                  uvm_config_db #(virtual cu_if)::set(
-134                                 null,      // context = global
-135                                 "*",       // scope   = all components
-136                                 "cu_vif",  // name    = key used in get()
-137                                 cu_vif     // value   = actual interface
-138                             );
-139                         end
-140                     
-141                         // ─────────────────────────────────────────────────────────
-142                         // SIMULATION WATCHDOG
-143                         // Prevents runaway simulation in case of UVM stall.
-144                         // Timeout = MAX_SIM_CYCLES × CLK_PERIOD (ns)
-145                         // ─────────────────────────────────────────────────────────
-146                         initial begin
-147        1/2     ==>          #(`MAX_SIM_CYCLES * `CLK_PERIOD);
-148        0/2     ==>          `uvm_fatal("WATCHDOG",
-        `uvm_fatal("WATCHDOG",:
-148.1                   `ifdef ZEMI4UVM 
-148.2                         (* zemi4_uvm_attribute=1 *) 
-148.3                      `endif 
-148.4                      begin 
-148.5      0/1     ==>       if (uvm_report_enabled(UVM_NONE,UVM_FATAL,"WATCHDOG")) 
-148.6      0/1     ==>         uvm_report_fatal ("WATCHDOG", $sformatf("Simulation exceeded %0d cycles — ABORT",                      500000   ), UVM_NONE, "ControlUnit_tb_top.sv", 148, "", 1); 
-148.7                      end
-                   ==>  MISSING_ELSE
-149                                 $sformatf("Simulation exceeded %0d cycles — ABORT",
-150                                           `MAX_SIM_CYCLES))
-151        0/1     ==>          $finish;
-152                         end
-153                     
-154                         // ─────────────────────────────────────────────────────────
-155                         // UVM TEST KICK-OFF
-156                         // Test name supplied via +UVM_TESTNAME=<test_class_name>
-157                         // Default falls back to cu_regression_test if not specified
-158                         // ─────────────────────────────────────────────────────────
-159                         initial begin
-160                             // Optionally print start banner
-161        2/2                  `uvm_info("TB_TOP",
-uvm_info("T:
-161.1                   `ifdef ZEMI4UVM 
-161.2                         (* zemi4_uvm_attribute=1 *) 
-161.3                      `endif 
-161.4                      begin 
-161.5      1/1               if (uvm_report_enabled(UVM_LOW,UVM_INFO,"TB_TOP")) 
-161.6      1/1                 uvm_report_info ("TB_TOP", "\n╔══════════════════════════════════════╗\
-161.7                                \n║  RISC-V Control Unit UVM Testbench   ║\
-161.8                                \n║  Block Level Verification Start      ║\
-161.9                                \n╚══════════════════════════════════════╝", UVM_LOW, "ControlUnit_tb_top.sv", 161, "", 1); 
-161.10                     end
-                   ==>  MISSING_ELSE
-162                                 "\n╔══════════════════════════════════════╗\
-163                                  \n║  RISC-V Control Unit UVM Testbench   ║\
-164                                  \n║  Block Level Verification Start      ║\
-165                                  \n╚══════════════════════════════════════╝",
-166                                 UVM_LOW)
-167                     
-168        1/1                  run_test();
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : cu_tb_top
-                Total Covered Percent 
-Totals          1     1       100.00  
-Total Bits      2     2       100.00  
-Total Bits 0->1 1     1       100.00  
-Total Bits 1->0 1     1       100.00  
-
-                            
-Signals          1 1 100.00 
-Signal Bits      2 2 100.00 
-Signal Bits 0->1 1 1 100.00 
-Signal Bits 1->0 1 1 100.00 
-
-Signal Details
-    Toggle Toggle 1->0 Toggle 0->1 
-clk Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-Branch Coverage for Module : cu_tb_top
-         Line No. Total Covered Percent 
-Branches          4     1       25.00   
-IF       148      2     0       0.00    
-IF       161      2     1       50.00   
-
-
-148                `uvm_fatal("WATCHDOG",
-                   -1-                      
-                   ==>
-                   MISSING_ELSE
-                   ==>
-
-Branches:
-
--1- Status      
-1   Not Covered 
-0   Not Covered 
-
-
-161                `uvm_info("TB_TOP",
-                   -1-                   
-                   ==>
-                   MISSING_ELSE
-                   ==>
-
-Branches:
-
--1- Status      
-1   Covered     
-0   Not Covered 
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : cu_tb_top
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 63.89  66.67 --     100.00 --      25.00 --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 97.75  96.43 100.00 100.00 --      92.31 100.00 
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
- 63.89  66.67 --     100.00 --      25.00 --     cu_tb_top 
-
-
-Parent : 
-
-none
-----------------
-
-
-Subtrees :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
-100.00 --     --     100.00 --     --     --     cu_vif 
- 99.02  98.37 100.00 100.00 --      96.72 100.00 dut    
-
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
 Module : ControlUnit
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.77  98.37 100.00 100.00 --      96.72 --     
+ 99.18 100.00 100.00 100.00 --      96.72 --     
 
 Source File(s) : 
 
@@ -3824,7 +3585,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
- 98.77  98.37 100.00 100.00 --      96.72 --     cu_tb_top.dut 
+ 99.18 100.00 100.00 100.00 --      96.72 --     cu_tb_top.dut 
 
 
 
@@ -3832,298 +3593,302 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : ControlUnit
 
              Line No.   Total   Covered  Percent
-TOTAL                      184      181    98.37
-ALWAYS             30      184      181    98.37
+TOTAL                      181      181   100.00
+ALWAYS            208      181      181   100.00
 
-29                          // default values
-30         1/1              mem_wr     = 1'b0;
-31         1/1              mem_r      = 1'b0;
-32         1/1              alu_src    = 1'b0;
-33         1/1              reg_wr     = 1'b0;
-34         1/1              imm_src    = `IMM_ITYPE;
-35         1/1              alu_ctrl   = `ALU_DEFAULT;
-36         1/1              result_src = `RESULT_ALU;
-37         1/1              use_rs1    = 1'b0;
-38         1/1              use_rs2    = 1'b0;
-39         1/1              op_code_id = `OPCODE_DEFAULT;
-40         1/1              fn_3_id    = `FUNCT3_0;
-41                      
-42                          // R-TYPE
-43         1/1              if (op_code == `OPCODE_RTYPE) begin
-44         1/1                  reg_wr     = 1'b1;
-45         1/1                  alu_src    = 1'b0;
-46         1/1                  use_rs1    = 1'b1;
-47         1/1                  use_rs2    = 1'b1;
-48         1/1                  op_code_id = op_code;
-49         1/1                  fn_3_id    = fn_3;
-50                      
-51         1/1                  case (fn_3)
-52                                  `FUNCT3_0: begin
-53         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-54         1/1                              alu_ctrl   = `ALU_ADD;
-55         1/1                              result_src = `RESULT_ALU;
-56                                      end
-57         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-58         1/1                              alu_ctrl   = `ALU_MUL;
-59         1/1                              result_src = `RESULT_MD;
-60                                      end
-61         1/1                          else if (fn_7 == `FUNCT7_ALT) begin
-62         1/1                              alu_ctrl   = `ALU_SUB;
-63         1/1                              result_src = `RESULT_ALU;
-64                                   	end
-65                      		else begin
-66         1/1                       		result_src = `RESULT_ALU;
-67         1/1                       		alu_ctrl = `ALU_DEFAULT;
-68                          		end
-69                                  end
-70                      
-71                                  `FUNCT3_1: begin
-72         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-73         1/1                              alu_ctrl   = `ALU_SLL;
-74         1/1                              result_src = `RESULT_ALU;
-75                                      end
-76         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-77         1/1                              alu_ctrl   = `ALU_MULH;
-78         1/1                              result_src = `RESULT_MD;
-79                                      end
-80                      		else begin
-81         1/1                       		result_src = `RESULT_ALU;
-82         1/1                       		alu_ctrl = `ALU_DEFAULT;
-83                          		end
-84                                  end
-85                      
-86                                  `FUNCT3_2: begin
-87         1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-88         1/1                              alu_ctrl   = `ALU_SLT;
-89         1/1                              result_src = `RESULT_ALU;
-90                                      end
-91         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-92         1/1                              alu_ctrl   = `ALU_MULSU;
-93         1/1                              result_src = `RESULT_MD;
-94                                      end
-95                      		else begin
-96         1/1                       		result_src = `RESULT_ALU;
-97         1/1                       		alu_ctrl = `ALU_DEFAULT;
-98                          		end
-99                                  end
-100                     
-101                                 `FUNCT3_3: begin
-102        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-103        1/1                              alu_ctrl   = `ALU_SLTU;
-104        1/1                              result_src = `RESULT_ALU;
-105                                     end
-106        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-107        1/1                              alu_ctrl   = `ALU_MULU;
-108        1/1                              result_src = `RESULT_MD;
-109                                     end
-110                     		else begin
-111        1/1                       		result_src = `RESULT_ALU;
-112        1/1                       		alu_ctrl = `ALU_DEFAULT;
-113                         		end
-114                                 end
-115                     
-116                                 `FUNCT3_4: begin
-117        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-118        1/1                              alu_ctrl   = `ALU_XOR;
-119        1/1                              result_src = `RESULT_ALU;
-120                                     end
-121        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-122        1/1                              alu_ctrl   = `ALU_DIV;
-123        1/1                              result_src = `RESULT_MD;
-124                                     end
-125                     		else begin
-126        1/1                       		result_src = `RESULT_ALU;
-127        1/1                       		alu_ctrl = `ALU_DEFAULT;
-128                         		end
-129                                 end
-130                     
-131                                 `FUNCT3_5: begin
-132        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-133        1/1                              alu_ctrl   = `ALU_SRL;
-134        1/1                              result_src = `RESULT_ALU;
-135                                     end
-136        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-137        1/1                              alu_ctrl   = `ALU_DIVU;
-138        1/1                              result_src = `RESULT_MD;
-139                                     end
-140        1/1                          else if (fn_7 == `FUNCT7_ALT) begin
-141        1/1                              alu_ctrl   = `ALU_SRA;
-142        1/1                              result_src = `RESULT_ALU;
-143                                     end
-144                     		else begin
-145        1/1                       		result_src = `RESULT_ALU;
-146        1/1                       		alu_ctrl = `ALU_DEFAULT;
-147                         		end
-148                                 end
-149                     
-150                                 `FUNCT3_6: begin
-151        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-152        1/1                              alu_ctrl   = `ALU_OR;
-153        1/1                              result_src = `RESULT_ALU;
-154                                     end
-155        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-156        1/1                              alu_ctrl   = `ALU_REM;
-157        1/1                              result_src = `RESULT_MD;
-158                                     end
-159                     		else begin
-160        1/1                       		result_src = `RESULT_ALU;
-161        1/1                       		alu_ctrl = `ALU_DEFAULT;
-162                         		end
-163                                 end
-164                     
-165                                 `FUNCT3_7: begin
-166        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
-167        1/1                              alu_ctrl   = `ALU_AND;
-168        1/1                              result_src = `RESULT_ALU;
-169                                     end
-170        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-171        1/1                              alu_ctrl   = `ALU_REMU;
-172        1/1                              result_src = `RESULT_MD;
-173                                     end
-174                     		else begin
-175        1/1                       		result_src = `RESULT_ALU;
-176        1/1                       		alu_ctrl = `ALU_DEFAULT;
-177                         		end
-178                                 end
-179                     
-180                                 default: begin
-181        0/1     ==>                  alu_ctrl   = `ALU_DEFAULT;
-182        0/1     ==>                  result_src = `RESULT_ALU;
-183                                 end
-184                             endcase
-185                         end
-186                     
-187                         // I-TYPE
-188        1/1              else if (op_code == `OPCODE_ITYPE) begin
-189        1/1                  reg_wr     = 1'b1;
-190        1/1                  alu_src    = 1'b1;
-191        1/1                  use_rs1    = 1'b1;
-192        1/1                  imm_src    = `IMM_ITYPE;
-193        1/1                  result_src = `RESULT_ALU;
-194        1/1                  op_code_id = op_code;
-195        1/1                  fn_3_id    = fn_3;
-196                     
-197        1/1                  case (fn_3)
-198        1/1                      `FUNCT3_0: alu_ctrl = `ALU_ADDI;
-199        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SLLI;
-200        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SLTI;
-201        1/1                      `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
-202        1/1                      `FUNCT3_4: alu_ctrl = `ALU_XORI;
-203                                 `FUNCT3_5: begin
-204        1/1                          if (fn_7 == `FUNCT7_NORMAL)
-205        1/1                              alu_ctrl = `ALU_SRLI;
-206        1/1                          else if (fn_7 == `FUNCT7_ALT)
-207        1/1                              alu_ctrl = `ALU_SRAI;
-208                                     else
-209        1/1                              alu_ctrl = `ALU_DEFAULT;
-210                                 end
-211        1/1                      `FUNCT3_6: alu_ctrl = `ALU_ORI;
-212        1/1                      `FUNCT3_7: alu_ctrl = `ALU_ANDI;
-213        0/1     ==>              default:   alu_ctrl = `ALU_DEFAULT;
-214                             endcase
-215                         end
-216                     
-217                         // LOAD
-218        1/1              else if (op_code == `OPCODE_LTYPE) begin
-219        1/1                  reg_wr     = 1'b1;
-220        1/1                  mem_r      = 1'b1;
-221        1/1                  alu_src    = 1'b1;
-222        1/1                  use_rs1    = 1'b1;
-223        1/1                  imm_src    = `IMM_ITYPE;
-224        1/1                  result_src = `RESULT_MEM;
-225        1/1                  op_code_id = op_code;
-226        1/1                  fn_3_id    = fn_3;
-227                     
-228        1/1                  case (fn_3)
-229        1/1                      `FUNCT3_0: alu_ctrl = `ALU_LB;
-230        1/1                      `FUNCT3_1: alu_ctrl = `ALU_LH;
-231        1/1                      `FUNCT3_2: alu_ctrl = `ALU_LW;
-232        1/1                      `FUNCT3_4: alu_ctrl = `ALU_LBU;
-233        1/1                      `FUNCT3_5: alu_ctrl = `ALU_LHU;
-234        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
-235                             endcase
-236                         end
-237                     
-238                         // STORE
-239        1/1              else if (op_code == `OPCODE_STYPE) begin
-240        1/1                  mem_wr     = 1'b1;
-241        1/1                  alu_src    = 1'b1;
-242        1/1                  use_rs1    = 1'b1;
-243        1/1                  use_rs2    = 1'b1;
-244        1/1                  imm_src    = `IMM_STYPE;
-245        1/1                  op_code_id = op_code;
-246        1/1                  fn_3_id    = fn_3;
-247                     
-248        1/1                  case (fn_3)
-249        1/1                      `FUNCT3_0: alu_ctrl = `ALU_SB;
-250        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SH;
-251        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SW;
-252        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
-253                             endcase
-254                         end
-255                     
-256                         // BRANCH
-257        1/1              else if (op_code == `OPCODE_BTYPE) begin
-258        1/1                  alu_src    = 1'b0;
-259        1/1                  use_rs1    = 1'b1;
-260        1/1                  use_rs2    = 1'b1;
-261        1/1                  imm_src    = `IMM_BTYPE;
-262        1/1                  op_code_id = op_code;
-263        1/1                  fn_3_id    = fn_3;
-264                     
-265        1/1                  case (fn_3)
-266        1/1                      `FUNCT3_0: alu_ctrl = `ALU_BEQ;
-267        1/1                      `FUNCT3_1: alu_ctrl = `ALU_BNE;
-268        1/1                      `FUNCT3_4: alu_ctrl = `ALU_BLT;
-269        1/1                      `FUNCT3_5: alu_ctrl = `ALU_BGE;
-270        1/1                      `FUNCT3_6: alu_ctrl = `ALU_BLTU;
-271        1/1                      `FUNCT3_7: alu_ctrl = `ALU_BGEU;
-272        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
-273                             endcase
-274                         end
-275                     
-276                         // LUI
-277        1/1              else if (op_code == `OPCODE_LUI) begin
-278        1/1                  reg_wr     = 1'b1;
-279        1/1                  imm_src    = `IMM_LUI;
-280        1/1                  result_src = `RESULT_IMM_EX;
-281        1/1                  op_code_id = op_code;
-282                         end
-283                     
-284                         // AUIPC
-285        1/1              else if (op_code == `OPCODE_AUIPC) begin
-286        1/1                  reg_wr     = 1'b1;
-287        1/1                  imm_src    = `IMM_AUIPC;
-288        1/1                  result_src = `RESULT_TARGET;
-289        1/1                  op_code_id = op_code;
-290                         end
-291                     
-292                         // JAL
-293        1/1              else if (op_code == `OPCODE_JAL) begin
-294        1/1                  reg_wr     = 1'b1;
-295        1/1                  imm_src    = `IMM_JAL;
-296        1/1                  result_src = `RESULT_NEXT_ADDR;
-297        1/1                  op_code_id = op_code;
-298                         end
-299                     
-300                         // JALR
-301        1/1              else if (op_code == `OPCODE_JALR) begin
-302        1/1                  if (fn_3 == `FUNCT3_0) begin
-303        1/1                      reg_wr     = 1'b1;
-304        1/1                      alu_src    = 1'b1;
-305        1/1                      use_rs1    = 1'b1;
-306        1/1                      imm_src    = `IMM_JALR;
-307        1/1                      result_src = `RESULT_NEXT_ADDR;
-308        1/1                      op_code_id = op_code;
-309        1/1                      fn_3_id    = fn_3;
-310        1/1                      alu_ctrl   = `ALU_JALR;
-311                             end
+207                         // default values
+208        1/1              mem_wr     = 1'b0;
+209        1/1              mem_r      = 1'b0;
+210        1/1              alu_src    = 1'b0;
+211        1/1              reg_wr     = 1'b0;
+212        1/1              imm_src    = `IMM_ITYPE;
+213        1/1              alu_ctrl   = `ALU_DEFAULT;
+214        1/1              result_src = `RESULT_ALU;
+215        1/1              use_rs1    = 1'b0;
+216        1/1              use_rs2    = 1'b0;
+217        1/1              op_code_id = `OPCODE_DEFAULT;
+218        1/1              fn_3_id    = `FUNCT3_0;
+219                     
+220                         // R-TYPE
+221        1/1              if (op_code == `OPCODE_RTYPE) begin
+222        1/1                  reg_wr     = 1'b1;
+223        1/1                  alu_src    = 1'b0;
+224        1/1                  use_rs1    = 1'b1;
+225        1/1                  use_rs2    = 1'b1;
+226        1/1                  op_code_id = op_code;
+227        1/1                  fn_3_id    = fn_3;
+228                     
+229        1/1                  case (fn_3)
+230                                 `FUNCT3_0: begin
+231        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+232        1/1                              alu_ctrl   = `ALU_ADD;
+233        1/1                              result_src = `RESULT_ALU;
+234                                     end
+235        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+236        1/1                              alu_ctrl   = `ALU_MUL;
+237        1/1                              result_src = `RESULT_MD;
+238                                     end
+239        1/1                          else if (fn_7 == `FUNCT7_ALT) begin
+240        1/1                              alu_ctrl   = `ALU_SUB;
+241        1/1                              result_src = `RESULT_ALU;
+242                                  	end
+243                     		else begin
+244        1/1                       		result_src = `RESULT_ALU;
+245        1/1                       		alu_ctrl = `ALU_DEFAULT;
+246                         		end
+247                                 end
+248                     
+249                                 `FUNCT3_1: begin
+250        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+251        1/1                              alu_ctrl   = `ALU_SLL;
+252        1/1                              result_src = `RESULT_ALU;
+253                                     end
+254        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+255        1/1                              alu_ctrl   = `ALU_MULH;
+256        1/1                              result_src = `RESULT_MD;
+257                                     end
+258                     		else begin
+259        1/1                       		result_src = `RESULT_ALU;
+260        1/1                       		alu_ctrl = `ALU_DEFAULT;
+261                         		end
+262                                 end
+263                     
+264                                 `FUNCT3_2: begin
+265        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+266        1/1                              alu_ctrl   = `ALU_SLT;
+267        1/1                              result_src = `RESULT_ALU;
+268                                     end
+269        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+270        1/1                              alu_ctrl   = `ALU_MULSU;
+271        1/1                              result_src = `RESULT_MD;
+272                                     end
+273                     		else begin
+274        1/1                       		result_src = `RESULT_ALU;
+275        1/1                       		alu_ctrl = `ALU_DEFAULT;
+276                         		end
+277                                 end
+278                     
+279                                 `FUNCT3_3: begin
+280        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+281        1/1                              alu_ctrl   = `ALU_SLTU;
+282        1/1                              result_src = `RESULT_ALU;
+283                                     end
+284        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+285        1/1                              alu_ctrl   = `ALU_MULU;
+286        1/1                              result_src = `RESULT_MD;
+287                                     end
+288                     		else begin
+289        1/1                       		result_src = `RESULT_ALU;
+290        1/1                       		alu_ctrl = `ALU_DEFAULT;
+291                         		end
+292                                 end
+293                     
+294                                 `FUNCT3_4: begin
+295        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+296        1/1                              alu_ctrl   = `ALU_XOR;
+297        1/1                              result_src = `RESULT_ALU;
+298                                     end
+299        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+300        1/1                              alu_ctrl   = `ALU_DIV;
+301        1/1                              result_src = `RESULT_MD;
+302                                     end
+303                     		else begin
+304        1/1                       		result_src = `RESULT_ALU;
+305        1/1                       		alu_ctrl = `ALU_DEFAULT;
+306                         		end
+307                                 end
+308                     
+309                                 `FUNCT3_5: begin
+310        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+311        1/1                              alu_ctrl   = `ALU_SRL;
+312        1/1                              result_src = `RESULT_ALU;
+313                                     end
+314        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+315        1/1                              alu_ctrl   = `ALU_DIVU;
+316        1/1                              result_src = `RESULT_MD;
+317                                     end
+318        1/1                          else if (fn_7 == `FUNCT7_ALT) begin
+319        1/1                              alu_ctrl   = `ALU_SRA;
+320        1/1                              result_src = `RESULT_ALU;
+321                                     end
+322                     		else begin
+323        1/1                       		result_src = `RESULT_ALU;
+324        1/1                       		alu_ctrl = `ALU_DEFAULT;
+325                         		end
+326                                 end
+327                     
+328                                 `FUNCT3_6: begin
+329        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+330        1/1                              alu_ctrl   = `ALU_OR;
+331        1/1                              result_src = `RESULT_ALU;
+332                                     end
+333        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+334        1/1                              alu_ctrl   = `ALU_REM;
+335        1/1                              result_src = `RESULT_MD;
+336                                     end
+337                     		else begin
+338        1/1                       		result_src = `RESULT_ALU;
+339        1/1                       		alu_ctrl = `ALU_DEFAULT;
+340                         		end
+341                                 end
+342                     
+343                                 `FUNCT3_7: begin
+344        1/1                          if (fn_7 == `FUNCT7_NORMAL) begin
+345        1/1                              alu_ctrl   = `ALU_AND;
+346        1/1                              result_src = `RESULT_ALU;
+347                                     end
+348        1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
+349        1/1                              alu_ctrl   = `ALU_REMU;
+350        1/1                              result_src = `RESULT_MD;
+351                                     end
+352                     		else begin
+353        1/1                       		result_src = `RESULT_ALU;
+354        1/1                       		alu_ctrl = `ALU_DEFAULT;
+355                         		end
+356                                 end
+                   ==>  MISSING_DEFAULT
+357                     
+358                            /*     default: begin
+359                                     alu_ctrl   = `ALU_DEFAULT;
+360                                     result_src = `RESULT_ALU;
+361                                 end*/
+362                             endcase
+363                         end
+364                     
+365                         // I-TYPE
+366        1/1              else if (op_code == `OPCODE_ITYPE) begin
+367        1/1                  reg_wr     = 1'b1;
+368        1/1                  alu_src    = 1'b1;
+369        1/1                  use_rs1    = 1'b1;
+370        1/1                  imm_src    = `IMM_ITYPE;
+371        1/1                  result_src = `RESULT_ALU;
+372        1/1                  op_code_id = op_code;
+373        1/1                  fn_3_id    = fn_3;
+374                     
+375        1/1                  case (fn_3)
+376        1/1                      `FUNCT3_0: alu_ctrl = `ALU_ADDI;
+377        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SLLI;
+378        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SLTI;
+379        1/1                      `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
+380        1/1                      `FUNCT3_4: alu_ctrl = `ALU_XORI;
+381                                 `FUNCT3_5: begin
+382        1/1                          if (fn_7 == `FUNCT7_NORMAL)
+383        1/1                              alu_ctrl = `ALU_SRLI;
+384        1/1                          else if (fn_7 == `FUNCT7_ALT)
+385        1/1                              alu_ctrl = `ALU_SRAI;
+386                                     else
+387        1/1                              alu_ctrl = `ALU_DEFAULT;
+388                                 end
+389        1/1                      `FUNCT3_6: alu_ctrl = `ALU_ORI;
+390        1/1                      `FUNCT3_7: alu_ctrl = `ALU_ANDI;
+                   ==>  MISSING_DEFAULT
+391                          //       default:   alu_ctrl = `ALU_DEFAULT;
+392                             endcase
+393                         end
+394                     
+395                         // LOAD
+396        1/1              else if (op_code == `OPCODE_LTYPE) begin
+397        1/1                  reg_wr     = 1'b1;
+398        1/1                  mem_r      = 1'b1;
+399        1/1                  alu_src    = 1'b1;
+400        1/1                  use_rs1    = 1'b1;
+401        1/1                  imm_src    = `IMM_ITYPE;
+402        1/1                  result_src = `RESULT_MEM;
+403        1/1                  op_code_id = op_code;
+404        1/1                  fn_3_id    = fn_3;
+405                     
+406        1/1                  case (fn_3)
+407        1/1                      `FUNCT3_0: alu_ctrl = `ALU_LB;
+408        1/1                      `FUNCT3_1: alu_ctrl = `ALU_LH;
+409        1/1                      `FUNCT3_2: alu_ctrl = `ALU_LW;
+410        1/1                      `FUNCT3_4: alu_ctrl = `ALU_LBU;
+411        1/1                      `FUNCT3_5: alu_ctrl = `ALU_LHU;
+412        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
+413                             endcase
+414                         end
+415                     
+416                         // STORE
+417        1/1              else if (op_code == `OPCODE_STYPE) begin
+418        1/1                  mem_wr     = 1'b1;
+419        1/1                  alu_src    = 1'b1;
+420        1/1                  use_rs1    = 1'b1;
+421        1/1                  use_rs2    = 1'b1;
+422        1/1                  imm_src    = `IMM_STYPE;
+423        1/1                  op_code_id = op_code;
+424        1/1                  fn_3_id    = fn_3;
+425                     
+426        1/1                  case (fn_3)
+427        1/1                      `FUNCT3_0: alu_ctrl = `ALU_SB;
+428        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SH;
+429        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SW;
+430        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
+431                             endcase
+432                         end
+433                     
+434                         // BRANCH
+435        1/1              else if (op_code == `OPCODE_BTYPE) begin
+436        1/1                  alu_src    = 1'b0;
+437        1/1                  use_rs1    = 1'b1;
+438        1/1                  use_rs2    = 1'b1;
+439        1/1                  imm_src    = `IMM_BTYPE;
+440        1/1                  op_code_id = op_code;
+441        1/1                  fn_3_id    = fn_3;
+442                     
+443        1/1                  case (fn_3)
+444        1/1                      `FUNCT3_0: alu_ctrl = `ALU_BEQ;
+445        1/1                      `FUNCT3_1: alu_ctrl = `ALU_BNE;
+446        1/1                      `FUNCT3_4: alu_ctrl = `ALU_BLT;
+447        1/1                      `FUNCT3_5: alu_ctrl = `ALU_BGE;
+448        1/1                      `FUNCT3_6: alu_ctrl = `ALU_BLTU;
+449        1/1                      `FUNCT3_7: alu_ctrl = `ALU_BGEU;
+450        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
+451                             endcase
+452                         end
+453                     
+454                         // LUI
+455        1/1              else if (op_code == `OPCODE_LUI) begin
+456        1/1                  reg_wr     = 1'b1;
+457        1/1                  imm_src    = `IMM_LUI;
+458        1/1                  result_src = `RESULT_IMM_EX;
+459        1/1                  op_code_id = op_code;
+460                         end
+461                     
+462                         // AUIPC
+463        1/1              else if (op_code == `OPCODE_AUIPC) begin
+464        1/1                  reg_wr     = 1'b1;
+465        1/1                  imm_src    = `IMM_AUIPC;
+466        1/1                  result_src = `RESULT_TARGET;
+467        1/1                  op_code_id = op_code;
+468                         end
+469                     
+470                         // JAL
+471        1/1              else if (op_code == `OPCODE_JAL) begin
+472        1/1                  reg_wr     = 1'b1;
+473        1/1                  imm_src    = `IMM_JAL;
+474        1/1                  result_src = `RESULT_NEXT_ADDR;
+475        1/1                  op_code_id = op_code;
+476                         end
+477                     
+478                         // JALR
+479        1/1              else if (op_code == `OPCODE_JALR) begin
+480        1/1                  if (fn_3 == `FUNCT3_0) begin
+481        1/1                      reg_wr     = 1'b1;
+482        1/1                      alu_src    = 1'b1;
+483        1/1                      use_rs1    = 1'b1;
+484        1/1                      imm_src    = `IMM_JALR;
+485        1/1                      result_src = `RESULT_NEXT_ADDR;
+486        1/1                      op_code_id = op_code;
+487        1/1                      fn_3_id    = fn_3;
+488        1/1                      alu_ctrl   = `ALU_JALR;
+489                             end
+490                         
+491                     
+492                         	else begin
+493        1/1          	     result_src = `RESULT_ALU;
+494        1/1          	     alu_ctrl = `ALU_DEFAULT;
+495                         	end
+496                         end	
                         MISSING_ELSE
-312                         end
-313                     
-314                         else begin
-315        1/1          	     result_src = `RESULT_ALU;
-316        1/1          	     alu_ctrl = `ALU_DEFAULT;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : ControlUnit
@@ -4134,7 +3899,7 @@ Logical            60       60   100.00
 Non-Logical         0        0
 Event               0        0
 
- LINE       43
+ LINE       221
  EXPRESSION (op_code == 7'b0110011)
             -----------1-----------
 
@@ -4142,7 +3907,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       53
+ LINE       231
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4150,7 +3915,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       57
+ LINE       235
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4158,7 +3923,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       61
+ LINE       239
  EXPRESSION (fn_7 == 7'b0100000)
             ----------1---------
 
@@ -4166,7 +3931,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       72
+ LINE       250
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4174,7 +3939,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       76
+ LINE       254
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4182,7 +3947,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       87
+ LINE       265
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4190,7 +3955,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       91
+ LINE       269
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4198,7 +3963,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       102
+ LINE       280
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4206,7 +3971,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       106
+ LINE       284
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4214,7 +3979,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       117
+ LINE       295
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4222,7 +3987,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       121
+ LINE       299
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4230,7 +3995,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       132
+ LINE       310
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4238,7 +4003,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       136
+ LINE       314
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4246,7 +4011,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       140
+ LINE       318
  EXPRESSION (fn_7 == 7'b0100000)
             ----------1---------
 
@@ -4254,7 +4019,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       151
+ LINE       329
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4262,7 +4027,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       155
+ LINE       333
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4270,7 +4035,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       166
+ LINE       344
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4278,7 +4043,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       170
+ LINE       348
  EXPRESSION (fn_7 == 7'b1)
             -------1------
 
@@ -4286,7 +4051,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       188
+ LINE       366
  EXPRESSION (op_code == 7'b0010011)
             -----------1-----------
 
@@ -4294,7 +4059,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       204
+ LINE       382
  EXPRESSION (fn_7 == 7'b0)
             -------1------
 
@@ -4302,7 +4067,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       206
+ LINE       384
  EXPRESSION (fn_7 == 7'b0100000)
             ----------1---------
 
@@ -4310,7 +4075,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       218
+ LINE       396
  EXPRESSION (op_code == 7'b0000011)
             -----------1-----------
 
@@ -4318,7 +4083,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       239
+ LINE       417
  EXPRESSION (op_code == 7'b0100011)
             -----------1-----------
 
@@ -4326,7 +4091,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       257
+ LINE       435
  EXPRESSION (op_code == 7'b1100011)
             -----------1-----------
 
@@ -4334,7 +4099,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       277
+ LINE       455
  EXPRESSION (op_code == 7'b0110111)
             -----------1-----------
 
@@ -4342,7 +4107,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       285
+ LINE       463
  EXPRESSION (op_code == 7'b0010111)
             -----------1-----------
 
@@ -4350,7 +4115,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       293
+ LINE       471
  EXPRESSION (op_code == 7'b1101111)
             -----------1-----------
 
@@ -4358,7 +4123,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       301
+ LINE       479
  EXPRESSION (op_code == 7'b1100111)
             -----------1-----------
 
@@ -4366,7 +4131,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       302
+ LINE       480
  EXPRESSION (fn_3 == 3'b0)
             -------1------
 
@@ -4410,444 +4175,449 @@ imm_src[2:0]    Yes    Yes         Yes         OUTPUT
 Branch Coverage for Module : ControlUnit
          Line No. Total Covered Percent 
 Branches          61    59      96.72   
-IF       43       61    59      96.72   
+IF       221      61    59      96.72   
 
 
-43             if (op_code == `OPCODE_RTYPE) begin
+221            if (op_code == `OPCODE_RTYPE) begin
                -1-  
-44                 reg_wr     = 1'b1;
-45                 alu_src    = 1'b0;
-46                 use_rs1    = 1'b1;
-47                 use_rs2    = 1'b1;
-48                 op_code_id = op_code;
-49                 fn_3_id    = fn_3;
-50         
-51                 case (fn_3)
+222                reg_wr     = 1'b1;
+223                alu_src    = 1'b0;
+224                use_rs1    = 1'b1;
+225                use_rs2    = 1'b1;
+226                op_code_id = op_code;
+227                fn_3_id    = fn_3;
+228        
+229                case (fn_3)
                    -2-  
-52                     `FUNCT3_0: begin
-53                         if (fn_7 == `FUNCT7_NORMAL) begin
+230                    `FUNCT3_0: begin
+231                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -3-  
-54                             alu_ctrl   = `ALU_ADD;
+232                            alu_ctrl   = `ALU_ADD;
                                ==>
-55                             result_src = `RESULT_ALU;
-56                         end
-57                         else if (fn_7 == `FUNCT7_MEXT) begin
+233                            result_src = `RESULT_ALU;
+234                        end
+235                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -4-  
-58                             alu_ctrl   = `ALU_MUL;
+236                            alu_ctrl   = `ALU_MUL;
                                ==>
-59                             result_src = `RESULT_MD;
-60                         end
-61                         else if (fn_7 == `FUNCT7_ALT) begin
+237                            result_src = `RESULT_MD;
+238                        end
+239                        else if (fn_7 == `FUNCT7_ALT) begin
                                 -5-  
-62                             alu_ctrl   = `ALU_SUB;
+240                            alu_ctrl   = `ALU_SUB;
                                ==>
-63                             result_src = `RESULT_ALU;
-64                      	end
-65         		else begin
-66                      		result_src = `RESULT_ALU;
+241                            result_src = `RESULT_ALU;
+242                     	end
+243        		else begin
+244                     		result_src = `RESULT_ALU;
                         		==>
-67                      		alu_ctrl = `ALU_DEFAULT;
-68             		end
-69                     end
-70         
-71                     `FUNCT3_1: begin
-72                         if (fn_7 == `FUNCT7_NORMAL) begin
+245                     		alu_ctrl = `ALU_DEFAULT;
+246            		end
+247                    end
+248        
+249                    `FUNCT3_1: begin
+250                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -6-  
-73                             alu_ctrl   = `ALU_SLL;
+251                            alu_ctrl   = `ALU_SLL;
                                ==>
-74                             result_src = `RESULT_ALU;
-75                         end
-76                         else if (fn_7 == `FUNCT7_MEXT) begin
+252                            result_src = `RESULT_ALU;
+253                        end
+254                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -7-  
-77                             alu_ctrl   = `ALU_MULH;
+255                            alu_ctrl   = `ALU_MULH;
                                ==>
-78                             result_src = `RESULT_MD;
-79                         end
-80         		else begin
-81                      		result_src = `RESULT_ALU;
+256                            result_src = `RESULT_MD;
+257                        end
+258        		else begin
+259                     		result_src = `RESULT_ALU;
                         		==>
-82                      		alu_ctrl = `ALU_DEFAULT;
-83             		end
-84                     end
-85         
-86                     `FUNCT3_2: begin
-87                         if (fn_7 == `FUNCT7_NORMAL) begin
+260                     		alu_ctrl = `ALU_DEFAULT;
+261            		end
+262                    end
+263        
+264                    `FUNCT3_2: begin
+265                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -8-  
-88                             alu_ctrl   = `ALU_SLT;
+266                            alu_ctrl   = `ALU_SLT;
                                ==>
-89                             result_src = `RESULT_ALU;
-90                         end
-91                         else if (fn_7 == `FUNCT7_MEXT) begin
+267                            result_src = `RESULT_ALU;
+268                        end
+269                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -9-  
-92                             alu_ctrl   = `ALU_MULSU;
+270                            alu_ctrl   = `ALU_MULSU;
                                ==>
-93                             result_src = `RESULT_MD;
-94                         end
-95         		else begin
-96                      		result_src = `RESULT_ALU;
+271                            result_src = `RESULT_MD;
+272                        end
+273        		else begin
+274                     		result_src = `RESULT_ALU;
                         		==>
-97                      		alu_ctrl = `ALU_DEFAULT;
-98             		end
-99                     end
-100        
-101                    `FUNCT3_3: begin
-102                        if (fn_7 == `FUNCT7_NORMAL) begin
+275                     		alu_ctrl = `ALU_DEFAULT;
+276            		end
+277                    end
+278        
+279                    `FUNCT3_3: begin
+280                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -10-  
-103                            alu_ctrl   = `ALU_SLTU;
+281                            alu_ctrl   = `ALU_SLTU;
                                ==>
-104                            result_src = `RESULT_ALU;
-105                        end
-106                        else if (fn_7 == `FUNCT7_MEXT) begin
+282                            result_src = `RESULT_ALU;
+283                        end
+284                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -11-  
-107                            alu_ctrl   = `ALU_MULU;
+285                            alu_ctrl   = `ALU_MULU;
                                ==>
-108                            result_src = `RESULT_MD;
-109                        end
-110        		else begin
-111                     		result_src = `RESULT_ALU;
+286                            result_src = `RESULT_MD;
+287                        end
+288        		else begin
+289                     		result_src = `RESULT_ALU;
                         		==>
-112                     		alu_ctrl = `ALU_DEFAULT;
-113            		end
-114                    end
-115        
-116                    `FUNCT3_4: begin
-117                        if (fn_7 == `FUNCT7_NORMAL) begin
+290                     		alu_ctrl = `ALU_DEFAULT;
+291            		end
+292                    end
+293        
+294                    `FUNCT3_4: begin
+295                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -12-  
-118                            alu_ctrl   = `ALU_XOR;
+296                            alu_ctrl   = `ALU_XOR;
                                ==>
-119                            result_src = `RESULT_ALU;
-120                        end
-121                        else if (fn_7 == `FUNCT7_MEXT) begin
+297                            result_src = `RESULT_ALU;
+298                        end
+299                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -13-  
-122                            alu_ctrl   = `ALU_DIV;
+300                            alu_ctrl   = `ALU_DIV;
                                ==>
-123                            result_src = `RESULT_MD;
-124                        end
-125        		else begin
-126                     		result_src = `RESULT_ALU;
+301                            result_src = `RESULT_MD;
+302                        end
+303        		else begin
+304                     		result_src = `RESULT_ALU;
                         		==>
-127                     		alu_ctrl = `ALU_DEFAULT;
-128            		end
-129                    end
-130        
-131                    `FUNCT3_5: begin
-132                        if (fn_7 == `FUNCT7_NORMAL) begin
+305                     		alu_ctrl = `ALU_DEFAULT;
+306            		end
+307                    end
+308        
+309                    `FUNCT3_5: begin
+310                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -14-  
-133                            alu_ctrl   = `ALU_SRL;
+311                            alu_ctrl   = `ALU_SRL;
                                ==>
-134                            result_src = `RESULT_ALU;
-135                        end
-136                        else if (fn_7 == `FUNCT7_MEXT) begin
+312                            result_src = `RESULT_ALU;
+313                        end
+314                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -15-  
-137                            alu_ctrl   = `ALU_DIVU;
+315                            alu_ctrl   = `ALU_DIVU;
                                ==>
-138                            result_src = `RESULT_MD;
-139                        end
-140                        else if (fn_7 == `FUNCT7_ALT) begin
+316                            result_src = `RESULT_MD;
+317                        end
+318                        else if (fn_7 == `FUNCT7_ALT) begin
                                 -16-  
-141                            alu_ctrl   = `ALU_SRA;
+319                            alu_ctrl   = `ALU_SRA;
                                ==>
-142                            result_src = `RESULT_ALU;
-143                        end
-144        		else begin
-145                     		result_src = `RESULT_ALU;
+320                            result_src = `RESULT_ALU;
+321                        end
+322        		else begin
+323                     		result_src = `RESULT_ALU;
                         		==>
-146                     		alu_ctrl = `ALU_DEFAULT;
-147            		end
-148                    end
-149        
-150                    `FUNCT3_6: begin
-151                        if (fn_7 == `FUNCT7_NORMAL) begin
+324                     		alu_ctrl = `ALU_DEFAULT;
+325            		end
+326                    end
+327        
+328                    `FUNCT3_6: begin
+329                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -17-  
-152                            alu_ctrl   = `ALU_OR;
+330                            alu_ctrl   = `ALU_OR;
                                ==>
-153                            result_src = `RESULT_ALU;
-154                        end
-155                        else if (fn_7 == `FUNCT7_MEXT) begin
+331                            result_src = `RESULT_ALU;
+332                        end
+333                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -18-  
-156                            alu_ctrl   = `ALU_REM;
+334                            alu_ctrl   = `ALU_REM;
                                ==>
-157                            result_src = `RESULT_MD;
-158                        end
-159        		else begin
-160                     		result_src = `RESULT_ALU;
+335                            result_src = `RESULT_MD;
+336                        end
+337        		else begin
+338                     		result_src = `RESULT_ALU;
                         		==>
-161                     		alu_ctrl = `ALU_DEFAULT;
-162            		end
-163                    end
-164        
-165                    `FUNCT3_7: begin
-166                        if (fn_7 == `FUNCT7_NORMAL) begin
+339                     		alu_ctrl = `ALU_DEFAULT;
+340            		end
+341                    end
+342        
+343                    `FUNCT3_7: begin
+344                        if (fn_7 == `FUNCT7_NORMAL) begin
                            -19-  
-167                            alu_ctrl   = `ALU_AND;
+345                            alu_ctrl   = `ALU_AND;
                                ==>
-168                            result_src = `RESULT_ALU;
-169                        end
-170                        else if (fn_7 == `FUNCT7_MEXT) begin
+346                            result_src = `RESULT_ALU;
+347                        end
+348                        else if (fn_7 == `FUNCT7_MEXT) begin
                                 -20-  
-171                            alu_ctrl   = `ALU_REMU;
+349                            alu_ctrl   = `ALU_REMU;
                                ==>
-172                            result_src = `RESULT_MD;
-173                        end
-174        		else begin
-175                     		result_src = `RESULT_ALU;
+350                            result_src = `RESULT_MD;
+351                        end
+352        		else begin
+353                     		result_src = `RESULT_ALU;
                         		==>
-176                     		alu_ctrl = `ALU_DEFAULT;
-177            		end
-178                    end
-179        
-180                    default: begin
-181                        alu_ctrl   = `ALU_DEFAULT;
-                           ==>
-182                        result_src = `RESULT_ALU;
-183                    end
-184                endcase
-185            end
-186        
-187            // I-TYPE
-188            else if (op_code == `OPCODE_ITYPE) begin
+354                     		alu_ctrl = `ALU_DEFAULT;
+355            		end
+356                    end
+                       MISSING_DEFAULT
+                       ==>
+357        
+358               /*     default: begin
+359                        alu_ctrl   = `ALU_DEFAULT;
+360                        result_src = `RESULT_ALU;
+361                    end*/
+362                endcase
+363            end
+364        
+365            // I-TYPE
+366            else if (op_code == `OPCODE_ITYPE) begin
                     -21-  
-189                reg_wr     = 1'b1;
-190                alu_src    = 1'b1;
-191                use_rs1    = 1'b1;
-192                imm_src    = `IMM_ITYPE;
-193                result_src = `RESULT_ALU;
-194                op_code_id = op_code;
-195                fn_3_id    = fn_3;
-196        
-197                case (fn_3)
+367                reg_wr     = 1'b1;
+368                alu_src    = 1'b1;
+369                use_rs1    = 1'b1;
+370                imm_src    = `IMM_ITYPE;
+371                result_src = `RESULT_ALU;
+372                op_code_id = op_code;
+373                fn_3_id    = fn_3;
+374        
+375                case (fn_3)
                    -22-  
-198                    `FUNCT3_0: alu_ctrl = `ALU_ADDI;
+376                    `FUNCT3_0: alu_ctrl = `ALU_ADDI;
                        ==>
-199                    `FUNCT3_1: alu_ctrl = `ALU_SLLI;
+377                    `FUNCT3_1: alu_ctrl = `ALU_SLLI;
                        ==>
-200                    `FUNCT3_2: alu_ctrl = `ALU_SLTI;
+378                    `FUNCT3_2: alu_ctrl = `ALU_SLTI;
                        ==>
-201                    `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
+379                    `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
                        ==>
-202                    `FUNCT3_4: alu_ctrl = `ALU_XORI;
+380                    `FUNCT3_4: alu_ctrl = `ALU_XORI;
                        ==>
-203                    `FUNCT3_5: begin
-204                        if (fn_7 == `FUNCT7_NORMAL)
+381                    `FUNCT3_5: begin
+382                        if (fn_7 == `FUNCT7_NORMAL)
                            -23-  
-205                            alu_ctrl = `ALU_SRLI;
+383                            alu_ctrl = `ALU_SRLI;
                                ==>
-206                        else if (fn_7 == `FUNCT7_ALT)
+384                        else if (fn_7 == `FUNCT7_ALT)
                                 -24-  
-207                            alu_ctrl = `ALU_SRAI;
+385                            alu_ctrl = `ALU_SRAI;
                                ==>
-208                        else
-209                            alu_ctrl = `ALU_DEFAULT;
+386                        else
+387                            alu_ctrl = `ALU_DEFAULT;
                                ==>
-210                    end
-211                    `FUNCT3_6: alu_ctrl = `ALU_ORI;
+388                    end
+389                    `FUNCT3_6: alu_ctrl = `ALU_ORI;
                        ==>
-212                    `FUNCT3_7: alu_ctrl = `ALU_ANDI;
+390                    `FUNCT3_7: alu_ctrl = `ALU_ANDI;
                        ==>
-213                    default:   alu_ctrl = `ALU_DEFAULT;
+                       MISSING_DEFAULT
                        ==>
-214                endcase
-215            end
-216        
-217            // LOAD
-218            else if (op_code == `OPCODE_LTYPE) begin
+391             //       default:   alu_ctrl = `ALU_DEFAULT;
+392                endcase
+393            end
+394        
+395            // LOAD
+396            else if (op_code == `OPCODE_LTYPE) begin
                     -25-  
-219                reg_wr     = 1'b1;
-220                mem_r      = 1'b1;
-221                alu_src    = 1'b1;
-222                use_rs1    = 1'b1;
-223                imm_src    = `IMM_ITYPE;
-224                result_src = `RESULT_MEM;
-225                op_code_id = op_code;
-226                fn_3_id    = fn_3;
-227        
-228                case (fn_3)
+397                reg_wr     = 1'b1;
+398                mem_r      = 1'b1;
+399                alu_src    = 1'b1;
+400                use_rs1    = 1'b1;
+401                imm_src    = `IMM_ITYPE;
+402                result_src = `RESULT_MEM;
+403                op_code_id = op_code;
+404                fn_3_id    = fn_3;
+405        
+406                case (fn_3)
                    -26-  
-229                    `FUNCT3_0: alu_ctrl = `ALU_LB;
+407                    `FUNCT3_0: alu_ctrl = `ALU_LB;
                        ==>
-230                    `FUNCT3_1: alu_ctrl = `ALU_LH;
+408                    `FUNCT3_1: alu_ctrl = `ALU_LH;
                        ==>
-231                    `FUNCT3_2: alu_ctrl = `ALU_LW;
+409                    `FUNCT3_2: alu_ctrl = `ALU_LW;
                        ==>
-232                    `FUNCT3_4: alu_ctrl = `ALU_LBU;
+410                    `FUNCT3_4: alu_ctrl = `ALU_LBU;
                        ==>
-233                    `FUNCT3_5: alu_ctrl = `ALU_LHU;
+411                    `FUNCT3_5: alu_ctrl = `ALU_LHU;
                        ==>
-234                    default:   alu_ctrl = `ALU_DEFAULT;
+412                    default:   alu_ctrl = `ALU_DEFAULT;
                        ==>
-235                endcase
-236            end
-237        
-238            // STORE
-239            else if (op_code == `OPCODE_STYPE) begin
+413                endcase
+414            end
+415        
+416            // STORE
+417            else if (op_code == `OPCODE_STYPE) begin
                     -27-  
-240                mem_wr     = 1'b1;
-241                alu_src    = 1'b1;
-242                use_rs1    = 1'b1;
-243                use_rs2    = 1'b1;
-244                imm_src    = `IMM_STYPE;
-245                op_code_id = op_code;
-246                fn_3_id    = fn_3;
-247        
-248                case (fn_3)
+418                mem_wr     = 1'b1;
+419                alu_src    = 1'b1;
+420                use_rs1    = 1'b1;
+421                use_rs2    = 1'b1;
+422                imm_src    = `IMM_STYPE;
+423                op_code_id = op_code;
+424                fn_3_id    = fn_3;
+425        
+426                case (fn_3)
                    -28-  
-249                    `FUNCT3_0: alu_ctrl = `ALU_SB;
+427                    `FUNCT3_0: alu_ctrl = `ALU_SB;
                        ==>
-250                    `FUNCT3_1: alu_ctrl = `ALU_SH;
+428                    `FUNCT3_1: alu_ctrl = `ALU_SH;
                        ==>
-251                    `FUNCT3_2: alu_ctrl = `ALU_SW;
+429                    `FUNCT3_2: alu_ctrl = `ALU_SW;
                        ==>
-252                    default:   alu_ctrl = `ALU_DEFAULT;
+430                    default:   alu_ctrl = `ALU_DEFAULT;
                        ==>
-253                endcase
-254            end
-255        
-256            // BRANCH
-257            else if (op_code == `OPCODE_BTYPE) begin
+431                endcase
+432            end
+433        
+434            // BRANCH
+435            else if (op_code == `OPCODE_BTYPE) begin
                     -29-  
-258                alu_src    = 1'b0;
-259                use_rs1    = 1'b1;
-260                use_rs2    = 1'b1;
-261                imm_src    = `IMM_BTYPE;
-262                op_code_id = op_code;
-263                fn_3_id    = fn_3;
-264        
-265                case (fn_3)
+436                alu_src    = 1'b0;
+437                use_rs1    = 1'b1;
+438                use_rs2    = 1'b1;
+439                imm_src    = `IMM_BTYPE;
+440                op_code_id = op_code;
+441                fn_3_id    = fn_3;
+442        
+443                case (fn_3)
                    -30-  
-266                    `FUNCT3_0: alu_ctrl = `ALU_BEQ;
+444                    `FUNCT3_0: alu_ctrl = `ALU_BEQ;
                        ==>
-267                    `FUNCT3_1: alu_ctrl = `ALU_BNE;
+445                    `FUNCT3_1: alu_ctrl = `ALU_BNE;
                        ==>
-268                    `FUNCT3_4: alu_ctrl = `ALU_BLT;
+446                    `FUNCT3_4: alu_ctrl = `ALU_BLT;
                        ==>
-269                    `FUNCT3_5: alu_ctrl = `ALU_BGE;
+447                    `FUNCT3_5: alu_ctrl = `ALU_BGE;
                        ==>
-270                    `FUNCT3_6: alu_ctrl = `ALU_BLTU;
+448                    `FUNCT3_6: alu_ctrl = `ALU_BLTU;
                        ==>
-271                    `FUNCT3_7: alu_ctrl = `ALU_BGEU;
+449                    `FUNCT3_7: alu_ctrl = `ALU_BGEU;
                        ==>
-272                    default:   alu_ctrl = `ALU_DEFAULT;
+450                    default:   alu_ctrl = `ALU_DEFAULT;
                        ==>
-273                endcase
-274            end
-275        
-276            // LUI
-277            else if (op_code == `OPCODE_LUI) begin
+451                endcase
+452            end
+453        
+454            // LUI
+455            else if (op_code == `OPCODE_LUI) begin
                     -31-  
-278                reg_wr     = 1'b1;
+456                reg_wr     = 1'b1;
                    ==>
-279                imm_src    = `IMM_LUI;
-280                result_src = `RESULT_IMM_EX;
-281                op_code_id = op_code;
-282            end
-283        
-284            // AUIPC
-285            else if (op_code == `OPCODE_AUIPC) begin
+457                imm_src    = `IMM_LUI;
+458                result_src = `RESULT_IMM_EX;
+459                op_code_id = op_code;
+460            end
+461        
+462            // AUIPC
+463            else if (op_code == `OPCODE_AUIPC) begin
                     -32-  
-286                reg_wr     = 1'b1;
+464                reg_wr     = 1'b1;
                    ==>
-287                imm_src    = `IMM_AUIPC;
-288                result_src = `RESULT_TARGET;
-289                op_code_id = op_code;
-290            end
-291        
-292            // JAL
-293            else if (op_code == `OPCODE_JAL) begin
+465                imm_src    = `IMM_AUIPC;
+466                result_src = `RESULT_TARGET;
+467                op_code_id = op_code;
+468            end
+469        
+470            // JAL
+471            else if (op_code == `OPCODE_JAL) begin
                     -33-  
-294                reg_wr     = 1'b1;
+472                reg_wr     = 1'b1;
                    ==>
-295                imm_src    = `IMM_JAL;
-296                result_src = `RESULT_NEXT_ADDR;
-297                op_code_id = op_code;
-298            end
-299        
-300            // JALR
-301            else if (op_code == `OPCODE_JALR) begin
+473                imm_src    = `IMM_JAL;
+474                result_src = `RESULT_NEXT_ADDR;
+475                op_code_id = op_code;
+476            end
+477        
+478            // JALR
+479            else if (op_code == `OPCODE_JALR) begin
                     -34-  
-302                if (fn_3 == `FUNCT3_0) begin
+480                if (fn_3 == `FUNCT3_0) begin
                    -35-  
-303                    reg_wr     = 1'b1;
+481                    reg_wr     = 1'b1;
                        ==>
-304                    alu_src    = 1'b1;
-305                    use_rs1    = 1'b1;
-306                    imm_src    = `IMM_JALR;
-307                    result_src = `RESULT_NEXT_ADDR;
-308                    op_code_id = op_code;
-309                    fn_3_id    = fn_3;
-310                    alu_ctrl   = `ALU_JALR;
-311                end
-                   MISSING_ELSE
-                   ==>
-312            end
-313        
-314            else begin
-315        	     result_src = `RESULT_ALU;
+482                    alu_src    = 1'b1;
+483                    use_rs1    = 1'b1;
+484                    imm_src    = `IMM_JALR;
+485                    result_src = `RESULT_NEXT_ADDR;
+486                    op_code_id = op_code;
+487                    fn_3_id    = fn_3;
+488                    alu_ctrl   = `ALU_JALR;
+489                end
+490            
+491        
+492            	else begin
+493        	     result_src = `RESULT_ALU;
            	     ==>
+494        	     alu_ctrl = `ALU_DEFAULT;
+495            	end
+496            end	
+               MISSING_ELSE
+               ==>
 
 Branches:
 
--1- -2-     -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- -18- -19- -20- -21- -22-    -23- -24- -25- -26-    -27- -28-    -29- -30-    -31- -32- -33- -34- -35- Status      
-1   3'b000  1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b000  0   1   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b000  0   0   1   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b000  0   0   0   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b001  -   -   -   1   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b001  -   -   -   0   1   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b001  -   -   -   0   0   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b010  -   -   -   -   -   1   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b010  -   -   -   -   -   0   1   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b010  -   -   -   -   -   0   0   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b011  -   -   -   -   -   -   -   1    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b011  -   -   -   -   -   -   -   0    1    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b011  -   -   -   -   -   -   -   0    0    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b100  -   -   -   -   -   -   -   -    -    1    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b100  -   -   -   -   -   -   -   -    -    0    1    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b100  -   -   -   -   -   -   -   -    -    0    0    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b101  -   -   -   -   -   -   -   -    -    -    -    1    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b101  -   -   -   -   -   -   -   -    -    -    -    0    1    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b101  -   -   -   -   -   -   -   -    -    -    -    0    0    1    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b101  -   -   -   -   -   -   -   -    -    -    -    0    0    0    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b110  -   -   -   -   -   -   -   -    -    -    -    -    -    -    1    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b110  -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    1    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b110  -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    0    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b111  -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    1    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b111  -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    1    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b111  -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    0    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   default -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -       -    -    -    -       -    -       -    -       -    -    -    -    -    Not Covered 
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b000  -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b001  -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b010  -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b011  -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b100  -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101  1    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101  0    1    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101  0    0    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b110  -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b111  -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    default -    -    -    -       -    -       -    -       -    -    -    -    -    Not Covered 
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    1    3'b000  -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    1    3'b001  -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    1    3'b010  -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    1    3'b100  -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    1    3'b101  -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    1    default -    -       -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       1    3'b000  -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       1    3'b001  -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       1    3'b010  -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       1    default -    -       -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       1    3'b000  -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       1    3'b001  -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       1    3'b100  -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       1    3'b101  -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       1    3'b110  -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       1    3'b111  -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       1    default -    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       0    -       1    -    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       0    -       0    1    -    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       0    -       0    0    1    -    -    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       0    -       0    0    0    1    1    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       0    -       0    0    0    1    0    Covered     
-0   -       -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -       -    -    0    -       0    -       0    -       0    0    0    0    -    Covered     
+-1- -2-             -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- -18- -19- -20- -21- -22-            -23- -24- -25- -26-    -27- -28-    -29- -30-    -31- -32- -33- -34- -35- Status      
+1   3'b000          1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b000          0   1   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b000          0   0   1   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b000          0   0   0   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b001          -   -   -   1   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b001          -   -   -   0   1   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b001          -   -   -   0   0   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b010          -   -   -   -   -   1   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b010          -   -   -   -   -   0   1   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b010          -   -   -   -   -   0   0   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b011          -   -   -   -   -   -   -   1    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b011          -   -   -   -   -   -   -   0    1    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b011          -   -   -   -   -   -   -   0    0    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b100          -   -   -   -   -   -   -   -    -    1    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b100          -   -   -   -   -   -   -   -    -    0    1    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b100          -   -   -   -   -   -   -   -    -    0    0    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    1    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    1    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    0    1    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    0    0    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    1    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    1    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    0    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    1    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    1    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    0    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+1   MISSING_DEFAULT -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b000          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b001          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b010          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b011          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b100          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          1    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          0    1    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          0    0    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b110          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b111          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    MISSING_DEFAULT -    -    -    -       -    -       -    -       -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b000  -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b001  -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b010  -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b100  -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b101  -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    default -    -       -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b000  -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b001  -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b010  -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    default -    -       -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b000  -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b001  -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b100  -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b101  -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b110  -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b111  -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    default -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       1    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    1    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    1    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    1    1    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    1    0    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    0    -    Covered     
 
 
 -------------------------------------------------------------------------------
@@ -4858,25 +4628,25 @@ Module Instance : cu_tb_top.dut
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.77  98.37 100.00 100.00 --      96.72 --     
+ 99.18 100.00 100.00 100.00 --      96.72 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.02  98.37 100.00 100.00 --      96.72 100.00 
+ 99.34 100.00 100.00 100.00 --      96.72 100.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
- 98.77  98.37 100.00 100.00 --      96.72 --     ControlUnit 
+ 99.18 100.00 100.00 100.00 --      96.72 --     ControlUnit 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
- 63.89  66.67 --     100.00 --      25.00 --     cu_tb_top 
+100.00 --     --     100.00 --     --     --     cu_tb_top 
 
 
 Subtrees :
@@ -5009,7 +4779,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
- 63.89  66.67 --     100.00 --      25.00 --     cu_tb_top 
+100.00 --     --     100.00 --     --     --     cu_tb_top 
 
 
 Subtrees :
@@ -5017,6 +4787,81 @@ Subtrees :
 
 no children
 ----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : cu_tb_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/control_unit/ControlUnit_tb_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+100.00 --     --     100.00 --     --     --     cu_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : cu_tb_top
+                Total Covered Percent 
+Totals          1     1       100.00  
+Total Bits      2     2       100.00  
+Total Bits 0->1 1     1       100.00  
+Total Bits 1->0 1     1       100.00  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      2 2 100.00 
+Signal Bits 0->1 1 1 100.00 
+Signal Bits 1->0 1 1 100.00 
+
+Signal Details
+    Toggle Toggle 1->0 Toggle 0->1 
+clk Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : cu_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.34 100.00 100.00 100.00 --      96.72 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME      
+100.00 --     --     100.00 --     --     --     cu_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+100.00 --     --     100.00 --     --     --     cu_vif 
+ 99.34 100.00 100.00 100.00 --      96.72 100.00 dut    
+
 
 
 -------------------------------------------------------------------------------
@@ -5234,24 +5079,24 @@ Total            28    28        100.00  28                100.00
 Assertion Details
 
 Name                      Attempts Real Successes Failures Incomplete 
-A01_REG_WR_STORE_BRANCH   8939     1544           0        0          
-A02_MEM_MUTEX             8939     810            0        0          
-A03_MEM_WR_NO_REG_WR      8939     810            0        0          
-A04_MEM_R_NO_MEM_WR       8939     674            0        0          
-A05_OPCODE_ID_PASS        8939     7300           0        0          
-A06_FN3_ID_PASS           8939     5781           0        0          
-A07_MEXT_RESULT_MD        8939     822            0        0          
-A08_RTYPE_RESULT_ALU      8939     1133           0        0          
-A09_LOAD_RESULT_MEM       8939     674            0        0          
-A10_JAL_RESULT_NEXT       8939     474            0        0          
-A11_JALR_RESULT_NEXT      8939     132            0        0          
-A12_LUI_RESULT_IMM        8939     547            0        0          
-A13_AUIPC_RESULT_TARGET   8939     498            0        0          
-A14_USE_RS2_ONLY_RSTB     8939     3989           0        0          
-A15_ILLEGAL_MEM_ZERO      8939     1494           0        0          
-A16_ALU_CTRL_NO_XZ        8939     8938           1        0          
-A17_IMM_STYPE_ONLY_STORE  8939     810            0        0          
-A18_IMM_BTYPE_ONLY_BRANCH 8939     734            0        0          
+A01_REG_WR_STORE_BRANCH   8953     1552           0        0          
+A02_MEM_MUTEX             8953     814            0        0          
+A03_MEM_WR_NO_REG_WR      8953     814            0        0          
+A04_MEM_R_NO_MEM_WR       8953     680            0        0          
+A05_OPCODE_ID_PASS        8953     7314           0        0          
+A06_FN3_ID_PASS           8953     5795           0        0          
+A07_MEXT_RESULT_MD        8953     822            0        0          
+A08_RTYPE_RESULT_ALU      8953     1133           0        0          
+A09_LOAD_RESULT_MEM       8953     680            0        0          
+A10_JAL_RESULT_NEXT       8953     474            0        0          
+A11_JALR_RESULT_NEXT      8953     132            0        0          
+A12_LUI_RESULT_IMM        8953     547            0        0          
+A13_AUIPC_RESULT_TARGET   8953     498            0        0          
+A14_USE_RS2_ONLY_RSTB     8953     3997           0        0          
+A15_ILLEGAL_MEM_ZERO      8953     1495           0        0          
+A16_ALU_CTRL_NO_XZ        8953     8943           0        0          
+A17_IMM_STYPE_ONLY_STORE  8953     814            0        0          
+A18_IMM_BTYPE_ONLY_BRANCH 8953     738            0        0          
 
 
 -------------------------------------------------------------------------------
@@ -5259,16 +5104,16 @@ A18_IMM_BTYPE_ONLY_BRANCH 8939     734            0        0
 Cover Directives for Properties: Details
 
 Name                Attempts Matches Incomplete 
-C01_STORE_SEEN      8939     810     0          
-C02_BRANCH_SEEN     8939     734     0          
-C03_MEM_MUT_SAFE    8939     7454    0          
-C04_MEXT_SEEN       8939     822     0          
-C05_JAL_SEEN        8939     474     0          
-C06_JALR_FN3_0_SEEN 8939     132     0          
-C07_LUI_SEEN        8939     547     0          
-C08_AUIPC_SEEN      8939     498     0          
-C09_ILLEGAL_SEEN    8939     1494    0          
-C10_USE_RS2_SET     8939     3989    0          
+C01_STORE_SEEN      8953     814     0          
+C02_BRANCH_SEEN     8953     738     0          
+C03_MEM_MUT_SAFE    8953     7459    0          
+C04_MEXT_SEEN       8953     822     0          
+C05_JAL_SEEN        8953     474     0          
+C06_JALR_FN3_0_SEEN 8953     132     0          
+C07_LUI_SEEN        8953     547     0          
+C08_AUIPC_SEEN      8953     498     0          
+C09_ILLEGAL_SEEN    8953     1495    0          
+C10_USE_RS2_SET     8953     3997    0          
 
 
 -------------------------------------------------------------------------------
@@ -5297,7 +5142,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 98.77  98.37 100.00 100.00 --      96.72 --     dut  
+ 99.18 100.00 100.00 100.00 --      96.72 --     dut  
 
 
 Subtrees :

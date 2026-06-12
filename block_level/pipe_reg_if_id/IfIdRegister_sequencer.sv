@@ -1,8 +1,8 @@
-`ifndef IFIDREGISTER_SEQUENCER_SV
+`ifndef IFIDREGISTER_SEQENCER_SV
 `define IFIDREGISTER_SEQUENCER_SV
 
-`include "uvm_macros.svh"
-import uvm_pkg::*;
+//`include "uvm_macros.svh"
+//import uvm_pkg::*;
 
 class IfIdRegister_sequencer extends uvm_sequencer #(IfIdRegister_seq_item);
     `uvm_component_utils(IfIdRegister_sequencer)

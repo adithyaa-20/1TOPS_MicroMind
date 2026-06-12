@@ -1,27 +1,8 @@
 `ifndef IFIDREGISTER_DRIVER_SV
 `define IFIDREGISTER_DRIVER_SV
 
-// ============================================================
-// FILE    : IfIdRegister_driver.sv
-// DUT     : IfIdRegister
-// PURPOSE : Drives all DUT inputs per transaction.
-//
-// RTL priority (must be reflected in driver):
-//   1. !rst_n (async)    → assert rst_n=0 asynchronously
-//   2. if_id_flush_mux   → drive flush=1 synchronously
-//   3. !if_id_stall      → drive all data inputs
-//   4. stall             → drive stall=1 (outputs held by DUT)
-//
-// IFID_RESET : drives rst_n=0 at a random offset (1–4 ns)
-//              after posedge to model mid-cycle assertion
-// IFID_FLUSH : drives flush=1, stall=0, data inputs present
-// IFID_STALL : drives stall=1, flush=0, data inputs change
-// IFID_NORMAL: drives all data inputs, flush=0, stall=0
-// ============================================================
-
-
-`include "uvm_macros.svh"
-import uvm_pkg::*;
+//`include "uvm_macros.svh"
+//import uvm_pkg::*;
 
 class IfIdRegister_driver extends uvm_driver #(IfIdRegister_seq_item);
 
@@ -36,21 +17,13 @@ class IfIdRegister_driver extends uvm_driver #(IfIdRegister_seq_item);
         drv_count = 0;
     endfunction
 
-    // ─────────────────────────────────────────────────────────
-    // BUILD PHASE
-    // ─────────────────────────────────────────────────────────
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
         if (!uvm_config_db #(virtual IfIdRegister_if)::get(
                 this, "", "vif", vif))
-            `uvm_fatal("IFID_DRV",
-                "Virtual interface 'vif' not found in config_db")
+            `uvm_fatal("IFID_DRV","Virtual interface 'vif' not found")
     endfunction
 
-    // ─────────────────────────────────────────────────────────
-    // RUN PHASE
-    // ─────────────────────────────────────────────────────────
-   
     task run_phase(uvm_phase phase);
         init_signals();
         forever begin
@@ -63,126 +36,91 @@ class IfIdRegister_driver extends uvm_driver #(IfIdRegister_seq_item);
         end
     endtask
 
-    // ─────────────────────────────────────────────────────────
-    // INIT_SIGNALS — safe idle at time 0
-    // ─────────────────────────────────────────────────────────
+    // ── Drive all signals to safe idle state ──────────────────
     task init_signals();
-        vif.rst_n            = 1'b0;   // start in reset
-        vif.drv_cb.if_id_flush_mux <= 1'b0;
-        vif.drv_cb.if_id_stall     <= 1'b0;
-        vif.drv_cb.instr_out_in    <= 32'h0000_0013; // NOP (ADDI x0,x0,0)
-        vif.drv_cb.pc_out_in       <= 32'h0;
-        vif.drv_cb.pc_next_in      <= 32'h4;
-        vif.drv_cb.buffer_empty_in <= 1'b1;
-        // Hold reset for 5 cycles
+        vif.rst_n            = 1'b0;
+        vif.if_id_flush_mux  = 1'b0;
+        vif.if_id_stall      = 1'b0;
+        vif.instr_out_in     = 32'h0;
+        vif.pc_out_in        = 32'h0;
+        vif.pc_next_in       = 32'h0;
+        vif.buffer_empty_in  = 1'b1;
+        // Hold reset for 5 cycles then release
         repeat(5) @(posedge vif.clk);
+        #1;
         vif.rst_n = 1'b1;
+        @(posedge vif.clk);
         `uvm_info("IFID_DRV","Init complete — rst_n deasserted",UVM_LOW)
     endtask
 
-    // ─────────────────────────────────────────────────────────
-    // DRIVE_TRANSACTION — dispatch on op_mode
-    // ─────────────────────────────────────────────────────────
     task drive_transaction(IfIdRegister_seq_item tx);
         case (tx.op_mode)
             IFID_NORMAL : drive_normal(tx);
             IFID_FLUSH  : drive_flush(tx);
             IFID_STALL  : drive_stall(tx);
             IFID_RESET  : drive_reset(tx);
-            default: begin
-                `uvm_warning("IFID_DRV",
-                    $sformatf("Unknown op_mode=%s — driving as NORMAL",
-                    tx.op_mode.name()))
-                drive_normal(tx);
-            end
+            default     : drive_normal(tx);
         endcase
     endtask
 
-    // ─────────────────────────────────────────────────────────
-    // DRIVE_NORMAL — rst_n=1, flush=0, stall=0, all data inputs
-    // ─────────────────────────────────────────────────────────
+    // ── NORMAL: all signals driven directly, settled before posedge
     task drive_normal(IfIdRegister_seq_item tx);
-        @(vif.drv_cb);
-        vif.rst_n                    = 1'b1;
-        vif.drv_cb.if_id_flush_mux <= 1'b0;
-        vif.drv_cb.if_id_stall     <= 1'b0;
-        vif.drv_cb.instr_out_in    <= tx.instr_out_in;
-        vif.drv_cb.pc_out_in       <= tx.pc_out_in;
-        vif.drv_cb.pc_next_in      <= tx.pc_next_in;
-        vif.drv_cb.buffer_empty_in <= tx.buffer_empty_in;
-        `uvm_info("IFID_DRV",
-            $sformatf("NORMAL tx#%0d instr=0x%08h pc=0x%08h",
-            drv_count, tx.instr_out_in, tx.pc_out_in), UVM_HIGH)
+        // Wait for posedge then drive after small skew
+        @(posedge vif.clk); #1;
+        vif.rst_n           = 1'b1;
+        vif.if_id_flush_mux = 1'b0;
+        vif.if_id_stall     = 1'b0;
+        vif.instr_out_in    = tx.instr_out_in;
+        vif.pc_out_in       = tx.pc_out_in;
+        vif.pc_next_in      = tx.pc_next_in;
+        vif.buffer_empty_in = tx.buffer_empty_in;
     endtask
 
-    // ─────────────────────────────────────────────────────────
-    // DRIVE_FLUSH — rst_n=1, flush=1, data present
-    // ─────────────────────────────────────────────────────────
+    // ── FLUSH: flush=1, stall=0, rst_n=1
     task drive_flush(IfIdRegister_seq_item tx);
-        @(vif.drv_cb);
-        vif.rst_n                    = 1'b1;
-        vif.drv_cb.if_id_flush_mux <= 1'b1;
-        vif.drv_cb.if_id_stall     <= 1'b0;
-        vif.drv_cb.instr_out_in    <= tx.instr_out_in;
-        vif.drv_cb.pc_out_in       <= tx.pc_out_in;
-        vif.drv_cb.pc_next_in      <= tx.pc_next_in;
-        vif.drv_cb.buffer_empty_in <= tx.buffer_empty_in;
-        `uvm_info("IFID_DRV",
-            $sformatf("FLUSH tx#%0d", drv_count), UVM_HIGH)
+        @(posedge vif.clk); #1;
+        vif.rst_n           = 1'b1;
+        vif.if_id_flush_mux = 1'b1;
+        vif.if_id_stall     = tx.if_id_stall;  // allows flush+stall
+        vif.instr_out_in    = tx.instr_out_in;
+        vif.pc_out_in       = tx.pc_out_in;
+        vif.pc_next_in      = tx.pc_next_in;
+        vif.buffer_empty_in = tx.buffer_empty_in;
     endtask
 
-    // ─────────────────────────────────────────────────────────
-    // DRIVE_STALL — rst_n=1, stall=1, flush=0
-    // Data inputs change to prove DUT holds outputs unchanged.
-    // ─────────────────────────────────────────────────────────
+    // ── STALL: stall=1, flush=0, rst_n=1
     task drive_stall(IfIdRegister_seq_item tx);
-        @(vif.drv_cb);
-        vif.rst_n                    = 1'b1;
-        vif.drv_cb.if_id_flush_mux <= 1'b0;
-        vif.drv_cb.if_id_stall     <= 1'b1;
-        vif.drv_cb.instr_out_in    <= tx.instr_out_in;
-        vif.drv_cb.pc_out_in       <= tx.pc_out_in;
-        vif.drv_cb.pc_next_in      <= tx.pc_next_in;
-        vif.drv_cb.buffer_empty_in <= tx.buffer_empty_in;
-        `uvm_info("IFID_DRV",
-            $sformatf("STALL tx#%0d (inputs change, outputs held)",
-            drv_count), UVM_HIGH)
+        @(posedge vif.clk); #1;
+        vif.rst_n           = 1'b1;
+        vif.if_id_flush_mux = 1'b0;
+        vif.if_id_stall     = 1'b1;
+        vif.instr_out_in    = tx.instr_out_in;
+        vif.pc_out_in       = tx.pc_out_in;
+        vif.pc_next_in      = tx.pc_next_in;
+        vif.buffer_empty_in = tx.buffer_empty_in;
     endtask
 
-    // ─────────────────────────────────────────────────────────
-    // DRIVE_RESET — asynchronous rst_n assertion
-    // Asserts rst_n=0 at random offset (1–4 ns) after posedge.
-    // Also drives flush if tx.if_id_flush_mux=1 (TC-404).
-    // ─────────────────────────────────────────────────────────
+    // ── RESET: async rst_n=0, held for full cycle, clean release
     task drive_reset(IfIdRegister_seq_item tx);
-        int delay_ns;
-        // Drive data lines stable
-        vif.drv_cb.if_id_flush_mux <= tx.if_id_flush_mux;
-        vif.drv_cb.if_id_stall     <= 1'b0;
-        vif.drv_cb.instr_out_in    <= tx.instr_out_in;
-        vif.drv_cb.pc_out_in       <= tx.pc_out_in;
-        vif.drv_cb.pc_next_in      <= tx.pc_next_in;
-        vif.drv_cb.buffer_empty_in <= tx.buffer_empty_in;
-        // Random mid-cycle delay
-        @(posedge vif.clk);
-        delay_ns = $urandom_range(1, 4);
-        #(delay_ns);
+        // Drive data stable first
+        vif.if_id_flush_mux = tx.if_id_flush_mux;
+        vif.if_id_stall     = tx.if_id_stall;
+        vif.instr_out_in    = tx.instr_out_in;
+        vif.pc_out_in       = tx.pc_out_in;
+        vif.pc_next_in      = tx.pc_next_in;
+        vif.buffer_empty_in = tx.buffer_empty_in;
+        // Assert reset mid-cycle
+        @(posedge vif.clk); #2;
         vif.rst_n = 1'b0;
-        `uvm_info("IFID_DRV",
-            $sformatf("RESET tx#%0d: rst_n=0 @%0t (+%0dns)",
-            drv_count, $time, delay_ns), UVM_MEDIUM)
-        // Hold for rest of cycle then release
+        // Hold for full cycle so posedge clk sees rst_n=0
         @(posedge vif.clk);
-        #1;
+        // Deassert cleanly after posedge
+        #2;
         vif.rst_n = 1'b1;
-        `uvm_info("IFID_DRV",
-            $sformatf("RESET tx#%0d: rst_n=1 @%0t", drv_count, $time),
-            UVM_MEDIUM)
+        // One settling cycle
+        @(posedge vif.clk); #1;
     endtask
 
-    // ─────────────────────────────────────────────────────────
-    // REPORT PHASE
-    // ─────────────────────────────────────────────────────────
     function void report_phase(uvm_phase phase);
         `uvm_info("IFID_DRV",
             $sformatf("Driver sent %0d transactions", drv_count), UVM_LOW)

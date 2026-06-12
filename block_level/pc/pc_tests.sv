@@ -4,9 +4,13 @@
 // ============================================================
 // FILE    : pc_tests.sv
 // PURPOSE : All PC test classes
-//           pc_base_test      — base, sets up env
-//           pc_all_tests_test — runs ALL TC01-TC31 via enum
-//           Individual tests for targeted runs
+//
+// CHANGES vs original:
+//   - TC15 enum label renamed to TC15_RST_WITH_VARIOUS_SRC
+//   - TC32_COVERAGE_CLOSURE added everywhere it must appear:
+//       enum (in pc_sequences.sv), handle declaration,
+//       build_phase, tc_list array (size 32), run list,
+//       case dispatch
 // ============================================================
 
 // ── BASE TEST ─────────────────────────────────────────────────
@@ -18,7 +22,6 @@ class pc_base_test extends riscv_base_test #(pc_env);
         super.new(name, parent);
     endfunction
 
-    // run_phase must be overridden — no default run
     task run_phase(uvm_phase phase);
         `uvm_fatal("PC_BASE_TEST","Use a functional test, not pc_base_test directly")
     endtask
@@ -26,7 +29,7 @@ class pc_base_test extends riscv_base_test #(pc_env);
 endclass
 
 // ============================================================
-// pc_all_tests_test — Runs ALL 31 test cases using enum
+// pc_all_tests_test — Runs ALL 32 test cases using enum
 // This is the MASTER test called in regression
 // ============================================================
 class pc_all_tests_test extends pc_base_test;
@@ -49,6 +52,7 @@ class pc_all_tests_test extends pc_base_test;
     pc_tc25_seq tc25; pc_tc26_seq tc26; pc_tc27_seq tc27;
     pc_tc28_seq tc28; pc_tc29_seq tc29; pc_tc30_seq tc30;
     pc_tc31_seq tc31;
+    pc_tc32_seq tc32; // NEW — coverage closure
 
     // ── Create all sequence instances ────────────────────────
     function void build_phase(uvm_phase phase);
@@ -84,6 +88,7 @@ class pc_all_tests_test extends pc_base_test;
         tc29 = pc_tc29_seq::type_id::create("tc29");
         tc30 = pc_tc30_seq::type_id::create("tc30");
         tc31 = pc_tc31_seq::type_id::create("tc31");
+        tc32 = pc_tc32_seq::type_id::create("tc32"); // NEW
     endfunction
 
     // ── RUN PHASE: iterate through ALL TCs using enum ────────
@@ -91,8 +96,9 @@ class pc_all_tests_test extends pc_base_test;
         pc_test_case_e tc_list[];
         phase.raise_objection(this, "Running all PC test cases");
 
-        // Build ordered list of all test cases
-        tc_list = new[31];
+        // Build ordered list — TC32 runs LAST so all directed
+        // coverage-closure stimulus comes after the main suite
+        tc_list = new[32];
         tc_list = '{
             TC01_POWER_ON_RESET,
             TC02_SEQUENTIAL_INCREMENT,
@@ -108,7 +114,7 @@ class pc_all_tests_test extends pc_base_test;
             TC12_UNCONSTRAINED_RANDOM,
             TC13_RANDOM_FREEZE_PATTERN,
             TC14_WEIGHTED_PC_SRC,
-            TC15_FREEZE_DURING_JUMP,
+            TC15_RST_WITH_VARIOUS_SRC,   // renamed + new body
             TC16_BURST_OF_JUMPS,
             TC17_ALTERNATING_FREEZE,
             TC18_MAX_PC_WRAP,
@@ -124,10 +130,10 @@ class pc_all_tests_test extends pc_base_test;
             TC28_UNALIGNED_TARGET,
             TC29_MAX_RUN,
             TC30_RAPID_FREEZE_TOGGLE,
-            TC31_RESET_STORM
+            TC31_RESET_STORM,
+            TC32_COVERAGE_CLOSURE       // NEW — runs last
         };
 
-        // Run each test case in enum order
         foreach (tc_list[i]) begin
             run_tc(tc_list[i]);
         end
@@ -138,51 +144,52 @@ class pc_all_tests_test extends pc_base_test;
     // ── Dispatch function — maps enum to sequence ─────────────
     task run_tc(pc_test_case_e tc);
         `uvm_info("PC_ALL_TESTS",
-            $sformatf("═══ Starting %s ═══", tc.name()), UVM_LOW)
+            $sformatf("=== Starting %s ===", tc.name()), UVM_LOW)
 
         case(tc)
-            TC01_POWER_ON_RESET       : tc01.start(env.agt.sqr);
-            TC02_SEQUENTIAL_INCREMENT : tc02.start(env.agt.sqr);
-            TC03_BRANCH_TAKEN         : tc03.start(env.agt.sqr);
-            TC04_JALR_JUMP            : tc04.start(env.agt.sqr);
-            TC05_MRET_RETURN          : tc05.start(env.agt.sqr);
-            TC06_TRAP_ENTRY           : tc06.start(env.agt.sqr);
-            TC07_PC_FREEZE_HOLD       : tc07.start(env.agt.sqr);
-            TC08_BUFFER_FULL_HOLD     : tc08.start(env.agt.sqr);
-            TC09_FREEZE_THEN_RESUME   : tc09.start(env.agt.sqr);
-            TC10_RESET_DURING_RUN     : tc10.start(env.agt.sqr);
-            TC11_PC_NEXT_ADDER_SANITY : tc11.start(env.agt.sqr);
-            TC12_UNCONSTRAINED_RANDOM : tc12.start(env.agt.sqr);
-            TC13_RANDOM_FREEZE_PATTERN: tc13.start(env.agt.sqr);
-            TC14_WEIGHTED_PC_SRC      : tc14.start(env.agt.sqr);
-            TC15_FREEZE_DURING_JUMP   : tc15.start(env.agt.sqr);
-            TC16_BURST_OF_JUMPS       : tc16.start(env.agt.sqr);
-            TC17_ALTERNATING_FREEZE   : tc17.start(env.agt.sqr);
-            TC18_MAX_PC_WRAP          : tc18.start(env.agt.sqr);
-            TC19_TARGET_ZERO          : tc19.start(env.agt.sqr);
-            TC20_TARGET_MAX           : tc20.start(env.agt.sqr);
-            TC21_BOTH_FREEZE_INPUTS   : tc21.start(env.agt.sqr);
-            TC22_RST_PLUS_FREEZE      : tc22.start(env.agt.sqr);
-            TC23_RST_DURING_BRANCH    : tc23.start(env.agt.sqr);
-            TC24_ONE_CYCLE_FREEZE     : tc24.start(env.agt.sqr);
-            TC25_UNDEF_PC_SRC_101     : tc25.start(env.agt.sqr);
-            TC26_UNDEF_PC_SRC_110     : tc26.start(env.agt.sqr);
-            TC27_UNDEF_PC_SRC_111     : tc27.start(env.agt.sqr);
-            TC28_UNALIGNED_TARGET     : tc28.start(env.agt.sqr);
-            TC29_MAX_RUN              : tc29.start(env.agt.sqr);
-            TC30_RAPID_FREEZE_TOGGLE  : tc30.start(env.agt.sqr);
-            TC31_RESET_STORM          : tc31.start(env.agt.sqr);
+            TC01_POWER_ON_RESET        : tc01.start(env.agt.sqr);
+            TC02_SEQUENTIAL_INCREMENT  : tc02.start(env.agt.sqr);
+            TC03_BRANCH_TAKEN          : tc03.start(env.agt.sqr);
+            TC04_JALR_JUMP             : tc04.start(env.agt.sqr);
+            TC05_MRET_RETURN           : tc05.start(env.agt.sqr);
+            TC06_TRAP_ENTRY            : tc06.start(env.agt.sqr);
+            TC07_PC_FREEZE_HOLD        : tc07.start(env.agt.sqr);
+            TC08_BUFFER_FULL_HOLD      : tc08.start(env.agt.sqr);
+            TC09_FREEZE_THEN_RESUME    : tc09.start(env.agt.sqr);
+            TC10_RESET_DURING_RUN      : tc10.start(env.agt.sqr);
+            TC11_PC_NEXT_ADDER_SANITY  : tc11.start(env.agt.sqr);
+            TC12_UNCONSTRAINED_RANDOM  : tc12.start(env.agt.sqr);
+            TC13_RANDOM_FREEZE_PATTERN : tc13.start(env.agt.sqr);
+            TC14_WEIGHTED_PC_SRC       : tc14.start(env.agt.sqr);
+            TC15_RST_WITH_VARIOUS_SRC  : tc15.start(env.agt.sqr);
+            TC16_BURST_OF_JUMPS        : tc16.start(env.agt.sqr);
+            TC17_ALTERNATING_FREEZE    : tc17.start(env.agt.sqr);
+            TC18_MAX_PC_WRAP           : tc18.start(env.agt.sqr);
+            TC19_TARGET_ZERO           : tc19.start(env.agt.sqr);
+            TC20_TARGET_MAX            : tc20.start(env.agt.sqr);
+            TC21_BOTH_FREEZE_INPUTS    : tc21.start(env.agt.sqr);
+            TC22_RST_PLUS_FREEZE       : tc22.start(env.agt.sqr);
+            TC23_RST_DURING_BRANCH     : tc23.start(env.agt.sqr);
+            TC24_ONE_CYCLE_FREEZE      : tc24.start(env.agt.sqr);
+            TC25_UNDEF_PC_SRC_101      : tc25.start(env.agt.sqr);
+            TC26_UNDEF_PC_SRC_110      : tc26.start(env.agt.sqr);
+            TC27_UNDEF_PC_SRC_111      : tc27.start(env.agt.sqr);
+            TC28_UNALIGNED_TARGET      : tc28.start(env.agt.sqr);
+            TC29_MAX_RUN               : tc29.start(env.agt.sqr);
+            TC30_RAPID_FREEZE_TOGGLE   : tc30.start(env.agt.sqr);
+            TC31_RESET_STORM           : tc31.start(env.agt.sqr);
+            TC32_COVERAGE_CLOSURE      : tc32.start(env.agt.sqr);  // NEW
             default: `uvm_error("PC_ALL_TESTS","Unknown test case enum value")
         endcase
 
         `uvm_info("PC_ALL_TESTS",
-            $sformatf("═══ Completed %s ═══", tc.name()), UVM_LOW)
+            $sformatf("=== Completed %s ===", tc.name()), UVM_LOW)
     endtask
 
 endclass
 
 // ============================================================
-// INDIVIDUAL TARGETED TESTS — for debugging specific features
+// INDIVIDUAL TARGETED TESTS
 // ============================================================
 
 class pc_sanity_test extends pc_base_test;
@@ -260,6 +267,20 @@ class pc_stress_test extends pc_base_test;
         begin pc_tc29_seq s=pc_tc29_seq::type_id::create("s"); s.start(env.agt.sqr); end
         begin pc_tc30_seq s=pc_tc30_seq::type_id::create("s"); s.start(env.agt.sqr); end
         begin pc_tc31_seq s=pc_tc31_seq::type_id::create("s"); s.start(env.agt.sqr); end
+        phase.drop_objection(this);
+    endtask
+endclass
+
+// ── Targeted test to run ONLY TC32 for fast coverage debug ───
+class pc_coverage_closure_test extends pc_base_test;
+    `uvm_component_utils(pc_coverage_closure_test)
+    function new(string name="pc_coverage_closure_test",uvm_component parent=null);
+        super.new(name,parent);
+    endfunction
+    task run_phase(uvm_phase phase);
+        pc_tc32_seq s = pc_tc32_seq::type_id::create("s");
+        phase.raise_objection(this,"TC32 coverage closure");
+        s.start(env.agt.sqr);
         phase.drop_objection(this);
     endtask
 endclass

@@ -40,7 +40,7 @@ interface pc_if (input logic clk);
     // ── MONITOR CLOCKING BLOCK ──────────────────────────────
     // Samples all signals right at posedge
     clocking mon_cb @(posedge clk);
-        default input #0;
+        default input #1step;
         input rst;
         input pc_freeze;
         input buffer_full;

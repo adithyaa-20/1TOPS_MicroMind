@@ -1,0 +1,49 @@
+#!/bin/bash
+# ─────────────────────────────────────────────
+#  ResultMux VCS run script
+#  Usage: bash run.sh
+# ─────────────────────────────────────────────
+
+# Clean stale coverage DB
+rm -rf simv_resultmux.vdb csrc
+
+VCS = vcs
+TIMESCALE = "-timescale=1ns/1ps"
+UVM_HOME  = "${VCS_HOME}/etc/uvm-1.2"
+
+vcs -full64 -sverilog -ntb_opts uvm-1.2 \
+    +incdir+. \
+    +incdir+${UVM_HOME}/src \
+    ${UVM_HOME}/src/uvm_pkg.sv \
+    -cm line+cond+fsm+tgl+branch \
+    -cm_dir simv_resultmux.vdb \
+    ResultMux.v \
+    ResultMux_tb_top.sv \
+    -o simv_resultmux \
+    -l compile.log
+
+if [ $? -ne 0 ]; then
+    echo "Compilation FAILED — check compile.log"
+    exit 1
+fi
+
+./simv_resultmux \
+    +UVM_TESTNAME=ResultMux_test \
+    +UVM_VERBOSITY=UVM_MEDIUM \
+    -cm line+cond+fsm+tgl+branch \
+    -cm_dir simv_resultmux.vdb \
+    -l sim.log
+
+if [ $? -ne 0 ]; then
+    echo "Simulation FAILED — check sim.log"
+    exit 1
+fi
+
+# Coverage report
+urg -dir simv_resultmux.vdb \
+    -format both \
+    -report coverage_report \
+    -log urg.log
+
+echo "Done. Open coverage_report/dashboard.html"
+

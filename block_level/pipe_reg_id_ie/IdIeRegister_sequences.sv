@@ -1353,5 +1353,506 @@ class IdIeRegister_tc603_seq extends IdIeRegister_base_seq;
 
 endclass : IdIeRegister_tc603_seq
 
+// ============================================================
+// TC-901 — Close CG-01 cx_rst_flush: rst_assert × flush_active
+// rst_n=0 AND id_ie_flush=1 simultaneously
+// ============================================================
+class IdIeRegister_tc901_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc901_seq)
+    function new(string name = "IdIeRegister_tc901_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(20) begin
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b0;
+                id_ie_flush == 1'b1;
+            }) `uvm_fatal("IDIE_SEQ","TC-901: randomize() failed")
+            tx.op_mode = MODE_RESET;
+            finish_item(tx);
+        end
+        `uvm_info("IDIE_SEQ","TC-901: rst_assert×flush_active done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc901_seq
+
+
+// ============================================================
+// TC-902 — Close CG-02 cx_mode_data: flush_mode × all_zero
+// flush=1 with rd_1_id=0 AND rd_2_id=0
+// ============================================================
+class IdIeRegister_tc902_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc902_seq)
+    function new(string name = "IdIeRegister_tc902_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(20) begin
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b1;
+                id_ie_flush == 1'b1;
+                rd_1_id     == 32'h0;
+                rd_2_id     == 32'h0;
+            }) `uvm_fatal("IDIE_SEQ","TC-902: randomize() failed")
+            tx.op_mode = MODE_FLUSH;
+            finish_item(tx);
+        end
+        `uvm_info("IDIE_SEQ","TC-902: flush_mode×all_zero done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc902_seq
+
+
+// ============================================================
+// TC-903 — Close CG-03 cx_rd_mode: all rd_id values × flush
+//          and remaining rd_id values × reset
+// ============================================================
+class IdIeRegister_tc903_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc903_seq)
+    function new(string name = "IdIeRegister_tc903_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        // All 32 rd_id values during FLUSH
+        repeat(5) begin
+            for (int r = 0; r < 32; r++) begin
+                tx = IdIeRegister_seq_item::type_id::create("tx");
+                start_item(tx);
+                tx.rst_n_default_c.constraint_mode(0);
+                tx.flush_off_c.constraint_mode(0);
+                if (!tx.randomize() with {
+                    rst_n_val   == 1'b1;
+                    id_ie_flush == 1'b1;
+                    rd_id       == r[4:0];
+                }) `uvm_fatal("IDIE_SEQ","TC-903 flush: randomize() failed")
+                tx.op_mode = MODE_FLUSH;
+                finish_item(tx);
+            end
+        end
+        // All 32 rd_id values during RESET
+        repeat(5) begin
+            for (int r = 0; r < 32; r++) begin
+                tx = IdIeRegister_seq_item::type_id::create("tx");
+                start_item(tx);
+                tx.rst_n_default_c.constraint_mode(0);
+                tx.flush_off_c.constraint_mode(0);
+                if (!tx.randomize() with {
+                    rst_n_val   == 1'b0;
+                    id_ie_flush == 1'b0;
+                    rd_id       == r[4:0];
+                }) `uvm_fatal("IDIE_SEQ","TC-903 reset: randomize() failed")
+                tx.op_mode = MODE_RESET;
+                finish_item(tx);
+            end
+        end
+        `uvm_info("IDIE_SEQ","TC-903: all rd_id×flush/reset done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc903_seq
+
+
+// ============================================================
+// TC-904 — Close CG-04 cx_alu_flush: all 64 alu_ctrl × flush=1
+// ============================================================
+class IdIeRegister_tc904_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc904_seq)
+    function new(string name = "IdIeRegister_tc904_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(5) begin
+            for (int a = 0; a < 64; a++) begin
+                tx = IdIeRegister_seq_item::type_id::create("tx");
+                start_item(tx);
+                tx.rst_n_default_c.constraint_mode(0);
+                tx.flush_off_c.constraint_mode(0);
+                if (!tx.randomize() with {
+                    rst_n_val   == 1'b1;
+                    id_ie_flush == 1'b1;
+                    alu_ctrl_id == a[5:0];
+                }) `uvm_fatal("IDIE_SEQ","TC-904: randomize() failed")
+                tx.op_mode = MODE_FLUSH;
+                finish_item(tx);
+            end
+        end
+        `uvm_info("IDIE_SEQ","TC-904: all alu_ctrl×flush done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc904_seq
+
+
+// ============================================================
+// TC-905 — Close CG-05 cx_rd1_rd2: lsb_set bins and
+//          all_zero × [msb_set, all_ones]
+// ============================================================
+class IdIeRegister_tc905_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc905_seq)
+    function new(string name = "IdIeRegister_tc905_seq");
+        super.new(name);
+    endfunction
+    task body();
+        repeat(20) begin
+            // lsb_set × lsb_set
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0000_0001, 32'h0000_0001, 5'd1,
+                32'h0040_0000, 32'h0000_0000, 32'h0040_0004);
+            // lsb_set × all_zero
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0000_0001, 32'h0000_0000, 5'd1,
+                32'h0040_0004, 32'h0000_0000, 32'h0040_0008);
+            // lsb_set × all_ones
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0000_0001, 32'hFFFF_FFFF, 5'd1,
+                32'h0040_0008, 32'h0000_0000, 32'h0040_000C);
+            // lsb_set × msb_set
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0000_0001, 32'h8000_0000, 5'd1,
+                32'h0040_000C, 32'h0000_0000, 32'h0040_0010);
+            // msb_set × lsb_set
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h8000_0000, 32'h0000_0001, 5'd2,
+                32'h0040_0010, 32'h0000_0000, 32'h0040_0014);
+            // all_ones × lsb_set
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'hFFFF_FFFF, 32'h0000_0001, 5'd3,
+                32'h0040_0014, 32'h0000_0000, 32'h0040_0018);
+            // all_zero × msb_set
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0000_0000, 32'h8000_0000, 5'd4,
+                32'h0040_0018, 32'h0000_0000, 32'h0040_001C);
+            // all_zero × all_ones
+            send_normal(7'h33, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0000_0000, 32'hFFFF_FFFF, 5'd5,
+                32'h0040_001C, 32'h0000_0000, 32'h0040_0020);
+        end
+        `uvm_info("IDIE_SEQ","TC-905: lsb_set and all_zero cross bins done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc905_seq
+
+
+// ============================================================
+// TC-906 — Close CG-06 cx_pc: max_pc bins and missing crosses
+// max_pc × *, typical × [max_pc,zero], zero × [typical,max_pc]
+// ============================================================
+class IdIeRegister_tc906_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc906_seq)
+    function new(string name = "IdIeRegister_tc906_seq");
+        super.new(name);
+    endfunction
+    task body();
+        repeat(20) begin
+            // max_pc_out × typical_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'hFFFF_FFFC, 32'h0, 32'h0040_0004);
+            // max_pc_out × zero_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'hFFFF_FFFC, 32'h0, 32'h0000_0000);
+            // max_pc_out × max_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'hFFFF_FFFC, 32'h0, 32'hFFFF_FFFF);
+            // typical_pc_out × max_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'h0040_0010, 32'h0, 32'hFFFF_FFFF);
+            // typical_pc_out × zero_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'h0040_0010, 32'h0, 32'h0000_0000);
+            // zero_pc_out × typical_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'h0000_0000, 32'h0, 32'h0040_0004);
+            // zero_pc_out × max_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'h0000_0000, 32'h0, 32'hFFFF_FFFF);
+            // zero_pc_out × zero_pc_next
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b0,
+                32'h0, 32'h0, 5'd0,
+                32'h0000_0000, 32'h0, 32'h0000_0000);
+        end
+        `uvm_info("IDIE_SEQ","TC-906: cx_pc all bins done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc906_seq
+
+
+// ============================================================
+// TC-907 — Close CG-08 cx_dur_post: fix sampling + sustained
+// Also fixes the sampling bug: sample at flush-end transition
+// Needs sustained flush (6+ cycles) → normal
+// ============================================================
+class IdIeRegister_tc907_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc907_seq)
+    function new(string name = "IdIeRegister_tc907_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        // single flush → normal
+        // single flush → normal
+repeat(20) begin
+    send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+    send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+        32'h1234_5678, 32'h0, 5'd1, 32'h0040_0000, 32'h0, 32'h0040_0004);
+end
+
+// burst flush (3 cycles) → normal
+repeat(20) begin
+    repeat(3) send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+    send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+        32'hAAAA_BBBB, 32'h0, 5'd2, 32'h0040_0008, 32'h0, 32'h0040_000C);
+end
+
+// sustained flush (7 cycles) → normal
+repeat(20) begin
+    repeat(7) send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+    send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+        32'hCCCC_DDDD, 32'h0, 5'd3, 32'h0040_0010, 32'h0, 32'h0040_0014);
+end
+        `uvm_info("IDIE_SEQ","TC-907: cx_dur_post all bins done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc907_seq
+
+
+// ============================================================
+// TC-908 — Close CG-09 cx_transition:
+//          was_flush→to_reset and was_reset→to_flush
+// ============================================================
+class IdIeRegister_tc908_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc908_seq)
+    function new(string name = "IdIeRegister_tc908_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(20) begin
+            // was_flush → to_reset: flush then immediately reset
+            send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+            send_reset();
+            // was_reset → to_flush: reset then immediately flush
+            send_reset();
+            send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+            // back to normal
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h1111_2222, 32'h0, 5'd1, 32'h0040_000C, 32'h0, 32'h0040_0010);
+        end
+        `uvm_info("IDIE_SEQ","TC-908: flush→reset and reset→flush done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc908_seq
+
+
+// ============================================================
+// TC-909 — Close CG-10 cx_imm_mode:
+//          positive_max and negative_min in all modes
+//          zero × flush
+// ============================================================
+class IdIeRegister_tc909_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc909_seq)
+    function new(string name = "IdIeRegister_tc909_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(20) begin
+            // positive_max × normal
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0, 32'h0, 5'd1, 32'h0040_0000, 32'h7FFF_FFFF, 32'h0040_0004);
+            // positive_max × flush
+            send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+            // positive_max × reset
+            begin
+                tx = IdIeRegister_seq_item::type_id::create("tx");
+                start_item(tx);
+                tx.rst_n_default_c.constraint_mode(0);
+                tx.flush_off_c.constraint_mode(0);
+                if (!tx.randomize() with {
+                    rst_n_val   == 1'b0;
+                    id_ie_flush == 1'b0;
+                    imm_ex_id   == 32'h7FFF_FFFF;
+                }) `uvm_fatal("IDIE_SEQ","TC-909 pos_max reset: failed")
+                tx.op_mode = MODE_RESET;
+                finish_item(tx);
+            end
+            // negative_min × normal
+            send_normal(7'h13, 3'h0, 3'h0, 6'h00, 1'b0, 1'b0, 1'b0, 1'b1,
+                32'h0, 32'h0, 5'd1, 32'h0040_0008, 32'h8000_0000, 32'h0040_000C);
+            // negative_min × flush
+            send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+            // negative_min × reset
+            begin
+                tx = IdIeRegister_seq_item::type_id::create("tx");
+                start_item(tx);
+                tx.rst_n_default_c.constraint_mode(0);
+                tx.flush_off_c.constraint_mode(0);
+                if (!tx.randomize() with {
+                    rst_n_val   == 1'b0;
+                    id_ie_flush == 1'b0;
+                    imm_ex_id   == 32'h8000_0000;
+                }) `uvm_fatal("IDIE_SEQ","TC-909 neg_min reset: failed")
+                tx.op_mode = MODE_RESET;
+                finish_item(tx);
+            end
+            // zero × flush
+            send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+
+        end
+        `uvm_info("IDIE_SEQ","TC-909: imm_ex extreme values done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc909_seq
+// ============================================================
+// TC-910 — Hit all rd_id values x reset mode
+// ============================================================
+class IdIeRegister_tc910_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc910_seq)
+    function new(string name = "IdIeRegister_tc910_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(10) begin
+            for (int r = 0; r < 32; r++) begin
+                tx = IdIeRegister_seq_item::type_id::create("tx");
+                start_item(tx);
+                tx.rst_n_default_c.constraint_mode(0);
+                tx.flush_off_c.constraint_mode(0);
+                if (!tx.randomize() with {
+                    rst_n_val   == 1'b0;
+                    id_ie_flush == 1'b0;
+                    rd_id       == r[4:0];
+                }) `uvm_fatal("IDIE_SEQ","TC-910: randomize() failed")
+                tx.op_mode = MODE_RESET;
+                finish_item(tx);
+            end
+        end
+        `uvm_info("IDIE_SEQ","TC-910: all rd_id x reset done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc910_seq
+
+
+// ============================================================
+// TC-911 — Hit imm_ex extreme values x flush and reset
+// ============================================================
+class IdIeRegister_tc911_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc911_seq)
+    function new(string name = "IdIeRegister_tc911_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(20) begin
+            // typical_neg x reset
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b0;
+                id_ie_flush == 1'b0;
+                imm_ex_id   inside {[32'h8000_0001 : 32'hFFFF_FFFF]};
+            }) `uvm_fatal("IDIE_SEQ","TC-911 typical_neg reset: failed")
+            tx.op_mode = MODE_RESET;
+            finish_item(tx);
+
+            // typical_pos x reset
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b0;
+                id_ie_flush == 1'b0;
+                imm_ex_id   inside {[32'h0000_0001 : 32'h7FFF_FFFE]};
+            }) `uvm_fatal("IDIE_SEQ","TC-911 typical_pos reset: failed")
+            tx.op_mode = MODE_RESET;
+            finish_item(tx);
+
+            // negative_min x flush
+            send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+
+            // negative_min x reset
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b0;
+                id_ie_flush == 1'b0;
+                imm_ex_id   == 32'h8000_0000;
+            }) `uvm_fatal("IDIE_SEQ","TC-911 negative_min reset: failed")
+            tx.op_mode = MODE_RESET;
+            finish_item(tx);
+
+            // positive_max x flush
+            send_flush(7'h13, 32'h0, 32'h0, 5'd0, 1'b0, 1'b0);
+
+            // positive_max x reset
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b0;
+                id_ie_flush == 1'b0;
+                imm_ex_id   == 32'h7FFF_FFFF;
+            }) `uvm_fatal("IDIE_SEQ","TC-911 positive_max reset: failed")
+            tx.op_mode = MODE_RESET;
+            finish_item(tx);
+
+            // zero x flush
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b1;
+                id_ie_flush == 1'b1;
+                imm_ex_id   == 32'h0000_0000;
+            }) `uvm_fatal("IDIE_SEQ","TC-911 zero flush: failed")
+            tx.op_mode = MODE_FLUSH;
+            finish_item(tx);
+        end
+        `uvm_info("IDIE_SEQ","TC-911: imm_ex x flush/reset done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc911_seq
+
+
+// ============================================================
+// TC-912 — reset_mode x all_zero data
+// ============================================================
+class IdIeRegister_tc912_seq extends IdIeRegister_base_seq;
+    `uvm_object_utils(IdIeRegister_tc912_seq)
+    function new(string name = "IdIeRegister_tc912_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IdIeRegister_seq_item tx;
+        repeat(20) begin
+            tx = IdIeRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val   == 1'b0;
+                id_ie_flush == 1'b0;
+                rd_1_id     == 32'h0;
+                rd_2_id     == 32'h0;
+            }) `uvm_fatal("IDIE_SEQ","TC-912: randomize() failed")
+            tx.op_mode = MODE_RESET;
+            finish_item(tx);
+        end
+        `uvm_info("IDIE_SEQ","TC-912: reset x all_zero done",UVM_LOW)
+    endtask
+endclass : IdIeRegister_tc912_seq
 
 `endif // IDIEREGSITER_SEQUENCES_SV

@@ -1,0 +1,1030 @@
+Group : $unit::hazard_coverage::cg_pc_src_trap
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_pc_src_trap
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_pc_src_trap
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   8        0         8       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_pc_src_trap
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_pc_src     4        0         4       100.00  100  1      1        0                    
+cp_trap_flush 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_pc_src_trap
+
+
+CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_pc_trap 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pc_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_pc_src
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+pc_other 6647  Excluded 
+
+
+Covered bins
+
+NAME       COUNT AT LEAST 
+pc_trap    1926  1        
+pc_jump    1818  1        
+pc_branch  1932  1        
+pc_next_in 5385  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_trap_flush
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_trap_flush
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+flush     6987  1        
+not_flush 10721 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_pc_trap
+
+
+Samples crossed: cp_pc_src cp_trap_flush
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for cx_pc_trap
+
+
+Bins
+
+cp_pc_src  cp_trap_flush COUNT AT LEAST 
+pc_trap    flush         888   1        
+pc_trap    not_flush     1038  1        
+pc_jump    flush         870   1        
+pc_jump    not_flush     948   1        
+pc_branch  flush         938   1        
+pc_branch  not_flush     994   1        
+pc_next_in flush         1122  1        
+pc_next_in not_flush     4263  1        
+
+
+Group : $unit::hazard_coverage::cg_trap_flush
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_trap_flush
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_trap_flush
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 2        0         2       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_trap_flush
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_tf    2        0         2       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_tf
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_tf
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+trap    6987  1        
+no_trap 10721 1        
+
+
+Group : $unit::hazard_coverage::cg_mdbusy_loaduse
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_mdbusy_loaduse
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_mdbusy_loaduse
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   4        0         4       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_mdbusy_loaduse
+
+
+VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mdbusy  2        0         2       100.00  100  1      1        0                    
+cp_loaduse 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_mdbusy_loaduse
+
+
+CROSS             EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_mdbusy_loaduse 4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mdbusy
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mdbusy
+
+
+Bins
+
+NAME COUNT AT LEAST 
+busy 7470  1        
+idle 10238 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_loaduse
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_loaduse
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+hazard    1360  1        
+no_hazard 16348 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_mdbusy_loaduse
+
+
+Samples crossed: cp_mdbusy cp_loaduse
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for cx_mdbusy_loaduse
+
+
+Bins
+
+cp_mdbusy cp_loaduse COUNT AT LEAST 
+busy      no_hazard  7204  1        
+busy      hazard     266   1        
+idle      no_hazard  9144  1        
+idle      hazard     1094  1        
+
+
+Group : $unit::hazard_coverage::cg_mem_regwr_x0
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_mem_regwr_x0
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_mem_regwr_x0
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   8        0         8       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_mem_regwr_x0
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mem_r      2        0         2       100.00  100  1      1        0                    
+cp_reg_wr     2        0         2       100.00  100  1      1        0                    
+cp_rd_ie_zero 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_mem_regwr_x0
+
+
+CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_mem_regwr_x0 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_r
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mem_r
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+load    8440  1        
+no_load 9268  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reg_wr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_reg_wr
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+wr    9236  1        
+no_wr 8472  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rd_ie_zero
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rd_ie_zero
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+is_x0  535   1        
+not_x0 17173 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_mem_regwr_x0
+
+
+Samples crossed: cp_mem_r cp_reg_wr cp_rd_ie_zero
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for cx_mem_regwr_x0
+
+
+Bins
+
+cp_mem_r cp_reg_wr cp_rd_ie_zero COUNT AT LEAST 
+load     wr        is_x0         146   1        
+load     wr        not_x0        4616  1        
+load     no_wr     is_x0         116   1        
+load     no_wr     not_x0        3562  1        
+no_load  wr        is_x0         134   1        
+no_load  wr        not_x0        4340  1        
+no_load  no_wr     not_x0        4655  1        
+no_load  no_wr     is_x0         139   1        
+
+
+Group : $unit::hazard_coverage::cg_use_rs_match
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_use_rs_match
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_use_rs_match
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   16       0         16      100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_use_rs_match
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_use_rs1   2        0         2       100.00  100  1      1        0                    
+cp_use_rs2   2        0         2       100.00  100  1      1        0                    
+cp_rs1_match 2        0         2       100.00  100  1      1        0                    
+cp_rs2_match 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_use_rs_match
+
+
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_use_match 16       0         16      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_use_rs1
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_use_rs1
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+use    9757  1        
+no_rs1 7951  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_use_rs2
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_use_rs2
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+use    9081  1        
+no_rs2 8627  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rs1_match
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rs1_match
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+match    2409  1        
+no_match 15299 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rs2_match
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rs2_match
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+match    987   1        
+no_match 16721 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_use_match
+
+
+Samples crossed: cp_use_rs1 cp_use_rs2 cp_rs1_match cp_rs2_match
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       0         16      100.00          
+
+
+Automatically Generated Cross Bins for cx_use_match
+
+
+Bins
+
+cp_use_rs1 cp_use_rs2 cp_rs1_match cp_rs2_match COUNT AT LEAST 
+use        use        match        no_match     1012  1        
+use        use        match        match        174   1        
+use        use        no_match     match        282   1        
+use        use        no_match     no_match     3677  1        
+use        no_rs2     match        match        24    1        
+use        no_rs2     match        no_match     898   1        
+use        no_rs2     no_match     match        130   1        
+use        no_rs2     no_match     no_match     3560  1        
+no_rs1     use        match        match        8     1        
+no_rs1     use        match        no_match     150   1        
+no_rs1     use        no_match     no_match     3554  1        
+no_rs1     use        no_match     match        224   1        
+no_rs1     no_rs2     match        no_match     132   1        
+no_rs1     no_rs2     match        match        11    1        
+no_rs1     no_rs2     no_match     match        134   1        
+no_rs1     no_rs2     no_match     no_match     3738  1        
+
+
+Group : $unit::hazard_coverage::cg_rd_ie_range
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_rd_ie_range
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_rd_ie_range
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+Crosses   6        0         6       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_rd_ie_range
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_rd_ie 3        0         3       100.00  100  1      1        0                    
+cp_mem_r 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_rd_ie_range
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_rd_ie_memr 6        0         6       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rd_ie
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_rd_ie
+
+
+Bins
+
+NAME COUNT AT LEAST 
+high 8287  1        
+low  8886  1        
+x0   535   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_r
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mem_r
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+load    8440  1        
+no_load 9268  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_rd_ie_memr
+
+
+Samples crossed: cp_rd_ie cp_mem_r
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for cx_rd_ie_memr
+
+
+Bins
+
+cp_rd_ie cp_mem_r COUNT AT LEAST 
+high     load     3936  1        
+high     no_load  4351  1        
+low      load     4242  1        
+low      no_load  4644  1        
+x0       load     262   1        
+x0       no_load  273   1        
+
+
+Group : $unit::hazard_coverage::cg_stalls
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_stalls
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_stalls
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   4        0         4       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_stalls
+
+
+VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_stall_i 2        0         2       100.00  100  1      1        0                    
+cp_stall_d 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_stalls
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_stall_id 4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_stall_i
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_stall_i
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+stall    7397  1        
+no_stall 10311 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_stall_d
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_stall_d
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+stall    7423  1        
+no_stall 10285 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_stall_id
+
+
+Samples crossed: cp_stall_i cp_stall_d
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for cx_stall_id
+
+
+Bins
+
+cp_stall_i cp_stall_d COUNT AT LEAST 
+stall      stall      3737  1        
+stall      no_stall   3660  1        
+no_stall   stall      3686  1        
+no_stall   no_stall   6625  1        
+
+
+Group : $unit::hazard_coverage::cg_buffer_stalld
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_buffer_stalld
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_buffer_stalld
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   4        0         4       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_buffer_stalld
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_buf_empty 2        0         2       100.00  100  1      1        0                    
+cp_stall_d   2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_buffer_stalld
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_buf_stalld 4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_buf_empty
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_buf_empty
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+empty     7207  1        
+not_empty 10501 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_stall_d
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_stall_d
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+stall    7423  1        
+no_stall 10285 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_buf_stalld
+
+
+Samples crossed: cp_buf_empty cp_stall_d
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for cx_buf_stalld
+
+
+Bins
+
+cp_buf_empty cp_stall_d COUNT AT LEAST 
+empty        stall      3573  1        
+empty        no_stall   3634  1        
+not_empty    stall      3850  1        
+not_empty    no_stall   6651  1        
+
+
+Group : $unit::hazard_coverage::cg_priority_chain
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_priority_chain
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_priority_chain
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 7        0         7       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_priority_chain
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_prio  7        0         7       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_prio
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 7        0         7       100.00  
+
+
+User Defined Bins for cp_prio
+
+
+Bins
+
+NAME            COUNT AT LEAST 
+level_6_buffer  88    1        
+level_5_stalld  228   1        
+level_4_stalli  570   1        
+level_3_loaduse 1024  1        
+level_2_mdbusy  786   1        
+level_1_flush   13445 1        
+level_0_idle    1567  1        
+
+
+Group : $unit::hazard_coverage::cg_forwarding
+
+===============================================================================
+Group : $unit::hazard_coverage::cg_forwarding
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/hazard-unit/HazardUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::hazard_coverage::cg_forwarding
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   8        0         8       100.00  
+
+
+Variables for Group  $unit::hazard_coverage::cg_forwarding
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_fw1   2        0         2       100.00  100  1      1        0                    
+cp_fw2   2        0         2       100.00  100  1      1        0                    
+cp_flush 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::hazard_coverage::cg_forwarding
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_fw_flush 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fw1
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_fw1
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+fwd    762   1        
+no_fwd 16946 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fw2
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_fw2
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+fwd    140   1        
+no_fwd 17568 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_flush
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_flush
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+flush    13445 1        
+no_flush 4263  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_fw_flush
+
+
+Samples crossed: cp_fw1 cp_fw2 cp_flush
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for cx_fw_flush
+
+
+Bins
+
+cp_fw1 cp_fw2 cp_flush COUNT AT LEAST 
+fwd    fwd    flush    2     1        
+fwd    fwd    no_flush 16    1        
+fwd    no_fwd flush    88    1        
+fwd    no_fwd no_flush 656   1        
+no_fwd fwd    flush    54    1        
+no_fwd fwd    no_flush 68    1        
+no_fwd no_fwd flush    13301 1        
+no_fwd no_fwd no_flush 3523  1        
+
+

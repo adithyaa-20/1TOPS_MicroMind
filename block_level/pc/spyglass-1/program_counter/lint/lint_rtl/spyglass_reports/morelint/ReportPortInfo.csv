@@ -1,0 +1,12 @@
+Module Name,Module Type,Port Name,Direction,Width,Index,Comment Source,Comment 
+program_counter,Top_Level,clk,INPUT,1,-,module port,Clock and Reset
+program_counter,Top_Level,rst,INPUT,1,-,-,-
+program_counter,Top_Level,pc_src,INPUT,3,[2:0],module port,width driven by header define
+program_counter,Top_Level,pc_freeze,INPUT,1,-,-,-
+program_counter,Top_Level,buffer_full,INPUT,1,-,-,-
+program_counter,Top_Level,pc_target,INPUT,32,[31:0],module port,PC Source Inputs
+program_counter,Top_Level,jalr_pc,INPUT,32,[31:0],-,-
+program_counter,Top_Level,mret_pc,INPUT,32,[31:0],-,-
+program_counter,Top_Level,trap_pc,INPUT,32,[31:0],-,-
+program_counter,Top_Level,pc_current,OUTPUT,32,[31:0],module port,Outputs
+program_counter,Top_Level,pc_next_in,OUTPUT,32,[31:0],-,-

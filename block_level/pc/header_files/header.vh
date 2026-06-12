@@ -1,6 +1,12 @@
 `ifndef HEADER_VH
 `define HEADER_VH
 
+
+// ============================================================
+// INSTRUCTION SIZE
+// ============================================================
+`define PC_WIDTH 32
+
 // ============================================================
 // OPCODES (7-bit)
 // ============================================================
@@ -49,16 +55,6 @@
 `define IMM_AUIPC          3'b100
 `define IMM_JAL            3'b101
 `define IMM_JALR           3'b110
-
-// ============================================================
-// PC SOURCE (3-bit)
-// ============================================================
-`define PC_SRC_WIDTH       3
-`define PC_NEXT            3'b000
-`define PC_TARGET          3'b001
-`define PC_JALR            3'b010
-`define PC_MRET            3'b011
-`define PC_TRAP            3'b100
 
 // ============================================================
 // ALU OPERATIONS — R-TYPE (6-bit)
@@ -128,7 +124,51 @@
 `define ALU_REMU           6'd38
 `define ALU_MULH           6'd39
 `define ALU_DIVU           6'd40
-`define ALU_MULHSU         6'd41
-`define ALU_MULHU          6'd42
+`define ALU_MULSU         6'd41
+`define ALU_MULU          6'd42
+
+// ============================================================
+// PC_SRC VALUES (3-bit)
+// ============================================================
+
+`define PC_SRC_WIDTH       3
+`define PC_NEXT_IN   3'd0
+`define PC_TARGET    3'd1
+`define JALR_PC      3'd2
+`define MRET_PC      3'd3
+`define TRAP_PC      3'd4
+
+// ============================================================
+// INTERRUPT_CODE (4-bit)
+// ============================================================
+
+`define SOFTWARE_INTERRUPT  4'd3
+`define TIMER_INTERRUPT     4'd7
+`define EXTERNAL_INTERRUPT  4'd11
+
+// ============================================================
+// EXCEPTION_CODE (4-bit)
+// ============================================================
+
+`define INSTRUCTION_ADDRESS_MISALIGNED  4'd0
+`define INSTRUCTION_ACCESS_FAULT        4'd1
+`define ILLEGAL_INSTRUCTION             4'd2
+`define EBREAK                          4'd3
+`define LOAD_MISALIGNED                 4'd4
+`define LOAD_FAULT                      4'd5
+`define STORE_MISALIGNED                4'd6
+`define STORE_FAULT                     4'd7
+`define ECALL                           4'd11
+
+// ============================================================
+// MIE_BITS (4-bit)
+// ============================================================
+
+`define MIE                          32'h00000888
+`define MSIE                         32'h00000008
+`define MTIE                         32'h00000080
+`define MEIE                         32'h00000800
+
+
 
 `endif  

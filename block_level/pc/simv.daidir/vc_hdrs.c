@@ -40,6 +40,723 @@ typedef struct VeriC_Descriptor *vc_handle;
 
 #endif /* _VC_TYPES_ */
 
+#ifndef _VC_STRUCT_TYPE_rsrc_msg_struct_
+#define _VC_STRUCT_TYPE_rsrc_msg_struct_
+typedef struct _vcs_dpi_rsrc_msg_struct	rsrc_msg_struct;
+#endif
+
+#ifndef _VC_STRUCT_TYPE_rsrc_msg_struct_
+#define _VC_STRUCT_TYPE_rsrc_msg_struct_
+struct	_vcs_dpi_rsrc_msg_struct	{
+	SV_STRING	scope_name;
+	SV_STRING	field_name;
+	SV_STRING	type_name;
+	SV_STRING	action;
+	SV_STRING	accessor;
+	SV_STRING	resource;
+};
+
+#endif
+
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_hdl_check_path
+#define __VCS_IMPORT_DPI_STUB_uvm_hdl_check_path
+__attribute__((weak)) int uvm_hdl_check_path(/* INPUT */const char* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1)) dlsym(RTLD_NEXT, "uvm_hdl_check_path");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_hdl_check_path");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_hdl_check_path */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_hdl_deposit
+#define __VCS_IMPORT_DPI_STUB_uvm_hdl_deposit
+__attribute__((weak)) int uvm_hdl_deposit(/* INPUT */const char* A_1, const /* INPUT */svLogicVecVal *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, const /* INPUT */svLogicVecVal *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, const svLogicVecVal* A_2)) dlsym(RTLD_NEXT, "uvm_hdl_deposit");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_hdl_deposit");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_hdl_deposit */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_hdl_force
+#define __VCS_IMPORT_DPI_STUB_uvm_hdl_force
+__attribute__((weak)) int uvm_hdl_force(/* INPUT */const char* A_1, const /* INPUT */svLogicVecVal *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, const /* INPUT */svLogicVecVal *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, const svLogicVecVal* A_2)) dlsym(RTLD_NEXT, "uvm_hdl_force");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_hdl_force");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_hdl_force */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_hdl_release_and_read
+#define __VCS_IMPORT_DPI_STUB_uvm_hdl_release_and_read
+__attribute__((weak)) int uvm_hdl_release_and_read(/* INPUT */const char* A_1, /* INOUT */svLogicVecVal *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* INOUT */svLogicVecVal *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, svLogicVecVal* A_2)) dlsym(RTLD_NEXT, "uvm_hdl_release_and_read");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_hdl_release_and_read");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_hdl_release_and_read */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_hdl_release
+#define __VCS_IMPORT_DPI_STUB_uvm_hdl_release
+__attribute__((weak)) int uvm_hdl_release(/* INPUT */const char* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1)) dlsym(RTLD_NEXT, "uvm_hdl_release");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_hdl_release");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_hdl_release */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_hdl_read
+#define __VCS_IMPORT_DPI_STUB_uvm_hdl_read
+__attribute__((weak)) int uvm_hdl_read(/* INPUT */const char* A_1, /* OUTPUT */svLogicVecVal *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* OUTPUT */svLogicVecVal *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, svLogicVecVal* A_2)) dlsym(RTLD_NEXT, "uvm_hdl_read");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_hdl_read");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_hdl_read */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_hdl_read_string
+#define __VCS_IMPORT_DPI_STUB_uvm_hdl_read_string
+__attribute__((weak)) SV_STRING uvm_hdl_read_string(/* INPUT */const char* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */const char* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(const char* A_1)) dlsym(RTLD_NEXT, "uvm_hdl_read_string");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_hdl_read_string");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_hdl_read_string */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_memory_load
+#define __VCS_IMPORT_DPI_STUB_uvm_memory_load
+__attribute__((weak)) int uvm_memory_load(/* INPUT */const char* A_1, /* INPUT */const char* A_2, /* INPUT */const char* A_3, /* INPUT */const char* A_4, /* INPUT */const char* A_5, /* INPUT */const char* A_6, /* INPUT */const char* A_7)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* INPUT */const char* A_2, /* INPUT */const char* A_3, /* INPUT */const char* A_4, /* INPUT */const char* A_5, /* INPUT */const char* A_6, /* INPUT */const char* A_7) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, const char* A_2, const char* A_3, const char* A_4, const char* A_5, const char* A_6, const char* A_7)) dlsym(RTLD_NEXT, "uvm_memory_load");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2, A_3, A_4, A_5, A_6, A_7);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_memory_load");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_memory_load */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_dpi_get_next_arg_c
+#define __VCS_IMPORT_DPI_STUB_uvm_dpi_get_next_arg_c
+__attribute__((weak)) SV_STRING uvm_dpi_get_next_arg_c(/* INPUT */int A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */int A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(int A_1)) dlsym(RTLD_NEXT, "uvm_dpi_get_next_arg_c");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_dpi_get_next_arg_c");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_dpi_get_next_arg_c */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_dpi_get_tool_name_c
+#define __VCS_IMPORT_DPI_STUB_uvm_dpi_get_tool_name_c
+__attribute__((weak)) SV_STRING uvm_dpi_get_tool_name_c()
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)() = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)()) dlsym(RTLD_NEXT, "uvm_dpi_get_tool_name_c");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_();
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_dpi_get_tool_name_c");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_dpi_get_tool_name_c */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_dpi_get_tool_version_c
+#define __VCS_IMPORT_DPI_STUB_uvm_dpi_get_tool_version_c
+__attribute__((weak)) SV_STRING uvm_dpi_get_tool_version_c()
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)() = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)()) dlsym(RTLD_NEXT, "uvm_dpi_get_tool_version_c");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_();
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_dpi_get_tool_version_c");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_dpi_get_tool_version_c */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_dpi_regcomp
+#define __VCS_IMPORT_DPI_STUB_uvm_dpi_regcomp
+__attribute__((weak)) void* uvm_dpi_regcomp(/* INPUT */const char* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static void* (*_vcs_dpi_fp_)(/* INPUT */const char* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (void* (*)(const char* A_1)) dlsym(RTLD_NEXT, "uvm_dpi_regcomp");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_dpi_regcomp");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_dpi_regcomp */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_dpi_regexec
+#define __VCS_IMPORT_DPI_STUB_uvm_dpi_regexec
+__attribute__((weak)) int uvm_dpi_regexec(/* INPUT */void* A_1, /* INPUT */const char* A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */void* A_1, /* INPUT */const char* A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(void* A_1, const char* A_2)) dlsym(RTLD_NEXT, "uvm_dpi_regexec");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_dpi_regexec");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_dpi_regexec */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_dpi_regfree
+#define __VCS_IMPORT_DPI_STUB_uvm_dpi_regfree
+__attribute__((weak)) void uvm_dpi_regfree(/* INPUT */void* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static void (*_vcs_dpi_fp_)(/* INPUT */void* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (void (*)(void* A_1)) dlsym(RTLD_NEXT, "uvm_dpi_regfree");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_dpi_regfree");
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_dpi_regfree */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_re_match
+#define __VCS_IMPORT_DPI_STUB_uvm_re_match
+__attribute__((weak)) int uvm_re_match(/* INPUT */const char* A_1, /* INPUT */const char* A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* INPUT */const char* A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, const char* A_2)) dlsym(RTLD_NEXT, "uvm_re_match");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_re_match");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_re_match */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_dump_re_cache
+#define __VCS_IMPORT_DPI_STUB_uvm_dump_re_cache
+__attribute__((weak)) void uvm_dump_re_cache()
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static void (*_vcs_dpi_fp_)() = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (void (*)()) dlsym(RTLD_NEXT, "uvm_dump_re_cache");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        _vcs_dpi_fp_();
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_dump_re_cache");
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_dump_re_cache */
+
+#ifndef __VCS_IMPORT_DPI_STUB_uvm_glob_to_re
+#define __VCS_IMPORT_DPI_STUB_uvm_glob_to_re
+__attribute__((weak)) SV_STRING uvm_glob_to_re(/* INPUT */const char* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */const char* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(const char* A_1)) dlsym(RTLD_NEXT, "uvm_glob_to_re");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "uvm_glob_to_re");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_uvm_glob_to_re */
+
+#ifndef __VCS_IMPORT_DPI_STUB_parse_rsrc_msg
+#define __VCS_IMPORT_DPI_STUB_parse_rsrc_msg
+__attribute__((weak)) int parse_rsrc_msg(/* INPUT */const char* A_1, /* OUTPUT */rsrc_msg_struct *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* OUTPUT */rsrc_msg_struct *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, rsrc_msg_struct* A_2)) dlsym(RTLD_NEXT, "parse_rsrc_msg");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "parse_rsrc_msg");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_parse_rsrc_msg */
+
+#ifndef __VCS_IMPORT_DPI_STUB_parse_phase_msg
+#define __VCS_IMPORT_DPI_STUB_parse_phase_msg
+__attribute__((weak)) int parse_phase_msg(/* INPUT */const char* A_1, /* OUTPUT */SV_STRING *A_2, /* OUTPUT */SV_STRING *A_3, /* OUTPUT */SV_STRING *A_4)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* OUTPUT */SV_STRING *A_2, /* OUTPUT */SV_STRING *A_3, /* OUTPUT */SV_STRING *A_4) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, SV_STRING* A_2, SV_STRING* A_3, SV_STRING* A_4)) dlsym(RTLD_NEXT, "parse_phase_msg");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2, A_3, A_4);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "parse_phase_msg");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_parse_phase_msg */
+
+#ifndef __VCS_IMPORT_DPI_STUB_find_substr_by_C
+#define __VCS_IMPORT_DPI_STUB_find_substr_by_C
+__attribute__((weak)) int find_substr_by_C(/* INPUT */const char* A_1, /* INPUT */const char* A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* INPUT */const char* A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, const char* A_2)) dlsym(RTLD_NEXT, "find_substr_by_C");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "find_substr_by_C");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_find_substr_by_C */
+
+#ifndef __VCS_IMPORT_DPI_STUB_verdi_dump_resource_value
+#define __VCS_IMPORT_DPI_STUB_verdi_dump_resource_value
+__attribute__((weak)) SV_STRING verdi_dump_resource_value(/* INPUT */const char* A_1, /* OUTPUT */void* *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* OUTPUT */void* *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(const char* A_1, void** A_2)) dlsym(RTLD_NEXT, "verdi_dump_resource_value");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "verdi_dump_resource_value");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_verdi_dump_resource_value */
+
+#ifndef __VCS_IMPORT_DPI_STUB_verdi_dump_component_interface
+#define __VCS_IMPORT_DPI_STUB_verdi_dump_component_interface
+__attribute__((weak)) int verdi_dump_component_interface(/* INPUT */const char* A_1, /* INPUT */int A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* INPUT */int A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(const char* A_1, int A_2)) dlsym(RTLD_NEXT, "verdi_dump_component_interface");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "verdi_dump_component_interface");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_verdi_dump_component_interface */
+
+#ifndef __VCS_IMPORT_DPI_STUB_verdi_upper_scope
+#define __VCS_IMPORT_DPI_STUB_verdi_upper_scope
+__attribute__((weak)) SV_STRING verdi_upper_scope(/* INPUT */const char* A_1, /* OUTPUT */void* *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* OUTPUT */void* *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(const char* A_1, void** A_2)) dlsym(RTLD_NEXT, "verdi_upper_scope");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "verdi_upper_scope");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_verdi_upper_scope */
+
+#ifndef __VCS_IMPORT_DPI_STUB_verdi_dpi_get_c_string_by_chandle
+#define __VCS_IMPORT_DPI_STUB_verdi_dpi_get_c_string_by_chandle
+__attribute__((weak)) SV_STRING verdi_dpi_get_c_string_by_chandle(/* INPUT */void* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */void* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(void* A_1)) dlsym(RTLD_NEXT, "verdi_dpi_get_c_string_by_chandle");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "verdi_dpi_get_c_string_by_chandle");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_verdi_dpi_get_c_string_by_chandle */
+
+#ifndef __VCS_IMPORT_DPI_STUB_verdi_dpi_free_c_string_by_chandle
+#define __VCS_IMPORT_DPI_STUB_verdi_dpi_free_c_string_by_chandle
+__attribute__((weak)) void verdi_dpi_free_c_string_by_chandle(/* INPUT */void* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static void (*_vcs_dpi_fp_)(/* INPUT */void* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (void (*)(void* A_1)) dlsym(RTLD_NEXT, "verdi_dpi_free_c_string_by_chandle");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "verdi_dpi_free_c_string_by_chandle");
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_verdi_dpi_free_c_string_by_chandle */
+
+#ifndef __VCS_IMPORT_DPI_STUB_verdi_dhier_interface_by_comp_hier
+#define __VCS_IMPORT_DPI_STUB_verdi_dhier_interface_by_comp_hier
+__attribute__((weak)) void verdi_dhier_interface_by_comp_hier(/* INPUT */const char* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static void (*_vcs_dpi_fp_)(/* INPUT */const char* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (void (*)(const char* A_1)) dlsym(RTLD_NEXT, "verdi_dhier_interface_by_comp_hier");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "verdi_dhier_interface_by_comp_hier");
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_verdi_dhier_interface_by_comp_hier */
+
+#ifndef __VCS_IMPORT_DPI_STUB_verdi_dhier_interface_by_classdefn
+#define __VCS_IMPORT_DPI_STUB_verdi_dhier_interface_by_classdefn
+__attribute__((weak)) void verdi_dhier_interface_by_classdefn(/* INPUT */const char* A_1)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static void (*_vcs_dpi_fp_)(/* INPUT */const char* A_1) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (void (*)(const char* A_1)) dlsym(RTLD_NEXT, "verdi_dhier_interface_by_classdefn");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        _vcs_dpi_fp_(A_1);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "verdi_dhier_interface_by_classdefn");
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_verdi_dhier_interface_by_classdefn */
+
+#ifndef __VCS_IMPORT_DPI_STUB_retrieve_reg_def_class
+#define __VCS_IMPORT_DPI_STUB_retrieve_reg_def_class
+__attribute__((weak)) void retrieve_reg_def_class(/* INPUT */const char* A_1, /* INPUT */int A_2, /* INPUT */int A_3)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static void (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* INPUT */int A_2, /* INPUT */int A_3) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (void (*)(const char* A_1, int A_2, int A_3)) dlsym(RTLD_NEXT, "retrieve_reg_def_class");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        _vcs_dpi_fp_(A_1, A_2, A_3);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "retrieve_reg_def_class");
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_retrieve_reg_def_class */
+
+#ifndef __VCS_IMPORT_DPI_STUB_retrieve_def_class
+#define __VCS_IMPORT_DPI_STUB_retrieve_def_class
+__attribute__((weak)) SV_STRING retrieve_def_class(/* INPUT */const char* A_1, /* OUTPUT */int *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* OUTPUT */int *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(const char* A_1, int* A_2)) dlsym(RTLD_NEXT, "retrieve_def_class");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "retrieve_def_class");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_retrieve_def_class */
+
+#ifndef __VCS_IMPORT_DPI_STUB_record_reg_decl_name
+#define __VCS_IMPORT_DPI_STUB_record_reg_decl_name
+__attribute__((weak)) int record_reg_decl_name(/* INPUT */int A_1, /* INPUT */const char* A_2, /* INPUT */const char* A_3, /* INPUT */const char* A_4)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)(/* INPUT */int A_1, /* INPUT */const char* A_2, /* INPUT */const char* A_3, /* INPUT */const char* A_4) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)(int A_1, const char* A_2, const char* A_3, const char* A_4)) dlsym(RTLD_NEXT, "record_reg_decl_name");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2, A_3, A_4);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "record_reg_decl_name");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_record_reg_decl_name */
+
+#ifndef __VCS_IMPORT_DPI_STUB_check_is_sequencer
+#define __VCS_IMPORT_DPI_STUB_check_is_sequencer
+__attribute__((weak)) int check_is_sequencer()
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static int (*_vcs_dpi_fp_)() = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (int (*)()) dlsym(RTLD_NEXT, "check_is_sequencer");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_();
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "check_is_sequencer");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_check_is_sequencer */
+
+#ifndef __VCS_IMPORT_DPI_STUB_remove_array_index
+#define __VCS_IMPORT_DPI_STUB_remove_array_index
+__attribute__((weak)) SV_STRING remove_array_index(/* INPUT */const char* A_1, /* OUTPUT */void* *A_2)
+{
+    static int _vcs_dpi_stub_initialized_ = 0;
+    static SV_STRING (*_vcs_dpi_fp_)(/* INPUT */const char* A_1, /* OUTPUT */void* *A_2) = NULL;
+    if (!_vcs_dpi_stub_initialized_) {
+        _vcs_dpi_fp_ = (SV_STRING (*)(const char* A_1, void** A_2)) dlsym(RTLD_NEXT, "remove_array_index");
+        _vcs_dpi_stub_initialized_ = 1;
+    }
+    if (_vcs_dpi_fp_) {
+        return _vcs_dpi_fp_(A_1, A_2);
+    } else {
+        const char *fileName;
+        int lineNumber;
+        svGetCallerInfo(&fileName, &lineNumber);
+        vcsMsgReport1("DPI-DIFNF", fileName, lineNumber, 0, 0, "remove_array_index");
+        return 0;
+    }
+}
+#endif /* __VCS_IMPORT_DPI_STUB_remove_array_index */
+
 #ifndef __VCS_IMPORT_DPI_STUB_fsdbTransDPI_scope_add_logicvec_attribute
 #define __VCS_IMPORT_DPI_STUB_fsdbTransDPI_scope_add_logicvec_attribute
 __attribute__((weak)) void fsdbTransDPI_scope_add_logicvec_attribute(/* OUTPUT */int *A_1, /* INPUT */const char* A_2, /* INPUT */const char* A_3, const /* INPUT */svLogicVecVal *A_4, /* INPUT */int A_5, /* INPUT */const char* A_6)

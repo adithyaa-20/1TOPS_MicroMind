@@ -1,0 +1,536 @@
+===============================================================================
+Module : uvm_pkg
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+  0.00 --     --     --     --     --       0.00 
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
+
+Module self-instances :
+
+SCORE LINE COND TOGGLE FSM BRANCH ASSERT NAME 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : uvm_pkg
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       2     0         0.00    0                 0.00    
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            2     0         0.00    0                 0.00    
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                                            Attempts Real Successes Failures Incomplete 
+\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1  0        0              0        0          
+\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1 0        0              0        0          
+
+
+===============================================================================
+Module : IdIeRegister_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_if.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                       
+100.00 --     --     100.00 --     --     --     IdIeRegister_tb_top.dut_if 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : IdIeRegister_if
+                Total Covered Percent 
+Totals          31    31      100.00  
+Total Bits      758   758     100.00  
+Total Bits 0->1 379   379     100.00  
+Total Bits 1->0 379   379     100.00  
+
+                          
+Ports          1 1 100.00 
+Port Bits      2 2 100.00 
+Port Bits 0->1 1 1 100.00 
+Port Bits 1->0 1 1 100.00 
+
+                                
+Signals          30  30  100.00 
+Signal Bits      756 756 100.00 
+Signal Bits 0->1 378 378 100.00 
+Signal Bits 1->0 378 378 100.00 
+
+Port Details
+    Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk Yes    Yes         Yes         INPUT     
+
+Signal Details
+                   Toggle Toggle 1->0 Toggle 0->1 
+op_code_id[6:0]    Yes    Yes         Yes         
+fn_3_id[2:0]       Yes    Yes         Yes         
+result_src_id[2:0] Yes    Yes         Yes         
+mem_wr_id          Yes    Yes         Yes         
+mem_r_id           Yes    Yes         Yes         
+alu_ctrl_id[5:0]   Yes    Yes         Yes         
+alu_src_id         Yes    Yes         Yes         
+reg_wr_id          Yes    Yes         Yes         
+rd_1_id[31:0]      Yes    Yes         Yes         
+rd_2_id[31:0]      Yes    Yes         Yes         
+rd_id[4:0]         Yes    Yes         Yes         
+pc_out_id[31:0]    Yes    Yes         Yes         
+imm_ex_id[31:0]    Yes    Yes         Yes         
+pc_next_id[31:0]   Yes    Yes         Yes         
+rst_n              Yes    Yes         Yes         
+id_ie_flush        Yes    Yes         Yes         
+op_code_ie[6:0]    Yes    Yes         Yes         
+fn_3_ie[2:0]       Yes    Yes         Yes         
+result_src_ie[2:0] Yes    Yes         Yes         
+mem_wr_ie          Yes    Yes         Yes         
+mem_r_ie           Yes    Yes         Yes         
+alu_ctrl_ie[5:0]   Yes    Yes         Yes         
+alu_src_ie         Yes    Yes         Yes         
+reg_wr_ie          Yes    Yes         Yes         
+rd_1_ie[31:0]      Yes    Yes         Yes         
+rd_2_ie[31:0]      Yes    Yes         Yes         
+rd_ie[4:0]         Yes    Yes         Yes         
+pc_out_ie[31:0]    Yes    Yes         Yes         
+imm_ex_ie[31:0]    Yes    Yes         Yes         
+pc_next_ie[31:0]   Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : IdIeRegister_tb_top.dut_if
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
+100.00 --     --     100.00 --     --     --     IdIeRegister_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+--     --     --     --     --     --     --     IdIeRegister_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : IdIeRegister_assertions
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     --     --     --     100.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_assertions.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                             
+100.00 --     --     --     --     --     100.00 IdIeRegister_tb_top.dut.u_assert 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : IdIeRegister_assertions
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       19    19        100.00  19                100.00  
+Cover properties 19    19        100.00  19                100.00  
+Cover sequences  0     0                 0                         
+Total            38    38        100.00  38                100.00  
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name Attempts Real Successes Failures Incomplete 
+A_01 1527     173            1353     1          
+A_02 50000    5799           0        0          
+A_03 50000    41143          1        1          
+A_04 50000    41144          0        1          
+A_05 50000    41144          0        1          
+A_06 50000    41144          0        1          
+A_07 50000    41144          0        1          
+A_08 50000    41144          0        1          
+A_09 50000    41144          0        1          
+A_10 50000    41144          0        1          
+A_11 50000    41144          0        1          
+A_12 50000    41144          0        1          
+A_13 50000    41144          0        1          
+A_14 50000    41144          0        1          
+A_15 50000    41144          0        1          
+A_16 50000    5799           0        0          
+A_17 50000    5799           0        0          
+A_18 50000    5799           0        0          
+A_20 50000    7453           0        0          
+
+
+-------------------------------------------------------------------------------
+
+Cover Directives for Properties: Details
+
+Name    Attempts Matches Incomplete 
+COV_A01 1527     173     1          
+COV_A02 50000    5799    0          
+COV_A03 50000    41143   1          
+COV_A04 50000    41144   1          
+COV_A05 50000    41144   1          
+COV_A06 50000    41144   1          
+COV_A07 50000    41144   1          
+COV_A08 50000    41144   1          
+COV_A09 50000    41144   1          
+COV_A10 50000    41144   1          
+COV_A11 50000    41144   1          
+COV_A12 50000    41144   1          
+COV_A13 50000    41144   1          
+COV_A14 50000    41144   1          
+COV_A15 50000    41144   1          
+COV_A16 50000    5799    0          
+COV_A17 50000    5799    0          
+COV_A18 50000    5799    0          
+COV_A20 50000    7453    0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : IdIeRegister_tb_top.dut.u_assert
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     --     --     --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     --     --     --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                    
+100.00 --     --     --     --     --     100.00 IdIeRegister_assertions 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+100.00 100.00 --     100.00 --     100.00 --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : IdIeRegister
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                    
+100.00 100.00 --     100.00 --     100.00 --     IdIeRegister_tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : IdIeRegister
+
+             Line No.   Total   Covered  Percent
+TOTAL                       44       44   100.00
+ALWAYS             42       44       44   100.00
+
+41                      always @(posedge clk or negedge rst_n) begin
+42         1/1              if (!rst_n) begin
+43         1/1                  op_code_ie    <= {OP_CODE_W{1'b0}};
+44         1/1                  fn_3_ie       <= {FN_3_W{1'b0}};
+45         1/1                  result_src_ie <= {RESULT_SRC_W{1'b0}};
+46         1/1                  mem_wr_ie     <= 1'b0;
+47         1/1                  mem_r_ie      <= 1'b0;
+48         1/1                  alu_ctrl_ie   <= {ALU_CTRL_W{1'b0}};
+49         1/1                  alu_src_ie    <= 1'b0;
+50         1/1                  reg_wr_ie     <= 1'b0;
+51         1/1                  rd_1_ie       <= {DATA_W{1'b0}};
+52         1/1                  rd_2_ie       <= {DATA_W{1'b0}};
+53         1/1                  rd_ie         <= {RD_W{1'b0}};
+54         1/1                  pc_out_ie     <= {DATA_W{1'b0}};
+55         1/1                  imm_ex_ie     <= {DATA_W{1'b0}};
+56         1/1                  pc_next_ie    <= {DATA_W{1'b0}};
+57                          end
+58         1/1              else if (id_ie_flush) begin
+59         1/1                  op_code_ie    <= {OP_CODE_W{1'b0}};
+60         1/1                  fn_3_ie       <= {FN_3_W{1'b0}};
+61         1/1                  result_src_ie <= {RESULT_SRC_W{1'b0}};
+62         1/1                  mem_wr_ie     <= 1'b0;
+63         1/1                  mem_r_ie      <= 1'b0;
+64         1/1                  alu_ctrl_ie   <= {ALU_CTRL_W{1'b0}};
+65         1/1                  alu_src_ie    <= 1'b0;
+66         1/1                  reg_wr_ie     <= 1'b0;
+67         1/1                  rd_1_ie       <= {DATA_W{1'b0}};
+68         1/1                  rd_2_ie       <= {DATA_W{1'b0}};
+69         1/1                  rd_ie         <= {RD_W{1'b0}};
+70         1/1                  pc_out_ie     <= {DATA_W{1'b0}};
+71         1/1                  imm_ex_ie     <= {DATA_W{1'b0}};
+72         1/1                  pc_next_ie    <= {DATA_W{1'b0}};
+73                          end
+74                          else begin
+75         1/1                  op_code_ie    <= op_code_id;
+76         1/1                  fn_3_ie       <= fn_3_id;
+77         1/1                  result_src_ie <= result_src_id;
+78         1/1                  mem_wr_ie     <= mem_wr_id;
+79         1/1                  mem_r_ie      <= mem_r_id;
+80         1/1                  alu_ctrl_ie   <= alu_ctrl_id;
+81         1/1                  alu_src_ie    <= alu_src_id;
+82         1/1                  reg_wr_ie     <= reg_wr_id;
+83         1/1                  rd_1_ie       <= rd_1_id;
+84         1/1                  rd_2_ie       <= rd_2_id;
+85         1/1                  rd_ie         <= rd_id;
+86         1/1                  pc_out_ie     <= pc_out_id;
+87         1/1                  imm_ex_ie     <= imm_ex_id;
+88         1/1                  pc_next_ie    <= pc_next_id;
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : IdIeRegister
+                Total Covered Percent 
+Totals          31    31      100.00  
+Total Bits      758   758     100.00  
+Total Bits 0->1 379   379     100.00  
+Total Bits 1->0 379   379     100.00  
+
+                              
+Ports          31  31  100.00 
+Port Bits      758 758 100.00 
+Port Bits 0->1 379 379 100.00 
+Port Bits 1->0 379 379 100.00 
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+op_code_id[6:0]    Yes    Yes         Yes         INPUT     
+fn_3_id[2:0]       Yes    Yes         Yes         INPUT     
+result_src_id[2:0] Yes    Yes         Yes         INPUT     
+mem_wr_id          Yes    Yes         Yes         INPUT     
+mem_r_id           Yes    Yes         Yes         INPUT     
+alu_ctrl_id[5:0]   Yes    Yes         Yes         INPUT     
+alu_src_id         Yes    Yes         Yes         INPUT     
+reg_wr_id          Yes    Yes         Yes         INPUT     
+rd_1_id[31:0]      Yes    Yes         Yes         INPUT     
+rd_2_id[31:0]      Yes    Yes         Yes         INPUT     
+rd_id[4:0]         Yes    Yes         Yes         INPUT     
+pc_out_id[31:0]    Yes    Yes         Yes         INPUT     
+imm_ex_id[31:0]    Yes    Yes         Yes         INPUT     
+pc_next_id[31:0]   Yes    Yes         Yes         INPUT     
+clk                Yes    Yes         Yes         INPUT     
+rst_n              Yes    Yes         Yes         INPUT     
+id_ie_flush        Yes    Yes         Yes         INPUT     
+op_code_ie[6:0]    Yes    Yes         Yes         OUTPUT    
+fn_3_ie[2:0]       Yes    Yes         Yes         OUTPUT    
+result_src_ie[2:0] Yes    Yes         Yes         OUTPUT    
+mem_wr_ie          Yes    Yes         Yes         OUTPUT    
+mem_r_ie           Yes    Yes         Yes         OUTPUT    
+alu_ctrl_ie[5:0]   Yes    Yes         Yes         OUTPUT    
+alu_src_ie         Yes    Yes         Yes         OUTPUT    
+reg_wr_ie          Yes    Yes         Yes         OUTPUT    
+rd_1_ie[31:0]      Yes    Yes         Yes         OUTPUT    
+rd_2_ie[31:0]      Yes    Yes         Yes         OUTPUT    
+rd_ie[4:0]         Yes    Yes         Yes         OUTPUT    
+pc_out_ie[31:0]    Yes    Yes         Yes         OUTPUT    
+imm_ex_ie[31:0]    Yes    Yes         Yes         OUTPUT    
+pc_next_ie[31:0]   Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : IdIeRegister
+         Line No. Total Covered Percent 
+Branches          3     3       100.00  
+IF       42       3     3       100.00  
+
+
+42             if (!rst_n) begin
+               -1-  
+43                 op_code_ie    <= {OP_CODE_W{1'b0}};
+                   ==>
+44                 fn_3_ie       <= {FN_3_W{1'b0}};
+45                 result_src_ie <= {RESULT_SRC_W{1'b0}};
+46                 mem_wr_ie     <= 1'b0;
+47                 mem_r_ie      <= 1'b0;
+48                 alu_ctrl_ie   <= {ALU_CTRL_W{1'b0}};
+49                 alu_src_ie    <= 1'b0;
+50                 reg_wr_ie     <= 1'b0;
+51                 rd_1_ie       <= {DATA_W{1'b0}};
+52                 rd_2_ie       <= {DATA_W{1'b0}};
+53                 rd_ie         <= {RD_W{1'b0}};
+54                 pc_out_ie     <= {DATA_W{1'b0}};
+55                 imm_ex_ie     <= {DATA_W{1'b0}};
+56                 pc_next_ie    <= {DATA_W{1'b0}};
+57             end
+58             else if (id_ie_flush) begin
+                    -2-  
+59                 op_code_ie    <= {OP_CODE_W{1'b0}};
+                   ==>
+60                 fn_3_ie       <= {FN_3_W{1'b0}};
+61                 result_src_ie <= {RESULT_SRC_W{1'b0}};
+62                 mem_wr_ie     <= 1'b0;
+63                 mem_r_ie      <= 1'b0;
+64                 alu_ctrl_ie   <= {ALU_CTRL_W{1'b0}};
+65                 alu_src_ie    <= 1'b0;
+66                 reg_wr_ie     <= 1'b0;
+67                 rd_1_ie       <= {DATA_W{1'b0}};
+68                 rd_2_ie       <= {DATA_W{1'b0}};
+69                 rd_ie         <= {RD_W{1'b0}};
+70                 pc_out_ie     <= {DATA_W{1'b0}};
+71                 imm_ex_ie     <= {DATA_W{1'b0}};
+72                 pc_next_ie    <= {DATA_W{1'b0}};
+73             end
+74             else begin
+75                 op_code_ie    <= op_code_id;
+                   ==>
+
+Branches:
+
+-1- -2- Status  
+1   -   Covered 
+0   1   Covered 
+0   0   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : IdIeRegister_tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
+100.00 100.00 --     100.00 --     100.00 --     IdIeRegister 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+--     --     --     --     --     --     --     IdIeRegister_tb_top 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+100.00 --     --     --     --     --     100.00 u_assert 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : IdIeRegister_tb_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_tb_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+--     --     --     --     --     --     --     IdIeRegister_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : IdIeRegister_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+--     --     --     --     --     --     --     IdIeRegister_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+100.00 100.00 --     100.00 --     100.00 100.00 dut    
+100.00 --     --     100.00 --     --     --     dut_if 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

@@ -292,9 +292,10 @@ class extend_unit_full_test extends riscv_base_test #(extend_unit_env);
         extend_unit_rapid_seq     r_seq;
         extend_unit_longrun_seq   l_seq;
         extend_unit_altsign_seq   a_seq;
+	extend_unit_extreme_cross_seq ext_seq;
         extend_unit_rand_seq      rnd_seq;
 	extend_unit_undef_seq     u_seq;
-	extend_unit_extreme_cross_seq ext_seq;
+	
 
         phase.raise_objection(this);
 

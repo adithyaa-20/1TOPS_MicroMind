@@ -677,7 +677,7 @@
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/riscv_base_assertions.sv
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/riscv_base_assertions.sv
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/riscv_base_assertions.sv
-54
+56
 +define+UVM_NO_DPI
 +define+UVM_VCS_RECORD
 +define+UVM_VERDI_VIF_RECORD
@@ -708,8 +708,9 @@
 -Mxllcflags=
 -P
 -cm
--cm_dir
+-cm_hier
 -debug_access+all
+-f excl_files.f
 -fsdb
 -full64
 -gen_obj
@@ -725,16 +726,17 @@ compile.log
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 uvm-1.2
 line+cond+fsm+tgl+branch+assert
-simv_IfId.vdb
+coverage_filter.cfg
 simv_IfId
 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
 IfIdRegister_if.sv
 IfIdRegister.v
 ../common_riscv.sv/riscv_pkg.sv
 IfIdRegister_tb_top.sv
+excl_files.f
 40
 which_declare=declare -f
-XDG_SESSION_ID=20
+XDG_SESSION_ID=76
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -754,9 +756,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/2
-SSH_CONNECTION=127.0.0.1 38130 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 38130 22
+SSH_TTY=/dev/pts/0
+SSH_CONNECTION=127.0.0.1 52026 127.0.0.1 22
+SSH_CLIENT=127.0.0.1 52026 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -771,22 +773,22 @@ LC_ALL=C
 HISTCONTROL=ignoredups
 GDK_BACKEND=x11
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-9XQWTHdPRu,guid=296ae0e16c6a072ba6d563ed69e1c445
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-35MDBzI9zL,guid=75e5eddb153bc16d32f21be76a290b10
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
 0
 0
-195
-1776406753 IfIdRegister_test.sv
-1776314047 IfIdRegister_env.sv
-1776313982 IfIdRegister_agent.sv
-1776313216 IfIdRegister_coverage.sv
-1776314145 IfIdRegister_scoreboard.sv
-1776314123 IfIdRegister_monitor.sv
-1776405926 IfIdRegister_driver.sv
-1776406979 IfIdRegister_sequences.sv
-1776312833 IfIdRegister_sequencer.sv
-1776313877 IfIdRegister_seq_item.sv
-1776234234 IfIdRegister_assertions.sv
+199
+1776765351 IfIdRegister_test.sv
+1776763888 IfIdRegister_env.sv
+1776763888 IfIdRegister_agent.sv
+1776765247 IfIdRegister_coverage.sv
+1776763888 IfIdRegister_scoreboard.sv
+1776763888 IfIdRegister_monitor.sv
+1776764302 IfIdRegister_driver.sv
+1776765121 IfIdRegister_sequences.sv
+1776764284 IfIdRegister_sequencer.sv
+1776764325 IfIdRegister_seq_item.sv
+1776764214 IfIdRegister_assertions.sv
 1773815408 ../common_riscv.sv/riscv_base_assertions.sv
 1773815408 ../common_riscv.sv/riscv_base_test.sv
 1773815408 ../common_riscv.sv/riscv_base_env.sv
@@ -960,16 +962,20 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_global_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_version_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh
-1776406139 IfIdRegister_tb_top.sv
+1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
+1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
+1776762195 IfIdRegister_tb_top.sv
 1773898034 ../common_riscv.sv/riscv_pkg.sv
-1776236403 IfIdRegister.v
+1776492473 IfIdRegister.v
 1776245353 IfIdRegister_if.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
 1677384585 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/include/cm_vcsd.tab
+1776761758 excl_files.f
 1685268911 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
+1776842609 coverage_filter.cfg
 1677384340 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdp_lite.tab
 6
 1677387029 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/dpi/uvm_dpi.cc
@@ -978,5 +984,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1776407159 simv_IfId.daidir
+1781074846 simv_IfId.daidir
 -1 partitionlib

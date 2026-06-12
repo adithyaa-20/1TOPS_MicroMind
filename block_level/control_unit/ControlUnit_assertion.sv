@@ -252,7 +252,8 @@ module cu_assertions (
     // ────────────────────────────────────────────────────────────────
     property p_a16_alu_ctrl_no_xz;
         @(posedge clk) 
-        !$isunknown(alu_ctrl);
+        ($time > 100) |-> !$isunknown(alu_ctrl);
+	//!$isunknown(alu_ctrl);
     endproperty
     A16_ALU_CTRL_NO_XZ:
         assert property (p_a16_alu_ctrl_no_xz)

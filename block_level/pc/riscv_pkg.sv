@@ -20,7 +20,7 @@ package riscv_pkg;
 
     // ── STEP 2: Defines & Macros ────────────────────────────
     // Must be first — all other files depend on these
-    `include "riscv_defines.sv"
+    `include "header.vh"
 
     // ── STEP 3: Base Transaction ─────────────────────────────
     // Must be before sequence, driver, monitor, scoreboard

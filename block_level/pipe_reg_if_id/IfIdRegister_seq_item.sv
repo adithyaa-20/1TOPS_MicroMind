@@ -9,8 +9,8 @@
 
 // Operation mode
 
-`include "uvm_macros.svh"     // ← ADD THIS
-import uvm_pkg::*;            // ← ADD THIS
+//`include "uvm_macros.svh"     // ← ADD THIS
+//import uvm_pkg::*;            // ← ADD THIS
 
 typedef enum logic [1:0] {
     IFID_RESET  = 2'b00,

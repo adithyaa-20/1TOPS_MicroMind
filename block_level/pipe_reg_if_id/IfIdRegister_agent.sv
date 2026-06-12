@@ -11,8 +11,6 @@
 //           Monitor ap_port connected in the environment.
 // ============================================================
 
-`include "uvm_macros.svh"   
-import uvm_pkg::*;         
 
 
 

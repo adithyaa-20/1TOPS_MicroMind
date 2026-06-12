@@ -1,8 +1,7 @@
-Command: vcs -full64 -sverilog top.sv -debug_access+all -cm line+cond+fsm+tgl+branch+assert \
-+incdir+/mnt/tools/uvm/uvm-1.2/src +define+UVM_NO_DPI -ntb_opts uvm-1.2 -l compile.log \
-
+Command: vcs -full64 -sverilog -ntb_opts uvm-1.2 -top top top.sv pc.v +incdir+. -debug_access+all \
+-cm line+tgl+branch -o simv -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Thu Apr 16 16:04:52 2026
+         Version U-2023.03_Full64 -- Thu Jun 11 11:39:53 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -357,16 +356,7 @@ Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/u
 Back to file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv'.
 Parsing design file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv'
 Parsing design file 'top.sv'
-Parsing included file 'pc.v'.
 Parsing included file 'header.vh'.
-Back to file 'pc.v'.
-
-Warning-[DCTTSW] Decimal constant truncated
-  Constant '32' is truncated to 3 bits: 0.
-  "pc.v", 6
-  Source info:     parameter PC_WIDTH = `PC_SRC_WIDTH'd32    // 
-  \037777777742\037777777606\037777777620 using PC_SRC_WIDTH from header
-
 Back to file 'top.sv'.
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
 Back to file 'top.sv'.
@@ -375,129 +365,7 @@ Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_mac
 Back to file 'riscv_pkg.sv'.
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
 Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_defines.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'riscv_defines.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-riscv_defines.sv, 12
-riscv_pkg
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 245
-  Text macro (ALU_ADD) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 67.
-  Previous value: 6'd1
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 246
-  Text macro (ALU_SUB) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 68.
-  Previous value: 6'd2
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 247
-  Text macro (ALU_AND) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 71.
-  Previous value: 6'd5
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 248
-  Text macro (ALU_OR) is redefined. The last definition will override previous
-  ones.
-  Location of previous definition: header.vh, 70.
-  Previous value: 6'd4
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 249
-  Text macro (ALU_XOR) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 69.
-  Previous value: 6'd3
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 250
-  Text macro (ALU_SLL) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 72.
-  Previous value: 6'd6
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 251
-  Text macro (ALU_SRL) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 73.
-  Previous value: 6'd7
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 252
-  Text macro (ALU_SRA) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 74.
-  Previous value: 6'd8
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 253
-  Text macro (ALU_SLT) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 75.
-  Previous value: 6'd9
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 254
-  Text macro (ALU_SLTU) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 76.
-  Previous value: 6'd10
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 256
-  Text macro (ALU_MUL) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 125.
-  Previous value: 6'd35
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 257
-  Text macro (ALU_DIV) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 126.
-  Previous value: 6'd36
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 258
-  Text macro (ALU_REM) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 127.
-  Previous value: 6'd37
-
-
-Warning-[TMR] Text macro redefined
-riscv_defines.sv, 272
-  Text macro (PC_SRC_WIDTH) is redefined. The last definition will override 
-  previous ones.
-  Location of previous definition: header.vh, 56.
-  Previous value: 3
-
+Parsing included file 'header.vh'.
 Back to file 'riscv_pkg.sv'.
 Parsing included file 'riscv_base_seq_item.sv'.
 Back to file 'riscv_pkg.sv'.
@@ -546,83 +414,11 @@ Parsing included file 'pc_env.sv'.
 Back to file 'top.sv'.
 Parsing included file 'pc_tests.sv'.
 Back to file 'top.sv'.
+Parsing design file 'pc.v'
 Top Level Modules:
-       uvm_custom_install_recording
        uvm_custom_install_verdi_recording
        top
 No TimeScale specified
-
-Error-[UCTLAB] Unsigned constant too large
-pc.v, 18
-"(PC_WIDTH - 1)"
-  Unsigned compile-time constant used as left dimension bound is greater than 
-  2147483647.
-  VCS does not support values greater than 2147483647 as array bound.
-
-
-Error-[UCTLAB] Unsigned constant too large
-pc.v, 19
-"(PC_WIDTH - 1)"
-  Unsigned compile-time constant used as left dimension bound is greater than 
-  2147483647.
-  VCS does not support values greater than 2147483647 as array bound.
-
-
-Error-[UCTLAB] Unsigned constant too large
-pc.v, 20
-"(PC_WIDTH - 1)"
-  Unsigned compile-time constant used as left dimension bound is greater than 
-  2147483647.
-  VCS does not support values greater than 2147483647 as array bound.
-
-
-Error-[UCTLAB] Unsigned constant too large
-pc.v, 21
-"(PC_WIDTH - 1)"
-  Unsigned compile-time constant used as left dimension bound is greater than 
-  2147483647.
-  VCS does not support values greater than 2147483647 as array bound.
-
-
-Error-[UCTLAB] Unsigned constant too large
-pc.v, 24
-"(PC_WIDTH - 1)"
-  Unsigned compile-time constant used as left dimension bound is greater than 
-  2147483647.
-  VCS does not support values greater than 2147483647 as array bound.
-
-
-Error-[UCTLAB] Unsigned constant too large
-pc.v, 25
-"(PC_WIDTH - 1)"
-  Unsigned compile-time constant used as left dimension bound is greater than 
-  2147483647.
-  VCS does not support values greater than 2147483647 as array bound.
-
-
-Error-[UCTLAB] Unsigned constant too large
-pc.v, 31
-"(PC_WIDTH - 1)"
-  Unsigned compile-time constant used as left dimension bound is greater than 
-  2147483647.
-  VCS does not support values greater than 2147483647 as array bound.
-
-
-Error-[ZMMCM] Zero multiconcat multiplier
-pc.v, 65
-"{PC_WIDTH {1'b0}}"
-  Zero multiconcat multiplier cannot be used in this context. (Target as 
-  above)
-  A replication with a zero replication constant is considered to have a size 
-  of zero and is ignored. Such a replication shall appear only within a 
-  concatenation in which at least one of the operands of the concatenation has
-  a positive size.
-  Please use -error=noZMMCM to get around this error.
-  Instance stack trace:
-      program_counter  top.sv, 37
-      top  top.sv, 26
-  
-
 
 Warning-[MDVMO] Multiple default values in method override
 pc_seq_item.sv, 71
@@ -632,66 +428,43 @@ $unit, "pc_seq_item::display"
   VCS resolves default arguments of functions at compile time so the current 
   one will be used regardless of virtual override.
 
+VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 
-Warning-[PCWM-W] Port connection width mismatch
-top.sv, 37
-"program_counter dut( .clk (top.pif.clk),  .rst (top.pif.rst),  .pc_freeze (top.pif.pc_freeze),  .buffer_full (top.pif.buffer_full),  .mret_pc (top.pif.mret_pc),  .trap_pc (top.pif.trap_pc),  .pc_target (top.pif.pc_target),  .jalr_pc (top.pif.jalr_pc),  .pc_src (top.pif.pc_src),  .pc_current (top.pif.pc_current),  .pc_next_in (top.pif.pc_next));"
-  The following 32-bit expression is connected to 2-bit port "mret_pc" of 
-  module "program_counter", instance "dut".
-  Expression: top.pif.mret_pc
-  Instantiated module defined at: "pc.v", 5
-  Use +lint=PCWM for more details.
+Warning-[INTFDV] VCD dumping of interface/program/package
+top.sv, 86
+  Selective VCD dumping of interface 'pc_if' is not supported.  Selective VCD 
+  dumping for interfaces, packages and programs is not supported.
+  Use full VCD dumping '$dumpvars(0)', or use VPD or FSDB dumping, recompile 
+  with '-debug_access'.
 
+Starting vcs inline pass...
+9 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling package _vcs_DPI_package
+recompiling package uvm_pkg
+recompiling package _vcs_msglog
+recompiling module uvm_custom_install_verdi_recording
+recompiling package riscv_pkg
+recompiling module pc_if
+recompiling module top
+recompiling module program_counter
+All of 9 modules done
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
+-c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/dpi/uvm_dpi.cc
+g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
+-c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp \
 
-Warning-[PCWM-W] Port connection width mismatch
-top.sv, 37
-"program_counter dut( .clk (top.pif.clk),  .rst (top.pif.rst),  .pc_freeze (top.pif.pc_freeze),  .buffer_full (top.pif.buffer_full),  .mret_pc (top.pif.mret_pc),  .trap_pc (top.pif.trap_pc),  .pc_target (top.pif.pc_target),  .jalr_pc (top.pif.jalr_pc),  .pc_src (top.pif.pc_src),  .pc_current (top.pif.pc_current),  .pc_next_in (top.pif.pc_next));"
-  The following 32-bit expression is connected to 2-bit port "trap_pc" of 
-  module "program_counter", instance "dut".
-  Expression: top.pif.trap_pc
-  Instantiated module defined at: "pc.v", 5
-  Use +lint=PCWM for more details.
-
-
-Warning-[PCWM-W] Port connection width mismatch
-top.sv, 37
-"program_counter dut( .clk (top.pif.clk),  .rst (top.pif.rst),  .pc_freeze (top.pif.pc_freeze),  .buffer_full (top.pif.buffer_full),  .mret_pc (top.pif.mret_pc),  .trap_pc (top.pif.trap_pc),  .pc_target (top.pif.pc_target),  .jalr_pc (top.pif.jalr_pc),  .pc_src (top.pif.pc_src),  .pc_current (top.pif.pc_current),  .pc_next_in (top.pif.pc_next));"
-  The following 32-bit expression is connected to 2-bit port "pc_target" of 
-  module "program_counter", instance "dut".
-  Expression: top.pif.pc_target
-  Instantiated module defined at: "pc.v", 5
-  Use +lint=PCWM for more details.
-
-
-Warning-[PCWM-W] Port connection width mismatch
-top.sv, 37
-"program_counter dut( .clk (top.pif.clk),  .rst (top.pif.rst),  .pc_freeze (top.pif.pc_freeze),  .buffer_full (top.pif.buffer_full),  .mret_pc (top.pif.mret_pc),  .trap_pc (top.pif.trap_pc),  .pc_target (top.pif.pc_target),  .jalr_pc (top.pif.jalr_pc),  .pc_src (top.pif.pc_src),  .pc_current (top.pif.pc_current),  .pc_next_in (top.pif.pc_next));"
-  The following 32-bit expression is connected to 2-bit port "jalr_pc" of 
-  module "program_counter", instance "dut".
-  Expression: top.pif.jalr_pc
-  Instantiated module defined at: "pc.v", 5
-  Use +lint=PCWM for more details.
-
-
-Warning-[PCWM-W] Port connection width mismatch
-top.sv, 37
-"program_counter dut( .clk (top.pif.clk),  .rst (top.pif.rst),  .pc_freeze (top.pif.pc_freeze),  .buffer_full (top.pif.buffer_full),  .mret_pc (top.pif.mret_pc),  .trap_pc (top.pif.trap_pc),  .pc_target (top.pif.pc_target),  .jalr_pc (top.pif.jalr_pc),  .pc_src (top.pif.pc_src),  .pc_current (top.pif.pc_current),  .pc_next_in (top.pif.pc_next));"
-  The following 32-bit expression is connected to 2-bit port "pc_current" of 
-  module "program_counter", instance "dut".
-  Expression: top.pif.pc_current
-  Instantiated module defined at: "pc.v", 5
-  Use +lint=PCWM for more details.
-
-
-Warning-[PCWM-W] Port connection width mismatch
-top.sv, 37
-"program_counter dut( .clk (top.pif.clk),  .rst (top.pif.rst),  .pc_freeze (top.pif.pc_freeze),  .buffer_full (top.pif.buffer_full),  .mret_pc (top.pif.mret_pc),  .trap_pc (top.pif.trap_pc),  .pc_target (top.pif.pc_target),  .jalr_pc (top.pif.jalr_pc),  .pc_src (top.pif.pc_src),  .pc_current (top.pif.pc_current),  .pc_next_in (top.pif.pc_next));"
-  The following 32-bit expression is connected to 2-bit port "pc_next_in" of 
-  module "program_counter", instance "dut".
-  Expression: top.pif.pc_next
-  Instantiated module defined at: "pc.v", 5
-  Use +lint=PCWM for more details.
-
-22 warnings
-8 errors
-CPU time: .898 seconds to compile
+if [ -x ../simv ]; then chmod a-x ../simv; fi
+g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
+-Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
+_4077655_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
+rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
+-lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative \
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+-lvcsucli    -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o  _vcs_pli_stub_.o \
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
+-ldl  -lc -lm -lpthread -ldl 
+../simv up to date
+CPU time: 5.121 seconds to compile + .137 seconds to elab + .412 seconds to link

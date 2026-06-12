@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog AluUnit.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit.prj #LineNumber:1
+
+##Common Options Section
+
+set_option top AluUnit
+set_option projectwdir .
+set_option incdir { . }
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

@@ -181,7 +181,13 @@ class IdIeRegister_driver extends uvm_driver #(IdIeRegister_seq_item);
         delay_ns = $urandom_range(1, 4);
         #(delay_ns);
 
-        // Assert reset
+         // Drive data directly so monitor sees correct values with reset
+        vif.rd_id      = tx.rd_id;
+        vif.imm_ex_id  = tx.imm_ex_id;
+        vif.rd_1_id    = tx.rd_1_id;
+        vif.rd_2_id    = tx.rd_2_id;
+	
+	// Assert reset
         vif.rst_n = 1'b0;
         `uvm_info("IDIE_DRV",
             $sformatf("RESET tx#%0d: rst_n=0 @%0t (delay=%0dns after posedge)",

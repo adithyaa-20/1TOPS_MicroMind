@@ -1,0 +1,276 @@
+Group : $unit::AluUnit_coverage::alu_cg
+
+===============================================================================
+Group : $unit::AluUnit_coverage::alu_cg
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::AluUnit_coverage::alu_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 54       0         54      100.00  
+Crosses   48       0         48      100.00  
+
+
+Variables for Group  $unit::AluUnit_coverage::alu_cg
+
+
+VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_ctrl        42       0         42      100.00  100  1      1        0                    
+cp_d1          4        0         4       100.00  100  1      1        0                    
+cp_d2          4        0         4       100.00  100  1      1        0                    
+cp_branch      2        0         2       100.00  100  1      1        0                    
+cp_result_zero 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::AluUnit_coverage::alu_cg
+
+
+CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_ctrl_branch 48       0         48      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ctrl
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 42       0         42      100.00  
+
+
+User Defined Bins for cp_ctrl
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+mext_23   16    1        
+mext_24   14    1        
+mext_25   15    1        
+mext_26   23    1        
+mext_27   11    1        
+mext_28   10    1        
+mext_29   11    1        
+mext_2a   12    1        
+jalr      16    1        
+branch_1c 14    1        
+branch_1d 7     1        
+branch_1e 9     1        
+branch_1f 15    1        
+branch_20 26    1        
+branch_21 17    1        
+ldst_14   20    1        
+ldst_15   12    1        
+ldst_16   13    1        
+ldst_17   14    1        
+ldst_18   12    1        
+ldst_19   13    1        
+ldst_1a   4     1        
+ldst_1b   9     1        
+itype_0b  7     1        
+itype_0c  14    1        
+itype_0d  8     1        
+itype_0e  12    1        
+itype_0f  11    1        
+itype_10  15    1        
+itype_11  10    1        
+itype_12  13    1        
+itype_13  21    1        
+rtype_01  13    1        
+rtype_02  14    1        
+rtype_03  9     1        
+rtype_04  12    1        
+rtype_05  13    1        
+rtype_06  10    1        
+rtype_07  11    1        
+rtype_08  11    1        
+rtype_09  18    1        
+rtype_0a  17    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_d1
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_d1
+
+
+Excluded/Illegal bins
+
+NAME COUNT STATUS   
+mid  287   Excluded 
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+neg_val   268   1        
+pos_small 7     1        
+all_ones  4     1        
+zero      3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_d2
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_d2
+
+
+Excluded/Illegal bins
+
+NAME COUNT STATUS   
+mid  281   Excluded 
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+neg_val   263   1        
+pos_small 20    1        
+all_ones  2     1        
+zero      3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_branch
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_branch
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+not_taken 522   1        
+taken     47    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_result_zero
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_result_zero
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+non_zero 308   1        
+is_zero  261   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ctrl_branch
+
+
+Samples crossed: cp_ctrl cp_branch
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              48       0         48      100.00          
+Automatically Generated Cross Bins 48       0         48      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_ctrl_branch
+
+
+Bins
+
+cp_ctrl   cp_branch COUNT AT LEAST 
+mext_23   not_taken 16    1        
+mext_24   not_taken 14    1        
+mext_25   not_taken 15    1        
+mext_26   not_taken 23    1        
+mext_27   not_taken 11    1        
+mext_28   not_taken 10    1        
+mext_29   not_taken 11    1        
+mext_2a   not_taken 12    1        
+jalr      not_taken 16    1        
+branch_1c not_taken 13    1        
+branch_1c taken     1     1        
+branch_1d not_taken 1     1        
+branch_1d taken     6     1        
+branch_1e not_taken 3     1        
+branch_1e taken     6     1        
+branch_1f not_taken 3     1        
+branch_1f taken     12    1        
+branch_20 not_taken 12    1        
+branch_20 taken     14    1        
+branch_21 not_taken 9     1        
+branch_21 taken     8     1        
+ldst_14   not_taken 20    1        
+ldst_15   not_taken 12    1        
+ldst_16   not_taken 13    1        
+ldst_17   not_taken 14    1        
+ldst_18   not_taken 12    1        
+ldst_19   not_taken 13    1        
+ldst_1a   not_taken 4     1        
+ldst_1b   not_taken 9     1        
+itype_0b  not_taken 7     1        
+itype_0c  not_taken 14    1        
+itype_0d  not_taken 8     1        
+itype_0e  not_taken 12    1        
+itype_0f  not_taken 11    1        
+itype_10  not_taken 15    1        
+itype_11  not_taken 10    1        
+itype_12  not_taken 13    1        
+itype_13  not_taken 21    1        
+rtype_01  not_taken 13    1        
+rtype_02  not_taken 14    1        
+rtype_03  not_taken 9     1        
+rtype_04  not_taken 12    1        
+rtype_05  not_taken 13    1        
+rtype_06  not_taken 10    1        
+rtype_07  not_taken 11    1        
+rtype_08  not_taken 11    1        
+rtype_09  not_taken 18    1        
+rtype_0a  not_taken 17    1        
+
+
+User Defined Cross Bins for cx_ctrl_branch
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+rtype_taken 0     Excluded 
+itype_taken 0     Excluded 
+ldst_taken  0     Excluded 
+jalr_taken  0     Excluded 
+mext_taken  0     Excluded 
+
+

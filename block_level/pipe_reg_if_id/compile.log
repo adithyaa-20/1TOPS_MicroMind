@@ -1,9 +1,9 @@
 Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+../common_riscv.sv +incdir+. \
 IfIdRegister_if.sv IfIdRegister.v ../common_riscv.sv/riscv_pkg.sv IfIdRegister_tb_top.sv \
--debug_access+all -cm line+cond+fsm+tgl+branch+assert -cm_dir simv_IfId.vdb +define+UVM_NO_DPI \
--o simv_IfId -l compile.log
+-debug_access+all -cm line+cond+fsm+tgl+branch+assert -cm_hier coverage_filter.cfg \
++define+UVM_NO_DPI -f excl_files.f -o simv_IfId -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Fri Apr 17 11:55:50 2026
+         Version U-2023.03_Full64 -- Wed Jun 10 12:30:35 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -20,6 +20,16 @@ IfIdRegister_if.sv IfIdRegister.v ../common_riscv.sv/riscv_pkg.sv IfIdRegister_t
  Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
             Inclusivity and Diversity" (Refer to article 000036315 at
                         https://solvnetplus.synopsys.com)
+
+
+Warning-[UNK_COMP_ARG] Unknown compile time plus argument used
+  Unknown compile time plus argument 'nocoverage' is ignored.
+
+ + use `+plusarg_save' to bind in runtime plusargs;
+ + use `+plusarg_ignore' to suppress this message.
+
+Warning-[UNK_COMP_ARG] Unknown compile time plus argument used
+  Unknown compile time plus argument 'coverage' is ignored.
 
 Parsing design file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv'
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
@@ -404,114 +414,35 @@ Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_if.sv'.
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_assertions.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_assertions.sv'.
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_seq_item.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_seq_item.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-IfIdRegister_seq_item.sv, 13
-$unit
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_sequencer.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_sequencer.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-IfIdRegister_sequencer.sv, 5
-$unit
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_sequences.sv'.
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_driver.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_driver.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-IfIdRegister_driver.sv, 24
-$unit
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_monitor.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_monitor.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-IfIdRegister_monitor.sv, 21
-$unit
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_scoreboard.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_scoreboard.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-IfIdRegister_scoreboard.sv, 24
-$unit
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_coverage.sv'.
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_agent.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_agent.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-IfIdRegister_agent.sv, 15
-$unit
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_env.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'IfIdRegister_env.sv'.
-
-Note-[SV-LCM-PPWI] Package previously wildcard imported
-IfIdRegister_env.sv, 18
-$unit
-  Package 'uvm_pkg' already wildcard imported. 
-  Ignoring uvm_pkg::*
-  See the SystemVerilog LRM(1800-2005), section 19.2.1.
-
 Back to file 'IfIdRegister_tb_top.sv'.
 Parsing included file 'IfIdRegister_test.sv'.
 Back to file 'IfIdRegister_tb_top.sv'.
+Parsing design file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv'
+Parsing design file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv'
 Top Level Modules:
        uvm_custom_install_recording
        uvm_custom_install_verdi_recording
        IfIdRegister_tb_top
 No TimeScale specified
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
-
-Warning-[INTFDV] VCD dumping of interface/program/package
-IfIdRegister_tb_top.sv, 97
-  Selective VCD dumping of interface 'IfIdRegister_if' is not supported.  
-  Selective VCD dumping for interfaces, packages and programs is not 
-  supported.
-  Use full VCD dumping '$dumpvars(0)', or use VPD or FSDB dumping, recompile 
-  with '-debug_access'.
-
 Starting vcs inline pass...
 11 modules and 0 UDP read.
 recompiling package vcs_paramclassrepository
@@ -536,7 +467,7 @@ if [ -x ../simv_IfId ]; then chmod a-x ../simv_IfId; fi
 g++  -o ../simv_IfId      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_IfId.daidir -Wl,-rpath=./simv_IfId.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_265727_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
+_1540001_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
 rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
 -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative \
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
@@ -544,4 +475,4 @@ rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -l
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_IfId up to date
-CPU time: 5.319 seconds to compile + .134 seconds to elab + .405 seconds to link
+CPU time: 5.499 seconds to compile + .141 seconds to elab + .393 seconds to link

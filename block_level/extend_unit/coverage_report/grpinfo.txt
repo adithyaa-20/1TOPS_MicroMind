@@ -4,7 +4,7 @@ Group : $unit::extend_unit_coverage::cg_extend
 Group : $unit::extend_unit_coverage::cg_extend
 ===============================================================================
 SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
- 95.24 1      100    1        64           64            
+100.00 1      100    1        64           64            
 
 
 Source File(s) : 
@@ -21,7 +21,7 @@ Summary for Group   $unit::extend_unit_coverage::cg_extend
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
 Variables 20       0         20      100.00  
-Crosses   56       12        44      85.71   
+Crosses   56       0         56      100.00  
 
 
 Variables for Group  $unit::extend_unit_coverage::cg_extend
@@ -41,7 +41,7 @@ Crosses for Group  $unit::extend_unit_coverage::cg_extend
 
 CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
 cx_type_sign    14       0         14      100.00  100  1      1        0                     
-cx_type_extreme 28       12        16      57.14   100  1      1        0                     
+cx_type_extreme 28       0         28      100.00  100  1      1        0                     
 cx_type_msbs    14       0         14      100.00  100  1      1        0                     
 
 
@@ -66,12 +66,12 @@ undef 1     Illegal
 Covered bins
 
 NAME    COUNT AT LEAST 
-i_jalr  4142  1        
-j_type  4108  1        
-u_auipc 4106  1        
-u_lui   4114  1        
-b_type  4200  1        
-s_type  4244  1        
+i_jalr  4146  1        
+j_type  4112  1        
+u_auipc 4110  1        
+u_lui   4118  1        
+b_type  4204  1        
+s_type  4248  1        
 i_type  24564 1        
 
 
@@ -90,8 +90,8 @@ User Defined Bins for cp_sign_bit
 Bins
 
 NAME     COUNT AT LEAST 
-negative 24564 1        
-positive 24914 1        
+negative 24576 1        
+positive 24926 1        
 
 
 -------------------------------------------------------------------------------
@@ -115,8 +115,8 @@ other 49434 Excluded
 Covered bins
 
 NAME      COUNT AT LEAST 
-max_neg_i 2     1        
-max_pos_i 2     1        
+max_neg_i 14    1        
+max_pos_i 14    1        
 all_ones  22    1        
 all_zero  18    1        
 
@@ -136,13 +136,13 @@ User Defined Bins for cp_imm_ex_out
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-other 16508 Excluded 
+other 16510 Excluded 
 
 
 Covered bins
 
 NAME     COUNT AT LEAST 
-lsb_zero 32952 1        
+lsb_zero 32974 1        
 all_ones 18    1        
 all_zero 32    1        
 
@@ -162,14 +162,14 @@ User Defined Bins for cp_result_msbs
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-mixed 8204  Excluded 
+mixed 8212  Excluded 
 
 
 Covered bins
 
 NAME      COUNT AT LEAST 
-ones_msbs 20552 1        
-zero_msbs 20722 1        
+ones_msbs 20560 1        
+zero_msbs 20730 1        
 
 
 -------------------------------------------------------------------------------
@@ -187,8 +187,8 @@ User Defined Bins for cp_result_lsb
 Bins
 
 NAME     COUNT AT LEAST 
-lsb_one  16526 1        
-lsb_zero 32952 1        
+lsb_one  16528 1        
+lsb_zero 32974 1        
 
 
 -------------------------------------------------------------------------------
@@ -207,18 +207,18 @@ Automatically Generated Cross Bins for cx_type_sign
 Bins
 
 cp_imm_src cp_sign_bit COUNT AT LEAST 
-i_jalr     negative    2058  1        
-i_jalr     positive    2084  1        
-j_type     negative    1986  1        
-j_type     positive    2122  1        
-u_auipc    positive    2124  1        
-u_auipc    negative    1982  1        
-u_lui      positive    2076  1        
-u_lui      negative    2038  1        
-b_type     positive    2028  1        
-b_type     negative    2172  1        
-s_type     negative    2032  1        
-s_type     positive    2212  1        
+i_jalr     negative    2060  1        
+i_jalr     positive    2086  1        
+j_type     negative    1988  1        
+j_type     positive    2124  1        
+u_auipc    positive    2126  1        
+u_auipc    negative    1984  1        
+u_lui      positive    2078  1        
+u_lui      negative    2040  1        
+b_type     positive    2030  1        
+b_type     negative    2174  1        
+s_type     negative    2034  1        
+s_type     positive    2214  1        
 i_type     negative    12296 1        
 i_type     positive    12268 1        
 
@@ -230,31 +230,37 @@ Summary for Cross cx_type_extreme
 
 Samples crossed: cp_imm_src cp_imm_extremes
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 28       12        16      57.14   12      
+Automatically Generated Cross Bins 28       0         28      100.00          
 
 
 Automatically Generated Cross Bins for cx_type_extreme
 
 
-Uncovered bins
-
-cp_imm_src                                            cp_imm_extremes         COUNT AT LEAST NUMBER 
-[i_jalr , j_type , u_auipc , u_lui , b_type , s_type] [max_neg_i , max_pos_i] --    --       12     
-
-
-Covered bins
+Bins
 
 cp_imm_src cp_imm_extremes COUNT AT LEAST 
+i_jalr     max_neg_i       2     1        
+i_jalr     max_pos_i       2     1        
 i_jalr     all_zero        2     1        
 i_jalr     all_ones        4     1        
+j_type     max_neg_i       2     1        
+j_type     max_pos_i       2     1        
 j_type     all_zero        4     1        
 j_type     all_ones        4     1        
+u_auipc    max_neg_i       2     1        
+u_auipc    max_pos_i       2     1        
 u_auipc    all_ones        2     1        
 u_auipc    all_zero        2     1        
+u_lui      max_neg_i       2     1        
+u_lui      max_pos_i       2     1        
 u_lui      all_ones        2     1        
 u_lui      all_zero        2     1        
+b_type     max_neg_i       2     1        
+b_type     max_pos_i       2     1        
 b_type     all_zero        2     1        
 b_type     all_ones        4     1        
+s_type     max_neg_i       2     1        
+s_type     max_pos_i       2     1        
 s_type     all_ones        2     1        
 s_type     all_zero        2     1        
 i_type     max_neg_i       2     1        
@@ -279,18 +285,18 @@ Automatically Generated Cross Bins for cx_type_msbs
 Bins
 
 cp_imm_src cp_result_msbs COUNT AT LEAST 
-i_jalr     ones_msbs      2058  1        
-i_jalr     zero_msbs      2084  1        
-j_type     ones_msbs      1986  1        
-j_type     zero_msbs      2122  1        
+i_jalr     ones_msbs      2060  1        
+i_jalr     zero_msbs      2086  1        
+j_type     ones_msbs      1988  1        
+j_type     zero_msbs      2124  1        
 u_auipc    ones_msbs      4     1        
 u_auipc    zero_msbs      4     1        
 u_lui      ones_msbs      4     1        
 u_lui      zero_msbs      4     1        
-b_type     zero_msbs      2028  1        
-b_type     ones_msbs      2172  1        
-s_type     ones_msbs      2032  1        
-s_type     zero_msbs      2212  1        
+b_type     zero_msbs      2030  1        
+b_type     ones_msbs      2174  1        
+s_type     ones_msbs      2034  1        
+s_type     zero_msbs      2214  1        
 i_type     ones_msbs      12296 1        
 i_type     zero_msbs      12268 1        
 

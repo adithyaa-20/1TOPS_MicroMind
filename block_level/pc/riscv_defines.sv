@@ -534,3 +534,4 @@ import uvm_pkg::*;
 `define MAX_SIM_CYCLES    50000   // safety timeout watchdog
 
 `endif // RISCV_DEFINES_SV
+`define PC_WIDTH 32

@@ -32,6 +32,8 @@ class IfIdRegister_base_test extends uvm_test;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
         env = IfIdRegister_env::type_id::create("env", this);
+
+        uvm_top.set_timeout(500_000_000, 1);
     endfunction
 
     function void end_of_elaboration_phase(uvm_phase phase);
@@ -148,6 +150,30 @@ endclass
 `IFID_TEST(IfIdRegister_tc704_test, IfIdRegister_tc704_seq)
 `IFID_TEST(IfIdRegister_tc705_test, IfIdRegister_tc705_seq)
 
+// ── NEW: Coverage closure TC-801..810 ─────────────────────────
+`IFID_TEST(IfIdRegister_tc801_test,   IfIdRegister_tc801_seq)  // flush wins over stall (branch)
+`IFID_TEST(IfIdRegister_tc802_test,   IfIdRegister_tc802_seq)  // MC/DC condition pairs
+`IFID_TEST(IfIdRegister_tc803_test,   IfIdRegister_tc803_seq)  // every RTL line group
+`IFID_TEST(IfIdRegister_tc804_test,   IfIdRegister_tc804_seq)  // full branch walk
+`IFID_TEST(IfIdRegister_tc805_test,   IfIdRegister_tc805_seq)  // buffer_empty in all modes
+`IFID_TEST(IfIdRegister_tc806_test,   IfIdRegister_tc806_seq)  // long stall → flush jump
+`IFID_TEST(IfIdRegister_tc807_test,   IfIdRegister_tc807_seq)  // async reset line coverage
+`IFID_TEST(IfIdRegister_tc808_test,   IfIdRegister_tc808_seq)  // all 8 control combos x50
+`IFID_TEST(IfIdRegister_tc809_test,   IfIdRegister_tc809_seq)  // stall-hold walking-one
+`IFID_TEST(IfIdRegister_tc810_test,   IfIdRegister_tc810_seq)  // final catch-all sweep
+ 
+//-----TC901---TC903-------------------------------------------
+`IFID_TEST(IfIdRegister_tc901_test, IfIdRegister_tc901_seq)
+`IFID_TEST(IfIdRegister_tc902_test, IfIdRegister_tc902_seq)
+`IFID_TEST(IfIdRegister_tc903_test, IfIdRegister_tc903_seq)
+
+// ── Coverage closure TC-1001..1005 ───────────────────────────
+`IFID_TEST(IfIdRegister_tc1001_test, IfIdRegister_tc1001_seq)
+`IFID_TEST(IfIdRegister_tc1002_test, IfIdRegister_tc1002_seq)
+`IFID_TEST(IfIdRegister_tc1003_test, IfIdRegister_tc1003_seq)
+`IFID_TEST(IfIdRegister_tc1004_test, IfIdRegister_tc1004_seq)
+`IFID_TEST(IfIdRegister_tc1005_test, IfIdRegister_tc1005_seq)
+
 // ============================================================
 // FULL REGRESSION TEST
 // ============================================================
@@ -204,9 +230,14 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
         run_seq(IfIdRegister_tc406_seq::type_id::create("s406"));
         run_seq(IfIdRegister_tc407_seq::type_id::create("s407"));
         run_seq(IfIdRegister_tc408_seq::type_id::create("s408"));
-        run_seq(IfIdRegister_tc404b_seq::type_id::create("s404b"));
-        
-	run_seq(IfIdRegister_tc501_seq::type_id::create("s501"));
+       // AFTER — replace with:
+        run_seq(IfIdRegister_tc404b_seq::type_id::create("s404b_1"));
+        run_seq(IfIdRegister_tc404b_seq::type_id::create("s404b_2"));  // COV_A15 needs more hits
+        run_seq(IfIdRegister_tc404b_seq::type_id::create("s404b_3"));
+        run_seq(IfIdRegister_tc404b_seq::type_id::create("s404b_4"));
+        run_seq(IfIdRegister_tc404b_seq::type_id::create("s404b_5"));
+
+        run_seq(IfIdRegister_tc501_seq::type_id::create("s501"));
         run_seq(IfIdRegister_tc502_seq::type_id::create("s502"));
         run_seq(IfIdRegister_tc503_seq::type_id::create("s503"));
         run_seq(IfIdRegister_tc504_seq::type_id::create("s504"));
@@ -215,15 +246,115 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
         run_seq(IfIdRegister_tc602_seq::type_id::create("s602"));
         run_seq(IfIdRegister_tc603_seq::type_id::create("s603"));
 
-	run_seq(IfIdRegister_tc701_seq::type_id::create("s701"));
-        run_seq(IfIdRegister_tc702_seq::type_id::create("s702"));
-        run_seq(IfIdRegister_tc703_seq::type_id::create("s703"));
-        run_seq(IfIdRegister_tc704_seq::type_id::create("s704"));
-        run_seq(IfIdRegister_tc705_seq::type_id::create("s705"));
-        
+        // AFTER — run each multiple times to accumulate hits:
+        // TC-701: all 4 branches — run 3x for line/branch coverage
+        run_seq(IfIdRegister_tc701_seq::type_id::create("s701a"));
+        run_seq(IfIdRegister_tc701_seq::type_id::create("s701b"));
+        run_seq(IfIdRegister_tc701_seq::type_id::create("s701c"));
+
+        // TC-702: flush+stall simultaneously — run 3x
+        run_seq(IfIdRegister_tc702_seq::type_id::create("s702a"));
+        run_seq(IfIdRegister_tc702_seq::type_id::create("s702b"));
+        run_seq(IfIdRegister_tc702_seq::type_id::create("s702c"));
+
+        // TC-703: buffer_empty transitions
+        run_seq(IfIdRegister_tc703_seq::type_id::create("s703a"));
+        run_seq(IfIdRegister_tc703_seq::type_id::create("s703b"));
+
+        // TC-704: state machine walk — run 3x for condition coverage
+        run_seq(IfIdRegister_tc704_seq::type_id::create("s704a"));
+        run_seq(IfIdRegister_tc704_seq::type_id::create("s704b"));
+        run_seq(IfIdRegister_tc704_seq::type_id::create("s704c"));
+
+        // TC-705: exhaustive condition matrix — most important, run 5x
+        run_seq(IfIdRegister_tc705_seq::type_id::create("s705a"));
+        run_seq(IfIdRegister_tc705_seq::type_id::create("s705b"));
+        run_seq(IfIdRegister_tc705_seq::type_id::create("s705c"));
+        run_seq(IfIdRegister_tc705_seq::type_id::create("s705d"));
+        run_seq(IfIdRegister_tc705_seq::type_id::create("s705e"));
+
+        // TC-504: rst_n bounce — adds more COV_A01 negedge attempts
+        run_seq(IfIdRegister_tc504_seq::type_id::create("s504b"));
+        run_seq(IfIdRegister_tc504_seq::type_id::create("s504c"));
+        run_seq(IfIdRegister_tc504_seq::type_id::create("s504d"));
+ // TC-801: flush=1 AND stall=1 simultaneously — the #1 gap
+        run_seq(IfIdRegister_tc801_seq::type_id::create("s801a"));
+        run_seq(IfIdRegister_tc801_seq::type_id::create("s801b"));
+        run_seq(IfIdRegister_tc801_seq::type_id::create("s801c"));
+ 
+        // TC-802: MC/DC condition pairs — closes COND coverage
+        run_seq(IfIdRegister_tc802_seq::type_id::create("s802a"));
+        run_seq(IfIdRegister_tc802_seq::type_id::create("s802b"));
+        run_seq(IfIdRegister_tc802_seq::type_id::create("s802c"));
+        run_seq(IfIdRegister_tc802_seq::type_id::create("s802d"));
+        run_seq(IfIdRegister_tc802_seq::type_id::create("s802e"));
+ 
+        // TC-803: all RTL line groups exercised — closes LINE coverage
+        run_seq(IfIdRegister_tc803_seq::type_id::create("s803a"));
+        run_seq(IfIdRegister_tc803_seq::type_id::create("s803b"));
+        run_seq(IfIdRegister_tc803_seq::type_id::create("s803c"));
+ 
+        // TC-804: full branch walk in every ordering
+        run_seq(IfIdRegister_tc804_seq::type_id::create("s804a"));
+        run_seq(IfIdRegister_tc804_seq::type_id::create("s804b"));
+        run_seq(IfIdRegister_tc804_seq::type_id::create("s804c"));
+        run_seq(IfIdRegister_tc804_seq::type_id::create("s804d"));
+ 
+        // TC-805: buffer_empty_in in all modes
+        run_seq(IfIdRegister_tc805_seq::type_id::create("s805a"));
+        run_seq(IfIdRegister_tc805_seq::type_id::create("s805b"));
+ 
+        // TC-806: long stall → abrupt flush
+        run_seq(IfIdRegister_tc806_seq::type_id::create("s806a"));
+        run_seq(IfIdRegister_tc806_seq::type_id::create("s806b"));
+        run_seq(IfIdRegister_tc806_seq::type_id::create("s806c"));
+ 
+        // TC-807: async reset line hits — many negedge rst_n events
+        run_seq(IfIdRegister_tc807_seq::type_id::create("s807a"));
+        run_seq(IfIdRegister_tc807_seq::type_id::create("s807b"));
+        run_seq(IfIdRegister_tc807_seq::type_id::create("s807c"));
+ 
+        // TC-808: all 8 control signal combos x50 — closes COND
+        run_seq(IfIdRegister_tc808_seq::type_id::create("s808a"));
+        run_seq(IfIdRegister_tc808_seq::type_id::create("s808b"));
+        run_seq(IfIdRegister_tc808_seq::type_id::create("s808c"));
+ 
+        // TC-809: stall-hold with walking-one patterns
+        run_seq(IfIdRegister_tc809_seq::type_id::create("s809a"));
+        run_seq(IfIdRegister_tc809_seq::type_id::create("s809b"));
+ 
+        // TC-810: final catch-all 5000-vector random sweep
+        // Run last so random fills any residual gaps
+        run_seq(IfIdRegister_tc810_seq::type_id::create("s810a"));
+        run_seq(IfIdRegister_tc810_seq::type_id::create("s810b"));
+        run_seq(IfIdRegister_tc810_seq::type_id::create("s810c"));
+        //TC901-TC903---------------------------------------------
+	run_seq(IfIdRegister_tc901_seq::type_id::create("s901a"));
+        run_seq(IfIdRegister_tc901_seq::type_id::create("s901b"));
+        run_seq(IfIdRegister_tc902_seq::type_id::create("s902a"));
+        run_seq(IfIdRegister_tc902_seq::type_id::create("s902b"));
+        run_seq(IfIdRegister_tc903_seq::type_id::create("s903a"));
+        run_seq(IfIdRegister_tc903_seq::type_id::create("s903b"));
+
+	// TC-1001..1005 final coverage closure
+        run_seq(IfIdRegister_tc1001_seq::type_id::create("s1001a"));
+        run_seq(IfIdRegister_tc1001_seq::type_id::create("s1001b"));
+        run_seq(IfIdRegister_tc1002_seq::type_id::create("s1002a"));
+        run_seq(IfIdRegister_tc1002_seq::type_id::create("s1002b"));
+        run_seq(IfIdRegister_tc1003_seq::type_id::create("s1003a"));
+        run_seq(IfIdRegister_tc1003_seq::type_id::create("s1003b"));
+        run_seq(IfIdRegister_tc1003_seq::type_id::create("s1003c"));
+        run_seq(IfIdRegister_tc1004_seq::type_id::create("s1004a"));
+        run_seq(IfIdRegister_tc1004_seq::type_id::create("s1004b"));
+        run_seq(IfIdRegister_tc1004_seq::type_id::create("s1004c"));
+	run_seq(IfIdRegister_tc1005_seq::type_id::create("s1005a"));
+        run_seq(IfIdRegister_tc1005_seq::type_id::create("s1005b"));
+        run_seq(IfIdRegister_tc1005_seq::type_id::create("s1005c"));
+	
+	
 	`uvm_info("IFID_TEST","===== REGRESSION COMPLETE =====",UVM_LOW)
         phase.drop_objection(this, "Regression done");
-    endtask
+        endtask
 
     task run_seq(uvm_sequence_base seq);
         `uvm_info("IFID_TEST",

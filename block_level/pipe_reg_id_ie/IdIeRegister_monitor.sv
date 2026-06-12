@@ -23,6 +23,7 @@ class IdIeRegister_monitor extends uvm_monitor;
 
     // Sample counter
     int unsigned mon_count;
+    bit          async_reset_pending;
 
     // ─────────────────────────────────────────────────────────
     function new(string name = "IdIeRegister_monitor",
@@ -61,7 +62,11 @@ class IdIeRegister_monitor extends uvm_monitor;
     task sync_sample_loop();
         IdIeRegister_seq_item tx;
         forever begin
-            @(vif.mon_cb);           // wait for posedge + 1ns skew
+            @(vif.mon_cb);        
+	    if (async_reset_pending) begin
+                async_reset_pending = 0;
+                continue;
+            end   // wait for posedge + 1ns skew
             tx = IdIeRegister_seq_item::type_id::create("tx");
             sample_inputs(tx);
             sample_outputs(tx);
@@ -92,12 +97,14 @@ class IdIeRegister_monitor extends uvm_monitor;
             tx.op_mode    = MODE_RESET;
             tx.trans_id   = mon_count;
             tx.timestamp  = $time;
+            sample_inputs(tx);
             sample_outputs(tx);
             `uvm_info("IDIE_MON",
                 $sformatf("Async rst sampled @%0t — checking all outputs=0",
                 $time), UVM_MEDIUM)
             ap_port.write(tx);
             mon_count++;
+	    async_reset_pending=1;
         end
     endtask
 

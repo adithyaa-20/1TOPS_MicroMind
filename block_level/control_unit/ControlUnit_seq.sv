@@ -2169,7 +2169,73 @@ class cu_regression_seq extends riscv_base_sequence #(cu_seq_item);
 
 	`uvm_info("CU_REGR","═══ FINAL ASSERT FIX ═══", UVM_LOW)
 	`RUN_SEQ(cu_tc_final_assert_seq, "tc_final")
-        
+        `uvm_info("CU_REGR","═══ BRANCH CLOSURE ═══", UVM_LOW)
+        begin
+            cu_seq_item tx;
+
+            // LOAD illegal fn_3 → hits LOAD default branch
+            tx = cu_seq_item::type_id::create("load_bad_3");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_LTYPE;
+                cu_fn_3    == 3'b011;
+            }) `uvm_fatal("CLOSURE","LOAD fn3=3 failed")
+            finish_item(tx);
+
+            tx = cu_seq_item::type_id::create("load_bad_6");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_LTYPE;
+                cu_fn_3    == 3'b110;
+            }) `uvm_fatal("CLOSURE","LOAD fn3=6 failed")
+            finish_item(tx);
+
+            tx = cu_seq_item::type_id::create("load_bad_7");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_LTYPE;
+                cu_fn_3    == 3'b111;
+            }) `uvm_fatal("CLOSURE","LOAD fn3=7 failed")
+            finish_item(tx);
+
+            // STORE illegal fn_3 → hits STORE default branch
+            tx = cu_seq_item::type_id::create("store_bad_3");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_STYPE;
+                cu_fn_3    == 3'b011;
+            }) `uvm_fatal("CLOSURE","STORE fn3=3 failed")
+            finish_item(tx);
+
+            tx = cu_seq_item::type_id::create("store_bad_4");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_STYPE;
+                cu_fn_3    == 3'b100;
+            }) `uvm_fatal("CLOSURE","STORE fn3=4 failed")
+            finish_item(tx);
+
+            // BRANCH illegal fn_3 → hits BRANCH default branch
+            tx = cu_seq_item::type_id::create("branch_bad_2");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_BTYPE;
+                cu_fn_3    == 3'b010;
+            }) `uvm_fatal("CLOSURE","BRANCH fn3=2 failed")
+            finish_item(tx);
+
+            tx = cu_seq_item::type_id::create("branch_bad_3");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_BTYPE;
+                cu_fn_3    == 3'b011;
+            }) `uvm_fatal("CLOSURE","BRANCH fn3=3 failed")
+            finish_item(tx);
+
+        end
+        `uvm_info("CU_REGR","Branch Closure DONE", UVM_LOW)
+	
+
 	`uvm_info("CU_REGR","═══ STRESS ═══", UVM_LOW)
         begin
             cu_tc601_b2b_toggle_seq s;

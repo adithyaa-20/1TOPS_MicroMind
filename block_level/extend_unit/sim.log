@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/extend_unit/./simv_ext -cm line+cond+fsm+tgl+branch+assert -cm_name extend_unit_full_v1 +UVM_TESTNAME=extend_unit_full_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=50000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Apr 17 11:36 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 11 11:05 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -53,9 +53,9 @@ uvm_test_top               extend_unit_full_test   -     @344
 --------------------------------------------------------------
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO extend_unit_test.sv(301) @ 0: uvm_test_top [EXT_FULL_TEST] === Phase 1: Directed corner cases ===
+UVM_INFO extend_unit_test.sv(302) @ 0: uvm_test_top [EXT_FULL_TEST] === Phase 1: Directed corner cases ===
 UVM_INFO extend_unit_sequences.sv(154) @ 765: uvm_test_top.env.agt.sqr@@d_seq [EXT_DIR_SEQ] Directed + corner-case sequence done
-UVM_INFO extend_unit_test.sv(305) @ 765: uvm_test_top [EXT_FULL_TEST] === Phase 2: Per-type sweep (3500 txns) ===
+UVM_INFO extend_unit_test.sv(306) @ 765: uvm_test_top [EXT_FULL_TEST] === Phase 2: Per-type sweep (3500 txns) ===
 UVM_INFO extend_unit_sequences.sv(183) @ 765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=000 (500 txns)
 UVM_INFO extend_unit_sequences.sv(183) @ 10765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=001 (500 txns)
 UVM_INFO extend_unit_sequences.sv(183) @ 20765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=010 (500 txns)
@@ -64,23 +64,23 @@ UVM_INFO extend_unit_sequences.sv(183) @ 40765: uvm_test_top.env.agt.sqr@@t_seq 
 UVM_INFO extend_unit_sequences.sv(183) @ 50765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=101 (500 txns)
 UVM_INFO extend_unit_sequences.sv(183) @ 60765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Sweeping imm_src=110 (500 txns)
 UVM_INFO extend_unit_sequences.sv(194) @ 70765: uvm_test_top.env.agt.sqr@@t_seq [EXT_TYPE_SEQ] Per-type sweep done: 7 x 500 = 3500 transactions
-UVM_INFO extend_unit_test.sv(310) @ 70765: uvm_test_top [EXT_FULL_TEST] === Phase 3: Weighted distribution (1000 txns) ===
+UVM_INFO extend_unit_test.sv(311) @ 70765: uvm_test_top [EXT_FULL_TEST] === Phase 3: Weighted distribution (1000 txns) ===
 UVM_INFO extend_unit_sequences.sv(236) @ 90765: uvm_test_top.env.agt.sqr@@w_seq [EXT_WEIGHTED_SEQ] Weighted sequence done: 1000 transactions
-UVM_INFO extend_unit_test.sv(315) @ 90765: uvm_test_top [EXT_FULL_TEST] === Phase 4: Sign bit stress (500 txns) ===
+UVM_INFO extend_unit_test.sv(316) @ 90765: uvm_test_top [EXT_FULL_TEST] === Phase 4: Sign bit stress (500 txns) ===
 UVM_INFO extend_unit_sequences.sv(272) @ 100765: uvm_test_top.env.agt.sqr@@s_seq [EXT_SIGN_SEQ] Sign bit stress done: 500 transactions
-UVM_INFO extend_unit_test.sv(320) @ 100765: uvm_test_top [EXT_FULL_TEST] === Phase 5: Back-to-back switch (700 txns) ===
+UVM_INFO extend_unit_test.sv(321) @ 100765: uvm_test_top [EXT_FULL_TEST] === Phase 5: Back-to-back switch (700 txns) ===
 UVM_INFO extend_unit_sequences.sv(312) @ 114765: uvm_test_top.env.agt.sqr@@sw_seq [EXT_SWITCH_SEQ] Back-to-back switch done: 700 transactions
-UVM_INFO extend_unit_test.sv(325) @ 114765: uvm_test_top [EXT_FULL_TEST] === Phase 6: Rapid encoding switch (5000 txns) ===
+UVM_INFO extend_unit_test.sv(326) @ 114765: uvm_test_top [EXT_FULL_TEST] === Phase 6: Rapid encoding switch (5000 txns) ===
 UVM_INFO extend_unit_sequences.sv(389) @ 214765: uvm_test_top.env.agt.sqr@@r_seq [EXT_RAPID_SEQ] Rapid encoding switch done: 5000 transactions
-UVM_INFO extend_unit_test.sv(330) @ 214765: uvm_test_top [EXT_FULL_TEST] === Phase 7: Long run single encoding (10000 txns) ===
+UVM_INFO extend_unit_test.sv(331) @ 214765: uvm_test_top [EXT_FULL_TEST] === Phase 7: Long run single encoding (10000 txns) ===
 UVM_INFO extend_unit_sequences.sv(423) @ 414765: uvm_test_top.env.agt.sqr@@l_seq [EXT_LONGRUN_SEQ] Long run done: 10000 transactions
-UVM_INFO extend_unit_test.sv(335) @ 414765: uvm_test_top [EXT_FULL_TEST] === Phase 8: Alternating sign stress (2000 txns) ===
+UVM_INFO extend_unit_test.sv(336) @ 414765: uvm_test_top [EXT_FULL_TEST] === Phase 8: Alternating sign stress (2000 txns) ===
 UVM_INFO extend_unit_sequences.sv(459) @ 454765: uvm_test_top.env.agt.sqr@@a_seq [EXT_ALTSIGN_SEQ] Alternating sign stress done: 2000 transactions
-UVM_INFO extend_unit_test.sv(340) @ 454765: uvm_test_top [EXT_FULL_TEST] === Phase 9: Full random (2000 txns) ===
+UVM_INFO extend_unit_test.sv(341) @ 454765: uvm_test_top [EXT_FULL_TEST] === Phase 9: Full random (2000 txns) ===
 UVM_INFO extend_unit_sequences.sv(48) @ 494765: uvm_test_top.env.agt.sqr@@rnd_seq [EXT_RAND_SEQ] Rand sequence done: 2000 transactions
-UVM_INFO extend_unit_test.sv(346) @ 494765: uvm_test_top [EXT_FULL_TEST] === Phase 10: Extreme cross coverage (12 txns) ===
+UVM_INFO extend_unit_test.sv(347) @ 494765: uvm_test_top [EXT_FULL_TEST] === Phase 10: Extreme cross coverage (12 txns) ===
 UVM_INFO extend_unit_sequences.sv(508) @ 495005: uvm_test_top.env.agt.sqr@@ext_seq [EXT_EXT_SEQ] Extreme cross sequence done: 12 transactions
-UVM_INFO extend_unit_test.sv(350) @ 495005: uvm_test_top [EXT_FULL_TEST] === Phase 11: Undefined imm_src (100 txns) ===
+UVM_INFO extend_unit_test.sv(351) @ 495005: uvm_test_top [EXT_FULL_TEST] === Phase 11: Undefined imm_src (100 txns) ===
 
 Error-[FCIBH] Illegal bin hit
 /home/tops/1TOPS_MicroMind/block_level/extend_unit/extend_unit_coverage.sv, 37
@@ -115,5 +115,5 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 495025
-CPU Time:      1.560 seconds;       Data structure size:   0.6Mb
-Fri Apr 17 11:36:45 2026
+CPU Time:      1.540 seconds;       Data structure size:   0.6Mb
+Thu Jun 11 11:05:18 2026

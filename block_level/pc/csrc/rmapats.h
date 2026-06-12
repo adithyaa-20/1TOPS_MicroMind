@@ -2693,6 +2693,8 @@ void  rmaPropagate10_simv_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate10_f_simv_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
 void  rmaPropagate10_r_simv_daidir (UB  * pcode);
 void  rmaPropagate10_wn_simv_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate11_simv_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate12_simv_daidir (UB  * pcode, scalar  val);
 void  schedNewEvent (struct dummyq_struct * I1403, EBLK  * I1398, U  I624);
 #ifdef __cplusplus
 }

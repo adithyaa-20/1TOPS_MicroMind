@@ -2,13 +2,8 @@
 // FILE    : IfIdRegister_tb_top.sv
 // PURPOSE : Top-level testbench with UVM + Assertions + Stimulus
 // ============================================================
-
-
-
 `include "uvm_macros.svh"
 import uvm_pkg::*;
-
-// ── Include order ────────────────────────────────────────────
 `include "IfIdRegister_if.sv"
 `include "IfIdRegister_assertions.sv"
 `include "IfIdRegister_seq_item.sv"
@@ -22,14 +17,9 @@ import uvm_pkg::*;
 `include "IfIdRegister_env.sv"
 `include "IfIdRegister_test.sv"
 
-// ────────────────────────────────────────────────────────────
-// TOP MODULE
-// ────────────────────────────────────────────────────────────
 module IfIdRegister_tb_top;
-
     localparam CLK_PERIOD = 10;
     localparam MAX_CYCLES = 50_000;
-
     logic clk;
 
     // Clock generation
@@ -49,12 +39,10 @@ module IfIdRegister_tb_top;
         .pc_out_in(dut_if.pc_out_in),
         .pc_next_in(dut_if.pc_next_in),
         .buffer_empty_in(dut_if.buffer_empty_in),
-
         .instr_out(dut_if.instr_out),
         .pc_out(dut_if.pc_out),
         .pc_next(dut_if.pc_next),
         .buffer_empty(dut_if.buffer_empty),
-
         .instr_19_15(dut_if.instr_19_15),
         .instr_24_20(dut_if.instr_24_20)
     );
@@ -83,18 +71,6 @@ module IfIdRegister_tb_top;
             null, "uvm_test_top.*", "vif", dut_if
         );
         run_test();
-    end
-
-    // Watchdog
-    initial begin
-        #(CLK_PERIOD * MAX_CYCLES);
-        `uvm_fatal("WATCHDOG", "Timeout!")
-    end
-
-    // Dump
-    initial begin
-        $dumpfile("IfIdRegister_waves.vcd");
-        $dumpvars(0, IfIdRegister_tb_top);
     end
 
 endmodule

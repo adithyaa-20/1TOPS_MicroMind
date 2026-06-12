@@ -1,0 +1,512 @@
+===============================================================================
+Module : uvm_pkg
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 33.33 --     --     --     --     --      33.33 
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
+
+Module self-instances :
+
+SCORE LINE COND TOGGLE FSM BRANCH ASSERT NAME 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : uvm_pkg
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       3     1         33.33   1                 33.33   
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            3     1         33.33   1                 33.33   
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                                                  Attempts Real Successes Failures Incomplete 
+\uvm_component_name_check_visitor::visit .unnamed$$_0 28       28             0        0          
+\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1        0        0              0        0          
+\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1       0        0              0        0          
+
+
+===============================================================================
+Module : PcSrcCtrlUnit
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pc_src_ctrl_unit/PcSrcCtrlUnit.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                     
+100.00 100.00 --     100.00 --     100.00 --     PcSrcCtrlUnit_tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : PcSrcCtrlUnit
+
+             Line No.   Total   Covered  Percent
+TOTAL                       11       11   100.00
+ALWAYS             14       11       11   100.00
+
+13                      
+14         1/1              pc_src = `PC_NEXT_IN;
+15                      
+16                          // Highest priority
+17         1/1              if (trap_taken)
+18         1/1                  pc_src = `TRAP_PC;
+19                      
+20         1/1              else if (inst_decoder_mret)
+21         1/1                  pc_src = `MRET_PC;
+22                      
+23                          else begin
+24         1/1                  case (op_code_ie)
+25                      
+26                                  // BEQ/BNE/BLT/BGE/BLTU/BGEU
+27                                  `OPCODE_BTYPE:
+28         1/1                          if (branch_taken)
+29         1/1                              pc_src = `PC_TARGET;
+                        MISSING_ELSE
+30                      
+31                                  // JAL
+32                                  `OPCODE_JAL:
+33         1/1                          pc_src = `PC_TARGET;
+34                      
+35                                  // JALR
+36                                  `OPCODE_JALR:
+37         1/1                          pc_src = `JALR_PC;
+38                      
+39                                  default:
+40         1/1                          pc_src = `PC_NEXT_IN;
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : PcSrcCtrlUnit
+                Total Covered Percent 
+Totals          5     5       100.00  
+Total Bits      26    26      100.00  
+Total Bits 0->1 13    13      100.00  
+Total Bits 1->0 13    13      100.00  
+
+                            
+Ports          5  5  100.00 
+Port Bits      26 26 100.00 
+Port Bits 0->1 13 13 100.00 
+Port Bits 1->0 13 13 100.00 
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+op_code_ie[6:0]   Yes    Yes         Yes         INPUT     
+branch_taken      Yes    Yes         Yes         INPUT     
+trap_taken        Yes    Yes         Yes         INPUT     
+inst_decoder_mret Yes    Yes         Yes         INPUT     
+pc_src[2:0]       Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : PcSrcCtrlUnit
+         Line No. Total Covered Percent 
+Branches          7     7       100.00  
+IF       17       7     7       100.00  
+
+
+17             if (trap_taken)
+               -1-  
+18                 pc_src = `TRAP_PC;
+                   ==>
+19         
+20             else if (inst_decoder_mret)
+                    -2-  
+21                 pc_src = `MRET_PC;
+                   ==>
+22         
+23             else begin
+24                 case (op_code_ie)
+                   -3-  
+25         
+26                     // BEQ/BNE/BLT/BGE/BLTU/BGEU
+27                     `OPCODE_BTYPE:
+28                         if (branch_taken)
+                           -4-  
+29                             pc_src = `PC_TARGET;
+                               ==>
+                               MISSING_ELSE
+                               ==>
+30         
+31                     // JAL
+32                     `OPCODE_JAL:
+33                         pc_src = `PC_TARGET;
+                           ==>
+34         
+35                     // JALR
+36                     `OPCODE_JALR:
+37                         pc_src = `JALR_PC;
+                           ==>
+38         
+39                     default:
+40                         pc_src = `PC_NEXT_IN;
+                           ==>
+
+Branches:
+
+-1- -2- -3-         -4- Status  
+1   -   -           -   Covered 
+0   1   -           -   Covered 
+0   0   7'b1100011  1   Covered 
+0   0   7'b1100011  0   Covered 
+0   0   7'b1101111  -   Covered 
+0   0   7'b1100111  -   Covered 
+0   0   default     -   Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : PcSrcCtrlUnit_tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+100.00 100.00 --     100.00 --     100.00 --     PcSrcCtrlUnit 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+100.00 100.00 --     100.00 --     --     --     PcSrcCtrlUnit_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : PcSrcCtrlUnit_tb_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pc_src_ctrl_unit/PcSrcCtrlUnit_tb_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+100.00 100.00 --     100.00 --     --     --     PcSrcCtrlUnit_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : PcSrcCtrlUnit_tb_top
+
+             Line No.   Total   Covered  Percent
+TOTAL                        5        5   100.00
+INITIAL            22        1        1   100.00
+ALWAYS             23        2        2   100.00
+INITIAL            45        2        2   100.00
+
+21                          logic clk;
+22         1/1              initial clk = 0;
+23         2/2              always #5 clk = ~clk;
+24                      
+25                          PcSrcCtrlUnit_if dut_if (.clk(clk));
+26                      
+27                          PcSrcCtrlUnit dut (
+28                              .op_code_ie        (dut_if.op_code_ie),
+29                              .branch_taken      (dut_if.branch_taken),
+30                              .trap_taken        (dut_if.trap_taken),
+31                              .inst_decoder_mret (dut_if.inst_decoder_mret),
+32                              .pc_src            (dut_if.pc_src)
+33                          );
+34                      
+35                          PcSrcCtrlUnit_assertion u_assert (
+36                              .clk               (clk),
+37                              .op_code_ie        (dut_if.op_code_ie),
+38                              .branch_taken      (dut_if.branch_taken),
+39                              .trap_taken        (dut_if.trap_taken),
+40                              .inst_decoder_mret (dut_if.inst_decoder_mret),
+41                              .pc_src            (dut_if.pc_src)
+42                          );
+43                      
+44                          initial begin
+45         1/1                  uvm_config_db #(virtual PcSrcCtrlUnit_if)::set(
+46                                  null, "uvm_test_top.*", "vif", dut_if
+47                              );
+48         1/1                  run_test("PcSrcCtrlUnit_regression_test");
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : PcSrcCtrlUnit_tb_top
+                Total Covered Percent 
+Totals          1     1       100.00  
+Total Bits      2     2       100.00  
+Total Bits 0->1 1     1       100.00  
+Total Bits 1->0 1     1       100.00  
+
+                            
+Signals          1 1 100.00 
+Signal Bits      2 2 100.00 
+Signal Bits 0->1 1 1 100.00 
+Signal Bits 1->0 1 1 100.00 
+
+Signal Details
+    Toggle Toggle 1->0 Toggle 0->1 
+clk Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : PcSrcCtrlUnit_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+100.00 100.00 --     100.00 --     --     --     PcSrcCtrlUnit_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+100.00 100.00 --     100.00 --     100.00 --     dut      
+100.00 --     --     100.00 --     --     --     dut_if   
+100.00 --     --     100.00 --     --     100.00 u_assert 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : PcSrcCtrlUnit_if
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pc_src_ctrl_unit/PcSrcCtrlUnit_if.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                        
+100.00 --     --     100.00 --     --     --     PcSrcCtrlUnit_tb_top.dut_if 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : PcSrcCtrlUnit_if
+                Total Covered Percent 
+Totals          6     6       100.00  
+Total Bits      28    28      100.00  
+Total Bits 0->1 14    14      100.00  
+Total Bits 1->0 14    14      100.00  
+
+                          
+Ports          1 1 100.00 
+Port Bits      2 2 100.00 
+Port Bits 0->1 1 1 100.00 
+Port Bits 1->0 1 1 100.00 
+
+                              
+Signals          5  5  100.00 
+Signal Bits      26 26 100.00 
+Signal Bits 0->1 13 13 100.00 
+Signal Bits 1->0 13 13 100.00 
+
+Port Details
+    Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk Yes    Yes         Yes         INPUT     
+
+Signal Details
+                  Toggle Toggle 1->0 Toggle 0->1 
+op_code_ie[6:0]   Yes    Yes         Yes         
+branch_taken      Yes    Yes         Yes         
+trap_taken        Yes    Yes         Yes         
+inst_decoder_mret Yes    Yes         Yes         
+pc_src[2:0]       Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : PcSrcCtrlUnit_tb_top.dut_if
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+100.00 --     --     100.00 --     --     --     PcSrcCtrlUnit_if 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+100.00 100.00 --     100.00 --     --     --     PcSrcCtrlUnit_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : PcSrcCtrlUnit_assertion
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     100.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pc_src_ctrl_unit/PcSrcCtrlUnit_assertion.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                          
+100.00 --     --     100.00 --     --     100.00 PcSrcCtrlUnit_tb_top.u_assert 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : PcSrcCtrlUnit_assertion
+                Total Covered Percent 
+Totals          6     6       100.00  
+Total Bits      28    28      100.00  
+Total Bits 0->1 14    14      100.00  
+Total Bits 1->0 14    14      100.00  
+
+                            
+Ports          6  6  100.00 
+Port Bits      28 28 100.00 
+Port Bits 0->1 14 14 100.00 
+Port Bits 1->0 14 14 100.00 
+
+Port Details
+                  Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk               Yes    Yes         Yes         INPUT     
+op_code_ie[6:0]   Yes    Yes         Yes         INPUT     
+branch_taken      Yes    Yes         Yes         INPUT     
+trap_taken        Yes    Yes         Yes         INPUT     
+inst_decoder_mret Yes    Yes         Yes         INPUT     
+pc_src[2:0]       Yes    Yes         Yes         INPUT     
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : PcSrcCtrlUnit_assertion
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       7     7         100.00  7                 100.00  
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            7     7         100.00  7                 100.00  
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name        Attempts Real Successes Failures Incomplete 
+unnamed$$_0 178      38             0        0          
+unnamed$$_1 178      40             0        0          
+unnamed$$_2 178      20             0        0          
+unnamed$$_3 178      22             0        0          
+unnamed$$_4 178      20             0        0          
+unnamed$$_5 178      10             0        0          
+unnamed$$_6 178      177            1        0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : PcSrcCtrlUnit_tb_top.u_assert
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                    
+100.00 --     --     100.00 --     --     100.00 PcSrcCtrlUnit_assertion 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+100.00 100.00 --     100.00 --     --     --     PcSrcCtrlUnit_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

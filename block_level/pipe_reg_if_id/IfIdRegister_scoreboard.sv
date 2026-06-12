@@ -20,8 +20,6 @@
 // ============================================================
 
 
-`include "uvm_macros.svh"
-import uvm_pkg::*;
 
 
 class IfIdRegister_scoreboard extends uvm_scoreboard;
@@ -131,11 +129,17 @@ class IfIdRegister_scoreboard extends uvm_scoreboard;
 
             // ── NORMAL ────────────────────────────────────────
             IFID_NORMAL: begin
-                if (first_after_clear) begin
-                    first_after_clear = 0;
-                    skip_count++;
-                    total_count--;
-                end else begin
+                // AFTER
+                       if (first_after_clear) begin
+                       first_after_clear = 0;
+                       skip_count++;
+                       total_count--;
+                       sh_instr_out    = tx.instr_out_in;   // ✅ add
+                       sh_pc_out       = tx.pc_out_in;      // ✅ add
+                       sh_pc_next      = tx.pc_next_in;     // ✅ add
+                       sh_buffer_empty = tx.buffer_empty_in;// ✅ add
+                       snapshot_inputs(tx);                 // ✅ add
+                    end else begin
                     // Outputs must equal PREVIOUS cycle's inputs
                     check_field("instr_out",
                                 tx.instr_out,    prev_instr_out_in,   tx);

@@ -236,40 +236,50 @@ class IfIdRegister_coverage extends uvm_subscriber #(IfIdRegister_seq_item);
     // WRITE — called by monitor's ap_port.write()
     // ─────────────────────────────────────────────────────────
     function void write(IfIdRegister_seq_item t);
-        $cast(tx, t);
+    $cast(tx, t);
 
-        // Track flush run length for CG-08
-        if (tx.if_id_flush_mux && !prev_flush)  flush_run = 1;
-        else if (tx.if_id_flush_mux && prev_flush) flush_run++;
-        else flush_run = 0;
-        prev_flush = tx.if_id_flush_mux;
+    // ── Sample flush sequence AFTER flush ends ──────────────
+    // When previous cycle was flush and current is not flush,
+    // sample with the run length from the completed flush burst
+    if (prev_flush && !tx.if_id_flush_mux) begin
+        // flush just ended — sample with completed run length
+        // flush_run still holds the final count from last cycle
+        cg_flush_sequence.sample();
+    end
 
-        // Track stall run length for CG-10
-        if (tx.if_id_stall && !prev_stall)    stall_run = 1;
-        else if (tx.if_id_stall && prev_stall) stall_run++;
-        else stall_run = 0;
-        prev_stall = tx.if_id_stall;
+    // ── Sample stall sequence AFTER stall ends ──────────────
+    if (prev_stall && !tx.if_id_stall) begin
+        // stall just ended — sample with completed run length
+        cg_stall_sequence.sample();
+    end
 
-        // Sample all covergroups
-        cg_control_inputs.sample();
-        cg_op_modes.sample();
-        if (tx.op_mode == IFID_NORMAL || tx.op_mode == IFID_FLUSH)
-            cg_opcode.sample();
-        // Only sample comb field CGs when outputs are from NORMAL mode
-        if (tx.op_mode == IFID_NORMAL || tx.op_mode == IFID_STALL) begin
-            cg_rs1_field.sample();
-            cg_rs2_field.sample();
-        end
-        cg_pc_fields.sample();
-        cg_buffer_empty.sample();
-        if (flush_run > 0 || tx.op_mode == IFID_NORMAL)
-            cg_flush_sequence.sample();
-        cg_reset_sequence.sample();
-        if (stall_run > 0 || tx.op_mode == IFID_NORMAL)
-            cg_stall_sequence.sample();
+    // Track flush run length for CG-08
+    if (tx.if_id_flush_mux && !prev_flush)       flush_run = 1;
+    else if (tx.if_id_flush_mux && prev_flush)   flush_run++;
+    else                                          flush_run = 0;
+    prev_flush = tx.if_id_flush_mux;
 
-        prev_mode = tx.op_mode;
-        sample_count++;
+    // Track stall run length for CG-10
+    if (tx.if_id_stall && !prev_stall)           stall_run = 1;
+    else if (tx.if_id_stall && prev_stall)        stall_run++;
+    else                                          stall_run = 0;
+    prev_stall = tx.if_id_stall;
+
+    // Sample all other covergroups
+    cg_control_inputs.sample();
+    cg_op_modes.sample();
+    if (tx.op_mode == IFID_NORMAL || tx.op_mode == IFID_FLUSH)
+        cg_opcode.sample();
+    if (tx.op_mode == IFID_NORMAL || tx.op_mode == IFID_STALL) begin
+        cg_rs1_field.sample();
+        cg_rs2_field.sample();
+    end
+    cg_pc_fields.sample();
+    cg_buffer_empty.sample();
+    cg_reset_sequence.sample();
+
+    prev_mode = tx.op_mode;
+    sample_count++;
     endfunction
 
     // ─────────────────────────────────────────────────────────

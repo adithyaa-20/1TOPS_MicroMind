@@ -222,27 +222,38 @@ class IdIeRegister_coverage extends uvm_subscriber #(IdIeRegister_seq_item);
     // WRITE — called by monitor's ap_port.write()
     // ─────────────────────────────────────────────────────────
     function void write(IdIeRegister_seq_item t);
-        $cast(tx, t);
-        // Track flush run length for CG-08
-        if (tx.id_ie_flush && !prev_flush) flush_run = 1;
-        else if (tx.id_ie_flush &&  prev_flush) flush_run++;
-        else flush_run = 0;
-        prev_flush = tx.id_ie_flush;
-        // Sample all covergroups
-        cg_control_inputs.sample();
-        cg_op_modes.sample();
-        cg_rd_id.sample();
-        cg_alu_ctrl.sample();
-        cg_data_words.sample();
-        cg_pc_fields.sample();
-        cg_control_bits.sample();
-        if (flush_run > 0 || tx.op_mode == MODE_NORMAL)
-            cg_flush_sequence.sample();
-        cg_reset_sequence.sample();
-        cg_imm_ex.sample();
-        prev_mode = tx.op_mode;
-        sample_count++;
-    endfunction
+    $cast(tx, t);
+
+    // ── 1. Update run-length FIRST ──────────────────────────
+    if (tx.id_ie_flush && !prev_flush)       flush_run = 1;
+    else if (tx.id_ie_flush &&  prev_flush)  flush_run++;
+    // Do NOT reset here — preserve count for sampling below
+
+    // ── 2. Sample flush covergroup at end-of-flush transition
+    //       flush_run still holds the completed run's length   
+    if (prev_flush && !tx.id_ie_flush)
+        cg_flush_sequence.sample();
+
+    // ── 3. NOW reset — after sample has consumed the count ──
+    if (!tx.id_ie_flush)
+        flush_run = 0;
+
+    prev_flush = tx.id_ie_flush;
+
+    // ── 4. All other covergroups (unchanged) ────────────────
+    cg_control_inputs.sample();
+    cg_op_modes.sample();
+    cg_rd_id.sample();
+    cg_alu_ctrl.sample();
+    cg_data_words.sample();
+    cg_pc_fields.sample();
+    cg_control_bits.sample();
+    cg_reset_sequence.sample();
+    cg_imm_ex.sample();
+
+    prev_mode = tx.op_mode;
+    sample_count++;
+endfunction
 
     // ─────────────────────────────────────────────────────────
     // REPORT PHASE

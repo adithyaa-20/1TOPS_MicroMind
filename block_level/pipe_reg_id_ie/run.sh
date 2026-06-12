@@ -1,72 +1,39 @@
-#!/bin/bash
-
-# ============================================================
-# FILE    : run.sh
-# DUT     : IdIeRegister
-# PURPOSE : Compile, simulate and generate coverage report
-# ============================================================
-
-# ── Clean previous build artifacts ───────────────────────────
-rm -rf simv_IdIe simv_IdIe.daidir simv_IdIe.vdb
-rm -rf csrc *.log *.vcd *.vpd urgReport
-rm -rf DVEfiles inter.vpd vc_hdrs.h ucli.key
-
-# ── Compile ───────────────────────────────────────────────────
-vcs -sverilog -full64                   \
-    -debug_all                          \
-    +incdir+.                           \
-    +define+UVM_NO_DEPRECATED           \
-    -ntb_opts uvm                       \
-    -cm line+cond+fsm+tgl+branch        \
-    -cm_dir simv_IdIe.vdb               \
-    IdIeRegister.v                     \
-    IdIeRegister_tb_top.sv              \
-    -o simv_IdIe                        \
+#!/usr/bin/env bash
+set -e
+# ── Step 1: Compile ──────────────────────────────────────────
+vcs -sverilog -full64 -ntb_opts uvm-1.2 \
+    +incdir+../common_riscv.sv \
+    +incdir+. \
+    IdIeRegister_if.sv \
+    IdIeRegister.v \
+    ../common_riscv.sv/riscv_pkg.sv \
+    IdIeRegister_assertions.sv \
+    IdIeRegister_tb_top.sv \
+    -debug_access+all \
+    -cm line+cond+fsm+tgl+branch+assert \
+    -cm_hier coverage_filter.cfg \
+    +define+UVM_NO_DPI \
+    -o simv_IdIe \
     -l compile.log
-
-# ── Check compile status ──────────────────────────────────────
-if [ $? -ne 0 ]; then
-    echo "============================================"
-    echo " COMPILATION FAILED — check compile.log"
-    echo "============================================"
-    exit 1
+# ── Step 2: Simulate ─────────────────────────────────────────
+./simv_IdIe \
+    -cm line+cond+fsm+tgl+branch+assert \
+    -cm_hier coverage_filter.cfg \
+    -cm_dir simv_IdIe.vdb \
+    -cm_name IdIe_regression_v1 \
+    +UVM_TESTNAME=IdIeRegister_regression_test \
+    +UVM_VERBOSITY=UVM_LOW \
+    +UVM_TIMEOUT=5000000000,YES \
+    -l sim.log
+# ── Step 3: Coverage Report ──────────────────────────────────
+urg -dir simv_IdIe.vdb \
+    -report coverage_report \
+    -format text
+echo "============================================"
+echo "Final Coverage Dashboard:"
+echo "============================================"
+if [ -f coverage_report/dashboard.txt ]; then
+    cat coverage_report/dashboard.txt
+else
+    echo "Coverage report not generated - check compile.log or sim.log"
 fi
-
-echo "============================================"
-echo " COMPILATION SUCCESSFUL"
-echo "============================================"
-
-# ── Simulate ──────────────────────────────────────────────────
-# Default test : IdIeRegister_sanity_test
-# Override via : ./run.sh IdIeRegister_regression_test
-TESTNAME=${1:-IdIeRegister_sanity_test}
-
-./simv_IdIe                             \
-    -l sim.log                          \
-    +UVM_TESTNAME=$TESTNAME             \
-    +UVM_VERBOSITY=UVM_MEDIUM           \
-    -cm line+cond+fsm+tgl+branch        \
-    -cm_dir simv_IdIe.vdb               \
-    +ntb_random_seed_automatic
-
-# ── Check simulation status ───────────────────────────────────
-if [ $? -ne 0 ]; then
-    echo "============================================"
-    echo " SIMULATION FAILED — check sim.log"
-    echo "============================================"
-    exit 1
-fi
-
-echo "============================================"
-echo " SIMULATION SUCCESSFUL : $TESTNAME"
-echo "============================================"
-
-# ── Coverage report ───────────────────────────────────────────
-urg -dir simv_IdIe.vdb                  \
-    -format both                        \
-    -report urgReport                   \
-    -log urg.log
-
-echo "============================================"
-echo " COVERAGE REPORT : ./urgReport/dashboard.html"
-echo "============================================"

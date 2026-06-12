@@ -1,16 +1,34 @@
+`ifndef IDIEREGISTER_ASSERTIONS_SV
+`define IDIEREGISTER_ASSERTIONS_SV
 // ============================================================
 // FILE    : IdIeRegister_assertions.sv
 // DUT     : IdIeRegister
-// PURPOSE : All 20 SVA assertions A-01 .. A-20 per plan
-//           Section 6.  Bound to DUT with 'bind' in tb_top.
+// PURPOSE : Concurrent SVA assertions for IdIeRegister.
+//           Bound to DUT with 'bind' in tb_top.
 //           Must be compiled OUTSIDE any package.
+//
+// Assertions cover:
+//   A-01 : Async reset clears all 14 outputs immediately
+//   A-02 : Sync flush clears all 14 outputs on next posedge
+//   A-03 : Normal capture — op_code_ie  = prev op_code_id
+//   A-04 : Normal capture — fn_3_ie     = prev fn_3_id
+//   A-05 : Normal capture — alu_ctrl_ie = prev alu_ctrl_id
+//   A-06 : Normal capture — result_src_ie = prev result_src_id
+//   A-07 : Normal capture — mem_wr_ie   = prev mem_wr_id
+//   A-08 : Normal capture — mem_r_ie    = prev mem_r_id
+//   A-09 : Normal capture — reg_wr_ie   = prev reg_wr_id
+//   A-10 : Normal capture — rd_1_ie     = prev rd_1_id
+//   A-11 : Normal capture — rd_2_ie     = prev rd_2_id
+//   A-12 : Normal capture — rd_ie       = prev rd_id
+//   A-13 : Normal capture — pc_out_ie   = prev pc_out_id
+//   A-14 : Normal capture — imm_ex_ie   = prev imm_ex_id
+//   A-15 : Normal capture — pc_next_ie  = prev pc_next_id
+//   A-16 : Flush — rd_1_ie and rd_2_ie must be 0
+//   A-17 : Flush — reg_wr_ie must be 0
+//   A-18 : Flush — mem_wr_ie must be 0
+//   A-19 : No X/Z on any output (clocked check)
+//   A-20 : Reset and flush produce identical cleared state
 // ============================================================
-
-
-`include "uvm_macros.svh"
-//import uvm_pkg::*;
-    
-
 
 module IdIeRegister_assertions (
     input  logic        clk,
@@ -48,57 +66,48 @@ module IdIeRegister_assertions (
     input  logic [31:0] pc_next_ie
 );
 
+    
+    `include "uvm_macros.svh"
+    import uvm_pkg::*;        
+    
 
-    // ─── A-01 : Async reset clears all 14 outputs ─────────────
-    // Checked 1 ns after negedge rst_n (propagation window).
+    // ── Helper: cleared state ──────────────────────────────────
+    // RTL clears all 14 outputs to 0 on reset or flush
+    `define IDIE_CLEARED_STATE \
+        (op_code_ie    == 7'h0  && \
+         fn_3_ie       == 3'h0  && \
+         result_src_ie == 3'h0  && \
+         mem_wr_ie     == 1'b0  && \
+         mem_r_ie      == 1'b0  && \
+         alu_ctrl_ie   == 6'h0  && \
+         alu_src_ie    == 1'b0  && \
+         reg_wr_ie     == 1'b0  && \
+         rd_1_ie       == 32'h0 && \
+         rd_2_ie       == 32'h0 && \
+         rd_ie         == 5'h0  && \
+         pc_out_ie     == 32'h0 && \
+         imm_ex_ie     == 32'h0 && \
+         pc_next_ie    == 32'h0)
+
+    // ─── A-01 : Async reset clears all 14 outputs ──────────────
     property p_a01_async_reset;
         @(negedge rst_n)
-        ##[0:1] (
-            op_code_ie    == 7'h0  &&
-            fn_3_ie       == 3'h0  &&
-            result_src_ie == 3'h0  &&
-            mem_wr_ie     == 1'b0  &&
-            mem_r_ie      == 1'b0  &&
-            alu_ctrl_ie   == 6'h0  &&
-            alu_src_ie    == 1'b0  &&
-            reg_wr_ie     == 1'b0  &&
-            rd_1_ie       == 32'h0 &&
-            rd_2_ie       == 32'h0 &&
-            rd_ie         == 5'h0  &&
-            pc_out_ie     == 32'h0 &&
-            imm_ex_ie     == 32'h0 &&
-            pc_next_ie    == 32'h0
-        );
+        ##[0:1] `IDIE_CLEARED_STATE;
     endproperty
     A_01: assert property (p_a01_async_reset)
         else `uvm_error("ASSERT","A-01: Async reset did not clear all outputs")
     COV_A01: cover property (p_a01_async_reset);
 
-    // ─── A-02 : Sync flush clears all 14 outputs next cycle ───
+    // ─── A-02 : Sync flush clears all 14 outputs next cycle ────
     property p_a02_sync_flush;
         @(posedge clk) disable iff (!rst_n)
-        id_ie_flush |=> (
-            op_code_ie    == 7'h0  &&
-            fn_3_ie       == 3'h0  &&
-            result_src_ie == 3'h0  &&
-            mem_wr_ie     == 1'b0  &&
-            mem_r_ie      == 1'b0  &&
-            alu_ctrl_ie   == 6'h0  &&
-            alu_src_ie    == 1'b0  &&
-            reg_wr_ie     == 1'b0  &&
-            rd_1_ie       == 32'h0 &&
-            rd_2_ie       == 32'h0 &&
-            rd_ie         == 5'h0  &&
-            pc_out_ie     == 32'h0 &&
-            imm_ex_ie     == 32'h0 &&
-            pc_next_ie    == 32'h0
-        );
+        id_ie_flush |=> `IDIE_CLEARED_STATE;
     endproperty
     A_02: assert property (p_a02_sync_flush)
         else `uvm_error("ASSERT","A-02: Sync flush did not clear all outputs")
     COV_A02: cover property (p_a02_sync_flush);
 
-    // ─── A-03 : op_code captured with 1-cycle latency ─────────
+    // ─── A-03 : op_code captured with 1-cycle latency ──────────
     property p_a03_op_code;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (op_code_ie == $past(op_code_id));
@@ -107,7 +116,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-03: op_code_ie mismatch")
     COV_A03: cover property (p_a03_op_code);
 
-    // ─── A-04 : fn_3 captured with 1-cycle latency ────────────
+    // ─── A-04 : fn_3 captured with 1-cycle latency ─────────────
     property p_a04_fn3;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (fn_3_ie == $past(fn_3_id));
@@ -116,7 +125,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-04: fn_3_ie mismatch")
     COV_A04: cover property (p_a04_fn3);
 
-    // ─── A-05 : alu_ctrl captured with 1-cycle latency ────────
+    // ─── A-05 : alu_ctrl captured with 1-cycle latency ─────────
     property p_a05_alu_ctrl;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (alu_ctrl_ie == $past(alu_ctrl_id));
@@ -125,7 +134,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-05: alu_ctrl_ie mismatch")
     COV_A05: cover property (p_a05_alu_ctrl);
 
-    // ─── A-06 : result_src captured with 1-cycle latency ──────
+    // ─── A-06 : result_src captured with 1-cycle latency ───────
     property p_a06_result_src;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (result_src_ie == $past(result_src_id));
@@ -134,7 +143,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-06: result_src_ie mismatch")
     COV_A06: cover property (p_a06_result_src);
 
-    // ─── A-07 : mem_wr captured with 1-cycle latency ──────────
+    // ─── A-07 : mem_wr captured with 1-cycle latency ───────────
     property p_a07_mem_wr;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (mem_wr_ie == $past(mem_wr_id));
@@ -143,7 +152,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-07: mem_wr_ie mismatch")
     COV_A07: cover property (p_a07_mem_wr);
 
-    // ─── A-08 : mem_r captured with 1-cycle latency ───────────
+    // ─── A-08 : mem_r captured with 1-cycle latency ────────────
     property p_a08_mem_r;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (mem_r_ie == $past(mem_r_id));
@@ -152,7 +161,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-08: mem_r_ie mismatch")
     COV_A08: cover property (p_a08_mem_r);
 
-    // ─── A-09 : reg_wr captured with 1-cycle latency ──────────
+    // ─── A-09 : reg_wr captured with 1-cycle latency ───────────
     property p_a09_reg_wr;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (reg_wr_ie == $past(reg_wr_id));
@@ -161,7 +170,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-09: reg_wr_ie mismatch")
     COV_A09: cover property (p_a09_reg_wr);
 
-    // ─── A-10 : rd_1 (32 bits) captured with 1-cycle latency ──
+    // ─── A-10 : rd_1 (32 bits) captured with 1-cycle latency ───
     property p_a10_rd1;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (rd_1_ie == $past(rd_1_id));
@@ -170,7 +179,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-10: rd_1_ie mismatch")
     COV_A10: cover property (p_a10_rd1);
 
-    // ─── A-11 : rd_2 (32 bits) captured with 1-cycle latency ──
+    // ─── A-11 : rd_2 (32 bits) captured with 1-cycle latency ───
     property p_a11_rd2;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (rd_2_ie == $past(rd_2_id));
@@ -179,7 +188,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-11: rd_2_ie mismatch")
     COV_A11: cover property (p_a11_rd2);
 
-    // ─── A-12 : rd_id (5 bits) captured with 1-cycle latency ──
+    // ─── A-12 : rd_id (5 bits) captured with 1-cycle latency ───
     property p_a12_rd;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (rd_ie == $past(rd_id));
@@ -188,7 +197,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-12: rd_ie mismatch")
     COV_A12: cover property (p_a12_rd);
 
-    // ─── A-13 : pc_out (32 bits) captured with 1-cycle latency
+    // ─── A-13 : pc_out (32 bits) captured with 1-cycle latency ─
     property p_a13_pc_out;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (pc_out_ie == $past(pc_out_id));
@@ -197,7 +206,7 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-13: pc_out_ie mismatch")
     COV_A13: cover property (p_a13_pc_out);
 
-    // ─── A-14 : imm_ex (32 bits) captured with 1-cycle latency
+    // ─── A-14 : imm_ex (32 bits) captured with 1-cycle latency ─
     property p_a14_imm_ex;
         @(posedge clk) disable iff (!rst_n)
         !id_ie_flush |=> (imm_ex_ie == $past(imm_ex_id));
@@ -215,17 +224,17 @@ module IdIeRegister_assertions (
         else `uvm_error("ASSERT","A-15: pc_next_ie mismatch")
     COV_A15: cover property (p_a15_pc_next);
 
-    // ─── A-16 : Flush: rd_1_ie and rd_2_ie must be 0 ──────────
+    // ─── A-16 : Flush — rd_1_ie and rd_2_ie must be 0 ──────────
     property p_a16_flush_no_rd;
         @(posedge clk) disable iff (!rst_n)
         id_ie_flush |=> (rd_1_ie == 32'h0 && rd_2_ie == 32'h0);
     endproperty
     A_16: assert property (p_a16_flush_no_rd)
         else `uvm_error("ASSERT",
-            "A-16: rd_1_ie or rd_2_ie non-zero during flush")
+            "A-16: rd_1_ie or rd_2_ie non-zero after flush")
     COV_A16: cover property (p_a16_flush_no_rd);
 
-    // ─── A-17 : Flush: reg_wr_ie must be 0 ────────────────────
+    // ─── A-17 : Flush — reg_wr_ie must be 0 ────────────────────
     property p_a17_flush_no_reg_wr;
         @(posedge clk) disable iff (!rst_n)
         id_ie_flush |=> (reg_wr_ie == 1'b0);
@@ -235,7 +244,7 @@ module IdIeRegister_assertions (
             "A-17: reg_wr_ie=1 after flush — writeback hazard!")
     COV_A17: cover property (p_a17_flush_no_reg_wr);
 
-    // ─── A-18 : Flush: mem_wr_ie must be 0 ────────────────────
+    // ─── A-18 : Flush — mem_wr_ie must be 0 ────────────────────
     property p_a18_flush_no_mem_wr;
         @(posedge clk) disable iff (!rst_n)
         id_ie_flush |=> (mem_wr_ie == 1'b0);
@@ -245,7 +254,7 @@ module IdIeRegister_assertions (
             "A-18: mem_wr_ie=1 after flush — memory write hazard!")
     COV_A18: cover property (p_a18_flush_no_mem_wr);
 
-    // ─── A-19 : No X/Z on any output (immediate, clocked) ─────
+    // ─── A-19 : No X/Z on any output (clocked check) ───────────
     always @(posedge clk) begin : A_19_NO_XZ
         if (rst_n) begin
             if (^op_code_ie    === 1'bx)
@@ -271,29 +280,17 @@ module IdIeRegister_assertions (
         end
     end
 
-    // ─── A-20 : Reset and flush produce identical cleared state
+    // ─── A-20 : Reset and flush produce identical cleared state ─
     property p_a20_same_clear;
         @(posedge clk)
-        (id_ie_flush || !rst_n) |=> (
-            op_code_ie    == 7'h0  &&
-            fn_3_ie       == 3'h0  &&
-            result_src_ie == 3'h0  &&
-            alu_ctrl_ie   == 6'h0  &&
-            mem_wr_ie     == 1'b0  &&
-            mem_r_ie      == 1'b0  &&
-            alu_src_ie    == 1'b0  &&
-            reg_wr_ie     == 1'b0  &&
-            rd_1_ie       == 32'h0 &&
-            rd_2_ie       == 32'h0 &&
-            rd_ie         == 5'h0  &&
-            pc_out_ie     == 32'h0 &&
-            imm_ex_ie     == 32'h0 &&
-            pc_next_ie    == 32'h0
-        );
+        (id_ie_flush || !rst_n) |=> `IDIE_CLEARED_STATE;
     endproperty
     A_20: assert property (p_a20_same_clear)
         else `uvm_error("ASSERT",
             "A-20: Reset/flush cleared state mismatch")
     COV_A20: cover property (p_a20_same_clear);
 
-endmodule  
+    `undef IDIE_CLEARED_STATE
+
+endmodule : IdIeRegister_assertions
+`endif // IDIEREGISTER_ASSERTIONS_SV

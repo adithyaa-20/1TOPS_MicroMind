@@ -14,8 +14,6 @@
 // ============================================================
 
 
-`include "uvm_macros.svh"
-import uvm_pkg::*;
 
 class IfIdRegister_env extends uvm_env;
 

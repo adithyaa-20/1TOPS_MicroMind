@@ -91,7 +91,7 @@ class pc_coverage extends riscv_base_coverage #(pc_seq_item);
             bins zero        = {32'h00000000};
             bins max_aligned = {32'hFFFFFFFC};
             bins mid_range   = {[32'h00001000:32'h0FFFEFFF]};
-            bins wrap        = {32'h00000000};
+            bins wrap_addr   = {32'hFFFFFFFC};
         }
         // PC_NEXT boundary — must always be PC+4
         cp_pc_next: coverpoint pc_tx.pc_next_out {
