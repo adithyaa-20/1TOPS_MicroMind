@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Group :: TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Group : TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-west">
+<div>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Group : <a href="#"  onclick="showContent('TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg')">TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td><b>SCORE</b></td><td>WEIGHT</td><td>GOAL</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>PRINT MISSING</td></tr><tr>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">100   </td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">64    </td>
+<td class="wht cl rt">64    </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/home/tops/1TOPS_MicroMind/block_level/trap_handler/TrapHandler_coverage.sv')">/home/tops/1TOPS_MicroMind/block_level/trap_handler/TrapHandler_coverage.sv</a><br clear=all>
+<br clear=all>
+</div>
+<hr>
+<br clear=all>
+<span class=repname>Summary for Group   TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+</span>
+<br clear=all>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td><a href="#var_tbl_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg" >Variables</a></td>
+<td class="rt">55</td>
+<td class="rt">0</td>
+<td class="rt">55</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td><a href="#crs_tbl_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg" >Crosses</a></td>
+<td class="rt">42</td>
+<td class="rt">0</td>
+<td class="rt">42</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="var_tbl_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg">Variables for Group  TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">VARIABLE</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_taken"  onclick="checkLink(this)" target="detailFrame">cp_trap_taken</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_flush"  onclick="checkLink(this)" target="detailFrame">cp_trap_flush</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_code"  onclick="checkLink(this)" target="detailFrame">cp_exception_code</a></td>
+<td class="rt">9</td>
+<td class="rt">0</td>
+<td class="rt">9</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_code"  onclick="checkLink(this)" target="detailFrame">cp_interrupt_code</a></td>
+<td class="rt">3</td>
+<td class="rt">0</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_global_mie"  onclick="checkLink(this)" target="detailFrame">cp_global_mie</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mie_bits"  onclick="checkLink(this)" target="detailFrame">cp_mie_bits</a></td>
+<td class="rt">5</td>
+<td class="rt">0</td>
+<td class="rt">5</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_external"  onclick="checkLink(this)" target="detailFrame">cp_irq_external</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_timer"  onclick="checkLink(this)" target="detailFrame">cp_irq_timer</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_software"  onclick="checkLink(this)" target="detailFrame">cp_irq_software</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_illegal_inst"  onclick="checkLink(this)" target="detailFrame">cp_illegal_inst</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_load"  onclick="checkLink(this)" target="detailFrame">cp_misalign_load</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_store"  onclick="checkLink(this)" target="detailFrame">cp_misalign_store</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_load_fault"  onclick="checkLink(this)" target="detailFrame">cp_load_fault</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_store_fault"  onclick="checkLink(this)" target="detailFrame">cp_store_fault</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_access_fault"  onclick="checkLink(this)" target="detailFrame">cp_instruction_access_fault</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ecall"  onclick="checkLink(this)" target="detailFrame">cp_ecall</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ebreak"  onclick="checkLink(this)" target="detailFrame">cp_ebreak</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_address_misalign"  onclick="checkLink(this)" target="detailFrame">cp_instruction_address_misalign</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_taken"  onclick="checkLink(this)" target="detailFrame">cp_interrupt_taken</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_taken"  onclick="checkLink(this)" target="detailFrame">cp_exception_taken</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_pc_location_nz"  onclick="checkLink(this)" target="detailFrame">cp_pc_location_nz</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mtval_nz"  onclick="checkLink(this)" target="detailFrame">cp_mtval_nz</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="crs_tbl_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg">Crosses for Group  TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_ext_irq_enable"  onclick="checkLink(this)" target="detailFrame">cx_ext_irq_enable</a></td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_tmr_irq_enable"  onclick="checkLink(this)" target="detailFrame">cx_tmr_irq_enable</a></td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_sw_irq_enable"  onclick="checkLink(this)" target="detailFrame">cx_sw_irq_enable</a></td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_int_taken_code"  onclick="checkLink(this)" target="detailFrame">cx_int_taken_code</a></td>
+<td class="rt">3</td>
+<td class="rt">0</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_exc_taken_code"  onclick="checkLink(this)" target="detailFrame">cx_exc_taken_code</a></td>
+<td class="rt">9</td>
+<td class="rt">0</td>
+<td class="rt">9</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_taken"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_taken">Summary for Variable cp_trap_taken</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_trap_taken</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>trap_inactive</td>
+<td class="rt">466</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>trap_active</td>
+<td class="rt">1215</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_flush"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_flush">Summary for Variable cp_trap_flush</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_trap_flush</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>flush_inactive</td>
+<td class="rt">466</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>flush_active</td>
+<td class="rt">1215</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_code"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_code">Summary for Variable cp_exception_code</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">9</td>
+<td class="rt">0</td>
+<td class="rt">9</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_exception_code</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>eb</td>
+<td class="rt">69</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ec</td>
+<td class="rt">60</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>iam</td>
+<td class="rt">256</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>sf</td>
+<td class="rt">52</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>lf</td>
+<td class="rt">50</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>sm</td>
+<td class="rt">70</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>lm</td>
+<td class="rt">182</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ill</td>
+<td class="rt">182</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>iaf</td>
+<td class="rt">186</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_code"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_code">Summary for Variable cp_interrupt_code</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">3</td>
+<td class="rt">0</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_interrupt_code</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>sw</td>
+<td class="rt">30</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>tmr</td>
+<td class="rt">26</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ext</td>
+<td class="rt">52</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_global_mie"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_global_mie">Summary for Variable cp_global_mie</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_global_mie</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>mie_off</td>
+<td class="rt">465</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>mie_on</td>
+<td class="rt">1216</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mie_bits"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mie_bits">Summary for Variable cp_mie_bits</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">5</td>
+<td class="rt">0</td>
+<td class="rt">5</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_mie_bits</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>disabled</td>
+<td class="rt">218</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>sw_only</td>
+<td class="rt">246</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>tmr_only</td>
+<td class="rt">250</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ext_only</td>
+<td class="rt">223</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>all_enabled</td>
+<td class="rt">238</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_external"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_external">Summary for Variable cp_irq_external</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_irq_external</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1525</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">156</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_timer"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_timer">Summary for Variable cp_irq_timer</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_irq_timer</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1577</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">104</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_software"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_software">Summary for Variable cp_irq_software</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_irq_software</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1569</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">112</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_illegal_inst"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_illegal_inst">Summary for Variable cp_illegal_inst</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_illegal_inst</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1479</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">202</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_load"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_load">Summary for Variable cp_misalign_load</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_misalign_load</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1499</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">182</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_store"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_store">Summary for Variable cp_misalign_store</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_misalign_store</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1611</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">70</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_load_fault"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_load_fault">Summary for Variable cp_load_fault</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_load_fault</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1631</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">50</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_store_fault"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_store_fault">Summary for Variable cp_store_fault</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_store_fault</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1629</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">52</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_access_fault"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_access_fault">Summary for Variable cp_instruction_access_fault</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_instruction_access_fault</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1495</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">186</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ecall"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ecall">Summary for Variable cp_ecall</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_ecall</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1621</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">60</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ebreak"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ebreak">Summary for Variable cp_ebreak</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_ebreak</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1612</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">69</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_address_misalign"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_address_misalign">Summary for Variable cp_instruction_address_misalign</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_instruction_address_misalign</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1425</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">256</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_taken"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_taken">Summary for Variable cp_interrupt_taken</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_interrupt_taken</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">1573</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">108</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_taken"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_taken">Summary for Variable cp_exception_taken</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_exception_taken</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>lo</td>
+<td class="rt">574</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td class="rt">1107</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_pc_location_nz"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_pc_location_nz">Summary for Variable cp_pc_location_nz</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_pc_location_nz</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>zero</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>nonzero</td>
+<td class="rt">1205</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mtval_nz"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mtval_nz">Summary for Variable cp_mtval_nz</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_mtval_nz</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>zero</td>
+<td class="rt">301</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>nonzero</td>
+<td class="rt">914</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_ext_irq_enable"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_ext_irq_enable">Summary for Cross cx_ext_irq_enable</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_irq_external cp_global_mie cp_mie_bits<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for cx_ext_irq_enable</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">cp_irq_external</td><td class="alfsrt">cp_global_mie</td><td class="alfsrt">cp_mie_bits</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>ext_only</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>tmr_only</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>all_enabled</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>sw_only</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>disabled</td>
+<td class="rt">14</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>sw_only</td>
+<td class="rt">24</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>tmr_only</td>
+<td class="rt">24</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>all_enabled</td>
+<td class="rt">26</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>ext_only</td>
+<td class="rt">26</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>disabled</td>
+<td class="rt">14</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_ext_irq_enable</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>irq_ext_lo</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_tmr_irq_enable"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_tmr_irq_enable">Summary for Cross cx_tmr_irq_enable</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_irq_timer cp_global_mie cp_mie_bits<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for cx_tmr_irq_enable</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">cp_irq_timer</td><td class="alfsrt">cp_global_mie</td><td class="alfsrt">cp_mie_bits</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>sw_only</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>ext_only</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>all_enabled</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>tmr_only</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>disabled</td>
+<td class="rt">10</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>ext_only</td>
+<td class="rt">26</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>sw_only</td>
+<td class="rt">20</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>tmr_only</td>
+<td class="rt">12</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>all_enabled</td>
+<td class="rt">14</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>disabled</td>
+<td class="rt">10</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_tmr_irq_enable</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>irq_tmr_lo</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_sw_irq_enable"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_sw_irq_enable">Summary for Cross cx_sw_irq_enable</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_irq_software cp_global_mie cp_mie_bits<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for cx_sw_irq_enable</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">cp_irq_software</td><td class="alfsrt">cp_global_mie</td><td class="alfsrt">cp_mie_bits</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>ext_only</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>sw_only</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>all_enabled</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>tmr_only</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_off</td>
+<td>disabled</td>
+<td class="rt">12</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>ext_only</td>
+<td class="rt">16</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>tmr_only</td>
+<td class="rt">22</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>sw_only</td>
+<td class="rt">14</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>all_enabled</td>
+<td class="rt">16</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>mie_on</td>
+<td>disabled</td>
+<td class="rt">18</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_sw_irq_enable</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>irq_sw_lo</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_int_taken_code"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_int_taken_code">Summary for Cross cx_int_taken_code</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_interrupt_taken cp_interrupt_code<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">3</td>
+<td class="rt">0</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">3</td>
+<td class="rt">0</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for cx_int_taken_code</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">cp_interrupt_taken</td><td class="alfsrt">cp_interrupt_code</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>hi</td>
+<td>tmr</td>
+<td class="rt">26</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>sw</td>
+<td class="rt">30</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>ext</td>
+<td class="rt">52</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_int_taken_code</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>int_not_taken</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_exc_taken_code"></a><span class="repname" id="inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_exc_taken_code">Summary for Cross cx_exc_taken_code</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_exception_taken cp_exception_code<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">9</td>
+<td class="rt">0</td>
+<td class="rt">9</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">9</td>
+<td class="rt">0</td>
+<td class="rt">9</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for cx_exc_taken_code</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">cp_exception_taken</td><td class="alfsrt">cp_exception_code</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>hi</td>
+<td>ill</td>
+<td class="rt">182</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>lm</td>
+<td class="rt">182</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>lf</td>
+<td class="rt">50</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>eb</td>
+<td class="rt">69</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>sm</td>
+<td class="rt">70</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>iam</td>
+<td class="rt">256</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>iaf</td>
+<td class="rt">186</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>sf</td>
+<td class="rt">52</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>hi</td>
+<td>ec</td>
+<td class="rt">60</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_exc_taken_code</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>exc_not_taken</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_taken">Variable : cp_trap_taken</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_trap_flush">Variable : cp_trap_flush</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_code">Variable : cp_exception_code</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_code">Variable : cp_interrupt_code</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_global_mie">Variable : cp_global_mie</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mie_bits">Variable : cp_mie_bits</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_external">Variable : cp_irq_external</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_timer">Variable : cp_irq_timer</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_irq_software">Variable : cp_irq_software</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_illegal_inst">Variable : cp_illegal_inst</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_load">Variable : cp_misalign_load</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_misalign_store">Variable : cp_misalign_store</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_load_fault">Variable : cp_load_fault</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_store_fault">Variable : cp_store_fault</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_access_fault">Variable : cp_instruction_access_fault</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ecall">Variable : cp_ecall</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_ebreak">Variable : cp_ebreak</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_instruction_address_misalign">Variable : cp_instruction_address_misalign</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_interrupt_taken">Variable : cp_interrupt_taken</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_exception_taken">Variable : cp_exception_taken</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_pc_location_nz">Variable : cp_pc_location_nz</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cp_mtval_nz">Variable : cp_mtval_nz</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_ext_irq_enable">Cross : cx_ext_irq_enable</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_tmr_irq_enable">Cross : cx_tmr_irq_enable</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_sw_irq_enable">Cross : cx_sw_irq_enable</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_int_taken_code">Cross : cx_int_taken_code</a>    </li>
+    <li>
+      <a href="#inst_tag_TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg.cx_exc_taken_code">Cross : cx_exc_taken_code</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

@@ -1,0 +1,681 @@
+Group : TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+
+===============================================================================
+Group : TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/trap_handler/TrapHandler_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 55       0         55      100.00  
+Crosses   42       0         42      100.00  
+
+
+Variables for Group  TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+
+
+VARIABLE                        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_trap_taken                   2        0         2       100.00  100  1      1        0                    
+cp_trap_flush                   2        0         2       100.00  100  1      1        0                    
+cp_exception_code               9        0         9       100.00  100  1      1        0                    
+cp_interrupt_code               3        0         3       100.00  100  1      1        0                    
+cp_global_mie                   2        0         2       100.00  100  1      1        0                    
+cp_mie_bits                     5        0         5       100.00  100  1      1        0                    
+cp_irq_external                 2        0         2       100.00  100  1      1        0                    
+cp_irq_timer                    2        0         2       100.00  100  1      1        0                    
+cp_irq_software                 2        0         2       100.00  100  1      1        0                    
+cp_illegal_inst                 2        0         2       100.00  100  1      1        0                    
+cp_misalign_load                2        0         2       100.00  100  1      1        0                    
+cp_misalign_store               2        0         2       100.00  100  1      1        0                    
+cp_load_fault                   2        0         2       100.00  100  1      1        0                    
+cp_store_fault                  2        0         2       100.00  100  1      1        0                    
+cp_instruction_access_fault     2        0         2       100.00  100  1      1        0                    
+cp_ecall                        2        0         2       100.00  100  1      1        0                    
+cp_ebreak                       2        0         2       100.00  100  1      1        0                    
+cp_instruction_address_misalign 2        0         2       100.00  100  1      1        0                    
+cp_interrupt_taken              2        0         2       100.00  100  1      1        0                    
+cp_exception_taken              2        0         2       100.00  100  1      1        0                    
+cp_pc_location_nz               2        0         2       100.00  100  1      1        0                    
+cp_mtval_nz                     2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  TrapHandler_tb_top::TrapHandler_coverage::TrapHandler_cg
+
+
+CROSS             EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_ext_irq_enable 10       0         10      100.00  100  1      1        0                     
+cx_tmr_irq_enable 10       0         10      100.00  100  1      1        0                     
+cx_sw_irq_enable  10       0         10      100.00  100  1      1        0                     
+cx_int_taken_code 3        0         3       100.00  100  1      1        0                     
+cx_exc_taken_code 9        0         9       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_trap_taken
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_trap_taken
+
+
+Bins
+
+NAME          COUNT AT LEAST 
+trap_inactive 466   1        
+trap_active   1215  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_trap_flush
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_trap_flush
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+flush_inactive 466   1        
+flush_active   1215  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_exception_code
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 9        0         9       100.00  
+
+
+User Defined Bins for cp_exception_code
+
+
+Bins
+
+NAME COUNT AT LEAST 
+eb   69    1        
+ec   60    1        
+iam  256   1        
+sf   52    1        
+lf   50    1        
+sm   70    1        
+lm   182   1        
+ill  182   1        
+iaf  186   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_interrupt_code
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_interrupt_code
+
+
+Bins
+
+NAME COUNT AT LEAST 
+sw   30    1        
+tmr  26    1        
+ext  52    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_global_mie
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_global_mie
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+mie_off 465   1        
+mie_on  1216  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mie_bits
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_mie_bits
+
+
+Bins
+
+NAME        COUNT AT LEAST 
+disabled    218   1        
+sw_only     246   1        
+tmr_only    250   1        
+ext_only    223   1        
+all_enabled 238   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_irq_external
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_irq_external
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1525  1        
+hi   156   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_irq_timer
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_irq_timer
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1577  1        
+hi   104   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_irq_software
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_irq_software
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1569  1        
+hi   112   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_illegal_inst
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_illegal_inst
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1479  1        
+hi   202   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_misalign_load
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_misalign_load
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1499  1        
+hi   182   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_misalign_store
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_misalign_store
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1611  1        
+hi   70    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_load_fault
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_load_fault
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1631  1        
+hi   50    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_store_fault
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_store_fault
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1629  1        
+hi   52    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_instruction_access_fault
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_instruction_access_fault
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1495  1        
+hi   186   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ecall
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_ecall
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1621  1        
+hi   60    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ebreak
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_ebreak
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1612  1        
+hi   69    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_instruction_address_misalign
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_instruction_address_misalign
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1425  1        
+hi   256   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_interrupt_taken
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_interrupt_taken
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   1573  1        
+hi   108   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_exception_taken
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_exception_taken
+
+
+Bins
+
+NAME COUNT AT LEAST 
+lo   574   1        
+hi   1107  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pc_location_nz
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pc_location_nz
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+zero    2     1        
+nonzero 1205  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mtval_nz
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mtval_nz
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+zero    301   1        
+nonzero 914   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ext_irq_enable
+
+
+Samples crossed: cp_irq_external cp_global_mie cp_mie_bits
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              10       0         10      100.00          
+Automatically Generated Cross Bins 10       0         10      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_ext_irq_enable
+
+
+Bins
+
+cp_irq_external cp_global_mie cp_mie_bits COUNT AT LEAST 
+hi              mie_off       ext_only    4     1        
+hi              mie_off       tmr_only    8     1        
+hi              mie_off       all_enabled 8     1        
+hi              mie_off       sw_only     8     1        
+hi              mie_off       disabled    14    1        
+hi              mie_on        sw_only     24    1        
+hi              mie_on        tmr_only    24    1        
+hi              mie_on        all_enabled 26    1        
+hi              mie_on        ext_only    26    1        
+hi              mie_on        disabled    14    1        
+
+
+User Defined Cross Bins for cx_ext_irq_enable
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+irq_ext_lo 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_tmr_irq_enable
+
+
+Samples crossed: cp_irq_timer cp_global_mie cp_mie_bits
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              10       0         10      100.00          
+Automatically Generated Cross Bins 10       0         10      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_tmr_irq_enable
+
+
+Bins
+
+cp_irq_timer cp_global_mie cp_mie_bits COUNT AT LEAST 
+hi           mie_off       sw_only     2     1        
+hi           mie_off       ext_only    2     1        
+hi           mie_off       all_enabled 2     1        
+hi           mie_off       tmr_only    6     1        
+hi           mie_off       disabled    10    1        
+hi           mie_on        ext_only    26    1        
+hi           mie_on        sw_only     20    1        
+hi           mie_on        tmr_only    12    1        
+hi           mie_on        all_enabled 14    1        
+hi           mie_on        disabled    10    1        
+
+
+User Defined Cross Bins for cx_tmr_irq_enable
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+irq_tmr_lo 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_sw_irq_enable
+
+
+Samples crossed: cp_irq_software cp_global_mie cp_mie_bits
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              10       0         10      100.00          
+Automatically Generated Cross Bins 10       0         10      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_sw_irq_enable
+
+
+Bins
+
+cp_irq_software cp_global_mie cp_mie_bits COUNT AT LEAST 
+hi              mie_off       ext_only    2     1        
+hi              mie_off       sw_only     4     1        
+hi              mie_off       all_enabled 4     1        
+hi              mie_off       tmr_only    4     1        
+hi              mie_off       disabled    12    1        
+hi              mie_on        ext_only    16    1        
+hi              mie_on        tmr_only    22    1        
+hi              mie_on        sw_only     14    1        
+hi              mie_on        all_enabled 16    1        
+hi              mie_on        disabled    18    1        
+
+
+User Defined Cross Bins for cx_sw_irq_enable
+
+
+Excluded/Illegal bins
+
+NAME      COUNT STATUS   
+irq_sw_lo 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_int_taken_code
+
+
+Samples crossed: cp_interrupt_taken cp_interrupt_code
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              3        0         3       100.00          
+Automatically Generated Cross Bins 3        0         3       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_int_taken_code
+
+
+Bins
+
+cp_interrupt_taken cp_interrupt_code COUNT AT LEAST 
+hi                 tmr               26    1        
+hi                 sw                30    1        
+hi                 ext               52    1        
+
+
+User Defined Cross Bins for cx_int_taken_code
+
+
+Excluded/Illegal bins
+
+NAME          COUNT STATUS   
+int_not_taken 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_exc_taken_code
+
+
+Samples crossed: cp_exception_taken cp_exception_code
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              9        0         9       100.00          
+Automatically Generated Cross Bins 9        0         9       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_exc_taken_code
+
+
+Bins
+
+cp_exception_taken cp_exception_code COUNT AT LEAST 
+hi                 ill               182   1        
+hi                 lm                182   1        
+hi                 lf                50    1        
+hi                 eb                69    1        
+hi                 sm                70    1        
+hi                 iam               256   1        
+hi                 iaf               186   1        
+hi                 sf                52    1        
+hi                 ec                60    1        
+
+
+User Defined Cross Bins for cx_exc_taken_code
+
+
+Excluded/Illegal bins
+
+NAME          COUNT STATUS   
+exc_not_taken 0     Excluded 
+
+
