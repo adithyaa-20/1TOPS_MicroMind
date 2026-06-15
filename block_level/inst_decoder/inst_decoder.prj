@@ -1,0 +1,5 @@
+read_file -type verilog inst_decoder.v
+set_option top inst_decoder
+set_option projectwdir .
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top inst_decoder

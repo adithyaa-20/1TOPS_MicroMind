@@ -8,7 +8,6 @@ module inst_decoder #(
     parameter IMM_W    = 32
 )(
     input  wire [IMM_W-1:0]    inst_out,
-    input  wire                stall_id,
 
     output reg  [OPCODE_W-1:0] op_code,
     output reg  [FUN3_W-1:0]   fn_3,
@@ -17,6 +16,8 @@ module inst_decoder #(
     output reg  [REG_W-1:0]    rs_2,
     output reg  [REG_W-1:0]    rd,
     output reg  [IMM_W-1:0]    imm,
+    output reg  [IMM_W-1:0]    zimm,
+    output reg                 csr_imm_sel,
     output reg                 illegal_inst,
     output reg                 ecall,
     output reg                 ebreak,
@@ -33,30 +34,16 @@ always @(*) begin
     rs_2         = 5'b0;
     rd           = 5'b0;
     imm          = 32'b0;
+    zimm         = 32'b0;
+    csr_imm_sel  = 1'b0;
     illegal_inst = 1'b0;
     ecall        = 1'b0;
     ebreak       = 1'b0;
     mret         = 1'b0;
     csr_enable   = 1'b0;
 
-    // Stall — inject NOP bubble, hold all outputs at default
-    if (stall_id == 1'b1) begin
-        op_code      = `OPCODE_DEFAULT;
-        fn_3         = `FUNCT3_0;
-        fn_7         = `FUNCT7_NORMAL;
-        rs_1         = 5'b0;
-        rs_2         = 5'b0;
-        rd           = 5'b0;
-        imm          = 32'b0;
-        illegal_inst = 1'b0;
-        ecall        = 1'b0;
-        ebreak       = 1'b0;
-        mret         = 1'b0;
-        csr_enable   = 1'b0;
-    end
-
     // R-TYPE
-    else if (inst_out[6:0] == `OPCODE_RTYPE) begin
+    if (inst_out[6:0] == `OPCODE_RTYPE) begin
         op_code = `OPCODE_RTYPE;
         fn_3    = inst_out[14:12];
         fn_7    = inst_out[31:25];
@@ -129,7 +116,7 @@ always @(*) begin
 
     // JALR
     else if (inst_out[6:0] == `OPCODE_JALR) begin
-        if (fn_3 == `FUNCT3_0) begin
+        if (inst_out[14:12] == `FUNCT3_0) begin
             op_code = `OPCODE_JALR;
             fn_3    = inst_out[14:12];
             rs_1    = inst_out[19:15];
@@ -147,9 +134,9 @@ always @(*) begin
         fn_3    = inst_out[14:12];
         rs_1    = inst_out[19:15];
         rd      = inst_out[11:7];
-        imm     = {20'b0, inst_out[31:20]};    // CSR address — zero extended
+        imm     = {20'b0, inst_out[31:20]};    // CSR address - zero extended
 
-        // fn_3 == 000 → privileged instructions
+        // fn_3 == 000 -> privileged instructions
         if (inst_out[14:12] == `FUNCT3_0) begin
 
             // ECALL
@@ -167,20 +154,22 @@ always @(*) begin
                 mret = 1'b1;
             end
 
-            // Unknown privileged instruction → illegal
+            // Unknown privileged instruction -> illegal
             else begin
                 illegal_inst = 1'b1;
             end
         end
 
-        // fn_3 != 000 → CSR instructions
+        // fn_3 != 000 -> CSR instructions
         // (CSRRW, CSRRS, CSRRC, CSRRWI, CSRRSI, CSRRCI)
         else begin
-            csr_enable = 1'b1;
+            csr_enable  = 1'b1;
+            zimm        = {27'b0, inst_out[19:15]};   // zero-extended uimm[4:0]
+            csr_imm_sel = inst_out[14];                // 1 = *I variant, 0 = register variant
         end
     end
 
-    // Unknown opcode → illegal instruction
+    // Unknown opcode -> illegal instruction
     else begin
         illegal_inst = 1'b1;
     end
