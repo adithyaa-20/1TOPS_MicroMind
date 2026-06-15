@@ -1,0 +1,11 @@
+# 1. Define the Top Module
+current_design "MulDivUnit"
+
+# 2. Define the Clock
+# Based on pc_reg U3, clk is the primary clock.
+clock -name "clk" -domain clk_domain -tag clk_tag
+
+# 3. Define the Reset
+# Your RTL uses 'negedge rst_n', which means it is Active Low.
+# -value 0 indicates active low behavior.
+reset -name "rst_n" -value 0 -async

@@ -1,7 +1,7 @@
-Command: /home/tops/1TOPS_MicroMind/block_level/pc/./simv +UVM_TESTNAME=pc_all_tests_test +UVM_VERBOSITY=UVM_MEDIUM -cm line+tgl+branch -l sim.log
+Command: /home/tops/1TOPS_MicroMind/block_level/pc/./simv +UVM_TESTNAME=pc_all_tests_test +UVM_VERBOSITY=UVM_MEDIUM +UVM_TIMEOUT=500000000,YES -cm line+tgl+branch+assert -cm_dir simv.vdb -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 11 11:40 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 13 13:41 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -24,33 +24,35 @@ UVM-1.2.Synopsys
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
 UVM_INFO @ 0: reporter [RNTST] Running test pc_all_tests_test...
 UVM_INFO riscv_base_test.sv(60) @ 0: uvm_test_top [BASE_TEST] UVM Component Topology:
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
 --------------------------------------------------------------
 Name                       Type                    Size  Value
 --------------------------------------------------------------
-uvm_test_top               pc_all_tests_test       -     @341 
-  env                      pc_env                  -     @354 
-    agt                    pc_agent                -     @555 
-      drv                  pc_driver               -     @730 
-        rsp_port           uvm_analysis_port       -     @749 
-        seq_item_port      uvm_seq_item_pull_port  -     @739 
-      mon                  pc_monitor              -     @759 
-        ap_port            uvm_analysis_port       -     @769 
-      sqr                  pc_sequencer            -     @593 
-        rsp_export         uvm_analysis_export     -     @602 
-        seq_item_export    uvm_seq_item_pull_imp   -     @720 
+uvm_test_top               pc_all_tests_test       -     @343 
+  env                      pc_env                  -     @356 
+    agt                    pc_agent                -     @557 
+      drv                  pc_driver               -     @732 
+        rsp_port           uvm_analysis_port       -     @751 
+        seq_item_port      uvm_seq_item_pull_port  -     @741 
+      mon                  pc_monitor              -     @761 
+        ap_port            uvm_analysis_port       -     @771 
+      sqr                  pc_sequencer            -     @595 
+        rsp_export         uvm_analysis_export     -     @604 
+        seq_item_export    uvm_seq_item_pull_imp   -     @722 
         arbitration_queue  array                   0     -    
         lock_queue         array                   0     -    
         num_last_reqs      integral                32    'd1  
         num_last_rsps      integral                32    'd1  
-    cov                    pc_coverage             -     @573 
-      analysis_imp         uvm_analysis_imp        -     @582 
-    sbd                    pc_scoreboard           -     @564 
-      ap_imp               uvm_analysis_imp        -     @785 
+    cov                    pc_coverage             -     @575 
+      analysis_imp         uvm_analysis_imp        -     @584 
+    sbd                    pc_scoreboard           -     @566 
+      ap_imp               uvm_analysis_imp        -     @787 
 --------------------------------------------------------------
 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_INFO pc_tests.sv(146) @ 0: uvm_test_top [PC_ALL_TESTS] === Starting TC01_POWER_ON_RESET ===
 UVM_INFO riscv_base_scoreboard.sv(128) @ 5: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#0 [PC] | actual=0x00000000 expected=0x00000000
 UVM_INFO riscv_base_scoreboard.sv(128) @ 15: uvm_test_top.env.sbd [SBD_PASS] PASS | tx#1 [PC] | actual=0x00000000 expected=0x00000000
@@ -7708,7 +7710,7 @@ UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_serve
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO : 7632
+UVM_INFO : 7634
 UVM_WARNING :    0
 UVM_ERROR :    0
 UVM_FATAL :    0
@@ -7716,6 +7718,7 @@ UVM_FATAL :    0
 [BASE_DRV]     1
 [BASE_MON]     1
 [BASE_TEST]     2
+[NO_DPI_TSTNAME]     1
 [PC_ALL_TESTS]    64
 [PC_COV_REPORT]     1
 [PC_DRV]     1
@@ -7724,6 +7727,7 @@ UVM_FATAL :    0
 [SBD_PASS]  7556
 [SBD_REPORT]     1
 [TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
 [UVM/RELNOTES]     1
 [UVMTOP]     1
 
@@ -7735,5 +7739,5 @@ VCS Coverage Metrics: during simulation line, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 75555
-CPU Time:      0.760 seconds;       Data structure size:   0.6Mb
-Thu Jun 11 11:40:05 2026
+CPU Time:      0.750 seconds;       Data structure size:   0.6Mb
+Sat Jun 13 13:41:58 2026

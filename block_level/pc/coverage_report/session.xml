@@ -1,8 +1,8 @@
-<session version="1.1" release="U-2023.03" timestp="2026-06-11 06:10:05 GMT">
+<session version="1.1" release="U-2023.03" timestp="2026-06-13 08:11:58 GMT">
   <info>
-    <attr name="datetime" value="Thu Jun 11 11:40:08 2026
+    <attr name="datetime" value="Sat Jun 13 13:42:02 2026
 "/>
-    <attr name="command" value="urg -dir simv.vdb -format text -report coverage_report"/>
+    <attr name="command" value="urg -dir simv.vdb -format both -report coverage_report"/>
     <attr name="top_instance" value="uvm_custom_install_verdi_recording,top"/>
   </info>
   <hvp>
@@ -10,14 +10,16 @@
       <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Assert" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Group" type="percent" aggregator="average" builtin="1" />
     </datadef>
   </hvp>
   <old_coverage>
   <scope type="top" name="top">
-    <metric name="Line" value="52/446" />
-    <metric name="Toggle" value="1234/1276" />
-    <metric name="Branch" value="18/61" />
+    <metric name="Line" value="11/11" />
+    <metric name="Toggle" value="844/864" />
+    <metric name="Branch" value="9/9" />
+    <metric name="Assert" value="10/10" />
     <metric name="Group" value="100%" />
   </scope>
   <scope type="instance" name="top">
@@ -37,6 +39,18 @@
     </scope>
   </scope>
   <scope type="assert" name="Statistics">
+    <scorelist type="total" name="Design Hierarchy Assert">
+      <score name="Assert" value="10/10" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+    <scorelist type="total" name="Module List Assert">
+      <score name="Assert" value="10/12" />
+      <score name="Score" value="83.33" />
+    </scorelist>
+    <scorelist type="total" name="Assertion">
+      <score name="Assert" value="10/12" />
+      <score name="Score" value="83.33" />
+    </scorelist>
   </scope>
   </old_coverage>
 </session>

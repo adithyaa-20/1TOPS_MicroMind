@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog MulDivUnit.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/block_level/mul_div_unit/MulDivUnit.prj #LineNumber:1
+read_file -type sgdc MulDivUnit.sgdc
+
+##Common Options Section
+
+set_option top MulDivUnit
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

@@ -1,0 +1,6 @@
+read_file -type verilog  MulDivUnit.v
+set_option top MulDivUnit
+set_option projectwdir .
+read_file -type sgdc MulDivUnit.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top MulDivUnit
