@@ -1,17 +1,14 @@
-// peripheral_subsystem.sv
-// SystemVerilog — all 7 peripherals: UART, GPIO, SPI, I2C, TIMER, PLIC, CLINT
-// PLIC collects all peripheral IRQs internally and outputs single irq to core
-
 `include "apb/typedef.svh"
 `include "apb/assign.svh"
+`include "soc_defines.vh"
 
 module peripheral_subsystem
   import apb_pkg::*;
 (
     input  logic        clk_i,
     input  logic        rst_ni,
-    input  logic        testmode_i,    // For CLINT
-    input  logic        rtc_i,         // Real-time clock for CLINT (32.768 kHz)
+    input  logic        testmode_i,
+    input  logic        rtc_i,
 
     // Flat APB slave port — from AXI-Lite to APB bridge
     input  logic [31:0] apb_paddr_i,
@@ -46,13 +43,13 @@ module peripheral_subsystem
     output logic        i2c_sda_o,
     output logic        i2c_sda_oe_o,
 
-    // ── PLIC outputs ──────────────────────────────────────────────────
-    output logic        plic_irq_o,       // Single IRQ to core (from PLIC)
-    output logic [5:0]  plic_irq_id_o,    // IRQ source ID ($clog2(32+1)=6)
+    // ── PLIC ──────────────────────────────────────────────────────────
+    output logic        plic_irq_o,
+    output logic [5:0]  plic_irq_id_o,
 
-    // ── CLINT outputs ─────────────────────────────────────────────────
-    output logic [1:0]  clint_timer_irq_o, // Machine timer IRQ per core
-    output logic [1:0]  clint_ipi_o        // Machine software IRQ per core
+    // ── CLINT ─────────────────────────────────────────────────────────
+    output logic [1:0]  clint_timer_irq_o,
+    output logic [1:0]  clint_ipi_o
 );
 
     // ----------------------------------------------------------------
@@ -61,33 +58,30 @@ module peripheral_subsystem
     `APB_TYPEDEF_ALL(apb, logic [31:0], logic [31:0], logic [3:0])
 
     // ----------------------------------------------------------------
-    // Address decode — combinational
+    // Address decode — using soc_defines.vh
     // ----------------------------------------------------------------
     logic sel_uart, sel_gpio, sel_spi, sel_i2c, sel_timer, sel_plic, sel_clint;
 
     always_comb begin
-        sel_uart  = (apb_paddr_i >= 32'h3000_0000) && (apb_paddr_i <= 32'h3000_0FFF);
-        sel_gpio  = (apb_paddr_i >= 32'h3000_1000) && (apb_paddr_i <= 32'h3000_1FFF);
-        sel_spi   = (apb_paddr_i >= 32'h3000_2000) && (apb_paddr_i <= 32'h3000_2FFF);
-        sel_i2c   = (apb_paddr_i >= 32'h3000_3000) && (apb_paddr_i <= 32'h3000_3FFF);
-        sel_timer = (apb_paddr_i >= 32'h3000_4000) && (apb_paddr_i <= 32'h3000_4FFF);
-        sel_plic  = (apb_paddr_i >= 32'h3000_5000) && (apb_paddr_i <= 32'h3000_5FFF);
-        sel_clint = (apb_paddr_i >= 32'h3001_0000) && (apb_paddr_i <= 32'h3001_BFFF);
+        sel_uart  = (apb_paddr_i >= `UART_START_ADDR)  && (apb_paddr_i <= `UART_END_ADDR);
+        sel_gpio  = (apb_paddr_i >= `GPIO_START_ADDR)  && (apb_paddr_i <= `GPIO_END_ADDR);
+        sel_spi   = (apb_paddr_i >= `SPI_START_ADDR)   && (apb_paddr_i <= `SPI_END_ADDR);
+        sel_i2c   = (apb_paddr_i >= `I2C_START_ADDR)   && (apb_paddr_i <= `I2C_END_ADDR);
+        sel_timer = (apb_paddr_i >= `TIMER_START_ADDR) && (apb_paddr_i <= `TIMER_END_ADDR);
+        sel_plic  = (apb_paddr_i >= `PLIC_START_ADDR)  && (apb_paddr_i <= `PLIC_END_ADDR);
+        sel_clint = (apb_paddr_i >= `CLINT_START_ADDR) && (apb_paddr_i <= `CLINT_END_ADDR);
     end
 
     // ----------------------------------------------------------------
     // Per-peripheral APB response wires
     // ----------------------------------------------------------------
-    // Flat peripherals (UART, SPI, I2C, Timer)
     logic [31:0] uart_prdata,  spi_prdata,  i2c_prdata,  timer_prdata;
     logic        uart_pready,  spi_pready,  i2c_pready,  timer_pready;
     logic        uart_pslverr, spi_pslverr, i2c_pslverr, timer_pslverr;
 
-    // GPIO uses struct
     apb_req_t  gpio_req;
     apb_resp_t gpio_rsp;
 
-    // PLIC and CLINT
     logic [31:0] plic_prdata,  clint_prdata;
     logic        plic_pready,  clint_pready;
     logic        plic_pslverr, clint_pslverr;
@@ -109,43 +103,50 @@ module peripheral_subsystem
     // Response mux — 7 peripherals
     // ----------------------------------------------------------------
     always_comb begin
-        if (sel_uart) begin
+        if      (sel_uart)  begin
             apb_prdata_o  = uart_prdata;
             apb_pready_o  = uart_pready;
             apb_pslverr_o = uart_pslverr;
-        end else if (sel_gpio) begin
+        end
+        else if (sel_gpio)  begin
             apb_prdata_o  = gpio_rsp.prdata;
             apb_pready_o  = gpio_rsp.pready;
             apb_pslverr_o = gpio_rsp.pslverr;
-        end else if (sel_spi) begin
+        end
+        else if (sel_spi)   begin
             apb_prdata_o  = spi_prdata;
             apb_pready_o  = spi_pready;
             apb_pslverr_o = spi_pslverr;
-        end else if (sel_i2c) begin
+        end
+        else if (sel_i2c)   begin
             apb_prdata_o  = i2c_prdata;
             apb_pready_o  = i2c_pready;
             apb_pslverr_o = i2c_pslverr;
-        end else if (sel_timer) begin
+        end
+        else if (sel_timer) begin
             apb_prdata_o  = timer_prdata;
             apb_pready_o  = timer_pready;
             apb_pslverr_o = timer_pslverr;
-        end else if (sel_plic) begin
+        end
+        else if (sel_plic)  begin
             apb_prdata_o  = plic_prdata;
             apb_pready_o  = plic_pready;
             apb_pslverr_o = plic_pslverr;
-        end else if (sel_clint) begin
+        end
+        else if (sel_clint) begin
             apb_prdata_o  = clint_prdata;
             apb_pready_o  = clint_pready;
             apb_pslverr_o = clint_pslverr;
-        end else begin
+        end
+        else begin
             apb_prdata_o  = 32'h0;
-            apb_pready_o  = 1'b1;   // No peripheral — return ready immediately
+            apb_pready_o  = 1'b1;
             apb_pslverr_o = 1'b0;
         end
     end
 
     // ----------------------------------------------------------------
-    // Internal interrupt signals — collected for PLIC intr_src_i
+    // Interrupt signals
     // ----------------------------------------------------------------
     logic        uart_irq;
     logic        gpio_irq;
@@ -153,21 +154,19 @@ module peripheral_subsystem
     logic        i2c_irq;
     logic [3:0]  timer_irq;
 
-    // Interrupt source mapping (source 0 reserved per PLIC spec)
     logic [31:0] intr_src;
     always_comb begin
         intr_src        = '0;
-        intr_src[0]     = 1'b0;          // Reserved
-        intr_src[1]     = uart_irq;      // UART
-        intr_src[2]     = gpio_irq;      // GPIO
-        intr_src[3]     = spi_irq[0];    // SPI event 0
-        intr_src[4]     = spi_irq[1];    // SPI event 1
-        intr_src[5]     = i2c_irq;       // I2C
+        intr_src[0]     = 1'b0;          // Reserved per PLIC spec
+        intr_src[1]     = uart_irq;
+        intr_src[2]     = gpio_irq;
+        intr_src[3]     = spi_irq[0];
+        intr_src[4]     = spi_irq[1];
+        intr_src[5]     = i2c_irq;
         intr_src[6]     = timer_irq[0];  // Timer0 overflow
         intr_src[7]     = timer_irq[1];  // Timer0 compare
         intr_src[8]     = timer_irq[2];  // Timer1 overflow
         intr_src[9]     = timer_irq[3];  // Timer1 compare
-        // [31:10] = 0 (unused sources)
     end
 
     // ----------------------------------------------------------------
@@ -198,10 +197,10 @@ module peripheral_subsystem
     );
 
     // ----------------------------------------------------------------
-    // GPIO — direct struct connection (SV, no shim needed)
+    // GPIO
     // ----------------------------------------------------------------
-    logic [31:0] gpio_in_sync_nc;   // Not connected — internal sync output
-    logic [31:0] gpio_pin_irq_nc;   // Not connected — use global_interrupt_o
+    logic [31:0] gpio_in_sync_nc;
+    logic [31:0] gpio_pin_irq_nc;
 
     gpio_apb_wrap #(
         .ADDR_WIDTH (32),
@@ -222,7 +221,7 @@ module peripheral_subsystem
     );
 
     // ----------------------------------------------------------------
-    // SPI Master — external flash
+    // SPI Master
     // ----------------------------------------------------------------
     logic [1:0] spi_mode_nc;
 
@@ -257,7 +256,7 @@ module peripheral_subsystem
     );
 
     // ----------------------------------------------------------------
-    // I2C — separate pad signals (ASIC safe, no inout)
+    // I2C
     // ----------------------------------------------------------------
     apb_i2c #(
         .APB_ADDR_WIDTH (12)
@@ -282,7 +281,7 @@ module peripheral_subsystem
     );
 
     // ----------------------------------------------------------------
-    // Timer — 2 timers, irq_o[3:0]
+    // Timer
     // ----------------------------------------------------------------
     apb_timer #(
         .APB_ADDR_WIDTH (12),
@@ -302,7 +301,7 @@ module peripheral_subsystem
     );
 
     // ----------------------------------------------------------------
-    // PLIC — collects all peripheral IRQs, sends single IRQ to core
+    // PLIC
     // ----------------------------------------------------------------
     plic_apb_wrap #(
         .N_SOURCE (32),
@@ -325,21 +324,21 @@ module peripheral_subsystem
     );
 
     // ----------------------------------------------------------------
-    // CLINT — timer and software interrupts for core
+    // CLINT
     // ----------------------------------------------------------------
     clint_apb_wrap clint_i (
         .clk_i,
         .rst_ni,
         .testmode_i,
         .rtc_i,
-        .paddr_i    (apb_paddr_i),
-        .pwdata_i   (apb_pwdata_i),
-        .pwrite_i   (apb_pwrite_i),
-        .psel_i     (apb_psel_i & sel_clint),
-        .penable_i  (apb_penable_i),
-        .prdata_o   (clint_prdata),
-        .pready_o   (clint_pready),
-        .pslverr_o  (clint_pslverr),
+        .paddr_i     (apb_paddr_i),
+        .pwdata_i    (apb_pwdata_i),
+        .pwrite_i    (apb_pwrite_i),
+        .psel_i      (apb_psel_i & sel_clint),
+        .penable_i   (apb_penable_i),
+        .prdata_o    (clint_prdata),
+        .pready_o    (clint_pready),
+        .pslverr_o   (clint_pslverr),
         .timer_irq_o (clint_timer_irq_o),
         .ipi_o       (clint_ipi_o)
     );
