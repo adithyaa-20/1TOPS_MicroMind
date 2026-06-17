@@ -1,7 +1,6 @@
-// soc_nocore.sv
 // SoC top-level without RISC-V core — for UVM peripheral verification
-// AXI-Lite VIP drives the slave port
-// Built-in AXI-Lite to APB bridge state machine (plain SV, no external IP)
+// VIP used
+// Built-in AXI-Lite to APB bridge state machine
 // All 7 peripherals connected: UART, GPIO, SPI, I2C, TIMER, PLIC, CLINT
 
 `include "soc_defines.vh"
