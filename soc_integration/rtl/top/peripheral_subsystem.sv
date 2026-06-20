@@ -3,7 +3,6 @@
 `include "soc_defines.vh"
 
 module peripheral_subsystem
-  import apb_pkg::*;
 (
     input  logic        clk_i,
     input  logic        rst_ni,
