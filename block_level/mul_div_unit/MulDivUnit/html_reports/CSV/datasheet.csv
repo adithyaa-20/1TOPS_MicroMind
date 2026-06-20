@@ -1,6 +1,12 @@
 IO Definitions
 Pin,Direction,Range,Type,Reference Clock,Registered,Internally Synchronized,IO Delay,Mode,Description
-*** Basic Input/Output data not available. Please refer to documentation for help
+alu_ctrl,INPUT,[5:0],-,-,No,-,,,-
+clk,INPUT,,-,-,Yes,-,,,-
+md_busy,OUTPUT,,-,-,Yes,-,,,-
+md_result,OUTPUT,[31:0],-,-,Yes,-,,,-
+rd_1,INPUT,[31:0],-,-,No,-,,,-
+rd_2,INPUT,[31:0],-,-,No,-,,,-
+rst_n,INPUT,,-,-,Yes,-,,,-
 *** Port clock info not available. Please refer to documentation for help
 *** Input/Output delay information unavailable. Please refer to documentation for help
 
@@ -61,4 +67,3 @@ Tristates,-
 
 Black Boxes (Analog, Mixed-Signal, Memory, Custom IP)
 Name,Number of Ports
-*** Black Box data not available. Please refer to documentation for help

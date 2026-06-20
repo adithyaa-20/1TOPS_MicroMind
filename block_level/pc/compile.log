@@ -2,7 +2,7 @@ Command: vcs -full64 -sverilog -ntb_opts uvm-1.2 -top top top.sv pc.v +incdir+. 
 -cm line+tgl+branch+assert -cm_hier cov.cfg +define+UVM_NO_DPI -o simv -l compile.log \
 
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Sat Jun 13 13:41:46 2026
+         Version U-2023.03_Full64 -- Mon Jun 15 14:58:39 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -460,7 +460,7 @@ if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_913834_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
+_1987123_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
 rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
 -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative \
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
@@ -468,4 +468,4 @@ rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -l
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv up to date
-CPU time: 5.125 seconds to compile + .143 seconds to elab + .400 seconds to link
+CPU time: 5.096 seconds to compile + .134 seconds to elab + .397 seconds to link

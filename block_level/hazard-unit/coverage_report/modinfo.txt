@@ -3576,7 +3576,7 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : hazard_assertions
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 --     100.00 100.00 --     --     100.00 
+ 99.56 --      98.67 100.00 --     --     100.00 
 
 Source File(s) : 
 
@@ -3585,7 +3585,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                              
-100.00 --     100.00 100.00 --     --     100.00 hazard_tb_top.dut.u_hazard_assert 
+ 99.56 --      98.67 100.00 --     --     100.00 hazard_tb_top.dut.u_hazard_assert 
 
 
 
@@ -3593,8 +3593,8 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Cond Coverage for Module : hazard_assertions
 
                Total   Covered  Percent
-Conditions         70       70   100.00
-Logical            70       70   100.00
+Conditions         75       74    98.67
+Logical            75       74    98.67
 Non-Logical         0        0
 Event               0        0
 
@@ -3719,7 +3719,7 @@ Event               0        0
  1   1   1   1   0  Covered
  1   1   1   1   1  Covered
 
- LINE       196
+ LINE       199
  EXPRESSION (((!flush_cond)) && ((!md_busy)) && ((!load_use)) && ((!stall_i)) && ((!stall_d)) && ((!buffer_empty)))
              -------1-------    ------2-----    ------3------    ------4-----    ------5-----    --------6--------
 
@@ -3732,18 +3732,36 @@ Event               0        0
  1   1   1   1   1   0  Covered
  1   1   1   1   1   1  Covered
 
- LINE       198
- EXPRESSION ((((inst_19_15 == rd_ie) && use_rs1) || ((inst_24_20 == rd_ie) && use_rs2)) && reg_wr && ((!mem_r)) && (rd_ie != 5'b0))
-             -------------------------------------1------------------------------------    ---2--    -----3----    -------4-------
+ LINE       209
+ EXPRESSION 
+ Number  Term
+      1  ((!md_busy)) && 
+      2  ((!trap_flush)) && 
+      3  (pc_src == 3'b0) && 
+      4  (((inst_19_15 == rd_ie) && use_rs1) || ((inst_24_20 == rd_ie) && use_rs2)) && 
+      5  reg_wr && 
+      6  ((!mem_r)) && 
+      7  (rd_ie != 5'b0))
 
--1- -2- -3- -4- Status
- 0   1   1   1  Covered
- 1   0   1   1  Covered
- 1   1   0   1  Covered
- 1   1   1   0  Covered
- 1   1   1   1  Covered
+-1- -2- -3- -4- -5- -6- -7- Status
+ 0   1   1   1   1   1   1  Not Covered
+ 1   0   1   1   1   1   1  Covered
+ 1   1   0   1   1   1   1  Covered
+ 1   1   1   0   1   1   1  Covered
+ 1   1   1   1   0   1   1  Covered
+ 1   1   1   1   1   0   1  Covered
+ 1   1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1   1  Covered
 
- LINE       198
+ LINE       209
+ SUB-EXPRESSION (pc_src == 3'b0)
+                --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       209
  SUB-EXPRESSION (((inst_19_15 == rd_ie) && use_rs1) || ((inst_24_20 == rd_ie) && use_rs2))
                  -----------------1----------------    -----------------2----------------
 
@@ -3752,7 +3770,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       198
+ LINE       209
  SUB-EXPRESSION ((inst_19_15 == rd_ie) && use_rs1)
                  ----------1----------    ---2---
 
@@ -3761,7 +3779,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       198
+ LINE       209
  SUB-EXPRESSION (inst_19_15 == rd_ie)
                 ----------1----------
 
@@ -3769,7 +3787,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       198
+ LINE       209
  SUB-EXPRESSION ((inst_24_20 == rd_ie) && use_rs2)
                  ----------1----------    ---2---
 
@@ -3778,7 +3796,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       198
+ LINE       209
  SUB-EXPRESSION (inst_24_20 == rd_ie)
                 ----------1----------
 
@@ -3786,7 +3804,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       198
+ LINE       209
  SUB-EXPRESSION (rd_ie != 5'b0)
                 -------1-------
 
@@ -3856,9 +3874,9 @@ fwd_possible     Yes    Yes         Yes
 Assert Coverage for Module : hazard_assertions
                  Total Attempted Percent Succeeded/Matched Percent 
 Assertions       15    15        100.00  15                100.00  
-Cover properties 13    13        100.00  13                100.00  
+Cover properties 14    14        100.00  14                100.00  
 Cover sequences  0     0                 0                         
-Total            28    28        100.00  28                100.00  
+Total            29    29        100.00  29                100.00  
 
 
 
@@ -3872,7 +3890,7 @@ A02_FLUSH_ID_IE_FLUSH     17709    13445          0        0
 A03_FLUSH_BUFFER          17709    13445          0        0          
 A04_FLUSH_NO_STALL_FREEZE 17709    13445          0        0          
 A05_MDBUSY_STALL          17709    786            0        0          
-A06_MDBUSY_NO_ID_IE_STALL 17709    786            0        0          
+A06_MDBUSY_ID_IE_STALL    17709    786            0        0          
 A07_LOADUSE_ALL_THREE     17709    1024           0        0          
 A08_STALLD_ID_IE_STALL    17709    228            0        0          
 A09_BUFFER_NO_FREEZE      17709    88             0        0          
@@ -3880,28 +3898,29 @@ A10_X0_NO_FORWARD         17709    535            0        0
 A11_X0_NO_HAZARD          17709    81             0        0          
 A12_LOAD_NO_FORWARD       17709    4762           0        0          
 A13_DEFAULT_ALL_ZERO      17709    829            0        0          
-A14_FW1_PRECONDITIONS     17709    762            0        0          
-A15_FW2_PRECONDITIONS     17709    140            0        0          
+A14_FW1_PRECONDITIONS     17709    672            0        0          
+A15_FW2_PRECONDITIONS     17709    84             0        0          
 
 
 -------------------------------------------------------------------------------
 
 Cover Directives for Properties: Details
 
-Name             Attempts Matches Incomplete 
-C01_FLUSH_SEEN   17709    13445   0          
-C02_TRAP_SEEN    17709    6987    0          
-C03_PCSRC_SEEN   17709    12323   0          
-C04_MDBUSY_SEEN  17709    786     0          
-C05_LOADUSE_SEEN 17709    1024    0          
-C06_STALLI_SEEN  17709    570     0          
-C07_STALLD_SEEN  17709    228     0          
-C08_BUFFER_SEEN  17709    88      0          
-C09_FW1_SEEN     17709    762     0          
-C10_FW2_SEEN     17709    140     0          
-C11_X0_SEEN      17709    535     0          
-C12_LOAD_NO_FWD  17709    4762    0          
-C13_IDLE_SEEN    17709    829     0          
+Name              Attempts Matches Incomplete 
+C01_FLUSH_SEEN    17709    13445   0          
+C02_TRAP_SEEN     17709    6987    0          
+C03_PCSRC_SEEN    17709    12323   0          
+C04_MDBUSY_SEEN   17709    786     0          
+C05_LOADUSE_SEEN  17709    1024    0          
+C06_STALLI_SEEN   17709    570     0          
+C07_STALLD_SEEN   17709    228     0          
+C08_BUFFER_SEEN   17709    88      0          
+C09_FW1_SEEN      17709    672     0          
+C10_FW2_SEEN      17709    84      0          
+C11_X0_SEEN       17709    535     0          
+C12_LOAD_NO_FWD   17709    4762    0          
+C13_IDLE_SEEN     17709    829     0          
+C14_A06_VIOLATION 17709    786     0          
 
 
 -------------------------------------------------------------------------------
@@ -3912,19 +3931,19 @@ Module Instance : hazard_tb_top.dut.u_hazard_assert
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 --     100.00 100.00 --     --     100.00 
+ 99.56 --      98.67 100.00 --     --     100.00 
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 --     100.00 100.00 --     --     100.00 
+ 99.56 --      98.67 100.00 --     --     100.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME              
-100.00 --     100.00 100.00 --     --     100.00 hazard_assertions 
+ 99.56 --      98.67 100.00 --     --     100.00 hazard_assertions 
 
 
 Parent : 
@@ -3963,8 +3982,8 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : HazardUnit
 
              Line No.   Total   Covered  Percent
-TOTAL                       32       32   100.00
-ALWAYS            150       32       32   100.00
+TOTAL                       34       34   100.00
+ALWAYS            150       34       34   100.00
 
 149                         // default values
 150        1/1              pc_freeze     = 1'b0;
@@ -3986,58 +4005,65 @@ ALWAYS            150       32       32   100.00
 166                         // Mult/Div busy
 167        1/1              else if (md_busy) begin
 168        1/1                  if_id_stall = 1'b1;
-169        1/1                  pc_freeze   = 1'b1;
-170                         end
-171                     
-172                         // Load-use hazard
-173        1/1              else if (((use_rs1 && (inst_19_15 == rd_ie)) ||
-174                                   (use_rs2 && (inst_24_20 == rd_ie))) &&
-175                                   (rd_ie != {REG_ADDR_WIDTH{1'b0}}) &&
-176                                   reg_wr && mem_r) begin
-177                     
-178        1/1                  if_id_stall = 1'b1;
-179        1/1                  pc_freeze   = 1'b1;
-180        1/1                  id_ie_flush = 1'b1;
-181                         end
-182                     
-183                         // Instruction stall
-184        1/1              else if (stall_i) begin
-185        1/1                  if_id_stall = 1'b1;
-186        1/1                  pc_freeze   = 1'b1;
-187                         end
-188                     
-189                         // Data stall
-190        1/1              else if (stall_d) begin
-191        1/1                  if_id_stall = 1'b1;
-192        1/1                  pc_freeze   = 1'b1;
-193        1/1                  id_ie_stall = 1'b1;
-194                         end
-195                     
-196                         // Buffer empty
-197        1/1              else if (buffer_empty) begin
-198        1/1                  if_id_stall = 1'b1;
-199                         end
+169        1/1          	id_ie_stall = 1'b1;
+170        1/1                  pc_freeze   = 1'b1;
+171                         end
+172                     
+173                         // Load-use hazard
+174        1/1              else if (((use_rs1 && (inst_19_15 == rd_ie)) ||
+175                                   (use_rs2 && (inst_24_20 == rd_ie))) &&
+176                                   (rd_ie != {REG_ADDR_WIDTH{1'b0}}) &&
+177                                   reg_wr && mem_r) begin
+178                     
+179        1/1                  if_id_stall = 1'b1;
+180        1/1                  pc_freeze   = 1'b1;
+181        1/1                  id_ie_flush = 1'b1;
+182                         end
+183                     
+184                         // Instruction stall
+185        1/1              else if (stall_i) begin
+186        1/1                  if_id_stall = 1'b1;
+187        1/1                  pc_freeze   = 1'b1;
+188                         end
+189                     
+190                         // Data stall
+191        1/1              else if (stall_d) begin
+192        1/1                  if_id_stall = 1'b1;
+193        1/1                  pc_freeze   = 1'b1;
+194        1/1                  id_ie_stall = 1'b1;
+195                         end
+196                     
+197                         // Buffer empty
+198        1/1              else if (buffer_empty) begin
+199        1/1                  if_id_stall = 1'b1;
+200                         end
                         MISSING_ELSE
-200                     
-201                         // Forwarding logic
-202        1/1              if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
-203                             (rd_ie != {REG_ADDR_WIDTH{1'b0}})) begin
-204        1/1                  fw_1 = 1'b1;
-205                         end
+201                     
+202                         // Forwarding logic
+203        1/1              if (!md_busy && !trap_flush && (pc_src == `PC_NEXT_IN))
+204                         begin
+205        1/1              	if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
+206                             	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
+207                     	begin
+208        1/1                  	fw_1 = 1'b1;
+209                         	end
                         MISSING_ELSE
-206                     
-207        1/1              if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
-208                             (rd_ie != {REG_ADDR_WIDTH{1'b0}})) begin
-209        1/1                  fw_2 = 1'b1;
-210                         end
+210                     
+211        1/1              	if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
+212                             	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
+213                     	begin
+214        1/1                  	fw_2 = 1'b1;
+215                         	end
+                        MISSING_ELSE
+216                         end
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : HazardUnit
 
                Total   Covered  Percent
-Conditions         45       45   100.00
-Logical            45       45   100.00
+Conditions         51       51   100.00
+Logical            51       51   100.00
 Non-Logical         0        0
 Event               0        0
 
@@ -4058,7 +4084,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       173
+ LINE       174
  EXPRESSION (((use_rs1 && (inst_19_15 == rd_ie)) || (use_rs2 && (inst_24_20 == rd_ie))) && (rd_ie != {REG_ADDR_WIDTH {1'b0}}) && reg_wr && mem_r)
              -------------------------------------1------------------------------------    -----------------2----------------    ---3--    --4--
 
@@ -4069,7 +4095,7 @@ Event               0        0
  1   1   1   0  Covered
  1   1   1   1  Covered
 
- LINE       173
+ LINE       174
  SUB-EXPRESSION ((use_rs1 && (inst_19_15 == rd_ie)) || (use_rs2 && (inst_24_20 == rd_ie)))
                  -----------------1----------------    -----------------2----------------
 
@@ -4078,7 +4104,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       173
+ LINE       174
  SUB-EXPRESSION (use_rs1 && (inst_19_15 == rd_ie))
                  ---1---    ----------2----------
 
@@ -4087,7 +4113,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       173
+ LINE       174
  SUB-EXPRESSION (inst_19_15 == rd_ie)
                 ----------1----------
 
@@ -4095,7 +4121,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       173
+ LINE       174
  SUB-EXPRESSION (use_rs2 && (inst_24_20 == rd_ie))
                  ---1---    ----------2----------
 
@@ -4104,7 +4130,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       173
+ LINE       174
  SUB-EXPRESSION (inst_24_20 == rd_ie)
                 ----------1----------
 
@@ -4112,7 +4138,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       173
+ LINE       174
  SUB-EXPRESSION (rd_ie != {REG_ADDR_WIDTH {1'b0}})
                 -----------------1----------------
 
@@ -4120,7 +4146,25 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       202
+ LINE       203
+ EXPRESSION (((!md_busy)) && ((!trap_flush)) && (pc_src == 3'b0))
+             ------1-----    -------2-------    --------3-------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       203
+ SUB-EXPRESSION (pc_src == 3'b0)
+                --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       205
  EXPRESSION ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && ((!mem_r)) && (rd_ie != {REG_ADDR_WIDTH {1'b0}}))
              ----------1----------    ---2---    ---3--    -----4----    -----------------5----------------
 
@@ -4132,7 +4176,7 @@ Event               0        0
  1   1   1   1   0  Covered
  1   1   1   1   1  Covered
 
- LINE       202
+ LINE       205
  SUB-EXPRESSION (inst_19_15 == rd_ie)
                 ----------1----------
 
@@ -4140,7 +4184,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       202
+ LINE       205
  SUB-EXPRESSION (rd_ie != {REG_ADDR_WIDTH {1'b0}})
                 -----------------1----------------
 
@@ -4148,7 +4192,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       207
+ LINE       211
  EXPRESSION ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && ((!mem_r)) && (rd_ie != {REG_ADDR_WIDTH {1'b0}}))
              ----------1----------    ---2---    ---3--    -----4----    -----------------5----------------
 
@@ -4160,7 +4204,7 @@ Event               0        0
  1   1   1   1   0  Covered
  1   1   1   1   1  Covered
 
- LINE       207
+ LINE       211
  SUB-EXPRESSION (inst_24_20 == rd_ie)
                 ----------1----------
 
@@ -4168,7 +4212,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       207
+ LINE       211
  SUB-EXPRESSION (rd_ie != {REG_ADDR_WIDTH {1'b0}})
                 -----------------1----------------
 
@@ -4218,10 +4262,9 @@ fw_2            Yes    Yes         Yes         OUTPUT
 -------------------------------------------------------------------------------
 Branch Coverage for Module : HazardUnit
          Line No. Total Covered Percent 
-Branches          11    11      100.00  
+Branches          12    12      100.00  
 IF       160      7     7       100.00  
-IF       202      2     2       100.00  
-IF       207      2     2       100.00  
+IF       203      5     5       100.00  
 
 
 160            if (trap_flush || pc_src != `PC_NEXT_IN) begin
@@ -4237,45 +4280,46 @@ IF       207      2     2       100.00
                     -2-  
 168                if_id_stall = 1'b1;
                    ==>
-169                pc_freeze   = 1'b1;
-170            end
-171        
-172            // Load-use hazard
-173            else if (((use_rs1 && (inst_19_15 == rd_ie)) ||
+169        	id_ie_stall = 1'b1;
+170                pc_freeze   = 1'b1;
+171            end
+172        
+173            // Load-use hazard
+174            else if (((use_rs1 && (inst_19_15 == rd_ie)) ||
                     -3-  
-174                      (use_rs2 && (inst_24_20 == rd_ie))) &&
-175                      (rd_ie != {REG_ADDR_WIDTH{1'b0}}) &&
-176                      reg_wr && mem_r) begin
-177        
-178                if_id_stall = 1'b1;
+175                      (use_rs2 && (inst_24_20 == rd_ie))) &&
+176                      (rd_ie != {REG_ADDR_WIDTH{1'b0}}) &&
+177                      reg_wr && mem_r) begin
+178        
+179                if_id_stall = 1'b1;
                    ==>
-179                pc_freeze   = 1'b1;
-180                id_ie_flush = 1'b1;
-181            end
-182        
-183            // Instruction stall
-184            else if (stall_i) begin
+180                pc_freeze   = 1'b1;
+181                id_ie_flush = 1'b1;
+182            end
+183        
+184            // Instruction stall
+185            else if (stall_i) begin
                     -4-  
-185                if_id_stall = 1'b1;
+186                if_id_stall = 1'b1;
                    ==>
-186                pc_freeze   = 1'b1;
-187            end
-188        
-189            // Data stall
-190            else if (stall_d) begin
+187                pc_freeze   = 1'b1;
+188            end
+189        
+190            // Data stall
+191            else if (stall_d) begin
                     -5-  
-191                if_id_stall = 1'b1;
+192                if_id_stall = 1'b1;
                    ==>
-192                pc_freeze   = 1'b1;
-193                id_ie_stall = 1'b1;
-194            end
-195        
-196            // Buffer empty
-197            else if (buffer_empty) begin
+193                pc_freeze   = 1'b1;
+194                id_ie_stall = 1'b1;
+195            end
+196        
+197            // Buffer empty
+198            else if (buffer_empty) begin
                     -6-  
-198                if_id_stall = 1'b1;
+199                if_id_stall = 1'b1;
                    ==>
-199            end
+200            end
                MISSING_ELSE
                ==>
 
@@ -4291,36 +4335,40 @@ Branches:
 0   0   0   0   0   0   Covered 
 
 
-202            if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
+203            if (!md_busy && !trap_flush && (pc_src == `PC_NEXT_IN))
                -1-  
-203                (rd_ie != {REG_ADDR_WIDTH{1'b0}})) begin
-204                fw_1 = 1'b1;
-                   ==>
-205            end
+204            begin
+205            	if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
+               	-2-  
+206                	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
+207        	begin
+208                	fw_1 = 1'b1;
+                   	==>
+209            	end
+               	MISSING_ELSE
+               	==>
+210        
+211            	if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
+               	-3-  
+212                	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
+213        	begin
+214                	fw_2 = 1'b1;
+                   	==>
+215            	end
+               	MISSING_ELSE
+               	==>
+216            end
                MISSING_ELSE
                ==>
 
 Branches:
 
--1- Status  
-1   Covered 
-0   Covered 
-
-
-207            if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
-               -1-  
-208                (rd_ie != {REG_ADDR_WIDTH{1'b0}})) begin
-209                fw_2 = 1'b1;
-                   ==>
-210            end
-               MISSING_ELSE
-               ==>
-
-Branches:
-
--1- Status  
-1   Covered 
-0   Covered 
+-1- -2- -3- Status  
+1   1   -   Covered 
+1   0   -   Covered 
+1   -   1   Covered 
+1   -   0   Covered 
+0   -   -   Covered 
 
 
 -------------------------------------------------------------------------------
@@ -4337,7 +4385,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 100.00 100.00 100.00 --     100.00 100.00 
+ 99.84 100.00  99.21 100.00 --     100.00 100.00 
 
 
 Module : 
@@ -4355,7 +4403,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
-100.00 --     100.00 100.00 --     --     100.00 u_hazard_assert 
+ 99.56 --      98.67 100.00 --     --     100.00 u_hazard_assert 
 
 
 
@@ -4515,7 +4563,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 100.00 100.00 100.00 --     100.00 100.00 
+ 99.84 100.00  99.21 100.00 --     100.00 100.00 
 
 
 Module : 
@@ -4533,7 +4581,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
-100.00 100.00 100.00 100.00 --     100.00 100.00 dut        
+ 99.84 100.00  99.21 100.00 --     100.00 100.00 dut        
 100.00 --     --     100.00 --     --     --     hazard_vif 
 
 

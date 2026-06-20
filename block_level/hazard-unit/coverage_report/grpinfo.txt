@@ -926,7 +926,7 @@ Summary for Group   $unit::hazard_coverage::cg_forwarding
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
 Variables 6        0         6       100.00  
-Crosses   8        0         8       100.00  
+Crosses   5        0         5       100.00  
 
 
 Variables for Group  $unit::hazard_coverage::cg_forwarding
@@ -942,7 +942,7 @@ Crosses for Group  $unit::hazard_coverage::cg_forwarding
 
 
 CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_fw_flush 8        0         8       100.00  100  1      1        0                     
+cx_fw_flush 5        0         5       100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -960,8 +960,8 @@ User Defined Bins for cp_fw1
 Bins
 
 NAME   COUNT AT LEAST 
-fwd    762   1        
-no_fwd 16946 1        
+fwd    672   1        
+no_fwd 17036 1        
 
 
 -------------------------------------------------------------------------------
@@ -979,8 +979,8 @@ User Defined Bins for cp_fw2
 Bins
 
 NAME   COUNT AT LEAST 
-fwd    140   1        
-no_fwd 17568 1        
+fwd    84    1        
+no_fwd 17624 1        
 
 
 -------------------------------------------------------------------------------
@@ -1009,7 +1009,9 @@ Summary for Cross cx_fw_flush
 
 Samples crossed: cp_fw1 cp_fw2 cp_flush
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 8        0         8       100.00          
+TOTAL                              5        0         5       100.00          
+Automatically Generated Cross Bins 5        0         5       100.00          
+User Defined Cross Bins            0        0         0                       
 
 
 Automatically Generated Cross Bins for cx_fw_flush
@@ -1018,13 +1020,21 @@ Automatically Generated Cross Bins for cx_fw_flush
 Bins
 
 cp_fw1 cp_fw2 cp_flush COUNT AT LEAST 
-fwd    fwd    flush    2     1        
 fwd    fwd    no_flush 16    1        
-fwd    no_fwd flush    88    1        
 fwd    no_fwd no_flush 656   1        
-no_fwd fwd    flush    54    1        
 no_fwd fwd    no_flush 68    1        
-no_fwd no_fwd flush    13301 1        
+no_fwd no_fwd flush    13445 1        
 no_fwd no_fwd no_flush 3523  1        
+
+
+User Defined Cross Bins for cx_fw_flush
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+impossible1 0     Excluded 
+impossible2 0     Excluded 
+impossible3 0     Excluded 
 
 

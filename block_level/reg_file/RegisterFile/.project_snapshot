@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog RegisterFile.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/block_level/reg_file/RegisterFile.prj #LineNumber:1
+read_file -type sgdc RegisterFile.sgdc
+
+##Common Options Section
+
+set_option top RegisterFile
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

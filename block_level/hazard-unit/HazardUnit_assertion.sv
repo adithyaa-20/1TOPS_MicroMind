@@ -116,14 +116,17 @@ module hazard_assertions (
                      pc_freeze, if_id_stall);
 
     // ────────────────────────────────────────────────────────────────
-    // A06 : md_busy (no flush) → id_ie_stall must NOT assert
+    // A06 : md_busy (no flush) → id_ie_stall MUST assert
+    // (new architecture: freeze ID/IE during MulDiv)
     // ────────────────────────────────────────────────────────────────
-    property p_a06_mdbusy_no_id_ie_stall;
-        @(posedge clk) (md_busy && no_flush) |-> !id_ie_stall;
+    property p_a06_mdbusy_id_ie_stall;
+    	@(posedge clk)
+    		(md_busy && no_flush) |-> id_ie_stall;
     endproperty
-    A06_MDBUSY_NO_ID_IE_STALL:
-        assert property (p_a06_mdbusy_no_id_ie_stall)
-        else $error("A06 FAIL: md_busy but id_ie_stall=1");
+
+    A06_MDBUSY_ID_IE_STALL:
+    	assert property (p_a06_mdbusy_id_ie_stall)
+    	else $error("A06 FAIL: md_busy but id_ie_stall=0");
 
     // ────────────────────────────────────────────────────────────────
     // A07 : load-use (no flush, no md_busy) → pc_freeze && if_id_stall && id_ie_flush
@@ -193,11 +196,25 @@ module hazard_assertions (
     // ────────────────────────────────────────────────────────────────
     // A13 : No condition active → all 8 outputs must be 0
     // ────────────────────────────────────────────────────────────────
-    wire no_condition = !flush_cond && !md_busy && !load_use &&
-                        !stall_i && !stall_d && !buffer_empty;
-    wire fwd_possible = (((inst_19_15 == rd_ie) && use_rs1) ||
-                         ((inst_24_20 == rd_ie) && use_rs2)) &&
-                        reg_wr && !mem_r && (rd_ie != 5'b00000);
+    wire no_condition =
+                    !flush_cond &&
+                    !md_busy &&
+                    !load_use &&
+                    !stall_i &&
+                    !stall_d &&
+                    !buffer_empty;
+
+    // Forwarding now gated in RTL:
+    // !md_busy && !trap_flush && pc_src==PC_NEXT_IN
+    wire fwd_possible =
+                    !md_busy &&
+                    !trap_flush &&
+                    (pc_src == `PC_NEXT_IN) &&
+                    ((((inst_19_15 == rd_ie) && use_rs1) ||
+                      ((inst_24_20 == rd_ie) && use_rs2)) &&
+                     reg_wr &&
+                     !mem_r &&
+                     (rd_ie != 5'b00000));
 
     property p_a13_default_all_zero;
         @(posedge clk)
@@ -250,6 +267,9 @@ module hazard_assertions (
     C11_X0_SEEN:       cover property (@(posedge clk) rd_ie == 5'b00000);
     C12_LOAD_NO_FWD:   cover property (@(posedge clk) mem_r && reg_wr);
     C13_IDLE_SEEN:     cover property (@(posedge clk) no_condition && !fwd_possible);
+    // A06 failure scenario:
+    // md_busy active but ID/IE stall missing
+    C14_A06_VIOLATION: cover property (@(posedge clk) md_busy && no_flush && id_ie_stall);
 
 endmodule : hazard_assertions
 

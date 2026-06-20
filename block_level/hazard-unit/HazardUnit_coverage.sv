@@ -211,7 +211,23 @@ class hazard_coverage extends uvm_subscriber #(hazard_seq_item);
             bins no_flush = {1'b0};
             bins flush    = {1'b1};
         }
-        cx_fw_flush: cross cp_fw1, cp_fw2, cp_flush;
+        cx_fw_flush: cross cp_fw1, cp_fw2, cp_flush{
+
+    		ignore_bins impossible1 =
+        		binsof(cp_fw1.fwd) &&
+        		binsof(cp_fw2.no_fwd) &&
+        		binsof(cp_flush.flush);
+
+    		ignore_bins impossible2 =
+        		binsof(cp_fw1.no_fwd) &&
+        		binsof(cp_fw2.fwd) &&
+        		binsof(cp_flush.flush);
+
+    		ignore_bins impossible3 =
+        		binsof(cp_fw1.fwd) &&
+        		binsof(cp_fw2.fwd) &&
+        		binsof(cp_flush.flush);
+	}
     endgroup
 
     // ─────────────────────────────────────────────────────────

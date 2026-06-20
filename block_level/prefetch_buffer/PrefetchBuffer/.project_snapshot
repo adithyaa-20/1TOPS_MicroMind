@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog PrefetchBuffer.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer.prj #LineNumber:1
+read_file -type sgdc PrefetchBuffer.sgdc
+
+##Common Options Section
+
+set_option top PrefetchBuffer
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

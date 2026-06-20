@@ -1,5 +1,5 @@
 ##spyglass_version: SpyGlass_vU-2023.03-SP2
-##date: Sat Jun 13 11:47:57 2026
+##date: Fri Jun 19 19:29:15 2026
 ##user: tops
 ##cwd: /home/tops/1TOPS_MicroMind/block_level/mul_div_unit
 ##lang: verilog+vhdl
@@ -1578,25 +1578,50 @@ ElabSummary@@ElabSummary@@Info@@./MulDivUnit/MulDivUnit/lint/lint_rtl/spyglass_r
 ##sde_property: msg_label DEFAULT
 ##sde_property: msg_id DEFAULT
 ##files_verilog: MulDivUnit.v
-##sde_property: file MulDivUnit.sgdc -id 1 -inactiveList slc 1 1 0 slc 1 1 0 slc 4 5 0 slc 4 5 0 slc 8 10 0 slc 8 10 0
-##sde_property: file /home/tops/1TOPS_MicroMind/block_level/mul_div_unit/MulDivUnit.v -id 2 -include header.vh -inactiveList slc 12 12 1 slc 21 21 1 slc 32 32 1 slc 49 49 1 slc 72 74 1 slc 77 77 1 slc 83 83 1 slc 89 89 1 slc 91 91 1 slc 93 93 1 slc 95 95 1 slc 105 107 1 slc 112 112 1 slc 118 121 1 slc 128 128 1 slc 134 134 1 slc 140 140 1 slc 143 143 1 slc 154 156 1 slc 160 160 1 slc 163 163 1 slc 168 170 1 slc 178 178 1 slc 183 183 1 slc 189 189 1 slc 195 195 1 slc 204 204 1 slc 217 217 1 slc 220 220 1 slc 223 223 1 slc 228 228 1 slc 234 234 1 slc 246 246 1 slc 251 251 1 slc 260 260 1 slc 266 266 1 slc 275 275 1
+##sde_property: file MulDivUnit.v -id 1 -include header.vh -inactiveList slc 13 15 1 slc 28 30 1 slc 47 49 1 slc 53 55 1 slc 69 71 1 slc 76 78 1 slc 88 90 1 slc 122 124 1 slc 129 129 1 slc 140 140 1 slc 150 150 1 slc 174 176 1 slc 181 181 1 slc 198 198 1 slc 215 215 1 slc 220 220 1 slc 230 230 1 slc 240 240 1 slc 260 262 1 slc 267 269 1 slc 323 325 1
+##sde_property: file MulDivUnit.sgdc -id 2 -inactiveList slc 1 1 0 slc 4 5 0 slc 8 10 0
 ##sde_property: file header.vh -id 4 -inactiveList slc 4 6 1 slc 21 23 1 slc 29 31 1 slc 42 44 1 slc 54 56 1 slc 66 68 1 slc 71 71 1 slc 83 83 1 slc 94 94 1 slc 101 101 1 slc 106 106 1 slc 114 114 1 slc 117 117 1 slc 127 129 1 slc 137 139 1 slc 145 147 1 slc 159 161 1
-#span MulDivUnit MulDivUnit.v 3 289 header.vh 4 161
+#span MulDivUnit MulDivUnit.v 3 404 header.vh 4 161
 #rtl_idmap MulDivUnit 1 -lang 1
 #greybox MulDivUnit 15
 ##files_sgdc: MulDivUnit.sgdc
 DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@MulDivUnit.v@@3@@1@@2@@Module MulDivUnit is a top level design unit
 ##sde_property: violation -duId 1 
 #rtl_top_modules MulDivUnit
-SGDC_reset01@@nodeCheck@@Fatal@@MulDivUnit.sgdc@@11@@1@@10@@'rst_n'[TopPort + Net + HierTerminal] not found on/within module 'MulDivUnit'
+##file_label: SPG_CHECKSUM_RPT_FILE -file ./MulDivUnit/MulDivUnit/lint/lint_rtl/spyglass_reports/SpyGlass/checksum.rpt -policy SpyGlass -external
+ReportPortInfo-ML@@@@Data@@./MulDivUnit/MulDivUnit/lint/lint_rtl/spyglass_reports/morelint/ReportPortInfo@@1@@1@@2@@Port Information for top design unit has been generated. For details see report ReportPortInfo.rpt
+##sde_property: violation -elabDuId 1 
+#child MulDivUnit MulDivUnit MulDivUnit -elabDuId 1
+#top_modules MulDivUnit
+#bbox_modules
+#precompiled_dulist
+RegInputOutput-ML@@@@Data@@MulDivUnit.v@@148@@1@@10@@Port 'rd_2[31:0]' is not registered [Hierarchy: 'MulDivUnit']@@0
+##continue: S.3
+##sde_property: container S.3 -rtlpath 1 
+##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 rd_2 -mergeRange1 31:0 -completeRange1 31:0  
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@MulDivUnit.v@@193@@1@@10@@Port 'rd_1[31:0]' is not registered [Hierarchy: 'MulDivUnit']@@0
+##continue: S.2
+##sde_property: container S.2 -rtlpath 1 
+##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 rd_1 -mergeRange1 31:0 -completeRange1 31:0  
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@MulDivUnit.v@@285@@1@@10@@Port 'alu_ctrl[5:0]' is not registered [Hierarchy: 'MulDivUnit']@@0
+##continue: S.1
+##sde_property: container S.1 -rtlpath 1 
+##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 alu_ctrl -mergeRange1 5:0 -completeRange1 5:0  
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
 ##warning_total_suppressed_count:         0
 ##error_total_suppressed_count:         0
 ##warning_total_reported_count:         2
-##error_total_reported_count:         1
+##error_total_reported_count:         0
 ##total_warning_waived_viol_count:         0
 ##total_error_waived_viol_count:         0
-##totalGeneratedCount:         3
+##totalGeneratedCount:         2
 ##totalWaivedViolationCount:         0
-##totalReportCount:         3
+##totalReportCount:         2
+##totalDataSeverityCount:         4
 ##totalSuppressedCount:         0
-##Active_Rules  BlockHeader BufClock CheckDelayTimescale-ML CombLoop FlopClockConstant FlopEConst FlopSRConst InferLatch LatchFeedback NoAssignX-ML NoXInCase-ML ParamWidthMismatch-ML STARC05-1.2.1.2 STARC05-1.3.1.3 STARC05-1.4.3.4 STARC05-2.1.3.1 STARC05-2.1.4.5 STARC05-2.1.5.3 STARC05-2.1.6.5 STARC05-2.10.1.4a STARC05-2.10.1.4b STARC05-2.10.2.3 STARC05-2.10.3.2a STARC05-2.11.3.1 STARC05-2.2.3.3 STARC05-2.3.1.2c STARC05-2.3.1.5b STARC05-2.3.1.6 STARC05-2.3.3.1 STARC05-2.3.4.1v STARC05-2.4.1.5 STARC05-2.5.1.2 STARC05-2.5.1.7 STARC05-2.5.1.9 UndrivenInTerm-ML W110 W110a W116 W122 W123 W156 W19 W215 W216 W218 W224 W240 W263 W287a W287b W289 W292 W293 W317 W336 W337 W339a W352 W362 W392 W398 W414 W415 W415a W416 W421 W422 W424 W426 W442a W442b W442c W442f W450L W467 W480 W481a W481b W486 W496a W496b W499 W502 W505 W528 W66 W71 badimplicitSM1 badimplicitSM2 badimplicitSM4 bothedges checkPinConnectedToSupply mixedsenselist sim_race02
+##Active_Rules  BlockHeader BufClock CheckDelayTimescale-ML CombLoop FlopClockConstant FlopEConst LatchFeedback NoAssignX-ML NoXInCase-ML ParamWidthMismatch-ML STARC05-1.2.1.2 STARC05-1.3.1.3 STARC05-2.1.3.1 STARC05-2.1.4.5 STARC05-2.1.5.3 STARC05-2.1.6.5 STARC05-2.10.1.4a STARC05-2.10.1.4b STARC05-2.10.2.3 STARC05-2.10.3.2a STARC05-2.11.3.1 STARC05-2.2.3.3 STARC05-2.3.1.2c STARC05-2.3.1.5b STARC05-2.3.1.6 STARC05-2.3.3.1 STARC05-2.3.4.1v STARC05-2.4.1.5 STARC05-2.5.1.2 STARC05-2.5.1.7 STARC05-2.5.1.9 UndrivenInTerm-ML W110 W110a W116 W122 W123 W156 W19 W215 W216 W218 W224 W240 W263 W287a W287b W289 W292 W293 W317 W336 W337 W339a W352 W362 W392 W398 W414 W415 W415a W416 W421 W422 W424 W426 W442a W442b W442c W442f W450L W467 W480 W481a W481b W486 W496a W496b W499 W502 W505 W528 W66 W71 badimplicitSM1 badimplicitSM2 badimplicitSM4 bothedges mixedsenselist sim_race02

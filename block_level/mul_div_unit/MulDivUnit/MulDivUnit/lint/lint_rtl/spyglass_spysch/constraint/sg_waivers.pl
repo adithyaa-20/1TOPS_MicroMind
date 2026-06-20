@@ -7,7 +7,7 @@
 
 use SpyGlass;
 
-spyClearWaiverHashInPerl(1);
+spyClearWaiverHashInPerl(0);
 
 spyComputeWaivedViolCount("totalWaivedViolationCount"=>'0',
                           "totalGeneratedCount"=>'0',

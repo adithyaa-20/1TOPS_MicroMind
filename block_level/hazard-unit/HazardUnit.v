@@ -166,6 +166,7 @@ always @(*) begin
     // Mult/Div busy
     else if (md_busy) begin
         if_id_stall = 1'b1;
+	id_ie_stall = 1'b1;
         pc_freeze   = 1'b1;
     end
 
@@ -199,14 +200,19 @@ always @(*) begin
     end
 
     // Forwarding logic
-    if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
-        (rd_ie != {REG_ADDR_WIDTH{1'b0}})) begin
-        fw_1 = 1'b1;
-    end
+    if (!md_busy && !trap_flush && (pc_src == `PC_NEXT_IN))
+    begin
+    	if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
+        	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
+	begin
+        	fw_1 = 1'b1;
+    	end
 
-    if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
-        (rd_ie != {REG_ADDR_WIDTH{1'b0}})) begin
-        fw_2 = 1'b1;
+    	if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
+        	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
+	begin
+        	fw_2 = 1'b1;
+    	end
     end
 
 end

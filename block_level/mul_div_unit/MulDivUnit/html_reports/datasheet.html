@@ -86,7 +86,7 @@
 	<title>SpyGlass DataSheet: MulDivUnit</title>
 	<script language="javascript1.1">
 	/*var toggleLinks = ["io","clocktrees", "resettrees", "power","powerclocks","power_rrdb", "constraints", "testability", "gatecount", "newarea", "blackboxes", "congestion", "timing"]; */
-	var toggleLinks = ['testability','gatecount','newarea','blackboxes','timing','congestion'];
+	var toggleLinks = ['io','testability','gatecount','newarea','blackboxes','timing','congestion'];
 	
 	function initializePage(){
 			
@@ -293,7 +293,7 @@
           </tr>
 <tr>
 <td colspan="2" align="center"><br>              <span class="heading"><span style="font-size:16px; font-weight: bold;">Design Name: MulDivUnit</span><br>
-Created: Sat Jun 13 11:48:00 IST 2026 by tops <br>
+Created: Fri Jun 19 19:29:19 IST 2026 by tops <br>
 </span>			<div align="left">&nbsp;&nbsp; <input name="button" type="button"  class="clickButton" id="alltop" onClick="expandAll();" value="Expand All >>"> <br> </div> 
 <div align="left" class="heading"><b><br>
 		    &nbsp;&nbsp;&nbsp;Design Name:</b> MulDivUnit &nbsp;&nbsp;|&nbsp;&nbsp;<a href="javascript:void(0);"  onClick="printPage();" class="link1">Print this Page</a></div>
@@ -302,30 +302,113 @@ Created: Sat Jun 13 11:48:00 IST 2026 by tops <br>
 <tr> <td colspan="2">&nbsp;</td>
 </tr> 
 <tr> <td colspan="2" id="td_io" valign="top">
-<strong class="heading">IO Definitions (not available)</strong>&nbsp;&nbsp;
+<strong class="heading">IO Definitions (7 ports)</strong>&nbsp;&nbsp;
 			<a href="javascript:void(0);"  onClick="toggleSingleDivThreeStep('td_io', 'tbl_io', 'header_io', 'link_io');" id="link_io" class="link1">Toggle</a> 
 <div id="header_io" style="width:880px">
 				 <table class="tbl1"  width="880px" style="table-layout=fixed;">
 					<col width="132px"><col width="56px"><col width="56px"><col width="56px"><col width="112px"> <col width="44px"><col width="64px"><col width="120px"><col width="80px"><col width="120px"> 
 <tr> 
- <th width=132px><div style="width:132px"><a title="Pin name">Pin<SUP>(a)</SUP></a></div></th>
-<th width=56px><div style="width:56px"><a title="Pin Direction">Dir<SUP>(a)</SUP></a></div></th>
-<th width=56px><div style="width:56px"><a title="Pin width Msb:Lsb">Range<SUP>(a)</SUP></a></div></th>
+ <th width=132px><div style="width:132px"><a title="Pin name">Pin</a></div></th>
+<th width=56px><div style="width:56px"><a title="Pin Direction">Dir</a></div></th>
+<th width=56px><div style="width:56px"><a title="Pin width Msb:Lsb">Range</a></div></th>
 <th width=56px><div style="width:56px"><a title="Clock Type">Type<SUP>(b)</SUP></a></div></th>
 <th width=112px><div style="width:112px"><a title="Reference Clock">Ref Clock<SUP>(b)</SUP></a></div></th>
-<th width=44px><div style="width:44px"><a title="Registered at boundary"> Reg<SUP>(a)</SUP></a></div></th>
+<th width=44px><div style="width:44px"><a title="Registered at boundary"> Reg</a></div></th>
 <th width=64px><div style="width:64px"><a title="Signal internal synchronization info">Synch<SUP>(b)</SUP></a></div></th>
 <th width=120px><div style="width:120px"><a title="Input/Output signal delay Min-Rise:Min-Fall:Max-Rise:Max-Fall or clock period">IO Delay<SUP>(c)</SUP></a></div></th>
 <th width=80px><div style="width:80px"><a title="SDC Mode">Mode<SUP>(c)</SUP></a></div></th> 
-<th width=120px><a title="Port description if available from in-line comments">Description<SUP>(a)</SUP></a></th>
+<th width=120px><a title="Port description if available from in-line comments">Description</a></th>
 </tr> </table> </div>
 <div id="tbl_io" style="width:900px">
 	 <table class="tbl1"  width="880px" style="table-layout=fixed;">
 		<col width="132px"><col width="56px"><col width="56px"><col width="56px"><col width="112px"><col width="44px"><col width="64px"><col width="120px"><col width="80px"><col width="120px">
+<tr bgcolor="#FFFFFF">
+			<td width=132px title=alu_ctrl ><div style="width:132px">alu_ctrl</div></td>
+			<td width=56px><div style="width:56px"> INPUT</div></td>
+			<td width=56px><div style="width:56px"> [5:0]</div></td>
+			<td width=56px><div style="width:56px"> -</div></td>
+			<td width=112px title=-><div style="width:112px"> -</div></td>
+			<td width=44px><div style="width:44px"> No</div></td>
+			<td width=64px><div style="width:64px"> -</div></td>
+			<td width=120px ><div style="width:120px"><a title=> &nbsp;</a></div></td>
+			<td width=80px><div style="width:80px"> </div></td>
+			<td width=120px title=->-</td>
+</tr>
+<tr bgcolor="#FFFFFF">
+			<td width=132px title=clk ><div style="width:132px">clk</div></td>
+			<td width=56px><div style="width:56px"> INPUT</div></td>
+			<td width=56px><div style="width:56px"> &nbsp;</div></td>
+			<td width=56px><div style="width:56px"> -</div></td>
+			<td width=112px title=-><div style="width:112px"> -</div></td>
+			<td width=44px><div style="width:44px"> Yes</div></td>
+			<td width=64px><div style="width:64px"> -</div></td>
+			<td width=120px ><div style="width:120px"><a title=> &nbsp;</a></div></td>
+			<td width=80px><div style="width:80px"> </div></td>
+			<td width=120px title=->-</td>
+</tr>
+<tr bgcolor="#FFFFFF">
+			<td width=132px title=md_busy ><div style="width:132px">md_busy</div></td>
+			<td width=56px><div style="width:56px"> OUTPUT</div></td>
+			<td width=56px><div style="width:56px"> &nbsp;</div></td>
+			<td width=56px><div style="width:56px"> -</div></td>
+			<td width=112px title=-><div style="width:112px"> -</div></td>
+			<td width=44px><div style="width:44px"> Yes</div></td>
+			<td width=64px><div style="width:64px"> -</div></td>
+			<td width=120px ><div style="width:120px"><a title=> &nbsp;</a></div></td>
+			<td width=80px><div style="width:80px"> </div></td>
+			<td width=120px title=->-</td>
+</tr>
+<tr bgcolor="#FFFFFF">
+			<td width=132px title=md_result ><div style="width:132px">md_result</div></td>
+			<td width=56px><div style="width:56px"> OUTPUT</div></td>
+			<td width=56px><div style="width:56px"> [31:0]</div></td>
+			<td width=56px><div style="width:56px"> -</div></td>
+			<td width=112px title=-><div style="width:112px"> -</div></td>
+			<td width=44px><div style="width:44px"> Yes</div></td>
+			<td width=64px><div style="width:64px"> -</div></td>
+			<td width=120px ><div style="width:120px"><a title=> &nbsp;</a></div></td>
+			<td width=80px><div style="width:80px"> </div></td>
+			<td width=120px title=->-</td>
+</tr>
+<tr bgcolor="#FFFFFF">
+			<td width=132px title=rd_1 ><div style="width:132px">rd_1</div></td>
+			<td width=56px><div style="width:56px"> INPUT</div></td>
+			<td width=56px><div style="width:56px"> [31:0]</div></td>
+			<td width=56px><div style="width:56px"> -</div></td>
+			<td width=112px title=-><div style="width:112px"> -</div></td>
+			<td width=44px><div style="width:44px"> No</div></td>
+			<td width=64px><div style="width:64px"> -</div></td>
+			<td width=120px ><div style="width:120px"><a title=> &nbsp;</a></div></td>
+			<td width=80px><div style="width:80px"> </div></td>
+			<td width=120px title=->-</td>
+</tr>
+<tr bgcolor="#FFFFFF">
+			<td width=132px title=rd_2 ><div style="width:132px">rd_2</div></td>
+			<td width=56px><div style="width:56px"> INPUT</div></td>
+			<td width=56px><div style="width:56px"> [31:0]</div></td>
+			<td width=56px><div style="width:56px"> -</div></td>
+			<td width=112px title=-><div style="width:112px"> -</div></td>
+			<td width=44px><div style="width:44px"> No</div></td>
+			<td width=64px><div style="width:64px"> -</div></td>
+			<td width=120px ><div style="width:120px"><a title=> &nbsp;</a></div></td>
+			<td width=80px><div style="width:80px"> </div></td>
+			<td width=120px title=->-</td>
+</tr>
+<tr bgcolor="#FFFFFF">
+			<td width=132px title=rst_n ><div style="width:132px">rst_n</div></td>
+			<td width=56px><div style="width:56px"> INPUT</div></td>
+			<td width=56px><div style="width:56px"> &nbsp;</div></td>
+			<td width=56px><div style="width:56px"> -</div></td>
+			<td width=112px title=-><div style="width:112px"> -</div></td>
+			<td width=44px><div style="width:44px"> Yes</div></td>
+			<td width=64px><div style="width:64px"> -</div></td>
+			<td width=120px ><div style="width:120px"><a title=> &nbsp;</a></div></td>
+			<td width=80px><div style="width:80px"> </div></td>
+			<td width=120px title=->-</td>
+</tr>
 </table>
 </div>
 <table class="tbl1" width="880px" style="table-layout=fixed;">
-<tr><td colspan="2">(a) Basic Input/Output data not available. Please refer to documentation for help<SUP>(4)</SUP></td></tr>
 <tr><td colspan="2">(b) Port clock info not available. Please refer to documentation for help<SUP>(4)</SUP></td></tr>
 <tr><td colspan="2">(c) Input/Output delay information unavailable. Please refer to documentation for help<SUP>(4)</SUP></td></tr>
 </table>
@@ -558,7 +641,7 @@ Created: Sat Jun 13 11:48:00 IST 2026 by tops <br>
 					<col width="50%">
 					<col width="50%">
 					  <tr>
-<th>Black Box Name<SUP>(l)</SUP></th>
+<th>Black Box Name</th>
 <th>Number of Ports</th>
 					  </tr>
 				</table>
@@ -569,7 +652,6 @@ Created: Sat Jun 13 11:48:00 IST 2026 by tops <br>
 					<col width="50%">
 </table><div>
 <table class="tbl1" width="430">
-<tr><td>(l) Black Box data not available. Please refer to documentation for help<SUP>(4)</SUP></td></tr>
 </table>
 </td></tr>
 </td></tr>

@@ -1,0 +1,20 @@
+ERROR [SPG#2002]: found error in project file `RegisterFile.prj' at line 10
+                  (null value passed in current_goal)
+                  
+                  Detailed Error Trace
+                  --------------------
+                    null value passed in current_goal
+                        while executing
+                    "current_goal"
+                        (procedure "::SpyGlass::PEPR::postGoalRun" line 4)
+                        invoked from within
+                    "::SpyGlass::PEPR::postGoalRun {::sghide::__sgcmd_run_goal {}} 0 {} leave"
+                        (leave trace on "::sghide::__sgcmd_run_goal [array get named_args]")
+                        ("eval" body line 1)
+                        invoked from within
+                    "run_goal"
+                        (file "RegisterFile.prj" line 10)
+                        invoked from within
+                    "open_project RegisterFile.prj"
+                  
+                  

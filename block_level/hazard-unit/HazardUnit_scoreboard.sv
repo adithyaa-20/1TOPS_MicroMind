@@ -144,7 +144,8 @@ class hazard_scoreboard extends uvm_scoreboard;
         // Level 2: Mult/Div busy
         else if (tx.md_busy) begin
             tx.exp_if_id_stall  = 1'b1;
-            tx.exp_pc_freeze    = 1'b1;
+            tx.exp_id_ie_stall  = 1'b1;
+	    tx.exp_pc_freeze    = 1'b1;
         end
 
         // Level 3: Load-use hazard
@@ -178,19 +179,24 @@ class hazard_scoreboard extends uvm_scoreboard;
 
         // ── Independent forwarding logic ─────────────────────
 
-        // RS1 forwarding (not part of else-if chain)
-        if ((tx.inst_19_15 == tx.rd_ie) && tx.use_rs1 && tx.reg_wr &&
-            !tx.mem_r && (tx.rd_ie != 5'b00000)) begin
-            tx.exp_fw_1 = 1'b1;
-        end
+     	// Forwarding only during normal execution
+	if (!tx.md_busy && !tx.trap_flush && (tx.pc_src == `PC_NEXT_IN))
+	begin
 
-        // RS2 forwarding (not part of else-if chain)
-        if ((tx.inst_24_20 == tx.rd_ie) && tx.use_rs2 && tx.reg_wr &&
-            !tx.mem_r && (tx.rd_ie != 5'b00000)) begin
-            tx.exp_fw_2 = 1'b1;
-        end
+    		// RS1 forwarding
+    		if ((tx.inst_19_15 == tx.rd_ie) && tx.use_rs1 && tx.reg_wr && !tx.mem_r && (tx.rd_ie != 5'b00000))
+    		begin
+        		tx.exp_fw_1 = 1'b1;
+    		end
 
-    endfunction
+    		// RS2 forwarding
+    		if ((tx.inst_24_20 == tx.rd_ie) && tx.use_rs2 && tx.reg_wr && !tx.mem_r && (tx.rd_ie != 5'b00000))
+    		begin
+        		tx.exp_fw_2 = 1'b1;
+    		end
+	end
+
+   	endfunction
 
     // ─────────────────────────────────────────────────────────
     // CHECK_ASSERTIONS — verify A01..A15 flags
@@ -206,8 +212,8 @@ class hazard_scoreboard extends uvm_scoreboard;
             report_assert_fail("A04", "flush with pc_freeze or if_id_stall asserted", tx);
         if (!tx.a05_mdbusy_stall)
             report_assert_fail("A05", "md_busy but pc_freeze or if_id_stall=0", tx);
-        if (!tx.a06_mdbusy_no_id_ie_stall)
-            report_assert_fail("A06", "md_busy with id_ie_stall=1", tx);
+        if (!tx.a06_mdbusy_id_ie_stall)
+            report_assert_fail("A06", "md_busy but id_ie_stall=0", tx);
         if (!tx.a07_loaduse_all_three)
             report_assert_fail("A07", "load-use but not all three signals assert", tx);
         if (!tx.a08_stalld_id_ie_stall)
