@@ -1,0 +1,165 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 15 10:38 2026
+================================================
+  Level 2 — APB Register Transaction Test
+================================================
+------------------------------------------------
+  UART tests
+------------------------------------------------
+T=145000 paddr=00000000 psel=0 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=0
+T=156000 paddr=3000000c psel=1 pen=0 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=165000 paddr=3000000c psel=1 pen=0 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=166000 paddr=3000000c psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=175000 paddr=3000000c psel=1 pen=1 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=176000 paddr=3000000c psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=206000 paddr=3000000c psel=1 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=215000 paddr=3000000c psel=1 pen=0 pwr=0 prdy=1 prdata=00000003 sel_t=0
+T=216000 paddr=3000000c psel=1 pen=1 pwr=0 prdy=1 prdata=00000003 sel_t=0
+T=225000 paddr=3000000c psel=1 pen=1 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=235000 paddr=3000000c psel=1 pen=1 pwr=0 prdy=1 prdata=00000003 sel_t=0
+PASS [UART LCR  ] addr=0x3000000c wrote=0x00000003 read=0x00000003
+T=236000 paddr=3000000c psel=0 pen=0 pwr=0 prdy=1 prdata=00000003 sel_t=0
+"/home/tops/1TOPS_MicroMind/obi/src/apb_to_obi.sv", 143: tb_level2.dut.uart_i.i_apb_uart_wrap.i_apb_to_obi.penable: started at 245000ps failed at 245000ps
+	Offending 'apb_req_i.penable'
+Error: "/home/tops/1TOPS_MicroMind/obi/src/apb_to_obi.sv", 143: tb_level2.dut.uart_i.i_apb_uart_wrap.i_apb_to_obi.penable: at time 245000 ps
+[ASSERT FAILED] [tb_level2.dut.uart_i.i_apb_uart_wrap.i_apb_to_obi.penable] penable: APB PENABLE must be asserted during OBI RESP phase! (/home/tops/1TOPS_MicroMind/obi/src/apb_to_obi.sv:143)
+T=245000 paddr=3000000c psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=246000 paddr=30000004 psel=1 pen=0 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=255000 paddr=30000004 psel=1 pen=0 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=256000 paddr=30000004 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=265000 paddr=30000004 psel=1 pen=1 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=266000 paddr=30000004 psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=296000 paddr=30000004 psel=1 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=305000 paddr=30000004 psel=1 pen=0 pwr=0 prdy=1 prdata=00000001 sel_t=0
+T=306000 paddr=30000004 psel=1 pen=1 pwr=0 prdy=1 prdata=00000001 sel_t=0
+T=315000 paddr=30000004 psel=1 pen=1 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=325000 paddr=30000004 psel=1 pen=1 pwr=0 prdy=1 prdata=00000001 sel_t=0
+PASS [UART IER  ] addr=0x30000004 wrote=0x00000001 read=0x00000001
+------------------------------------------------
+  GPIO tests
+------------------------------------------------
+T=326000 paddr=30000004 psel=0 pen=0 pwr=0 prdy=1 prdata=00000001 sel_t=0
+"/home/tops/1TOPS_MicroMind/obi/src/apb_to_obi.sv", 143: tb_level2.dut.uart_i.i_apb_uart_wrap.i_apb_to_obi.penable: started at 335000ps failed at 335000ps
+	Offending 'apb_req_i.penable'
+Error: "/home/tops/1TOPS_MicroMind/obi/src/apb_to_obi.sv", 143: tb_level2.dut.uart_i.i_apb_uart_wrap.i_apb_to_obi.penable: at time 335000 ps
+[ASSERT FAILED] [tb_level2.dut.uart_i.i_apb_uart_wrap.i_apb_to_obi.penable] penable: APB PENABLE must be asserted during OBI RESP phase! (/home/tops/1TOPS_MicroMind/obi/src/apb_to_obi.sv:143)
+T=335000 paddr=30000004 psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=336000 paddr=30001080 psel=1 pen=0 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=346000 paddr=30001080 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=355000 paddr=30001080 psel=1 pen=1 pwr=1 prdy=1 prdata=ffffffff sel_t=0
+T=356000 paddr=30001080 psel=0 pen=0 pwr=0 prdy=1 prdata=ffffffff sel_t=0
+T=386000 paddr=30001080 psel=1 pen=0 pwr=0 prdy=1 prdata=ffffffff sel_t=0
+T=396000 paddr=30001080 psel=1 pen=1 pwr=0 prdy=1 prdata=ffffffff sel_t=0
+PASS [GPIO EN   ] addr=0x30001080 wrote=0xffffffff read=0xffffffff
+T=406000 paddr=30001080 psel=0 pen=0 pwr=0 prdy=1 prdata=ffffffff sel_t=0
+T=416000 paddr=30001180 psel=1 pen=0 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=426000 paddr=30001180 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=435000 paddr=30001180 psel=1 pen=1 pwr=1 prdy=1 prdata=a5a5a5a5 sel_t=0
+T=436000 paddr=30001180 psel=0 pen=0 pwr=0 prdy=1 prdata=a5a5a5a5 sel_t=0
+T=466000 paddr=30001180 psel=1 pen=0 pwr=0 prdy=1 prdata=a5a5a5a5 sel_t=0
+T=476000 paddr=30001180 psel=1 pen=1 pwr=0 prdy=1 prdata=a5a5a5a5 sel_t=0
+PASS [GPIO OUT  ] addr=0x30001180 wrote=0xa5a5a5a5 read=0xa5a5a5a5
+T=486000 paddr=30001180 psel=0 pen=0 pwr=0 prdy=1 prdata=a5a5a5a5 sel_t=0
+T=536000 paddr=30001100 psel=1 pen=0 pwr=0 prdy=1 prdata=deadbeef sel_t=0
+T=546000 paddr=30001100 psel=1 pen=1 pwr=0 prdy=1 prdata=deadbeef sel_t=0
+PASS [GPIO IN   ] addr=0x30001100 read=0xdeadbeef exp=0xdeadbeef
+------------------------------------------------
+  Timer tests
+------------------------------------------------
+T=556000 paddr=30001100 psel=0 pen=0 pwr=0 prdy=1 prdata=deadbeef sel_t=0
+T=566000 paddr=30004008 psel=1 pen=0 pwr=1 prdy=1 prdata=00000000 sel_t=1
+T=576000 paddr=30004008 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=1
+T=586000 paddr=30004008 psel=0 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=1
+T=616000 paddr=30004008 psel=1 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=1
+T=626000 paddr=30004008 psel=1 pen=1 pwr=0 prdy=1 prdata=00000064 sel_t=1
+PASS [TIMER CMP ] addr=0x30004008 wrote=0x00000064 read=0x00000064
+T=636000 paddr=30004008 psel=0 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=1
+T=646000 paddr=30004004 psel=1 pen=0 pwr=1 prdy=1 prdata=00000000 sel_t=1
+T=656000 paddr=30004004 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=1
+T=666000 paddr=30004004 psel=0 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=1
+T=696000 paddr=30004004 psel=1 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=1
+T=706000 paddr=30004004 psel=1 pen=1 pwr=0 prdy=1 prdata=00000010 sel_t=1
+PASS [TIMER CTRL] addr=0x30004004 wrote=0x00000010 read=0x00000010
+------------------------------------------------
+  PLIC tests
+------------------------------------------------
+T=716000 paddr=30004004 psel=0 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=1
+T=726000 paddr=3000500c psel=1 pen=0 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=736000 paddr=3000500c psel=1 pen=1 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=775000 paddr=3000500c psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=785000 paddr=3000500c psel=1 pen=1 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=796000 paddr=3000500c psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=815000 paddr=3000500c psel=0 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=0
+T=825000 paddr=3000500c psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=826000 paddr=3000500c psel=1 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=836000 paddr=3000500c psel=1 pen=1 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=875000 paddr=3000500c psel=1 pen=1 pwr=0 prdy=1 prdata=00000003 sel_t=0
+PASS [PLIC PRIO1] addr=0x3000500c wrote=0x00000003 read=0x00000003
+T=876000 paddr=3000500c psel=0 pen=0 pwr=0 prdy=1 prdata=00000003 sel_t=0
+T=885000 paddr=3000500c psel=0 pen=0 pwr=0 prdy=0 prdata=00000003 sel_t=0
+T=886000 paddr=30005088 psel=1 pen=0 pwr=1 prdy=0 prdata=00000003 sel_t=0
+T=896000 paddr=30005088 psel=1 pen=1 pwr=1 prdy=0 prdata=00000003 sel_t=0
+T=935000 paddr=30005088 psel=1 pen=1 pwr=1 prdy=1 prdata=00000003 sel_t=0
+T=945000 paddr=30005088 psel=1 pen=1 pwr=1 prdy=0 prdata=00000003 sel_t=0
+T=956000 paddr=30005088 psel=0 pen=0 pwr=0 prdy=0 prdata=00000003 sel_t=0
+T=975000 paddr=30005088 psel=0 pen=0 pwr=0 prdy=1 prdata=00000003 sel_t=0
+T=985000 paddr=30005088 psel=0 pen=0 pwr=0 prdy=0 prdata=00000003 sel_t=0
+T=986000 paddr=30005088 psel=1 pen=0 pwr=0 prdy=0 prdata=00000003 sel_t=0
+T=996000 paddr=30005088 psel=1 pen=1 pwr=0 prdy=0 prdata=00000003 sel_t=0
+T=1035000 paddr=30005088 psel=1 pen=1 pwr=0 prdy=1 prdata=00000002 sel_t=0
+PASS [PLIC IE0  ] addr=0x30005088 wrote=0x00000002 read=0x00000002
+T=1036000 paddr=30005088 psel=0 pen=0 pwr=0 prdy=1 prdata=00000002 sel_t=0
+T=1045000 paddr=30005088 psel=0 pen=0 pwr=0 prdy=0 prdata=00000002 sel_t=0
+T=1046000 paddr=3000508c psel=1 pen=0 pwr=1 prdy=0 prdata=00000002 sel_t=0
+T=1056000 paddr=3000508c psel=1 pen=1 pwr=1 prdy=0 prdata=00000002 sel_t=0
+T=1095000 paddr=3000508c psel=1 pen=1 pwr=1 prdy=1 prdata=00000002 sel_t=0
+T=1105000 paddr=3000508c psel=1 pen=1 pwr=1 prdy=0 prdata=00000002 sel_t=0
+T=1116000 paddr=3000508c psel=0 pen=0 pwr=0 prdy=0 prdata=00000002 sel_t=0
+T=1135000 paddr=3000508c psel=0 pen=0 pwr=0 prdy=1 prdata=00000002 sel_t=0
+T=1145000 paddr=3000508c psel=0 pen=0 pwr=0 prdy=0 prdata=00000002 sel_t=0
+T=1146000 paddr=3000508c psel=1 pen=0 pwr=0 prdy=0 prdata=00000002 sel_t=0
+T=1156000 paddr=3000508c psel=1 pen=1 pwr=0 prdy=0 prdata=00000002 sel_t=0
+T=1195000 paddr=3000508c psel=1 pen=1 pwr=0 prdy=1 prdata=00000000 sel_t=0
+PASS [PLIC THR0 ] addr=0x3000508c wrote=0x00000000 read=0x00000000
+------------------------------------------------
+  CLINT tests
+------------------------------------------------
+T=1196000 paddr=3000508c psel=0 pen=0 pwr=0 prdy=1 prdata=00000000 sel_t=0
+T=1205000 paddr=3000508c psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+T=1206000 paddr=30014000 psel=1 pen=0 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=1216000 paddr=30014000 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=1225000 paddr=30014000 psel=1 pen=1 pwr=1 prdy=1 prdata=ffffffff sel_t=0
+T=1236000 paddr=30014000 psel=0 pen=0 pwr=0 prdy=0 prdata=ffffffff sel_t=0
+T=1266000 paddr=30014000 psel=1 pen=0 pwr=0 prdy=0 prdata=ffffffff sel_t=0
+T=1276000 paddr=30014000 psel=1 pen=1 pwr=0 prdy=1 prdata=ffffffff sel_t=0
+PASS [CLINT TCMP] addr=0x30014000 wrote=0xffffffff read=0xffffffff
+T=1286000 paddr=30014000 psel=0 pen=0 pwr=0 prdy=0 prdata=ffffffff sel_t=0
+T=1296000 paddr=30010000 psel=1 pen=0 pwr=1 prdy=0 prdata=00000000 sel_t=0
+T=1306000 paddr=30010000 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=1315000 paddr=30010000 psel=1 pen=1 pwr=1 prdy=1 prdata=00000001 sel_t=0
+T=1326000 paddr=30010000 psel=0 pen=0 pwr=0 prdy=0 prdata=00000001 sel_t=0
+T=1356000 paddr=30010000 psel=1 pen=0 pwr=0 prdy=0 prdata=00000001 sel_t=0
+T=1366000 paddr=30010000 psel=1 pen=1 pwr=0 prdy=1 prdata=00000001 sel_t=0
+PASS [CLINT MSIP] addr=0x30010000 wrote=0x00000001 read=0x00000001
+T=1376000 paddr=30010000 psel=0 pen=0 pwr=0 prdy=0 prdata=00000001 sel_t=0
+PASS [CLINT IPI ] clint_ipi_o[0]=1 after msip write
+T=1406000 paddr=30010000 psel=1 pen=0 pwr=1 prdy=0 prdata=00000001 sel_t=0
+T=1416000 paddr=30010000 psel=1 pen=1 pwr=1 prdy=1 prdata=00000001 sel_t=0
+T=1425000 paddr=30010000 psel=1 pen=1 pwr=1 prdy=1 prdata=00000000 sel_t=0
+T=1436000 paddr=30010000 psel=0 pen=0 pwr=0 prdy=0 prdata=00000000 sel_t=0
+PASS [CLINT CLR ] clint_ipi_o[0]=0 after clear
+================================================
+  PASSED : 14
+  FAILED : 0
+================================================
+  >> ALL TESTS PASSED <<
+================================================
+$finish called from file "/home/tops/1TOPS_MicroMind/soc_integration/sim/tb_level2/tb_level2.sv", line 321.
+$finish at simulation time              1455000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 1455000 ps
+CPU Time:      0.130 seconds;       Data structure size:   0.4Mb
+Mon Jun 15 10:38:06 2026

@@ -1,0 +1,46 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 15 11:58 2026
+================================================
+  Level 3 — Interrupt Flow Test
+================================================
+------------------------------------------------
+  Test 1 — CLINT IPI (Software Interrupt)
+------------------------------------------------
+PASS [CLINT IPI ASSERT] irq=1 (expected 1)
+PASS [CLINT IPI DEASSERT] irq=0 (expected 0)
+------------------------------------------------
+  Test 2 — CLINT Timer IRQ
+------------------------------------------------
+PASS [CLINT TIMER IRQ] asserted after mtime >= mtimecmp
+PASS [CLINT TIMER DEASSERT] irq=0 (expected 0)
+------------------------------------------------
+  Test 3 — Timer0 CMP match → PLIC (source 8)
+------------------------------------------------
+FAIL [PLIC IRQ ASSERT] timed out — plic_irq_o never asserted
+FAIL [PLIC CLAIM T0CMP] returned source ID = 0 (expect 8)
+PASS [PLIC IRQ DEASSERT T0CMP] irq=0 (expected 0)
+------------------------------------------------
+  Test 4 — Timer1 Overflow → PLIC (source 9)
+------------------------------------------------
+FAIL [TIMER1 OVF → PLIC] timed out — plic_irq_o never asserted
+FAIL [PLIC CLAIM T1OVF] returned source ID = 0 (expect 9)
+PASS [PLIC IRQ DEASSERT T1OVF] irq=0 (expected 0)
+------------------------------------------------
+  Test 5 — PLIC No-Spurious-IRQ Check
+------------------------------------------------
+PASS [PLIC NO SPURIOUS IRQ] irq=0 (expected 0)
+================================================
+  PASSED : 7
+  FAILED : 4
+================================================
+  >> SOME TESTS FAILED — check above <<
+================================================
+$finish called from file "/home/tops/1TOPS_MicroMind/soc_integration/sim/tb_level3/tb_level3.sv", line 420.
+$finish at simulation time            103335000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 103335000 ps
+CPU Time:      0.200 seconds;       Data structure size:   0.4Mb
+Mon Jun 15 11:58:37 2026

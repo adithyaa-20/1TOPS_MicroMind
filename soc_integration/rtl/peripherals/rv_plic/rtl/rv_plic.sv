@@ -53,17 +53,17 @@ logic [N_SOURCE-1:0] ip;
 
 logic [N_SOURCE-1:0] ie [N_TARGET];
 
-logic                claim_re [N_TARGET]; // Target read indicator
+logic [N_TARGET-1:0] claim_re; // Target read indicator
 logic [SRCW-1:0]     claim_id [N_TARGET];
 logic [N_SOURCE-1:0] claim ; // Converted from claim_re/claim_id
 
-logic                complete_we [N_TARGET]; // Target write indicator
+logic [N_TARGET-1:0] complete_we; // Target write indicator
 logic [SRCW-1:0]     complete_id [N_TARGET];
 logic [N_SOURCE-1:0] complete ; // Converted from complete_re/complete_id
 
 logic [SRCW-1:0]     cc_id [N_TARGET]; // Write ID
 
-logic [PRIOW-1:0] prio [N_SOURCE];
+logic [N_SOURCE-1:0][PRIOW-1:0] prio;
 
 logic [PRIOW-1:0] threshold [N_TARGET];
 
