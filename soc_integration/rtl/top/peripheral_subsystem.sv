@@ -2,60 +2,95 @@
 `include "apb/assign.svh"
 `include "soc_defines.vh"
 
+// =====================================================================
+// peripheral_subsystem
+// ---------------------------------------------------------------------
+// AXI-Lite-to-APB fanout for M_Square-SoC peripherals:
+//   UART, GPIO, SPI, I2C, Timer(s), PLIC, CLINT
+//
+// All bus/peripheral widths are parameterized. Defaults match the
+// originally verified configuration (Level 1/2/3 tests pass unmodified
+// with default parameters).
+// =====================================================================
+
 module peripheral_subsystem
     import apb_pkg::*;
+#(
+    parameter int ADDR_WIDTH = 32,            // APB address bus width
+    parameter int DATA_WIDTH = 32,            // APB data bus width
+    parameter int GPIO_WIDTH = 32,            // Number of GPIO pins
+    parameter int TIMER_CNT  = 2,             // Number of timer instances
+    parameter int N_SOURCE   = 32,            // PLIC interrupt sources
+    parameter int N_TARGET   = 1,             // PLIC targets (harts)
+    parameter int MAX_PRIO   = 7,             // PLIC max priority level
+    parameter int STRB_WIDTH = DATA_WIDTH/8   // APB write-strobe width
+)
 (
-    input  logic        clk_i,
-    input  logic        rst_ni,
-    input  logic        testmode_i,
-    input  logic        rtc_i,
+    input  logic                            clk_i,
+    input  logic                            rst_ni,
+    input  logic                            testmode_i,  // CLINT scan-test enable
+    input  logic                            rtc_i,       // CLINT 32.768 kHz RTC tick
 
-    // Flat APB slave port — from AXI-Lite to APB bridge
-    input  logic [31:0] apb_paddr_i,
-    input  logic [31:0] apb_pwdata_i,
-    input  logic        apb_pwrite_i,
-    input  logic        apb_psel_i,
-    input  logic        apb_penable_i,
-    output logic [31:0] apb_prdata_o,
-    output logic        apb_pready_o,
-    output logic        apb_pslverr_o,
+    // ── Flat APB slave port — from AXI-Lite to APB bridge ──────────────
+    input  logic [ADDR_WIDTH-1:0]           apb_paddr_i,
+    input  logic [DATA_WIDTH-1:0]           apb_pwdata_i,
+    input  logic                            apb_pwrite_i,
+    input  logic                            apb_psel_i,
+    input  logic                            apb_penable_i,
+    output logic [DATA_WIDTH-1:0]           apb_prdata_o,
+    output logic                            apb_pready_o,
+    output logic                            apb_pslverr_o,
 
-    // ── UART ──────────────────────────────────────────────────────────
-    input  logic        uart_rx_i,
-    output logic        uart_tx_o,
+    // ── UART ─────────────────────────────────────────────────────────
+    input  logic                            uart_rx_i,
+    output logic                            uart_tx_o,
 
-    // ── GPIO ──────────────────────────────────────────────────────────
-    input  logic [31:0] gpio_in_i,
-    output logic [31:0] gpio_out_o,
-    output logic [31:0] gpio_tx_en_o,
+    // ── GPIO ─────────────────────────────────────────────────────────
+    input  logic [GPIO_WIDTH-1:0]           gpio_in_i,
+    output logic [GPIO_WIDTH-1:0]           gpio_out_o,
+    output logic [GPIO_WIDTH-1:0]           gpio_tx_en_o,
 
-    // ── SPI ───────────────────────────────────────────────────────────
-    output logic        spi_clk_o,
-    output logic        spi_csn0_o,
-    output logic        spi_sdo0_o,
-    input  logic        spi_sdi0_i,
+    // ── SPI ──────────────────────────────────────────────────────────
+    output logic                            spi_clk_o,
+    output logic                            spi_csn0_o,
+    output logic                            spi_sdo0_o,
+    input  logic                            spi_sdi0_i,
 
-    // ── I2C ───────────────────────────────────────────────────────────
-    input  logic        i2c_scl_i,
-    output logic        i2c_scl_o,
-    output logic        i2c_scl_oe_o,
-    input  logic        i2c_sda_i,
-    output logic        i2c_sda_o,
-    output logic        i2c_sda_oe_o,
+    // ── I2C ──────────────────────────────────────────────────────────
+    input  logic                            i2c_scl_i,
+    output logic                            i2c_scl_o,
+    output logic                            i2c_scl_oe_o,
+    input  logic                            i2c_sda_i,
+    output logic                            i2c_sda_o,
+    output logic                            i2c_sda_oe_o,
 
-    // ── PLIC ──────────────────────────────────────────────────────────
-    output logic        plic_irq_o,
-    output logic [5:0]  plic_irq_id_o,
+    // ── PLIC ─────────────────────────────────────────────────────────
+    output logic                            plic_irq_o,
+    output logic [$clog2(N_SOURCE+1)-1:0]   plic_irq_id_o,
 
-    // ── CLINT ─────────────────────────────────────────────────────────
-    output logic [1:0]  clint_timer_irq_o,
-    output logic [1:0]  clint_ipi_o
+    // ── CLINT ────────────────────────────────────────────────────────
+    output logic [1:0]                      clint_timer_irq_o,
+    output logic [1:0]                      clint_ipi_o
 );
+
+    // ----------------------------------------------------------------
+    // Elaboration-time sanity check (simulation only — no synthesis
+    // impact; `ifndef SYNTHESIS guards it out of synthesis runs)
+    // ----------------------------------------------------------------
+`ifndef SYNTHESIS
+    initial begin
+        if ((6 + (TIMER_CNT*2)) > N_SOURCE) begin
+            $fatal(1,
+                "peripheral_subsystem: TIMER_CNT=%0d requires %0d PLIC sources but N_SOURCE=%0d",
+                TIMER_CNT, 6 + (TIMER_CNT*2), N_SOURCE);
+        end
+    end
+`endif
 
     // ----------------------------------------------------------------
     // APB typedef — for GPIO struct port
     // ----------------------------------------------------------------
-    `APB_TYPEDEF_ALL(apb, logic [31:0], logic [31:0], logic [3:0])
+    `APB_TYPEDEF_ALL(apb, logic [ADDR_WIDTH-1:0], logic [DATA_WIDTH-1:0], logic [STRB_WIDTH-1:0])
 
     // ----------------------------------------------------------------
     // Address decode — using soc_defines.vh
@@ -75,16 +110,16 @@ module peripheral_subsystem
     // ----------------------------------------------------------------
     // Per-peripheral APB response wires
     // ----------------------------------------------------------------
-    logic [31:0] uart_prdata,  spi_prdata,  i2c_prdata,  timer_prdata;
-    logic        uart_pready,  spi_pready,  i2c_pready,  timer_pready;
-    logic        uart_pslverr, spi_pslverr, i2c_pslverr, timer_pslverr;
+    logic [DATA_WIDTH-1:0] uart_prdata,  spi_prdata,  i2c_prdata,  timer_prdata;
+    logic                  uart_pready,  spi_pready,  i2c_pready,  timer_pready;
+    logic                  uart_pslverr, spi_pslverr, i2c_pslverr, timer_pslverr;
 
     apb_req_t  gpio_req;
     apb_resp_t gpio_rsp;
 
-    logic [31:0] plic_prdata,  clint_prdata;
-    logic        plic_pready,  clint_pready;
-    logic        plic_pslverr, clint_pslverr;
+    logic [DATA_WIDTH-1:0] plic_prdata,  clint_prdata;
+    logic                  plic_pready,  clint_pready;
+    logic                  plic_pslverr, clint_pslverr;
 
     // ----------------------------------------------------------------
     // Pack GPIO APB request struct
@@ -95,7 +130,7 @@ module peripheral_subsystem
         gpio_req.pwrite  = apb_pwrite_i;
         gpio_req.psel    = apb_psel_i & sel_gpio;
         gpio_req.penable = apb_penable_i;
-        gpio_req.pstrb   = 4'hF;
+        gpio_req.pstrb   = '1;   // all byte lanes active (width = STRB_WIDTH)
         gpio_req.pprot   = '0;
     end
 
@@ -103,44 +138,37 @@ module peripheral_subsystem
     // Response mux — 7 peripherals
     // ----------------------------------------------------------------
     always_comb begin
-        if      (sel_uart)  begin
+        if (sel_uart) begin
             apb_prdata_o  = uart_prdata;
             apb_pready_o  = uart_pready;
             apb_pslverr_o = uart_pslverr;
-        end
-        else if (sel_gpio)  begin
+        end else if (sel_gpio) begin
             apb_prdata_o  = gpio_rsp.prdata;
             apb_pready_o  = gpio_rsp.pready;
             apb_pslverr_o = gpio_rsp.pslverr;
-        end
-        else if (sel_spi)   begin
+        end else if (sel_spi) begin
             apb_prdata_o  = spi_prdata;
             apb_pready_o  = spi_pready;
             apb_pslverr_o = spi_pslverr;
-        end
-        else if (sel_i2c)   begin
+        end else if (sel_i2c) begin
             apb_prdata_o  = i2c_prdata;
             apb_pready_o  = i2c_pready;
             apb_pslverr_o = i2c_pslverr;
-        end
-        else if (sel_timer) begin
+        end else if (sel_timer) begin
             apb_prdata_o  = timer_prdata;
             apb_pready_o  = timer_pready;
             apb_pslverr_o = timer_pslverr;
-        end
-        else if (sel_plic)  begin
+        end else if (sel_plic) begin
             apb_prdata_o  = plic_prdata;
             apb_pready_o  = plic_pready;
             apb_pslverr_o = plic_pslverr;
-        end
-        else if (sel_clint) begin
+        end else if (sel_clint) begin
             apb_prdata_o  = clint_prdata;
             apb_pready_o  = clint_pready;
             apb_pslverr_o = clint_pslverr;
-        end
-        else begin
-            apb_prdata_o  = 32'h0;
-            apb_pready_o  = 1'b1;
+        end else begin
+            apb_prdata_o  = '0;
+            apb_pready_o  = 1'b1;   // no peripheral selected — don't hang the bus
             apb_pslverr_o = 1'b0;
         end
     end
@@ -148,25 +176,31 @@ module peripheral_subsystem
     // ----------------------------------------------------------------
     // Interrupt signals
     // ----------------------------------------------------------------
-    logic        uart_irq;
-    logic        gpio_irq;
-    logic [1:0]  spi_irq;
-    logic        i2c_irq;
-    logic [3:0]  timer_irq;
+    logic                      uart_irq;
+    logic                      gpio_irq;
+    logic [1:0]                spi_irq;
+    logic                      i2c_irq;
+    logic [(TIMER_CNT*2)-1:0]  timer_irq;
 
-    logic [31:0] intr_src;
+    logic [N_SOURCE-1:0] intr_src;
+
     always_comb begin
-        intr_src        = '0;
-        intr_src[0]     = 1'b0;          // Reserved per PLIC spec
-        intr_src[1]     = uart_irq;
-        intr_src[2]     = gpio_irq;
-        intr_src[3]     = spi_irq[0];
-        intr_src[4]     = spi_irq[1];
-        intr_src[5]     = i2c_irq;
-        intr_src[6]     = timer_irq[0];  // Timer0 overflow
-        intr_src[7]     = timer_irq[1];  // Timer0 compare
-        intr_src[8]     = timer_irq[2];  // Timer1 overflow
-        intr_src[9]     = timer_irq[3];  // Timer1 compare
+        intr_src    = '0;
+        intr_src[0] = 1'b0;       // Reserved per PLIC spec (0 = no interrupt)
+        intr_src[1] = uart_irq;
+        intr_src[2] = gpio_irq;
+        intr_src[3] = spi_irq[0];
+        intr_src[4] = spi_irq[1];
+        intr_src[5] = i2c_irq;
+
+        // Timer interrupt sources — 2 events (overflow, compare) per timer
+        // instance, generic over TIMER_CNT. Range checked at elaboration
+        // by the $fatal guard above.
+        for (int t = 0; t < TIMER_CNT; t++) begin
+            intr_src[6 + (t*2)]     = timer_irq[(t*2)];     // overflow
+            intr_src[6 + (t*2) + 1] = timer_irq[(t*2) + 1]; // compare
+        end
+        // Remaining bits up to N_SOURCE-1 stay 0 (reserved for future use)
     end
 
     // ----------------------------------------------------------------
@@ -199,12 +233,12 @@ module peripheral_subsystem
     // ----------------------------------------------------------------
     // GPIO
     // ----------------------------------------------------------------
-    logic [31:0] gpio_in_sync_nc;
-    logic [31:0] gpio_pin_irq_nc;
+    logic [GPIO_WIDTH-1:0] gpio_in_sync_nc;
+    logic [GPIO_WIDTH-1:0] gpio_pin_irq_nc;
 
     gpio_apb_wrap #(
-        .ADDR_WIDTH (32),
-        .DATA_WIDTH (32),
+        .ADDR_WIDTH (ADDR_WIDTH),
+        .DATA_WIDTH (DATA_WIDTH),
         .apb_req_t  (apb_req_t),
         .apb_rsp_t  (apb_resp_t)
     ) gpio_i (
@@ -285,7 +319,7 @@ module peripheral_subsystem
     // ----------------------------------------------------------------
     apb_timer #(
         .APB_ADDR_WIDTH (12),
-        .TIMER_CNT      (2)
+        .TIMER_CNT      (TIMER_CNT)
     ) timer_i (
         .HCLK    (clk_i),
         .HRESETn (rst_ni),
@@ -304,9 +338,9 @@ module peripheral_subsystem
     // PLIC
     // ----------------------------------------------------------------
     plic_apb_wrap #(
-        .N_SOURCE (32),
-        .N_TARGET (1),
-        .MAX_PRIO (7)
+        .N_SOURCE (N_SOURCE),
+        .N_TARGET (N_TARGET),
+        .MAX_PRIO (MAX_PRIO)
     ) plic_i (
         .clk_i,
         .rst_ni,
