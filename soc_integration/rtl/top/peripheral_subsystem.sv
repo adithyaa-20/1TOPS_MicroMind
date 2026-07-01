@@ -20,7 +20,7 @@ module peripheral_subsystem
     parameter int DATA_WIDTH = 32,            // APB data bus width
     parameter int GPIO_WIDTH = 32,            // Number of GPIO pins
     parameter int TIMER_CNT  = 2,             // Number of timer instances
-    parameter int N_SOURCE   = 32,            // PLIC interrupt sources
+    parameter int N_SOURCE   = 8,            // PLIC interrupt sources
     parameter int N_TARGET   = 1,             // PLIC targets (harts)
     parameter int MAX_PRIO   = 7,             // PLIC max priority level
     parameter int STRB_WIDTH = DATA_WIDTH/8   // APB write-strobe width
