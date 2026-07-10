@@ -1,0 +1,24 @@
+SCHEMA@@PName@@Dir@@Msb@@Lsb@@Desc@@DU@@DU_BBOX
+VALUE@@clk@@INPUT@@0@@0@@-@@CsrUnit@@No
+VALUE@@rst_n@@INPUT@@0@@0@@-@@CsrUnit@@No
+VALUE@@irq_software@@INPUT@@0@@0@@CLINT.IRQ_SOFTWARE@@CsrUnit@@No
+VALUE@@irq_external@@INPUT@@0@@0@@PLIC.IRQ_EXTERNAL@@CsrUnit@@No
+VALUE@@irq_timer@@INPUT@@0@@0@@CLINT.IRQ_TIMER@@CsrUnit@@No
+VALUE@@csr_enable@@INPUT@@0@@0@@IN8T DECODER.CSR_ENABLE@@CsrUnit@@No
+VALUE@@csr_addr@@INPUT@@11@@0@@IF/ID INST_OUT[31:20]@@CsrUnit@@No
+VALUE@@funct3@@INPUT@@2@@0@@IF/ID INST_OUT[14:12]@@CsrUnit@@No
+VALUE@@mret@@INPUT@@0@@0@@IN8T DECODER.MRET@@CsrUnit@@No
+VALUE@@rd_1@@INPUT@@31@@0@@REG FILE UNIT.RD_1@@CsrUnit@@No
+VALUE@@zimm@@INPUT@@4@@0@@Instdecoder.ZIMM@@CsrUnit@@No
+VALUE@@csr_imm_sel@@INPUT@@0@@0@@Instdecoder.CSR_IMM_SEL@@CsrUnit@@No
+VALUE@@exception_taken@@INPUT@@0@@0@@---------------- TrapHandler int...@@CsrUnit@@No
+VALUE@@exception_code@@INPUT@@3@@0@@-@@CsrUnit@@No
+VALUE@@interrupt_taken@@INPUT@@0@@0@@-@@CsrUnit@@No
+VALUE@@interrupt_code@@INPUT@@3@@0@@-@@CsrUnit@@No
+VALUE@@pc_location@@INPUT@@31@@0@@matches TrapHandler.pc_location@@CsrUnit@@No
+VALUE@@mtval_data@@INPUT@@31@@0@@matches TrapHandler.mtval_data@@CsrUnit@@No
+VALUE@@mie_bits@@OUTPUT@@31@@0@@feeds back into TrapHandler@@CsrUnit@@No
+VALUE@@global_mie@@OUTPUT@@0@@0@@feeds back into TrapHandler@@CsrUnit@@No
+VALUE@@csr_rdata@@OUTPUT@@31@@0@@-@@CsrUnit@@No
+VALUE@@mret_pc@@OUTPUT@@31@@0@@-@@CsrUnit@@No
+VALUE@@trap_pc@@OUTPUT@@31@@0@@-@@CsrUnit@@No

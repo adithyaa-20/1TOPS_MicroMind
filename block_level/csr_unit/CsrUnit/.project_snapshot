@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog CsrUnit.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/block_level/csr_unit/CsrUnit.prj #LineNumber:1
+read_file -type sgdc CsrUnit.sgdc
+
+##Common Options Section
+
+set_option top CsrUnit
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

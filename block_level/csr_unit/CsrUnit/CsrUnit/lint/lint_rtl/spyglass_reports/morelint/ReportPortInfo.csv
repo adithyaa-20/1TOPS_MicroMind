@@ -1,0 +1,24 @@
+Module Name,Module Type,Port Name,Direction,Width,Index,Comment Source,Comment 
+CsrUnit,Top_Level,clk,INPUT,1,-,-,-
+CsrUnit,Top_Level,rst_n,INPUT,1,-,-,-
+CsrUnit,Top_Level,irq_software,INPUT,1,-,module port,CLINT.IRQ_SOFTWARE
+CsrUnit,Top_Level,irq_external,INPUT,1,-,module port,PLIC.IRQ_EXTERNAL
+CsrUnit,Top_Level,irq_timer,INPUT,1,-,module port,CLINT.IRQ_TIMER
+CsrUnit,Top_Level,csr_enable,INPUT,1,-,module port,IN8T DECODER.CSR_ENABLE
+CsrUnit,Top_Level,csr_addr,INPUT,12,[11:0],module port,IF/ID INST_OUT[31:20]
+CsrUnit,Top_Level,funct3,INPUT,3,[2:0],module port,IF/ID INST_OUT[14:12]
+CsrUnit,Top_Level,mret,INPUT,1,-,module port,IN8T DECODER.MRET
+CsrUnit,Top_Level,rd_1,INPUT,32,[31:0],module port,REG FILE UNIT.RD_1
+CsrUnit,Top_Level,zimm,INPUT,5,[4:0],module port,Instdecoder.ZIMM
+CsrUnit,Top_Level,csr_imm_sel,INPUT,1,-,module port,Instdecoder.CSR_IMM_SEL
+CsrUnit,Top_Level,exception_taken,INPUT,1,-,module port,---------------- TrapHandler int...
+CsrUnit,Top_Level,exception_code,INPUT,4,[3:0],-,-
+CsrUnit,Top_Level,interrupt_taken,INPUT,1,-,-,-
+CsrUnit,Top_Level,interrupt_code,INPUT,4,[3:0],-,-
+CsrUnit,Top_Level,pc_location,INPUT,32,[31:0],module port,matches TrapHandler.pc_location
+CsrUnit,Top_Level,mtval_data,INPUT,32,[31:0],module port,matches TrapHandler.mtval_data
+CsrUnit,Top_Level,mie_bits,OUTPUT,32,[31:0],module port,feeds back into TrapHandler
+CsrUnit,Top_Level,global_mie,OUTPUT,1,-,module port,feeds back into TrapHandler
+CsrUnit,Top_Level,csr_rdata,OUTPUT,32,[31:0],-,-
+CsrUnit,Top_Level,mret_pc,OUTPUT,32,[31:0],-,-
+CsrUnit,Top_Level,trap_pc,OUTPUT,32,[31:0],-,-

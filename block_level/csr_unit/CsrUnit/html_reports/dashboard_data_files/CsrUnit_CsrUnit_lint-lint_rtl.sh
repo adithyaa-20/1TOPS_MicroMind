@@ -1,0 +1,3 @@
+#!/bin/sh
+cd /home/tops/1TOPS_MicroMind/block_level/csr_unit
+spyglass -project CsrUnit.prj -goal lint/lint_rtl & 

@@ -1,0 +1,85 @@
+IO Definitions
+Pin,Direction,Range,Type,Reference Clock,Registered,Internally Synchronized,IO Delay,Mode,Description
+clk,INPUT,,-,-,Yes,-,,,-
+csr_addr,INPUT,[11:0],-,-,No,-,,,IF/ID INST_OUT[31:20]
+csr_enable,INPUT,,-,-,No,-,,,IN8T DECODER.CSR_ENABLE
+csr_imm_sel,INPUT,,-,-,No,-,,,Instdecoder.CSR_IMM_SEL
+csr_rdata,OUTPUT,[31:0],-,-,No,-,,,-
+exception_code,INPUT,[3:0],-,-,No,-,,,-
+exception_taken,INPUT,,-,-,No,-,,,---------------- TrapHandler int...
+funct3,INPUT,[2:0],-,-,No,-,,,IF/ID INST_OUT[14:12]
+global_mie,OUTPUT,,-,-,Yes,-,,,feeds back into TrapHandler
+interrupt_code,INPUT,[3:0],-,-,No,-,,,-
+interrupt_taken,INPUT,,-,-,No,-,,,-
+irq_external,INPUT,,-,-,Yes,-,,,PLIC.IRQ_EXTERNAL
+irq_software,INPUT,,-,-,Yes,-,,,CLINT.IRQ_SOFTWARE
+irq_timer,INPUT,,-,-,Yes,-,,,CLINT.IRQ_TIMER
+mie_bits,OUTPUT,[31:0],-,-,Yes,-,,,feeds back into TrapHandler
+mret,INPUT,,-,-,No,-,,,IN8T DECODER.MRET
+mret_pc,OUTPUT,[31:0],-,-,Yes,-,,,-
+mtval_data,INPUT,[31:0],-,-,No,-,,,matches TrapHandler.mtval_data
+pc_location,INPUT,[31:0],-,-,No,-,,,matches TrapHandler.pc_location
+rd_1,INPUT,[31:0],-,-,No,-,,,REG FILE UNIT.RD_1
+rst_n,INPUT,,-,-,Yes,-,,,-
+trap_pc,OUTPUT,[31:0],-,-,No,-,,,-
+zimm,INPUT,[4:0],-,-,No,-,,,Instdecoder.ZIMM
+*** Port clock info not available. Please refer to documentation for help
+*** Input/Output delay information unavailable. Please refer to documentation for help
+
+ Clock Trees
+
+Power 
+Technology - 
+Register bit width threshold for clock gating - 
+Registers enabled with clock gating -  (Total -) 
+Number of non gated registers - 
+Clock Gating percentage -% 
+Clock Gating efficiency -% 
+Annotation percentage -% 
+Inferred clock gating percentage -% 
+Number of registers with new enable(ODC) - 
+Number of registers with new enable(STC) - 
+Number of registers with stronger enable(ODC) - 
+Number of registers with stronger enable(STC) - 
+Leakage Power,Internal Power,Switching Power,Total Power,Power Savings
+-,-,-,-,-
+
+Power Clocks
+
+Potential Table
+
+Number of Registers (CGE v/s ROADF table)
+
+ VCLP Power Domain Statistics 
+Current Scope,Element Count,Level Shifter Strategies,Repeater Strategies,Isolation Strategies,Retention Strategies,Power Switch Strategies,Power,Ground,Pwell,Nwell
+*** VCLP PowerDomainStats data not available. Please refer to documentation for help
+
+ VCLP UPF Statistics 
+Statistics,Value
+*** VCLP UPFStats data not available. Please refer to documentation for help
+
+Constraints
+Ports constrained -% 
+Registers constrained -% 
+Exception Type,Total Number of exceptions
+*** Constraints data not available. Please refer to documentation for help
+*** FP/MCP data not available.Please refer to documentation for help
+
+Testability 
+*** Undetected Faults data not available.
+*** Transition Faults data not available. Please refer to documentation for help
+Testability,Fault Coverage,Test Coverage
+Stuck-at Test,-%,-% 
+Transition Fault,-%,-% 
+
+Design Statistics
+*** Gate counts not available. Please refer to documentation for help
+*** Audit counts not available. Please refer to documentation for help
+Statistic,Count
+Synthesizable gates (NAND2 equivalent),-
+Registers,-
+Latches,-
+Tristates,-
+
+Black Boxes (Analog, Mixed-Signal, Memory, Custom IP)
+Name,Number of Ports

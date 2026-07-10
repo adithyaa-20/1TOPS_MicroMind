@@ -1,0 +1,6 @@
+read_file -type verilog  CsrUnit.v
+set_option top CsrUnit
+set_option projectwdir .
+read_file -type sgdc CsrUnit.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top CsrUnit

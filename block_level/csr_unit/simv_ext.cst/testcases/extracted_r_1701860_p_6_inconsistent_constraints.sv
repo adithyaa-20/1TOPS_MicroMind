@@ -1,0 +1,22 @@
+class c_1701860_6;
+    bit[4:0] zimm = 5'h0;
+    bit[4:0] zimm_val = 5'h16;
+
+    constraint WITH_CONSTRAINT_this    // (constraint_mode = ON) (CsrUnit_seq.sv:898)
+    {
+       (zimm == zimm_val);
+    }
+endclass
+
+program p_1701860_6;
+    c_1701860_6 obj;
+    string randState;
+
+    initial
+        begin
+            obj = new;
+            randState = "xzx1xx1z0x01zz1101001z10z1x0zx11zxxzzzxxxxxxxxxxxxxzzxxxzzxxzxxx";
+            obj.set_randstate(randState);
+            obj.randomize();
+        end
+endprogram
