@@ -35,6 +35,7 @@ interface hazard_if (input logic clk);
     logic        md_busy;       // Multiply/Divide unit busy
     logic        trap_flush;    // Trap/exception flush request
     logic [2:0]  pc_src;        // PC source select
+    logic        branch_taken;
 
     // ─────────────────────────────────────────────────────────
     // DUT OUTPUTS  (sampled by monitor)
@@ -47,6 +48,7 @@ interface hazard_if (input logic clk);
     logic        flush_buffer;  // Flush prefetch instruction buffer
     logic        fw_1;          // Forward data to RS1
     logic        fw_2;          // Forward data to RS2
+    logic        flush_i;
 
     // ─────────────────────────────────────────────────────────
     // DRIVER CLOCKING BLOCK
@@ -67,6 +69,7 @@ interface hazard_if (input logic clk);
         output md_busy;
         output trap_flush;
         output pc_src;
+	output branch_taken;
     endclocking
 
     // ─────────────────────────────────────────────────────────
@@ -88,6 +91,7 @@ interface hazard_if (input logic clk);
         input  md_busy;
         input  trap_flush;
         input  pc_src;
+	input  branch_taken;
         input  pc_freeze;
         input  if_id_flush;
         input  if_id_stall;
@@ -96,6 +100,7 @@ interface hazard_if (input logic clk);
         input  flush_buffer;
         input  fw_1;
         input  fw_2;
+	input  flush_i;
     endclocking
 
     // ─────────────────────────────────────────────────────────
@@ -106,9 +111,9 @@ interface hazard_if (input logic clk);
     modport dut_mp (
         input  inst_19_15, inst_24_20, rd_ie,
                stall_i, stall_d, reg_wr, mem_r, buffer_empty,
-               use_rs1, use_rs2, md_busy, trap_flush, pc_src,
+               use_rs1, use_rs2, md_busy, trap_flush, pc_src,branch_taken,
         output pc_freeze, if_id_flush, if_id_stall,
-               id_ie_flush, id_ie_stall, flush_buffer, fw_1, fw_2
+               id_ie_flush, id_ie_stall, flush_buffer, fw_1, fw_2, flush_i 
     );
 
 endinterface : hazard_if

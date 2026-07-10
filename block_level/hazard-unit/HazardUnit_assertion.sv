@@ -39,6 +39,7 @@ module hazard_assertions (
     input logic        md_busy,
     input logic        trap_flush,
     input logic [2:0]  pc_src,
+    input logic        branch_taken,
     // Outputs
     input logic        pc_freeze,
     input logic        if_id_flush,
@@ -47,11 +48,12 @@ module hazard_assertions (
     input logic        id_ie_stall,
     input logic        flush_buffer,
     input logic        fw_1,
-    input logic        fw_2
+    input logic        fw_2,
+    input logic        flush_i
 );
 
     // ── Helper wires ──────────────────────────────────────────
-    wire flush_cond  = (trap_flush || (pc_src != `PC_NEXT_IN));
+    wire flush_cond  = (trap_flush || branch_taken);
     wire load_use    = (((use_rs1 && (inst_19_15 == rd_ie)) ||
                          (use_rs2 && (inst_24_20 == rd_ie))) &&
                         (rd_ie != 5'b00000) &&

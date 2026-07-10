@@ -86,6 +86,7 @@ class hazard_monitor extends uvm_monitor;
         tx.md_busy      = vif.mon_cb.md_busy;
         tx.trap_flush   = vif.mon_cb.trap_flush;
         tx.pc_src       = vif.mon_cb.pc_src;
+	tx.branch_taken = vif.mon_cb.branch_taken;
 
         // ── DUT Outputs ───────────────────────────────────────
         tx.dut_pc_freeze    = vif.mon_cb.pc_freeze;
@@ -96,6 +97,7 @@ class hazard_monitor extends uvm_monitor;
         tx.dut_flush_buffer = vif.mon_cb.flush_buffer;
         tx.dut_fw_1         = vif.mon_cb.fw_1;
         tx.dut_fw_2         = vif.mon_cb.fw_2;
+        tx.dut_flush_i      = vif.mon_cb.flush_i;
 
         `uvm_info("HAZARD_MON",
             $sformatf("Sampled trap=%0b pc_src=%0h → flush=%0b stall=%0b fw1=%0b fw2=%0b",

@@ -43,6 +43,7 @@ class hazard_scoreboard extends uvm_scoreboard;
     int unsigned fail_flush_buffer;
     int unsigned fail_fw_1;
     int unsigned fail_fw_2;
+    int unsigned fail_flush_i;
 
     // Assertion failure counter
     int unsigned assert_fail_count;
@@ -56,7 +57,7 @@ class hazard_scoreboard extends uvm_scoreboard;
         total_count = 0; pass_count = 0; fail_count = 0;
         fail_pc_freeze = 0; fail_if_id_flush = 0; fail_if_id_stall = 0;
         fail_id_ie_flush = 0; fail_id_ie_stall = 0; fail_flush_buffer = 0;
-        fail_fw_1 = 0; fail_fw_2 = 0; assert_fail_count = 0;
+        fail_fw_1 = 0; fail_fw_2 = 0;fail_flush_i = 0; assert_fail_count = 0;
     endfunction
 
     // ─────────────────────────────────────────────────────────
@@ -129,16 +130,18 @@ class hazard_scoreboard extends uvm_scoreboard;
         tx.exp_id_ie_flush  = 1'b0;
         tx.exp_id_ie_stall  = 1'b0;
         tx.exp_flush_buffer = 1'b0;
-        tx.exp_fw_1         = 1'b0;
+        tx.exp_flush_i      = 1'b0;
+	tx.exp_fw_1         = 1'b0;
         tx.exp_fw_2         = 1'b0;
 
         // ── Priority chain ────────────────────────────────────
 
         // Level 1: Control hazard / trap flush
-        if (tx.trap_flush || (tx.pc_src != `PC_NEXT_IN)) begin
+        if (tx.trap_flush || tx.branch_taken) begin
             tx.exp_if_id_flush  = 1'b1;
             tx.exp_id_ie_flush  = 1'b1;
             tx.exp_flush_buffer = 1'b1;
+	    tx.exp_flush_i      = 1'b1;
         end
 
         // Level 2: Mult/Div busy
@@ -160,7 +163,6 @@ class hazard_scoreboard extends uvm_scoreboard;
 
         // Level 4: Instruction fetch stall
         else if (tx.stall_i) begin
-            tx.exp_if_id_stall  = 1'b1;
             tx.exp_pc_freeze    = 1'b1;
         end
 
@@ -290,6 +292,12 @@ class hazard_scoreboard extends uvm_scoreboard;
                 tx.trans_id, tx.trans_type, tx.dut_fw_2, tx.exp_fw_2,
                 tx.inst_24_20, tx.rd_ie, tx.use_rs2, tx.reg_wr, tx.mem_r))
         end
+	if (!tx.pass_flush_i) begin      
+            fail_flush_i++;
+            `uvm_error("SBD_FAIL", $sformatf(
+                "flush_i      MISMATCH | tx#%0d [%s] | DUT=%0b EXP=%0b",
+                tx.trans_id, tx.trans_type, tx.dut_flush_i, tx.exp_flush_i))
+        end
     endfunction
 
     // ─────────────────────────────────────────────────────────
@@ -326,6 +334,7 @@ class hazard_scoreboard extends uvm_scoreboard;
              \n║    flush_buffer : %-6d                      ║\
              \n║    fw_1         : %-6d                      ║\
              \n║    fw_2         : %-6d                      ║\
+	     \n║    flush_i      : %-6d                      ║\
              \n╠══════════════════════════════════════════════╣\
              \n║  Assertion failures : %-6d                 ║\
              \n╚══════════════════════════════════════════════╝",
@@ -333,7 +342,7 @@ class hazard_scoreboard extends uvm_scoreboard;
             total_count, pass_count, fail_count,
             fail_pc_freeze, fail_if_id_flush, fail_if_id_stall,
             fail_id_ie_flush, fail_id_ie_stall, fail_flush_buffer,
-            fail_fw_1, fail_fw_2,
+            fail_fw_1, fail_fw_2,fail_flush_i,
             assert_fail_count
         ), UVM_LOW)
     endfunction

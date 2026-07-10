@@ -60,6 +60,7 @@ module hazard_tb_top;
         .md_busy      (hazard_vif.md_busy),
         .trap_flush   (hazard_vif.trap_flush),
         .pc_src       (hazard_vif.pc_src),
+	.branch_taken (hazard_vif.branch_taken),
         // Outputs
         .pc_freeze    (hazard_vif.pc_freeze),
         .if_id_flush  (hazard_vif.if_id_flush),
@@ -68,7 +69,8 @@ module hazard_tb_top;
         .id_ie_stall  (hazard_vif.id_ie_stall),
         .flush_buffer (hazard_vif.flush_buffer),
         .fw_1         (hazard_vif.fw_1),
-        .fw_2         (hazard_vif.fw_2)
+        .fw_2         (hazard_vif.fw_2),
+	.flush_i      (hazard_vif.flush_i)
     );
 
     // ─────────────────────────────────────────────────────────
@@ -89,6 +91,7 @@ module hazard_tb_top;
         .md_busy      (md_busy),
         .trap_flush   (trap_flush),
         .pc_src       (pc_src),
+	.branch_taken (branch_taken),
         .pc_freeze    (pc_freeze),
         .if_id_flush  (if_id_flush),
         .if_id_stall  (if_id_stall),
@@ -96,7 +99,8 @@ module hazard_tb_top;
         .id_ie_stall  (id_ie_stall),
         .flush_buffer (flush_buffer),
         .fw_1         (fw_1),
-        .fw_2         (fw_2)
+        .fw_2         (fw_2),
+	.flush_i      (flush_i)
     );
 
     // ─────────────────────────────────────────────────────────

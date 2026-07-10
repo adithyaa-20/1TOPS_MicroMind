@@ -163,7 +163,7 @@ class hazard_tcd03_branch_flush_seq extends hazard_base_seq;
         hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
         start_item(tx);
         if (!tx.randomize() with {
-            trap_flush == 0; pc_src == 3'b001; // PC_BRANCH
+            trap_flush == 0;  branch_taken == 1; pc_src == `PC_NEXT_IN;
             md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
         }) `uvm_fatal("TD03","Randomize failed")
         tx.trans_id = tx_id_counter++; tx.trans_type = "TD03_BRANCH_FLUSH";
@@ -630,7 +630,7 @@ class hazard_tccc02_allctrl_one_seq extends hazard_base_seq;
             mem_r == 1; reg_wr == 1;
             rd_ie inside {[5'd1:5'd31]};
             use_rs1 == 1; inst_19_15 == rd_ie;
-            pc_src == 3'b001; // non-zero
+            branch_taken == 1; pc_src == `PC_NEXT_IN;
         }) `uvm_fatal("CC02","Randomize failed")
         tx.trans_id = tx_id_counter++; tx.trans_type = "TCC02_ALL_CTRL_ONE";
         finish_item(tx);
@@ -725,18 +725,31 @@ class hazard_tccc06_buf_stalld_seq extends hazard_base_seq;
     endtask
 endclass
 
-// TC-CC07: pc_src sweep 3'b001 to 3'b111 — all trigger flush
+// TC-CC07: branch_taken + pc_src sweep — flush trigger and forwarding gate
 class hazard_tccc07_pcsrc_sweep_seq extends hazard_base_seq;
     `uvm_object_utils(hazard_tccc07_pcsrc_sweep_seq)
     function new(string name = "hazard_tccc07_pcsrc_sweep_seq"); super.new(name); endfunction
     task body();
         hazard_seq_item tx;
-        for (int pcs = 1; pcs <= 7; pcs++) begin
+
+        // branch_taken=1 triggers flush regardless of pc_src
+        tx = hazard_seq_item::type_id::create("tx");
+        start_item(tx);
+        if (!tx.randomize() with {
+            trap_flush == 0; branch_taken == 1;
+            md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
+        }) `uvm_fatal("CC07","branch_taken randomize failed")
+        tx.trans_id = tx_id_counter++;
+        tx.trans_type = "TCC07_BRANCH_TAKEN";
+        finish_item(tx);
+
+        // pc_src sweep over all 8 values with branch_taken=0 — forwarding gate only
+        for (int pcs = 0; pcs <= 7; pcs++) begin
             tx = hazard_seq_item::type_id::create("tx");
             start_item(tx);
             tx.c_pc_src_valid.constraint_mode(0);
             if (!tx.randomize() with {
-                trap_flush == 0;
+                trap_flush == 0; branch_taken == 0;
                 pc_src == pcs[2:0];
                 md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
             }) `uvm_fatal("CC07","Randomize failed")
@@ -744,7 +757,7 @@ class hazard_tccc07_pcsrc_sweep_seq extends hazard_base_seq;
             tx.trans_type = $sformatf("TCC07_PCSRC_%0d", pcs);
             finish_item(tx);
         end
-        `uvm_info("TCC07","pc_src sweep 1-7 done", UVM_LOW)
+        `uvm_info("TCC07","branch_taken + pc_src sweep done", UVM_LOW)
     endtask
 endclass
 
@@ -752,19 +765,20 @@ endclass
 // ══ ERROR / ILLEGAL INPUT CASES ══════════════════════════════
 // ============================================================
 
-// TC-E01: Undefined pc_src (all 8 values including normally unused)
+// TC-E01: Undefined pc_src (all 8 values) — now only affects forwarding gate
 class hazard_tce01_undef_pcsrc_seq extends hazard_base_seq;
     `uvm_object_utils(hazard_tce01_undef_pcsrc_seq)
     function new(string name = "hazard_tce01_undef_pcsrc_seq"); super.new(name); endfunction
     task body();
         hazard_seq_item tx;
-        // Sweep all 8 pc_src values
+        // Sweep all 8 pc_src values, branch_taken held at 0 so we isolate
+        // the forwarding-gate effect of pc_src (flush no longer depends on it)
         for (int pcs = 0; pcs <= 7; pcs++) begin
             tx = hazard_seq_item::type_id::create("tx");
             start_item(tx);
             tx.c_pc_src_valid.constraint_mode(0);
             if (!tx.randomize() with {
-                trap_flush == 0;
+                trap_flush == 0; branch_taken == 0;
                 pc_src == pcs[2:0];
                 md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
                 mem_r == 0; reg_wr == 0;
@@ -773,7 +787,7 @@ class hazard_tce01_undef_pcsrc_seq extends hazard_base_seq;
             tx.trans_type = $sformatf("TE01_PCSRC_%0d", pcs);
             finish_item(tx);
         end
-        `uvm_info("TE01","Undefined pc_src sweep done", UVM_LOW)
+        `uvm_info("TE01","Undefined pc_src sweep done (forwarding gate only)", UVM_LOW)
     endtask
 endclass
 
@@ -1582,10 +1596,10 @@ class hazard_bcov04_forwarding_subexpr_seq extends hazard_base_seq;
 endclass
 
 // ------------------------------------------------------------
-// BCov-05 — pc_src branch arms
-//           The flush condition is (trap_flush || pc_src!=PC_NEXT_IN).
-//           VCS tracks each of the 8 pc_src values hitting the
-//           true/false arm of the != comparison.
+// BCov-05 — branch_taken and pc_src branch arms
+//           branch_taken now drives the flush condition;
+//           pc_src only drives the forwarding gate.
+//           Cover both independently.
 // ------------------------------------------------------------
 class hazard_bcov05_pcsrc_branch_seq extends hazard_base_seq;
     `uvm_object_utils(hazard_bcov05_pcsrc_branch_seq)
@@ -1595,41 +1609,51 @@ class hazard_bcov05_pcsrc_branch_seq extends hazard_base_seq;
 
     task body();
         hazard_seq_item tx;
-        automatic bit [2:0] non_zero_pcsrc[7] = '{3'b001, 3'b010, 3'b011, 3'b100,
-                                                   3'b101, 3'b110, 3'b111};
 
-        // Each non-zero pc_src value × 10 reps — all trigger flush (taken arm)
-        foreach (non_zero_pcsrc[i]) begin
-            repeat (10) begin
-                tx = hazard_seq_item::type_id::create("tx");
-                start_item(tx);
-                tx.c_pc_src_valid.constraint_mode(0);
-                if (!tx.randomize() with {
-                    trap_flush == 0;
-                    pc_src == non_zero_pcsrc[i];
-                    md_busy == 0; stall_i == 0; stall_d == 0;
-                    buffer_empty == 0; mem_r == 0; reg_wr == 0;
-                }) `uvm_fatal("BCOV05","pcsrc flush fail")
-                tx.trans_id = tx_id_counter++;
-                tx.trans_type = $sformatf("BCOV05_PCSRC_%0b", non_zero_pcsrc[i]);
-                finish_item(tx);
-            end
-        end
-
-        // pc_src=PC_NEXT_IN (3'b000) × 20 reps — NOT-taken arm of the != check
+        // branch_taken=1 × 20 reps — taken arm of the flush OR
         repeat (20) begin
             tx = hazard_seq_item::type_id::create("tx");
             start_item(tx);
             if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
+                trap_flush == 0; branch_taken == 1;
                 md_busy == 0; stall_i == 0; stall_d == 0;
                 buffer_empty == 0; mem_r == 0; reg_wr == 0;
-            }) `uvm_fatal("BCOV05","pcsrc=0 fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV05_PCSRC_ZERO";
+            }) `uvm_fatal("BCOV05","branch_taken=1 fail")
+            tx.trans_id = tx_id_counter++;
+            tx.trans_type = "BCOV05_BRANCH_TAKEN_1";
             finish_item(tx);
         end
 
-        `uvm_info("BCOV05","pc_src branch arms done", UVM_LOW)
+        // branch_taken=0 × 20 reps — not-taken arm of the flush OR
+        repeat (20) begin
+            tx = hazard_seq_item::type_id::create("tx");
+            start_item(tx);
+            if (!tx.randomize() with {
+                trap_flush == 0; branch_taken == 0;
+                md_busy == 0; stall_i == 0; stall_d == 0;
+                buffer_empty == 0; mem_r == 0; reg_wr == 0;
+            }) `uvm_fatal("BCOV05","branch_taken=0 fail")
+            tx.trans_id = tx_id_counter++;
+            tx.trans_type = "BCOV05_BRANCH_TAKEN_0";
+            finish_item(tx);
+        end
+
+        // pc_src sweep for forwarding-gate coverage (all 8 values)
+        for (int pcs = 0; pcs <= 7; pcs++) begin
+            tx = hazard_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.c_pc_src_valid.constraint_mode(0);
+            if (!tx.randomize() with {
+                trap_flush == 0; branch_taken == 0;
+                pc_src == pcs[2:0];
+                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
+            }) `uvm_fatal("BCOV05","pcsrc fwd-gate fail")
+            tx.trans_id = tx_id_counter++;
+            tx.trans_type = $sformatf("BCOV05_PCSRC_FWDGATE_%0b", pcs[2:0]);
+            finish_item(tx);
+        end
+
+        `uvm_info("BCOV05","branch_taken + pc_src forwarding-gate sweep done", UVM_LOW)
     endtask
 endclass
 

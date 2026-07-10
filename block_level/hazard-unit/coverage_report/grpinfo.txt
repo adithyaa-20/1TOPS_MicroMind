@@ -54,16 +54,16 @@ User Defined Bins for cp_pc_src
 Excluded/Illegal bins
 
 NAME     COUNT STATUS   
-pc_other 6647  Excluded 
+pc_other 6575  Excluded 
 
 
 Covered bins
 
 NAME       COUNT AT LEAST 
-pc_trap    1926  1        
-pc_jump    1818  1        
-pc_branch  1932  1        
-pc_next_in 5385  1        
+pc_trap    1930  1        
+pc_jump    1814  1        
+pc_branch  1926  1        
+pc_next_in 5383  1        
 
 
 -------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ Bins
 
 NAME      COUNT AT LEAST 
 flush     6987  1        
-not_flush 10721 1        
+not_flush 10641 1        
 
 
 -------------------------------------------------------------------------------
@@ -102,13 +102,13 @@ Bins
 
 cp_pc_src  cp_trap_flush COUNT AT LEAST 
 pc_trap    flush         888   1        
-pc_trap    not_flush     1038  1        
+pc_trap    not_flush     1042  1        
 pc_jump    flush         870   1        
-pc_jump    not_flush     948   1        
-pc_branch  flush         938   1        
-pc_branch  not_flush     994   1        
-pc_next_in flush         1122  1        
-pc_next_in not_flush     4263  1        
+pc_jump    not_flush     944   1        
+pc_branch  flush         936   1        
+pc_branch  not_flush     990   1        
+pc_next_in flush         1124  1        
+pc_next_in not_flush     4259  1        
 
 
 Group : $unit::hazard_coverage::cg_trap_flush
@@ -159,7 +159,7 @@ Bins
 
 NAME    COUNT AT LEAST 
 trap    6987  1        
-no_trap 10721 1        
+no_trap 10641 1        
 
 
 Group : $unit::hazard_coverage::cg_mdbusy_loaduse
@@ -219,7 +219,7 @@ Bins
 
 NAME COUNT AT LEAST 
 busy 7470  1        
-idle 10238 1        
+idle 10158 1        
 
 
 -------------------------------------------------------------------------------
@@ -238,7 +238,7 @@ Bins
 
 NAME      COUNT AT LEAST 
 hazard    1360  1        
-no_hazard 16348 1        
+no_hazard 16268 1        
 
 
 -------------------------------------------------------------------------------
@@ -259,7 +259,7 @@ Bins
 cp_mdbusy cp_loaduse COUNT AT LEAST 
 busy      no_hazard  7204  1        
 busy      hazard     266   1        
-idle      no_hazard  9144  1        
+idle      no_hazard  9064  1        
 idle      hazard     1094  1        
 
 
@@ -320,8 +320,8 @@ User Defined Bins for cp_mem_r
 Bins
 
 NAME    COUNT AT LEAST 
-load    8440  1        
-no_load 9268  1        
+load    8446  1        
+no_load 9182  1        
 
 
 -------------------------------------------------------------------------------
@@ -339,8 +339,8 @@ User Defined Bins for cp_reg_wr
 Bins
 
 NAME  COUNT AT LEAST 
-wr    9236  1        
-no_wr 8472  1        
+wr    9248  1        
+no_wr 8380  1        
 
 
 -------------------------------------------------------------------------------
@@ -358,8 +358,8 @@ User Defined Bins for cp_rd_ie_zero
 Bins
 
 NAME   COUNT AT LEAST 
-is_x0  535   1        
-not_x0 17173 1        
+is_x0  531   1        
+not_x0 17097 1        
 
 
 -------------------------------------------------------------------------------
@@ -379,13 +379,13 @@ Bins
 
 cp_mem_r cp_reg_wr cp_rd_ie_zero COUNT AT LEAST 
 load     wr        is_x0         146   1        
-load     wr        not_x0        4616  1        
+load     wr        not_x0        4620  1        
 load     no_wr     is_x0         116   1        
-load     no_wr     not_x0        3562  1        
+load     no_wr     not_x0        3564  1        
 no_load  wr        is_x0         134   1        
-no_load  wr        not_x0        4340  1        
-no_load  no_wr     not_x0        4655  1        
-no_load  no_wr     is_x0         139   1        
+no_load  wr        not_x0        4348  1        
+no_load  no_wr     not_x0        4565  1        
+no_load  no_wr     is_x0         135   1        
 
 
 Group : $unit::hazard_coverage::cg_use_rs_match
@@ -446,8 +446,8 @@ User Defined Bins for cp_use_rs1
 Bins
 
 NAME   COUNT AT LEAST 
-use    9757  1        
-no_rs1 7951  1        
+use    9717  1        
+no_rs1 7911  1        
 
 
 -------------------------------------------------------------------------------
@@ -465,8 +465,8 @@ User Defined Bins for cp_use_rs2
 Bins
 
 NAME   COUNT AT LEAST 
-use    9081  1        
-no_rs2 8627  1        
+use    9051  1        
+no_rs2 8577  1        
 
 
 -------------------------------------------------------------------------------
@@ -484,8 +484,8 @@ User Defined Bins for cp_rs1_match
 Bins
 
 NAME     COUNT AT LEAST 
-match    2409  1        
-no_match 15299 1        
+match    2403  1        
+no_match 15225 1        
 
 
 -------------------------------------------------------------------------------
@@ -503,8 +503,8 @@ User Defined Bins for cp_rs2_match
 Bins
 
 NAME     COUNT AT LEAST 
-match    987   1        
-no_match 16721 1        
+match    985   1        
+no_match 16643 1        
 
 
 -------------------------------------------------------------------------------
@@ -523,22 +523,22 @@ Automatically Generated Cross Bins for cx_use_match
 Bins
 
 cp_use_rs1 cp_use_rs2 cp_rs1_match cp_rs2_match COUNT AT LEAST 
-use        use        match        no_match     1012  1        
+use        use        match        no_match     1008  1        
 use        use        match        match        174   1        
 use        use        no_match     match        282   1        
-use        use        no_match     no_match     3677  1        
+use        use        no_match     no_match     3669  1        
 use        no_rs2     match        match        24    1        
 use        no_rs2     match        no_match     898   1        
 use        no_rs2     no_match     match        130   1        
-use        no_rs2     no_match     no_match     3560  1        
+use        no_rs2     no_match     no_match     3532  1        
 no_rs1     use        match        match        8     1        
 no_rs1     use        match        no_match     150   1        
-no_rs1     use        no_match     no_match     3554  1        
-no_rs1     use        no_match     match        224   1        
-no_rs1     no_rs2     match        no_match     132   1        
+no_rs1     use        no_match     no_match     3538  1        
+no_rs1     use        no_match     match        222   1        
+no_rs1     no_rs2     match        no_match     130   1        
 no_rs1     no_rs2     match        match        11    1        
 no_rs1     no_rs2     no_match     match        134   1        
-no_rs1     no_rs2     no_match     no_match     3738  1        
+no_rs1     no_rs2     no_match     no_match     3718  1        
 
 
 Group : $unit::hazard_coverage::cg_rd_ie_range
@@ -597,9 +597,9 @@ User Defined Bins for cp_rd_ie
 Bins
 
 NAME COUNT AT LEAST 
-high 8287  1        
-low  8886  1        
-x0   535   1        
+high 8249  1        
+low  8848  1        
+x0   531   1        
 
 
 -------------------------------------------------------------------------------
@@ -617,8 +617,8 @@ User Defined Bins for cp_mem_r
 Bins
 
 NAME    COUNT AT LEAST 
-load    8440  1        
-no_load 9268  1        
+load    8446  1        
+no_load 9182  1        
 
 
 -------------------------------------------------------------------------------
@@ -637,12 +637,12 @@ Automatically Generated Cross Bins for cx_rd_ie_memr
 Bins
 
 cp_rd_ie cp_mem_r COUNT AT LEAST 
-high     load     3936  1        
-high     no_load  4351  1        
-low      load     4242  1        
-low      no_load  4644  1        
+high     load     3938  1        
+high     no_load  4311  1        
+low      load     4246  1        
+low      no_load  4602  1        
 x0       load     262   1        
-x0       no_load  273   1        
+x0       no_load  269   1        
 
 
 Group : $unit::hazard_coverage::cg_stalls
@@ -702,7 +702,7 @@ Bins
 
 NAME     COUNT AT LEAST 
 stall    7397  1        
-no_stall 10311 1        
+no_stall 10231 1        
 
 
 -------------------------------------------------------------------------------
@@ -721,7 +721,7 @@ Bins
 
 NAME     COUNT AT LEAST 
 stall    7423  1        
-no_stall 10285 1        
+no_stall 10205 1        
 
 
 -------------------------------------------------------------------------------
@@ -743,7 +743,7 @@ cp_stall_i cp_stall_d COUNT AT LEAST
 stall      stall      3737  1        
 stall      no_stall   3660  1        
 no_stall   stall      3686  1        
-no_stall   no_stall   6625  1        
+no_stall   no_stall   6545  1        
 
 
 Group : $unit::hazard_coverage::cg_buffer_stalld
@@ -803,7 +803,7 @@ Bins
 
 NAME      COUNT AT LEAST 
 empty     7207  1        
-not_empty 10501 1        
+not_empty 10421 1        
 
 
 -------------------------------------------------------------------------------
@@ -822,7 +822,7 @@ Bins
 
 NAME     COUNT AT LEAST 
 stall    7423  1        
-no_stall 10285 1        
+no_stall 10205 1        
 
 
 -------------------------------------------------------------------------------
@@ -844,7 +844,7 @@ cp_buf_empty cp_stall_d COUNT AT LEAST
 empty        stall      3573  1        
 empty        no_stall   3634  1        
 not_empty    stall      3850  1        
-not_empty    no_stall   6651  1        
+not_empty    no_stall   6571  1        
 
 
 Group : $unit::hazard_coverage::cg_priority_chain
@@ -894,13 +894,13 @@ User Defined Bins for cp_prio
 Bins
 
 NAME            COUNT AT LEAST 
-level_6_buffer  88    1        
-level_5_stalld  228   1        
-level_4_stalli  570   1        
-level_3_loaduse 1024  1        
-level_2_mdbusy  786   1        
-level_1_flush   13445 1        
-level_0_idle    1567  1        
+level_6_buffer  228   1        
+level_5_stalld  526   1        
+level_4_stalli  1088  1        
+level_3_loaduse 520   1        
+level_2_mdbusy  1948  1        
+level_1_flush   12249 1        
+level_0_idle    1069  1        
 
 
 Group : $unit::hazard_coverage::cg_forwarding
@@ -961,7 +961,7 @@ Bins
 
 NAME   COUNT AT LEAST 
 fwd    672   1        
-no_fwd 17036 1        
+no_fwd 16956 1        
 
 
 -------------------------------------------------------------------------------
@@ -980,7 +980,7 @@ Bins
 
 NAME   COUNT AT LEAST 
 fwd    84    1        
-no_fwd 17624 1        
+no_fwd 17544 1        
 
 
 -------------------------------------------------------------------------------
@@ -998,8 +998,8 @@ User Defined Bins for cp_flush
 Bins
 
 NAME     COUNT AT LEAST 
-flush    13445 1        
-no_flush 4263  1        
+flush    12249 1        
+no_flush 5379  1        
 
 
 -------------------------------------------------------------------------------
@@ -1020,11 +1020,11 @@ Automatically Generated Cross Bins for cx_fw_flush
 Bins
 
 cp_fw1 cp_fw2 cp_flush COUNT AT LEAST 
-fwd    fwd    no_flush 16    1        
-fwd    no_fwd no_flush 656   1        
-no_fwd fwd    no_flush 68    1        
-no_fwd no_fwd flush    13445 1        
-no_fwd no_fwd no_flush 3523  1        
+fwd    fwd    no_flush 8     1        
+fwd    no_fwd no_flush 332   1        
+no_fwd fwd    no_flush 30    1        
+no_fwd no_fwd flush    11879 1        
+no_fwd no_fwd no_flush 5009  1        
 
 
 User Defined Cross Bins for cx_fw_flush

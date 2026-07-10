@@ -41,6 +41,7 @@ class hazard_seq_item extends uvm_sequence_item;
     rand logic        md_busy;      // MUL/DIV busy
     rand logic        trap_flush;   // Trap/exception flush
     rand logic [2:0]  pc_src;       // PC source select
+    rand logic        branch_taken;
 
     // ---------------------------------------------------------
     // SECTION 2 - DUT OUTPUT FIELDS (sampled by monitor)
@@ -53,6 +54,7 @@ class hazard_seq_item extends uvm_sequence_item;
     logic        dut_flush_buffer;
     logic        dut_fw_1;
     logic        dut_fw_2;
+    logic        dut_flush_i;
 
     // ---------------------------------------------------------
     // SECTION 3 - GOLDEN MODEL EXPECTED OUTPUTS
@@ -65,6 +67,7 @@ class hazard_seq_item extends uvm_sequence_item;
     logic        exp_flush_buffer;
     logic        exp_fw_1;
     logic        exp_fw_2;
+    logic        exp_flush_i;
 
     // ---------------------------------------------------------
     // SECTION 4 - PER-OUTPUT PASS FLAGS
@@ -77,6 +80,7 @@ class hazard_seq_item extends uvm_sequence_item;
     bit          pass_flush_buffer;
     bit          pass_fw_1;
     bit          pass_fw_2;
+    bit          pass_flush_i;
     bit          pass;              // overall pass
 
     // Transaction label (set by sequence)
@@ -180,7 +184,7 @@ class hazard_seq_item extends uvm_sequence_item;
 
     // Returns 1 if flush condition is active
     function bit is_flush_condition();
-        return (trap_flush || (pc_src != `PC_NEXT_IN));
+        return (trap_flush || branch_taken);
     endfunction
 
     // Returns 1 if load-use hazard condition is met
@@ -216,10 +220,11 @@ class hazard_seq_item extends uvm_sequence_item;
         pass_flush_buffer = (dut_flush_buffer === exp_flush_buffer);
         pass_fw_1         = (dut_fw_1         === exp_fw_1);
         pass_fw_2         = (dut_fw_2         === exp_fw_2);
+	pass_flush_i      = (dut_flush_i      === exp_flush_i);
 
         pass = pass_pc_freeze & pass_if_id_flush & pass_if_id_stall &
                pass_id_ie_flush & pass_id_ie_stall & pass_flush_buffer &
-               pass_fw_1 & pass_fw_2;
+               pass_fw_1 & pass_fw_2 & pass_flush_i;
     endfunction
 
     // ---------------------------------------------------------

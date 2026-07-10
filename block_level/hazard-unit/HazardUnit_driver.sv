@@ -75,6 +75,7 @@ class hazard_driver extends uvm_driver #(hazard_seq_item);
         vif.drv_cb.md_busy     <= 1'b0;
         vif.drv_cb.trap_flush  <= 1'b0;
         vif.drv_cb.pc_src      <= `PC_NEXT_IN;
+	vif.drv_cb.branch_taken <= 1'b0;
     endtask
 
     // ─────────────────────────────────────────────────────────
@@ -97,6 +98,7 @@ class hazard_driver extends uvm_driver #(hazard_seq_item);
         vif.drv_cb.md_busy      <= tx.md_busy;
         vif.drv_cb.trap_flush   <= tx.trap_flush;
         vif.drv_cb.pc_src       <= tx.pc_src;
+	vif.drv_cb.branch_taken <= tx.branch_taken;
 
         // Wait one more clock for combinational outputs to settle
         @(vif.drv_cb);

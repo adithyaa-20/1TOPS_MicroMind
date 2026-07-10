@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/hazard-unit/./simv_ext -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name hazard_regression_v1 +UVM_TESTNAME=hazard_regression_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 16 13:57 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul  9 10:20 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -24,7 +24,7 @@ UVM-1.2.Synopsys
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
-UVM_INFO HazardUnit_tb_top.sv(134) @ 0: reporter [TB_TOP] 
+UVM_INFO HazardUnit_tb_top.sv(138) @ 0: reporter [TB_TOP] 
 ╔══════════════════════════════════════════╗             
 ║  RISC-V HazardUnit UVM Testbench         ║             
 ║  Block Level Verification Start          ║             
@@ -65,51 +65,51 @@ uvm_test_top               hazard_regression_test      -     @346
 ------------------------------------------------------------------
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO HazardUnit_seq.sv(1846) @ 0: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ SANITY ═══
+UVM_INFO HazardUnit_seq.sv(1870) @ 0: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ SANITY ═══
 UVM_INFO HazardUnit_seq.sv(115) @ 25: uvm_test_top.env.agt.sqr@@sanity [TS01] Sanity done
-UVM_INFO HazardUnit_seq.sv(1849) @ 25: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ DIRECTED ═══
-UVM_INFO HazardUnit_seq.sv(1865) @ 325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Directed DONE
-UVM_INFO HazardUnit_seq.sv(1867) @ 325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ RANDOM ═══
+UVM_INFO HazardUnit_seq.sv(1873) @ 25: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ DIRECTED ═══
+UVM_INFO HazardUnit_seq.sv(1889) @ 325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Directed DONE
+UVM_INFO HazardUnit_seq.sv(1891) @ 325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ RANDOM ═══
 UVM_INFO HazardUnit_seq.sv(414) @ 100325: uvm_test_top.env.agt.sqr@@tr01 [TR01] Full random done — 5000 cycles
 UVM_INFO HazardUnit_seq.sv(436) @ 110325: uvm_test_top.env.agt.sqr@@tr02 [TR02] pc_src sweep done — 500 cycles
-UVM_INFO HazardUnit_seq.sv(1878) @ 110325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Random DONE
-UVM_INFO HazardUnit_seq.sv(1880) @ 110325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ CONSTRAINED RANDOM ═══
+UVM_INFO HazardUnit_seq.sv(1902) @ 110325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Random DONE
+UVM_INFO HazardUnit_seq.sv(1904) @ 110325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ CONSTRAINED RANDOM ═══
 UVM_INFO HazardUnit_seq.sv(477) @ 120325: uvm_test_top.env.agt.sqr@@tcr01 [TCR01] Weighted flush done: flush=150 no_flush=350
 UVM_INFO HazardUnit_seq.sv(505) @ 124325: uvm_test_top.env.agt.sqr@@tcr02 [TCR02] Load-use stress done — 200 tx
 UVM_INFO HazardUnit_seq.sv(532) @ 128325: uvm_test_top.env.agt.sqr@@tcr03 [TCR03] Fwd no-load done — 200 tx
 UVM_INFO HazardUnit_seq.sv(566) @ 132325: uvm_test_top.env.agt.sqr@@tcr04 [TCR04] Sim stalls done: both=80
 UVM_INFO HazardUnit_seq.sv(594) @ 134325: uvm_test_top.env.agt.sqr@@tcr05 [TCR05] md_busy+load-use done — 100 tx
-UVM_INFO HazardUnit_seq.sv(1906) @ 134325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Constrained Random DONE
-UVM_INFO HazardUnit_seq.sv(1908) @ 134325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ CORNER CASES ═══
-UVM_INFO HazardUnit_seq.sv(747) @ 134605: uvm_test_top.env.agt.sqr@@tcc07 [TCC07] pc_src sweep 1-7 done
-UVM_INFO HazardUnit_seq.sv(1916) @ 134605: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Corner Cases DONE
-UVM_INFO HazardUnit_seq.sv(1918) @ 134605: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ ERROR / ILLEGAL ═══
-UVM_INFO HazardUnit_seq.sv(776) @ 134765: uvm_test_top.env.agt.sqr@@te01 [TE01] Undefined pc_src sweep done
-UVM_INFO HazardUnit_seq.sv(797) @ 135165: uvm_test_top.env.agt.sqr@@te02 [TE02] rd_ie sweep done
-UVM_INFO HazardUnit_seq.sv(1922) @ 135185: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Error/Illegal DONE
-UVM_INFO HazardUnit_seq.sv(1924) @ 135185: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ BRANCH COVERAGE CLOSURE ═══
-UVM_INFO HazardUnit_seq.sv(1115) @ 136085: uvm_test_top.env.agt.sqr@@bcov01 [BCOV01] Priority isolation done
-UVM_INFO HazardUnit_seq.sv(1351) @ 139085: uvm_test_top.env.agt.sqr@@bcov02 [BCOV02] Preemption sequence done
-UVM_INFO HazardUnit_seq.sv(1466) @ 141085: uvm_test_top.env.agt.sqr@@bcov03 [BCOV03] Load-use sub-expression done
-UVM_INFO HazardUnit_seq.sv(1580) @ 143685: uvm_test_top.env.agt.sqr@@bcov04 [BCOV04] Forwarding sub-expression done
-UVM_INFO HazardUnit_seq.sv(1632) @ 145485: uvm_test_top.env.agt.sqr@@bcov05 [BCOV05] pc_src branch arms done
-UVM_INFO HazardUnit_seq.sv(1828) @ 149085: uvm_test_top.env.agt.sqr@@bcov06 [BCOV06] Short-circuit sub-expression closure done
-UVM_INFO HazardUnit_seq.sv(1931) @ 149085: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Branch Coverage Closure DONE
-UVM_INFO HazardUnit_seq.sv(1933) @ 149085: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ STRESS ═══
-UVM_INFO HazardUnit_seq.sv(855) @ 153085: uvm_test_top.env.agt.sqr@@tst01 [TST01] B2B load-use done — 200 cycles
-UVM_INFO HazardUnit_seq.sv(879) @ 155085: uvm_test_top.env.agt.sqr@@tst02 [TST02] Rapid flush done — 100 cycles
-UVM_INFO HazardUnit_seq.sv(905) @ 157085: uvm_test_top.env.agt.sqr@@tst03 [TST03] Fwd every cycle done — 100 cycles
-UVM_INFO HazardUnit_seq.sv(927) @ 177085: uvm_test_top.env.agt.sqr@@tst04 [TST04] Max random done — 1000 tx
-UVM_INFO HazardUnit_seq.sv(1954) @ 177085: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Stress DONE
-UVM_INFO HazardUnit_seq.sv(1956) @ 177085: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══════════════════════════════════
+UVM_INFO HazardUnit_seq.sv(1930) @ 134325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Constrained Random DONE
+UVM_INFO HazardUnit_seq.sv(1932) @ 134325: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ CORNER CASES ═══
+UVM_INFO HazardUnit_seq.sv(760) @ 134645: uvm_test_top.env.agt.sqr@@tcc07 [TCC07] branch_taken + pc_src sweep done
+UVM_INFO HazardUnit_seq.sv(1940) @ 134645: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Corner Cases DONE
+UVM_INFO HazardUnit_seq.sv(1942) @ 134645: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ ERROR / ILLEGAL ═══
+UVM_INFO HazardUnit_seq.sv(790) @ 134805: uvm_test_top.env.agt.sqr@@te01 [TE01] Undefined pc_src sweep done (forwarding gate only)
+UVM_INFO HazardUnit_seq.sv(811) @ 135205: uvm_test_top.env.agt.sqr@@te02 [TE02] rd_ie sweep done
+UVM_INFO HazardUnit_seq.sv(1946) @ 135225: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Error/Illegal DONE
+UVM_INFO HazardUnit_seq.sv(1948) @ 135225: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ BRANCH COVERAGE CLOSURE ═══
+UVM_INFO HazardUnit_seq.sv(1129) @ 136125: uvm_test_top.env.agt.sqr@@bcov01 [BCOV01] Priority isolation done
+UVM_INFO HazardUnit_seq.sv(1365) @ 139125: uvm_test_top.env.agt.sqr@@bcov02 [BCOV02] Preemption sequence done
+UVM_INFO HazardUnit_seq.sv(1480) @ 141125: uvm_test_top.env.agt.sqr@@bcov03 [BCOV03] Load-use sub-expression done
+UVM_INFO HazardUnit_seq.sv(1594) @ 143725: uvm_test_top.env.agt.sqr@@bcov04 [BCOV04] Forwarding sub-expression done
+UVM_INFO HazardUnit_seq.sv(1656) @ 144685: uvm_test_top.env.agt.sqr@@bcov05 [BCOV05] branch_taken + pc_src forwarding-gate sweep done
+UVM_INFO HazardUnit_seq.sv(1852) @ 148285: uvm_test_top.env.agt.sqr@@bcov06 [BCOV06] Short-circuit sub-expression closure done
+UVM_INFO HazardUnit_seq.sv(1955) @ 148285: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Branch Coverage Closure DONE
+UVM_INFO HazardUnit_seq.sv(1957) @ 148285: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══ STRESS ═══
+UVM_INFO HazardUnit_seq.sv(869) @ 152285: uvm_test_top.env.agt.sqr@@tst01 [TST01] B2B load-use done — 200 cycles
+UVM_INFO HazardUnit_seq.sv(893) @ 154285: uvm_test_top.env.agt.sqr@@tst02 [TST02] Rapid flush done — 100 cycles
+UVM_INFO HazardUnit_seq.sv(919) @ 156285: uvm_test_top.env.agt.sqr@@tst03 [TST03] Fwd every cycle done — 100 cycles
+UVM_INFO HazardUnit_seq.sv(941) @ 176285: uvm_test_top.env.agt.sqr@@tst04 [TST04] Max random done — 1000 tx
+UVM_INFO HazardUnit_seq.sv(1978) @ 176285: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] Stress DONE
+UVM_INFO HazardUnit_seq.sv(1980) @ 176285: uvm_test_top.env.agt.sqr@@regr_seq [HAZARD_REGR] ═══════════════════════════════════
   REGRESSION COMPLETE
 ═══════════════════════════════════
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 177085: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO HazardUnit_coverage.sv(281) @ 177085: uvm_test_top.env.cov [COV_REPORT] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 176285: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO HazardUnit_coverage.sv(281) @ 176285: uvm_test_top.env.cov [COV_REPORT] 
 ╔══════════════════════════════════════════════╗             
 ║  HAZARD UNIT COVERAGE REPORT                 ║             
 ╠══════════════════════════════════════════════╣             
-║  Samples taken      : 17708                   ║             
+║  Samples taken      : 17628                   ║             
 ║  Overall Coverage   : 100.00%                 ║             
 ╠══════════════════════════════════════════════╣             
 ║  CG01 pc_src×trap_flush  : 100.00%            ║             
@@ -123,12 +123,12 @@ UVM_INFO HazardUnit_coverage.sv(281) @ 177085: uvm_test_top.env.cov [COV_REPORT]
 ║  CG09 priority chain     : 100.00%            ║             
 ║  CG10 fw1×fw2×flush      : 100.00%            ║             
 ╚══════════════════════════════════════════════╝
-UVM_INFO HazardUnit_scoreboard.sv(312) @ 177085: uvm_test_top.env.sbd [SBD_REPORT] 
+UVM_INFO HazardUnit_scoreboard.sv(320) @ 176285: uvm_test_top.env.sbd [SBD_REPORT] 
 ╔══════════════════════════════════════════════╗             
 ║  HAZARD UNIT SCOREBOARD REPORT : PASSED     ║             
 ╠══════════════════════════════════════════════╣             
-║  Total Transactions : 17708                  ║             
-║  PASS               : 17708                  ║             
+║  Total Transactions : 17628                  ║             
+║  PASS               : 17628                  ║             
 ║  FAIL               : 0                      ║             
 ╠══════════════════════════════════════════════╣             
 ║  Per-signal fail counts:                     ║             
@@ -139,16 +139,17 @@ UVM_INFO HazardUnit_scoreboard.sv(312) @ 177085: uvm_test_top.env.sbd [SBD_REPOR
 ║    id_ie_stall  : 0                           ║             
 ║    flush_buffer : 0                           ║             
 ║    fw_1         : 0                           ║             
-║    fw_2         : 0                           ║             
+║    fw_2         : 0                           ║	     
+║    flush_i      : 0                           ║             
 ╠══════════════════════════════════════════════╣             
 ║  Assertion failures : 0                      ║             
 ╚══════════════════════════════════════════════╝
-UVM_INFO HazardUnit_test.sv(64) @ 177085: uvm_test_top [HAZARD_TEST] 
+UVM_INFO HazardUnit_test.sv(64) @ 176285: uvm_test_top [HAZARD_TEST] 
 ╔══════════════════════════════╗                 
 ║  TEST RESULT : PASSED        ║                 
 ║  Test : uvm_test_top          ║                 
 ╚══════════════════════════════╝
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 177085: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 176285: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -159,7 +160,7 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 177085: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 176285: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -203,26 +204,26 @@ UVM_FATAL :    0
 [UVMTOP]     1
 
 $finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time               177085
-"HazardUnit_assertion.sv", 257: hazard_tb_top.dut.u_hazard_assert.C01_FLUSH_SEEN, 17709 attempts, 13445 match
-"HazardUnit_assertion.sv", 258: hazard_tb_top.dut.u_hazard_assert.C02_TRAP_SEEN, 17709 attempts, 6987 match
-"HazardUnit_assertion.sv", 259: hazard_tb_top.dut.u_hazard_assert.C03_PCSRC_SEEN, 17709 attempts, 12323 match
-"HazardUnit_assertion.sv", 260: hazard_tb_top.dut.u_hazard_assert.C04_MDBUSY_SEEN, 17709 attempts, 786 match
-"HazardUnit_assertion.sv", 261: hazard_tb_top.dut.u_hazard_assert.C05_LOADUSE_SEEN, 17709 attempts, 1024 match
-"HazardUnit_assertion.sv", 262: hazard_tb_top.dut.u_hazard_assert.C06_STALLI_SEEN, 17709 attempts, 570 match
-"HazardUnit_assertion.sv", 263: hazard_tb_top.dut.u_hazard_assert.C07_STALLD_SEEN, 17709 attempts, 228 match
-"HazardUnit_assertion.sv", 264: hazard_tb_top.dut.u_hazard_assert.C08_BUFFER_SEEN, 17709 attempts, 88 match
-"HazardUnit_assertion.sv", 265: hazard_tb_top.dut.u_hazard_assert.C09_FW1_SEEN, 17709 attempts, 672 match
-"HazardUnit_assertion.sv", 266: hazard_tb_top.dut.u_hazard_assert.C10_FW2_SEEN, 17709 attempts, 84 match
-"HazardUnit_assertion.sv", 267: hazard_tb_top.dut.u_hazard_assert.C11_X0_SEEN, 17709 attempts, 535 match
-"HazardUnit_assertion.sv", 268: hazard_tb_top.dut.u_hazard_assert.C12_LOAD_NO_FWD, 17709 attempts, 4762 match
-"HazardUnit_assertion.sv", 269: hazard_tb_top.dut.u_hazard_assert.C13_IDLE_SEEN, 17709 attempts, 829 match
-"HazardUnit_assertion.sv", 272: hazard_tb_top.dut.u_hazard_assert.C14_A06_VIOLATION, 17709 attempts, 786 match
+$finish at simulation time               176285
+"HazardUnit_assertion.sv", 259: hazard_tb_top.dut.u_hazard_assert.C01_FLUSH_SEEN, 17629 attempts, 12249 match
+"HazardUnit_assertion.sv", 260: hazard_tb_top.dut.u_hazard_assert.C02_TRAP_SEEN, 17629 attempts, 6987 match
+"HazardUnit_assertion.sv", 261: hazard_tb_top.dut.u_hazard_assert.C03_PCSRC_SEEN, 17629 attempts, 12245 match
+"HazardUnit_assertion.sv", 262: hazard_tb_top.dut.u_hazard_assert.C04_MDBUSY_SEEN, 17629 attempts, 1948 match
+"HazardUnit_assertion.sv", 263: hazard_tb_top.dut.u_hazard_assert.C05_LOADUSE_SEEN, 17629 attempts, 520 match
+"HazardUnit_assertion.sv", 264: hazard_tb_top.dut.u_hazard_assert.C06_STALLI_SEEN, 17629 attempts, 1088 match
+"HazardUnit_assertion.sv", 265: hazard_tb_top.dut.u_hazard_assert.C07_STALLD_SEEN, 17629 attempts, 526 match
+"HazardUnit_assertion.sv", 266: hazard_tb_top.dut.u_hazard_assert.C08_BUFFER_SEEN, 17629 attempts, 228 match
+"HazardUnit_assertion.sv", 267: hazard_tb_top.dut.u_hazard_assert.C09_FW1_SEEN, 17629 attempts, 672 match
+"HazardUnit_assertion.sv", 268: hazard_tb_top.dut.u_hazard_assert.C10_FW2_SEEN, 17629 attempts, 84 match
+"HazardUnit_assertion.sv", 269: hazard_tb_top.dut.u_hazard_assert.C11_X0_SEEN, 17629 attempts, 531 match
+"HazardUnit_assertion.sv", 270: hazard_tb_top.dut.u_hazard_assert.C12_LOAD_NO_FWD, 17629 attempts, 4766 match
+"HazardUnit_assertion.sv", 271: hazard_tb_top.dut.u_hazard_assert.C13_IDLE_SEEN, 17629 attempts, 701 match
+"HazardUnit_assertion.sv", 274: hazard_tb_top.dut.u_hazard_assert.C14_A06_VIOLATION, 17629 attempts, 1948 match
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 177085
-CPU Time:      0.640 seconds;       Data structure size:   0.7Mb
-Tue Jun 16 13:57:58 2026
+Time: 176285
+CPU Time:      0.660 seconds;       Data structure size:   0.7Mb
+Thu Jul  9 10:20:53 2026

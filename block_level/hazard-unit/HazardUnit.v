@@ -1,119 +1,3 @@
-//======================================================================================================================
-//Algorithm Flow chart
-//======================================================================================================================
-/*
-                        +---------------------------+
-                        |         START             |
-                        +---------------------------+
-                                    |
-                                    v
-                        +---------------------------+
-                        |   Set ALL outputs = 0     |
-                        |   (Safe Default State)    |
-                        +---------------------------+
-                                    |
-                                    v
-                   +----------------------------------+
-                   |  Is TRAP or BRANCH/JUMP taken?  |
-                   |  (trap_flush OR pc_src != NEXT) |
-                   +----------------------------------+
-                          |               |
-                         YES              NO
-                          |               |
-                          v               v
-              +--------------------+    +----------------------------------+
-              | FLUSH PIPELINE     |    |      Is Multiply/Divide BUSY?    |
-              | - if_id_flush  = 1 |    |           (md_busy == 1)         |
-              | - id_ie_flush  = 1 |    +----------------------------------+
-              | - flush_buffer = 1 |           |               |
-              +--------------------+          YES              NO
-                          |                    |               |
-                          |                    v               v
-                          |        +-------------------+   +-------------------------------------------+
-                          |        | FREEZE PIPELINE   |   |  Is LOAD-USE HAZARD present?              |
-                          |        | - pc_freeze   = 1 |   |  (rs1 or rs2 matches rd_ie                |
-                          |        | - if_id_stall = 1 |   |   AND instruction is a LOAD (mem_r == 1)) |
-                          |        +-------------------+   +-------------------------------------------+
-                          |                    |                  |              |
-                          |                    |                 YES             NO
-                          |                    |                  |              |
-                          |                    |                  v              v
-                          |                    |     +--------------------+   +----------------------+
-                          |                    |     | STALL + NOP BUBBLE |   | Is INSTRUCTION STALL?|
-                          |                    |     | - pc_freeze   = 1  |   |   (stall_i == 1)     |
-                          |                    |     | - if_id_stall = 1  |   +----------------------+
-                          |                    |     | - id_ie_flush = 1  |          |           |
-                          |                    |     | (flush bcoz same   |          |           |
-                          |                    |     |  inst may execute  |          |           |
-                          |                    |     |       again)       |          |           |           
-                          |                    |     +--------------------+         YES          NO
-                          |                    |                  |                  |           |
-                          |                    |                  |                  v           v
-                          |                    |                  |     +-------------------+  +------------------+
-                          |                    |                  |     | FREEZE FETCH      |  | Is DATA STALL?   |
-                          |                    |                  |     | - pc_freeze   = 1 |  |  (stall_d == 1)  |
-                          |                    |                  |     | - if_id_stall = 1 |  +------------------+
-                          |                    |                  |     +-------------------+       |           |
-                          |                    |                  |                  |             YES         NO
-                          |                    |                  |                  |              |           |
-                          |                    |                  |                  |              v           |
-                          |                    |                  |                  |  +--------------------+  |
-                          |                    |                  |                  |  | FREEZE FETCH+DECODE|  |
-                          |                    |                  |                  |  | - pc_freeze    = 1 |  |
-                          |                    |                  |                  |  | - if_id_stall  = 1 |  |
-                          |                    |                  |                  |  | - id_ie_stall  = 1 |  |
-                          |                    |                  |                  |  +--------------------+  |
-                          |                    |                  |                  |              |           v
-                          |                    |                  |                  |              |   +--------------------+
-                          |                    |                  |                  |              |   | Is BUFFER EMPTY?   |
-                          |                    |                  |                  |              |   |  (buffer_empty==1) |
-                          |                    |                  |                  |              |   +--------------------+
-                          |                    |                  |                  |              |        |         |
-                          |                    |                  |                  |              |       YES        NO
-                          |                    |                  |                  |              |        |         |
-                          |                    |                  |                  |              |        v         |
-                          |                    |                  |                  |              |  +------------+  |
-                          |                    |                  |                  |              |  | STALL FETCH|  |
-                          |                    |                  |                  |              |  | if_id_stall|  |
-                          |                    |                  |                  |              |  |    = 1     |  |
-                          |                    |                  |                  |              |  +------------+  |
-                          |                    |                  |                  |              |        |         |
-                          +--------------------+------------------+------------------+--------------+--------+---------+
-                                                                                    |
-                                                                                    v
-                                                            +-----------------------------------------------+
-                                                            |         FORWARDING CHECK  (Always runs)       |
-                                                            +-----------------------------------------------+
-                                                                        |                       |
-                                                                        v                       v
-                                                          +-------------------------+ +-------------------------+
-                                                          | Does RS1 need forward?  | | Does RS2 need forward?  |
-                                                          | rs1 == rd_ie AND        | | rs2 == rd_ie AND        |
-                                                          | use_rs1 AND reg_wr      | | use_rs2 AND reg_wr      |
-                                                          | AND NOT mem_r           | | AND NOT mem_r           |
-                                                          | AND rd != x0            | | AND rd != x0            |
-                                                          +-------------------------+ +-------------------------+
-                                                                 |        |                  |        |
-                                                                YES       NO                YES       NO
-                                                                 |        |                  |        |
-                                                                 v        v                  v        v
-                                                           +--------+ +------+          +--------+ +------+
-                                                           | fw_1=1 | |fw_1=0|          | fw_2=1 | |fw_2=0|
-                                                           +--------+ +------+          +--------+ +------+
-                                                                 |        |                  |        |
-                                                                 +--------+------------------+--------+
-                                                                                    |
-                                                                                    v
-                                                                          +------------------+
-                                                                          |       END        |
-                                                                          +------------------+
-*/
-
-
-//======================================================================================================================
-//RTL CODE
-//======================================================================================================================
-
 `include "header.vh"
 
 module HazardUnit #(
@@ -131,6 +15,7 @@ module HazardUnit #(
     input wire use_rs1,
     input wire use_rs2,
     input wire md_busy,
+    input wire branch_taken,
     input wire trap_flush,
     input wire [PC_SRC_WIDTH-1:0] pc_src,
 
@@ -139,6 +24,7 @@ module HazardUnit #(
     output reg if_id_stall,
     output reg id_ie_flush,
     output reg id_ie_stall,
+    output reg flush_i,
     output reg flush_buffer,
     output reg fw_1,
     output reg fw_2
@@ -155,12 +41,14 @@ always @(*) begin
     flush_buffer  = 1'b0;
     fw_1          = 1'b0;
     fw_2          = 1'b0;
+    flush_i       = 1'b0; 
 
     // Control hazard / trap
-    if (trap_flush || pc_src != `PC_NEXT_IN) begin
+    if (trap_flush || branch_taken ) begin
         if_id_flush  = 1'b1;
         id_ie_flush  = 1'b1;
         flush_buffer = 1'b1;
+	flush_i = 1'b1;
     end
 
     // Mult/Div busy
@@ -183,7 +71,6 @@ always @(*) begin
 
     // Instruction stall
     else if (stall_i) begin
-        if_id_stall = 1'b1;
         pc_freeze   = 1'b1;
     end
 
