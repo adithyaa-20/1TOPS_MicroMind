@@ -4,102 +4,123 @@
 `include "header.vh"
 
 class InstructionDecoder_seq_item extends uvm_sequence_item;
-    `uvm_object_utils(InstructionDecoder_seq_item)
 
-    //-------------------------------------------------------------------------
-    // Stimulus field
-    //-------------------------------------------------------------------------
-    rand logic [31:0] inst_out;
+    // Stimulus
+    rand bit [31:0] inst_out;
 
-    //-------------------------------------------------------------------------
-    // Response fields (captured by monitor)
-    //-------------------------------------------------------------------------
-    logic [6:0]  op_code;
-    logic [2:0]  fn_3;
-    logic [6:0]  fn_7;
-    logic [4:0]  rs_1;
-    logic [4:0]  rs_2;
-    logic [4:0]  rd;
-    logic [31:0] imm;
-    logic [31:0] zimm;
-    logic        csr_imm_sel;
-    logic        illegal_inst;
-    logic        ecall;
-    logic        ebreak;
-    logic        csr_enable;
-    logic        mret;
+    // Captured DUT outputs (filled by monitor, used by scoreboard/coverage)
+    bit [6:0]  op_code;
+    bit [2:0]  fn_3;
+    bit [6:0]  fn_7;
+    bit [4:0]  rs_1;
+    bit [4:0]  rs_2;
+    bit [4:0]  rd;
+    bit [31:0] imm;
+    bit [4:0]  zimm;
+    bit        csr_imm_sel;
+    bit        illegal_inst;
+    bit        ecall;
+    bit        ebreak;
+    bit        csr_enable;
+    bit        mret;
 
-    //-------------------------------------------------------------------------
-    // Opcode shortcuts (derived from inst_out[6:0])
-    //-------------------------------------------------------------------------
-    // R-type
-    constraint c_rtype {
-        inst_out[6:0] == `OPCODE_RTYPE -> (
-            // fn7 may be NORMAL, ALT (SUB/SRA), or M-extension
-            inst_out[31:25] inside {`FUNCT7_NORMAL, `FUNCT7_ALT, 7'b0000001}
-        );
+    `uvm_object_utils_begin(InstructionDecoder_seq_item)
+        `uvm_field_int(inst_out,      UVM_ALL_ON)
+        `uvm_field_int(op_code,       UVM_ALL_ON)
+        `uvm_field_int(fn_3,          UVM_ALL_ON)
+        `uvm_field_int(fn_7,          UVM_ALL_ON)
+        `uvm_field_int(rs_1,          UVM_ALL_ON)
+        `uvm_field_int(rs_2,          UVM_ALL_ON)
+        `uvm_field_int(rd,            UVM_ALL_ON)
+        `uvm_field_int(imm,           UVM_ALL_ON)
+        `uvm_field_int(zimm,          UVM_ALL_ON)
+        `uvm_field_int(csr_imm_sel,   UVM_ALL_ON)
+        `uvm_field_int(illegal_inst,  UVM_ALL_ON)
+        `uvm_field_int(ecall,         UVM_ALL_ON)
+        `uvm_field_int(ebreak,        UVM_ALL_ON)
+        `uvm_field_int(csr_enable,    UVM_ALL_ON)
+        `uvm_field_int(mret,          UVM_ALL_ON)
+    `uvm_object_utils_end
+
+    // Bias random generation toward legal opcodes (with a couple of
+    // illegal ones mixed in) so pure-random sequences still land on
+    // meaningful bins; directed sequences hit the exact corner cases.
+    constraint c_opcode_dist {
+        inst_out[6:0] inside {
+            `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE, `OPCODE_JALR,
+            `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_LUI,   `OPCODE_AUIPC,
+            `OPCODE_JAL,   `OPCODE_SYSTEM,
+            7'h7F, 7'h55, 7'h00
+        };
     }
 
-    // JALR must have fn3==0 to be legal
-    constraint c_jalr_legal {
-        // soft: most JALR stimuli should be legal
-        soft inst_out[6:0] == `OPCODE_JALR -> inst_out[14:12] == `FUNCT3_0;
-    }
-
-    // SYSTEM fn3==000 sub-encodings
-    constraint c_system_priv {
-        soft inst_out[6:0] == `OPCODE_SYSTEM ->
-            inst_out[14:12] inside {3'b000, 3'b001, 3'b010, 3'b011,
-                                    3'b100, 3'b101, 3'b110, 3'b111};
-    }
-
-    //-------------------------------------------------------------------------
-    // Constructor
-    //-------------------------------------------------------------------------
     function new(string name = "InstructionDecoder_seq_item");
         super.new(name);
     endfunction
 
-    //-------------------------------------------------------------------------
-    // do_copy
-    //-------------------------------------------------------------------------
-    function void do_copy(uvm_object rhs);
-        InstructionDecoder_seq_item rhs_;
-        if (!$cast(rhs_, rhs))
-            `uvm_fatal("SEQ_ITEM", "Cast failed in do_copy")
-        super.do_copy(rhs);
-        inst_out     = rhs_.inst_out;
-        op_code      = rhs_.op_code;
-        fn_3         = rhs_.fn_3;
-        fn_7         = rhs_.fn_7;
-        rs_1         = rhs_.rs_1;
-        rs_2         = rhs_.rs_2;
-        rd           = rhs_.rd;
-        imm          = rhs_.imm;
-        zimm         = rhs_.zimm;
-        csr_imm_sel  = rhs_.csr_imm_sel;
-        illegal_inst = rhs_.illegal_inst;
-        ecall        = rhs_.ecall;
-        ebreak       = rhs_.ebreak;
-        csr_enable   = rhs_.csr_enable;
-        mret         = rhs_.mret;
+    //--------------------------------------------------------------
+    // Directed instruction builders (used by directed sequences)
+    //--------------------------------------------------------------
+    function void build_rtype(bit [4:0] rs1, rs2, rd_f, bit [2:0] f3, bit [6:0] f7);
+        inst_out = {f7, rs2, rs1, f3, rd_f, `OPCODE_RTYPE};
     endfunction
 
-    //-------------------------------------------------------------------------
-    // convert2string
-    //-------------------------------------------------------------------------
-    function string convert2string();
-        return {$sformatf(
-            "inst=0x%08h op=%07b fn3=%03b fn7=%07b rs1=%0d rs2=%0d rd=%0d " ,
-            inst_out, op_code, fn_3, fn_7, rs_1, rs_2, rd                   ),
-            $sformatf(
-            "imm=0x%08h zimm=0x%08h csr_imm=%0b ill=%0b ecall=%0b " ,
-            imm, zimm, csr_imm_sel, illegal_inst, ecall                      ),
-            $sformatf(
-            "ebreak=%0b csr_en=%0b mret=%0b",
-            ebreak, csr_enable, mret                                          )};
+    function void build_itype_alu(bit [4:0] rs1, rd_f, bit [2:0] f3, bit [11:0] imm12, bit [6:0] f7 = `FUNCT7_NORMAL);
+        // SRLI/SRAI use fn_7-style top bits inside the immediate field;
+        // callers pass the full 12-bit immediate (including shamt/f7 bits).
+        inst_out = {imm12, rs1, f3, rd_f, `OPCODE_ITYPE};
     endfunction
 
-endclass : InstructionDecoder_seq_item
+    function void build_load(bit [4:0] rs1, rd_f, bit [2:0] f3, bit [11:0] imm12);
+        inst_out = {imm12, rs1, f3, rd_f, `OPCODE_LTYPE};
+    endfunction
 
-`endif // INSTRUCTIONDECODER_SEQ_ITEM_SV
+    function void build_jalr(bit [4:0] rs1, rd_f, bit [2:0] f3, bit [11:0] imm12);
+        inst_out = {imm12, rs1, f3, rd_f, `OPCODE_JALR};
+    endfunction
+
+    function void build_store(bit [4:0] rs1, rs2, bit [2:0] f3, bit [11:0] imm12);
+        inst_out = {imm12[11:5], rs2, rs1, f3, imm12[4:0], `OPCODE_STYPE};
+    endfunction
+
+    function void build_branch(bit [4:0] rs1, rs2, bit [2:0] f3, bit [12:0] imm13);
+        // imm13 = {imm[12],imm[11],imm[10:5],imm[4:1],1'b0} pre-shifted layout
+        inst_out = {imm13[12], imm13[10:5], rs2, rs1, f3, imm13[4:1], imm13[11], `OPCODE_BTYPE};
+    endfunction
+
+    function void build_lui(bit [4:0] rd_f, bit [19:0] imm20);
+        inst_out = {imm20, rd_f, `OPCODE_LUI};
+    endfunction
+
+    function void build_auipc(bit [4:0] rd_f, bit [19:0] imm20);
+        inst_out = {imm20, rd_f, `OPCODE_AUIPC};
+    endfunction
+
+    function void build_jal(bit [4:0] rd_f, bit [20:0] imm21);
+        inst_out = {imm21[20], imm21[10:1], imm21[11], imm21[19:12], rd_f, `OPCODE_JAL};
+    endfunction
+
+    function void build_system_privileged(bit [11:0] csr12);
+        // ECALL=000000000000, EBREAK=000000000001, MRET=001100000010
+        inst_out = {csr12, 5'b0, `FUNCT3_0, 5'b0, `OPCODE_SYSTEM};
+    endfunction
+
+    function void build_csrr(bit [4:0] rs1, rd_f, bit [2:0] f3, bit [11:0] csr12);
+        inst_out = {csr12, rs1, f3, rd_f, `OPCODE_SYSTEM};
+    endfunction
+
+    function void build_csrri(bit [4:0] zimm_f, rd_f, bit [2:0] f3, bit [11:0] csr12);
+        inst_out = {csr12, zimm_f, f3, rd_f, `OPCODE_SYSTEM};
+    endfunction
+
+    function void build_illegal_opcode(bit [6:0] bad_opcode);
+        inst_out = {25'(uinst_rand()), bad_opcode};
+    endfunction
+
+    local function int uinst_rand();
+        return $urandom();
+    endfunction
+
+endclass
+
+`endif

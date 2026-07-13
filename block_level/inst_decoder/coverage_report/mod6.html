@@ -76,7 +76,7 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="wht cl wordwrap"><a href="mod6.html#inst_tag_6"  onclick="showContent('inst_tag_6')">InstructionDecoder_tb_top.u_assert</a></td>
+<td class="wht cl wordwrap"><a href="mod6.html#inst_tag_6"  onclick="showContent('inst_tag_6')">InstructionDecoder_tb_top.assertion_inst</a></td>
 <td class="s10 cl rt">100.00</td>
 <td class="wht cl rt"></td>
 <td class="wht cl rt"></td>
@@ -91,7 +91,7 @@ $(document).ready(function () {
 <a name="inst_tag_6"></a>
 <div class=modhdr>
 <br clear=all>
-<span class=titlename>Module Instance : <a href="hierarchy.html#tag_urg_inst_6" >InstructionDecoder_tb_top.u_assert</a></span>
+<span class=titlename>Module Instance : <a href="hierarchy.html#tag_urg_inst_6" >InstructionDecoder_tb_top.assertion_inst</a></span>
 <br clear=all>
 <br clear=all>
 <span class=repname>Instance :</span>
@@ -154,10 +154,10 @@ Assert Coverage for Module : <a href="mod6.html" >InstructionDecoder_assertion</
 <tr>
 <th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Attempted</th><th nowrap width=80>Percent</th><th nowrap width=80>Succeeded/Matched</th><th nowrap width=80>Percent</th></tr><tr>
 <td class="wht cl"><a href="#120479286" >Assertions</a></td>
-<td class="wht cl rt">18</td>
-<td class="s10 cl rt">18</td>
+<td class="wht cl rt">9</td>
+<td class="s10 cl rt">9</td>
 <td class="s10 cl rt">100.00</td>
-<td class="s10 cl rt">18</td>
+<td class="s10 cl rt">9</td>
 <td class="s10 cl rt">100.00</td>
 </tr><tr>
 <td class="wht cl"><a href="#2137687477" >Cover properties</a></td>
@@ -175,10 +175,10 @@ Assert Coverage for Module : <a href="mod6.html" >InstructionDecoder_assertion</
 <td class="wht cl"></td>
 </tr><tr>
 <td class="wht cl"><b>Total</b></td>
-<td class="wht cl rt">18</td>
-<td class="s10 cl rt">18</td>
+<td class="wht cl rt">9</td>
+<td class="s10 cl rt">9</td>
 <td class="s10 cl rt">100.00</td>
-<td class="s10 cl rt">18</td>
+<td class="s10 cl rt">9</td>
 <td class="s10 cl rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -190,129 +190,66 @@ Assert Coverage for Module : <a href="mod6.html" >InstructionDecoder_assertion</
 <table align=left class="sortable noborder">
 <tr class="sortablehead">
 <td class="alfsrt">Name</td><td>Attempts</td><td>Real Successes</td><td>Failures</td><td>Incomplete</td></tr><tr>
-<td class="wht cl"><a name="1211684715"></a>
-ASS_AUIPC</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">13</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="622369527"></a>
-ASS_BTYPE</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">30</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="1889948365"></a>
-ASS_CSR_ENABLE</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">23</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="1629687308"></a>
-ASS_CSR_IMM_SEL</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">23</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="112736211"></a>
-ASS_EBREAK</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">1</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="2093538544"></a>
-ASS_ECALL</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">1</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="789121072"></a>
-ASS_ITYPE</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">30</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="622089374"></a>
-ASS_JAL</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">36</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="1969390407"></a>
-ASS_JALR_ILLEGAL</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">7</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="1503342134"></a>
-ASS_JALR_LEGAL</td>
-<td class="s9 cl rt">2139</td>
+<td class="wht cl"><a name="751899615"></a>
+a_csr_imm_variant</td>
+<td class="s9 cl rt">350</td>
 <td class="s9 cl rt">14</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="2007612371"></a>
-ASS_LTYPE</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">18</td>
+<td class="wht cl"><a name="70885302"></a>
+a_csr_reg_variant</td>
+<td class="s9 cl rt">350</td>
+<td class="s9 cl rt">15</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="1267019475"></a>
-ASS_LUI</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">20</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="164677497"></a>
-ASS_MRET</td>
-<td class="s9 cl rt">2139</td>
+<td class="wht cl"><a name="251419481"></a>
+a_ebreak_onehot</td>
+<td class="s9 cl rt">350</td>
 <td class="s9 cl rt">1</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="1111535309"></a>
-ASS_ONESHOT</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">2139</td>
+<td class="wht cl"><a name="2137904470"></a>
+a_ecall_onehot</td>
+<td class="s9 cl rt">350</td>
+<td class="s9 cl rt">1</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="149627673"></a>
-ASS_RTYPE</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">18</td>
+<td class="wht cl"><a name="2141967292"></a>
+a_illegal_no_side_effects</td>
+<td class="s9 cl rt">350</td>
+<td class="s9 cl rt">110</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="875864326"></a>
-ASS_STYPE</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">23</td>
+<td class="wht cl"><a name="215033366"></a>
+a_illegal_opcode</td>
+<td class="s9 cl rt">350</td>
+<td class="s9 cl rt">73</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="2040107511"></a>
-ASS_UNKNOWN_OP</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">1897</td>
+<td class="wht cl"><a name="1237890195"></a>
+a_jalr_illegal_fn3</td>
+<td class="s9 cl rt">350</td>
+<td class="s9 cl rt">32</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="1953469758"></a>
-ASS_ZIMM</td>
-<td class="s9 cl rt">2139</td>
-<td class="s9 cl rt">23</td>
+<td class="wht cl"><a name="1305726465"></a>
+a_mret_onehot</td>
+<td class="s9 cl rt">350</td>
+<td class="s9 cl rt">1</td>
+<td class="s9 cl rt">0</td>
+<td class="wht cl rt">0</td>
+</tr><tr>
+<td class="wht cl"><a name="1865349601"></a>
+a_rtype_fields</td>
+<td class="s9 cl rt">350</td>
+<td class="s9 cl rt">32</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr></table><br clear=all>

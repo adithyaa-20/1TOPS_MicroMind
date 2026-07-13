@@ -3,443 +3,245 @@
 
 `include "header.vh"
 
-//=============================================================================
-// Helper macro — must be defined before first use
-//=============================================================================
-`define SEND_FIXED_INST(VAL) \
-    begin \
-        InstructionDecoder_seq_item txn_f; \
-        txn_f = InstructionDecoder_seq_item::type_id::create("txn_f"); \
-        start_item(txn_f); \
-        txn_f.inst_out = VAL; \
-        finish_item(txn_f); \
-    end
+//------------------------------------------------------------------
+// Reset / baseline sequence
+//------------------------------------------------------------------
+class InstructionDecoder_reset_seq extends uvm_sequence #(InstructionDecoder_seq_item);
 
-//=============================================================================
-// Base sequence
-//=============================================================================
-class InstructionDecoder_base_seq extends uvm_sequence #(InstructionDecoder_seq_item);
-    `uvm_object_utils(InstructionDecoder_base_seq)
-    function new(string name = "InstructionDecoder_base_seq");
-        super.new(name);
-    endfunction
-endclass
+    `uvm_object_utils(InstructionDecoder_reset_seq)
 
-//=============================================================================
-// 1. Random sequence (fully unconstrained)
-//=============================================================================
-class InstructionDecoder_rand_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_rand_seq)
-    int unsigned num_txns = 500;
-
-    function new(string name = "InstructionDecoder_rand_seq");
+    function new(string name = "InstructionDecoder_reset_seq");
         super.new(name);
     endfunction
 
     task body();
-        InstructionDecoder_seq_item txn;
+        InstructionDecoder_seq_item req;
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        start_item(req);
+        req.inst_out = 32'h0000_0000;
+        finish_item(req);
+    endtask
+
+endclass
+
+//------------------------------------------------------------------
+// Directed sequence - exercises every instruction category and the
+// known corner cases (illegal fn3 on JALR/SYSTEM, ALT funct7, sign
+// extension boundaries, ecall/ebreak/mret, csr reg vs imm variants,
+// zimm zero/nonzero, unrecognized opcode).
+//------------------------------------------------------------------
+class InstructionDecoder_directed_seq extends uvm_sequence #(InstructionDecoder_seq_item);
+
+    `uvm_object_utils(InstructionDecoder_directed_seq)
+
+    function new(string name = "InstructionDecoder_directed_seq");
+        super.new(name);
+    endfunction
+
+    task send(InstructionDecoder_seq_item req);
+        start_item(req);
+        finish_item(req);
+    endtask
+
+    task body();
+        InstructionDecoder_seq_item req;
+
+        // R-type, normal funct7
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_rtype(5'd1, 5'd2, 5'd3, 3'b000, `FUNCT7_NORMAL);
+        send(req);
+
+        // R-type, ALT funct7 (SUB/SRA style)
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_rtype(5'd4, 5'd5, 5'd6, 3'b000, `FUNCT7_ALT);
+        send(req);
+
+        // R-type, funct7 value outside NORMAL/ALT (fn_7 passes through
+        // unconditionally in this decoder - hits cp_fn7_rtype "others")
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_rtype(5'd4, 5'd5, 5'd6, 3'b000, 7'h55);
+        send(req);
+
+        // R-type, full fn3 sweep 0..7 (cp_fn3_rtype)
+        for (int f3 = 0; f3 <= 7; f3++) begin
+            req = InstructionDecoder_seq_item::type_id::create("req");
+            req.build_rtype(5'd1, 5'd2, 5'd3, f3[2:0], `FUNCT7_NORMAL);
+            send(req);
+        end
+
+        // I-type ALU, positive immediate (MSB=0)
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_itype_alu(5'd1, 5'd2, 3'b000, 12'h3FF);
+        send(req);
+
+        // I-type ALU, negative immediate (MSB=1, sign extension)
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_itype_alu(5'd1, 5'd2, 3'b000, 12'hFFF);
+        send(req);
+
+        // Load, positive and negative immediate
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_load(5'd7, 5'd8, 3'b010, 12'h001);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_load(5'd7, 5'd8, 3'b010, 12'hFFE);
+        send(req);
+
+        // JALR legal (fn3 == 0), positive immediate
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_jalr(5'd9, 5'd10, 3'b000, 12'h010);
+        send(req);
+
+        // JALR legal (fn3 == 0), negative immediate (cp_imm_sign neg
+        // bin under the JALR gate, which only samples on the legal path)
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_jalr(5'd9, 5'd10, 3'b000, 12'hFFE);
+        send(req);
+
+        // JALR illegal fn3 (sweep 1..7)
+        for (int f3 = 1; f3 <= 7; f3++) begin
+            req = InstructionDecoder_seq_item::type_id::create("req");
+            req.build_jalr(5'd9, 5'd10, f3[2:0], 12'h010);
+            send(req);
+        end
+
+        // Store, positive and negative immediate
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_store(5'd11, 5'd12, 3'b010, 12'h001);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_store(5'd11, 5'd12, 3'b010, 12'hFFE);
+        send(req);
+
+        // Branch, taken-direction (negative) and positive offset
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_branch(5'd13, 5'd14, 3'b000, 13'h0FFE);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_branch(5'd13, 5'd14, 3'b000, 13'h1FFE);
+        send(req);
+
+        // LUI / AUIPC
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_lui(5'd15, 20'hABCDE);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_auipc(5'd16, 20'h12345);
+        send(req);
+
+        // JAL, positive and negative offset
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_jal(5'd17, 21'h001FFE);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_jal(5'd17, 21'h1FFFFE);
+        send(req);
+
+        // SYSTEM privileged: ECALL, EBREAK, MRET
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_system_privileged(12'h000); // ecall
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_system_privileged(12'h001); // ebreak
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_system_privileged(12'h302); // mret
+        send(req);
+
+        // SYSTEM privileged: fn3==0 but not a recognized CSR encoding
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_system_privileged(12'h010);
+        send(req);
+
+        // SYSTEM, fn3==4 (not decoded by any branch -> illegal_inst,
+        // op_code stays default; cp_fn3_system.illegal_fn3 bin)
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.inst_out = {12'h305, 5'd1, 3'd4, 5'd2, `OPCODE_SYSTEM};
+        send(req);
+
+        // SYSTEM, fn3==4 (not decoded by any branch -> illegal_inst,
+        // op_code stays default; cp_fn3_system.illegal_fn3 bin)
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.inst_out = {12'h305, 5'd1, 3'd4, 5'd2, `OPCODE_SYSTEM};
+        send(req);
+
+        // CSR register variants (CSRRW, CSRRS, CSRRC)
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_csrr(5'd18, 5'd19, `FUNCT3_1, 12'h305);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_csrr(5'd18, 5'd19, `FUNCT3_2, 12'h305);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_csrr(5'd18, 5'd19, `FUNCT3_3, 12'h305);
+        send(req);
+
+        // CSR immediate variants (CSRRWI, CSRRSI, CSRRCI) - zimm zero and nonzero
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_csrri(5'd0, 5'd19, `FUNCT3_5, 12'h305);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_csrri(5'd1, 5'd19, `FUNCT3_5, 12'h305);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_csrri(5'd7, 5'd19, `FUNCT3_6, 12'h305);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_csrri(5'd31, 5'd19, `FUNCT3_7, 12'h305);
+        send(req);
+
+        // Unrecognized opcode -> illegal_inst
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_illegal_opcode(7'h7F);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_illegal_opcode(7'h55);
+        send(req);
+
+        req = InstructionDecoder_seq_item::type_id::create("req");
+        req.build_illegal_opcode(7'h00);
+        send(req);
+    endtask
+
+endclass
+
+//------------------------------------------------------------------
+// Random sequence layered on top of directed for coverage fill
+//------------------------------------------------------------------
+class InstructionDecoder_random_seq extends uvm_sequence #(InstructionDecoder_seq_item);
+
+    `uvm_object_utils(InstructionDecoder_random_seq)
+
+    rand int unsigned num_txns = 200;
+
+    function new(string name = "InstructionDecoder_random_seq");
+        super.new(name);
+    endfunction
+
+    task body();
+        InstructionDecoder_seq_item req;
         repeat (num_txns) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize())
-                `uvm_fatal("RAND_SEQ", "Randomization failed")
-            finish_item(txn);
+            req = InstructionDecoder_seq_item::type_id::create("req");
+            start_item(req);
+            if (!req.randomize())
+                `uvm_error("RAND_FAIL", "Randomization failed for InstructionDecoder_seq_item")
+            finish_item(req);
         end
     endtask
+
 endclass
 
-//=============================================================================
-// 2. R-type directed sequence
-//=============================================================================
-class InstructionDecoder_rtype_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_rtype_seq)
-    function new(string name = "InstructionDecoder_rtype_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        // ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND
-        // MUL, MULH, DIV, REM variants
-        logic [6:0] fn7_vals[2] = '{`FUNCT7_NORMAL, 7'b0000001};
-        logic [2:0] fn3_vals[8] = '{3'b000,3'b001,3'b010,3'b011,
-                                     3'b100,3'b101,3'b110,3'b111};
-        foreach (fn7_vals[i]) begin
-            foreach (fn3_vals[j]) begin
-                txn = InstructionDecoder_seq_item::type_id::create("txn");
-                start_item(txn);
-                if (!txn.randomize() with {
-                    inst_out[6:0]   == `OPCODE_RTYPE;
-                    inst_out[31:25] == fn7_vals[i];
-                    inst_out[14:12] == fn3_vals[j];
-                }) `uvm_fatal("RTYPE_SEQ","Randomization failed")
-                finish_item(txn);
-            end
-        end
-        // SUB / SRA (fn7=0100000)
-        foreach (fn3_vals[j]) begin
-            if (fn3_vals[j] inside {3'b000, 3'b101}) begin
-                txn = InstructionDecoder_seq_item::type_id::create("txn");
-                start_item(txn);
-                if (!txn.randomize() with {
-                    inst_out[6:0]   == `OPCODE_RTYPE;
-                    inst_out[31:25] == 7'b0100000;
-                    inst_out[14:12] == fn3_vals[j];
-                }) `uvm_fatal("RTYPE_SEQ","Randomization failed")
-                finish_item(txn);
-            end
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 3. I-type ALU directed sequence (all fn3)
-//=============================================================================
-class InstructionDecoder_itype_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_itype_seq)
-    function new(string name = "InstructionDecoder_itype_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        logic [2:0] fn3_vals[8] = '{3'b000,3'b001,3'b010,3'b011,
-                                     3'b100,3'b101,3'b110,3'b111};
-        foreach (fn3_vals[i]) begin
-            // positive imm
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_ITYPE;
-                inst_out[14:12] == fn3_vals[i];
-                inst_out[31]    == 1'b0;   // positive imm
-            }) `uvm_fatal("ITYPE_SEQ","Randomization failed")
-            finish_item(txn);
-            // negative imm
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_ITYPE;
-                inst_out[14:12] == fn3_vals[i];
-                inst_out[31]    == 1'b1;   // negative imm
-            }) `uvm_fatal("ITYPE_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 4. Load directed sequence (all fn3)
-//=============================================================================
-class InstructionDecoder_load_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_load_seq)
-    function new(string name = "InstructionDecoder_load_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        logic [2:0] fn3_vals[5] = '{3'b000,3'b001,3'b010,3'b100,3'b101};
-        foreach (fn3_vals[i]) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_LTYPE;
-                inst_out[14:12] == fn3_vals[i];
-            }) `uvm_fatal("LOAD_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 5. Store directed sequence (SW/SH/SB)
-//=============================================================================
-class InstructionDecoder_store_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_store_seq)
-    function new(string name = "InstructionDecoder_store_seq");
-        super.new(name);
-    endfunction
-
-    // helper array to iterate over sign bits {0, 1}
-    protected int sign[2] = '{0, 1};
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        logic [2:0] fn3_vals[3] = '{3'b000, 3'b001, 3'b010};
-        foreach (fn3_vals[i]) begin
-            // positive and negative immediate offsets
-            foreach (sign[s]) begin
-                txn = InstructionDecoder_seq_item::type_id::create("txn");
-                start_item(txn);
-                if (!txn.randomize() with {
-                    inst_out[6:0]   == `OPCODE_STYPE;
-                    inst_out[14:12] == fn3_vals[i];
-                    inst_out[31]    == sign[s][0];
-                }) `uvm_fatal("STORE_SEQ","Randomization failed")
-                finish_item(txn);
-            end
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 6. Branch directed sequence (all BEQ/BNE/BLT/BGE/BLTU/BGEU)
-//=============================================================================
-class InstructionDecoder_branch_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_branch_seq)
-    function new(string name = "InstructionDecoder_branch_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        logic [2:0] fn3_vals[6] = '{3'b000,3'b001,3'b100,3'b101,3'b110,3'b111};
-        foreach (fn3_vals[i]) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_BTYPE;
-                inst_out[14:12] == fn3_vals[i];
-                inst_out[31]    == 1'b0;
-            }) `uvm_fatal("BRANCH_SEQ","Randomization failed")
-            finish_item(txn);
-            // negative offset
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_BTYPE;
-                inst_out[14:12] == fn3_vals[i];
-                inst_out[31]    == 1'b1;
-            }) `uvm_fatal("BRANCH_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 7. LUI / AUIPC sequence
-//=============================================================================
-class InstructionDecoder_upper_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_upper_seq)
-    function new(string name = "InstructionDecoder_upper_seq");
-        super.new(name);
-    endfunction
-
-    // helper array to iterate over rd=0 and rd!=0 cases
-    protected bit rd_z[2] = '{1'b0, 1'b1};
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        logic [6:0] opcodes[2] = '{`OPCODE_LUI, `OPCODE_AUIPC};
-        foreach (opcodes[i]) begin
-            // rd=x0 and rd!=x0, imm sign variations
-            foreach (rd_z[r]) begin
-                txn = InstructionDecoder_seq_item::type_id::create("txn");
-                start_item(txn);
-                if (!txn.randomize() with {
-                    inst_out[6:0]  == opcodes[i];
-                    inst_out[11:7] inside {[1:31]} || rd_z[r];
-                    if (rd_z[r]) inst_out[11:7] == 5'b0; else inst_out[11:7] != 5'b0;
-                }) `uvm_fatal("UPPER_SEQ","Randomization failed")
-                finish_item(txn);
-            end
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 8. JAL directed sequence
-//=============================================================================
-class InstructionDecoder_jal_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_jal_seq)
-    function new(string name = "InstructionDecoder_jal_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        // positive / negative offsets, rd=x0 and rd!=x0
-        repeat (10) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0] == `OPCODE_JAL;
-            }) `uvm_fatal("JAL_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 9. JALR directed sequence (legal fn3=000 + illegal fn3!=000)
-//=============================================================================
-class InstructionDecoder_jalr_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_jalr_seq)
-    function new(string name = "InstructionDecoder_jalr_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        // Legal JALR
-        repeat (10) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_JALR;
-                inst_out[14:12] == `FUNCT3_0;
-            }) `uvm_fatal("JALR_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-        // Illegal JALR (fn3 != 000) — all 7 variants
-        for (int fn3 = 1; fn3 <= 7; fn3++) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_JALR;
-                inst_out[14:12] == fn3[2:0];
-            }) `uvm_fatal("JALR_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-    endtask
-endclass
-
-//=============================================================================
-// 10. SYSTEM sequence (ECALL, EBREAK, MRET, CSR-reg, CSR-imm, unknown priv)
-//=============================================================================
-class InstructionDecoder_system_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_system_seq)
-    function new(string name = "InstructionDecoder_system_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-
-        // ECALL: inst = 32'h00000073
-        `SEND_FIXED_INST(32'h00000073)   // ecall
-        // EBREAK: inst = 32'h00100073
-        `SEND_FIXED_INST(32'h00100073)   // ebreak
-        // MRET: inst = 32'h30200073
-        `SEND_FIXED_INST(32'h30200073)   // mret
-
-        // Unknown privileged (fn3=000, funct12 not any of above)
-        repeat (5) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_SYSTEM;
-                inst_out[14:12] == 3'b000;
-                inst_out[31:20] != 12'b000000000000;
-                inst_out[31:20] != 12'b000000000001;
-                inst_out[31:20] != 12'b001100000010;
-            }) `uvm_fatal("SYS_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-
-        // CSR register variants (fn3 = 001/010/011)
-        for (int fn3 = 1; fn3 <= 3; fn3++) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_SYSTEM;
-                inst_out[14:12] == fn3[2:0];
-                inst_out[14]    == 1'b0;   // reg variant
-            }) `uvm_fatal("SYS_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-
-        // CSR immediate variants (fn3 = 101/110/111)
-        for (int fn3 = 5; fn3 <= 7; fn3++) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                inst_out[6:0]   == `OPCODE_SYSTEM;
-                inst_out[14:12] == fn3[2:0];
-                inst_out[14]    == 1'b1;   // imm variant
-            }) `uvm_fatal("SYS_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-
-        // Cross-coverage closure: SYSTEM opcode with inst_out[31]=1 (imm sign 'neg')
-        txn = InstructionDecoder_seq_item::type_id::create("txn");
-        start_item(txn);
-        if (!txn.randomize() with {
-            inst_out[6:0]   == `OPCODE_SYSTEM;
-            inst_out[14:12] == 3'b001;
-            inst_out[31]    == 1'b1;
-        }) `uvm_fatal("SYS_SEQ","Randomization failed")
-        finish_item(txn);
-    endtask
-endclass
-
-//=============================================================================
-// 11. Unknown opcode → illegal_inst sequence
-//=============================================================================
-class InstructionDecoder_illegal_op_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_illegal_op_seq)
-    function new(string name = "InstructionDecoder_illegal_op_seq");
-        super.new(name);
-    endfunction
-
-    // Set of known-legal opcodes (to exclude)
-    localparam logic [6:0] LEGAL_OPS[10] = '{
-        `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE, `OPCODE_STYPE,
-        `OPCODE_BTYPE, `OPCODE_LUI,   `OPCODE_AUIPC, `OPCODE_JAL,
-        `OPCODE_JALR,  `OPCODE_SYSTEM
-    };
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        repeat (30) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            if (!txn.randomize() with {
-                !(inst_out[6:0] inside {`OPCODE_RTYPE, `OPCODE_ITYPE,
-                                        `OPCODE_LTYPE, `OPCODE_STYPE,
-                                        `OPCODE_BTYPE, `OPCODE_LUI,
-                                        `OPCODE_AUIPC, `OPCODE_JAL,
-                                        `OPCODE_JALR,  `OPCODE_SYSTEM});
-            }) `uvm_fatal("ILL_SEQ","Randomization failed")
-            finish_item(txn);
-        end
-
-        // Cross-coverage closure: OPCODE_DEFAULT with inst_out[31]=1 (imm sign 'neg')
-        txn = InstructionDecoder_seq_item::type_id::create("txn");
-        start_item(txn);
-        if (!txn.randomize() with {
-            inst_out[6:0] == `OPCODE_DEFAULT;
-            inst_out[31]  == 1'b1;
-        }) `uvm_fatal("ILL_SEQ","Randomization failed")
-        finish_item(txn);
-    endtask
-endclass
-
-//=============================================================================
-// 12. Corner-case sequence (all-zeros, all-ones, alternating patterns)
-//=============================================================================
-class InstructionDecoder_corner_seq extends InstructionDecoder_base_seq;
-    `uvm_object_utils(InstructionDecoder_corner_seq)
-    function new(string name = "InstructionDecoder_corner_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        InstructionDecoder_seq_item txn;
-        logic [31:0] corner_vals[4] = '{
-            32'h0000_0000,
-            32'hFFFF_FFFF,
-            32'hAAAA_AAAA,
-            32'h5555_5555
-        };
-        foreach (corner_vals[i]) begin
-            txn = InstructionDecoder_seq_item::type_id::create("txn");
-            start_item(txn);
-            txn.inst_out = corner_vals[i];
-            finish_item(txn);
-        end
-    endtask
-endclass
-
-`endif // INSTRUCTIONDECODER_SEQ_SV
+`endif

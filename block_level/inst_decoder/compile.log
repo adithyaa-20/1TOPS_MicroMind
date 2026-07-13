@@ -1,12 +1,9 @@
-Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+/home/tops/1TOPS_MicroMind/block_level/inst_decoder \
-/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_if.sv /home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder.v \
-/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_assertion.sv \
-/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv \
-+define+UVM_NO_DPI -timescale=1ns/1ps -debug_access+all -cm line+cond+tgl+branch+assert \
--cm_dir /home/tops/1TOPS_MicroMind/block_level/inst_decoder/simv_instructiondecoder.vdb \
--cm_hier coverage_exclude.cfg -o simv_instructiondecoder -l compile.log
+Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+.. +incdir+. InstructionDecoder_tb_top.sv \
+InstructionDecoder.v +define+UVM_NO_DPI -timescale=1ns/1ps -debug_access+all -cm \
+line+cond+tgl+branch+assert -cm_dir simv_id.vdb -cm_hier coverage_exclude.cfg -o \
+simv_id -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Thu Jun 18 13:26:23 2026
+         Version U-2023.03_Full64 -- Tue Jul  7 09:08:49 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -360,69 +357,80 @@ Back to file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_verdi_pli.svh'.
 Back to file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv'.
 Parsing design file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv'
-Parsing design file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_if.sv'
-Parsing design file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder.v'
-Parsing included file 'header.vh'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder.v'.
-Parsing design file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_assertion.sv'
-Parsing included file 'header.vh'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_assertion.sv'.
-Parsing design file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'
-Parsing included file 'header.vh'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Parsing design file 'InstructionDecoder_tb_top.sv'
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
+Parsing included file 'header.vh'.
+Back to file 'InstructionDecoder_tb_top.sv'.
+Parsing included file 'InstructionDecoder_if.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_seq_item.sv'.
 Parsing included file 'header.vh'.
 Back to file 'InstructionDecoder_seq_item.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_sequencer.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_driver.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_monitor.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_scoreboard.sv'.
 Parsing included file 'header.vh'.
 Back to file 'InstructionDecoder_scoreboard.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_coverage.sv'.
 Parsing included file 'header.vh'.
 Back to file 'InstructionDecoder_coverage.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
+Parsing included file 'InstructionDecoder_agent.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
+Parsing included file 'InstructionDecoder_env.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_seq.sv'.
 Parsing included file 'header.vh'.
 Back to file 'InstructionDecoder_seq.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
-Parsing included file 'InstructionDecoder_agent.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
-Parsing included file 'InstructionDecoder_env.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
 Parsing included file 'InstructionDecoder_test.sv'.
-Back to file '/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_tb_top.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
+Parsing included file 'InstructionDecoder_assertion.sv'.
+Parsing included file 'header.vh'.
+Back to file 'InstructionDecoder_assertion.sv'.
+Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
+Back to file 'InstructionDecoder_assertion.sv'.
+Back to file 'InstructionDecoder_tb_top.sv'.
+Parsing design file 'InstructionDecoder.v'
+Parsing included file 'header.vh'.
+Back to file 'InstructionDecoder.v'.
 Top Level Modules:
        uvm_custom_install_recording
        uvm_custom_install_verdi_recording
        InstructionDecoder_tb_top
 TimeScale is 1 ns / 1 ps
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
+
+Warning-[INTFDV] VCD dumping of interface/program/package
+InstructionDecoder_tb_top.sv, 79
+  Selective VCD dumping of interface 'InstructionDecoder_if' is not supported.
+  Selective VCD dumping for interfaces, packages and programs is not 
+  supported.
+  Use full VCD dumping '$dumpvars(0)', or use VPD or FSDB dumping, recompile 
+  with '-debug_access'.
+
 Starting vcs inline pass...
 10 modules and 0 UDP read.
 recompiling module uvm_custom_install_verdi_recording
 	However, due to incremental compilation, only 1 module needs to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
-if [ -x ../simv_instructiondecoder ]; then chmod a-x ../simv_instructiondecoder; \
-fi
-g++  -o ../simv_instructiondecoder      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_instructiondecoder.daidir \
--Wl,-rpath=./simv_instructiondecoder.daidir -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
--L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
-uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o   _94899_archive_1.so _prev_archive_1.so \
-SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
--lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
+if [ -x ../simv_id ]; then chmod a-x ../simv_id; fi
+g++  -o ../simv_id      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_id.daidir -Wl,-rpath=./simv_id.daidir \
+-Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
+_42119_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
+-lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
 -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
--lvcsucli    -Wl,-no-whole-archive       ./../simv_instructiondecoder.daidir/vc_hdrs.o \
-_vcs_pli_stub_.o   /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o \
-/mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a -ldl  \
--lc -lm -lpthread -ldl 
-../simv_instructiondecoder up to date
-CPU time: 2.680 seconds to compile + .132 seconds to elab + .197 seconds to link
+-lvcsucli    -Wl,-no-whole-archive       ./../simv_id.daidir/vc_hdrs.o  _vcs_pli_stub_.o \
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
+-ldl  -lc -lm -lpthread -ldl 
+../simv_id up to date
+CPU time: 2.703 seconds to compile + .133 seconds to elab + .191 seconds to link

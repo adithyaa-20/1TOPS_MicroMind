@@ -37,7 +37,7 @@ Name                                            Attempts Real Successes Failures
 Module : InstructionDecoder
 ===============================================================================
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 94.96 100.00 100.00  79.85 100.00 --     
+100.00 100.00 100.00 100.00 100.00 --     
 
 Source File(s) : 
 
@@ -46,7 +46,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                          
- 94.96 100.00 100.00  79.85 100.00 --     InstructionDecoder_tb_top.dut 
+100.00 100.00 100.00 100.00 100.00 --     InstructionDecoder_tb_top.dut 
 
 
 
@@ -54,166 +54,241 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 Line Coverage for Module : InstructionDecoder
 
              Line No.   Total   Covered  Percent
-TOTAL                       84       84   100.00
-ALWAYS             30       84       84   100.00
+TOTAL                       93       93   100.00
+ALWAYS             38       93       93   100.00
 
-29                          // default values
-30         1/1              op_code      = `OPCODE_DEFAULT;
-31         1/1              fn_3         = `FUNCT3_0;
-32         1/1              fn_7         = `FUNCT7_NORMAL;
-33         1/1              rs_1         = 5'b0;
-34         1/1              rs_2         = 5'b0;
-35         1/1              rd           = 5'b0;
-36         1/1              imm          = 32'b0;
-37         1/1              zimm         = 32'b0;
-38         1/1              csr_imm_sel  = 1'b0;
-39         1/1              illegal_inst = 1'b0;
-40         1/1              ecall        = 1'b0;
-41         1/1              ebreak       = 1'b0;
-42         1/1              mret         = 1'b0;
-43         1/1              csr_enable   = 1'b0;
-44                      
-45                          // R-TYPE
-46         1/1              if (inst_out[6:0] == `OPCODE_RTYPE) begin
-47         1/1                  op_code = `OPCODE_RTYPE;
-48         1/1                  fn_3    = inst_out[14:12];
-49         1/1                  fn_7    = inst_out[31:25];
-50         1/1                  rs_1    = inst_out[19:15];
-51         1/1                  rs_2    = inst_out[24:20];
-52         1/1                  rd      = inst_out[11:7];
-53                          end
-54                      
-55                          // I-TYPE ALU
-56         1/1              else if (inst_out[6:0] == `OPCODE_ITYPE) begin
-57         1/1                  op_code = `OPCODE_ITYPE;
-58         1/1                  fn_3    = inst_out[14:12];
-59         1/1                  fn_7    = inst_out[31:25];    // needed for SRLI vs SRAI
-60         1/1                  rs_1    = inst_out[19:15];
-61         1/1                  rd      = inst_out[11:7];
-62         1/1                  imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-63                          end
+37                          //----------------------------------------------------------
+38         1/1              op_code      = `OPCODE_DEFAULT;
+39         1/1              fn_3         = `FUNCT3_0;
+40         1/1              fn_7         = `FUNCT7_NORMAL;
+41                      
+42         1/1              rs_1         = {REG_ADDR_W{1'b0}};
+43         1/1              rs_2         = {REG_ADDR_W{1'b0}};
+44         1/1              rd           = {REG_ADDR_W{1'b0}};
+45                      
+46         1/1              imm          = {IMM_WIDTH{1'b0}};
+47         1/1              zimm         = {REG_ADDR_W{1'b0}};
+48                      
+49         1/1              csr_imm_sel  = 1'b0;
+50         1/1              illegal_inst = 1'b0;
+51         1/1              ecall        = 1'b0;
+52         1/1              ebreak       = 1'b0;
+53         1/1              csr_enable   = 1'b0;
+54         1/1              mret         = 1'b0;
+55                      
+56                          //----------------------------------------------------------
+57                          // R-Type
+58                          //----------------------------------------------------------
+59         1/1              if (inst_out[6:0] == `OPCODE_RTYPE) begin
+60                      
+61         1/1                  op_code = inst_out[6:0];
+62         1/1                  fn_3    = inst_out[14:12];
+63         1/1                  fn_7    = inst_out[31:25];
 64                      
-65                          // LOAD
-66         1/1              else if (inst_out[6:0] == `OPCODE_LTYPE) begin
-67         1/1                  op_code = `OPCODE_LTYPE;
-68         1/1                  fn_3    = inst_out[14:12];
-69         1/1                  rs_1    = inst_out[19:15];
-70         1/1                  rd      = inst_out[11:7];
-71         1/1                  imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-72                          end
-73                      
-74                          // STORE
-75         1/1              else if (inst_out[6:0] == `OPCODE_STYPE) begin
-76         1/1                  op_code = `OPCODE_STYPE;
+65         1/1                  rs_1    = inst_out[19:15];
+66         1/1                  rs_2    = inst_out[24:20];
+67         1/1                  rd      = inst_out[11:7];
+68                      
+69                          end
+70                      
+71                          //----------------------------------------------------------
+72                          // I-Type ALU
+73                          //----------------------------------------------------------
+74         1/1              else if (inst_out[6:0] == `OPCODE_ITYPE) begin
+75                      
+76         1/1                  op_code = inst_out[6:0];
 77         1/1                  fn_3    = inst_out[14:12];
-78         1/1                  rs_1    = inst_out[19:15];
-79         1/1                  rs_2    = inst_out[24:20];
-80         1/1                  imm     = {{20{inst_out[31]}}, inst_out[31:25], inst_out[11:7]};
-81                          end
+78         1/1                  fn_7    = inst_out[31:25];
+79                      
+80         1/1                  rs_1    = inst_out[19:15];
+81         1/1                  rd      = inst_out[11:7];
 82                      
-83                          // BRANCH
-84         1/1              else if (inst_out[6:0] == `OPCODE_BTYPE) begin
-85         1/1                  op_code = `OPCODE_BTYPE;
-86         1/1                  fn_3    = inst_out[14:12];
-87         1/1                  rs_1    = inst_out[19:15];
-88         1/1                  rs_2    = inst_out[24:20];
-89         1/1                  imm     = {{19{inst_out[31]}}, inst_out[31],
-90                                          inst_out[7], inst_out[30:25],
-91                                          inst_out[11:8], 1'b0};
-92                          end
-93                      
-94                          // LUI
-95         1/1              else if (inst_out[6:0] == `OPCODE_LUI) begin
-96         1/1                  op_code = `OPCODE_LUI;
-97         1/1                  rd      = inst_out[11:7];
-98         1/1                  imm     = {inst_out[31:12], 12'b0};
-99                          end
-100                     
-101                         // AUIPC
-102        1/1              else if (inst_out[6:0] == `OPCODE_AUIPC) begin
-103        1/1                  op_code = `OPCODE_AUIPC;
-104        1/1                  rd      = inst_out[11:7];
-105        1/1                  imm     = {inst_out[31:12], 12'b0};
-106                         end
-107                     
-108                         // JAL
-109        1/1              else if (inst_out[6:0] == `OPCODE_JAL) begin
-110        1/1                  op_code = `OPCODE_JAL;
-111        1/1                  rd      = inst_out[11:7];
-112        1/1                  imm     = {{11{inst_out[31]}}, inst_out[31],
-113                                         inst_out[19:12], inst_out[20],
-114                                         inst_out[30:21], 1'b0};
-115                         end
-116                     
-117                         // JALR
-118        1/1              else if (inst_out[6:0] == `OPCODE_JALR) begin
-119        1/1                  if (inst_out[14:12] == `FUNCT3_0) begin
-120        1/1                      op_code = `OPCODE_JALR;
-121        1/1                      fn_3    = inst_out[14:12];
-122        1/1                      rs_1    = inst_out[19:15];
-123        1/1                      rd      = inst_out[11:7];
-124        1/1                      imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-125                             end
-126                             else begin
-127        1/1                      illegal_inst = 1'b1;
-128                             end
-129                         end
-130                     
-131                         // SYSTEM: ECALL, EBREAK, MRET, CSR*
-132        1/1              else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
-133        1/1                  op_code = `OPCODE_SYSTEM;
-134        1/1                  fn_3    = inst_out[14:12];
-135        1/1                  rs_1    = inst_out[19:15];
-136        1/1                  rd      = inst_out[11:7];
-137        1/1                  imm     = {20'b0, inst_out[31:20]};    // CSR address - zero extended
+83         1/1                  imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+84                      
+85                          end
+86                      
+87                          //----------------------------------------------------------
+88                          // Load
+89                          //----------------------------------------------------------
+90         1/1              else if (inst_out[6:0] == `OPCODE_LTYPE) begin
+91                      
+92         1/1                  op_code = inst_out[6:0];
+93         1/1                  fn_3    = inst_out[14:12];
+94                      
+95         1/1                  rs_1    = inst_out[19:15];
+96         1/1                  rd      = inst_out[11:7];
+97                      
+98         1/1                  imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+99                      
+100                         end
+101                     
+102                         //----------------------------------------------------------
+103                         // JALR
+104                         //----------------------------------------------------------
+105        1/1              else if (inst_out[6:0] == `OPCODE_JALR) begin
+106                     
+107        1/1                  fn_3 = inst_out[14:12];
+108                     
+109        1/1                  if(fn_3 == `FUNCT3_0) begin
+110                     
+111        1/1                      op_code = inst_out[6:0];
+112                     
+113        1/1                      rs_1 = inst_out[19:15];
+114        1/1                      rd   = inst_out[11:7];
+115                     
+116        1/1                      imm  = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+117                     
+118                             end
+119                             else
+120        1/1                      illegal_inst = 1'b1;
+121                     
+122                         end
+123                     
+124                         //----------------------------------------------------------
+125                         // Store
+126                         //----------------------------------------------------------
+127        1/1              else if (inst_out[6:0] == `OPCODE_STYPE) begin
+128                     
+129        1/1                  op_code = inst_out[6:0];
+130        1/1                  fn_3    = inst_out[14:12];
+131                     
+132        1/1                  rs_1    = inst_out[19:15];
+133        1/1                  rs_2    = inst_out[24:20];
+134                     
+135        1/1                  imm     = {{(IMM_WIDTH-12){inst_out[31]}},
+136                                         inst_out[31:25],
+137                                         inst_out[11:7]};
 138                     
-139                             // fn_3 == 000 -> privileged instructions
-140        1/1                  if (inst_out[14:12] == `FUNCT3_0) begin
-141                     
-142                                 // ECALL
-143        1/1                      if (inst_out[31:20] == 12'b000000000000) begin
-144        1/1                          ecall = 1'b1;
-145                                 end
-146                     
-147                                 // EBREAK
-148        1/1                      else if (inst_out[31:20] == 12'b000000000001) begin
-149        1/1                          ebreak = 1'b1;
-150                                 end
+139                         end
+140                     
+141                         //----------------------------------------------------------
+142                         // Branch
+143                         //----------------------------------------------------------
+144        1/1              else if (inst_out[6:0] == `OPCODE_BTYPE) begin
+145                     
+146        1/1                  op_code = inst_out[6:0];
+147        1/1                  fn_3    = inst_out[14:12];
+148                     
+149        1/1                  rs_1    = inst_out[19:15];
+150        1/1                  rs_2    = inst_out[24:20];
 151                     
-152                                 // MRET
-153        1/1                      else if (inst_out[31:20] == 12'b001100000010) begin
-154        1/1                          mret = 1'b1;
-155                                 end
-156                     
-157                                 // Unknown privileged instruction -> illegal
-158                                 else begin
-159        1/1                          illegal_inst = 1'b1;
-160                                 end
-161                             end
-162                     
-163                             // fn_3 != 000 -> CSR instructions
-164                             // (CSRRW, CSRRS, CSRRC, CSRRWI, CSRRSI, CSRRCI)
-165                             else begin
-166        1/1                      csr_enable  = 1'b1;
-167        1/1                      zimm        = {27'b0, inst_out[19:15]};   // zero-extended uimm[4:0]
-168        1/1                      csr_imm_sel = inst_out[14];                // 1 = *I variant, 0 = register variant
-169                             end
+152        1/1                  imm = {{(IMM_WIDTH-13){inst_out[31]}},
+153                                     inst_out[31],
+154                                     inst_out[7],
+155                                     inst_out[30:25],
+156                                     inst_out[11:8],
+157                                     1'b0};
+158                     
+159                         end
+160                     
+161                         //----------------------------------------------------------
+162                         // LUI
+163                         //----------------------------------------------------------
+164        1/1              else if (inst_out[6:0] == `OPCODE_LUI) begin
+165                     
+166        1/1                  op_code = inst_out[6:0];
+167        1/1                  rd      = inst_out[11:7];
+168        1/1                  imm     = {inst_out[31:12],12'b0};
+169                     
 170                         end
 171                     
-172                         // Unknown opcode -> illegal instruction
-173                         else begin
-174        1/1                  illegal_inst = 1'b1;
+172                         //----------------------------------------------------------
+173                         // AUIPC
+174                         //----------------------------------------------------------
+175        1/1              else if (inst_out[6:0] == `OPCODE_AUIPC) begin
+176                     
+177        1/1                  op_code = inst_out[6:0];
+178        1/1                  rd      = inst_out[11:7];
+179        1/1                  imm     = {inst_out[31:12],12'b0};
+180                     
+181                         end
+182                     
+183                         //----------------------------------------------------------
+184                         // JAL
+185                         //----------------------------------------------------------
+186        1/1              else if (inst_out[6:0] == `OPCODE_JAL) begin
+187                     
+188        1/1                  op_code = inst_out[6:0];
+189        1/1                  rd      = inst_out[11:7];
+190                     
+191        1/1                  imm = {{(IMM_WIDTH-21){inst_out[31]}},
+192                                     inst_out[31],
+193                                     inst_out[19:12],
+194                                     inst_out[20],
+195                                     inst_out[30:21],
+196                                     1'b0};
+197                     
+198                         end
+199                     
+200                         //----------------------------------------------------------
+201                         // SYSTEM
+202                         //----------------------------------------------------------
+203        1/1              else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
+204                     
+205        1/1                  fn_3 = inst_out[14:12];
+206        1/1                  rd   = inst_out[11:7];
+207                     
+208        1/1                  if(fn_3 == `FUNCT3_0) begin
+209                     
+210        1/1                      op_code = inst_out[6:0];
+211        1/1                      rs_1    = inst_out[19:15];
+212        1/1                      imm     = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+213                     
+214        1/1                      if(inst_out[31:20]==12'h000)
+215        1/1                          ecall = 1'b1;
+216        1/1                      else if(inst_out[31:20]==12'h001)
+217        1/1                          ebreak = 1'b1;
+218        1/1                      else if(inst_out[31:20]==12'h302)
+219        1/1                          mret = 1'b1;
+                        MISSING_ELSE
+220                     
+221                             end
+222                     
+223        1/1                  else if(fn_3==`FUNCT3_1 ||
+224                                     fn_3==`FUNCT3_2 ||
+225                                     fn_3==`FUNCT3_3) begin
+226                     
+227        1/1                      op_code     = inst_out[6:0];
+228        1/1                      rs_1        = inst_out[19:15];
+229        1/1                      imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+230        1/1                      csr_enable  = 1'b1;
+231        1/1                      csr_imm_sel = 1'b0;
+232                     
+233                             end
+234                     
+235        1/1                  else if(fn_3==`FUNCT3_5 ||
+236                                     fn_3==`FUNCT3_6 ||
+237                                     fn_3==`FUNCT3_7) begin
+238                     
+239        1/1                      op_code     = inst_out[6:0];
+240        1/1                      zimm        = inst_out[19:15];
+241        1/1                      imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+242        1/1                      csr_enable  = 1'b1;
+243        1/1                      csr_imm_sel = 1'b1;
+244                     
+245                             end
+246                     
+247                             else
+248        1/1                      illegal_inst = 1'b1;
+249                     
+250                         end
+251                     
+252                         //----------------------------------------------------------
+253                         // Illegal Instruction
+254                         //----------------------------------------------------------
+255                         else begin
+256        1/1                  illegal_inst = 1'b1;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : InstructionDecoder
 
                Total   Covered  Percent
-Conditions         30       30   100.00
-Logical            30       30   100.00
+Conditions         50       50   100.00
+Logical            50       50   100.00
 Non-Logical         0        0
 Event               0        0
 
- LINE       46
+ LINE       59
  EXPRESSION (inst_out[6:0] == 7'b0110011)
             --------------1--------------
 
@@ -221,7 +296,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       56
+ LINE       74
  EXPRESSION (inst_out[6:0] == 7'b0010011)
             --------------1--------------
 
@@ -229,7 +304,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       66
+ LINE       90
  EXPRESSION (inst_out[6:0] == 7'b0000011)
             --------------1--------------
 
@@ -237,47 +312,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       75
- EXPRESSION (inst_out[6:0] == 7'b0100011)
-            --------------1--------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       84
- EXPRESSION (inst_out[6:0] == 7'b1100011)
-            --------------1--------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       95
- EXPRESSION (inst_out[6:0] == 7'b0110111)
-            --------------1--------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       102
- EXPRESSION (inst_out[6:0] == 7'b0010111)
-            --------------1--------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       109
- EXPRESSION (inst_out[6:0] == 7'b1101111)
-            --------------1--------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       118
+ LINE       105
  EXPRESSION (inst_out[6:0] == 7'b1100111)
             --------------1--------------
 
@@ -285,15 +320,55 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       119
- EXPRESSION (inst_out[14:12] == 3'b0)
-            ------------1------------
+ LINE       109
+ EXPRESSION (fn_3 == 3'b0)
+            -------1------
 
 -1- Status
  0  Covered
  1  Covered
 
- LINE       132
+ LINE       127
+ EXPRESSION (inst_out[6:0] == 7'b0100011)
+            --------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       144
+ EXPRESSION (inst_out[6:0] == 7'b1100011)
+            --------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       164
+ EXPRESSION (inst_out[6:0] == 7'b0110111)
+            --------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       175
+ EXPRESSION (inst_out[6:0] == 7'b0010111)
+            --------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       186
+ EXPRESSION (inst_out[6:0] == 7'b1101111)
+            --------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       203
  EXPRESSION (inst_out[6:0] == 7'b1110011)
             --------------1--------------
 
@@ -301,15 +376,15 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       140
- EXPRESSION (inst_out[14:12] == 3'b0)
-            ------------1------------
+ LINE       208
+ EXPRESSION (fn_3 == 3'b0)
+            -------1------
 
 -1- Status
  0  Covered
  1  Covered
 
- LINE       143
+ LINE       214
  EXPRESSION (inst_out[31:20] == 12'b0)
             -------------1------------
 
@@ -317,7 +392,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       148
+ LINE       216
  EXPRESSION (inst_out[31:20] == 12'b1)
             -------------1------------
 
@@ -325,9 +400,77 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       153
- EXPRESSION (inst_out[31:20] == 12'b001100000010)
-            ------------------1------------------
+ LINE       218
+ EXPRESSION (inst_out[31:20] == 12'h302)
+            --------------1-------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       223
+ EXPRESSION ((fn_3 == 3'b1) || (fn_3 == 3'b010) || (fn_3 == 3'b011))
+             -------1------    --------2-------    --------3-------
+
+-1- -2- -3- Status
+ 0   0   0  Covered
+ 0   0   1  Covered
+ 0   1   0  Covered
+ 1   0   0  Covered
+
+ LINE       223
+ SUB-EXPRESSION (fn_3 == 3'b1)
+                -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       223
+ SUB-EXPRESSION (fn_3 == 3'b010)
+                --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       223
+ SUB-EXPRESSION (fn_3 == 3'b011)
+                --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       235
+ EXPRESSION ((fn_3 == 3'b101) || (fn_3 == 3'b110) || (fn_3 == 3'b111))
+             --------1-------    --------2-------    --------3-------
+
+-1- -2- -3- Status
+ 0   0   0  Covered
+ 0   0   1  Covered
+ 0   1   0  Covered
+ 1   0   0  Covered
+
+ LINE       235
+ SUB-EXPRESSION (fn_3 == 3'b101)
+                --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       235
+ SUB-EXPRESSION (fn_3 == 3'b110)
+                --------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       235
+ SUB-EXPRESSION (fn_3 == 3'b111)
+                --------1-------
 
 -1- Status
  0  Covered
@@ -336,16 +479,16 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : InstructionDecoder
                 Total Covered Percent 
-Totals          15    14      93.33   
-Total Bits      268   214     79.85   
-Total Bits 0->1 134   107     79.85   
-Total Bits 1->0 134   107     79.85   
+Totals          15    15      100.00  
+Total Bits      214   214     100.00  
+Total Bits 0->1 107   107     100.00  
+Total Bits 1->0 107   107     100.00  
 
                               
-Ports          15  14  93.33  
-Port Bits      268 214 79.85  
-Port Bits 0->1 134 107 79.85  
-Port Bits 1->0 134 107 79.85  
+Ports          15  15  100.00 
+Port Bits      214 214 100.00 
+Port Bits 0->1 107 107 100.00 
+Port Bits 1->0 107 107 100.00 
 
 Port Details
                Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -358,7 +501,6 @@ rs_2[4:0]      Yes    Yes         Yes         OUTPUT
 rd[4:0]        Yes    Yes         Yes         OUTPUT    
 imm[31:0]      Yes    Yes         Yes         OUTPUT    
 zimm[4:0]      Yes    Yes         Yes         OUTPUT    
-zimm[31:5]     No     No          No          OUTPUT    
 csr_imm_sel    Yes    Yes         Yes         OUTPUT    
 illegal_inst   Yes    Yes         Yes         OUTPUT    
 ecall          Yes    Yes         Yes         OUTPUT    
@@ -370,190 +512,266 @@ mret           Yes    Yes         Yes         OUTPUT
 -------------------------------------------------------------------------------
 Branch Coverage for Module : InstructionDecoder
          Line No. Total Covered Percent 
-Branches          16    16      100.00  
-IF       46       16    16      100.00  
+Branches          18    18      100.00  
+IF       59       18    18      100.00  
 
 
-46             if (inst_out[6:0] == `OPCODE_RTYPE) begin
+59             if (inst_out[6:0] == `OPCODE_RTYPE) begin
                -1-  
-47                 op_code = `OPCODE_RTYPE;
+60         
+61                 op_code = inst_out[6:0];
                    ==>
-48                 fn_3    = inst_out[14:12];
-49                 fn_7    = inst_out[31:25];
-50                 rs_1    = inst_out[19:15];
-51                 rs_2    = inst_out[24:20];
-52                 rd      = inst_out[11:7];
-53             end
-54         
-55             // I-TYPE ALU
-56             else if (inst_out[6:0] == `OPCODE_ITYPE) begin
-                    -2-  
-57                 op_code = `OPCODE_ITYPE;
-                   ==>
-58                 fn_3    = inst_out[14:12];
-59                 fn_7    = inst_out[31:25];    // needed for SRLI vs SRAI
-60                 rs_1    = inst_out[19:15];
-61                 rd      = inst_out[11:7];
-62                 imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-63             end
+62                 fn_3    = inst_out[14:12];
+63                 fn_7    = inst_out[31:25];
 64         
-65             // LOAD
-66             else if (inst_out[6:0] == `OPCODE_LTYPE) begin
-                    -3-  
-67                 op_code = `OPCODE_LTYPE;
-                   ==>
-68                 fn_3    = inst_out[14:12];
-69                 rs_1    = inst_out[19:15];
-70                 rd      = inst_out[11:7];
-71                 imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-72             end
-73         
-74             // STORE
-75             else if (inst_out[6:0] == `OPCODE_STYPE) begin
-                    -4-  
-76                 op_code = `OPCODE_STYPE;
+65                 rs_1    = inst_out[19:15];
+66                 rs_2    = inst_out[24:20];
+67                 rd      = inst_out[11:7];
+68         
+69             end
+70         
+71             //----------------------------------------------------------
+72             // I-Type ALU
+73             //----------------------------------------------------------
+74             else if (inst_out[6:0] == `OPCODE_ITYPE) begin
+                    -2-  
+75         
+76                 op_code = inst_out[6:0];
                    ==>
 77                 fn_3    = inst_out[14:12];
-78                 rs_1    = inst_out[19:15];
-79                 rs_2    = inst_out[24:20];
-80                 imm     = {{20{inst_out[31]}}, inst_out[31:25], inst_out[11:7]};
-81             end
+78                 fn_7    = inst_out[31:25];
+79         
+80                 rs_1    = inst_out[19:15];
+81                 rd      = inst_out[11:7];
 82         
-83             // BRANCH
-84             else if (inst_out[6:0] == `OPCODE_BTYPE) begin
-                    -5-  
-85                 op_code = `OPCODE_BTYPE;
+83                 imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+84         
+85             end
+86         
+87             //----------------------------------------------------------
+88             // Load
+89             //----------------------------------------------------------
+90             else if (inst_out[6:0] == `OPCODE_LTYPE) begin
+                    -3-  
+91         
+92                 op_code = inst_out[6:0];
                    ==>
-86                 fn_3    = inst_out[14:12];
-87                 rs_1    = inst_out[19:15];
-88                 rs_2    = inst_out[24:20];
-89                 imm     = {{19{inst_out[31]}}, inst_out[31],
-90                             inst_out[7], inst_out[30:25],
-91                             inst_out[11:8], 1'b0};
-92             end
-93         
-94             // LUI
-95             else if (inst_out[6:0] == `OPCODE_LUI) begin
+93                 fn_3    = inst_out[14:12];
+94         
+95                 rs_1    = inst_out[19:15];
+96                 rd      = inst_out[11:7];
+97         
+98                 imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+99         
+100            end
+101        
+102            //----------------------------------------------------------
+103            // JALR
+104            //----------------------------------------------------------
+105            else if (inst_out[6:0] == `OPCODE_JALR) begin
+                    -4-  
+106        
+107                fn_3 = inst_out[14:12];
+108        
+109                if(fn_3 == `FUNCT3_0) begin
+                   -5-  
+110        
+111                    op_code = inst_out[6:0];
+                       ==>
+112        
+113                    rs_1 = inst_out[19:15];
+114                    rd   = inst_out[11:7];
+115        
+116                    imm  = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+117        
+118                end
+119                else
+120                    illegal_inst = 1'b1;
+                       ==>
+121        
+122            end
+123        
+124            //----------------------------------------------------------
+125            // Store
+126            //----------------------------------------------------------
+127            else if (inst_out[6:0] == `OPCODE_STYPE) begin
                     -6-  
-96                 op_code = `OPCODE_LUI;
+128        
+129                op_code = inst_out[6:0];
                    ==>
-97                 rd      = inst_out[11:7];
-98                 imm     = {inst_out[31:12], 12'b0};
-99             end
-100        
-101            // AUIPC
-102            else if (inst_out[6:0] == `OPCODE_AUIPC) begin
-                    -7-  
-103                op_code = `OPCODE_AUIPC;
-                   ==>
-104                rd      = inst_out[11:7];
-105                imm     = {inst_out[31:12], 12'b0};
-106            end
-107        
-108            // JAL
-109            else if (inst_out[6:0] == `OPCODE_JAL) begin
-                    -8-  
-110                op_code = `OPCODE_JAL;
-                   ==>
-111                rd      = inst_out[11:7];
-112                imm     = {{11{inst_out[31]}}, inst_out[31],
-113                            inst_out[19:12], inst_out[20],
-114                            inst_out[30:21], 1'b0};
-115            end
-116        
-117            // JALR
-118            else if (inst_out[6:0] == `OPCODE_JALR) begin
-                    -9-  
-119                if (inst_out[14:12] == `FUNCT3_0) begin
-                   -10-  
-120                    op_code = `OPCODE_JALR;
-                       ==>
-121                    fn_3    = inst_out[14:12];
-122                    rs_1    = inst_out[19:15];
-123                    rd      = inst_out[11:7];
-124                    imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-125                end
-126                else begin
-127                    illegal_inst = 1'b1;
-                       ==>
-128                end
-129            end
-130        
-131            // SYSTEM: ECALL, EBREAK, MRET, CSR*
-132            else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
-                    -11-  
-133                op_code = `OPCODE_SYSTEM;
-134                fn_3    = inst_out[14:12];
-135                rs_1    = inst_out[19:15];
-136                rd      = inst_out[11:7];
-137                imm     = {20'b0, inst_out[31:20]};    // CSR address - zero extended
+130                fn_3    = inst_out[14:12];
+131        
+132                rs_1    = inst_out[19:15];
+133                rs_2    = inst_out[24:20];
+134        
+135                imm     = {{(IMM_WIDTH-12){inst_out[31]}},
+136                            inst_out[31:25],
+137                            inst_out[11:7]};
 138        
-139                // fn_3 == 000 -> privileged instructions
-140                if (inst_out[14:12] == `FUNCT3_0) begin
-                   -12-  
-141        
-142                    // ECALL
-143                    if (inst_out[31:20] == 12'b000000000000) begin
-                       -13-  
-144                        ecall = 1'b1;
-                           ==>
-145                    end
-146        
-147                    // EBREAK
-148                    else if (inst_out[31:20] == 12'b000000000001) begin
-                            -14-  
-149                        ebreak = 1'b1;
-                           ==>
-150                    end
+139            end
+140        
+141            //----------------------------------------------------------
+142            // Branch
+143            //----------------------------------------------------------
+144            else if (inst_out[6:0] == `OPCODE_BTYPE) begin
+                    -7-  
+145        
+146                op_code = inst_out[6:0];
+                   ==>
+147                fn_3    = inst_out[14:12];
+148        
+149                rs_1    = inst_out[19:15];
+150                rs_2    = inst_out[24:20];
 151        
-152                    // MRET
-153                    else if (inst_out[31:20] == 12'b001100000010) begin
-                            -15-  
-154                        mret = 1'b1;
-                           ==>
-155                    end
-156        
-157                    // Unknown privileged instruction -> illegal
-158                    else begin
-159                        illegal_inst = 1'b1;
-                           ==>
-160                    end
-161                end
-162        
-163                // fn_3 != 000 -> CSR instructions
-164                // (CSRRW, CSRRS, CSRRC, CSRRWI, CSRRSI, CSRRCI)
-165                else begin
-166                    csr_enable  = 1'b1;
-                       ==>
-167                    zimm        = {27'b0, inst_out[19:15]};   // zero-extended uimm[4:0]
-168                    csr_imm_sel = inst_out[14];                // 1 = *I variant, 0 = register variant
-169                end
+152                imm = {{(IMM_WIDTH-13){inst_out[31]}},
+153                        inst_out[31],
+154                        inst_out[7],
+155                        inst_out[30:25],
+156                        inst_out[11:8],
+157                        1'b0};
+158        
+159            end
+160        
+161            //----------------------------------------------------------
+162            // LUI
+163            //----------------------------------------------------------
+164            else if (inst_out[6:0] == `OPCODE_LUI) begin
+                    -8-  
+165        
+166                op_code = inst_out[6:0];
+                   ==>
+167                rd      = inst_out[11:7];
+168                imm     = {inst_out[31:12],12'b0};
+169        
 170            end
 171        
-172            // Unknown opcode -> illegal instruction
-173            else begin
-174                illegal_inst = 1'b1;
+172            //----------------------------------------------------------
+173            // AUIPC
+174            //----------------------------------------------------------
+175            else if (inst_out[6:0] == `OPCODE_AUIPC) begin
+                    -9-  
+176        
+177                op_code = inst_out[6:0];
+                   ==>
+178                rd      = inst_out[11:7];
+179                imm     = {inst_out[31:12],12'b0};
+180        
+181            end
+182        
+183            //----------------------------------------------------------
+184            // JAL
+185            //----------------------------------------------------------
+186            else if (inst_out[6:0] == `OPCODE_JAL) begin
+                    -10-  
+187        
+188                op_code = inst_out[6:0];
+                   ==>
+189                rd      = inst_out[11:7];
+190        
+191                imm = {{(IMM_WIDTH-21){inst_out[31]}},
+192                        inst_out[31],
+193                        inst_out[19:12],
+194                        inst_out[20],
+195                        inst_out[30:21],
+196                        1'b0};
+197        
+198            end
+199        
+200            //----------------------------------------------------------
+201            // SYSTEM
+202            //----------------------------------------------------------
+203            else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
+                    -11-  
+204        
+205                fn_3 = inst_out[14:12];
+206                rd   = inst_out[11:7];
+207        
+208                if(fn_3 == `FUNCT3_0) begin
+                   -12-  
+209        
+210                    op_code = inst_out[6:0];
+211                    rs_1    = inst_out[19:15];
+212                    imm     = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+213        
+214                    if(inst_out[31:20]==12'h000)
+                       -13-  
+215                        ecall = 1'b1;
+                           ==>
+216                    else if(inst_out[31:20]==12'h001)
+                            -14-  
+217                        ebreak = 1'b1;
+                           ==>
+218                    else if(inst_out[31:20]==12'h302)
+                            -15-  
+219                        mret = 1'b1;
+                           ==>
+                           MISSING_ELSE
+                           ==>
+220        
+221                end
+222        
+223                else if(fn_3==`FUNCT3_1 ||
+                        -16-  
+224                        fn_3==`FUNCT3_2 ||
+225                        fn_3==`FUNCT3_3) begin
+226        
+227                    op_code     = inst_out[6:0];
+                       ==>
+228                    rs_1        = inst_out[19:15];
+229                    imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+230                    csr_enable  = 1'b1;
+231                    csr_imm_sel = 1'b0;
+232        
+233                end
+234        
+235                else if(fn_3==`FUNCT3_5 ||
+                        -17-  
+236                        fn_3==`FUNCT3_6 ||
+237                        fn_3==`FUNCT3_7) begin
+238        
+239                    op_code     = inst_out[6:0];
+                       ==>
+240                    zimm        = inst_out[19:15];
+241                    imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+242                    csr_enable  = 1'b1;
+243                    csr_imm_sel = 1'b1;
+244        
+245                end
+246        
+247                else
+248                    illegal_inst = 1'b1;
+                       ==>
+249        
+250            end
+251        
+252            //----------------------------------------------------------
+253            // Illegal Instruction
+254            //----------------------------------------------------------
+255            else begin
+256                illegal_inst = 1'b1;
                    ==>
 
 Branches:
 
--1- -2- -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- Status  
-1   -   -   -   -   -   -   -   -   -    -    -    -    -    -    Covered 
-0   1   -   -   -   -   -   -   -   -    -    -    -    -    -    Covered 
-0   0   1   -   -   -   -   -   -   -    -    -    -    -    -    Covered 
-0   0   0   1   -   -   -   -   -   -    -    -    -    -    -    Covered 
-0   0   0   0   1   -   -   -   -   -    -    -    -    -    -    Covered 
-0   0   0   0   0   1   -   -   -   -    -    -    -    -    -    Covered 
-0   0   0   0   0   0   1   -   -   -    -    -    -    -    -    Covered 
-0   0   0   0   0   0   0   1   -   -    -    -    -    -    -    Covered 
-0   0   0   0   0   0   0   0   1   1    -    -    -    -    -    Covered 
-0   0   0   0   0   0   0   0   1   0    -    -    -    -    -    Covered 
-0   0   0   0   0   0   0   0   0   -    1    1    1    -    -    Covered 
-0   0   0   0   0   0   0   0   0   -    1    1    0    1    -    Covered 
-0   0   0   0   0   0   0   0   0   -    1    1    0    0    1    Covered 
-0   0   0   0   0   0   0   0   0   -    1    1    0    0    0    Covered 
-0   0   0   0   0   0   0   0   0   -    1    0    -    -    -    Covered 
-0   0   0   0   0   0   0   0   0   -    0    -    -    -    -    Covered 
+-1- -2- -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- Status  
+1   -   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
+0   1   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
+0   0   1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
+0   0   0   1   1   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
+0   0   0   1   0   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   1   -   -   -   -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   1   -   -   -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   1   -   -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   1   -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   1    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    1    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    0    1    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    0    0    1    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    0    0    0    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    1    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    1    Covered 
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    0    Covered 
+0   0   0   0   -   0   0   0   0   0    0    -    -    -    -    -    -    Covered 
 
 
 -------------------------------------------------------------------------------
@@ -564,19 +782,19 @@ Module Instance : InstructionDecoder_tb_top.dut
 Instance :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 94.96 100.00 100.00  79.85 100.00 --     
+100.00 100.00 100.00 100.00 100.00 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 94.96 100.00 100.00  79.85 100.00 --     
+100.00 100.00 100.00 100.00 100.00 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME               
- 94.96 100.00 100.00  79.85 100.00 --     InstructionDecoder 
+100.00 100.00 100.00 100.00 100.00 --     InstructionDecoder 
 
 
 Parent : 
@@ -606,18 +824,18 @@ Source File(s) :
 
 Module self-instances :
 
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                               
-100.00 --     --     --     --     100.00 InstructionDecoder_tb_top.u_assert 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                                     
+100.00 --     --     --     --     100.00 InstructionDecoder_tb_top.assertion_inst 
 
 
 
 -------------------------------------------------------------------------------
 Assert Coverage for Module : InstructionDecoder_assertion
                  Total Attempted Percent Succeeded/Matched Percent 
-Assertions       18    18        100.00  18                100.00  
+Assertions       9     9         100.00  9                 100.00  
 Cover properties 0     0                 0                         
 Cover sequences  0     0                 0                         
-Total            18    18        100.00  18                100.00  
+Total            9     9         100.00  9                 100.00  
 
 
 
@@ -625,30 +843,21 @@ Total            18    18        100.00  18                100.00
 
 Assertion Details
 
-Name             Attempts Real Successes Failures Incomplete 
-ASS_AUIPC        2139     13             0        0          
-ASS_BTYPE        2139     30             0        0          
-ASS_CSR_ENABLE   2139     23             0        0          
-ASS_CSR_IMM_SEL  2139     23             0        0          
-ASS_EBREAK       2139     1              0        0          
-ASS_ECALL        2139     1              0        0          
-ASS_ITYPE        2139     30             0        0          
-ASS_JAL          2139     36             0        0          
-ASS_JALR_ILLEGAL 2139     7              0        0          
-ASS_JALR_LEGAL   2139     14             0        0          
-ASS_LTYPE        2139     18             0        0          
-ASS_LUI          2139     20             0        0          
-ASS_MRET         2139     1              0        0          
-ASS_ONESHOT      2139     2139           0        0          
-ASS_RTYPE        2139     18             0        0          
-ASS_STYPE        2139     23             0        0          
-ASS_UNKNOWN_OP   2139     1897           0        0          
-ASS_ZIMM         2139     23             0        0          
+Name                      Attempts Real Successes Failures Incomplete 
+a_csr_imm_variant         350      14             0        0          
+a_csr_reg_variant         350      15             0        0          
+a_ebreak_onehot           350      1              0        0          
+a_ecall_onehot            350      1              0        0          
+a_illegal_no_side_effects 350      110            0        0          
+a_illegal_opcode          350      73             0        0          
+a_jalr_illegal_fn3        350      32             0        0          
+a_mret_onehot             350      1              0        0          
+a_rtype_fields            350      32             0        0          
 
 
 -------------------------------------------------------------------------------
 ===============================================================================
-Module Instance : InstructionDecoder_tb_top.u_assert
+Module Instance : InstructionDecoder_tb_top.assertion_inst
 ===============================================================================
 
 Instance :
@@ -715,7 +924,7 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 95.97 100.00 100.00  79.85 100.00 100.00 
+100.00 100.00 100.00 100.00 100.00 100.00 
 
 
 Module : 
@@ -732,9 +941,9 @@ none
 
 Subtrees :
 
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME     
- 94.96 100.00 100.00  79.85 100.00 --     dut      
-100.00 --     --     --     --     100.00 u_assert 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME           
+100.00 --     --     --     --     100.00 assertion_inst 
+100.00 100.00 100.00 100.00 100.00 --     dut            
 
 
 

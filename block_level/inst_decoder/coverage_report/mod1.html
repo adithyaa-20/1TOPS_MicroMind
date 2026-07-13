@@ -60,10 +60,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="s9 cl rt"> 94.96</td>
+<td class="s10 cl rt">100.00</td>
 <td class="s10 cl rt"><a href="mod1.html#Line" >100.00</a></td>
 <td class="s10 cl rt"><a href="mod1.html#Cond" >100.00</a></td>
-<td class="s7 cl rt"><a href="mod1.html#Toggle" > 79.85</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Toggle" >100.00</a></td>
 <td class="s10 cl rt"><a href="mod1.html#Branch" >100.00</a></td>
 <td class="wht cl rt"></td>
 </tr></table><br clear=all>
@@ -77,10 +77,10 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
 <td class="wht cl wordwrap"><a href="mod1.html#inst_tag_1"  onclick="showContent('inst_tag_1')">InstructionDecoder_tb_top.dut</a></td>
-<td class="s9 cl rt"> 94.96</td>
+<td class="s10 cl rt">100.00</td>
 <td class="s10 cl rt"><a href="mod1.html#Line" >100.00</a></td>
 <td class="s10 cl rt"><a href="mod1.html#Cond" >100.00</a></td>
-<td class="s7 cl rt"><a href="mod1.html#Toggle" > 79.85</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Toggle" >100.00</a></td>
 <td class="s10 cl rt"><a href="mod1.html#Branch" >100.00</a></td>
 <td class="wht cl rt"></td>
 </tr></table></div>
@@ -99,10 +99,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="s9 cl rt"> 94.96</td>
+<td class="s10 cl rt">100.00</td>
 <td class="s10 cl rt"><a href="mod1.html#Line" >100.00</a></td>
 <td class="s10 cl rt"><a href="mod1.html#Cond" >100.00</a></td>
-<td class="s7 cl rt"><a href="mod1.html#Toggle" > 79.85</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Toggle" >100.00</a></td>
 <td class="s10 cl rt"><a href="mod1.html#Branch" >100.00</a></td>
 <td class="wht cl rt"></td>
 </tr></table><br clear=all>
@@ -112,10 +112,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="s9 cl rt"> 94.96</td>
 <td class="s10 cl rt">100.00</td>
 <td class="s10 cl rt">100.00</td>
-<td class="s7 cl rt"> 79.85</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
 <td class="s10 cl rt">100.00</td>
 <td class="wht cl rt"></td>
 </tr></table><br clear=all>
@@ -154,156 +154,231 @@ Line Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <col width="122">
 <col span="4" width="82">
 <tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
-<tr class="s10"><td class="lf">TOTAL</td><td></td><td>84</td><td>84</td><td>100.00</td></tr>
-<tr class="s10"><td class="lf">ALWAYS</td><td>30</td><td>84</td><td>84</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">TOTAL</td><td></td><td>93</td><td>93</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>38</td><td>93</td><td>93</td><td>100.00</td></tr>
 </table>
 <pre class="code"><br clear=all>
-29                          // default values
-30         1/1              op_code      = `OPCODE_DEFAULT;
-31         1/1              fn_3         = `FUNCT3_0;
-32         1/1              fn_7         = `FUNCT7_NORMAL;
-33         1/1              rs_1         = 5'b0;
-34         1/1              rs_2         = 5'b0;
-35         1/1              rd           = 5'b0;
-36         1/1              imm          = 32'b0;
-37         1/1              zimm         = 32'b0;
-38         1/1              csr_imm_sel  = 1'b0;
-39         1/1              illegal_inst = 1'b0;
-40         1/1              ecall        = 1'b0;
-41         1/1              ebreak       = 1'b0;
-42         1/1              mret         = 1'b0;
-43         1/1              csr_enable   = 1'b0;
-44                      
-45                          // R-TYPE
-46         1/1              if (inst_out[6:0] == `OPCODE_RTYPE) begin
-47         1/1                  op_code = `OPCODE_RTYPE;
-48         1/1                  fn_3    = inst_out[14:12];
-49         1/1                  fn_7    = inst_out[31:25];
-50         1/1                  rs_1    = inst_out[19:15];
-51         1/1                  rs_2    = inst_out[24:20];
-52         1/1                  rd      = inst_out[11:7];
-53                          end
-54                      
-55                          // I-TYPE ALU
-56         1/1              else if (inst_out[6:0] == `OPCODE_ITYPE) begin
-57         1/1                  op_code = `OPCODE_ITYPE;
-58         1/1                  fn_3    = inst_out[14:12];
-59         1/1                  fn_7    = inst_out[31:25];    // needed for SRLI vs SRAI
-60         1/1                  rs_1    = inst_out[19:15];
-61         1/1                  rd      = inst_out[11:7];
-62         1/1                  imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-63                          end
+37                          //----------------------------------------------------------
+38         1/1              op_code      = `OPCODE_DEFAULT;
+39         1/1              fn_3         = `FUNCT3_0;
+40         1/1              fn_7         = `FUNCT7_NORMAL;
+41                      
+42         1/1              rs_1         = {REG_ADDR_W{1'b0}};
+43         1/1              rs_2         = {REG_ADDR_W{1'b0}};
+44         1/1              rd           = {REG_ADDR_W{1'b0}};
+45                      
+46         1/1              imm          = {IMM_WIDTH{1'b0}};
+47         1/1              zimm         = {REG_ADDR_W{1'b0}};
+48                      
+49         1/1              csr_imm_sel  = 1'b0;
+50         1/1              illegal_inst = 1'b0;
+51         1/1              ecall        = 1'b0;
+52         1/1              ebreak       = 1'b0;
+53         1/1              csr_enable   = 1'b0;
+54         1/1              mret         = 1'b0;
+55                      
+56                          //----------------------------------------------------------
+57                          // R-Type
+58                          //----------------------------------------------------------
+59         1/1              if (inst_out[6:0] == `OPCODE_RTYPE) begin
+60                      
+61         1/1                  op_code = inst_out[6:0];
+62         1/1                  fn_3    = inst_out[14:12];
+63         1/1                  fn_7    = inst_out[31:25];
 64                      
-65                          // LOAD
-66         1/1              else if (inst_out[6:0] == `OPCODE_LTYPE) begin
-67         1/1                  op_code = `OPCODE_LTYPE;
-68         1/1                  fn_3    = inst_out[14:12];
-69         1/1                  rs_1    = inst_out[19:15];
-70         1/1                  rd      = inst_out[11:7];
-71         1/1                  imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-72                          end
-73                      
-74                          // STORE
-75         1/1              else if (inst_out[6:0] == `OPCODE_STYPE) begin
-76         1/1                  op_code = `OPCODE_STYPE;
+65         1/1                  rs_1    = inst_out[19:15];
+66         1/1                  rs_2    = inst_out[24:20];
+67         1/1                  rd      = inst_out[11:7];
+68                      
+69                          end
+70                      
+71                          //----------------------------------------------------------
+72                          // I-Type ALU
+73                          //----------------------------------------------------------
+74         1/1              else if (inst_out[6:0] == `OPCODE_ITYPE) begin
+75                      
+76         1/1                  op_code = inst_out[6:0];
 77         1/1                  fn_3    = inst_out[14:12];
-78         1/1                  rs_1    = inst_out[19:15];
-79         1/1                  rs_2    = inst_out[24:20];
-80         1/1                  imm     = {{20{inst_out[31]}}, inst_out[31:25], inst_out[11:7]};
-81                          end
+78         1/1                  fn_7    = inst_out[31:25];
+79                      
+80         1/1                  rs_1    = inst_out[19:15];
+81         1/1                  rd      = inst_out[11:7];
 82                      
-83                          // BRANCH
-84         1/1              else if (inst_out[6:0] == `OPCODE_BTYPE) begin
-85         1/1                  op_code = `OPCODE_BTYPE;
-86         1/1                  fn_3    = inst_out[14:12];
-87         1/1                  rs_1    = inst_out[19:15];
-88         1/1                  rs_2    = inst_out[24:20];
-89         1/1                  imm     = {{19{inst_out[31]}}, inst_out[31],
-90                                          inst_out[7], inst_out[30:25],
-91                                          inst_out[11:8], 1'b0};
-92                          end
-93                      
-94                          // LUI
-95         1/1              else if (inst_out[6:0] == `OPCODE_LUI) begin
-96         1/1                  op_code = `OPCODE_LUI;
-97         1/1                  rd      = inst_out[11:7];
-98         1/1                  imm     = {inst_out[31:12], 12'b0};
-99                          end
-100                     
-101                         // AUIPC
-102        1/1              else if (inst_out[6:0] == `OPCODE_AUIPC) begin
-103        1/1                  op_code = `OPCODE_AUIPC;
-104        1/1                  rd      = inst_out[11:7];
-105        1/1                  imm     = {inst_out[31:12], 12'b0};
-106                         end
-107                     
-108                         // JAL
-109        1/1              else if (inst_out[6:0] == `OPCODE_JAL) begin
-110        1/1                  op_code = `OPCODE_JAL;
-111        1/1                  rd      = inst_out[11:7];
-112        1/1                  imm     = {{11{inst_out[31]}}, inst_out[31],
-113                                         inst_out[19:12], inst_out[20],
-114                                         inst_out[30:21], 1'b0};
-115                         end
-116                     
-117                         // JALR
-118        1/1              else if (inst_out[6:0] == `OPCODE_JALR) begin
-119        1/1                  if (inst_out[14:12] == `FUNCT3_0) begin
-120        1/1                      op_code = `OPCODE_JALR;
-121        1/1                      fn_3    = inst_out[14:12];
-122        1/1                      rs_1    = inst_out[19:15];
-123        1/1                      rd      = inst_out[11:7];
-124        1/1                      imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-125                             end
-126                             else begin
-127        1/1                      illegal_inst = 1'b1;
-128                             end
-129                         end
-130                     
-131                         // SYSTEM: ECALL, EBREAK, MRET, CSR*
-132        1/1              else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
-133        1/1                  op_code = `OPCODE_SYSTEM;
-134        1/1                  fn_3    = inst_out[14:12];
-135        1/1                  rs_1    = inst_out[19:15];
-136        1/1                  rd      = inst_out[11:7];
-137        1/1                  imm     = {20'b0, inst_out[31:20]};    // CSR address - zero extended
+83         1/1                  imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+84                      
+85                          end
+86                      
+87                          //----------------------------------------------------------
+88                          // Load
+89                          //----------------------------------------------------------
+90         1/1              else if (inst_out[6:0] == `OPCODE_LTYPE) begin
+91                      
+92         1/1                  op_code = inst_out[6:0];
+93         1/1                  fn_3    = inst_out[14:12];
+94                      
+95         1/1                  rs_1    = inst_out[19:15];
+96         1/1                  rd      = inst_out[11:7];
+97                      
+98         1/1                  imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+99                      
+100                         end
+101                     
+102                         //----------------------------------------------------------
+103                         // JALR
+104                         //----------------------------------------------------------
+105        1/1              else if (inst_out[6:0] == `OPCODE_JALR) begin
+106                     
+107        1/1                  fn_3 = inst_out[14:12];
+108                     
+109        1/1                  if(fn_3 == `FUNCT3_0) begin
+110                     
+111        1/1                      op_code = inst_out[6:0];
+112                     
+113        1/1                      rs_1 = inst_out[19:15];
+114        1/1                      rd   = inst_out[11:7];
+115                     
+116        1/1                      imm  = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+117                     
+118                             end
+119                             else
+120        1/1                      illegal_inst = 1'b1;
+121                     
+122                         end
+123                     
+124                         //----------------------------------------------------------
+125                         // Store
+126                         //----------------------------------------------------------
+127        1/1              else if (inst_out[6:0] == `OPCODE_STYPE) begin
+128                     
+129        1/1                  op_code = inst_out[6:0];
+130        1/1                  fn_3    = inst_out[14:12];
+131                     
+132        1/1                  rs_1    = inst_out[19:15];
+133        1/1                  rs_2    = inst_out[24:20];
+134                     
+135        1/1                  imm     = {{(IMM_WIDTH-12){inst_out[31]}},
+136                                         inst_out[31:25],
+137                                         inst_out[11:7]};
 138                     
-139                             // fn_3 == 000 -&gt; privileged instructions
-140        1/1                  if (inst_out[14:12] == `FUNCT3_0) begin
-141                     
-142                                 // ECALL
-143        1/1                      if (inst_out[31:20] == 12'b000000000000) begin
-144        1/1                          ecall = 1'b1;
-145                                 end
-146                     
-147                                 // EBREAK
-148        1/1                      else if (inst_out[31:20] == 12'b000000000001) begin
-149        1/1                          ebreak = 1'b1;
-150                                 end
+139                         end
+140                     
+141                         //----------------------------------------------------------
+142                         // Branch
+143                         //----------------------------------------------------------
+144        1/1              else if (inst_out[6:0] == `OPCODE_BTYPE) begin
+145                     
+146        1/1                  op_code = inst_out[6:0];
+147        1/1                  fn_3    = inst_out[14:12];
+148                     
+149        1/1                  rs_1    = inst_out[19:15];
+150        1/1                  rs_2    = inst_out[24:20];
 151                     
-152                                 // MRET
-153        1/1                      else if (inst_out[31:20] == 12'b001100000010) begin
-154        1/1                          mret = 1'b1;
-155                                 end
-156                     
-157                                 // Unknown privileged instruction -&gt; illegal
-158                                 else begin
-159        1/1                          illegal_inst = 1'b1;
-160                                 end
-161                             end
-162                     
-163                             // fn_3 != 000 -&gt; CSR instructions
-164                             // (CSRRW, CSRRS, CSRRC, CSRRWI, CSRRSI, CSRRCI)
-165                             else begin
-166        1/1                      csr_enable  = 1'b1;
-167        1/1                      zimm        = {27'b0, inst_out[19:15]};   // zero-extended uimm[4:0]
-168        1/1                      csr_imm_sel = inst_out[14];                // 1 = *I variant, 0 = register variant
-169                             end
+152        1/1                  imm = {{(IMM_WIDTH-13){inst_out[31]}},
+153                                     inst_out[31],
+154                                     inst_out[7],
+155                                     inst_out[30:25],
+156                                     inst_out[11:8],
+157                                     1'b0};
+158                     
+159                         end
+160                     
+161                         //----------------------------------------------------------
+162                         // LUI
+163                         //----------------------------------------------------------
+164        1/1              else if (inst_out[6:0] == `OPCODE_LUI) begin
+165                     
+166        1/1                  op_code = inst_out[6:0];
+167        1/1                  rd      = inst_out[11:7];
+168        1/1                  imm     = {inst_out[31:12],12'b0};
+169                     
 170                         end
 171                     
-172                         // Unknown opcode -&gt; illegal instruction
-173                         else begin
-174        1/1                  illegal_inst = 1'b1;
+172                         //----------------------------------------------------------
+173                         // AUIPC
+174                         //----------------------------------------------------------
+175        1/1              else if (inst_out[6:0] == `OPCODE_AUIPC) begin
+176                     
+177        1/1                  op_code = inst_out[6:0];
+178        1/1                  rd      = inst_out[11:7];
+179        1/1                  imm     = {inst_out[31:12],12'b0};
+180                     
+181                         end
+182                     
+183                         //----------------------------------------------------------
+184                         // JAL
+185                         //----------------------------------------------------------
+186        1/1              else if (inst_out[6:0] == `OPCODE_JAL) begin
+187                     
+188        1/1                  op_code = inst_out[6:0];
+189        1/1                  rd      = inst_out[11:7];
+190                     
+191        1/1                  imm = {{(IMM_WIDTH-21){inst_out[31]}},
+192                                     inst_out[31],
+193                                     inst_out[19:12],
+194                                     inst_out[20],
+195                                     inst_out[30:21],
+196                                     1'b0};
+197                     
+198                         end
+199                     
+200                         //----------------------------------------------------------
+201                         // SYSTEM
+202                         //----------------------------------------------------------
+203        1/1              else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
+204                     
+205        1/1                  fn_3 = inst_out[14:12];
+206        1/1                  rd   = inst_out[11:7];
+207                     
+208        1/1                  if(fn_3 == `FUNCT3_0) begin
+209                     
+210        1/1                      op_code = inst_out[6:0];
+211        1/1                      rs_1    = inst_out[19:15];
+212        1/1                      imm     = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+213                     
+214        1/1                      if(inst_out[31:20]==12'h000)
+215        1/1                          ecall = 1'b1;
+216        1/1                      else if(inst_out[31:20]==12'h001)
+217        1/1                          ebreak = 1'b1;
+218        1/1                      else if(inst_out[31:20]==12'h302)
+219        1/1                          mret = 1'b1;
+                        MISSING_ELSE
+220                     
+221                             end
+222                     
+223        1/1                  else if(fn_3==`FUNCT3_1 ||
+224                                     fn_3==`FUNCT3_2 ||
+225                                     fn_3==`FUNCT3_3) begin
+226                     
+227        1/1                      op_code     = inst_out[6:0];
+228        1/1                      rs_1        = inst_out[19:15];
+229        1/1                      imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+230        1/1                      csr_enable  = 1'b1;
+231        1/1                      csr_imm_sel = 1'b0;
+232                     
+233                             end
+234                     
+235        1/1                  else if(fn_3==`FUNCT3_5 ||
+236                                     fn_3==`FUNCT3_6 ||
+237                                     fn_3==`FUNCT3_7) begin
+238                     
+239        1/1                      op_code     = inst_out[6:0];
+240        1/1                      zimm        = inst_out[19:15];
+241        1/1                      imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+242        1/1                      csr_enable  = 1'b1;
+243        1/1                      csr_imm_sel = 1'b1;
+244                     
+245                             end
+246                     
+247                             else
+248        1/1                      illegal_inst = 1'b1;
+249                     
+250                         end
+251                     
+252                         //----------------------------------------------------------
+253                         // Illegal Instruction
+254                         //----------------------------------------------------------
+255                         else begin
+256        1/1                  illegal_inst = 1'b1;
 </pre>
 <hr>
 <a name="Cond"></a>
@@ -312,13 +387,13 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <col width="122">
 <col span="3" width="82">
 <tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
-<tr class="s10"><td class="lf">Conditions</td><td>30</td><td>30</td><td>100.00</td></tr>
-<tr class="s10"><td class="lf">Logical</td><td>30</td><td>30</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">Conditions</td><td>50</td><td>50</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">Logical</td><td>50</td><td>50</td><td>100.00</td></tr>
 <tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
 <tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       46
+<pre class="code"> LINE       59
  EXPRESSION (inst_out[6:0] == 7'b0110011)
             --------------1--------------
 </pre>
@@ -329,7 +404,7 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       56
+<pre class="code"> LINE       74
  EXPRESSION (inst_out[6:0] == 7'b0010011)
             --------------1--------------
 </pre>
@@ -340,7 +415,7 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       66
+<pre class="code"> LINE       90
  EXPRESSION (inst_out[6:0] == 7'b0000011)
             --------------1--------------
 </pre>
@@ -351,62 +426,7 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       75
- EXPRESSION (inst_out[6:0] == 7'b0100011)
-            --------------1--------------
-</pre>
-<table class="noborder">
-<col width="40">
-<tr><th>-1-</th><th>Status</th></tr>
-<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
-<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
-</table>
-<br clear=all>
-<pre class="code"> LINE       84
- EXPRESSION (inst_out[6:0] == 7'b1100011)
-            --------------1--------------
-</pre>
-<table class="noborder">
-<col width="40">
-<tr><th>-1-</th><th>Status</th></tr>
-<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
-<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
-</table>
-<br clear=all>
-<pre class="code"> LINE       95
- EXPRESSION (inst_out[6:0] == 7'b0110111)
-            --------------1--------------
-</pre>
-<table class="noborder">
-<col width="40">
-<tr><th>-1-</th><th>Status</th></tr>
-<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
-<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
-</table>
-<br clear=all>
-<pre class="code"> LINE       102
- EXPRESSION (inst_out[6:0] == 7'b0010111)
-            --------------1--------------
-</pre>
-<table class="noborder">
-<col width="40">
-<tr><th>-1-</th><th>Status</th></tr>
-<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
-<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
-</table>
-<br clear=all>
-<pre class="code"> LINE       109
- EXPRESSION (inst_out[6:0] == 7'b1101111)
-            --------------1--------------
-</pre>
-<table class="noborder">
-<col width="40">
-<tr><th>-1-</th><th>Status</th></tr>
-<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
-<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
-</table>
-<br clear=all>
-<pre class="code"> LINE       118
+<pre class="code"> LINE       105
  EXPRESSION (inst_out[6:0] == 7'b1100111)
             --------------1--------------
 </pre>
@@ -417,9 +437,9 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       119
- EXPRESSION (inst_out[14:12] == 3'b0)
-            ------------1------------
+<pre class="code"> LINE       109
+ EXPRESSION (fn_3 == 3'b0)
+            -------1------
 </pre>
 <table class="noborder">
 <col width="40">
@@ -428,7 +448,62 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       132
+<pre class="code"> LINE       127
+ EXPRESSION (inst_out[6:0] == 7'b0100011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       144
+ EXPRESSION (inst_out[6:0] == 7'b1100011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       164
+ EXPRESSION (inst_out[6:0] == 7'b0110111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       175
+ EXPRESSION (inst_out[6:0] == 7'b0010111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       186
+ EXPRESSION (inst_out[6:0] == 7'b1101111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       203
  EXPRESSION (inst_out[6:0] == 7'b1110011)
             --------------1--------------
 </pre>
@@ -439,9 +514,9 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       140
- EXPRESSION (inst_out[14:12] == 3'b0)
-            ------------1------------
+<pre class="code"> LINE       208
+ EXPRESSION (fn_3 == 3'b0)
+            -------1------
 </pre>
 <table class="noborder">
 <col width="40">
@@ -450,7 +525,7 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       143
+<pre class="code"> LINE       214
  EXPRESSION (inst_out[31:20] == 12'b0)
             -------------1------------
 </pre>
@@ -461,7 +536,7 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       148
+<pre class="code"> LINE       216
  EXPRESSION (inst_out[31:20] == 12'b1)
             -------------1------------
 </pre>
@@ -472,9 +547,101 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       153
- EXPRESSION (inst_out[31:20] == 12'b001100000010)
-            ------------------1------------------
+<pre class="code"> LINE       218
+ EXPRESSION (inst_out[31:20] == 12'h302)
+            --------------1-------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       223
+ EXPRESSION ((fn_3 == 3'b1) || (fn_3 == 3'b010) || (fn_3 == 3'b011))
+             -------1------    --------2-------    --------3-------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       223
+ SUB-EXPRESSION (fn_3 == 3'b1)
+                -------1------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       223
+ SUB-EXPRESSION (fn_3 == 3'b010)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       223
+ SUB-EXPRESSION (fn_3 == 3'b011)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ EXPRESSION ((fn_3 == 3'b101) || (fn_3 == 3'b110) || (fn_3 == 3'b111))
+             --------1-------    --------2-------    --------3-------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ SUB-EXPRESSION (fn_3 == 3'b101)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ SUB-EXPRESSION (fn_3 == 3'b110)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ SUB-EXPRESSION (fn_3 == 3'b111)
+                --------1-------
 </pre>
 <table class="noborder">
 <col width="40">
@@ -487,49 +654,49 @@ Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=
 Toggle Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=all>
 <table align=left class="noborder">
 <tr>
-<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s9">
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
 <td>Totals</td>
 <td class="rt">15</td>
-<td class="rt">14</td>
-<td class="rt">93.33 </td>
-</tr><tr class="s7">
+<td class="rt">15</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
 <td>Total Bits</td>
-<td class="rt">268</td>
 <td class="rt">214</td>
-<td class="rt">79.85 </td>
-</tr><tr class="s7">
+<td class="rt">214</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
 <td nowrap>Total Bits 0->1</td>
-<td class="rt">134</td>
 <td class="rt">107</td>
-<td class="rt">79.85 </td>
-</tr><tr class="s7">
+<td class="rt">107</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
 <td nowrap>Total Bits 1->0</td>
-<td class="rt">134</td>
 <td class="rt">107</td>
-<td class="rt">79.85 </td>
+<td class="rt">107</td>
+<td class="rt">100.00</td>
 </tr></table><br clear=all>
 <table align=left class="noborder">
 <tr>
-<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s9">
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s10">
 <td>Ports</td>
 <td class="rt">15</td>
-<td class="rt">14</td>
-<td class="rt">93.33 </td>
-</tr><tr class="s7">
+<td class="rt">15</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
 <td>Port Bits</td>
-<td class="rt">268</td>
 <td class="rt">214</td>
-<td class="rt">79.85 </td>
-</tr><tr class="s7">
+<td class="rt">214</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
 <td nowrap>Port Bits 0->1</td>
-<td class="rt">134</td>
 <td class="rt">107</td>
-<td class="rt">79.85 </td>
-</tr><tr class="s7">
+<td class="rt">107</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
 <td nowrap>Port Bits 1->0</td>
-<td class="rt">134</td>
 <td class="rt">107</td>
-<td class="rt">79.85 </td>
+<td class="rt">107</td>
+<td class="rt">100.00</td>
 </tr></table><br clear=all>
 <table align=left class="sortable noborder">
 <caption><b>Port Details</b></caption>
@@ -589,12 +756,6 @@ Toggle Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td class="s9 cl">Yes</td>
 <td>OUTPUT</td>
 </tr><tr>
-<td>zimm[31:5]</td>
-<td class="s3 cl">No</td>
-<td class="s3 cl">No</td>
-<td class="s3 cl">No</td>
-<td>OUTPUT</td>
-</tr><tr>
 <td>csr_imm_sel</td>
 <td class="s9 cl">Yes</td>
 <td class="s9 cl">Yes</td>
@@ -639,176 +800,250 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <th nowrap width=120></th><th nowrap width=80>Line No.</th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
 <td>Branches</td>
 <td></td>
-<td class="rt">16</td>
-<td class="rt">16</td>
+<td class="rt">18</td>
+<td class="rt">18</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td>IF</td>
-<td class="rt">46</td>
-<td class="rt">16</td>
-<td class="rt">16</td>
+<td class="rt">59</td>
+<td class="rt">18</td>
+<td class="rt">18</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <pre class="code"><br clear=all>
-46             if (inst_out[6:0] == `OPCODE_RTYPE) begin
+59             if (inst_out[6:0] == `OPCODE_RTYPE) begin
                <font color = "green">-1-</font>  
-47                 op_code = `OPCODE_RTYPE;
+60         
+61                 op_code = inst_out[6:0];
            <font color = "green">        ==></font>
-48                 fn_3    = inst_out[14:12];
-49                 fn_7    = inst_out[31:25];
-50                 rs_1    = inst_out[19:15];
-51                 rs_2    = inst_out[24:20];
-52                 rd      = inst_out[11:7];
-53             end
-54         
-55             // I-TYPE ALU
-56             else if (inst_out[6:0] == `OPCODE_ITYPE) begin
-                    <font color = "green">-2-</font>  
-57                 op_code = `OPCODE_ITYPE;
-           <font color = "green">        ==></font>
-58                 fn_3    = inst_out[14:12];
-59                 fn_7    = inst_out[31:25];    // needed for SRLI vs SRAI
-60                 rs_1    = inst_out[19:15];
-61                 rd      = inst_out[11:7];
-62                 imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-63             end
+62                 fn_3    = inst_out[14:12];
+63                 fn_7    = inst_out[31:25];
 64         
-65             // LOAD
-66             else if (inst_out[6:0] == `OPCODE_LTYPE) begin
-                    <font color = "green">-3-</font>  
-67                 op_code = `OPCODE_LTYPE;
-           <font color = "green">        ==></font>
-68                 fn_3    = inst_out[14:12];
-69                 rs_1    = inst_out[19:15];
-70                 rd      = inst_out[11:7];
-71                 imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-72             end
-73         
-74             // STORE
-75             else if (inst_out[6:0] == `OPCODE_STYPE) begin
-                    <font color = "green">-4-</font>  
-76                 op_code = `OPCODE_STYPE;
+65                 rs_1    = inst_out[19:15];
+66                 rs_2    = inst_out[24:20];
+67                 rd      = inst_out[11:7];
+68         
+69             end
+70         
+71             //----------------------------------------------------------
+72             // I-Type ALU
+73             //----------------------------------------------------------
+74             else if (inst_out[6:0] == `OPCODE_ITYPE) begin
+                    <font color = "green">-2-</font>  
+75         
+76                 op_code = inst_out[6:0];
            <font color = "green">        ==></font>
 77                 fn_3    = inst_out[14:12];
-78                 rs_1    = inst_out[19:15];
-79                 rs_2    = inst_out[24:20];
-80                 imm     = {{20{inst_out[31]}}, inst_out[31:25], inst_out[11:7]};
-81             end
+78                 fn_7    = inst_out[31:25];
+79         
+80                 rs_1    = inst_out[19:15];
+81                 rd      = inst_out[11:7];
 82         
-83             // BRANCH
-84             else if (inst_out[6:0] == `OPCODE_BTYPE) begin
-                    <font color = "green">-5-</font>  
-85                 op_code = `OPCODE_BTYPE;
+83                 imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+84         
+85             end
+86         
+87             //----------------------------------------------------------
+88             // Load
+89             //----------------------------------------------------------
+90             else if (inst_out[6:0] == `OPCODE_LTYPE) begin
+                    <font color = "green">-3-</font>  
+91         
+92                 op_code = inst_out[6:0];
            <font color = "green">        ==></font>
-86                 fn_3    = inst_out[14:12];
-87                 rs_1    = inst_out[19:15];
-88                 rs_2    = inst_out[24:20];
-89                 imm     = {{19{inst_out[31]}}, inst_out[31],
-90                             inst_out[7], inst_out[30:25],
-91                             inst_out[11:8], 1'b0};
-92             end
-93         
-94             // LUI
-95             else if (inst_out[6:0] == `OPCODE_LUI) begin
+93                 fn_3    = inst_out[14:12];
+94         
+95                 rs_1    = inst_out[19:15];
+96                 rd      = inst_out[11:7];
+97         
+98                 imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+99         
+100            end
+101        
+102            //----------------------------------------------------------
+103            // JALR
+104            //----------------------------------------------------------
+105            else if (inst_out[6:0] == `OPCODE_JALR) begin
+                    <font color = "green">-4-</font>  
+106        
+107                fn_3 = inst_out[14:12];
+108        
+109                if(fn_3 == `FUNCT3_0) begin
+                   <font color = "green">-5-</font>  
+110        
+111                    op_code = inst_out[6:0];
+           <font color = "green">            ==></font>
+112        
+113                    rs_1 = inst_out[19:15];
+114                    rd   = inst_out[11:7];
+115        
+116                    imm  = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+117        
+118                end
+119                else
+120                    illegal_inst = 1'b1;
+           <font color = "green">            ==></font>
+121        
+122            end
+123        
+124            //----------------------------------------------------------
+125            // Store
+126            //----------------------------------------------------------
+127            else if (inst_out[6:0] == `OPCODE_STYPE) begin
                     <font color = "green">-6-</font>  
-96                 op_code = `OPCODE_LUI;
+128        
+129                op_code = inst_out[6:0];
            <font color = "green">        ==></font>
-97                 rd      = inst_out[11:7];
-98                 imm     = {inst_out[31:12], 12'b0};
-99             end
-100        
-101            // AUIPC
-102            else if (inst_out[6:0] == `OPCODE_AUIPC) begin
-                    <font color = "green">-7-</font>  
-103                op_code = `OPCODE_AUIPC;
-           <font color = "green">        ==></font>
-104                rd      = inst_out[11:7];
-105                imm     = {inst_out[31:12], 12'b0};
-106            end
-107        
-108            // JAL
-109            else if (inst_out[6:0] == `OPCODE_JAL) begin
-                    <font color = "green">-8-</font>  
-110                op_code = `OPCODE_JAL;
-           <font color = "green">        ==></font>
-111                rd      = inst_out[11:7];
-112                imm     = {{11{inst_out[31]}}, inst_out[31],
-113                            inst_out[19:12], inst_out[20],
-114                            inst_out[30:21], 1'b0};
-115            end
-116        
-117            // JALR
-118            else if (inst_out[6:0] == `OPCODE_JALR) begin
-                    <font color = "green">-9-</font>  
-119                if (inst_out[14:12] == `FUNCT3_0) begin
-                   <font color = "green">-10-</font>  
-120                    op_code = `OPCODE_JALR;
-           <font color = "green">            ==></font>
-121                    fn_3    = inst_out[14:12];
-122                    rs_1    = inst_out[19:15];
-123                    rd      = inst_out[11:7];
-124                    imm     = {{20{inst_out[31]}}, inst_out[31:20]};
-125                end
-126                else begin
-127                    illegal_inst = 1'b1;
-           <font color = "green">            ==></font>
-128                end
-129            end
-130        
-131            // SYSTEM: ECALL, EBREAK, MRET, CSR*
-132            else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
-                    <font color = "green">-11-</font>  
-133                op_code = `OPCODE_SYSTEM;
-134                fn_3    = inst_out[14:12];
-135                rs_1    = inst_out[19:15];
-136                rd      = inst_out[11:7];
-137                imm     = {20'b0, inst_out[31:20]};    // CSR address - zero extended
+130                fn_3    = inst_out[14:12];
+131        
+132                rs_1    = inst_out[19:15];
+133                rs_2    = inst_out[24:20];
+134        
+135                imm     = {{(IMM_WIDTH-12){inst_out[31]}},
+136                            inst_out[31:25],
+137                            inst_out[11:7]};
 138        
-139                // fn_3 == 000 -> privileged instructions
-140                if (inst_out[14:12] == `FUNCT3_0) begin
-                   <font color = "green">-12-</font>  
-141        
-142                    // ECALL
-143                    if (inst_out[31:20] == 12'b000000000000) begin
-                       <font color = "green">-13-</font>  
-144                        ecall = 1'b1;
-           <font color = "green">                ==></font>
-145                    end
-146        
-147                    // EBREAK
-148                    else if (inst_out[31:20] == 12'b000000000001) begin
-                            <font color = "green">-14-</font>  
-149                        ebreak = 1'b1;
-           <font color = "green">                ==></font>
-150                    end
+139            end
+140        
+141            //----------------------------------------------------------
+142            // Branch
+143            //----------------------------------------------------------
+144            else if (inst_out[6:0] == `OPCODE_BTYPE) begin
+                    <font color = "green">-7-</font>  
+145        
+146                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+147                fn_3    = inst_out[14:12];
+148        
+149                rs_1    = inst_out[19:15];
+150                rs_2    = inst_out[24:20];
 151        
-152                    // MRET
-153                    else if (inst_out[31:20] == 12'b001100000010) begin
-                            <font color = "green">-15-</font>  
-154                        mret = 1'b1;
-           <font color = "green">                ==></font>
-155                    end
-156        
-157                    // Unknown privileged instruction -> illegal
-158                    else begin
-159                        illegal_inst = 1'b1;
-           <font color = "green">                ==></font>
-160                    end
-161                end
-162        
-163                // fn_3 != 000 -> CSR instructions
-164                // (CSRRW, CSRRS, CSRRC, CSRRWI, CSRRSI, CSRRCI)
-165                else begin
-166                    csr_enable  = 1'b1;
-           <font color = "green">            ==></font>
-167                    zimm        = {27'b0, inst_out[19:15]};   // zero-extended uimm[4:0]
-168                    csr_imm_sel = inst_out[14];                // 1 = *I variant, 0 = register variant
-169                end
+152                imm = {{(IMM_WIDTH-13){inst_out[31]}},
+153                        inst_out[31],
+154                        inst_out[7],
+155                        inst_out[30:25],
+156                        inst_out[11:8],
+157                        1'b0};
+158        
+159            end
+160        
+161            //----------------------------------------------------------
+162            // LUI
+163            //----------------------------------------------------------
+164            else if (inst_out[6:0] == `OPCODE_LUI) begin
+                    <font color = "green">-8-</font>  
+165        
+166                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+167                rd      = inst_out[11:7];
+168                imm     = {inst_out[31:12],12'b0};
+169        
 170            end
 171        
-172            // Unknown opcode -> illegal instruction
-173            else begin
-174                illegal_inst = 1'b1;
+172            //----------------------------------------------------------
+173            // AUIPC
+174            //----------------------------------------------------------
+175            else if (inst_out[6:0] == `OPCODE_AUIPC) begin
+                    <font color = "green">-9-</font>  
+176        
+177                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+178                rd      = inst_out[11:7];
+179                imm     = {inst_out[31:12],12'b0};
+180        
+181            end
+182        
+183            //----------------------------------------------------------
+184            // JAL
+185            //----------------------------------------------------------
+186            else if (inst_out[6:0] == `OPCODE_JAL) begin
+                    <font color = "green">-10-</font>  
+187        
+188                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+189                rd      = inst_out[11:7];
+190        
+191                imm = {{(IMM_WIDTH-21){inst_out[31]}},
+192                        inst_out[31],
+193                        inst_out[19:12],
+194                        inst_out[20],
+195                        inst_out[30:21],
+196                        1'b0};
+197        
+198            end
+199        
+200            //----------------------------------------------------------
+201            // SYSTEM
+202            //----------------------------------------------------------
+203            else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
+                    <font color = "green">-11-</font>  
+204        
+205                fn_3 = inst_out[14:12];
+206                rd   = inst_out[11:7];
+207        
+208                if(fn_3 == `FUNCT3_0) begin
+                   <font color = "green">-12-</font>  
+209        
+210                    op_code = inst_out[6:0];
+211                    rs_1    = inst_out[19:15];
+212                    imm     = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+213        
+214                    if(inst_out[31:20]==12'h000)
+                       <font color = "green">-13-</font>  
+215                        ecall = 1'b1;
+           <font color = "green">                ==></font>
+216                    else if(inst_out[31:20]==12'h001)
+                            <font color = "green">-14-</font>  
+217                        ebreak = 1'b1;
+           <font color = "green">                ==></font>
+218                    else if(inst_out[31:20]==12'h302)
+                            <font color = "green">-15-</font>  
+219                        mret = 1'b1;
+           <font color = "green">                ==></font>
+                           MISSING_ELSE
+           <font color = "green">                ==></font>
+220        
+221                end
+222        
+223                else if(fn_3==`FUNCT3_1 ||
+                        <font color = "green">-16-</font>  
+224                        fn_3==`FUNCT3_2 ||
+225                        fn_3==`FUNCT3_3) begin
+226        
+227                    op_code     = inst_out[6:0];
+           <font color = "green">            ==></font>
+228                    rs_1        = inst_out[19:15];
+229                    imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+230                    csr_enable  = 1'b1;
+231                    csr_imm_sel = 1'b0;
+232        
+233                end
+234        
+235                else if(fn_3==`FUNCT3_5 ||
+                        <font color = "green">-17-</font>  
+236                        fn_3==`FUNCT3_6 ||
+237                        fn_3==`FUNCT3_7) begin
+238        
+239                    op_code     = inst_out[6:0];
+           <font color = "green">            ==></font>
+240                    zimm        = inst_out[19:15];
+241                    imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
+242                    csr_enable  = 1'b1;
+243                    csr_imm_sel = 1'b1;
+244        
+245                end
+246        
+247                else
+248                    illegal_inst = 1'b1;
+           <font color = "green">            ==></font>
+249        
+250            end
+251        
+252            //----------------------------------------------------------
+253            // Illegal Instruction
+254            //----------------------------------------------------------
+255            else begin
+256                illegal_inst = 1'b1;
            <font color = "green">        ==></font>
 </pre>
 <br clear=all>
@@ -816,8 +1051,10 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <br clear=all>
 <table align=left class="noborder">
 <tr>
-<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>-5-</th><th nowrap width=80>-6-</th><th nowrap width=80>-7-</th><th nowrap width=80>-8-</th><th nowrap width=80>-9-</th><th nowrap width=80>-10-</th><th nowrap width=80>-11-</th><th nowrap width=80>-12-</th><th nowrap width=80>-13-</th><th nowrap width=80>-14-</th><th nowrap width=80>-15-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>-5-</th><th nowrap width=80>-6-</th><th nowrap width=80>-7-</th><th nowrap width=80>-8-</th><th nowrap width=80>-9-</th><th nowrap width=80>-10-</th><th nowrap width=80>-11-</th><th nowrap width=80>-12-</th><th nowrap width=80>-13-</th><th nowrap width=80>-14-</th><th nowrap width=80>-15-</th><th nowrap width=80>-16-</th><th nowrap width=80>-17-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
 <td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
@@ -849,6 +1086,8 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>0</td>
@@ -857,21 +1096,6 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td>Covered</td>
-</tr><tr class="uGreen">
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>1</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
@@ -888,6 +1112,65 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
 <td align=center>0</td>
 <td align=center>1</td>
 <td align=center nowrap>-</td>
@@ -906,6 +1189,8 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
 <td align=center>0</td>
 <td align=center>1</td>
 <td align=center nowrap>-</td>
@@ -923,6 +1208,8 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>1</td>
@@ -940,6 +1227,8 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
@@ -957,13 +1246,15 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>1</td>
-<td align=center>1</td>
 <td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center>1</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
@@ -974,14 +1265,16 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>1</td>
+<td align=center>1</td>
 <td align=center>0</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
+<td align=center>1</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
@@ -991,83 +1284,17 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
 <td align=center nowrap>-</td>
-<td align=center>1</td>
-<td align=center>1</td>
-<td align=center>1</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td>Covered</td>
-</tr><tr class="uGreen">
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center nowrap>-</td>
-<td align=center>1</td>
-<td align=center>1</td>
-<td align=center>0</td>
-<td align=center>1</td>
-<td align=center nowrap>-</td>
-<td>Covered</td>
-</tr><tr class="uGreen">
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center nowrap>-</td>
 <td align=center>1</td>
 <td align=center>1</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>1</td>
-<td>Covered</td>
-</tr><tr class="uGreen">
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center nowrap>-</td>
-<td align=center>1</td>
-<td align=center>1</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td>Covered</td>
-</tr><tr class="uGreen">
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center>0</td>
-<td align=center nowrap>-</td>
-<td align=center>1</td>
-<td align=center>0</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -1076,13 +1303,91 @@ Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clea
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
+<td align=center nowrap>-</td>
 <td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center>0</td>
 <td align=center nowrap>-</td>
 <td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>

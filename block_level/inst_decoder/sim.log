@@ -1,7 +1,7 @@
-Command: /home/tops/1TOPS_MicroMind/block_level/inst_decoder/./simv_instructiondecoder -cm line+cond+tgl+branch+assert -cm_dir /home/tops/1TOPS_MicroMind/block_level/inst_decoder/simv_instructiondecoder.vdb -cm_hier coverage_exclude.cfg -cm_name instructiondecoder_regression_v1 +UVM_TESTNAME=InstructionDecoder_full_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
+Command: /home/tops/1TOPS_MicroMind/block_level/inst_decoder/./simv_id -cm line+cond+tgl+branch+assert -cm_dir simv_id.vdb -cm_hier coverage_exclude.cfg -cm_name id_regression_v1 +UVM_TESTNAME=InstructionDecoder_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 18 13:26 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul  7 09:08 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -31,44 +31,13 @@ Warning-[MON-RTOPTIGN] Runtime option ignored.
   Please refer to VCS documentation for more information.
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
-UVM_INFO @ 0: reporter [RNTST] Running test InstructionDecoder_full_test...
-*Verdi* Loading libsscore_vcs202303.so
-FSDB Dumper for VCS, Release Verdi_U-2023.03-SP1, Linux x86_64/64bit, 05/28/2023
-(C) 1996 - 2023 by Synopsys, Inc.
-*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
-*Verdi* : Create FSDB file 'sim.fsdb'
-*Verdi* : Begin traversing the scope (InstructionDecoder_tb_top), layer (0).
-*Verdi* : End of traversing.
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
----------------------------------------------------------------------
-Name                       Type                           Size  Value
----------------------------------------------------------------------
-uvm_test_top               InstructionDecoder_full_test   -     @344 
-  env                      InstructionDecoder_env         -     @357 
-    agent                  InstructionDecoder_agent       -     @366 
-      ap                   uvm_analysis_port              -     @404 
-      driver               InstructionDecoder_driver      -     @560 
-        rsp_port           uvm_analysis_port              -     @579 
-        seq_item_port      uvm_seq_item_pull_port         -     @569 
-      monitor              InstructionDecoder_monitor     -     @414 
-        ap                 uvm_analysis_port              -     @590 
-      sequencer            InstructionDecoder_sequencer   -     @423 
-        rsp_export         uvm_analysis_export            -     @432 
-        seq_item_export    uvm_seq_item_pull_imp          -     @550 
-        arbitration_queue  array                          0     -    
-        lock_queue         array                          0     -    
-        num_last_reqs      integral                       32    'd1  
-        num_last_rsps      integral                       32    'd1  
-    coverage               InstructionDecoder_coverage    -     @384 
-      analysis_imp         uvm_analysis_imp               -     @393 
-    scoreboard             InstructionDecoder_scoreboard  -     @375 
-      analysis_export      uvm_analysis_imp               -     @606 
----------------------------------------------------------------------
-
+UVM_INFO @ 0: reporter [RNTST] Running test InstructionDecoder_test...
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 21386000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO InstructionDecoder_scoreboard.sv(200) @ 21386000: uvm_test_top.env.scoreboard [SB] === Scoreboard Summary: PASS=2138  FAIL=0 ===
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 21386000: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 3496000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO InstructionDecoder_coverage.sv(129) @ 3496000: uvm_test_top.env.coverage [COV_REPORT] Functional coverage = 100.00%
+UVM_INFO InstructionDecoder_scoreboard.sv(203) @ 3496000: uvm_test_top.env.scoreboard [SB_REPORT] Checked=349 Errors=0
+UVM_INFO InstructionDecoder_test.sv(46) @ 3496000: uvm_test_top [TEST_RESULT] TEST PASSED
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 3496000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -79,31 +48,32 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 21386000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 3496000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :    8
+UVM_INFO :    9
 UVM_WARNING :    0
 UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
+[COV_REPORT]     1
 [NO_DPI_TSTNAME]     1
 [RNTST]     1
-[SB]     1
+[SB_REPORT]     1
 [TEST_DONE]     1
+[TEST_RESULT]     1
 [UVM/COMP/NAMECHECK]     1
 [UVM/RELNOTES]     1
 [UVM/REPORT/CATCHER]     1
-[UVMTOP]     1
 
 $finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time             21386000
+$finish at simulation time              3496000
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 21386000 ps
-CPU Time:      0.270 seconds;       Data structure size:   0.6Mb
-Thu Jun 18 13:26:32 2026
+Time: 3496000 ps
+CPU Time:      0.180 seconds;       Data structure size:   0.6Mb
+Tue Jul  7 09:08:58 2026

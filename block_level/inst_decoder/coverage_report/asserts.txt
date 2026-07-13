@@ -3,26 +3,26 @@ Assertions
 
 Assertions by Category
            ASSERT PROPERTIES SEQUENCES
-Total          20          0         0
-Category 0     20          0         0
+Total          11          0         0
+Category 0     11          0         0
 
 -------------------------------------------------------------------------------
 
 Assertions by Severity
            ASSERT PROPERTIES SEQUENCES
-Total          20          0         0
-Severity 0     20          0         0
+Total          11          0         0
+Severity 0     11          0         0
 
 -------------------------------------------------------------------------------
 
 Summary for Assertions
                  NUMBER PERCENT
-Total Number         20  100.00
-Uncovered             2   10.00
-Success              18   90.00
+Total Number         11  100.00
+Uncovered             2   18.18
+Success               9   81.82
 Failure               0    0.00
 Incomplete            0    0.00
-Without Attempts      2   10.00
+Without Attempts      2   18.18
 
 -------------------------------------------------------------------------------
 
@@ -34,25 +34,16 @@ uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0       
 uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
 
 Assertions Success:
-                     ASSERTIONS                     CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-InstructionDecoder_tb_top.u_assert.ASS_AUIPC               0        0     2139             13        0          0
-InstructionDecoder_tb_top.u_assert.ASS_BTYPE               0        0     2139             30        0          0
-InstructionDecoder_tb_top.u_assert.ASS_CSR_ENABLE          0        0     2139             23        0          0
-InstructionDecoder_tb_top.u_assert.ASS_CSR_IMM_SEL         0        0     2139             23        0          0
-InstructionDecoder_tb_top.u_assert.ASS_EBREAK              0        0     2139              1        0          0
-InstructionDecoder_tb_top.u_assert.ASS_ECALL               0        0     2139              1        0          0
-InstructionDecoder_tb_top.u_assert.ASS_ITYPE               0        0     2139             30        0          0
-InstructionDecoder_tb_top.u_assert.ASS_JAL                 0        0     2139             36        0          0
-InstructionDecoder_tb_top.u_assert.ASS_JALR_ILLEGAL        0        0     2139              7        0          0
-InstructionDecoder_tb_top.u_assert.ASS_JALR_LEGAL          0        0     2139             14        0          0
-InstructionDecoder_tb_top.u_assert.ASS_LTYPE               0        0     2139             18        0          0
-InstructionDecoder_tb_top.u_assert.ASS_LUI                 0        0     2139             20        0          0
-InstructionDecoder_tb_top.u_assert.ASS_MRET                0        0     2139              1        0          0
-InstructionDecoder_tb_top.u_assert.ASS_ONESHOT             0        0     2139           2139        0          0
-InstructionDecoder_tb_top.u_assert.ASS_RTYPE               0        0     2139             18        0          0
-InstructionDecoder_tb_top.u_assert.ASS_STYPE               0        0     2139             23        0          0
-InstructionDecoder_tb_top.u_assert.ASS_UNKNOWN_OP          0        0     2139           1897        0          0
-InstructionDecoder_tb_top.u_assert.ASS_ZIMM                0        0     2139             23        0          0
+                            ASSERTIONS                             CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+InstructionDecoder_tb_top.assertion_inst.a_csr_imm_variant                0        0      350             14        0          0
+InstructionDecoder_tb_top.assertion_inst.a_csr_reg_variant                0        0      350             15        0          0
+InstructionDecoder_tb_top.assertion_inst.a_ebreak_onehot                  0        0      350              1        0          0
+InstructionDecoder_tb_top.assertion_inst.a_ecall_onehot                   0        0      350              1        0          0
+InstructionDecoder_tb_top.assertion_inst.a_illegal_no_side_effects        0        0      350            110        0          0
+InstructionDecoder_tb_top.assertion_inst.a_illegal_opcode                 0        0      350             73        0          0
+InstructionDecoder_tb_top.assertion_inst.a_jalr_illegal_fn3               0        0      350             32        0          0
+InstructionDecoder_tb_top.assertion_inst.a_mret_onehot                    0        0      350              1        0          0
+InstructionDecoder_tb_top.assertion_inst.a_rtype_fields                   0        0      350             32        0          0
 
 Assertions Without Attempts:
                        ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
