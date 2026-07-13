@@ -34,7 +34,7 @@ Name                                            Attempts Real Successes Failures
 
 
 ===============================================================================
-Module : extend_unit
+Module : ExtendUnit
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
 100.00 100.00 --     100.00 --     100.00 --     
@@ -51,7 +51,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 
 
 -------------------------------------------------------------------------------
-Line Coverage for Module : extend_unit
+Line Coverage for Module : ExtendUnit
 
              Line No.   Total   Covered  Percent
 TOTAL                       10       10   100.00
@@ -71,7 +71,7 @@ ALWAYS             12       10       10   100.00
 22         1/1                      default    : imm_ex = {DATA_WIDTH{1'b0}};
 
 -------------------------------------------------------------------------------
-Toggle Coverage for Module : extend_unit
+Toggle Coverage for Module : ExtendUnit
                 Total Covered Percent 
 Totals          3     3       100.00  
 Total Bits      120   120     100.00  
@@ -92,7 +92,7 @@ imm_ex[31:0] Yes    Yes         Yes         OUTPUT
 
 
 -------------------------------------------------------------------------------
-Branch Coverage for Module : extend_unit
+Branch Coverage for Module : ExtendUnit
          Line No. Total Covered Percent 
 Branches          8     8       100.00  
 CASE     14       8     8       100.00  
@@ -149,8 +149,8 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 
 Module : 
 
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
-100.00 100.00 --     100.00 --     100.00 --     extend_unit 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+100.00 100.00 --     100.00 --     100.00 --     ExtendUnit 
 
 
 Parent : 
@@ -222,16 +222,16 @@ Total            19    19        100.00  19                100.00
 Assertion Details
 
 Name                Attempts Real Successes Failures Incomplete 
-A01_I_TYPE_FULL     49503    28709          0        0          
-A02_S_TYPE_FULL     49503    4248           0        0          
-A03_B_TYPE_LSB_ZERO 49503    4204           0        0          
-A04_U_TYPE_FULL     49503    8228           0        0          
-A05_J_TYPE_LSB_ZERO 49503    4112           0        0          
-A06_J_TYPE_SIGN_EXT 49503    4112           0        0          
-A07_NO_XZ_OUTPUT    49503    49501          0        0          
-A08_POS_SIGN_EXT    49503    20721          0        0          
-A09_NEG_SIGN_EXT    49503    20552          0        0          
-A10_COMBINATIONAL   49503    49501          0        0          
+A01_I_TYPE_FULL     49701    28709          0        0          
+A02_S_TYPE_FULL     49701    4248           0        0          
+A03_B_TYPE_LSB_ZERO 49701    4204           0        0          
+A04_U_TYPE_FULL     49701    8228           0        0          
+A05_J_TYPE_LSB_ZERO 49701    4112           0        0          
+A06_J_TYPE_SIGN_EXT 49701    4112           0        0          
+A07_NO_XZ_OUTPUT    49701    49501          0        0          
+A08_POS_SIGN_EXT    49701    20721          0        0          
+A09_NEG_SIGN_EXT    49701    20552          0        0          
+A10_COMBINATIONAL   49701    49501          0        0          
 
 
 -------------------------------------------------------------------------------
@@ -239,15 +239,15 @@ A10_COMBINATIONAL   49503    49501          0        0
 Cover Directives for Properties: Details
 
 Name             Attempts Matches Incomplete 
-C01_I_TYPE_SEEN  49503    24563   0          
-C02_S_TYPE_SEEN  49503    4248    0          
-C03_B_TYPE_SEEN  49503    4204    0          
-C04_U_LUI_SEEN   49503    4118    0          
-C05_U_AUIPC_SEEN 49503    4110    0          
-C06_J_TYPE_SEEN  49503    4112    0          
-C07_JALR_SEEN    49503    4146    0          
-C08_SIGN_BIT_NEG 49503    24576   0          
-C09_SIGN_BIT_POS 49503    24926   0          
+C01_I_TYPE_SEEN  49701    24563   0          
+C02_S_TYPE_SEEN  49701    4248    0          
+C03_B_TYPE_SEEN  49701    4204    0          
+C04_U_LUI_SEEN   49701    4118    0          
+C05_U_AUIPC_SEEN 49701    4110    0          
+C06_J_TYPE_SEEN  49701    4112    0          
+C07_JALR_SEEN    49701    4146    0          
+C08_SIGN_BIT_NEG 49701    24673   0          
+C09_SIGN_BIT_POS 49701    25027   0          
 
 
 -------------------------------------------------------------------------------

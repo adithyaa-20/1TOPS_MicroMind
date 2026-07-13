@@ -1,6 +1,6 @@
 `include "header.vh"
 
-module extend_unit #(
+module ExtendUnit #(
     parameter DATA_WIDTH = 32
 ) (
     input  wire [DATA_WIDTH-1:7] imm,

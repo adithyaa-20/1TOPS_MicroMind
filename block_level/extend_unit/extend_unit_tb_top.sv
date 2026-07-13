@@ -39,7 +39,7 @@ module extend_unit_tb_top;
     extend_unit_if dut_if (.clk(clk));
  
     // ── DUT instantiation ─────────────────────────────────────
-    extend_unit u_extend_unit (
+    ExtendUnit u_extend_unit (
         .imm     (dut_if.imm),
         .imm_src (dut_if.imm_src),
         .imm_ex  (dut_if.imm_ex)

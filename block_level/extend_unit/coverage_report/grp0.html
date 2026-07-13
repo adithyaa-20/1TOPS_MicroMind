@@ -83,9 +83,9 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
 <td><a href="#var_tbl_$unit::extend_unit_coverage::cg_extend" >Variables</a></td>
-<td class="rt">20</td>
+<td class="rt">21</td>
 <td class="rt">0</td>
-<td class="rt">20</td>
+<td class="rt">21</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td><a href="#crs_tbl_$unit::extend_unit_coverage::cg_extend" >Crosses</a></td>
@@ -102,9 +102,9 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">VARIABLE</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>COMMENT</td></tr><tr class="s10">
 <td><a href="#inst_tag_$unit::extend_unit_coverage::cg_extend.cp_imm_src"  onclick="checkLink(this)" target="detailFrame">cp_imm_src</a></td>
-<td class="rt">7</td>
+<td class="rt">8</td>
 <td class="rt">0</td>
-<td class="rt">7</td>
+<td class="rt">8</td>
 <td class="rt">100.00</td>
 <td class="rt">100</td>
 <td class="rt">1</td>
@@ -220,30 +220,24 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
 <td>User Defined Bins</td>
-<td class="rt">7</td>
+<td class="rt">8</td>
 <td class="rt">0</td>
-<td class="rt">7</td>
+<td class="rt">8</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
 <span class=repname>User Defined Bins for cp_imm_src</span>
 <br clear=all>
 <br clear=all>
-<span class=repname>Excluded/Illegal bins</span>
-<br clear=all>
-<table align=left>
-<tr class="sortablehead">
-<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="s3">
-<td>undef</td>
-<td class="rt">1</td>
-<td>Illegal</td>
-</tr></table><br clear=all>
-<br clear=all>
-<span class=repname>Covered bins</span>
+<span class=repname>Bins</span>
 <br clear=all>
 <table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>undef</td>
+<td class="rt">199</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
 <td>i_jalr</td>
 <td class="rt">4146</td>
 <td class="rt">1</td>
@@ -296,11 +290,11 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>negative</td>
-<td class="rt">24576</td>
+<td class="rt">24673</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>positive</td>
-<td class="rt">24926</td>
+<td class="rt">25028</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -327,7 +321,7 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
 <td>other</td>
-<td class="rt">49434</td>
+<td class="rt">49633</td>
 <td>Excluded</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -386,7 +380,7 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>lsb_zero</td>
-<td class="rt">32974</td>
+<td class="rt">33173</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>all_ones</td>
@@ -394,7 +388,7 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>all_zero</td>
-<td class="rt">32</td>
+<td class="rt">231</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -435,7 +429,7 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>zero_msbs</td>
-<td class="rt">20730</td>
+<td class="rt">20929</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -466,7 +460,7 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>lsb_zero</td>
-<td class="rt">32974</td>
+<td class="rt">33173</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -475,14 +469,28 @@ $(document).ready(function () {
 <br clear=all>
 <br clear=all>
 Samples crossed: cp_imm_src cp_sign_bit<br clear=all>
-<table align=left>
+<table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">14</td>
+<td class="rt">0</td>
+<td class="rt">14</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
 <td>Automatically Generated Cross Bins</td>
 <td class="rt">14</td>
 <td class="rt">0</td>
 <td class="rt">14</td>
 <td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
 <td></td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -564,20 +572,47 @@ Samples crossed: cp_imm_src cp_sign_bit<br clear=all>
 <td class="rt">12268</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_type_sign</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>ig_undef</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
 <hr>
 <br clear=all>
 <a name="inst_tag_$unit::extend_unit_coverage::cg_extend.cx_type_extreme"></a><span class="repname" id="inst_tag_$unit::extend_unit_coverage::cg_extend.cx_type_extreme">Summary for Cross cx_type_extreme</span>
 <br clear=all>
 <br clear=all>
 Samples crossed: cp_imm_src cp_imm_extremes<br clear=all>
-<table align=left>
+<table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">28</td>
+<td class="rt">0</td>
+<td class="rt">28</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
 <td>Automatically Generated Cross Bins</td>
 <td class="rt">28</td>
 <td class="rt">0</td>
 <td class="rt">28</td>
 <td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
 <td></td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -729,20 +764,47 @@ Samples crossed: cp_imm_src cp_imm_extremes<br clear=all>
 <td class="rt">4</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_type_extreme</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>ig_undef</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
 <hr>
 <br clear=all>
 <a name="inst_tag_$unit::extend_unit_coverage::cg_extend.cx_type_msbs"></a><span class="repname" id="inst_tag_$unit::extend_unit_coverage::cg_extend.cx_type_msbs">Summary for Cross cx_type_msbs</span>
 <br clear=all>
 <br clear=all>
 Samples crossed: cp_imm_src cp_result_msbs<br clear=all>
-<table align=left>
+<table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">14</td>
+<td class="rt">0</td>
+<td class="rt">14</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
 <td>Automatically Generated Cross Bins</td>
 <td class="rt">14</td>
 <td class="rt">0</td>
 <td class="rt">14</td>
 <td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
 <td></td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -823,6 +885,19 @@ Samples crossed: cp_imm_src cp_result_msbs<br clear=all>
 <td>zero_msbs</td>
 <td class="rt">12268</td>
 <td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_type_msbs</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>ig_undef</td>
+<td class="rt">0</td>
+<td>Excluded</td>
 </tr></table><br clear=all>
 </div>
 </div>

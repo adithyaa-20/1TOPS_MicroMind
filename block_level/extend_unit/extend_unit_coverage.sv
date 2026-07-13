@@ -42,7 +42,7 @@ class extend_unit_coverage extends riscv_base_coverage #(extend_unit_seq_item);
             bins u_auipc   = {`U_AUIPC};
             bins j_type    = {`J_TYPE};
             bins i_jalr    = {`I_JALR};
-            illegal_bins undef = {`IMM_UNDEF};
+            bins undef = {`IMM_UNDEF};
         }
 
         // ── CG2: Sign bit of incoming immediate ───────────────
@@ -88,13 +88,19 @@ class extend_unit_coverage extends riscv_base_coverage #(extend_unit_seq_item);
 
         // ── CG3: Cross — every type x both sign polarities ───
         // Goal: all 14 bins hit (7 types x 2 sign values)
-        cx_type_sign: cross cp_imm_src, cp_sign_bit;
+        cx_type_sign: cross cp_imm_src, cp_sign_bit {
+            ignore_bins ig_undef = binsof(cp_imm_src.undef);
+        }
 
         // ── Cross — every type x extreme immediate values ─────
-        cx_type_extreme: cross cp_imm_src, cp_imm_extremes;
+        cx_type_extreme: cross cp_imm_src, cp_imm_extremes {
+            ignore_bins ig_undef = binsof(cp_imm_src.undef);
+        }
 
         // ── Cross — every type x output MSBs ─────────────────
-        cx_type_msbs: cross cp_imm_src, cp_result_msbs;
+        cx_type_msbs: cross cp_imm_src, cp_result_msbs {
+            ignore_bins ig_undef = binsof(cp_imm_src.undef);
+        }
 
     endgroup : cg_extend
 

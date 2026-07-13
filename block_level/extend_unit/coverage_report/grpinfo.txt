@@ -20,7 +20,7 @@ Summary for Group   $unit::extend_unit_coverage::cg_extend
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 20       0         20      100.00  
+Variables 21       0         21      100.00  
 Crosses   56       0         56      100.00  
 
 
@@ -28,7 +28,7 @@ Variables for Group  $unit::extend_unit_coverage::cg_extend
 
 
 VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_imm_src      7        0         7       100.00  100  1      1        0                    
+cp_imm_src      8        0         8       100.00  100  1      1        0                    
 cp_sign_bit     2        0         2       100.00  100  1      1        0                    
 cp_imm_extremes 4        0         4       100.00  100  1      1        0                    
 cp_imm_ex_out   3        0         3       100.00  100  1      1        0                    
@@ -51,21 +51,16 @@ Summary for Variable cp_imm_src
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 7        0         7       100.00  
+User Defined Bins 8        0         8       100.00  
 
 
 User Defined Bins for cp_imm_src
 
 
-Excluded/Illegal bins
-
-NAME  COUNT STATUS  
-undef 1     Illegal 
-
-
-Covered bins
+Bins
 
 NAME    COUNT AT LEAST 
+undef   199   1        
 i_jalr  4146  1        
 j_type  4112  1        
 u_auipc 4110  1        
@@ -90,8 +85,8 @@ User Defined Bins for cp_sign_bit
 Bins
 
 NAME     COUNT AT LEAST 
-negative 24576 1        
-positive 24926 1        
+negative 24673 1        
+positive 25028 1        
 
 
 -------------------------------------------------------------------------------
@@ -109,7 +104,7 @@ User Defined Bins for cp_imm_extremes
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-other 49434 Excluded 
+other 49633 Excluded 
 
 
 Covered bins
@@ -142,9 +137,9 @@ other 16510 Excluded
 Covered bins
 
 NAME     COUNT AT LEAST 
-lsb_zero 32974 1        
+lsb_zero 33173 1        
 all_ones 18    1        
-all_zero 32    1        
+all_zero 231   1        
 
 
 -------------------------------------------------------------------------------
@@ -169,7 +164,7 @@ Covered bins
 
 NAME      COUNT AT LEAST 
 ones_msbs 20560 1        
-zero_msbs 20730 1        
+zero_msbs 20929 1        
 
 
 -------------------------------------------------------------------------------
@@ -188,7 +183,7 @@ Bins
 
 NAME     COUNT AT LEAST 
 lsb_one  16528 1        
-lsb_zero 32974 1        
+lsb_zero 33173 1        
 
 
 -------------------------------------------------------------------------------
@@ -198,7 +193,9 @@ Summary for Cross cx_type_sign
 
 Samples crossed: cp_imm_src cp_sign_bit
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              14       0         14      100.00          
 Automatically Generated Cross Bins 14       0         14      100.00          
+User Defined Cross Bins            0        0         0                       
 
 
 Automatically Generated Cross Bins for cx_type_sign
@@ -223,6 +220,15 @@ i_type     negative    12296 1
 i_type     positive    12268 1        
 
 
+User Defined Cross Bins for cx_type_sign
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+ig_undef 0     Excluded 
+
+
 -------------------------------------------------------------------------------
 
 Summary for Cross cx_type_extreme
@@ -230,7 +236,9 @@ Summary for Cross cx_type_extreme
 
 Samples crossed: cp_imm_src cp_imm_extremes
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              28       0         28      100.00          
 Automatically Generated Cross Bins 28       0         28      100.00          
+User Defined Cross Bins            0        0         0                       
 
 
 Automatically Generated Cross Bins for cx_type_extreme
@@ -269,6 +277,15 @@ i_type     all_ones        4     1
 i_type     all_zero        4     1        
 
 
+User Defined Cross Bins for cx_type_extreme
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+ig_undef 0     Excluded 
+
+
 -------------------------------------------------------------------------------
 
 Summary for Cross cx_type_msbs
@@ -276,7 +293,9 @@ Summary for Cross cx_type_msbs
 
 Samples crossed: cp_imm_src cp_result_msbs
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              14       0         14      100.00          
 Automatically Generated Cross Bins 14       0         14      100.00          
+User Defined Cross Bins            0        0         0                       
 
 
 Automatically Generated Cross Bins for cx_type_msbs
@@ -299,5 +318,14 @@ s_type     ones_msbs      2034  1
 s_type     zero_msbs      2214  1        
 i_type     ones_msbs      12296 1        
 i_type     zero_msbs      12268 1        
+
+
+User Defined Cross Bins for cx_type_msbs
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+ig_undef 0     Excluded 
 
 
