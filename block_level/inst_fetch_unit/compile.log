@@ -1,0 +1,27 @@
+Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+../common_riscv.sv +incdir+../header_files \
++incdir+. ../common_riscv.sv/riscv_pkg.sv InstructionFetchUnit.v InstructionFetchUnit_assertion.sv \
+InstructionFetchUnit_tb_top.sv -debug_access+all -cm line+cond+fsm+tgl+branch+assert \
++define+UVM_NO_DPI -o simv_ifu -l compile.log
+                         Chronologic VCS (TM)
+         Version U-2023.03_Full64 -- Mon Jul 13 17:10:50 2026
+
+                    Copyright (c) 1991 - 2023 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+The design hasn't changed and need not be recompiled. 
+If you really want to, delete file /home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/simv_ifu.daidir/.vcs.timestamp and
+run VCS again.
+

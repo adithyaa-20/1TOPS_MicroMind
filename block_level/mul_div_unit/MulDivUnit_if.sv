@@ -1,27 +1,25 @@
-// ============================================================
-// muldiv_if.sv — SystemVerilog Interface for MulDivUnit
-// ============================================================
-`ifndef MULDIV_IF_SV
-`define MULDIV_IF_SV
+`ifndef MULDIVUNIT_IF_SV
+`define MULDIVUNIT_IF_SV
 
-interface muldiv_if (input logic clk);
+interface MulDivUnit_if (input logic clk);
 
-    // --------------------------------------------------------
-    // DUT Ports
-    // --------------------------------------------------------
-    logic        rst_n;          // Active-HIGH in RTL (called rst_n here, drives rst on DUT)
+    logic        rst_n;       // active-LOW reset
     logic [5:0]  alu_ctrl;
     logic [31:0] rd_1;
     logic [31:0] rd_2;
     logic [31:0] md_result;
     logic        md_busy;
 
-    // --------------------------------------------------------
-    // Driver Clocking Block — drives inputs, samples outputs
-    // --------------------------------------------------------
-    clocking drv_cb @(posedge clk);
-        default input  #1step;
-        default output #1;
+    // ADD THIS — drives rst_n LOW before first clock edge
+    initial begin
+        rst_n    = 1'b0;
+        alu_ctrl = '0;
+        rd_1     = '0;
+        rd_2     = '0;
+    end
+
+    clocking driver_cb @(posedge clk);
+        default input #1 output #1;
         output rst_n;
         output alu_ctrl;
         output rd_1;
@@ -30,11 +28,8 @@ interface muldiv_if (input logic clk);
         input  md_busy;
     endclocking
 
-    // --------------------------------------------------------
-    // Monitor Clocking Block — samples every cycle
-    // --------------------------------------------------------
-    clocking mon_cb @(posedge clk);
-        default input #1step;
+    clocking monitor_cb @(posedge clk);
+        default input #1;
         input rst_n;
         input alu_ctrl;
         input rd_1;
@@ -43,14 +38,9 @@ interface muldiv_if (input logic clk);
         input md_busy;
     endclocking
 
-    // --------------------------------------------------------
-    // Modport Declarations
-    // --------------------------------------------------------
-    modport DUT_MP  (input clk, input rst_n, input alu_ctrl, input rd_1, input rd_2,
-                     output md_result, output md_busy);
-    modport DRV_MP  (clocking drv_cb, input clk);
-    modport MON_MP  (clocking mon_cb, input clk);
+    modport DRIVER  (clocking driver_cb,  input clk);
+    modport MONITOR (clocking monitor_cb, input clk);
 
-endinterface : muldiv_if
+endinterface
 
-`endif // MULDIV_IF_SV
+`endif

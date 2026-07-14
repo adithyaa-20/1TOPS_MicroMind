@@ -1,0 +1,111 @@
+Command: /home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/./simv_ifu -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name ifu_regression_v1 +UVM_TESTNAME=InstructionFetchUnit_regression_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 13 17:10 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test InstructionFetchUnit_regression_test...
+*Verdi* Loading libsscore_vcs202303.so
+FSDB Dumper for VCS, Release Verdi_U-2023.03-SP1, Linux x86_64/64bit, 05/28/2023
+(C) 1996 - 2023 by Synopsys, Inc.
+*Verdi* FSDB WARNING: The FSDB file already exists. Overwriting the FSDB file may crash the programs that are using this file.
+*Verdi* : Create FSDB file 'InstructionFetchUnit_tb.fsdb'
+*Verdi* : Begin traversing the scope (InstructionFetchUnit_tb_top), layer (0).
+*Verdi* : Enable +all dumping.
+*Verdi* : End of traversing.
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+----------------------------------------------------------------------------
+Name                       Type                                  Size  Value
+----------------------------------------------------------------------------
+uvm_test_top               InstructionFetchUnit_regression_test  -     @348 
+  env                      InstructionFetchUnit_env              -     @361 
+    agent                  InstructionFetchUnit_agent            -     @370 
+      driver               InstructionFetchUnit_driver           -     @574 
+        rsp_port           uvm_analysis_port                     -     @593 
+        seq_item_port      uvm_seq_item_pull_port                -     @583 
+      monitor              InstructionFetchUnit_monitor          -     @418 
+        ap                 uvm_analysis_port                     -     @427 
+      sequencer            InstructionFetchUnit_sequencer        -     @437 
+        rsp_export         uvm_analysis_export                   -     @446 
+        seq_item_export    uvm_seq_item_pull_imp                 -     @564 
+        arbitration_queue  array                                 0     -    
+        lock_queue         array                                 0     -    
+        num_last_reqs      integral                              32    'd1  
+        num_last_rsps      integral                              32    'd1  
+    coverage               InstructionFetchUnit_coverage         -     @398 
+      analysis_imp         uvm_analysis_imp                      -     @407 
+    scoreboard             InstructionFetchUnit_scoreboard       -     @379 
+      analysis_imp         uvm_analysis_imp                      -     @388 
+----------------------------------------------------------------------------
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+"InstructionFetchUnit_assertion.sv", 52: InstructionFetchUnit_tb_top.dut.u_assertion.A01_arvalid_stable: started at 1505s failed at 1515s
+	Offending 'axi_arvalid'
+UVM_ERROR InstructionFetchUnit_assertion.sv(53) @ 1515: reporter [A01] axi_arvalid deasserted before axi_arready seen high
+"InstructionFetchUnit_assertion.sv", 52: InstructionFetchUnit_tb_top.dut.u_assertion.A01_arvalid_stable: started at 3545s failed at 3555s
+	Offending 'axi_arvalid'
+UVM_ERROR InstructionFetchUnit_assertion.sv(53) @ 3555: reporter [A01] axi_arvalid deasserted before axi_arready seen high
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 3735: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO InstructionFetchUnit_scoreboard.sv(216) @ 3735: uvm_test_top.env.scoreboard [SB_SUMMARY] Scoreboard: 3309 checks, 0 mismatches
+UVM_INFO InstructionFetchUnit_scoreboard.sv(220) @ 3735: uvm_test_top.env.scoreboard [SB_SUMMARY] *** SCOREBOARD: ALL CHECKS PASSED ***
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 3735: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 3735: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    9
+UVM_WARNING :    0
+UVM_ERROR :    2
+UVM_FATAL :    0
+** Report counts by id
+[A01]     2
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[SB_SUMMARY]     2
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time                 3735
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 3735
+CPU Time:      0.180 seconds;       Data structure size:   0.6Mb
+Mon Jul 13 17:10:54 2026

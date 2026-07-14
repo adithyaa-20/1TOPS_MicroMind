@@ -1,4 +1,4 @@
-SpyGlass run started at 07:29:07 PM on Jun 19 2026 
+SpyGlass run started at 12:08:15 PM on Jun 23 2026 
 
 SpyGlass Predictive Analyzer(R) - Version SpyGlass_vU-2023.03-SP2
 Synopsys TestMAX(TM)
@@ -1887,6 +1887,12 @@ Version of Policy 'starc2002': SpyGlass_vU-2023.03-SP2
    SEVERITY:    Recommended/Recommended2
 ------------------------------------------------------
 
+
+INFO [326]    SpyGlass Design Database './MulDivUnit/MulDivUnit/.SG_SaveRestoreDB' can not be restored because:
+              Following design files/directories have been modified since design save
+    MulDivUnit.v
+
+              Saving Database again
 Loading perl file for 'Audits' policy from path: /mnt/tools/SynopsysTools/Spyglass/spyglass/U-2023.03-SP2/SPYGLASS_HOME/policies/Audits/Audits-policy.pl
 Version of Policy 'Audits': SpyGlass_vU-2023.03-SP2
 Loading Shared library libVhAudits-Linux4.spyso from /mnt/tools/SynopsysTools/Spyglass/spyglass/U-2023.03-SP2/SPYGLASS_HOME/policies/Audits/libVhAudits-Linux4.spyso 
@@ -2017,7 +2023,7 @@ Performing unification checks on SGDC... done
 
 INFO [76]    Using './MulDivUnit/MulDivUnit/WORK/64' as the Work Directory for 64bit precompiled dump.
 Checking Rule SGDC_power_est29 (Rule 1 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.00s, Memory = 16.0K)
+Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.01s, Memory = 16.0K)
 Checking Rule PECHECK18 (Rule 3 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PEMVDD01 (Rule 4 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PrecompileLibCheck01 (Rule 5 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2057,17 +2063,17 @@ Checking Rule SGDC_waive32 (Rule 38 of total 292) .... done (Time = 0.00s, Memor
 Checking Rule SGDC_waive33 (Rule 39 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive36 (Rule 40 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive38 (Rule 41 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule SGDC_fifo01 (Rule 42 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+Checking Rule SGDC_fifo01 (Rule 42 of total 292) .... done (Time = 0.00s, Memory = -32.0K)
 Checking Rule SGDC_libgroup01 (Rule 43 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_libgroup02 (Rule 44 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_libgroup04 (Rule 45 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule SGDC_power_data01 (Rule 46 of total 292) .... done (Time = 0.00s, Memory = 40.0K)
+Checking Rule SGDC_power_data01 (Rule 46 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
 Checking Rule SGDC_ungroup01 (Rule 47 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port06 (Rule 48 of total 292) .... done (Time = 0.00s, Memory = 16.0K)
 Checking Rule SGDC_abstract_port14 (Rule 49 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port15 (Rule 50 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule SGDC_abstract_port18 (Rule 51 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule sdc_init_rule (Rule 52 of total 292) .... done (Time = 0.00s, Memory = 112.0K)
+Checking Rule SGDC_abstract_port18 (Rule 51 of total 292) .... done (Time = 0.00s, Memory = -32.0K)
+Checking Rule sdc_init_rule (Rule 52 of total 292) .... done (Time = 0.00s, Memory = 48.0K)
 Checking Rule CMD_ignorelibs01 (Rule 53 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportRuleNotRun (Rule 54 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.3.1.2c (Rule 55 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2085,21 +2091,21 @@ Checking Rule W421 (Rule 66 of total 292) .... done (Time = 0.00s, Memory = 0.0K
 Checking Rule STARC05-2.1.6.5 (Rule 67 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportStopSummary (Rule 68 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportIgnoreSummary (Rule 69 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis started: 2 sec, 3.42 sec, 503080 KB, 1440756 KB
-##SGDEBUG [BENCHMARK_INCR]: Analysis started: 2 sec, 3.42 sec, 503080 KB, 1440756 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis started: 2 sec, 9.38 sec, 503220 KB, 1440920 KB
+##SGDEBUG [BENCHMARK_INCR]: Analysis started: 2 sec, 9.38 sec, 503220 KB, 1440920 KB
  Analyzing source file "MulDivUnit.v" ....
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis finished: 2 sec, 3.42 sec, 570704 KB, 1506672 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis finished: 2 sec, 9.38 sec, 570844 KB, 1506836 KB
 ##SGDEBUG [BENCHMARK_INCR]: Analysis finished: 0 sec, 0.00 sec, 67624 KB, 65916 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration started: 2 sec, 3.42 sec, 570704 KB, 1506672 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration started: 2 sec, 9.38 sec, 570844 KB, 1506836 KB
 ##SGDEBUG [BENCHMARK_INCR]: Elaboration started: 0 sec, 0.00 sec, 0 KB, 0 KB
  Elaborating Top Verilog Design Unit 'MulDivUnit' ..... done
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration finished: 2 sec, 3.42 sec, 636408 KB, 1572224 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration finished: 2 sec, 9.38 sec, 636548 KB, 1572388 KB
 ##SGDEBUG [BENCHMARK_INCR]: Elaboration finished: 0 sec, 0.00 sec, 65704 KB, 65552 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker started: 2 sec, 3.42 sec, 636408 KB, 1572224 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker started: 2 sec, 9.38 sec, 636548 KB, 1572388 KB
 ##SGDEBUG [BENCHMARK_INCR]: RTL Semantic Checker started: 0 sec, 0.00 sec, 0 KB, 0 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker finished: 2 sec, 3.42 sec, 636424 KB, 1572224 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker finished: 2 sec, 9.38 sec, 636564 KB, 1572388 KB
 ##SGDEBUG [BENCHMARK_INCR]: RTL Semantic Checker finished: 0 sec, 0.00 sec, 16 KB, 0 KB
-Checking Rule ElabSummary (Rule 70 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
+Checking Rule ElabSummary (Rule 70 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportCheckDataSummary (Rule 71 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
  Reading waiver file "./MulDivUnit/MulDivUnit/lint/lint_rtl/spyglass_spysch/constraint/spg_autogenerated_waivers.sgdc" ...
  Generating WAIVER file "./MulDivUnit/MulDivUnit/lint/lint_rtl/spyglass_spysch/waiver/pragma2Waiver.swl" from pragmas in HDL source files ....
@@ -2128,7 +2134,7 @@ Checking Rule RtlDesignInfo (Rule 88 of total 292)
 ##SGDEBUG: RTL statistics for Verilog design units:
 ##SGDEBUG[BENCHMARK_DATA]: RTL Ports = 7 105 4
 ##SGDEBUG[BENCHMARK_DATA]: RTL Insts = 7
-##SGDEBUG[BENCHMARK_DATA]: RTL Nets = 19 528 12
+##SGDEBUG[BENCHMARK_DATA]: RTL Nets = 21 592 14
 ##SGDEBUG[BENCHMARK_DATA]: RTL Terms = 14 0 0
 
 ##SGDEBUG: NOTE: Following estimated data is applicable for structural designs only.
@@ -2143,7 +2149,7 @@ Checking Rule W416 (Rule 90 of total 292) .... done (Time = 0.00s, Memory = 0.0K
 Checking Rule mixedsenselist (Rule 91 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W110a (Rule 92 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Pragma_setupa (Rule 93 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule _deltaDelay (Rule 94 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
+Checking Rule _deltaDelay (Rule 94 of total 292) .... done (Time = 0.00s, Memory = -24.0K)
 Checking Rule _deltaDelay (Rule 95 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule preReq_ConsCase (Rule 96 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule CheckCelldefine (Rule 97 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2184,10 +2190,10 @@ Checking ELABDU Rules for designUnit MulDivUnit
     Checking Rule STARC05-2.1.4.5 (Rule 131 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule STARC05-2.1.5.3 (Rule 132 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule STARC05-2.2.3.3 (Rule 133 of total 292) .... done (Time = 0.00s, Memory = -8.0K)
-    Checking Rule STARC05-2.3.1.6 (Rule 134 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule STARC05-2.3.1.6 (Rule 134 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
     Checking Rule STARC05-2.10.2.3 (Rule 135 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule STARC05-2.10.3.2a (Rule 136 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule STARC05-2.11.3.1 (Rule 137 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule STARC05-2.11.3.1 (Rule 137 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
     Checking Rule STARC05-2.1.3.1 (Rule 138 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule STARC05-2.10.1.4a (Rule 139 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule STARC05-2.10.1.4b (Rule 140 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2199,18 +2205,18 @@ Checking ELABDU Rules for designUnit MulDivUnit
     Checking Rule W19 (Rule 146 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W66 (Rule 147 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W116 (Rule 148 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W123 (Rule 149 of total 292) .... done (Time = 0.00s, Memory = 16.0K)
+    Checking Rule W123 (Rule 149 of total 292) .... done (Time = 0.00s, Memory = 24.0K)
     Checking Rule W156 (Rule 150 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W215 (Rule 151 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W216 (Rule 152 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W218 (Rule 153 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W224 (Rule 154 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W263 (Rule 155 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule W263 (Rule 155 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
     Checking Rule W289 (Rule 156 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W337 (Rule 157 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W416 (Rule 158 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W352 (Rule 159 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W362 (Rule 160 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
+    Checking Rule W362 (Rule 160 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W415a (Rule 161 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W486 (Rule 162 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W499 (Rule 163 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2228,10 +2234,10 @@ Checking ELABDU Rules for designUnit MulDivUnit
     Checking Rule W398 (Rule 175 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W424 (Rule 176 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W467 (Rule 177 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W505 (Rule 178 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
+    Checking Rule W505 (Rule 178 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W505 (Rule 179 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W528 (Rule 180 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W528 (Rule 181 of total 292) .... done (Time = 0.00s, Memory = 608.0K)
+    Checking Rule W528 (Rule 181 of total 292) .... done (Time = 0.00s, Memory = 544.0K)
     Checking Rule Prereqs_Usage (Rule 182 of total 292) .... done (Time = 0.00s, Memory = -16.0K)
     Checking Rule Prereqs_ConstantInput-ML (Rule 183 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
     Checking Rule ReportPortInfo-ML (Rule 184 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2249,30 +2255,30 @@ Checking Rule SGDC_waive24 (Rule 194 of total 292) .... done (Time = 0.00s, Memo
 Checking Rule SGDC_waive25 (Rule 195 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive31 (Rule 196 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive35 (Rule 197 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis started: 2 sec, 3.70 sec, 638552 KB, 1572224 KB
-##SGDEBUG [BENCHMARK_INCR]: Synthesis started: 0 sec, 0.27 sec, 2128 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis started: 2 sec, 9.67 sec, 638716 KB, 1572964 KB
+##SGDEBUG [BENCHMARK_INCR]: Synthesis started: 0 sec, 0.29 sec, 2152 KB, 576 KB
  Synthesizing module: MulDivUnit (elaborated name: MulDivUnit) ... (Module 1 of total 1)  done 
-     (Memory Used = -135096.0K(incr), 573400.0K(tot), Cpu Time = 0.02s(incr))
+     (Memory Used = -135008.0K(incr), 573628.0K(tot), Cpu Time = 0.05s(incr))
  Synthesis completed.
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis completed: 2 sec, 3.72 sec, 573936 KB, 1704288 KB
-##SGDEBUG [BENCHMARK_INCR]: Synthesis completed: 0 sec, 0.03 sec, -64616 KB, 132064 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis completed: 2 sec, 9.72 sec, 574180 KB, 1704692 KB
+##SGDEBUG [BENCHMARK_INCR]: Synthesis completed: 0 sec, 0.05 sec, -64536 KB, 131728 KB
 Checking Rule InferBlackBox (Rule 198 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 ##SGDEBUG [BENCHMARK_DATA]: Number of NOM Modules = 1
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances = 1589
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Nets = 2040
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Terminals = 7355
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances per Module (max and avg) = 1589, 1589
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances = 2171
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Nets = 2628
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Terminals = 10127
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances per Module (max and avg) = 2171, 2171
 Checking Rule checkCMD_mthresh (Rule 199 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM started: 2 sec, 3.72 sec, 573936 KB, 1704288 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM started: 2 sec, 9.72 sec, 574180 KB, 1704692 KB
 ##SGDEBUG [BENCHMARK_INCR]: Saving NOM started: 0 sec, 0.00 sec, 0 KB, 0 KB
 
 INFO [234]    Saving design database in directory './MulDivUnit/MulDivUnit/.SG_SaveRestoreDB/autogenerated__default_snapshot' ...
               done
 
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM completed: 2 sec, 3.73 sec, 627232 KB, 1724808 KB
-##SGDEBUG [BENCHMARK_INCR]: Saving NOM completed: 0 sec, 0.00 sec, 53296 KB, 20520 KB
-     (Memory Used = 49200.0K(incr), 623136.0K(tot), Cpu Time = 0.01s(incr))
-Checking Rule SGDC_waive37 (Rule 200 of total 292) .... done (Time = 0.00s, Memory = -64.0K)
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM completed: 2 sec, 9.72 sec, 627468 KB, 1725212 KB
+##SGDEBUG [BENCHMARK_INCR]: Saving NOM completed: 0 sec, 0.00 sec, 53288 KB, 20520 KB
+     (Memory Used = 53288.0K(incr), 627468.0K(tot), Cpu Time = 0.00s(incr))
+Checking Rule SGDC_waive37 (Rule 200 of total 292) .... done (Time = 0.00s, Memory = 64.0K)
 Checking Rule Txv_SvaSetup01 for module MulDivUnit (Rule 201 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PESVASETUP01 for module MulDivUnit (Rule 202 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule _cdc_save_license01 for module MulDivUnit (Rule 203 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2288,10 +2294,10 @@ Checking Rule RegInputOutput-ML for module MulDivUnit (Rule 212 of total 292) ..
 Checking Rule STARC05-2.5.1.7 for module MulDivUnit (Rule 213 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.5.1.9 for module MulDivUnit (Rule 214 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Performing semantic checks on SGDC contents
-..... SGDC semantic checks completed. (Time = 0.00s, Memory = 32.0K)
+..... SGDC semantic checks completed. (Time = 0.00s, Memory = 40.0K)
 Checking Rule SGDC_testmode03 (Rule 73 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule _abstractPortSGDC (Rule 215 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule SGDC_abstract_port03 (Rule 216 of total 292) .... done (Time = 0.00s, Memory = -32.0K)
+Checking Rule SGDC_abstract_port03 (Rule 216 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port04 (Rule 217 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port05 (Rule 218 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port07 (Rule 219 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2304,55 +2310,55 @@ Checking Rule ReportUngroup (Rule 225 of total 292) .... done (Time = 0.00s, Mem
 Checking Rule LINT_portReten (Rule 226 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port21 (Rule 227 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule InferLatch (Rule 228 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
-Checking Rule UndrivenInTerm-ML (Rule 229 of total 292) .... done (Time = 0.00s, Memory = -32.0K)
+Checking Rule UndrivenInTerm-ML (Rule 229 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
 Checking Rule CheckDelayFlopRacePreReq_2-ML (Rule 230 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: VS rule checking finished...: 2 sec, 4.22 sec, 574496 KB, 1724808 KB
-##SGDEBUG [BENCHMARK_INCR]: VS rule checking finished...: 0 sec, 0.49 sec, -52736 KB, 0 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Elab View Deletion Finished: 2 sec, 4.22 sec, 508800 KB, 1724808 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: VS rule checking finished...: 2 sec, 10.37 sec, 574724 KB, 1725212 KB
+##SGDEBUG [BENCHMARK_INCR]: VS rule checking finished...: 0 sec, 0.65 sec, -52744 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Elab View Deletion Finished: 2 sec, 10.37 sec, 509028 KB, 1725212 KB
 ##SGDEBUG [BENCHMARK_INCR]: Elab View Deletion Finished: 0 sec, 0.00 sec, -65696 KB, 0 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: After deleting RTL view: 2 sec, 4.22 sec, 441480 KB, 1724808 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: After deleting RTL view: 2 sec, 10.37 sec, 441708 KB, 1725212 KB
 ##SGDEBUG [BENCHMARK_INCR]: After deleting RTL view: 0 sec, 0.00 sec, -67320 KB, 0 KB
 Checking Rule SGDC_assume_path05 (Rule 231 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening started: 2 sec, 4.23 sec, 443696 KB, 1724808 KB
-##SGDEBUG [BENCHMARK_INCR]: Flattening started: 0 sec, 0.00 sec, 2216 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening started: 2 sec, 10.37 sec, 443916 KB, 1725212 KB
+##SGDEBUG [BENCHMARK_INCR]: Flattening started: 0 sec, 0.00 sec, 2208 KB, 0 KB
  Flattening MulDivUnit (.lib instances separately flattened) ....
-     (Memory Used = 2552.0K(incr), 446248.0K(tot), Cpu Time = 0.01s(incr))
+     (Memory Used = 2736.0K(incr), 446652.0K(tot), Cpu Time = 0.01s(incr))
  Flattening completed
-##SGDEBUG [BENCHMARK_DATA]: Number of Flat Instances = 1589
-##SGDEBUG [BENCHMARK_DATA]: Number of Flat Nets = 2012
-##SGDEBUG [BENCHMARK_DATA]: Number of Flat Terms = 7131
+##SGDEBUG [BENCHMARK_DATA]: Number of Flat Instances = 2171
+##SGDEBUG [BENCHMARK_DATA]: Number of Flat Nets = 2595
+##SGDEBUG [BENCHMARK_DATA]: Number of Flat Terms = 9701
 ##SGDEBUG [BENCHMARK_DATA]: Number of Flat Paths = 1
 ##SGDEBUG [BENCHMARK_DATA]: Number of Flat Ports = 109
 ##SGDEBUG [BENCHMARK_DATA]: Number of Black-Box Instances = 0
 ##SGDEBUG [BENCHMARK_DATA]: Number of Lib Instances = 0
 ##SGDEBUG [BENCHMARK_DATA]: Number of ILM Instances = 0
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening finished: 2 sec, 4.23 sec, 446248 KB, 1724808 KB
-##SGDEBUG [BENCHMARK_INCR]: Flattening finished: 0 sec, 0.01 sec, 2552 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening finished: 3 sec, 10.38 sec, 446652 KB, 1725212 KB
+##SGDEBUG [BENCHMARK_INCR]: Flattening finished: 1 sec, 0.01 sec, 2736 KB, 0 KB
 Checking Rule SGDC_set_case_analysis_LC (Rule 232 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule BufClock (Rule 233 of total 292) .... done (Time = 0.00s, Memory = 1568.0K)
-Checking Rule CombLoop (Rule 234 of total 292) .... done (Time = 0.00s, Memory = 896.0K)
+Checking Rule BufClock (Rule 233 of total 292) .... done (Time = 0.00s, Memory = 1576.0K)
+Checking Rule CombLoop (Rule 234 of total 292) .... done (Time = 0.01s, Memory = 904.0K)
 Checking Rule STARC05-2.5.1.2 (Rule 235 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-1.3.1.3 (Rule 236 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-1.4.3.4 (Rule 237 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule FlopClockConstant (Rule 238 of total 292) .... done (Time = 0.00s, Memory = 40.0K)
+Checking Rule FlopClockConstant (Rule 238 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
 Checking Rule FlopSRConst (Rule 239 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule FlopEConst (Rule 240 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule checkPinConnectedToSupply (Rule 241 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule W392 (Rule 242 of total 292) .... done (Time = 0.00s, Memory = 16.0K)
-Checking Rule W415 (Rule 243 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
+Checking Rule W392 (Rule 242 of total 292) .... done (Time = 0.00s, Memory = 24.0K)
+Checking Rule W415 (Rule 243 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule LatchFeedback (Rule 244 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.4.1.5 (Rule 245 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule STARC05-1.2.1.2 (Rule 246 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
+Checking Rule STARC05-1.2.1.2 (Rule 246 of total 292) .... done (Time = 0.00s, Memory = 16.0K)
 Checking Rule AnalyzeBBox (Rule 247 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportCheckDataSummary (Rule 71 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 
 Generating data for Console...
-##SGDEBUG [PEAK_VMSIZE_END_RULE]: 1724808 KB for entire run at 'Saving NOM completed' stage
+##SGDEBUG [PEAK_VMSIZE_END_RULE]: 1725212 KB for entire run at 'Saving NOM completed' stage
 ##SGDEBUG [PEAK_SWAP_MEMORY_END_RULE]: 0 KB for entire run
-##SGDEBUG [VMPEAK_MEMORY]: 1724808 KB for entire run
-##SGDEBUG [PEAK_RSS_MEMORY]: 696140 KB for entire run
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Rule checking finished: 2 sec, 4.27 sec, 444912 KB, 1724808 KB
-##SGDEBUG [BENCHMARK_INCR]: Rule checking finished: 0 sec, 0.04 sec, -1336 KB, 0 KB
+##SGDEBUG [VMPEAK_MEMORY]: 1725212 KB for entire run
+##SGDEBUG [PEAK_RSS_MEMORY]: 706788 KB for entire run
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Rule checking finished: 3 sec, 10.44 sec, 445316 KB, 1725212 KB
+##SGDEBUG [BENCHMARK_INCR]: Rule checking finished: 0 sec, 0.05 sec, -1336 KB, 0 KB
 
 
 =====================================================================================
@@ -6566,7 +6572,7 @@ Results Summary:
 ---------------------------------------------------------------------------------------------------
  
 SpyGlass Exit Code 0 (Rule-checking completed without errors or warnings)
-SpyGlass total run-time is 00:00:09 (9 secs)
-SpyGlass total goal run-time is 00:00:04 (4 secs)
+SpyGlass total run-time is 00:00:28 (28 secs)
+SpyGlass total goal run-time is 00:00:11 (11 secs)
 SpyGlass total cpu-time is 3 secs
-SpyGlass run completed at 07:29:16 PM on Jun 19 2026
+SpyGlass run completed at 12:08:43 PM on Jun 23 2026

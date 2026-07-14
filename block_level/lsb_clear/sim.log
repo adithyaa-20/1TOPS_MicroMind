@@ -2,7 +2,7 @@ Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detec
 Please use '-no_save' simv switch to avoid this.
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 12 09:42 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul  9 09:16 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -24,58 +24,60 @@ UVM-1.2.Synopsys
 
  VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 UVM_INFO @ 0: reporter [RNTST] Running test LsbClear_test...
+UVM_INFO @ 0: reporter [TIMOUTSET] '+UVM_TIMEOUT=50000,NO' provided on the command line is being applied.
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
 --------------------------------------------------------------
 Name                       Type                    Size  Value
 --------------------------------------------------------------
 uvm_test_top               LsbClear_test           -     @341 
-  env                      uvm_env                 -     @354 
-    agent                  uvm_agent               -     @363 
-      ap                   uvm_analysis_port       -     @391 
-      drv                  uvm_driver #(REQ,RSP)   -     @547 
-        rsp_port           uvm_analysis_port       -     @566 
-        seq_item_port      uvm_seq_item_pull_port  -     @556 
-      mon                  uvm_monitor             -     @401 
-        ap                 uvm_analysis_port       -     @577 
-      seqr                 uvm_sequencer           -     @410 
-        rsp_export         uvm_analysis_export     -     @419 
-        seq_item_export    uvm_seq_item_pull_imp   -     @537 
+  env                      uvm_env                 -     @356 
+    agent                  uvm_agent               -     @365 
+      ap                   uvm_analysis_port       -     @393 
+      drv                  uvm_driver #(REQ,RSP)   -     @549 
+        rsp_port           uvm_analysis_port       -     @568 
+        seq_item_port      uvm_seq_item_pull_port  -     @558 
+      mon                  uvm_monitor             -     @403 
+        ap                 uvm_analysis_port       -     @579 
+      seqr                 uvm_sequencer           -     @412 
+        rsp_export         uvm_analysis_export     -     @421 
+        seq_item_export    uvm_seq_item_pull_imp   -     @539 
         arbitration_queue  array                   0     -    
         lock_queue         array                   0     -    
         num_last_reqs      integral                32    'd1  
         num_last_rsps      integral                32    'd1  
-    cov                    uvm_component           -     @381 
-      analysis_export      uvm_analysis_imp        -     @588 
-    sb                     uvm_scoreboard          -     @372 
-      analysis_export      uvm_analysis_imp        -     @598 
+    cov                    uvm_component           -     @383 
+      analysis_export      uvm_analysis_imp        -     @590 
+    sb                     uvm_scoreboard          -     @374 
+      analysis_export      uvm_analysis_imp        -     @600 
 --------------------------------------------------------------
 
-UVM_FATAL /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_phase.svh(1495) @ 9200: reporter [PH_TIMEOUT] Default timeout of 9200 hit, indicating a probable testbench issue
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 9200: reporter [UVM/REPORT/SERVER] 
+UVM_INFO LsbClear_scoreboard.sv(55) @ 14235: uvm_test_top.env.sb [SB_REPORT] Scoreboard: PASS=2846  FAIL=0
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 14235: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :    3
+UVM_INFO :    5
 UVM_WARNING :    0
 UVM_ERROR :    0
-UVM_FATAL :    1
+UVM_FATAL :    0
 ** Report counts by id
-[PH_TIMEOUT]     1
 [RNTST]     1
+[SB_REPORT]     1
+[TIMOUTSET]     1
 [UVM/RELNOTES]     1
 [UVMTOP]     1
 
-$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 135.
-$finish at simulation time                 9200
-"LsbClear_assertion.sv", 48: LsbClear_tb_top.dut.assert_inst.C_ALIGNED, 920 attempts, 300 match
-"LsbClear_assertion.sv", 49: LsbClear_tb_top.dut.assert_inst.C_LSB1_SET, 920 attempts, 180 match
-"LsbClear_assertion.sv", 50: LsbClear_tb_top.dut.assert_inst.C_BIT1_SET, 920 attempts, 172 match
-"LsbClear_assertion.sv", 51: LsbClear_tb_top.dut.assert_inst.C_BOTH_SET, 920 attempts, 267 match
-"LsbClear_assertion.sv", 52: LsbClear_tb_top.dut.assert_inst.C_ALL_ZEROS, 920 attempts, 66 match
-"LsbClear_assertion.sv", 53: LsbClear_tb_top.dut.assert_inst.C_ALL_ONES, 920 attempts, 66 match
-"LsbClear_assertion.sv", 54: LsbClear_tb_top.dut.assert_inst.C_JALR_LSB0, 920 attempts, 920 match
-"LsbClear_assertion.sv", 55: LsbClear_tb_top.dut.assert_inst.C_MISALIGN_HI, 920 attempts, 619 match
-"LsbClear_assertion.sv", 56: LsbClear_tb_top.dut.assert_inst.C_MISALIGN_LO, 920 attempts, 300 match
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time                14235
+"LsbClear_assertion.sv", 48: LsbClear_tb_top.dut.assert_inst.C_ALIGNED, 1423 attempts, 428 match
+"LsbClear_assertion.sv", 49: LsbClear_tb_top.dut.assert_inst.C_LSB1_SET, 1423 attempts, 316 match
+"LsbClear_assertion.sv", 50: LsbClear_tb_top.dut.assert_inst.C_BIT1_SET, 1423 attempts, 292 match
+"LsbClear_assertion.sv", 51: LsbClear_tb_top.dut.assert_inst.C_BOTH_SET, 1423 attempts, 386 match
+"LsbClear_assertion.sv", 52: LsbClear_tb_top.dut.assert_inst.C_ALL_ZEROS, 1423 attempts, 66 match
+"LsbClear_assertion.sv", 53: LsbClear_tb_top.dut.assert_inst.C_ALL_ONES, 1423 attempts, 66 match
+"LsbClear_assertion.sv", 54: LsbClear_tb_top.dut.assert_inst.C_JALR_LSB0, 1423 attempts, 1423 match
+"LsbClear_assertion.sv", 55: LsbClear_tb_top.dut.assert_inst.C_MISALIGN_HI, 1423 attempts, 994 match
+"LsbClear_assertion.sv", 56: LsbClear_tb_top.dut.assert_inst.C_MISALIGN_LO, 1423 attempts, 428 match
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
@@ -84,6 +86,6 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
  Coverage status: End of All Coverages ...
 
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 9200
+Time: 14235
 CPU Time:      0.150 seconds;       Data structure size:   0.3Mb
-Fri Jun 12 09:42:14 2026
+Thu Jul  9 09:16:54 2026

@@ -1,17 +1,11 @@
-// ============================================================
-// muldiv_sequencer.sv — UVM Sequencer for MulDivUnit
-// ============================================================
-`ifndef MULDIV_SEQUENCER_SV
-`define MULDIV_SEQUENCER_SV
+`ifndef MULDIVUNIT_SEQUENCER_SV
+`define MULDIVUNIT_SEQUENCER_SV
 
-class muldiv_sequencer extends uvm_sequencer #(muldiv_seq_item);
-
-    `uvm_component_utils(muldiv_sequencer)
-
-    function new(string name = "muldiv_sequencer", uvm_component parent = null);
+class MulDivUnit_sequencer extends uvm_sequencer #(MulDivUnit_seq_item);
+    `uvm_component_utils(MulDivUnit_sequencer)
+    function new(string name, uvm_component parent);
         super.new(name, parent);
     endfunction
+endclass
 
-endclass : muldiv_sequencer
-
-`endif // MULDIV_SEQUENCER_SV
+`endif

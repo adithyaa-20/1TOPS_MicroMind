@@ -28,6 +28,31 @@ interface TrapHandler_if #(parameter DATA_WIDTH = 32) (input logic clk);
     logic                    instruction_address_misalign;
     logic [DATA_WIDTH-1:0]   mie_bits;
 
+    // Drive safe defaults at time 0 so the first posedge (5000ps) never
+    // samples X on the assertion module's inputs
+    initial begin
+        illegal_inst                 = 1'b0;
+        misalign_load                = 1'b0;
+        misalign_store               = 1'b0;
+        load_fault                   = 1'b0;
+        store_fault                  = 1'b0;
+        instruction_access_fault     = 1'b0;
+        if_id_pc_out                 = '0;
+        id_ex_pc_out                 = '0;
+        current_pc                   = '0;
+        jalr_pc                      = '0;
+        ecall                        = 1'b0;
+        ebreak                       = 1'b0;
+        irq_external                 = 1'b0;
+        irq_timer                    = 1'b0;
+        irq_software                 = 1'b0;
+        inst_out                     = '0;
+        global_mie                   = 1'b0;
+        bad_address                  = '0;
+        instruction_address_misalign = 1'b0;
+        mie_bits                     = '0;
+    end
+
     // ---------- Outputs from DUT ----------
     logic                    trap_flush;
     logic                    trap_taken;

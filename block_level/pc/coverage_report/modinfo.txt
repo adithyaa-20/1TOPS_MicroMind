@@ -1,8 +1,8 @@
 ===============================================================================
 Module : uvm_pkg
 ===============================================================================
-SCORE  LINE   TOGGLE BRANCH ASSERT 
-  0.00 --     --     --       0.00 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+  0.00 --     --     --     --       0.00 
 
 Source File(s) : 
 
@@ -10,7 +10,7 @@ Source File(s) :
 
 Module self-instances :
 
-SCORE LINE TOGGLE BRANCH ASSERT NAME 
+SCORE LINE COND TOGGLE BRANCH ASSERT NAME 
 
 
 
@@ -34,71 +34,70 @@ Name                                            Attempts Real Successes Failures
 
 
 ===============================================================================
-Module : pc_assertions
+Module : \$unit::../header_files/header.vh::/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/snps_macros.svp...@3894139725 
 ===============================================================================
-SCORE  LINE   TOGGLE BRANCH ASSERT 
- 98.75 --      97.50 --     100.00 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+ 37.50 --     --     --     --      37.50 
 
 Source File(s) : 
 
-/home/tops/1TOPS_MicroMind/block_level/pc/pc_assertions.sv
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
 
 Module self-instances :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME                
- 98.75 --      97.50 --     100.00 top.dut.u_pc_assert 
+SCORE LINE COND TOGGLE BRANCH ASSERT NAME 
 
 
 
 -------------------------------------------------------------------------------
-Toggle Coverage for Module : pc_assertions
-                Total Covered Percent 
-Totals          12    9       75.00   
-Total Bits      400   390     97.50   
-Total Bits 0->1 200   195     97.50   
-Total Bits 1->0 200   195     97.50   
-
-                              
-Ports          11  8   72.73  
-Port Bits      398 388 97.49  
-Port Bits 0->1 199 194 97.49  
-Port Bits 1->0 199 194 97.49  
-
-                            
-Signals          1 1 100.00 
-Signal Bits      2 2 100.00 
-Signal Bits 0->1 1 1 100.00 
-Signal Bits 1->0 1 1 100.00 
-
-Port Details
-                 Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk              Yes    Yes         Yes         INPUT     
-rst              Yes    Yes         Yes         INPUT     
-pc_freeze        Yes    Yes         Yes         INPUT     
-buffer_full      Yes    Yes         Yes         INPUT     
-mret_pc[1:0]     No     No          No          INPUT     
-mret_pc[31:2]    Yes    Yes         Yes         INPUT     
-trap_pc[0]       No     No          No          INPUT     
-trap_pc[31:1]    Yes    Yes         Yes         INPUT     
-pc_target[31:0]  Yes    Yes         Yes         INPUT     
-jalr_pc[1:0]     No     No          No          INPUT     
-jalr_pc[31:2]    Yes    Yes         Yes         INPUT     
-pc_src[2:0]      Yes    Yes         Yes         INPUT     
-pc_current[31:0] Yes    Yes         Yes         INPUT     
-pc_next[31:0]    Yes    Yes         Yes         INPUT     
-
-Signal Details
-             Toggle Toggle 1->0 Toggle 0->1 
-newpc_freeze Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-Assert Coverage for Module : pc_assertions
+Assert Coverage for Module : \$unit::../header_files/header.vh::/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/snps_macros.svp...@3894139725 
                  Total Attempted Percent Succeeded/Matched Percent 
-Assertions       10    10        100.00  10                100.00  
+Assertions       8     3         37.50   3                 37.50   
 Cover properties 0     0                 0                         
 Cover sequences  0     0                 0                         
-Total            10    10        100.00  10                100.00  
+Total            8     3         37.50   3                 37.50   
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                                               Attempts Real Successes Failures Incomplete 
+\Pc_all_src_seq::body .unnamed$$_0.unnamed$$_1     5        5              0        0          
+\Pc_buffer_full_seq::body .unnamed$$_0             0        0              0        0          
+\Pc_freeze_seq::body .unnamed$$_0                  0        0              0        0          
+\Pc_illegal_src_seq::body .unnamed$$_0.unnamed$$_1 0        0              0        0          
+\Pc_random_seq::body .unnamed$$_0                  0        0              0        0          
+\Pc_random_test::run_phase .unnamed$$_0            0        0              0        0          
+\Pc_reset_seq::body .unnamed$$_0                   3        3              0        0          
+\Pc_reset_seq::body .unnamed$$_1                   1        1              0        0          
+
+
+===============================================================================
+Module : Pc_assertion
+===============================================================================
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+100.00 --     --     --     --     100.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pc/Pc_assertion.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                     
+100.00 --     --     --     --     100.00 Pc_tb_top.assertion_inst 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : Pc_assertion
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       4     4         100.00  4                 100.00  
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            4     4         100.00  4                 100.00  
 
 
 
@@ -107,45 +106,39 @@ Total            10    10        100.00  10                100.00
 Assertion Details
 
 Name                 Attempts Real Successes Failures Incomplete 
-A01_RESET_PC         7556     136            0        0          
-A02_PC_NEXT_ADDER    7556     7268           0        0          
-A04_NO_XZ_PC_CURRENT 7556     7411           0        0          
-A05_NO_XZ_PC_NEXT    7556     7411           0        0          
-A06_SEQ_ADVANCE      7556     1745           0        1          
-A07_BRANCH_LOAD      7556     1377           0        0          
-A08_JALR_LOAD        7556     1295           0        0          
-A09_MRET_LOAD        7556     1279           0        0          
-A10_TRAP_LOAD        7556     1296           0        0          
-A11_OR_GATE          7556     7411           0        0          
+a_freeze_holds_pc    133      57             0        3          
+a_no_x_on_pc_current 133      103            0        0          
+a_pc_next_in_correct 133      103            0        0          
+a_reset_clears_pc    133      10             0        0          
 
 
 -------------------------------------------------------------------------------
 ===============================================================================
-Module Instance : top.dut.u_pc_assert
+Module Instance : Pc_tb_top.assertion_inst
 ===============================================================================
 
 Instance :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT 
- 98.75 --      97.50 --     100.00 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+100.00 --     --     --     --     100.00 
 
 
 Instance's subtree :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT 
- 98.75 --      97.50 --     100.00 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+100.00 --     --     --     --     100.00 
 
 
 Module : 
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME          
- 98.75 --      97.50 --     100.00 pc_assertions 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME         
+100.00 --     --     --     --     100.00 Pc_assertion 
 
 
 Parent : 
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME 
- 99.28 100.00  97.84 100.00 --     dut  
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME      
+--     --     --     --     --     --     Pc_tb_top 
 
 
 Subtrees :
@@ -158,63 +151,83 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : program_counter
+Module : Pc
 ===============================================================================
-SCORE  LINE   TOGGLE BRANCH ASSERT 
- 99.28 100.00  97.84 100.00 --     
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+100.00 100.00 100.00 100.00 100.00 --     
 
 Source File(s) : 
 
-/home/tops/1TOPS_MicroMind/block_level/pc/pc.v
+/home/tops/1TOPS_MicroMind/block_level/pc/Pc.v
 
 Module self-instances :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME    
- 99.28 100.00  97.84 100.00 --     top.dut 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME               
+100.00 100.00 100.00 100.00 100.00 --     Pc_tb_top.dut_inst 
 
 
 
 -------------------------------------------------------------------------------
-Line Coverage for Module : program_counter
+Line Coverage for Module : Pc
 
              Line No.   Total   Covered  Percent
 TOTAL                       11       11   100.00
-ALWAYS             40        7        7   100.00
-ALWAYS             53        4        4   100.00
+ALWAYS             39        7        7   100.00
+ALWAYS             54        4        4   100.00
 
-39                          always @(*) begin
-40         1/1                  case (pc_src)
-41         1/1                      `PC_NEXT   : new_pc = pc_next_in; // sequential
-42         1/1                      `PC_TARGET : new_pc = pc_target;  // branch/JAL
-43         1/1                      `PC_JALR   : new_pc = jalr_pc;    // JALR
-44         1/1                      `PC_MRET   : new_pc = mret_pc;    // return
-45         1/1                      `PC_TRAP   : new_pc = trap_pc;    // trap
-46         1/1                      default    : new_pc = pc_next_in;
-47                              endcase
-48                          end
-49                          // ------------------------------------------------------------
-50                          // PC Register (SYNCHRONOUS RESET)
-51                          // ------------------------------------------------------------
-52                          always @(posedge clk) begin
-53         1/1                  if (rst)
-54         1/1                      pc_current <= {PC_WIDTH{1'b0}};
-55         1/1                  else if (!newpc_freeze)
-56         1/1                      pc_current <= new_pc;
+38                          always @(*) begin
+39         1/1                  case (pc_src)
+40         1/1                      `PC_NEXT_IN   : new_pc = pc_next_in; // Normal sequential execution
+41         1/1                      `PC_TARGET : new_pc = pc_target;  // Branch or JAL target
+42         1/1                      `JALR_PC   : new_pc = jalr_pc;    // JALR target
+43         1/1                      `MRET_PC   : new_pc = mret_pc;    // Return from interrupt
+44         1/1                      `TRAP_PC   : new_pc = trap_pc;    // Trap/exception handler
+45         1/1                      default    : new_pc = pc_next_in; // Safe default
+46                              endcase
+47                          end
+48                      
+49                          // PC register
+50                      
+51                      
+52                      
+53                          always @(posedge clk or negedge rst_n) begin
+54         1/1                  if (!rst_n)
+55         1/1                      pc_current <= {PC_WIDTH{1'b0}};
+56         1/1                  else if (!newpc_freeze)
+57         1/1                      pc_current <= new_pc;
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
-Toggle Coverage for Module : program_counter
+Cond Coverage for Module : Pc
+
+               Total   Covered  Percent
+Conditions          3        3   100.00
+Logical             3        3   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       35
+ EXPRESSION (pc_freeze | buffer_full)
+             ----1----   -----2-----
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : Pc
                 Total Covered Percent 
-Totals          13    10      76.92   
-Total Bits      464   454     97.84   
-Total Bits 0->1 232   227     97.84   
-Total Bits 1->0 232   227     97.84   
+Totals          13    13      100.00  
+Total Bits      464   464     100.00  
+Total Bits 0->1 232   232     100.00  
+Total Bits 1->0 232   232     100.00  
 
                               
-Ports          11  8   72.73  
-Port Bits      398 388 97.49  
-Port Bits 0->1 199 194 97.49  
-Port Bits 1->0 199 194 97.49  
+Ports          11  11  100.00 
+Port Bits      398 398 100.00 
+Port Bits 0->1 199 199 100.00 
+Port Bits 1->0 199 199 100.00 
 
                               
 Signals          2  2  100.00 
@@ -225,17 +238,14 @@ Signal Bits 1->0 33 33 100.00
 Port Details
                  Toggle Toggle 1->0 Toggle 0->1 Direction 
 clk              Yes    Yes         Yes         INPUT     
-rst              Yes    Yes         Yes         INPUT     
+rst_n            Yes    Yes         Yes         INPUT     
 pc_src[2:0]      Yes    Yes         Yes         INPUT     
 pc_freeze        Yes    Yes         Yes         INPUT     
 buffer_full      Yes    Yes         Yes         INPUT     
 pc_target[31:0]  Yes    Yes         Yes         INPUT     
-jalr_pc[1:0]     No     No          No          INPUT     
-jalr_pc[31:2]    Yes    Yes         Yes         INPUT     
-mret_pc[1:0]     No     No          No          INPUT     
-mret_pc[31:2]    Yes    Yes         Yes         INPUT     
-trap_pc[0]       No     No          No          INPUT     
-trap_pc[31:1]    Yes    Yes         Yes         INPUT     
+jalr_pc[31:0]    Yes    Yes         Yes         INPUT     
+mret_pc[31:0]    Yes    Yes         Yes         INPUT     
+trap_pc[31:0]    Yes    Yes         Yes         INPUT     
 pc_current[31:0] Yes    Yes         Yes         OUTPUT    
 pc_next_in[31:0] Yes    Yes         Yes         OUTPUT    
 
@@ -246,26 +256,26 @@ newpc_freeze Yes    Yes         Yes
 
 
 -------------------------------------------------------------------------------
-Branch Coverage for Module : program_counter
+Branch Coverage for Module : Pc
          Line No. Total Covered Percent 
 Branches          9     9       100.00  
-CASE     40       6     6       100.00  
-IF       53       3     3       100.00  
+CASE     39       6     6       100.00  
+IF       54       3     3       100.00  
 
 
-40                 case (pc_src)
+39                 case (pc_src)
                    -1-  
-41                     `PC_NEXT   : new_pc = pc_next_in; // sequential
+40                     `PC_NEXT_IN   : new_pc = pc_next_in; // Normal sequential execution
                        ==>
-42                     `PC_TARGET : new_pc = pc_target;  // branch/JAL
+41                     `PC_TARGET : new_pc = pc_target;  // Branch or JAL target
                        ==>
-43                     `PC_JALR   : new_pc = jalr_pc;    // JALR
+42                     `JALR_PC   : new_pc = jalr_pc;    // JALR target
                        ==>
-44                     `PC_MRET   : new_pc = mret_pc;    // return
+43                     `MRET_PC   : new_pc = mret_pc;    // Return from interrupt
                        ==>
-45                     `PC_TRAP   : new_pc = trap_pc;    // trap
+44                     `TRAP_PC   : new_pc = trap_pc;    // Trap/exception handler
                        ==>
-46                     default    : new_pc = pc_next_in;
+45                     default    : new_pc = pc_next_in; // Safe default
                        ==>
 
 Branches:
@@ -279,13 +289,13 @@ Branches:
 default Covered 
 
 
-53                 if (rst)
+54                 if (!rst_n)
                    -1-  
-54                     pc_current <= {PC_WIDTH{1'b0}};
+55                     pc_current <= {PC_WIDTH{1'b0}};
                        ==>
-55                 else if (!newpc_freeze)
+56                 else if (!newpc_freeze)
                         -2-  
-56                     pc_current <= new_pc;
+57                     pc_current <= new_pc;
                        ==>
                        MISSING_ELSE
                        ==>
@@ -300,80 +310,80 @@ Branches:
 
 -------------------------------------------------------------------------------
 ===============================================================================
-Module Instance : top.dut
+Module Instance : Pc_tb_top.dut_inst
 ===============================================================================
 
 Instance :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT 
- 99.28 100.00  97.84 100.00 --     
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+100.00 100.00 100.00 100.00 100.00 --     
 
 
 Instance's subtree :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT 
- 99.42 100.00  97.69 100.00 100.00 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+100.00 100.00 100.00 100.00 100.00 --     
 
 
 Module : 
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME            
- 99.28 100.00  97.84 100.00 --     program_counter 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME 
+100.00 100.00 100.00 100.00 100.00 --     Pc   
 
 
 Parent : 
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME 
---     --     --     --     --     top  
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME      
+--     --     --     --     --     --     Pc_tb_top 
 
 
 Subtrees :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME        
- 98.75 --      97.50 --     100.00 u_pc_assert 
 
+no children
+----------------
 
 
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : top
+Module : Pc_tb_top
 ===============================================================================
-SCORE  LINE   TOGGLE BRANCH ASSERT 
---     --     --     --     --     
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+--     --     --     --     --     --     
 
 Source File(s) : 
 
-/home/tops/1TOPS_MicroMind/block_level/pc/top.sv
+/home/tops/1TOPS_MicroMind/block_level/pc/Pc_tb_top.sv
 
 Module self-instances :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME 
---     --     --     --     --     top  
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME      
+--     --     --     --     --     --     Pc_tb_top 
 
 
 
 -------------------------------------------------------------------------------
 ===============================================================================
-Module Instance : top
+Module Instance : Pc_tb_top
 ===============================================================================
 
 Instance :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT 
---     --     --     --     --     
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+--     --     --     --     --     --     
 
 
 Instance's subtree :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT 
- 99.42 100.00  97.69 100.00 100.00 
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+100.00 100.00 100.00 100.00 100.00 100.00 
 
 
 Module : 
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME 
---     --     --     --     --     top  
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME      
+--     --     --     --     --     --     Pc_tb_top 
 
 
 Parent : 
@@ -384,8 +394,9 @@ none
 
 Subtrees :
 
-SCORE  LINE   TOGGLE BRANCH ASSERT NAME 
- 99.42 100.00  97.69 100.00 100.00 dut  
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME           
+100.00 --     --     --     --     100.00 assertion_inst 
+100.00 100.00 100.00 100.00 100.00 --     dut_inst       
 
 
 

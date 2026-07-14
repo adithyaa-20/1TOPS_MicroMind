@@ -26,7 +26,13 @@ module TrapHandler_tb_top;
     logic clk;
     initial clk = 0;
     always #5 clk = ~clk;   // 100 MHz
-
+    
+    // ---- Reset ----
+    logic rst_n;
+    initial begin
+    	rst_n = 1'b0;
+    	#12 rst_n = 1'b1;   // deassert after first posedge (5ns) has passed safely
+    end
     // ---- Interface ----
     TrapHandler_if #(.DATA_WIDTH(32)) dut_if (.clk(clk));
 
@@ -66,6 +72,7 @@ module TrapHandler_tb_top;
     // FIX: was 1'b0 (dead clock) — now connected to real TB clk
     bind TrapHandler TrapHandler_assertion #(.DATA_WIDTH(32)) u_assert (
         .clk                          (TrapHandler_tb_top.clk),
+	.rst_n                        (TrapHandler_tb_top.rst_n),
         .illegal_inst                 (illegal_inst),
         .misalign_load                (misalign_load),
         .misalign_store               (misalign_store),

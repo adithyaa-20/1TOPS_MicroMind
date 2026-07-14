@@ -1,0 +1,6 @@
+read_file -type verilog  Pc.v
+set_option top Pc
+set_option projectwdir .
+read_file -type sgdc Pc.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top Pc

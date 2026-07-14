@@ -34,6 +34,7 @@ echo "=== Compile OK ==="
 ./simv_lsbclear \
     +UVM_TESTNAME=$TEST \
     +UVM_VERBOSITY=UVM_MEDIUM \
+    +UVM_TIMEOUT=50000,NO \
     -cm line+cond+fsm+tgl+branch+assert \
     -cm_dir simv_lsbclear.vdb \
     2>&1 | tee sim.log

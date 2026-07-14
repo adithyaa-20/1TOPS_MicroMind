@@ -1,19 +1,22 @@
 `ifndef HEADER_VH
 `define HEADER_VH
 
-
 // ============================================================
-// INSTRUCTION SIZE
+// OPCODES (7-bit) — MATCHING ControlUnit
 // ============================================================
-`define PC_WIDTH 32
-`define DATA_WIDTH 32
-// ============================================================
-// OPCODES (7-bit)
-// ============================================================
+`define OPCODE_RTYPE       7'b0110011
+`define OPCODE_ITYPE       7'b0010011
+`define OPCODE_LTYPE       7'b0000011
+`define OPCODE_STYPE       7'b0100011
+`define OPCODE_BTYPE       7'b1100011
 `define OPCODE_LUI         7'b0110111
 `define OPCODE_AUIPC       7'b0010111
-`define OPCODE_ENV         7'b1110011
+`define OPCODE_JAL         7'b1101111
+`define OPCODE_JALR        7'b1100111
+`define OPCODE_SYSTEM      7'b1110011
+
 `define OPCODE_DEFAULT     7'b0000000
+
 
 // ============================================================
 // FUNCT7 (7-bit)
@@ -21,6 +24,7 @@
 `define FUNCT7_NORMAL      7'b0000000
 `define FUNCT7_MEXT        7'b0000001
 `define FUNCT7_ALT         7'b0100000
+
 
 // ============================================================
 // FUNCT3 (3-bit)
@@ -34,6 +38,7 @@
 `define FUNCT3_6           3'b110
 `define FUNCT3_7           3'b111
 
+
 // ============================================================
 // RESULT SOURCE (3-bit)
 // ============================================================
@@ -44,6 +49,7 @@
 `define RESULT_IMM_EX      3'b100
 `define RESULT_MD          3'b101
 `define RESULT_CSR         3'b110
+
 
 // ============================================================
 // IMMEDIATE SOURCE (3-bit)
@@ -56,10 +62,13 @@
 `define IMM_JAL            3'b101
 `define IMM_JALR           3'b110
 
+
 // ============================================================
-// ALU OPERATIONS — R-TYPE (6-bit)
+// ALU OPERATIONS (6-bit)
 // ============================================================
 `define ALU_DEFAULT        6'd0
+
+// R-TYPE
 `define ALU_ADD            6'd1
 `define ALU_SUB            6'd2
 `define ALU_XOR            6'd3
@@ -71,9 +80,7 @@
 `define ALU_SLT            6'd9
 `define ALU_SLTU           6'd10
 
-// ============================================================
-// ALU OPERATIONS — I-TYPE (6-bit)
-// ============================================================
+// I-TYPE
 `define ALU_ADDI           6'd11
 `define ALU_XORI           6'd12
 `define ALU_ORI            6'd13
@@ -84,25 +91,19 @@
 `define ALU_SLTI           6'd18
 `define ALU_SLTIU          6'd19
 
-// ============================================================
-// ALU OPERATIONS — LOAD (6-bit)
-// ============================================================
+// LOAD
 `define ALU_LB             6'd20
 `define ALU_LH             6'd21
 `define ALU_LW             6'd22
 `define ALU_LBU            6'd23
 `define ALU_LHU            6'd24
 
-// ============================================================
-// ALU OPERATIONS — STORE (6-bit)
-// ============================================================
+// STORE
 `define ALU_SB             6'd25
 `define ALU_SH             6'd26
 `define ALU_SW             6'd27
 
-// ============================================================
-// ALU OPERATIONS — BRANCH (6-bit)
-// ============================================================
+// BRANCH
 `define ALU_BEQ            6'd28
 `define ALU_BNE            6'd29
 `define ALU_BLT            6'd30
@@ -110,28 +111,23 @@
 `define ALU_BLTU           6'd32
 `define ALU_BGEU           6'd33
 
-// ============================================================
-// ALU OPERATIONS — JUMP (6-bit)
-// ============================================================
+// JUMP
 `define ALU_JALR           6'd34
 
-// ============================================================
-// ALU OPERATIONS — M-EXTENSION (6-bit)
-// ============================================================
+// M-EXTENSION
 `define ALU_MUL            6'd35
 `define ALU_DIV            6'd36
 `define ALU_REM            6'd37
 `define ALU_REMU           6'd38
 `define ALU_MULH           6'd39
 `define ALU_DIVU           6'd40
-`define ALU_MULSU         6'd41
-`define ALU_MULU          6'd42
+`define ALU_MULSU          6'd41
+`define ALU_MULU           6'd42
 
 // ============================================================
 // PC_SRC VALUES (3-bit)
 // ============================================================
 
-`define PC_SRC_WIDTH       3
 `define PC_NEXT_IN   3'd0
 `define PC_TARGET    3'd1
 `define JALR_PC      3'd2
@@ -169,76 +165,55 @@
 `define MTIE                         32'h00000080
 `define MEIE                         32'h00000800
 
+// ============================================================
+// MUL_DIV_BITS
+// ============================================================
 
+`define ZERO_32      		     32'h00000000
+`define ONE_32       		     32'h00000001
+`define NEG_ONE_32   		     32'hFFFFFFFF
+`define INT_MIN_32                   32'h80000000
 
-`endif  
-`define INSTR_WIDTH 32
-`define OPC_WIDTH 7
-`define REG_ADDR_WIDTH 5
-`define ADDR_WIDTH     32
-`define RESULT_SRC_WIDTH 3
-`define ALUOP_WIDTH    6
-`define FWD_WIDTH      2
+// ============================================================
+// CSR ADDRESS MAP (12-bit)
+// ============================================================
 
-`define F3_WIDTH         3
-`define F7_WIDTH         7
-`define REG_DEPTH        32
+`define ADDR_MSTATUS   12'h300
+`define ADDR_MIE       12'h304
+`define ADDR_MTVEC     12'h305
+`define ADDR_MSCRATCH  12'h340
+`define ADDR_MEPC      12'h341
+`define ADDR_MCAUSE    12'h342
+`define ADDR_MTVAL     12'h343
+`define ADDR_MIP       12'h344
 
-`define PC_INCREMENT     4
+// ============================================================ 
+// MSTATUS BIT INDICES 
+//=============================================================
 
-`define OPC_R_TYPE       7'b0110011
-`define OPC_I_ARITH      7'b0010011
-`define OPC_LOAD         7'b0000011
-`define OPC_STORE        7'b0100011
-`define OPC_BRANCH       7'b1100011
-`define OPC_JAL          7'b1101111
-`define OPC_JALR         7'b1100111
-`define OPC_FENCE        7'b0001111
-`define OPC_SYSTEM       7'b1110011
+`define MSTATUS_MIE_BIT   3     
+`define MSTATUS_MPIE_BIT  7     
 
-`define RESULT_PC_NEXT   3'b010
-`define RESULT_PC_TARGET 3'b011
-`define RESULT_CSR_RDATA 3'b110
+// ============================================================
+// MIP BIT INDICES
+// ============================================================
 
-// OPC aliases (seq_item uses OPC_ prefix, header uses OPCODE_ prefix)
-`define OPC_ENV          `OPCODE_ENV
+`define MIP_MSIP_BIT   3        // software interrupt pending
+`define MIP_MTIP_BIT   7        // timer interrupt pending
+`define MIP_MEIP_BIT   11       // external interrupt pending
 
-`define OPC_LUI          7'b0110111
-`define OPC_AUIPC        7'b0010111
-`define OPC_BRANCH       7'b1100011
-`define OPC_FENCE        7'b0001111
-`define OPC_I_ARITH      7'b0010011
-`define OPC_JAL          7'b1101111
-`define OPC_JALR         7'b1100111
-`define OPC_LOAD         7'b0000011
-`define OPC_R_TYPE       7'b0110011
-`define OPC_STORE        7'b0100011
-`define OPC_SYSTEM       7'b1110011
+// ============================================================
+// ZICSR FUNCT3[1:0] OPERATION ENCODING
+// ============================================================
 
-// F7_ aliases mapping to FUNCT7_ defines
-`define F7_NORMAL    `FUNCT7_NORMAL
-`define F7_MEXT      `FUNCT7_MEXT
-`define F7_ALT       `FUNCT7_ALT
+`define CSR_OP_WRITE  2'b01     //  CSRRW / CSRRWI
+`define CSR_OP_SET    2'b10     // CSRRS  / CSRRSI
+`define CSR_OP_CLEAR  2'b11     // CSRRC  / CSRRCI
 
-// F3_ aliases mapping to FUNCT3_ defines  
-`define F3_0         `FUNCT3_0
-`define F3_1         `FUNCT3_1
-`define F3_2         `FUNCT3_2
-`define F3_3         `FUNCT3_3
-`define F3_4         `FUNCT3_4
-`define F3_5         `FUNCT3_5
-`define F3_6         `FUNCT3_6
-`define F3_7         `FUNCT3_7
+// ============================================================
+// MTVEC LAYOUT
+// ============================================================
 
-`define RESET_CYCLES      5
-`define PC_RESET_VECTOR   32'h00000000
+`define MTVEC_MODE_BIT   0      
 
-`define I_TYPE            3'b000
-`define S_TYPE            3'b001
-
-// PC_SRC aliases for pc.v
-`define PC_NEXT       3'd0
-`define PC_JALR       3'd2
-`define PC_MRET       3'd3
-`define PC_TRAP       3'd4
-`define PC_SRC_WIDTH  3
+`endif

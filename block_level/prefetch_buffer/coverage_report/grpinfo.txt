@@ -1,0 +1,566 @@
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg3_flush
+
+===============================================================================
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg3_flush
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg3_flush
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg3_flush
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_flush 5        0         5       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_flush
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_flush
+
+
+Bins
+
+NAME            COUNT AT LEAST 
+flush_full      1     1        
+flush_partial_3 4     1        
+flush_partial_2 2     1        
+flush_partial_1 1     1        
+flush_empty     7     1        
+
+
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg2_op_vs_level
+
+===============================================================================
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg2_op_vs_level
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg2_op_vs_level
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 9        0         9       100.00  
+Crosses   16       0         16      100.00  
+
+
+Variables for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg2_op_vs_level
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_count 5        0         5       100.00  100  1      1        0                    
+cp_op    4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg2_op_vs_level
+
+
+CROSS              EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cg2_op_vs_level_cc 16       0         16      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_count
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_count
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+full      148   1        
+partial_3 10460 1        
+partial_2 337   1        
+partial_1 272   1        
+empty     205   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_op
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_op
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+sim_rw     10632 1        
+write_only 320   1        
+read_only  228   1        
+idle       242   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cg2_op_vs_level_cc
+
+
+Samples crossed: cp_count cp_op
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              16       0         16      100.00          
+Automatically Generated Cross Bins 16       0         16      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cg2_op_vs_level_cc
+
+
+Bins
+
+cp_count  cp_op      COUNT AT LEAST 
+full      read_only  78    1        
+full      idle       70    1        
+partial_3 sim_rw     10287 1        
+partial_3 write_only 93    1        
+partial_3 read_only  58    1        
+partial_3 idle       22    1        
+partial_2 sim_rw     199   1        
+partial_2 write_only 78    1        
+partial_2 read_only  51    1        
+partial_2 idle       9     1        
+partial_1 sim_rw     146   1        
+partial_1 write_only 78    1        
+partial_1 read_only  41    1        
+partial_1 idle       7     1        
+empty     write_only 71    1        
+empty     idle       134   1        
+
+
+User Defined Cross Bins for cg2_op_vs_level_cc
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+full_write 0     Excluded 
+empty_read 0     Excluded 
+
+
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg1_fifo_level
+
+===============================================================================
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg1_fifo_level
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg1_fifo_level
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+
+
+Variables for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg1_fifo_level
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_count 5        0         5       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_count
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_count
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+full      148   1        
+partial_3 10460 1        
+partial_2 337   1        
+partial_1 272   1        
+empty     205   1        
+
+
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg6_data_pattern
+
+===============================================================================
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg6_data_pattern
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg6_data_pattern
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   16       0         16      100.00  
+
+
+Variables for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg6_data_pattern
+
+
+VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_pattern 4        0         4       100.00  100  1      1        0                    
+cp_count   4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg6_data_pattern
+
+
+CROSS               EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cg6_data_pattern_cc 16       0         16      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pattern
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_pattern
+
+
+Bins
+
+NAME        COUNT AT LEAST 
+random      10711 1        
+alternating 90    1        
+all_ones    76    1        
+all_zero    75    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_count
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_count
+
+
+Excluded/Illegal bins
+
+NAME               COUNT STATUS   
+full_never_written 0     Excluded 
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+partial_3 10380 1        
+partial_2 277   1        
+partial_1 224   1        
+empty     71    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cg6_data_pattern_cc
+
+
+Samples crossed: cp_pattern cp_count
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              16       0         16      100.00          
+Automatically Generated Cross Bins 16       0         16      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cg6_data_pattern_cc
+
+
+Bins
+
+cp_pattern  cp_count  COUNT AT LEAST 
+random      partial_3 10290 1        
+random      partial_2 207   1        
+random      partial_1 160   1        
+random      empty     54    1        
+alternating partial_3 38    1        
+alternating partial_2 24    1        
+alternating partial_1 24    1        
+alternating empty     4     1        
+all_ones    partial_3 26    1        
+all_ones    partial_2 25    1        
+all_ones    partial_1 18    1        
+all_ones    empty     7     1        
+all_zero    partial_3 26    1        
+all_zero    partial_2 21    1        
+all_zero    partial_1 22    1        
+all_zero    empty     6     1        
+
+
+User Defined Cross Bins for cg6_data_pattern_cc
+
+
+Excluded/Illegal bins
+
+NAME               COUNT STATUS   
+full_never_written 0     Excluded 
+
+
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg4_ptr_wrap
+
+===============================================================================
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg4_ptr_wrap
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg4_ptr_wrap
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 2        0         2       100.00  
+
+
+Variables for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg4_ptr_wrap
+
+
+VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_wr_wrap 1        0         1       100.00  100  1      1        0                    
+cp_rd_wrap 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_wr_wrap
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_wr_wrap
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+wr_wrap 2729  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rd_wrap
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_rd_wrap
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+rd_wrap 2709  1        
+
+
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg5_flags
+
+===============================================================================
+Group : PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg5_flags
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg5_flags
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   12       0         12      100.00  
+
+
+Variables for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg5_flags
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_flags 4        0         4       100.00  100  1      1        0                    
+cp_op    4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg5_flags
+
+
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cg5_flags_cc 12       0         12      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_flags
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_flags
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+empty_deassert 70    1        
+empty_assert   48    1        
+full_deassert  79    1        
+full_assert    89    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_op
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_op
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+sim_rw     10632 1        
+write_only 320   1        
+read_only  228   1        
+idle       242   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cg5_flags_cc
+
+
+Samples crossed: cp_flags cp_op
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              12       0         12      100.00          
+Automatically Generated Cross Bins 12       0         12      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cg5_flags_cc
+
+
+Bins
+
+cp_flags       cp_op      COUNT AT LEAST 
+empty_deassert sim_rw     19    1        
+empty_deassert write_only 43    1        
+empty_deassert read_only  7     1        
+empty_deassert idle       1     1        
+empty_assert   write_only 31    1        
+empty_assert   idle       17    1        
+full_deassert  sim_rw     39    1        
+full_deassert  write_only 12    1        
+full_deassert  read_only  26    1        
+full_deassert  idle       2     1        
+full_assert    read_only  65    1        
+full_assert    idle       24    1        
+
+
+User Defined Cross Bins for cg5_flags_cc
+
+
+Excluded/Illegal bins
+
+NAME              COUNT STATUS   
+full_assert_write 0     Excluded 
+empty_assert_read 0     Excluded 
+
+

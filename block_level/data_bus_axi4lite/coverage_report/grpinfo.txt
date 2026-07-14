@@ -1,0 +1,832 @@
+Group : $unit::DataBus_coverage::cg_fsm_state
+
+===============================================================================
+Group : $unit::DataBus_coverage::cg_fsm_state
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus_axi4lite/DataBus_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::DataBus_coverage::cg_fsm_state
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 12       0         12      100.00  
+Crosses   26       0         26      100.00  
+
+
+Variables for Group  $unit::DataBus_coverage::cg_fsm_state
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_state 8        0         8       100.00  100  1      1        0                    
+cp_req   4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::DataBus_coverage::cg_fsm_state
+
+
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_state_req 26       0         26      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_state
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 8        0         8       100.00  
+
+
+User Defined Bins for cp_state
+
+
+Bins
+
+NAME       COUNT AT LEAST STATUS 
+illegal_6  3     1               
+illegal_7  1     1               
+fault      482   1               
+write_resp 2714  1               
+write_req  4142  1               
+read_data  2945  1               
+read_addr  3470  1               
+idle       4564  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_req
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_req
+
+
+Bins
+
+NAME  COUNT AT LEAST STATUS 
+both  496   1               
+write 1158  1               
+read  1178  1               
+none  15489 1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_state_req
+
+
+Samples crossed: cp_state cp_req
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              26       0         26      100.00          
+Automatically Generated Cross Bins 26       0         26      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_state_req
+
+
+Bins
+
+cp_state   cp_req COUNT AT LEAST STATUS 
+illegal_6  none   3     1               
+illegal_7  none   1     1               
+fault      write  36    1               
+fault      both   49    1               
+fault      none   359   1               
+fault      read   38    1               
+write_resp write  56    1               
+write_resp both   68    1               
+write_resp none   2541  1               
+write_resp read   49    1               
+write_req  write  75    1               
+write_req  both   66    1               
+write_req  none   3934  1               
+write_req  read   67    1               
+read_data  write  103   1               
+read_data  both   101   1               
+read_data  none   2637  1               
+read_data  read   104   1               
+read_addr  both   88    1               
+read_addr  write  98    1               
+read_addr  none   3198  1               
+read_addr  read   86    1               
+idle       both   124   1               
+idle       write  790   1               
+idle       none   2816  1               
+idle       read   834   1               
+
+
+User Defined Cross Bins for cx_state_req
+
+
+Excluded/Illegal bins
+
+NAME             COUNT STATUS   
+illegal_with_req 0     Excluded 
+
+
+Group : $unit::DataBus_coverage::cg_access_size_align
+
+===============================================================================
+Group : $unit::DataBus_coverage::cg_access_size_align
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus_axi4lite/DataBus_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::DataBus_coverage::cg_access_size_align
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 5        0         5       100.00  
+Crosses   5        0         5       100.00  
+
+
+Variables for Group  $unit::DataBus_coverage::cg_access_size_align
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_size  3        0         3       100.00  100  1      1        0                    
+cp_align 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::DataBus_coverage::cg_access_size_align
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_size_align 5        0         5       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_size
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_size
+
+
+Bins
+
+NAME     COUNT AT LEAST STATUS 
+word_acc 510   1               
+half_acc 515   1               
+byte_acc 540   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_align
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_align
+
+
+Bins
+
+NAME       COUNT AT LEAST STATUS 
+misaligned 415   1               
+aligned    1150  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_size_align
+
+
+Samples crossed: cp_size cp_align
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              5        0         5       100.00          
+Automatically Generated Cross Bins 5        0         5       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_size_align
+
+
+Bins
+
+cp_size  cp_align   COUNT AT LEAST STATUS 
+word_acc misaligned 200   1               
+word_acc aligned    310   1               
+half_acc misaligned 215   1               
+half_acc aligned    300   1               
+byte_acc aligned    540   1               
+
+
+User Defined Cross Bins for cx_size_align
+
+
+Excluded/Illegal bins
+
+NAME                COUNT STATUS   
+byte_always_aligned 0     Excluded 
+
+
+Group : $unit::DataBus_coverage::cg_load_sign
+
+===============================================================================
+Group : $unit::DataBus_coverage::cg_load_sign
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus_axi4lite/DataBus_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::DataBus_coverage::cg_load_sign
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   12       0         12      100.00  
+
+
+Variables for Group  $unit::DataBus_coverage::cg_load_sign
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_unsigned 2        0         2       100.00  100  1      1        0                    
+cp_size_bu  2        0         2       100.00  100  1      1        0                    
+cp_lane     4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::DataBus_coverage::cg_load_sign
+
+
+CROSS             EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_sign_size_lane 12       0         12      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_unsigned
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_unsigned
+
+
+Bins
+
+NAME        COUNT AT LEAST STATUS 
+unsigned_ld 220   1               
+signed_ld   376   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_size_bu
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_size_bu
+
+
+Bins
+
+NAME     COUNT AT LEAST STATUS 
+half_acc 164   1               
+byte_acc 273   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_lane
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_lane
+
+
+Bins
+
+NAME  COUNT AT LEAST STATUS 
+lane3 65    1               
+lane2 141   1               
+lane1 78    1               
+lane0 312   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_sign_size_lane
+
+
+Samples crossed: cp_unsigned cp_size_bu cp_lane
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              12       0         12      100.00          
+Automatically Generated Cross Bins 12       0         12      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_sign_size_lane
+
+
+Bins
+
+cp_unsigned cp_size_bu cp_lane COUNT AT LEAST STATUS 
+unsigned_ld half_acc   lane2   40    1               
+unsigned_ld half_acc   lane0   39    1               
+unsigned_ld byte_acc   lane2   29    1               
+unsigned_ld byte_acc   lane1   38    1               
+unsigned_ld byte_acc   lane3   34    1               
+unsigned_ld byte_acc   lane0   40    1               
+signed_ld   half_acc   lane2   38    1               
+signed_ld   half_acc   lane0   47    1               
+signed_ld   byte_acc   lane2   34    1               
+signed_ld   byte_acc   lane1   40    1               
+signed_ld   byte_acc   lane3   31    1               
+signed_ld   byte_acc   lane0   27    1               
+
+
+User Defined Cross Bins for cx_sign_size_lane
+
+
+Excluded/Illegal bins
+
+NAME                  COUNT STATUS   
+illegal_half_odd_lane 0     Excluded 
+
+
+Group : $unit::DataBus_coverage::cg_axi_resp
+
+===============================================================================
+Group : $unit::DataBus_coverage::cg_axi_resp
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus_axi4lite/DataBus_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::DataBus_coverage::cg_axi_resp
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 12       0         12      100.00  
+Crosses   10       0         10      100.00  
+
+
+Variables for Group  $unit::DataBus_coverage::cg_axi_resp
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_rresp    4        0         4       100.00  100  1      1        0                    
+cp_bresp    4        0         4       100.00  100  1      1        0                    
+cp_is_load  2        0         2       100.00  100  1      1        2                    
+cp_is_store 2        0         2       100.00  100  1      1        2                    
+
+
+Crosses for Group  $unit::DataBus_coverage::cg_axi_resp
+
+
+CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_rresp_load  5        0         5       100.00  100  1      1        0                     
+cx_bresp_store 5        0         5       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_rresp
+
+
+Bins
+
+NAME   COUNT AT LEAST STATUS 
+decerr 23    1               
+slverr 28    1               
+exokay 12    1               
+okay   1502  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_bresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_bresp
+
+
+Bins
+
+NAME   COUNT AT LEAST STATUS 
+decerr 20    1               
+slverr 8     1               
+exokay 16    1               
+okay   1521  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_is_load
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_is_load
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 735   1               
+auto[1] 830   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_is_store
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_is_store
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 830   1               
+auto[1] 735   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_rresp_load
+
+
+Samples crossed: cp_rresp cp_is_load
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              5        0         5       100.00          
+Automatically Generated Cross Bins 5        0         5       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_rresp_load
+
+
+Bins
+
+cp_rresp cp_is_load COUNT AT LEAST STATUS 
+decerr   auto[1]    23    1               
+slverr   auto[1]    28    1               
+exokay   auto[1]    12    1               
+okay     auto[0]    735   1               
+okay     auto[1]    767   1               
+
+
+User Defined Cross Bins for cx_rresp_load
+
+
+Excluded/Illegal bins
+
+NAME               COUNT STATUS   
+no_err_on_non_load 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_bresp_store
+
+
+Samples crossed: cp_bresp cp_is_store
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              5        0         5       100.00          
+Automatically Generated Cross Bins 5        0         5       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_bresp_store
+
+
+Bins
+
+cp_bresp cp_is_store COUNT AT LEAST STATUS 
+decerr   auto[1]     20    1               
+slverr   auto[1]     8     1               
+exokay   auto[1]     16    1               
+okay     auto[0]     830   1               
+okay     auto[1]     691   1               
+
+
+User Defined Cross Bins for cx_bresp_store
+
+
+Excluded/Illegal bins
+
+NAME                COUNT STATUS   
+no_err_on_non_store 0     Excluded 
+
+
+Group : $unit::DataBus_coverage::cg_wstrb_pattern
+
+===============================================================================
+Group : $unit::DataBus_coverage::cg_wstrb_pattern
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus_axi4lite/DataBus_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::DataBus_coverage::cg_wstrb_pattern
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 11       0         11      100.00  
+Crosses   7        0         7       100.00  
+
+
+Variables for Group  $unit::DataBus_coverage::cg_wstrb_pattern
+
+
+VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_wstrb   7        0         7       100.00  100  1      1        0                    
+cp_addr_lo 4        0         4       100.00  100  1      1        4                    
+
+
+Crosses for Group  $unit::DataBus_coverage::cg_wstrb_pattern
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_wstrb_addr 7        0         7       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_wstrb
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 7        0         7       100.00  
+
+
+User Defined Bins for cp_wstrb
+
+
+Bins
+
+NAME      COUNT AT LEAST STATUS 
+word_full 151   1               
+half_high 59    1               
+half_low  77    1               
+byte3     58    1               
+byte2     64    1               
+byte1     79    1               
+byte0     66    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_addr_lo
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 4        0         4       100.00  
+
+
+Automatically Generated Bins for cp_addr_lo
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+auto[0] 308   1               
+auto[1] 88    1               
+auto[2] 132   1               
+auto[3] 63    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_wstrb_addr
+
+
+Samples crossed: cp_wstrb cp_addr_lo
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              7        0         7       100.00          
+Automatically Generated Cross Bins 7        0         7       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_wstrb_addr
+
+
+Bins
+
+cp_wstrb  cp_addr_lo COUNT AT LEAST STATUS 
+word_full auto[0]    151   1               
+half_high auto[2]    59    1               
+half_low  auto[0]    77    1               
+byte3     auto[3]    58    1               
+byte2     auto[2]    64    1               
+byte1     auto[1]    79    1               
+byte0     auto[0]    66    1               
+
+
+User Defined Cross Bins for cx_wstrb_addr
+
+
+Excluded/Illegal bins
+
+NAME              COUNT STATUS   
+illegal_word_full 0     Excluded 
+illegal_half_high 0     Excluded 
+illegal_half_low  0     Excluded 
+illegal_byte3     0     Excluded 
+illegal_byte2     0     Excluded 
+illegal_byte1     0     Excluded 
+illegal_byte0     0     Excluded 
+
+
+Group : $unit::DataBus_coverage::cg_aw_w_order
+
+===============================================================================
+Group : $unit::DataBus_coverage::cg_aw_w_order
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus_axi4lite/DataBus_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::DataBus_coverage::cg_aw_w_order
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   3        0         3       100.00  
+
+
+Variables for Group  $unit::DataBus_coverage::cg_aw_w_order
+
+
+VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_order       3        0         3       100.00  100  1      1        0                    
+cp_latency_bin 3        0         3       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::DataBus_coverage::cg_aw_w_order
+
+
+CROSS            EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_order_latency 3        0         3       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_order
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_order
+
+
+Bins
+
+NAME       COUNT AT LEAST STATUS 
+same_cycle 142   1               
+w_first    194   1               
+aw_first   218   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_latency_bin
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_latency_bin
+
+
+Bins
+
+NAME COUNT AT LEAST STATUS 
+high 37    1               
+low  412   1               
+zero 142   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_order_latency
+
+
+Samples crossed: cp_order cp_latency_bin
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              3        0         3       100.00          
+Automatically Generated Cross Bins 3        0         3       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_order_latency
+
+
+Bins
+
+cp_order   cp_latency_bin COUNT AT LEAST STATUS 
+same_cycle zero           142   1               
+w_first    low            194   1               
+aw_first   low            218   1               
+
+
+User Defined Cross Bins for cx_order_latency
+
+
+Excluded/Illegal bins
+
+NAME               COUNT STATUS   
+same_cycle_nonzero 0     Excluded 
+first_bad_latency  0     Excluded 
+
+

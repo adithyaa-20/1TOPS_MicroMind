@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog Pc.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/block_level/pc/Pc.prj #LineNumber:1
+read_file -type sgdc Pc.sgdc
+
+##Common Options Section
+
+set_option top Pc
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

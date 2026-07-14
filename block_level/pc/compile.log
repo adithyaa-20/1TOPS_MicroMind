@@ -1,8 +1,9 @@
-Command: vcs -full64 -sverilog -ntb_opts uvm-1.2 -top top top.sv pc.v +incdir+. -debug_access+all \
--cm line+tgl+branch+assert -cm_hier cov.cfg +define+UVM_NO_DPI -o simv -l compile.log \
-
+Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+.. +incdir+. +incdir+../header_files \
+../header_files/header.vh Pc_tb_top.sv Pc.v +define+UVM_NO_DPI -timescale=1ns/1ps \
+-debug_access+all -cm line+cond+tgl+branch+assert -cm_dir simv_pc.vdb -cm_hier coverage_exclude.cfg \
+-o simv_pc -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Mon Jun 15 14:58:39 2026
+         Version U-2023.03_Full64 -- Tue Jul 14 08:34:30 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -356,116 +357,74 @@ Back to file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_verdi_pli.svh'.
 Back to file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv'.
 Parsing design file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv'
-Parsing design file 'top.sv'
-Parsing included file 'header.vh'.
-Back to file 'top.sv'.
+Parsing design file '../header_files/header.vh'
+Parsing design file 'Pc_tb_top.sv'
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'top.sv'.
-Parsing included file 'riscv_pkg.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'header.vh'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_seq_item.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_sequence.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_sequencer.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_driver.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_monitor.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_scoreboard.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_coverage.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_agent.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_env.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_test.sv'.
-Back to file 'riscv_pkg.sv'.
-Parsing included file 'riscv_base_assertions.sv'.
-Back to file 'riscv_pkg.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_if.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_seq_item.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_sequences.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_driver.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_monitor.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_scoreboard.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_coverage.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_assertions.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_sequencer.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_agent.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_env.sv'.
-Back to file 'top.sv'.
-Parsing included file 'pc_tests.sv'.
-Back to file 'top.sv'.
-Parsing design file 'pc.v'
+Back to file 'Pc_tb_top.sv'.
+Parsing included file '../header_files/header.vh'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_if.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_seq_item.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_sequencer.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_driver.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_monitor.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_agent.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_assertion.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_coverage.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_scoreboard.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_env.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_seq.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing included file 'Pc_test.sv'.
+Back to file 'Pc_tb_top.sv'.
+Parsing design file 'Pc.v'
 Top Level Modules:
+       uvm_custom_install_recording
        uvm_custom_install_verdi_recording
-       top
-No TimeScale specified
-
-Warning-[MDVMO] Multiple default values in method override
-pc_seq_item.sv, 71
-$unit, "pc_seq_item::display"
-  The class method argument 'tag' has different default values specified at 
-  the base ("riscv_base_seq_item.sv", 228) and the current definition.
-  VCS resolves default arguments of functions at compile time so the current 
-  one will be used regardless of virtual override.
-
+       Pc_tb_top
+TimeScale is 1 ns / 1 ps
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 
 Warning-[INTFDV] VCD dumping of interface/program/package
-top.sv, 86
-  Selective VCD dumping of interface 'pc_if' is not supported.  Selective VCD 
+Pc_tb_top.sv, 70
+  Selective VCD dumping of interface 'Pc_if' is not supported.  Selective VCD 
   dumping for interfaces, packages and programs is not supported.
   Use full VCD dumping '$dumpvars(0)', or use VPD or FSDB dumping, recompile 
   with '-debug_access'.
 
 Starting vcs inline pass...
-9 modules and 0 UDP read.
+10 modules and 0 UDP read.
 recompiling package vcs_paramclassrepository
-recompiling package _vcs_DPI_package
 recompiling package uvm_pkg
-recompiling package _vcs_msglog
+recompiling module uvm_custom_install_recording
 recompiling module uvm_custom_install_verdi_recording
-recompiling package riscv_pkg
-recompiling module pc_if
-recompiling module top
-recompiling module program_counter
-All of 9 modules done
+recompiling module Pc_if
+recompiling module Pc_assertion
+recompiling module Pc_tb_top
+recompiling module Pc
+8 of 10 modules done
+	However, due to incremental compilation, only 8 modules need to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
-g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
--c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/dpi/uvm_dpi.cc
-g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
--c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp \
-
-if [ -x ../simv ]; then chmod a-x ../simv; fi
-g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
+if [ -x ../simv_pc ]; then chmod a-x ../simv_pc; fi
+g++  -o ../simv_pc      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_pc.daidir -Wl,-rpath=./simv_pc.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_1987123_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
-rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
--lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative \
-/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
--lvcsucli    -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o  _vcs_pli_stub_.o \
+_443640_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
+-lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
+-luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+-lvcsucli    -Wl,-no-whole-archive       ./../simv_pc.daidir/vc_hdrs.o  _vcs_pli_stub_.o \
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
-../simv up to date
-CPU time: 5.096 seconds to compile + .134 seconds to elab + .397 seconds to link
+../simv_pc up to date
+CPU time: 4.782 seconds to compile + .133 seconds to elab + .201 seconds to link

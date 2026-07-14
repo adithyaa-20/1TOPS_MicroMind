@@ -1,0 +1,19 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                   
+100.00 100.00 100.00 100.00 100.00 100.00 100.00 DataBus_tb_top(X) 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+  100.00 100.00 100.00 100.00 100.00 100.00 100.00 DUT(x) 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                     
+    100.00 --     --     100.00 --     --     100.00 u_DataBus_assertion 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+  100.00 --     --     100.00 --     --     --     dut_if 
+

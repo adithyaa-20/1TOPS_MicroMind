@@ -1,0 +1,6 @@
+read_file -type verilog  InstructionFetchUnit.v
+set_option top InstructionFetchUnit
+set_option projectwdir .
+read_file -type sgdc InstructionFetchUnit.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top InstructionFetchUnit

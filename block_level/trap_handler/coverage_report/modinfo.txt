@@ -34,6 +34,142 @@ Name                                            Attempts Real Successes Failures
 
 
 ===============================================================================
+Module : TrapHandler_assertion
+===============================================================================
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+ 99.92 --     --      99.84 --     100.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/trap_handler/TrapHandler_assertion.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                            
+ 99.92 --     --      99.84 --     100.00 TrapHandler_tb_top.dut.u_assert 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : TrapHandler_assertion
+                Total Covered Percent 
+Totals          30    29      96.67   
+Total Bits      630   629     99.84   
+Total Bits 0->1 315   315     100.00  
+Total Bits 1->0 315   314     99.68   
+
+                              
+Ports          30  29  96.67  
+Port Bits      630 629 99.84  
+Port Bits 0->1 315 315 100.00 
+Port Bits 1->0 315 314 99.68  
+
+Port Details
+                             Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk                          Yes    Yes         Yes         INPUT     
+rst_n                        No     No          Yes         INPUT     
+illegal_inst                 Yes    Yes         Yes         INPUT     
+misalign_load                Yes    Yes         Yes         INPUT     
+misalign_store               Yes    Yes         Yes         INPUT     
+load_fault                   Yes    Yes         Yes         INPUT     
+store_fault                  Yes    Yes         Yes         INPUT     
+instruction_access_fault     Yes    Yes         Yes         INPUT     
+if_id_pc_out[31:0]           Yes    Yes         Yes         INPUT     
+id_ex_pc_out[31:0]           Yes    Yes         Yes         INPUT     
+current_pc[31:0]             Yes    Yes         Yes         INPUT     
+jalr_pc[31:0]                Yes    Yes         Yes         INPUT     
+ecall                        Yes    Yes         Yes         INPUT     
+ebreak                       Yes    Yes         Yes         INPUT     
+irq_external                 Yes    Yes         Yes         INPUT     
+irq_timer                    Yes    Yes         Yes         INPUT     
+irq_software                 Yes    Yes         Yes         INPUT     
+inst_out[31:0]               Yes    Yes         Yes         INPUT     
+global_mie                   Yes    Yes         Yes         INPUT     
+bad_address[31:0]            Yes    Yes         Yes         INPUT     
+instruction_address_misalign Yes    Yes         Yes         INPUT     
+mie_bits[31:0]               Yes    Yes         Yes         INPUT     
+trap_flush                   Yes    Yes         Yes         INPUT     
+trap_taken                   Yes    Yes         Yes         INPUT     
+exception_taken              Yes    Yes         Yes         INPUT     
+exception_code[3:0]          Yes    Yes         Yes         INPUT     
+interrupt_taken              Yes    Yes         Yes         INPUT     
+interrupt_code[3:0]          Yes    Yes         Yes         INPUT     
+pc_location[31:0]            Yes    Yes         Yes         INPUT     
+mtval_data[31:0]             Yes    Yes         Yes         INPUT     
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : TrapHandler_assertion
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       16    16        100.00  16                100.00  
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            16    16        100.00  16                100.00  
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                   Attempts Real Successes Failures Incomplete 
+A_EBREAK_CODE          1682     69             0        0          
+A_ECALL_CODE           1682     60             0        0          
+A_EXC_INT_MUTEX        1682     1681           0        0          
+A_EXT_IRQ_CODE         1682     52             0        0          
+A_IAM_MTVAL            1682     256            0        0          
+A_ILLEGAL_MTVAL        1682     182            0        0          
+A_LOAD_FAULT_MTVAL     1682     50             0        0          
+A_MASKED_WHEN_MIE_OFF  1682     465            0        0          
+A_MISALIGN_LOAD_MTVAL  1682     182            0        0          
+A_MISALIGN_STORE_MTVAL 1682     70             0        0          
+A_NO_SOURCE_NO_TRAP    1682     466            0        0          
+A_PC_LOCATION          1682     1215           0        0          
+A_STORE_FAULT_MTVAL    1682     52             0        0          
+A_SW_IRQ_CODE          1682     30             0        0          
+A_TMR_IRQ_CODE         1682     26             0        0          
+A_TRAP_FLUSH_EQ_TAKEN  1682     1681           0        0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : TrapHandler_tb_top.dut.u_assert
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+ 99.92 --     --      99.84 --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
+ 99.92 --     --      99.84 --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                  
+ 99.92 --     --      99.84 --     100.00 TrapHandler_assertion 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME 
+100.00 100.00 100.00 100.00 100.00 --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
 Module : TrapHandler
 ===============================================================================
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
@@ -741,7 +877,7 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
-100.00 100.00 100.00 100.00 100.00 100.00 
+ 99.98 100.00 100.00  99.92 100.00 100.00 
 
 
 Module : 
@@ -759,143 +895,8 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME     
-100.00 --     --     100.00 --     100.00 u_assert 
+ 99.92 --     --      99.84 --     100.00 u_assert 
 
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : TrapHandler_assertion
-===============================================================================
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
-100.00 --     --     100.00 --     100.00 
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/trap_handler/TrapHandler_assertion.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                            
-100.00 --     --     100.00 --     100.00 TrapHandler_tb_top.dut.u_assert 
-
-
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : TrapHandler_assertion
-                Total Covered Percent 
-Totals          29    29      100.00  
-Total Bits      628   628     100.00  
-Total Bits 0->1 314   314     100.00  
-Total Bits 1->0 314   314     100.00  
-
-                              
-Ports          29  29  100.00 
-Port Bits      628 628 100.00 
-Port Bits 0->1 314 314 100.00 
-Port Bits 1->0 314 314 100.00 
-
-Port Details
-                             Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk                          Yes    Yes         Yes         INPUT     
-illegal_inst                 Yes    Yes         Yes         INPUT     
-misalign_load                Yes    Yes         Yes         INPUT     
-misalign_store               Yes    Yes         Yes         INPUT     
-load_fault                   Yes    Yes         Yes         INPUT     
-store_fault                  Yes    Yes         Yes         INPUT     
-instruction_access_fault     Yes    Yes         Yes         INPUT     
-if_id_pc_out[31:0]           Yes    Yes         Yes         INPUT     
-id_ex_pc_out[31:0]           Yes    Yes         Yes         INPUT     
-current_pc[31:0]             Yes    Yes         Yes         INPUT     
-jalr_pc[31:0]                Yes    Yes         Yes         INPUT     
-ecall                        Yes    Yes         Yes         INPUT     
-ebreak                       Yes    Yes         Yes         INPUT     
-irq_external                 Yes    Yes         Yes         INPUT     
-irq_timer                    Yes    Yes         Yes         INPUT     
-irq_software                 Yes    Yes         Yes         INPUT     
-inst_out[31:0]               Yes    Yes         Yes         INPUT     
-global_mie                   Yes    Yes         Yes         INPUT     
-bad_address[31:0]            Yes    Yes         Yes         INPUT     
-instruction_address_misalign Yes    Yes         Yes         INPUT     
-mie_bits[31:0]               Yes    Yes         Yes         INPUT     
-trap_flush                   Yes    Yes         Yes         INPUT     
-trap_taken                   Yes    Yes         Yes         INPUT     
-exception_taken              Yes    Yes         Yes         INPUT     
-exception_code[3:0]          Yes    Yes         Yes         INPUT     
-interrupt_taken              Yes    Yes         Yes         INPUT     
-interrupt_code[3:0]          Yes    Yes         Yes         INPUT     
-pc_location[31:0]            Yes    Yes         Yes         INPUT     
-mtval_data[31:0]             Yes    Yes         Yes         INPUT     
-
-
--------------------------------------------------------------------------------
-Assert Coverage for Module : TrapHandler_assertion
-                 Total Attempted Percent Succeeded/Matched Percent 
-Assertions       16    16        100.00  16                100.00  
-Cover properties 0     0                 0                         
-Cover sequences  0     0                 0                         
-Total            16    16        100.00  16                100.00  
-
-
-
--------------------------------------------------------------------------------
-
-Assertion Details
-
-Name                   Attempts Real Successes Failures Incomplete 
-A_EBREAK_CODE          1682     69             0        0          
-A_ECALL_CODE           1682     60             0        0          
-A_EXC_INT_MUTEX        1682     1681           1        0          
-A_EXT_IRQ_CODE         1682     52             0        0          
-A_IAM_MTVAL            1682     256            0        0          
-A_ILLEGAL_MTVAL        1682     182            0        0          
-A_LOAD_FAULT_MTVAL     1682     50             0        0          
-A_MASKED_WHEN_MIE_OFF  1682     465            0        0          
-A_MISALIGN_LOAD_MTVAL  1682     182            0        0          
-A_MISALIGN_STORE_MTVAL 1682     70             0        0          
-A_NO_SOURCE_NO_TRAP    1682     466            0        0          
-A_PC_LOCATION          1682     1215           0        0          
-A_STORE_FAULT_MTVAL    1682     52             0        0          
-A_SW_IRQ_CODE          1682     30             0        0          
-A_TMR_IRQ_CODE         1682     26             0        0          
-A_TRAP_FLUSH_EQ_TAKEN  1682     1682           0        0          
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : TrapHandler_tb_top.dut.u_assert
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
-100.00 --     --     100.00 --     100.00 
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
-100.00 --     --     100.00 --     100.00 
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                  
-100.00 --     --     100.00 --     100.00 TrapHandler_assertion 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME 
-100.00 100.00 100.00 100.00 100.00 --     dut  
-
-
-Subtrees :
-
-
-no children
-----------------
 
 
 -------------------------------------------------------------------------------
@@ -931,7 +932,7 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
-100.00 100.00 100.00 100.00 100.00 100.00 
+ 99.98 100.00 100.00  99.92 100.00 100.00 
 
 
 Module : 
@@ -949,7 +950,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME 
-100.00 100.00 100.00 100.00 100.00 100.00 dut  
+ 99.98 100.00 100.00  99.92 100.00 100.00 dut  
 
 
 

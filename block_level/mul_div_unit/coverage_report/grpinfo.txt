@@ -1,0 +1,278 @@
+Group : $unit::MulDivUnit_coverage::cg_reset
+
+===============================================================================
+Group : $unit::MulDivUnit_coverage::cg_reset
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/mul_div_unit/MulDivUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::MulDivUnit_coverage::cg_reset
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 2        0         2       100.00  
+
+
+Variables for Group  $unit::MulDivUnit_coverage::cg_reset
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_reset 2        0         2       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reset
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_reset
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+normal_op    3645  1        
+rst_asserted 13    1        
+
+
+Group : $unit::MulDivUnit_coverage::cg_muldiv
+
+===============================================================================
+Group : $unit::MulDivUnit_coverage::cg_muldiv
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/mul_div_unit/MulDivUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::MulDivUnit_coverage::cg_muldiv
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 24       0         24      100.00  
+Crosses   32       0         32      100.00  
+
+
+Variables for Group  $unit::MulDivUnit_coverage::cg_muldiv
+
+
+VARIABLE         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_op            8        0         8       100.00  100  1      1        0                    
+cp_sign          4        0         4       100.00  100  1      1        0                    
+cp_rd1_extreme   5        0         5       100.00  100  1      1        0                    
+cp_rd2_extreme   5        0         5       100.00  100  1      1        0                    
+cp_busy_duration 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::MulDivUnit_coverage::cg_muldiv
+
+
+CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_op_sign 32       0         32      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_op
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 8        0         8       100.00  
+
+
+User Defined Bins for cp_op
+
+
+Excluded/Illegal bins
+
+NAME    COUNT STATUS  
+invalid 0     Illegal 
+
+
+Covered bins
+
+NAME  COUNT AT LEAST 
+remu  462   1        
+rem   454   1        
+divu  449   1        
+div   478   1        
+mulu  474   1        
+mulsu 452   1        
+mulh  450   1        
+mul   426   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_sign
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_sign
+
+
+Bins
+
+NAME COUNT AT LEAST 
+nn   761   1        
+np   954   1        
+pn   872   1        
+pp   1058  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rd1_extreme
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_rd1_extreme
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS   
+other 2817  Excluded 
+
+
+Covered bins
+
+NAME     COUNT AT LEAST 
+all_ones 175   1        
+min_neg  176   1        
+max_pos  175   1        
+one      154   1        
+zero     148   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rd2_extreme
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_rd2_extreme
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS   
+other 2734  Excluded 
+
+
+Covered bins
+
+NAME     COUNT AT LEAST 
+all_ones 174   1        
+min_neg  160   1        
+max_pos  156   1        
+one      154   1        
+zero     267   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_busy_duration
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_busy_duration
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS   
+other 9     Excluded 
+
+
+Covered bins
+
+NAME       COUNT AT LEAST 
+full_32    2120  1        
+zero_cycle 1516  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_op_sign
+
+
+Samples crossed: cp_op cp_sign
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 32       0         32      100.00          
+
+
+Automatically Generated Cross Bins for cx_op_sign
+
+
+Bins
+
+cp_op cp_sign COUNT AT LEAST 
+remu  nn      87    1        
+remu  pn      96    1        
+remu  pp      155   1        
+remu  np      124   1        
+rem   pn      91    1        
+rem   nn      87    1        
+rem   pp      143   1        
+rem   np      133   1        
+divu  nn      95    1        
+divu  pn      103   1        
+divu  pp      137   1        
+divu  np      114   1        
+div   pn      114   1        
+div   nn      95    1        
+div   np      132   1        
+div   pp      137   1        
+mulu  pn      138   1        
+mulu  np      123   1        
+mulu  pp      118   1        
+mulu  nn      95    1        
+mulsu np      117   1        
+mulsu pp      130   1        
+mulsu pn      105   1        
+mulsu nn      100   1        
+mulh  pn      120   1        
+mulh  nn      102   1        
+mulh  np      110   1        
+mulh  pp      118   1        
+mul   pn      105   1        
+mul   np      101   1        
+mul   nn      100   1        
+mul   pp      120   1        
+
+

@@ -1,0 +1,64 @@
+<session version="1.1" release="U-2023.03" timestp="2026-07-07 10:41:43 GMT">
+  <info>
+    <attr name="datetime" value="Tue Jul  7 16:11:45 2026
+"/>
+    <attr name="command" value="urg -dir simv_pb.vdb -report coverage_report -format both"/>
+    <attr name="top_instance" value="PrefetchBuffer_tb_top,uvm_custom_install_recording,uvm_custom_install_verdi_recording"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Assert" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Line" value="25/25" />
+    <metric name="Cond" value="10/10" />
+    <metric name="Toggle" value="576/576" />
+    <metric name="Branch" value="10/10" />
+    <metric name="Assert" value="14/14" />
+    <metric name="Group" value="100%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg3_flush">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg2_op_vs_level">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg1_fifo_level">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg6_data_pattern">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg4_ptr_wrap">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="PrefetchBuffer_pkg::PrefetchBuffer_coverage::cg5_flags">
+      <metric name="Group" value="100%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+    <scorelist type="total" name="Design Hierarchy Assert">
+      <score name="Assert" value="14/14" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+    <scorelist type="total" name="Module List Assert">
+      <score name="Assert" value="14/16" />
+      <score name="Score" value="87.50" />
+    </scorelist>
+    <scorelist type="total" name="Assertion">
+      <score name="Assert" value="14/16" />
+      <score name="Score" value="87.50" />
+    </scorelist>
+  </scope>
+  </old_coverage>
+</session>
