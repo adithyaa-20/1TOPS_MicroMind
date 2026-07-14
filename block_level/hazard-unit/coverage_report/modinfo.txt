@@ -3576,7 +3576,7 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : hazard_assertions
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.54 --      98.63 100.00 --     --     100.00 
+ 99.56 --      98.68 100.00 --     --     100.00 
 
 Source File(s) : 
 
@@ -3585,7 +3585,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                              
- 99.54 --      98.63 100.00 --     --     100.00 hazard_tb_top.dut.u_hazard_assert 
+ 99.56 --      98.68 100.00 --     --     100.00 hazard_tb_top.dut.u_hazard_assert 
 
 
 
@@ -3593,19 +3593,28 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Cond Coverage for Module : hazard_assertions
 
                Total   Covered  Percent
-Conditions         73       72    98.63
-Logical            73       72    98.63
+Conditions         76       75    98.68
+Logical            76       75    98.68
 Non-Logical         0        0
 Event               0        0
 
  LINE       56
- EXPRESSION (trap_flush || branch_taken)
-             -----1----    ------2-----
+ EXPRESSION (trap_flush || branch_taken || (pc_src == 3'b011))
+             -----1----    ------2-----    ---------3--------
 
--1- -2- Status
- 0   0  Covered
- 0   1  Covered
- 1   0  Covered
+-1- -2- -3- Status
+ 0   0   0  Covered
+ 0   0   1  Covered
+ 0   1   0  Covered
+ 1   0   0  Covered
+
+ LINE       56
+ SUB-EXPRESSION (pc_src == 3'b011)
+                ---------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
 
  LINE       57
  EXPRESSION (((use_rs1 && (inst_19_15 == rd_ie)) || (use_rs2 && (inst_24_20 == rd_ie))) && (rd_ie != 5'b0) && reg_wr && mem_r)
@@ -3879,21 +3888,21 @@ Total            29    29        100.00  29                100.00
 Assertion Details
 
 Name                      Attempts Real Successes Failures Incomplete 
-A01_FLUSH_IF_ID_FLUSH     17629    12249          0        0          
-A02_FLUSH_ID_IE_FLUSH     17629    12249          0        0          
-A03_FLUSH_BUFFER          17629    12249          0        0          
-A04_FLUSH_NO_STALL_FREEZE 17629    12249          0        0          
-A05_MDBUSY_STALL          17629    1948           0        0          
-A06_MDBUSY_ID_IE_STALL    17629    1948           0        0          
-A07_LOADUSE_ALL_THREE     17629    520            0        0          
-A08_STALLD_ID_IE_STALL    17629    526            0        0          
-A09_BUFFER_NO_FREEZE      17629    228            0        0          
-A10_X0_NO_FORWARD         17629    531            0        0          
-A11_X0_NO_HAZARD          17629    101            0        0          
-A12_LOAD_NO_FORWARD       17629    4766           0        0          
-A13_DEFAULT_ALL_ZERO      17629    701            0        0          
-A14_FW1_PRECONDITIONS     17629    672            0        0          
-A15_FW2_PRECONDITIONS     17629    84             0        0          
+A01_FLUSH_IF_ID_FLUSH     17645    12703          0        0          
+A02_FLUSH_ID_IE_FLUSH     17645    12703          0        0          
+A03_FLUSH_BUFFER          17645    12703          0        0          
+A04_FLUSH_NO_STALL_FREEZE 17645    12703          0        0          
+A05_MDBUSY_STALL          17645    1738           0        0          
+A06_MDBUSY_ID_IE_STALL    17645    1738           0        0          
+A07_LOADUSE_ALL_THREE     17645    516            0        0          
+A08_STALLD_ID_IE_STALL    17645    470            0        0          
+A09_BUFFER_NO_FREEZE      17645    206            0        0          
+A10_X0_NO_FORWARD         17645    531            0        0          
+A11_X0_NO_HAZARD          17645    89             0        0          
+A12_LOAD_NO_FORWARD       17645    4766           0        0          
+A13_DEFAULT_ALL_ZERO      17645    661            0        0          
+A14_FW1_PRECONDITIONS     17645    672            0        0          
+A15_FW2_PRECONDITIONS     17645    84             0        0          
 
 
 -------------------------------------------------------------------------------
@@ -3901,20 +3910,20 @@ A15_FW2_PRECONDITIONS     17629    84             0        0
 Cover Directives for Properties: Details
 
 Name              Attempts Matches Incomplete 
-C01_FLUSH_SEEN    17629    12249   0          
-C02_TRAP_SEEN     17629    6987    0          
-C03_PCSRC_SEEN    17629    12245   0          
-C04_MDBUSY_SEEN   17629    1948    0          
-C05_LOADUSE_SEEN  17629    520     0          
-C06_STALLI_SEEN   17629    1088    0          
-C07_STALLD_SEEN   17629    526     0          
-C08_BUFFER_SEEN   17629    228     0          
-C09_FW1_SEEN      17629    672     0          
-C10_FW2_SEEN      17629    84      0          
-C11_X0_SEEN       17629    531     0          
-C12_LOAD_NO_FWD   17629    4766    0          
-C13_IDLE_SEEN     17629    701     0          
-C14_A06_VIOLATION 17629    1948    0          
+C01_FLUSH_SEEN    17645    12703   0          
+C02_TRAP_SEEN     17645    7003    0          
+C03_PCSRC_SEEN    17645    12259   0          
+C04_MDBUSY_SEEN   17645    1738    0          
+C05_LOADUSE_SEEN  17645    516     0          
+C06_STALLI_SEEN   17645    982     0          
+C07_STALLD_SEEN   17645    470     0          
+C08_BUFFER_SEEN   17645    206     0          
+C09_FW1_SEEN      17645    672     0          
+C10_FW2_SEEN      17645    84      0          
+C11_X0_SEEN       17645    531     0          
+C12_LOAD_NO_FWD   17645    4766    0          
+C13_IDLE_SEEN     17645    661     0          
+C14_A06_VIOLATION 17645    1738    0          
 
 
 -------------------------------------------------------------------------------
@@ -3925,19 +3934,19 @@ Module Instance : hazard_tb_top.dut.u_hazard_assert
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.54 --      98.63 100.00 --     --     100.00 
+ 99.56 --      98.68 100.00 --     --     100.00 
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.54 --      98.63 100.00 --     --     100.00 
+ 99.56 --      98.68 100.00 --     --     100.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME              
- 99.54 --      98.63 100.00 --     --     100.00 hazard_assertions 
+ 99.56 --      98.68 100.00 --     --     100.00 hazard_assertions 
 
 
 Parent : 
@@ -3991,7 +4000,7 @@ ALWAYS             36       35       35   100.00
 44         1/1              flush_i       = 1'b0; 
 45                      
 46                          // Control hazard / trap
-47         1/1              if (trap_flush || branch_taken ) begin
+47         1/1              if (trap_flush || branch_taken || (pc_src == `PC_MRET) ) begin
 48         1/1                  if_id_flush  = 1'b1;
 49         1/1                  id_ie_flush  = 1'b1;
 50         1/1                  flush_buffer = 1'b1;
@@ -4057,19 +4066,28 @@ ALWAYS             36       35       35   100.00
 Cond Coverage for Module : HazardUnit
 
                Total   Covered  Percent
-Conditions         49       49   100.00
-Logical            49       49   100.00
+Conditions         52       52   100.00
+Logical            52       52   100.00
 Non-Logical         0        0
 Event               0        0
 
  LINE       47
- EXPRESSION (trap_flush || branch_taken)
-             -----1----    ------2-----
+ EXPRESSION (trap_flush || branch_taken || (pc_src == 3'b011))
+             -----1----    ------2-----    ---------3--------
 
--1- -2- Status
- 0   0  Covered
- 0   1  Covered
- 1   0  Covered
+-1- -2- -3- Status
+ 0   0   0  Covered
+ 0   0   1  Covered
+ 0   1   0  Covered
+ 1   0   0  Covered
+
+ LINE       47
+ SUB-EXPRESSION (pc_src == 3'b011)
+                ---------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
 
  LINE       62
  EXPRESSION (((use_rs1 && (inst_19_15 == rd_ie)) || (use_rs2 && (inst_24_20 == rd_ie))) && (rd_ie != {REG_ADDR_WIDTH {1'b0}}) && reg_wr && mem_r)
@@ -4256,7 +4274,7 @@ IF       47       7     7       100.00
 IF       90       5     5       100.00  
 
 
-47             if (trap_flush || branch_taken ) begin
+47             if (trap_flush || branch_taken || (pc_src == `PC_MRET) ) begin
                -1-  
 48                 if_id_flush  = 1'b1;
                    ==>
@@ -4374,7 +4392,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.84 100.00  99.18 100.00 --     100.00 100.00 
+ 99.84 100.00  99.22 100.00 --     100.00 100.00 
 
 
 Module : 
@@ -4392,7 +4410,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME            
- 99.54 --      98.63 100.00 --     --     100.00 u_hazard_assert 
+ 99.56 --      98.68 100.00 --     --     100.00 u_hazard_assert 
 
 
 
@@ -4554,7 +4572,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.84 100.00  99.18 100.00 --     100.00 100.00 
+ 99.84 100.00  99.22 100.00 --     100.00 100.00 
 
 
 Module : 
@@ -4572,7 +4590,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 99.84 100.00  99.18 100.00 --     100.00 100.00 dut        
+ 99.84 100.00  99.22 100.00 --     100.00 100.00 dut        
 100.00 --     --     100.00 --     --     --     hazard_vif 
 
 

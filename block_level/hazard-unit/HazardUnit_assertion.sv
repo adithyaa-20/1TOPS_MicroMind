@@ -53,7 +53,7 @@ module hazard_assertions (
 );
 
     // ── Helper wires ──────────────────────────────────────────
-    wire flush_cond  = (trap_flush || branch_taken);
+    wire flush_cond  = (trap_flush || branch_taken || (pc_src == `PC_MRET));
     wire load_use    = (((use_rs1 && (inst_19_15 == rd_ie)) ||
                          (use_rs2 && (inst_24_20 == rd_ie))) &&
                         (rd_ie != 5'b00000) &&

@@ -1853,6 +1853,36 @@ class hazard_bcov06_shortcircuit_seq extends hazard_base_seq;
             "Short-circuit sub-expression closure done", UVM_LOW)
     endtask
 endclass
+
+// TC-D16 / BCov-07 — trap_flush asserted while pc_src sweeps all values
+// Closes cg_pc_src_trap cross bins (pc_branch/pc_jump/pc_trap/pc_other × flush)
+class hazard_bcov07_trap_pcsrc_cross_seq extends hazard_base_seq;
+    `uvm_object_utils(hazard_bcov07_trap_pcsrc_cross_seq)
+    function new(string name = "hazard_bcov07_trap_pcsrc_cross_seq");
+        super.new(name);
+    endfunction
+
+    task body();
+        hazard_seq_item tx;
+        for (int pcs = 0; pcs <= 7; pcs++) begin
+            tx = hazard_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.c_pc_src_valid.constraint_mode(0);   // allow all 8 pc_src values
+            if (!tx.randomize() with {
+                trap_flush == 1;
+                pc_src == pcs[2:0];
+                branch_taken == 0;
+                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
+                mem_r == 0; reg_wr == 0;
+            }) `uvm_fatal("BCOV07","trap+pcsrc cross fail")
+            tx.trans_id = tx_id_counter++;
+            tx.trans_type = $sformatf("BCOV07_TRAP_PCSRC_%0d", pcs);
+            finish_item(tx);
+        end
+        `uvm_info("BCOV07","trap_flush x pc_src cross closure done", UVM_LOW)
+    endtask
+endclass
+
 class hazard_regression_seq extends hazard_base_seq;
 
     `uvm_object_utils(hazard_regression_seq)
@@ -1952,6 +1982,7 @@ class hazard_regression_seq extends hazard_base_seq;
         `RUN_SEQ(hazard_bcov04_forwarding_subexpr_seq, "bcov04")
 	`RUN_SEQ(hazard_bcov05_pcsrc_branch_seq,       "bcov05")
 	`RUN_SEQ(hazard_bcov06_shortcircuit_seq,       "bcov06")
+	`RUN_SEQ(hazard_bcov07_trap_pcsrc_cross_seq,   "bcov07")
 	`uvm_info("HAZARD_REGR","Branch Coverage Closure DONE", UVM_LOW)
 
         `uvm_info("HAZARD_REGR","═══ STRESS ═══", UVM_LOW)

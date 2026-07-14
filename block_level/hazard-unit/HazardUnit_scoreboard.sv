@@ -137,7 +137,7 @@ class hazard_scoreboard extends uvm_scoreboard;
         // ── Priority chain ────────────────────────────────────
 
         // Level 1: Control hazard / trap flush
-        if (tx.trap_flush || tx.branch_taken) begin
+        if (tx.trap_flush || tx.branch_taken || (tx.pc_src == `PC_MRET)) begin
             tx.exp_if_id_flush  = 1'b1;
             tx.exp_id_ie_flush  = 1'b1;
             tx.exp_flush_buffer = 1'b1;

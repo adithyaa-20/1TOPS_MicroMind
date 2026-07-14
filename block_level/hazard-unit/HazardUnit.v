@@ -44,7 +44,7 @@ always @(*) begin
     flush_i       = 1'b0; 
 
     // Control hazard / trap
-    if (trap_flush || branch_taken ) begin
+    if (trap_flush || branch_taken || (pc_src == `PC_MRET) ) begin
         if_id_flush  = 1'b1;
         id_ie_flush  = 1'b1;
         flush_buffer = 1'b1;
