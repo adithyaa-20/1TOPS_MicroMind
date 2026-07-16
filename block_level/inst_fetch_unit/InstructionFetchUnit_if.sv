@@ -14,7 +14,8 @@
 `define INSTRUCTIONFETCHUNIT_IF_SV
 interface InstructionFetchUnit_if #(
     parameter integer ADDR_WIDTH = 32,
-    parameter integer DATA_WIDTH = 32
+    parameter integer DATA_WIDTH = 32,
+    parameter integer STATE_WIDTH = 2
 )(
     input wire clk
 );
@@ -44,6 +45,13 @@ interface InstructionFetchUnit_if #(
     // (TC_DIR_10 / TC_ILL_02) - tb_top owns a watcher process that forces
     // dut.state = 2'b11 for one cycle whenever illegal_state_req pulses.
     logic illegal_state_req;
+    // ---------------- DUT internal FSM state (coverage visibility) ----------------
+    // Driven by tb_top from dut.state, mirroring how the illegal-state-force
+    // watcher already reaches into the DUT hierarchically. Needed because
+    // coverage previously inferred FSM state from instruction_access_fault,
+    // which is unrelated to the ILLEGAL (2'b11) encoding and never fires
+    // during it -- see InstructionFetchUnit_coverage.sv history.
+    logic [STATE_WIDTH-1:0] dut_state;
     // ---------------------------------------------------------
     // Driver clocking block
     // ---------------------------------------------------------
@@ -66,6 +74,7 @@ interface InstructionFetchUnit_if #(
         input axi_rdata, axi_rresp, axi_rvalid, axi_rready;
         input instr_fetch_out, pc_current_o, fetch_valid, stall_i, instruction_access_fault;
         input illegal_state_req;
+        input dut_state;
     endclocking
     modport DRIVER  (clocking drv_cb, input clk, output rst_n, import pulse_async_reset);
     modport MONITOR (clocking mon_cb, input clk, rst_n);

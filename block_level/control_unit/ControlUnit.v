@@ -494,6 +494,30 @@ always @(*) begin
 	     alu_ctrl = `ALU_DEFAULT;
     	end
     end	
+    // SYSTEM (ECALL/EBREAK/MRET/CSR read-write variants)
+    else if (op_code == `OPCODE_SYSTEM) begin
+        if (fn_3 == `FUNCT3_0) begin
+            // ECALL/EBREAK/MRET - no register write, no CSR access
+            op_code_id = op_code;
+            fn_3_id    = fn_3;
+        end
+        else if (fn_3 == `FUNCT3_1 || fn_3 == `FUNCT3_2 || fn_3 == `FUNCT3_3) begin
+            // CSR reg-source variants (CSRRW/CSRRS/CSRRC)
+            reg_wr     = 1'b1;
+            use_rs1    = 1'b1;
+            result_src = `RESULT_CSR;
+            op_code_id = op_code;
+            fn_3_id    = fn_3;
+        end
+        else if (fn_3 == `FUNCT3_5 || fn_3 == `FUNCT3_6 || fn_3 == `FUNCT3_7) begin
+            // CSR imm-source variants (CSRRWI/CSRRSI/CSRRCI)
+            reg_wr     = 1'b1;
+            result_src = `RESULT_CSR;
+            op_code_id = op_code;
+            fn_3_id    = fn_3;
+        end
+        // fn_3 == FUNCT3_4: reserved/illegal - op_code_id stays OPCODE_DEFAULT
+    end
 end
 
 endmodule

@@ -1,8 +1,8 @@
-<session version="1.1" release="U-2023.03" timestp="2026-07-13 11:40:54 GMT">
+<session version="1.1" release="U-2023.03" timestp="2026-07-16 04:47:17 GMT">
   <info>
-    <attr name="datetime" value="Mon Jul 13 17:10:57 2026
+    <attr name="datetime" value="Thu Jul 16 10:17:20 2026
 "/>
-    <attr name="command" value="urg -dir simv_ifu.vdb -report coverage_report -format text"/>
+    <attr name="command" value="urg -dir simv_ifu.vdb -elfile final_exclusions.el -elfile final_exclusions.el -report coverage_report -format text"/>
     <attr name="top_instance" value="InstructionFetchUnit_tb_top,uvm_custom_install_recording,uvm_custom_install_verdi_recording"/>
   </info>
   <hvp>
@@ -18,48 +18,45 @@
   </hvp>
   <old_coverage>
   <scope type="top" name="top">
-    <metric name="Line" value="91/516" />
-    <metric name="Cond" value="21/124" />
-    <metric name="Toggle" value="1112/1124" />
-    <metric name="FSM" value="3/4" />
-    <metric name="Branch" value="28/229" />
-    <metric name="Assert" value="15/15" />
-    <metric name="Group" value="96.7592%" />
+    <metric name="Line" value="87/509" />
+    <metric name="Cond" value="13/112" />
+    <metric name="Toggle" value="1088/1130" />
+    <metric name="FSM" value="4/4" />
+    <metric name="Branch" value="26/225" />
+    <metric name="Assert" value="14/14" />
+    <metric name="Group" value="100%" />
   </scope>
   <scope type="instance" name="top">
   </scope>
   <scope type="group" name="top">
-    <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current">
-      <metric name="Group" value="93.75%" />
-    </scope>
-    <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing">
-      <metric name="Group" value="93.75%" />
-    </scope>
     <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg01_fsm_state">
-      <metric name="Group" value="95.8333%" />
-    </scope>
-    <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current">
-      <metric name="Group" value="97.2222%" />
-    </scope>
-    <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency">
       <metric name="Group" value="100%" />
     </scope>
     <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg02_axi_rresp">
       <metric name="Group" value="100%" />
     </scope>
+    <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing">
+      <metric name="Group" value="100%" />
+    </scope>
   </scope>
   <scope type="assert" name="Statistics">
     <scorelist type="total" name="Design Hierarchy Assert">
-      <score name="Assert" value="15/15" />
+      <score name="Assert" value="14/14" />
       <score name="Score" value="100.00" />
     </scorelist>
     <scorelist type="total" name="Module List Assert">
-      <score name="Assert" value="15/17" />
-      <score name="Score" value="88.24" />
+      <score name="Assert" value="14/16" />
+      <score name="Score" value="87.50" />
     </scorelist>
     <scorelist type="total" name="Assertion">
-      <score name="Assert" value="15/17" />
-      <score name="Score" value="88.24" />
+      <score name="Assert" value="14/16" />
+      <score name="Score" value="87.50" />
     </scorelist>
   </scope>
   </old_coverage>

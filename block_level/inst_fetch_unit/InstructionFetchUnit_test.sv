@@ -79,6 +79,7 @@ endclass
 `IFU_DIRECTED_TEST(InstructionFetchUnit_back_to_back_fetch_test,         InstructionFetchUnit_dir_back_to_back_fetch_seq)
 `IFU_DIRECTED_TEST(InstructionFetchUnit_stall_across_states_test,        InstructionFetchUnit_dir_stall_across_states_seq)
 `IFU_DIRECTED_TEST(InstructionFetchUnit_async_reset_midtransaction_test, InstructionFetchUnit_dir_async_reset_midtransaction_seq)
+`IFU_DIRECTED_TEST(InstructionFetchUnit_async_reset_in_addr_test,        InstructionFetchUnit_dir_async_reset_in_addr_seq)
 `IFU_DIRECTED_TEST(InstructionFetchUnit_illegal_state_recovery_test,     InstructionFetchUnit_dir_illegal_state_recovery_seq)
 `IFU_DIRECTED_TEST(InstructionFetchUnit_pc_change_midtransaction_test,   InstructionFetchUnit_dir_pc_change_midtransaction_seq)
 

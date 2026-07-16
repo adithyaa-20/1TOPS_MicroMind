@@ -413,3 +413,18 @@ class boot_rom_config_c_test extends boot_rom_base_test;
         phase.drop_objection(this);
     endtask
 endclass : boot_rom_config_c_test
+
+class boot_rom_race_test extends boot_rom_base_test;
+    `uvm_component_utils(boot_rom_race_test)
+
+    function new(string name = "boot_rom_race_test", uvm_component parent = null);
+        super.new(name, parent);
+    endfunction
+
+    task run_phase(uvm_phase phase);
+        phase.raise_objection(this);
+        env.agent.driver.directed_race_test();
+        #200;
+        phase.drop_objection(this);
+    endtask
+endclass : boot_rom_race_test

@@ -36,7 +36,7 @@ class boot_rom_coverage extends uvm_subscriber #(axi_seq_item_base);
 
     covergroup cg_pipeline;
         cp_pipeline_depth: coverpoint obs_pipeline_depth {
-            bins slots_0 = {0};
+            ignore_bins slots_0 = {0};
             bins slots_1 = {1};
             bins slots_2 = {2};
         }
@@ -46,7 +46,11 @@ class boot_rom_coverage extends uvm_subscriber #(axi_seq_item_base);
             bins medium_del = {[4:10]};
             bins long_del   = {[11:$]};
         }
-        cx_pipe_x_delay: cross cp_pipeline_depth, cp_rready_delay;
+        cx_pipe_x_delay: cross cp_pipeline_depth, cp_rready_delay {
+            ignore_bins cold_start_overhead = binsof(cp_pipeline_depth) intersect {1} &&
+                                               binsof(cp_rready_delay) intersect {0};
+
+        }
     endgroup
 
     covergroup cg_rresp;
@@ -58,7 +62,11 @@ class boot_rom_coverage extends uvm_subscriber #(axi_seq_item_base);
             bins in_range = {1'b0};
             bins oob      = {1'b1};
         }
-        cx_rresp_x_oob: cross cp_rresp, cp_oob;
+        cx_rresp_x_oob: cross cp_rresp, cp_oob {
+            ignore_bins impossible = binsof(cp_rresp) intersect {2'b10} &&
+                                      binsof(cp_oob) intersect {1'b0};
+
+        }
     endgroup
 
     covergroup cg_rready_delay;

@@ -12,6 +12,7 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
   `uvm_component_utils(InstructionFetchUnit_driver)
 
   virtual InstructionFetchUnit_if.DRIVER vif;
+  static virtual InstructionFetchUnit_if.DRIVER s_vif;
 
   function new(string name = "InstructionFetchUnit_driver", uvm_component parent = null);
     super.new(name, parent);
@@ -21,6 +22,7 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
     super.build_phase(phase);
     if (!uvm_config_db#(virtual InstructionFetchUnit_if.DRIVER)::get(this, "", "vif", vif))
       `uvm_fatal("NOVIF", "virtual interface not set for driver")
+    s_vif = vif;
   endfunction
 
   task run_phase(uvm_phase phase);
@@ -76,10 +78,12 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
   task automatic do_full_fetch(InstructionFetchUnit_seq_item req);
     int unsigned cyc;
     bit flush_fired;
+    bit rvalid_shadow;
 
     cyc = 0;
     flush_fired = 0;
-
+    rvalid_shadow = 0;
+    
     vif.drv_cb.pc_current <= req.pc_current;
 
     // -------- Address phase: hold arready low for ar_delay cycles --------
@@ -90,18 +94,59 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
         @(vif.drv_cb);
         cyc++;
       end
-      vif.drv_cb.axi_arready <= 1'b1;
-      if (req.early_rvalid) begin
-        // Drive rvalid one cycle early so it overlaps the ADDR->WAIT_R
-        // transition, hitting rvalid=1,rready=0 for cond coverage (lines 95,134).
-        vif.drv_cb.axi_rdata  <= $urandom();
-        vif.drv_cb.axi_rresp  <= req.rresp;
-        vif.drv_cb.axi_rvalid <= 1'b1;
+    vif.drv_cb.axi_arready <= 1'b1;
+      begin
+        bit [31:0] early_rdata;
+        bit        rvalid_shadow;
+        rvalid_shadow = 1'b0;
+        early_rdata = $urandom();
+        if (req.early_rvalid) begin
+          // Drive rvalid one cycle early so it overlaps the ADDR->WAIT_R
+          // transition, hitting rvalid=1,rready=0 for cond coverage (lines 95,134).
+          vif.drv_cb.axi_rdata  <= early_rdata;
+          vif.drv_cb.axi_rresp  <= req.rresp;
+          vif.drv_cb.axi_rvalid <= 1'b1;
+          rvalid_shadow = 1'b1;
+        end
+        begin
+          int unsigned poll_cyc;
+          poll_cyc = 0;
+          do begin
+            maybe_fire_flush(req, cyc, flush_fired);
+            @(vif.drv_cb);
+            cyc++;
+            poll_cyc++;
+            // Keep re-asserting rvalid every cycle the poll takes, not just
+            // once. The original single pulse assumed the AR handshake
+            // always lands on the first poll edge; it doesn't, and rvalid's
+            // one-edge window was expiring before WAIT_R was even entered,
+            // permanently stalling the FSM.
+            if (req.early_rvalid) begin
+              vif.drv_cb.axi_rdata  <= early_rdata;
+              vif.drv_cb.axi_rresp  <= req.rresp;
+              vif.drv_cb.axi_rvalid <= 1'b1;
+              rvalid_shadow = 1'b1;
+            end
+            if (poll_cyc > req.watchdog_cycles)
+              `uvm_fatal("AR_POLL_TIMEOUT",
+                $sformatf("axi_arvalid never seen high after %0d cycles polling for pc=0x%08h stall_i=%0b rvalid_shadow=%0b rready=%0b fetch_valid=%0b fault=%0b",
+                          poll_cyc, req.pc_current, vif.drv_cb.stall_i, rvalid_shadow,
+                          vif.drv_cb.axi_rready, vif.drv_cb.fetch_valid, vif.drv_cb.instruction_access_fault))
+          end while (!vif.drv_cb.axi_arvalid);
+        end
       end
-      maybe_fire_flush(req, cyc, flush_fired);
-      @(vif.drv_cb);
-      cyc++;
       vif.drv_cb.axi_arready <= 1'b0;
+      if (req.early_rvalid) begin
+        // The AR handshake edge above is the same edge state transitions
+        // ADDR->WAIT_R; rready (==state==WAIT_R) is not yet high on that
+        // edge (non-blocking update). rvalid must still be high on the
+        // *next* edge, once rready has actually gone high, or rvalid&&rready
+        // never coincide and the R handshake never completes - permanently
+        // stalling the DUT in WAIT_R.
+        maybe_fire_flush(req, cyc, flush_fired);
+        @(vif.drv_cb);
+        cyc++;
+      end
     end
     else begin
       // TC_ILL_03: unresponsive bus - never ack, bounded by a watchdog so
@@ -115,12 +160,17 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
     end
 
     // -------- Data phase: hold rvalid low for r_delay cycles --------
-    if (!req.early_rvalid) begin
+     if (!req.early_rvalid) begin
       vif.drv_cb.axi_rvalid <= 1'b0;
-      while (cyc < (req.ar_delay + 1 + req.r_delay)) begin
-        maybe_fire_flush(req, cyc, flush_fired);
-        @(vif.drv_cb);
-        cyc++;
+      begin
+        int unsigned r_cyc;
+        r_cyc = 0;
+        while (r_cyc < req.r_delay) begin
+          maybe_fire_flush(req, cyc, flush_fired);
+          @(vif.drv_cb);
+          cyc++;
+          r_cyc++;
+        end
       end
       vif.drv_cb.axi_rdata  <= $urandom();
       vif.drv_cb.axi_rresp  <= req.rresp;
@@ -129,6 +179,7 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
       @(vif.drv_cb);
     end
     vif.drv_cb.axi_rvalid <= 1'b0;
+    `uvm_info("DBG_FETCH_END", $sformatf("pc=0x%08h early_rvalid=%0b ar_delay=%0d r_delay=%0d done at time=%0t", req.pc_current, req.early_rvalid, req.ar_delay, req.r_delay, $time), UVM_LOW)
   endtask
 
   task automatic maybe_fire_flush(InstructionFetchUnit_seq_item req, int unsigned cyc, ref bit fired);
@@ -159,7 +210,15 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
     vif.pulse_async_reset(1);
     @(vif.drv_cb);
   endtask
-
+  
+  // Callable directly from a sequence body, bypassing the sequencer entirely.
+  // Needed because start_item()/finish_item() on the normal item queue would
+  // block until any outstanding fetch item completes (driver is single-
+  // threaded/serial), which defeats the purpose of injecting an *async*,
+  // mid-transaction reset -- see TC_DIR_16.
+  static task inject_async_reset_now();
+    s_vif.pulse_async_reset(1);
+  endtask
 endclass
 
 `endif

@@ -19,7 +19,7 @@ module InstructionDecoder #(
     output reg  [REG_ADDR_W-1:0] rs_2,
     output reg  [REG_ADDR_W-1:0] rd,
 
-    output reg  [IMM_WIDTH-1:0] imm,
+    output reg  [IMM_WIDTH-1:7] imm,
     output reg  [REG_ADDR_W-1:0] zimm,
 
     output reg csr_imm_sel,
@@ -43,7 +43,7 @@ always @(*) begin
     rs_2         = {REG_ADDR_W{1'b0}};
     rd           = {REG_ADDR_W{1'b0}};
 
-    imm          = {IMM_WIDTH{1'b0}};
+    imm          = {(IMM_WIDTH-7){1'b0}};
     zimm         = {REG_ADDR_W{1'b0}};
 
     csr_imm_sel  = 1'b0;
@@ -80,7 +80,7 @@ always @(*) begin
         rs_1    = inst_out[19:15];
         rd      = inst_out[11:7];
 
-        imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+        imm     = inst_out[31:7];
 
     end
 
@@ -95,7 +95,7 @@ always @(*) begin
         rs_1    = inst_out[19:15];
         rd      = inst_out[11:7];
 
-        imm     = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+        imm     = inst_out[31:7];
 
     end
 
@@ -113,7 +113,7 @@ always @(*) begin
             rs_1 = inst_out[19:15];
             rd   = inst_out[11:7];
 
-            imm  = {{(IMM_WIDTH-12){inst_out[31]}},inst_out[31:20]};
+            imm  = inst_out[31:7];
 
         end
         else
@@ -132,9 +132,7 @@ always @(*) begin
         rs_1    = inst_out[19:15];
         rs_2    = inst_out[24:20];
 
-        imm     = {{(IMM_WIDTH-12){inst_out[31]}},
-                    inst_out[31:25],
-                    inst_out[11:7]};
+        imm     = inst_out[31:7];
 
     end
 
@@ -149,12 +147,7 @@ always @(*) begin
         rs_1    = inst_out[19:15];
         rs_2    = inst_out[24:20];
 
-        imm = {{(IMM_WIDTH-13){inst_out[31]}},
-                inst_out[31],
-                inst_out[7],
-                inst_out[30:25],
-                inst_out[11:8],
-                1'b0};
+        imm = inst_out[31:7];
 
     end
 
@@ -165,7 +158,7 @@ always @(*) begin
 
         op_code = inst_out[6:0];
         rd      = inst_out[11:7];
-        imm     = {inst_out[31:12],12'b0};
+        imm     = inst_out[31:7];
 
     end
 
@@ -176,7 +169,7 @@ always @(*) begin
 
         op_code = inst_out[6:0];
         rd      = inst_out[11:7];
-        imm     = {inst_out[31:12],12'b0};
+        imm     = inst_out[31:7];
 
     end
 
@@ -188,12 +181,7 @@ always @(*) begin
         op_code = inst_out[6:0];
         rd      = inst_out[11:7];
 
-        imm = {{(IMM_WIDTH-21){inst_out[31]}},
-                inst_out[31],
-                inst_out[19:12],
-                inst_out[20],
-                inst_out[30:21],
-                1'b0};
+        imm = inst_out[31:7];
 
     end
 
@@ -202,14 +190,10 @@ always @(*) begin
     //----------------------------------------------------------
     else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
 
-        fn_3 = inst_out[14:12];
+	fn_3 = inst_out[14:12];
         rd   = inst_out[11:7];
 
         if(fn_3 == `FUNCT3_0) begin
-
-            op_code = inst_out[6:0];
-            rs_1    = inst_out[19:15];
-            imm     = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
 
             if(inst_out[31:20]==12'h000)
                 ecall = 1'b1;
@@ -224,9 +208,8 @@ always @(*) begin
                 fn_3==`FUNCT3_2 ||
                 fn_3==`FUNCT3_3) begin
 
-            op_code     = inst_out[6:0];
+            
             rs_1        = inst_out[19:15];
-            imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
             csr_enable  = 1'b1;
             csr_imm_sel = 1'b0;
 
@@ -236,9 +219,7 @@ always @(*) begin
                 fn_3==`FUNCT3_6 ||
                 fn_3==`FUNCT3_7) begin
 
-            op_code     = inst_out[6:0];
             zimm        = inst_out[19:15];
-            imm         = {{(IMM_WIDTH-CSR_ADDR_W){1'b0}},inst_out[31:20]};
             csr_enable  = 1'b1;
             csr_imm_sel = 1'b1;
 

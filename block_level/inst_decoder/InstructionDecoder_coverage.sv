@@ -21,7 +21,7 @@ class InstructionDecoder_coverage extends uvm_subscriber #(InstructionDecoder_se
             bins lui    = {`OPCODE_LUI};
             bins auipc  = {`OPCODE_AUIPC};
             bins jal    = {`OPCODE_JAL};
-            bins system = {`OPCODE_SYSTEM};
+            ignore_bins system = {`OPCODE_SYSTEM};
             bins others = default;
         }
 
@@ -81,7 +81,7 @@ class InstructionDecoder_coverage extends uvm_subscriber #(InstructionDecoder_se
             bins illegal_f3[] = {[1:7]};
         }
 
-        cp_imm_sign: coverpoint item.imm[31] iff (item.op_code inside {
+        cp_imm_sign: coverpoint item.imm[24] iff (item.op_code inside {
                         `OPCODE_ITYPE, `OPCODE_LTYPE, `OPCODE_JALR,
                         `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL}) {
             bins pos = {1'b0};

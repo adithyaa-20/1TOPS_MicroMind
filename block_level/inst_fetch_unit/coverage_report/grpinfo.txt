@@ -1,520 +1,10 @@
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-===============================================================================
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-===============================================================================
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
- 93.75  93.75    1      100    1        1            64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/InstructionFetchUnit_coverage.sv
-
-1 Instances:
-
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                               
- 93.75 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg04_pc_current 
-
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-Crosses   16       3         13      81.25   
-
-
-Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_pc    4        0         4       100.00  100  1      1        0                    
-cp_state 4        0         4       100.00  100  1      1        0                    
-
-
-Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_pc_state 16       3         13      81.25   100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_pc
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_pc
-
-
-Excluded/Illegal bins
-
-NAME      COUNT STATUS   
-mid_range 0     Excluded 
-
-
-Covered bins
-
-NAME           COUNT AT LEAST 
-word_unaligned 6     1        
-word_aligned   353   1        
-max            5     1        
-zero           10    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_state
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_state
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-illegal 3     1        
-wait_r  85    1        
-addr    254   1        
-idle    27    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_pc_state
-
-
-Samples crossed: cp_pc cp_state
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 16       3         13      81.25   3       
-
-
-Automatically Generated Cross Bins for cx_pc_state
-
-
-Uncovered bins
-
-cp_pc            cp_state  COUNT AT LEAST NUMBER 
-[word_unaligned] [illegal] 0     1        1      
-[max , zero]     [illegal] --    --       2      
-
-
-Covered bins
-
-cp_pc          cp_state COUNT AT LEAST 
-word_unaligned wait_r   2     1        
-word_unaligned addr     1     1        
-word_unaligned idle     3     1        
-word_aligned   illegal  3     1        
-word_aligned   wait_r   79    1        
-word_aligned   addr     251   1        
-word_aligned   idle     20    1        
-max            wait_r   2     1        
-max            addr     1     1        
-max            idle     2     1        
-zero           wait_r   4     1        
-zero           addr     2     1        
-zero           idle     4     1        
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Group Instance : InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
- 93.75 1      100    1        64           64            
-
-
-Group:
-
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                     
- 93.75  93.75    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current 
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-Crosses   16       3         13      81.25   
-
-
-Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_pc    4        0         4       100.00  100  1      1        0                    
-cp_state 4        0         4       100.00  100  1      1        0                    
-
-
-Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-
-
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_pc_state 16       3         13      81.25   100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_pc
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_pc
-
-
-Excluded/Illegal bins
-
-NAME      COUNT STATUS   
-mid_range 0     Excluded 
-
-
-Covered bins
-
-NAME           COUNT AT LEAST 
-word_unaligned 6     1        
-word_aligned   353   1        
-max            5     1        
-zero           10    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_state
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_state
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-illegal 3     1        
-wait_r  85    1        
-addr    254   1        
-idle    27    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_pc_state
-
-
-Samples crossed: cp_pc cp_state
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 16       3         13      81.25   3       
-
-
-Automatically Generated Cross Bins for cx_pc_state
-
-
-Uncovered bins
-
-cp_pc            cp_state  COUNT AT LEAST NUMBER 
-[word_unaligned] [illegal] 0     1        1      
-[max , zero]     [illegal] --    --       2      
-
-
-Covered bins
-
-cp_pc          cp_state COUNT AT LEAST 
-word_unaligned wait_r   2     1        
-word_unaligned addr     1     1        
-word_unaligned idle     3     1        
-word_aligned   illegal  3     1        
-word_aligned   wait_r   79    1        
-word_aligned   addr     251   1        
-word_aligned   idle     20    1        
-max            wait_r   2     1        
-max            addr     1     1        
-max            idle     2     1        
-zero           wait_r   4     1        
-zero           addr     2     1        
-zero           idle     4     1        
-
-
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
-
-===============================================================================
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
-===============================================================================
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
- 93.75  93.75    1      100    1        1            64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/InstructionFetchUnit_coverage.sv
-
-1 Instances:
-
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                                 
- 93.75 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing 
-
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-Crosses   16       3         13      81.25   
-
-
-Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
-
-
-VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_flush_class 4        0         4       100.00  100  1      1        0                    
-cp_rresp       4        0         4       100.00  100  1      1        0                    
-
-
-Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
-
-
-CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_flush_rresp 16       3         13      81.25   100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_flush_class
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_flush_class
-
-
-Bins
-
-NAME                COUNT AT LEAST 
-flush_pending_multi 23    1        
-flush_in_wait_r     15    1        
-flush_in_addr       27    1        
-no_flush            747   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_rresp
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_rresp
-
-
-Bins
-
-NAME   COUNT AT LEAST 
-decerr 6     1        
-slverr 19    1        
-exokay 19    1        
-okay   768   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_flush_rresp
-
-
-Samples crossed: cp_flush_class cp_rresp
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 16       3         13      81.25   3       
-
-
-Automatically Generated Cross Bins for cx_flush_rresp
-
-
-Uncovered bins
-
-cp_flush_class        cp_rresp COUNT AT LEAST NUMBER 
-[flush_pending_multi] [decerr] 0     1        1      
-[flush_in_wait_r]     [decerr] 0     1        1      
-[flush_in_wait_r]     [exokay] 0     1        1      
-
-
-Covered bins
-
-cp_flush_class      cp_rresp COUNT AT LEAST 
-flush_pending_multi slverr   4     1        
-flush_pending_multi exokay   3     1        
-flush_pending_multi okay     16    1        
-flush_in_wait_r     slverr   1     1        
-flush_in_wait_r     okay     14    1        
-flush_in_addr       decerr   1     1        
-flush_in_addr       slverr   1     1        
-flush_in_addr       exokay   4     1        
-flush_in_addr       okay     21    1        
-no_flush            decerr   5     1        
-no_flush            slverr   13    1        
-no_flush            exokay   12    1        
-no_flush            okay     717   1        
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Group Instance : InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
- 93.75 1      100    1        64           64            
-
-
-Group:
-
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                       
- 93.75  93.75    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing 
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-Crosses   16       3         13      81.25   
-
-
-Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
-
-
-VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_flush_class 4        0         4       100.00  100  1      1        0                    
-cp_rresp       4        0         4       100.00  100  1      1        0                    
-
-
-Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
-
-
-CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_flush_rresp 16       3         13      81.25   100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_flush_class
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_flush_class
-
-
-Bins
-
-NAME                COUNT AT LEAST 
-flush_pending_multi 23    1        
-flush_in_wait_r     15    1        
-flush_in_addr       27    1        
-no_flush            747   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_rresp
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_rresp
-
-
-Bins
-
-NAME   COUNT AT LEAST 
-decerr 6     1        
-slverr 19    1        
-exokay 19    1        
-okay   768   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_flush_rresp
-
-
-Samples crossed: cp_flush_class cp_rresp
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 16       3         13      81.25   3       
-
-
-Automatically Generated Cross Bins for cx_flush_rresp
-
-
-Uncovered bins
-
-cp_flush_class        cp_rresp COUNT AT LEAST NUMBER 
-[flush_pending_multi] [decerr] 0     1        1      
-[flush_in_wait_r]     [decerr] 0     1        1      
-[flush_in_wait_r]     [exokay] 0     1        1      
-
-
-Covered bins
-
-cp_flush_class      cp_rresp COUNT AT LEAST 
-flush_pending_multi slverr   4     1        
-flush_pending_multi exokay   3     1        
-flush_pending_multi okay     16    1        
-flush_in_wait_r     slverr   1     1        
-flush_in_wait_r     okay     14    1        
-flush_in_addr       decerr   1     1        
-flush_in_addr       slverr   1     1        
-flush_in_addr       exokay   4     1        
-flush_in_addr       okay     21    1        
-no_flush            decerr   5     1        
-no_flush            slverr   13    1        
-no_flush            exokay   12    1        
-no_flush            okay     717   1        
-
-
 Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg01_fsm_state
 
 ===============================================================================
 Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg01_fsm_state
 ===============================================================================
 SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
- 95.83  95.83    1      100    1        1            64           64            
+100.00 100.00    1      100    1        1            64           64            
 
 
 Source File(s) : 
@@ -524,7 +14,7 @@ Source File(s) :
 1 Instances:
 
 SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                              
- 95.83 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg01_fsm_state 
+100.00 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg01_fsm_state 
 
 
 
@@ -537,7 +27,7 @@ Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg0
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
 Variables 6        0         6       100.00  
-Crosses   8        1         7       87.50   
+Crosses   7        0         7       100.00  
 
 
 Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg01_fsm_state
@@ -552,7 +42,7 @@ Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg01
 
 
 CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_state_flush 8        1         7       87.50   100  1      1        0                     
+cx_state_flush 7        0         7       100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -569,11 +59,11 @@ User Defined Bins for cp_state
 
 Bins
 
-NAME    COUNT AT LEAST 
-illegal 3     1        
-wait_r  2597  1        
-addr    3303  1        
-idle    1020  1        
+NAME    COUNT AT LEAST STATUS 
+illegal 6     1               
+wait_r  129   1               
+addr    348   1               
+idle    64    1               
 
 
 -------------------------------------------------------------------------------
@@ -590,9 +80,9 @@ Automatically Generated Bins for cp_flush
 
 Bins
 
-NAME    COUNT AT LEAST 
-auto[0] 6247  1        
-auto[1] 676   1        
+NAME    COUNT AT LEAST STATUS 
+auto[0] 515   1               
+auto[1] 32    1               
 
 
 -------------------------------------------------------------------------------
@@ -602,28 +92,33 @@ Summary for Cross cx_state_flush
 
 Samples crossed: cp_state cp_flush
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 8        1         7       87.50   1       
+TOTAL                              7        0         7       100.00          
+Automatically Generated Cross Bins 7        0         7       100.00          
+User Defined Cross Bins            0        0         0                       
 
 
 Automatically Generated Cross Bins for cx_state_flush
 
 
-Uncovered bins
+Bins
 
-cp_state  cp_flush  COUNT AT LEAST NUMBER 
-[illegal] [auto[1]] 0     1        1      
+cp_state cp_flush COUNT AT LEAST STATUS 
+illegal  auto[0]  6     1               
+wait_r   auto[0]  123   1               
+wait_r   auto[1]  6     1               
+addr     auto[0]  328   1               
+addr     auto[1]  20    1               
+idle     auto[0]  58    1               
+idle     auto[1]  6     1               
 
 
-Covered bins
+User Defined Cross Bins for cx_state_flush
 
-cp_state cp_flush COUNT AT LEAST 
-illegal  auto[0]  3     1        
-wait_r   auto[0]  2339  1        
-wait_r   auto[1]  258   1        
-addr     auto[0]  2969  1        
-addr     auto[1]  334   1        
-idle     auto[0]  936   1        
-idle     auto[1]  84    1        
+
+Excluded/Illegal bins
+
+NAME              COUNT STATUS   
+illegal_and_flush 0     Excluded 
 
 
 -------------------------------------------------------------------------------
@@ -631,13 +126,13 @@ idle     auto[1]  84    1
 Group Instance : InstructionFetchUnit_tb_top.me.obj.cg01_fsm_state
 ===============================================================================
 SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
- 95.83 1      100    1        64           64            
+100.00 1      100    1        64           64            
 
 
 Group:
 
 SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                    
- 95.83  95.83    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg01_fsm_state 
+100.00 100.00    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg01_fsm_state 
 
 
 
@@ -649,7 +144,7 @@ Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg01_fsm_state
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
 Variables 6        0         6       100.00  
-Crosses   8        1         7       87.50   
+Crosses   7        0         7       100.00  
 
 
 Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg01_fsm_state
@@ -664,7 +159,7 @@ Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg01_fsm_state
 
 
 CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_state_flush 8        1         7       87.50   100  1      1        0                     
+cx_state_flush 7        0         7       100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -681,11 +176,11 @@ User Defined Bins for cp_state
 
 Bins
 
-NAME    COUNT AT LEAST 
-illegal 3     1        
-wait_r  2597  1        
-addr    3303  1        
-idle    1020  1        
+NAME    COUNT AT LEAST STATUS 
+illegal 6     1               
+wait_r  129   1               
+addr    348   1               
+idle    64    1               
 
 
 -------------------------------------------------------------------------------
@@ -702,9 +197,9 @@ Automatically Generated Bins for cp_flush
 
 Bins
 
-NAME    COUNT AT LEAST 
-auto[0] 6247  1        
-auto[1] 676   1        
+NAME    COUNT AT LEAST STATUS 
+auto[0] 515   1               
+auto[1] 32    1               
 
 
 -------------------------------------------------------------------------------
@@ -714,502 +209,33 @@ Summary for Cross cx_state_flush
 
 Samples crossed: cp_state cp_flush
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 8        1         7       87.50   1       
+TOTAL                              7        0         7       100.00          
+Automatically Generated Cross Bins 7        0         7       100.00          
+User Defined Cross Bins            0        0         0                       
 
 
 Automatically Generated Cross Bins for cx_state_flush
 
 
-Uncovered bins
+Bins
 
-cp_state  cp_flush  COUNT AT LEAST NUMBER 
-[illegal] [auto[1]] 0     1        1      
-
-
-Covered bins
-
-cp_state cp_flush COUNT AT LEAST 
-illegal  auto[0]  3     1        
-wait_r   auto[0]  2339  1        
-wait_r   auto[1]  258   1        
-addr     auto[0]  2969  1        
-addr     auto[1]  334   1        
-idle     auto[0]  936   1        
-idle     auto[1]  84    1        
+cp_state cp_flush COUNT AT LEAST STATUS 
+illegal  auto[0]  6     1               
+wait_r   auto[0]  123   1               
+wait_r   auto[1]  6     1               
+addr     auto[0]  328   1               
+addr     auto[1]  20    1               
+idle     auto[0]  58    1               
+idle     auto[1]  6     1               
 
 
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-===============================================================================
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-===============================================================================
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
- 97.22  97.22    1      100    1        1            64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/InstructionFetchUnit_coverage.sv
-
-1 Instances:
-
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                               
- 97.22 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg04_pc_current 
-
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 7        0         7       100.00  
-Crosses   12       1         11      91.67   
-
-
-Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_pc    4        0         4       100.00  100  1      1        0                    
-cp_state 3        0         3       100.00  100  1      1        0                    
-
-
-Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
-
-
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_pc_state 12       1         11      91.67   100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_pc
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_pc
+User Defined Cross Bins for cx_state_flush
 
 
 Excluded/Illegal bins
 
-NAME      COUNT STATUS   
-mid_range 0     Excluded 
-
-
-Covered bins
-
-NAME           COUNT AT LEAST 
-word_unaligned 3232  1        
-word_aligned   2100  1        
-max            4     1        
-zero           1222  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_state
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_state
-
-
-Bins
-
-NAME   COUNT AT LEAST 
-wait_r 2512  1        
-addr   3049  1        
-idle   993   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_pc_state
-
-
-Samples crossed: cp_pc cp_state
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 12       1         11      91.67   1       
-
-
-Automatically Generated Cross Bins for cx_pc_state
-
-
-Uncovered bins
-
-cp_pc cp_state COUNT AT LEAST NUMBER 
-[max] [idle]   0     1        1      
-
-
-Covered bins
-
-cp_pc          cp_state COUNT AT LEAST 
-word_unaligned wait_r   1522  1        
-word_unaligned addr     1441  1        
-word_unaligned idle     269   1        
-word_aligned   wait_r   757   1        
-word_aligned   addr     1011  1        
-word_aligned   idle     332   1        
-max            wait_r   2     1        
-max            addr     2     1        
-zero           wait_r   233   1        
-zero           addr     597   1        
-zero           idle     392   1        
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Group Instance : InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
- 97.22 1      100    1        64           64            
-
-
-Group:
-
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                     
- 97.22  97.22    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current 
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 7        0         7       100.00  
-Crosses   12       1         11      91.67   
-
-
-Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_pc    4        0         4       100.00  100  1      1        0                    
-cp_state 3        0         3       100.00  100  1      1        0                    
-
-
-Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
-
-
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_pc_state 12       1         11      91.67   100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_pc
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_pc
-
-
-Excluded/Illegal bins
-
-NAME      COUNT STATUS   
-mid_range 0     Excluded 
-
-
-Covered bins
-
-NAME           COUNT AT LEAST 
-word_unaligned 3232  1        
-word_aligned   2100  1        
-max            4     1        
-zero           1222  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_state
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_state
-
-
-Bins
-
-NAME   COUNT AT LEAST 
-wait_r 2512  1        
-addr   3049  1        
-idle   993   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_pc_state
-
-
-Samples crossed: cp_pc cp_state
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 12       1         11      91.67   1       
-
-
-Automatically Generated Cross Bins for cx_pc_state
-
-
-Uncovered bins
-
-cp_pc cp_state COUNT AT LEAST NUMBER 
-[max] [idle]   0     1        1      
-
-
-Covered bins
-
-cp_pc          cp_state COUNT AT LEAST 
-word_unaligned wait_r   1522  1        
-word_unaligned addr     1441  1        
-word_unaligned idle     269   1        
-word_aligned   wait_r   757   1        
-word_aligned   addr     1011  1        
-word_aligned   idle     332   1        
-max            wait_r   2     1        
-max            addr     2     1        
-zero           wait_r   233   1        
-zero           addr     597   1        
-zero           idle     392   1        
-
-
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
-
-===============================================================================
-Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
-===============================================================================
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
-100.00 100.00    1      100    1        1            64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/InstructionFetchUnit_coverage.sv
-
-1 Instances:
-
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                                      
-100.00 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency 
-
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 6        0         6       100.00  
-Crosses   9        0         9       100.00  
-
-
-Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
-
-
-VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_ar_lat 3        0         3       100.00  100  1      1        0                    
-cp_r_lat  3        0         3       100.00  100  1      1        0                    
-
-
-Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
-
-
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_ar_r_lat 9        0         9       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_ar_lat
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_ar_lat
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-long_l  173   1        
-short_l 744   1        
-zero    88    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_r_lat
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_r_lat
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-long_l  157   1        
-short_l 273   1        
-zero    575   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_ar_r_lat
-
-
-Samples crossed: cp_ar_lat cp_r_lat
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 9        0         9       100.00          
-
-
-Automatically Generated Cross Bins for cx_ar_r_lat
-
-
-Bins
-
-cp_ar_lat cp_r_lat COUNT AT LEAST 
-long_l    long_l   93    1        
-long_l    short_l  50    1        
-long_l    zero     30    1        
-short_l   long_l   44    1        
-short_l   short_l  178   1        
-short_l   zero     522   1        
-zero      long_l   20    1        
-zero      short_l  45    1        
-zero      zero     23    1        
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Group Instance : InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Group:
-
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                            
-100.00 100.00    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency 
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 6        0         6       100.00  
-Crosses   9        0         9       100.00  
-
-
-Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
-
-
-VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_ar_lat 3        0         3       100.00  100  1      1        0                    
-cp_r_lat  3        0         3       100.00  100  1      1        0                    
-
-
-Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
-
-
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_ar_r_lat 9        0         9       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_ar_lat
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_ar_lat
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-long_l  173   1        
-short_l 744   1        
-zero    88    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_r_lat
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_r_lat
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-long_l  157   1        
-short_l 273   1        
-zero    575   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_ar_r_lat
-
-
-Samples crossed: cp_ar_lat cp_r_lat
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 9        0         9       100.00          
-
-
-Automatically Generated Cross Bins for cx_ar_r_lat
-
-
-Bins
-
-cp_ar_lat cp_r_lat COUNT AT LEAST 
-long_l    long_l   93    1        
-long_l    short_l  50    1        
-long_l    zero     30    1        
-short_l   long_l   44    1        
-short_l   short_l  178   1        
-short_l   zero     522   1        
-zero      long_l   20    1        
-zero      short_l  45    1        
-zero      zero     23    1        
+NAME              COUNT STATUS   
+illegal_and_flush 0     Excluded 
 
 
 Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg02_axi_rresp
@@ -1273,11 +299,11 @@ User Defined Bins for cp_rresp
 
 Bins
 
-NAME   COUNT AT LEAST 
-decerr 140   1        
-slverr 281   1        
-exokay 271   1        
-okay   6231  1        
+NAME   COUNT AT LEAST STATUS 
+decerr 27    1               
+slverr 28    1               
+exokay 44    1               
+okay   448   1               
 
 
 -------------------------------------------------------------------------------
@@ -1294,9 +320,9 @@ Automatically Generated Bins for cp_wait_r
 
 Bins
 
-NAME    COUNT AT LEAST 
-auto[0] 4326  1        
-auto[1] 2597  1        
+NAME    COUNT AT LEAST STATUS 
+auto[0] 418   1               
+auto[1] 129   1               
 
 
 -------------------------------------------------------------------------------
@@ -1314,15 +340,15 @@ Automatically Generated Cross Bins for cx_rresp_waitr
 
 Bins
 
-cp_rresp cp_wait_r COUNT AT LEAST 
-decerr   auto[0]   85    1        
-decerr   auto[1]   55    1        
-slverr   auto[0]   151   1        
-slverr   auto[1]   130   1        
-exokay   auto[0]   162   1        
-exokay   auto[1]   109   1        
-okay     auto[0]   3928  1        
-okay     auto[1]   2303  1        
+cp_rresp cp_wait_r COUNT AT LEAST STATUS 
+decerr   auto[0]   17    1               
+decerr   auto[1]   10    1               
+slverr   auto[0]   17    1               
+slverr   auto[1]   11    1               
+exokay   auto[0]   33    1               
+exokay   auto[1]   11    1               
+okay     auto[0]   351   1               
+okay     auto[1]   97    1               
 
 
 -------------------------------------------------------------------------------
@@ -1380,11 +406,11 @@ User Defined Bins for cp_rresp
 
 Bins
 
-NAME   COUNT AT LEAST 
-decerr 140   1        
-slverr 281   1        
-exokay 271   1        
-okay   6231  1        
+NAME   COUNT AT LEAST STATUS 
+decerr 27    1               
+slverr 28    1               
+exokay 44    1               
+okay   448   1               
 
 
 -------------------------------------------------------------------------------
@@ -1401,9 +427,9 @@ Automatically Generated Bins for cp_wait_r
 
 Bins
 
-NAME    COUNT AT LEAST 
-auto[0] 4326  1        
-auto[1] 2597  1        
+NAME    COUNT AT LEAST STATUS 
+auto[0] 418   1               
+auto[1] 129   1               
 
 
 -------------------------------------------------------------------------------
@@ -1421,14 +447,716 @@ Automatically Generated Cross Bins for cx_rresp_waitr
 
 Bins
 
-cp_rresp cp_wait_r COUNT AT LEAST 
-decerr   auto[0]   85    1        
-decerr   auto[1]   55    1        
-slverr   auto[0]   151   1        
-slverr   auto[1]   130   1        
-exokay   auto[0]   162   1        
-exokay   auto[1]   109   1        
-okay     auto[0]   3928  1        
-okay     auto[1]   2303  1        
+cp_rresp cp_wait_r COUNT AT LEAST STATUS 
+decerr   auto[0]   17    1               
+decerr   auto[1]   10    1               
+slverr   auto[0]   17    1               
+slverr   auto[1]   11    1               
+exokay   auto[0]   33    1               
+exokay   auto[1]   11    1               
+okay     auto[0]   351   1               
+okay     auto[1]   97    1               
+
+
+Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
+
+===============================================================================
+Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/InstructionFetchUnit_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                               
+100.00 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg04_pc_current 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   16       0         16      100.00  
+
+
+Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_pc    4        0         4       100.00  100  1      1        0                    
+cp_state 4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_pc_state 16       0         16      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pc
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_pc
+
+
+Bins
+
+NAME           COUNT AT LEAST STATUS 
+word_unaligned 13    1               
+word_aligned   519   1               
+max            8     1               
+zero           15    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_state
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_state
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+illegal 6     1               
+wait_r  129   1               
+addr    348   1               
+idle    64    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_pc_state
+
+
+Samples crossed: cp_pc cp_state
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       0         16      100.00          
+
+
+Automatically Generated Cross Bins for cx_pc_state
+
+
+Bins
+
+cp_pc          cp_state COUNT AT LEAST STATUS 
+word_unaligned illegal  2     1               
+word_unaligned wait_r   3     1               
+word_unaligned addr     4     1               
+word_unaligned idle     4     1               
+word_aligned   illegal  2     1               
+word_aligned   wait_r   124   1               
+word_aligned   addr     337   1               
+word_aligned   idle     56    1               
+max            illegal  1     1               
+max            wait_r   2     1               
+max            addr     2     1               
+max            idle     3     1               
+zero           illegal  2     1               
+zero           wait_r   2     1               
+zero           addr     7     1               
+zero           idle     4     1               
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                     
+100.00 100.00    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg04_pc_current 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   16       0         16      100.00  
+
+
+Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_pc    4        0         4       100.00  100  1      1        0                    
+cp_state 4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg04_pc_current
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_pc_state 16       0         16      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pc
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_pc
+
+
+Bins
+
+NAME           COUNT AT LEAST STATUS 
+word_unaligned 13    1               
+word_aligned   519   1               
+max            8     1               
+zero           15    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_state
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_state
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+illegal 6     1               
+wait_r  129   1               
+addr    348   1               
+idle    64    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_pc_state
+
+
+Samples crossed: cp_pc cp_state
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       0         16      100.00          
+
+
+Automatically Generated Cross Bins for cx_pc_state
+
+
+Bins
+
+cp_pc          cp_state COUNT AT LEAST STATUS 
+word_unaligned illegal  2     1               
+word_unaligned wait_r   3     1               
+word_unaligned addr     4     1               
+word_unaligned idle     4     1               
+word_aligned   illegal  2     1               
+word_aligned   wait_r   124   1               
+word_aligned   addr     337   1               
+word_aligned   idle     56    1               
+max            illegal  1     1               
+max            wait_r   2     1               
+max            addr     2     1               
+max            idle     3     1               
+zero           illegal  2     1               
+zero           wait_r   2     1               
+zero           addr     7     1               
+zero           idle     4     1               
+
+
+Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
+
+===============================================================================
+Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/InstructionFetchUnit_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                                      
+100.00 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   9        0         9       100.00  
+
+
+Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
+
+
+VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_ar_lat 3        0         3       100.00  100  1      1        0                    
+cp_r_lat  3        0         3       100.00  100  1      1        0                    
+
+
+Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_ar_r_lat 9        0         9       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ar_lat
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_ar_lat
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+long_l  9     1               
+short_l 22    1               
+zero    25    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_r_lat
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_r_lat
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+long_l  7     1               
+short_l 20    1               
+zero    29    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ar_r_lat
+
+
+Samples crossed: cp_ar_lat cp_r_lat
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 9        0         9       100.00          
+
+
+Automatically Generated Cross Bins for cx_ar_r_lat
+
+
+Bins
+
+cp_ar_lat cp_r_lat COUNT AT LEAST STATUS 
+long_l    short_l  2     1               
+long_l    long_l   1     1               
+long_l    zero     6     1               
+short_l   zero     6     1               
+short_l   long_l   3     1               
+short_l   short_l  13    1               
+zero      short_l  5     1               
+zero      long_l   3     1               
+zero      zero     17    1               
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                            
+100.00 100.00    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg05_handshake_latency 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   9        0         9       100.00  
+
+
+Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
+
+
+VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_ar_lat 3        0         3       100.00  100  1      1        0                    
+cp_r_lat  3        0         3       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg05_handshake_latency
+
+
+CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_ar_r_lat 9        0         9       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ar_lat
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_ar_lat
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+long_l  9     1               
+short_l 22    1               
+zero    25    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_r_lat
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_r_lat
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+long_l  7     1               
+short_l 20    1               
+zero    29    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ar_r_lat
+
+
+Samples crossed: cp_ar_lat cp_r_lat
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 9        0         9       100.00          
+
+
+Automatically Generated Cross Bins for cx_ar_r_lat
+
+
+Bins
+
+cp_ar_lat cp_r_lat COUNT AT LEAST STATUS 
+long_l    short_l  2     1               
+long_l    long_l   1     1               
+long_l    zero     6     1               
+short_l   zero     6     1               
+short_l   long_l   3     1               
+short_l   short_l  13    1               
+zero      short_l  5     1               
+zero      long_l   3     1               
+zero      zero     17    1               
+
+
+Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
+
+===============================================================================
+Group : InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit/InstructionFetchUnit_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                                 
+100.00 1      100    1        64           64            InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   16       0         16      100.00  
+
+
+Variables for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
+
+
+VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_flush_class 4        0         4       100.00  100  1      1        0                    
+cp_rresp       4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing
+
+
+CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_flush_rresp 16       0         16      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_flush_class
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_flush_class
+
+
+Bins
+
+NAME                COUNT AT LEAST STATUS 
+flush_pending_multi 4     1               
+flush_in_wait_r     4     1               
+flush_in_addr       6     1               
+no_flush            23    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_rresp
+
+
+Bins
+
+NAME   COUNT AT LEAST STATUS 
+decerr 4     1               
+slverr 4     1               
+exokay 4     1               
+okay   25    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_flush_rresp
+
+
+Samples crossed: cp_flush_class cp_rresp
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       0         16      100.00          
+
+
+Automatically Generated Cross Bins for cx_flush_rresp
+
+
+Bins
+
+cp_flush_class      cp_rresp COUNT AT LEAST STATUS 
+flush_pending_multi decerr   1     1               
+flush_pending_multi okay     1     1               
+flush_pending_multi slverr   1     1               
+flush_pending_multi exokay   1     1               
+flush_in_wait_r     decerr   1     1               
+flush_in_wait_r     okay     1     1               
+flush_in_wait_r     slverr   1     1               
+flush_in_wait_r     exokay   1     1               
+flush_in_addr       decerr   1     1               
+flush_in_addr       okay     3     1               
+flush_in_addr       slverr   1     1               
+flush_in_addr       exokay   1     1               
+no_flush            decerr   1     1               
+no_flush            okay     20    1               
+no_flush            exokay   1     1               
+no_flush            slverr   1     1               
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                                       
+100.00 100.00    1      100    1        1            64           64                    InstructionFetchUnit_pkg::InstructionFetchUnit_coverage::cg03_flush_timing 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+Crosses   16       0         16      100.00  
+
+
+Variables for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
+
+
+VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_flush_class 4        0         4       100.00  100  1      1        0                    
+cp_rresp       4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  InstructionFetchUnit_tb_top.me.obj.cg03_flush_timing
+
+
+CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_flush_rresp 16       0         16      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_flush_class
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_flush_class
+
+
+Bins
+
+NAME                COUNT AT LEAST STATUS 
+flush_pending_multi 4     1               
+flush_in_wait_r     4     1               
+flush_in_addr       6     1               
+no_flush            23    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_rresp
+
+
+Bins
+
+NAME   COUNT AT LEAST STATUS 
+decerr 4     1               
+slverr 4     1               
+exokay 4     1               
+okay   25    1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_flush_rresp
+
+
+Samples crossed: cp_flush_class cp_rresp
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 16       0         16      100.00          
+
+
+Automatically Generated Cross Bins for cx_flush_rresp
+
+
+Bins
+
+cp_flush_class      cp_rresp COUNT AT LEAST STATUS 
+flush_pending_multi decerr   1     1               
+flush_pending_multi okay     1     1               
+flush_pending_multi slverr   1     1               
+flush_pending_multi exokay   1     1               
+flush_in_wait_r     decerr   1     1               
+flush_in_wait_r     okay     1     1               
+flush_in_wait_r     slverr   1     1               
+flush_in_wait_r     exokay   1     1               
+flush_in_addr       decerr   1     1               
+flush_in_addr       okay     3     1               
+flush_in_addr       slverr   1     1               
+flush_in_addr       exokay   1     1               
+no_flush            decerr   1     1               
+no_flush            okay     20    1               
+no_flush            exokay   1     1               
+no_flush            slverr   1     1               
 
 

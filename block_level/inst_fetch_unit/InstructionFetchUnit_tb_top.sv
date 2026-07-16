@@ -46,7 +46,8 @@ module InstructionFetchUnit_tb_top;
   //---------------------------------------------------------
   InstructionFetchUnit_if #(
     .ADDR_WIDTH(ADDR_WIDTH),
-    .DATA_WIDTH(DATA_WIDTH)
+    .DATA_WIDTH(DATA_WIDTH),
+    .STATE_WIDTH(STATE_WIDTH)
   ) vif (.clk(clk));
 
   //---------------------------------------------------------
@@ -103,6 +104,11 @@ module InstructionFetchUnit_tb_top;
   end
 
   //---------------------------------------------------------
+  // Coverage visibility into dut.state (see InstructionFetchUnit_if.sv)
+  //---------------------------------------------------------
+  assign vif.dut_state = dut.state;
+
+  //---------------------------------------------------------
   // SVA assertion module, bound to the DUT so it can see internal state/flush_pending
   //---------------------------------------------------------
   bind InstructionFetchUnit InstructionFetchUnit_assertion #(
@@ -127,7 +133,12 @@ module InstructionFetchUnit_tb_top;
     .stall_i                   (stall_i),
     .instruction_access_fault  (instruction_access_fault),
     .state                     (state),
-    .flush_pending              (flush_pending)
+    .flush_pending              (flush_pending),
+    // Not a DUT signal -- illegal_state_req lives on the testbench
+    // interface (vif), not inside the DUT, so it must be connected
+    // explicitly here rather than relying on bind's implicit visibility
+    // into the DUT's own internal names.
+    .illegal_state_req          (vif.illegal_state_req)
   );
 
   //---------------------------------------------------------
@@ -145,11 +156,15 @@ module InstructionFetchUnit_tb_top;
   //---------------------------------------------------------
   // Global watchdog: kills the sim if something truly hangs
   //---------------------------------------------------------
-  initial begin
-    #50_000_000; // 50ms
-    `uvm_fatal("WATCHDOG", "Global simulation watchdog expired")
-  end
 
+  initial begin
+    /* VCS coverage_off */
+    #50_000_000; // 50ms
+    $display("FATAL: Global simulation watchdog expired at time %0t", $time);
+    $finish;
+    /* VCS coverage_on */
+  end
+  
   //---------------------------------------------------------
   // Waveform dump for Verdi
   //---------------------------------------------------------

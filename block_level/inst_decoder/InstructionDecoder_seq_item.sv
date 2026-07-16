@@ -15,7 +15,7 @@ class InstructionDecoder_seq_item extends uvm_sequence_item;
     bit [4:0]  rs_1;
     bit [4:0]  rs_2;
     bit [4:0]  rd;
-    bit [31:0] imm;
+    bit [24:0] imm;
     bit [4:0]  zimm;
     bit        csr_imm_sel;
     bit        illegal_inst;

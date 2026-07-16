@@ -17,6 +17,16 @@ class InstructionFetchUnit_base_seq extends uvm_sequence #(InstructionFetchUnit_
     super.new(name);
   endfunction
 
+
+  task post_body();
+    // Resets cg03 flush-classification state after every root-level
+    // sequence, preventing a stale cur_flush_class from a suppressed
+    // flush-episode fetch (fetch_valid/fault forced 0 by the RTL while
+    // flush_i/flush_pending is set) from bleeding into the next,
+    // unrelated sequence's first completing fetch.
+    #20;
+    InstructionFetchUnit_coverage::reset_flush_state();
+  endtask
   task send_fetch(bit [31:0] pc,
                    int unsigned ar_delay = 0,
                    int unsigned r_delay = 0,
@@ -81,7 +91,9 @@ class InstructionFetchUnit_base_seq extends uvm_sequence #(InstructionFetchUnit_
     item.force_illegal_state = 0;
     item.inject_async_reset = 1;
     item.hold_arready_low = 0;
+    `uvm_info("ASYNC_RST_TRACE", $sformatf("time=%0t about to inject async reset", $time), UVM_LOW)
     finish_item(item);
+
   endtask
 
   task send_unresponsive_bus(bit [31:0] pc, int unsigned watchdog = 200);
@@ -139,36 +151,117 @@ class InstructionFetchUnit_dir_axi_error_decerr_seq extends InstructionFetchUnit
   endtask
 endclass
 
+//=========================================================================
+// TC_DIR_04 (F06) - flush pending during ADDR phase.
+//
+// FIXED (this revision): the previous version only sent a single follow-up
+// fetch with rresp==OKAY, which only ever samples the
+// [flush_in_addr, okay] cross bin in cg03_flush_timing. The
+// [flush_in_addr] x {decerr, slverr, exokay} bins were left permanently
+// uncovered because nothing else in the regression pairs a
+// flush-in-ADDR episode with a non-OKAY follow-up response. This version
+// sweeps all 4 rresp values, mirroring the pattern already used in
+// InstructionFetchUnit_dir_flush_pending_multi_cycle_seq below.
+//=========================================================================
 class InstructionFetchUnit_dir_flush_in_addr_seq extends InstructionFetchUnit_base_seq; // TC_DIR_04 (F06)
   `uvm_object_utils(InstructionFetchUnit_dir_flush_in_addr_seq)
   function new(string name = "InstructionFetchUnit_dir_flush_in_addr_seq"); super.new(name); endfunction
-  task body();
-    // flush pulses before arready (ar_delay=3, flush at offset 1 -> lands in ADDR)
-    send_fetch(.pc(32'h0000_3000), .ar_delay(3), .r_delay(2), .rresp(2'b00),
+
+  // flush pulses before arready (ar_delay=3, flush at offset 1 -> lands in ADDR).
+  // The flush-carrying fetch itself never produces a cg03 sample (RTL forces
+  // fetch_valid=0 while flush_i/flush_pending is set); the classification
+  // bleeds forward and is sampled on the very next fetch's fetch_valid pulse,
+  // paired with whatever rresp that follow-up fetch carries - so we sweep
+  // rresp on the follow-up to hit all 4 cross bins.
+  task flush_in_addr_then_fetch(bit [31:0] pc, bit [1:0] rresp);
+    send_fetch(.pc(pc), .ar_delay(3), .r_delay(2), .rresp(2'b00),
                .flush_assert(1), .flush_offset(1));
-    send_fetch(.pc(32'h0000_3004), .ar_delay(0), .r_delay(0), .rresp(2'b00));
+    send_fetch(.pc(pc + 4), .ar_delay(0), .r_delay(0), .rresp(rresp));
+  endtask
+
+  task body();
+    flush_in_addr_then_fetch(.pc(32'h0000_3000), .rresp(2'b00)); // okay
+    flush_in_addr_then_fetch(.pc(32'h0000_3020), .rresp(2'b01)); // exokay
+    flush_in_addr_then_fetch(.pc(32'h0000_3040), .rresp(2'b10)); // slverr
+    flush_in_addr_then_fetch(.pc(32'h0000_3060), .rresp(2'b11)); // decerr
   endtask
 endclass
 
+//=========================================================================
+// TC_DIR_05 (F07) - flush pending during WAIT_R phase.
+//
+// FIXED (this revision): same issue and same fix as TC_DIR_04 above - only
+// rresp==OKAY was ever swept on the follow-up fetch, leaving
+// [flush_in_wait_r] x {decerr, slverr, exokay} permanently uncovered in
+// cg03_flush_timing. Now sweeps all 4 rresp values.
+//=========================================================================
 class InstructionFetchUnit_dir_flush_in_wait_r_seq extends InstructionFetchUnit_base_seq; // TC_DIR_05 (F07)
   `uvm_object_utils(InstructionFetchUnit_dir_flush_in_wait_r_seq)
   function new(string name = "InstructionFetchUnit_dir_flush_in_wait_r_seq"); super.new(name); endfunction
-  task body();
-    // ar_delay=1 (AR handshake at cyc1), flush at offset 3 -> after AR done, in WAIT_R, before rvalid (r_delay=4)
-    send_fetch(.pc(32'h0000_3008), .ar_delay(1), .r_delay(4), .rresp(2'b00),
+
+  // ar_delay=1 (AR handshake at cyc1), flush at offset 3 -> after AR done,
+  // in WAIT_R, before rvalid (r_delay=4). Follow-up fetch's rresp is what
+  // actually gets crossed with the bled-forward FLUSH_IN_WAIT_R classification.
+  task flush_in_waitr_then_fetch(bit [31:0] pc, bit [1:0] rresp);
+    send_fetch(.pc(pc), .ar_delay(1), .r_delay(4), .rresp(2'b00),
                .flush_assert(1), .flush_offset(3));
-    send_fetch(.pc(32'h0000_300C), .ar_delay(0), .r_delay(0), .rresp(2'b00));
+    send_fetch(.pc(pc + 4), .ar_delay(0), .r_delay(0), .rresp(rresp));
+  endtask
+
+  task body();
+    flush_in_waitr_then_fetch(.pc(32'h0000_3008), .rresp(2'b00)); // okay
+    flush_in_waitr_then_fetch(.pc(32'h0000_3080), .rresp(2'b01)); // exokay
+    flush_in_waitr_then_fetch(.pc(32'h0000_30A0), .rresp(2'b10)); // slverr
+    flush_in_waitr_then_fetch(.pc(32'h0000_30C0), .rresp(2'b11)); // decerr
   endtask
 endclass
 
+//=========================================================================
+// TC_DIR_06 (F08) - flush pending across multiple consecutive cycles.
+//
+// FIXED (earlier revision): the previous version only held flush for one
+// pulse via flush_offset (a single-cycle field on send_fetch), which never
+// pushed flush_pending_cycles past the coverage model's ">2" threshold, so
+// the FLUSH_PENDING_MULTI x rresp cross bins in cg03 were never sampled.
+//
+// This version holds flush_i high for several consecutive ctrl_only items
+// (back-to-back ctrl_only items keep flush_i asserted with no low glitch
+// between them - see InstructionFetchUnit_driver::do_ctrl_only), which
+// drives flush_pending_cycles past the threshold in the coverage model.
+//
+// The RTL's Instruction Capture Logic forces both fetch_valid and
+// instruction_access_fault to 0 whenever flush_i/flush_pending is set, so
+// the FIRST fetch that runs after the hold completes without producing a
+// cg03 sample at all - it only serves to clear flush_pending (RTL:
+// WAIT_R: if (rvalid&&rready) flush_pending<=0). A SECOND, clean fetch
+// right after is what finally triggers cg03's sample, still carrying the
+// stale FLUSH_PENDING_MULTI classification (nothing else resets
+// cur_flush_class), now paired with whichever rresp we choose - which is
+// how we sweep all 4 rresp values across the cross bin.
+//=========================================================================
 class InstructionFetchUnit_dir_flush_pending_multi_cycle_seq extends InstructionFetchUnit_base_seq; // TC_DIR_06 (F08)
   `uvm_object_utils(InstructionFetchUnit_dir_flush_pending_multi_cycle_seq)
   function new(string name = "InstructionFetchUnit_dir_flush_pending_multi_cycle_seq"); super.new(name); endfunction
+
+  task hold_flush_then_fetch(bit [31:0] pc, bit [1:0] rresp, int unsigned hold_cycles = 4);
+    repeat (hold_cycles)
+      send_ctrl_only(.pc(pc), .flush_assert(1));
+    send_ctrl_only(.pc(pc), .flush_assert(0));
+    // Absorber fetch: completes while flush_pending is still latched, so
+    // the RTL forces fetch_valid=0 and instruction_access_fault=0 - no cg03
+    // sample fires here. Its only job is to clear flush_pending.
+    send_fetch(.pc(pc), .ar_delay(0), .r_delay(0), .rresp(2'b00));
+    // Now flush_pending is 0, so this fetch completes cleanly and its
+    // fetch_valid/fault pulse triggers cg03's sample, still carrying the
+    // stale FLUSH_PENDING_MULTI classification, paired with our chosen rresp.
+    send_fetch(.pc(pc), .ar_delay(0), .r_delay(0), .rresp(rresp));
+  endtask
+
   task body();
-    // flush once early in WAIT_R, then long r_delay to hold flush_pending across many wait cycles
-    send_fetch(.pc(32'h0000_3010), .ar_delay(0), .r_delay(8), .rresp(2'b00),
-               .flush_assert(1), .flush_offset(1));
-    send_fetch(.pc(32'h0000_3014), .ar_delay(0), .r_delay(0), .rresp(2'b00));
+    hold_flush_then_fetch(.pc(32'h0000_3010), .rresp(2'b00)); // okay
+    hold_flush_then_fetch(.pc(32'h0000_3014), .rresp(2'b01)); // exokay
+    hold_flush_then_fetch(.pc(32'h0000_3018), .rresp(2'b10)); // slverr
+    hold_flush_then_fetch(.pc(32'h0000_301C), .rresp(2'b11)); // decerr
   endtask
 endclass
 
@@ -203,6 +296,37 @@ class InstructionFetchUnit_dir_async_reset_midtransaction_seq extends Instructio
     send_fetch(.pc(32'h0000_5004), .ar_delay(0), .r_delay(0), .rresp(2'b00));
   endtask
 endclass
+
+
+class InstructionFetchUnit_dir_async_reset_in_addr_seq extends InstructionFetchUnit_base_seq; // TC_DIR_16
+  `uvm_object_utils(InstructionFetchUnit_dir_async_reset_in_addr_seq)
+  function new(string name = "InstructionFetchUnit_dir_async_reset_in_addr_seq"); super.new(name); endfunction
+  task body();
+    fork
+      send_fetch(.pc(32'h0000_5100), .ar_delay(20), .r_delay(0), .rresp(2'b00));
+    join_none
+    #4; // still in ADDR, well before ar_delay=20 elapses
+    // FIX: send_async_reset() queued through the sequencer blocks until the
+    // forked ar_delay=20 fetch item completes (driver is single-threaded),
+    // so the reset only ever landed after state had already returned to
+    // IDLE -- ADDR->IDLE was never hit. Calling the driver's static task
+    // directly bypasses the item queue, injecting reset truly mid-flight.
+    InstructionFetchUnit_driver::inject_async_reset_now();
+    send_fetch(.pc(32'h0000_5104), .ar_delay(0), .r_delay(0), .rresp(2'b00));
+  endtask
+endclass
+class InstructionFetchUnit_dir_pc_addr_bit_toggle_sweep_seq extends InstructionFetchUnit_base_seq; // TC_DIR_17
+  `uvm_object_utils(InstructionFetchUnit_dir_pc_addr_bit_toggle_sweep_seq)
+  function new(string name = "InstructionFetchUnit_dir_pc_addr_bit_toggle_sweep_seq"); super.new(name); endfunction
+  task body();
+    send_fetch(.pc(32'h0000_00E0), .ar_delay(1), .r_delay(1), .rresp(2'b00));
+    send_fetch(.pc(32'h0000_0C04), .ar_delay(1), .r_delay(1), .rresp(2'b00));
+    send_fetch(.pc(32'hFFFF_0004), .ar_delay(1), .r_delay(1), .rresp(2'b00));
+    send_fetch(.pc(32'h0000_0200), .ar_delay(1), .r_delay(1), .rresp(2'b00));
+    send_fetch(.pc(32'h0000_0004), .ar_delay(1), .r_delay(1), .rresp(2'b00));
+  endtask
+endclass
+
 
 class InstructionFetchUnit_dir_illegal_state_recovery_seq extends InstructionFetchUnit_base_seq; // TC_DIR_10 (F12)
   `uvm_object_utils(InstructionFetchUnit_dir_illegal_state_recovery_seq)
@@ -359,12 +483,31 @@ class InstructionFetchUnit_corn_zero_wait_handshakes_seq extends InstructionFetc
   function new(string name = "InstructionFetchUnit_corn_zero_wait_handshakes_seq"); super.new(name); endfunction
   task body(); send_fetch(.pc(32'h0000_7020), .ar_delay(0), .r_delay(0), .rresp(2'b00)); endtask
 endclass
+
 class InstructionFetchUnit_dir_early_rvalid_seq extends InstructionFetchUnit_base_seq; // TC_DIR_14
   // Closes cond coverage gaps at lines 95/134: asserts rvalid one cycle early
   // so it overlaps the ADDR->WAIT_R transition, hitting rvalid=1,rready=0.
   `uvm_object_utils(InstructionFetchUnit_dir_early_rvalid_seq)
   function new(string name = "InstructionFetchUnit_dir_early_rvalid_seq"); super.new(name); endfunction
   task body(); send_fetch(.pc(32'h0000_9000), .ar_delay(1), .r_delay(0), .rresp(2'b00), .early_rvalid(1)); endtask
+endclass
+
+//=========================================================================
+// TC_DIR_15 - closes cg05_handshake_latency cross bin
+// [ar_lat=long_l(>=4)] x [r_lat=short_l(1-3)].
+//
+// ADDED (this revision): c_delays_default only softly constrains ar_delay
+// and r_delay to independent uniform [0:10] ranges, so the joint region
+// where AR latency is long (>=4) AND R latency is short (1-3) is
+// statistically under-sampled by pure random runs and was left uncovered.
+// This sequence forces that exact combination directly.
+//=========================================================================
+class InstructionFetchUnit_dir_ar_long_r_short_latency_seq extends InstructionFetchUnit_base_seq; // TC_DIR_15
+  `uvm_object_utils(InstructionFetchUnit_dir_ar_long_r_short_latency_seq)
+  function new(string name = "InstructionFetchUnit_dir_ar_long_r_short_latency_seq"); super.new(name); endfunction
+  task body();
+    send_fetch(.pc(32'h0000_9100), .ar_delay(6), .r_delay(2), .rresp(2'b00));
+  endtask
 endclass
 
 //=========================================================================
@@ -460,29 +603,68 @@ class InstructionFetchUnit_stress_max_rate_errors_and_flushes_seq extends Instru
 endclass
 
 //=========================================================================
-// New: exercises illegal state across the PC bins/flush that were dead
-// (cg01 cx_state_flush illegal x flush=1; cg04 cx_pc_state illegal x
-// max/word_aligned/word_unaligned/mid_range). TC_ILL_04.
+// TC_ILL_04 - exercises cur_state==ILLEGAL crosses in cg04 (pc bins) and
+// cg01 (flush=0 side, since flush=1 side is now excluded via ignore_bins
+// in the coverage model - see InstructionFetchUnit_coverage.sv).
+//
+// FIXED (this revision): the previous version used send_force_illegal_state
+// for every step, including the pc-bin sweep. That backdoors dut.state
+// directly via force/release in tb_top and never touches axi_rresp, so it
+// can never produce instruction_access_fault=1 - and the coverage model
+// only sets cur_state=ILLEGAL on instruction_access_fault (see write() in
+// InstructionFetchUnit_coverage.sv). Those steps were no-ops for cg04.
+// cur_state==ILLEGAL in the *coverage model's* sense requires a real
+// errored (rresp!=OKAY), non-flushed fetch at the target PC.
+//
+// This also covers the cg04 [pc=max] x [state=illegal] cross bin via the
+// rresp=DECERR fetch at pc=32'hFFFF_FFFF below.
 //=========================================================================
 class InstructionFetchUnit_ill_illegal_state_pc_flush_sweep_seq extends InstructionFetchUnit_base_seq; // TC_ILL_04
   `uvm_object_utils(InstructionFetchUnit_ill_illegal_state_pc_flush_sweep_seq)
   function new(string name = "InstructionFetchUnit_ill_illegal_state_pc_flush_sweep_seq"); super.new(name); endfunction
   task body();
-    // illegal x max
-    send_force_illegal_state(.pc(32'hFFFF_FFFF), .flush_assert(0));
-    send_fetch(.pc(32'h0000_A000), .ar_delay(0), .r_delay(0), .rresp(2'b00));
-    // illegal x word_aligned (non-zero, non-max, bottom 2 bits == 00)
-    send_force_illegal_state(.pc(32'h0000_A100), .flush_assert(0));
-    send_fetch(.pc(32'h0000_A004), .ar_delay(0), .r_delay(0), .rresp(2'b00));
+	   `uvm_info("TC_ILL_04_START", "TC_ILL_04 sequence body entered", UVM_LOW)
+    // illegal (cg04 sense) x zero
+    send_fetch(.pc(32'h0000_0000), .ar_delay(0), .r_delay(0), .rresp(2'b10));
     // illegal x word_unaligned
-    send_force_illegal_state(.pc(32'h0000_A103), .flush_assert(0));
-    send_fetch(.pc(32'h0000_A008), .ar_delay(0), .r_delay(0), .rresp(2'b00));
-    // illegal x mid_range (falls to default bin - use something not caught by
-    // zero/max/word_aligned/word_unaligned per cg04's `with` predicates)
-    send_force_illegal_state(.pc(32'h0000_A200), .flush_assert(0));
-    send_fetch(.pc(32'h0000_A00C), .ar_delay(0), .r_delay(0), .rresp(2'b00));
-    // illegal x flush=1 (closes cg01 cx_state_flush illegal/flush bin)
-    send_force_illegal_state(.pc(32'h0000_A300), .flush_assert(1));
+    send_fetch(.pc(32'h0000_A003), .ar_delay(0), .r_delay(0), .rresp(2'b01));
+
+    // illegal x max.
+    //
+    // FIXED (this revision): cg04's cur_state is sampled directly from
+    // t.dut_state (the DUT's literal FSM register), NOT inferred from
+    // instruction_access_fault. A bad AXI response (rresp!=OKAY) never
+    // drives dut.state to 2'b11 - only the force_illegal_state watcher
+    // does that. The previous send_fetch(pc=max, rresp=DECERR) below was
+    // therefore a no-op for this cross bin; it could only ever hit
+    // cp_pc=max x cp_state=wait_r/addr/idle, never =illegal.
+    //
+    // Also, send_force_illegal_state() drives pc_current itself via its
+    // own ctrl_only-style write, which happens AFTER the force/release
+    // window on the same item - so pc_current and the illegal state never
+    // actually overlap on the same sampled cycle if pc is only set there.
+    // Pre-loading pc_current=0xFFFF_FFFF on a separate item first ensures
+    // it is still latched (nothing else drives pc_current in between)
+    // during the cycle dut.state is forced to 2'b11.
+    send_ctrl_only(.pc(32'hFFFF_FFFF));
+    send_force_illegal_state(.pc(32'hFFFF_FFFF));
+    
+    // Closes cg04's remaining cross bin: cp_pc=word_unaligned x cp_state=illegal.
+    // Mirrors the max-pc pattern above: pre-load pc_current on a separate
+    // ctrl_only item first, since send_force_illegal_state() itself writes
+    // pc_current AFTER the force/release window closes on that same item.
+    send_ctrl_only(.pc(32'h0000_A007));
+    send_force_illegal_state(.pc(32'h0000_A007));
+    
+    send_ctrl_only(.pc(32'h0000_0000));
+    send_force_illegal_state(.pc(32'h0000_0000));       // [pc=zero, state=illegal]
+
+    send_ctrl_only(.pc(32'h0000_A008));                  // word-aligned, nonzero, non-max
+    send_force_illegal_state(.pc(32'h0000_A008));        // [pc=word_aligned, state=illegal]
+    // Retain the original RTL-recovery check (state=2'b11 force/release,
+    // F12) as a separate, legitimate step - this is a different concern
+    // (FSM recovery) from the cg04 pc-bin sweep above.
+    send_force_illegal_state(.pc(32'h0000_A300), .flush_assert(0));
     send_fetch(.pc(32'h0000_A010), .ar_delay(0), .r_delay(0), .rresp(2'b00));
   endtask
 endclass
@@ -507,6 +689,9 @@ class InstructionFetchUnit_full_directed_regression_seq extends InstructionFetch
     InstructionFetchUnit_dir_illegal_state_recovery_seq                  s10 = InstructionFetchUnit_dir_illegal_state_recovery_seq::type_id::create("s10");
     InstructionFetchUnit_dir_pc_change_midtransaction_seq                s11 = InstructionFetchUnit_dir_pc_change_midtransaction_seq::type_id::create("s11");
     InstructionFetchUnit_dir_early_rvalid_seq                            s12 = InstructionFetchUnit_dir_early_rvalid_seq::type_id::create("s12");
+    InstructionFetchUnit_dir_ar_long_r_short_latency_seq                 s13 = InstructionFetchUnit_dir_ar_long_r_short_latency_seq::type_id::create("s13");
+    InstructionFetchUnit_dir_async_reset_in_addr_seq                     s14 = InstructionFetchUnit_dir_async_reset_in_addr_seq::type_id::create("s14");
+    InstructionFetchUnit_dir_pc_addr_bit_toggle_sweep_seq                 s15 = InstructionFetchUnit_dir_pc_addr_bit_toggle_sweep_seq::type_id::create("s15");
     InstructionFetchUnit_corn_pc_all_zero_seq                            c01 = InstructionFetchUnit_corn_pc_all_zero_seq::type_id::create("c01");
     InstructionFetchUnit_corn_pc_all_ones_seq                            c02 = InstructionFetchUnit_corn_pc_all_ones_seq::type_id::create("c02");
     InstructionFetchUnit_corn_flush_same_cycle_as_ar_handshake_seq       c03 = InstructionFetchUnit_corn_flush_same_cycle_as_ar_handshake_seq::type_id::create("c03");
@@ -521,7 +706,7 @@ class InstructionFetchUnit_full_directed_regression_seq extends InstructionFetch
     s00.start(m_sequencer); s01.start(m_sequencer); s02.start(m_sequencer); s03.start(m_sequencer);
     s04.start(m_sequencer); s05.start(m_sequencer); s06.start(m_sequencer); s07.start(m_sequencer);
     s08.start(m_sequencer); s09.start(m_sequencer); s10.start(m_sequencer); s11.start(m_sequencer);
-    s12.start(m_sequencer);
+    s12.start(m_sequencer); s13.start(m_sequencer); s14.start(m_sequencer); s15.start(m_sequencer);
     c01.start(m_sequencer); c02.start(m_sequencer); c03.start(m_sequencer); c04.start(m_sequencer);
     c05.start(m_sequencer); c06.start(m_sequencer);
     i01.start(m_sequencer); i02.start(m_sequencer); i03.start(m_sequencer); i04.start(m_sequencer);

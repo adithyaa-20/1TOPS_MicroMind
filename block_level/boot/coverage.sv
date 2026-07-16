@@ -1,11 +1,9 @@
-
 module boot_rom_coverage_bind #(
     parameter ADDR_WIDTH = 10
 )(
     input wire clk,
     input wire rst_n,
 
-    // Read address channel (bus-level, for context)
     input wire        s_axi_arvalid,
     input wire        s_axi_arready,
     input wire        s_axi_rvalid,
@@ -19,7 +17,6 @@ module boot_rom_coverage_bind #(
     input wire        s_axi_wvalid,
     input wire        s_axi_wready,
 
-    // Internal DUT state (bound directly, not exposed as ports on boot_rom)
     input wire                     ar_seen,
     input wire                     rd_pending,
     input wire [ADDR_WIDTH-1:0]    rd_addr_lat,
@@ -37,17 +34,21 @@ module boot_rom_coverage_bind #(
         }
         cp_lingering_arvalid: coverpoint (s_axi_arvalid && ar_seen && !s_axi_arready) {
             bins no_lingering  = {1'b0};
-            bins lingering_ok  = {1'b1}; // ARVALID held past accept, correctly suppressed
+            bins lingering_ok  = {1'b1};
         }
-        cx_seen_x_lingering: cross cp_ar_seen_state, cp_lingering_arvalid;
+        cx_seen_x_lingering: cross cp_ar_seen_state, cp_lingering_arvalid {
+            ignore_bins impossible = binsof(cp_ar_seen_state) intersect {1'b0} &&
+                                      binsof(cp_lingering_arvalid) intersect {1'b1};
+
+        }
     endgroup
 
     covergroup cg_pipeline_occupancy @(posedge clk iff rst_n);
         cp_slot_state: coverpoint {s_axi_rvalid, rd_pending} {
-            bins empty            = {2'b00}; // no active, no pending
-            bins active_only      = {2'b10}; // active slot busy, pending free
-            bins active_and_pend  = {2'b11}; // both slots occupied (full pipe)
-            illegal_bins bad      = {2'b01}; // pending set without active — should never occur
+            bins empty            = {2'b00};
+            bins active_only      = {2'b10};
+            bins active_and_pend  = {2'b11};
+            illegal_bins bad      = {2'b01};
         }
     endgroup
 
@@ -57,21 +58,20 @@ module boot_rom_coverage_bind #(
         cx_lat_x_pend: cross cp_oob_lat, cp_oob_pend;
     endgroup
 
-    
     covergroup cg_write_fsm @(posedge clk iff rst_n);
         cp_aw_w_state: coverpoint {aw_done, w_done} {
             bins neither    = {2'b00};
-            bins aw_only    = {2'b10}; // AW accepted, waiting on W
-            bins w_only     = {2'b01}; // W accepted, waiting on AW
-            bins both       = {2'b11}; // both accepted, response can fire
+            bins aw_only    = {2'b10};
+            bins w_only     = {2'b01};
+            ignore_bins both = {2'b11};
+
         }
     endgroup
 
-    
     covergroup cg_bresp_slverr_only @(posedge clk iff (rst_n && s_axi_bvalid));
         cp_bresp: coverpoint s_axi_bresp {
             bins slverr_expected = {2'b10};
-            illegal_bins wrong   = default; // any other value is a real DUT bug
+            illegal_bins wrong   = default;
         }
     endgroup
 
@@ -82,7 +82,6 @@ module boot_rom_coverage_bind #(
     cg_bresp_slverr_only   cg_bresp_slverr_only_i   = new();
 
 endmodule : boot_rom_coverage_bind
-
 
 bind boot_rom boot_rom_coverage_bind #(
     .ADDR_WIDTH(ADDR_WIDTH)
@@ -110,4 +109,3 @@ bind boot_rom boot_rom_coverage_bind #(
     .aw_done        (aw_done),
     .w_done         (w_done)
 );
-

@@ -1,0 +1,954 @@
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_pipeline_occupancy
+
+===============================================================================
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_pipeline_occupancy
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_tb_top.dut.u_boot_rom_cov_bind::cg_pipeline_occupancy
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 3        0         3       100.00  
+
+
+Variables for Group  boot_tb_top.dut.u_boot_rom_cov_bind::cg_pipeline_occupancy
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_slot_state 3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_slot_state
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_slot_state
+
+
+Excluded/Illegal bins
+
+NAME COUNT STATUS  
+bad  0     Illegal 
+
+
+Covered bins
+
+NAME            COUNT AT LEAST 
+active_and_pend 21915 1        
+active_only     16105 1        
+empty           9792  1        
+
+
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_ar_seen_glitch
+
+===============================================================================
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_ar_seen_glitch
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_tb_top.dut.u_boot_rom_cov_bind::cg_ar_seen_glitch
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   3        0         3       100.00  
+
+
+Variables for Group  boot_tb_top.dut.u_boot_rom_cov_bind::cg_ar_seen_glitch
+
+
+VARIABLE             EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_ar_seen_state     2        0         2       100.00  100  1      1        0                    
+cp_lingering_arvalid 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  boot_tb_top.dut.u_boot_rom_cov_bind::cg_ar_seen_glitch
+
+
+CROSS               EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_seen_x_lingering 3        0         3       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ar_seen_state
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_ar_seen_state
+
+
+Bins
+
+NAME             COUNT AT LEAST 
+already_accepted 19329 1        
+idle_or_new_req  28483 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_lingering_arvalid
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_lingering_arvalid
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+lingering_ok 6443  1        
+no_lingering 41369 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_seen_x_lingering
+
+
+Samples crossed: cp_ar_seen_state cp_lingering_arvalid
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              3        0         3       100.00          
+Automatically Generated Cross Bins 3        0         3       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_seen_x_lingering
+
+
+Bins
+
+cp_ar_seen_state cp_lingering_arvalid COUNT AT LEAST 
+already_accepted lingering_ok         6443  1        
+already_accepted no_lingering         12886 1        
+idle_or_new_req  no_lingering         28483 1        
+
+
+User Defined Cross Bins for cx_seen_x_lingering
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+impossible 0     Excluded 
+
+
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_oob_latch
+
+===============================================================================
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_oob_latch
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_tb_top.dut.u_boot_rom_cov_bind::cg_oob_latch
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   4        0         4       100.00  
+
+
+Variables for Group  boot_tb_top.dut.u_boot_rom_cov_bind::cg_oob_latch
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_oob_lat  2        0         2       100.00  100  1      1        0                    
+cp_oob_pend 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  boot_tb_top.dut.u_boot_rom_cov_bind::cg_oob_latch
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_lat_x_pend 4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_oob_lat
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_oob_lat
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+oob      16761 1        
+in_range 31051 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_oob_pend
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_oob_pend
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+oob      16826 1        
+in_range 30986 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_lat_x_pend
+
+
+Samples crossed: cp_oob_lat cp_oob_pend
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for cx_lat_x_pend
+
+
+Bins
+
+cp_oob_lat cp_oob_pend COUNT AT LEAST 
+oob        oob         15313 1        
+oob        in_range    1448  1        
+in_range   oob         1513  1        
+in_range   in_range    29538 1        
+
+
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_write_fsm
+
+===============================================================================
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_write_fsm
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_tb_top.dut.u_boot_rom_cov_bind::cg_write_fsm
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 3        0         3       100.00  
+
+
+Variables for Group  boot_tb_top.dut.u_boot_rom_cov_bind::cg_write_fsm
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_aw_w_state 3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_aw_w_state
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_aw_w_state
+
+
+Excluded/Illegal bins
+
+NAME COUNT STATUS   
+both 0     Excluded 
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+w_only  1521  1        
+aw_only 1575  1        
+neither 44716 1        
+
+
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_bresp_slverr_only
+
+===============================================================================
+Group : boot_tb_top.dut.u_boot_rom_cov_bind::cg_bresp_slverr_only
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_tb_top.dut.u_boot_rom_cov_bind::cg_bresp_slverr_only
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 1        0         1       100.00  
+
+
+Variables for Group  boot_tb_top.dut.u_boot_rom_cov_bind::cg_bresp_slverr_only
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_bresp 1        0         1       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_bresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_bresp
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS  
+wrong 0     Illegal 
+
+
+Covered bins
+
+NAME            COUNT AT LEAST 
+slverr_expected 5862  1        
+
+
+Group : boot_rom_pkg::boot_rom_coverage::cg_rready_delay
+
+===============================================================================
+Group : boot_rom_pkg::boot_rom_coverage::cg_rready_delay
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/boot_env.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_rom_pkg::boot_rom_coverage::cg_rready_delay
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+
+
+Variables for Group  boot_rom_pkg::boot_rom_coverage::cg_rready_delay
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_rready_d 4        0         4       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rready_d
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_rready_d
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+long_d    501   1        
+medium_d  1569  1        
+short_d   4229  1        
+immediate 144   1        
+
+
+Group : boot_rom_pkg::boot_rom_coverage::cg_concurrent_rw
+
+===============================================================================
+Group : boot_rom_pkg::boot_rom_coverage::cg_concurrent_rw
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/boot_env.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_rom_pkg::boot_rom_coverage::cg_concurrent_rw
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+
+
+Variables for Group  boot_rom_pkg::boot_rom_coverage::cg_concurrent_rw
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_concurrent 2        0         2       100.00  100  1      1        0                    
+cp_txn_type   2        0         2       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_concurrent
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_concurrent
+
+
+Bins
+
+NAME                  COUNT AT LEAST 
+sequential            7301  1        
+read_write_concurrent 177   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_txn_type
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_txn_type
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+write 1035  1        
+read  6443  1        
+
+
+Group : boot_rom_pkg::boot_rom_coverage::cg_bready_delay
+
+===============================================================================
+Group : boot_rom_pkg::boot_rom_coverage::cg_bready_delay
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/boot_env.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_rom_pkg::boot_rom_coverage::cg_bready_delay
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+
+
+Variables for Group  boot_rom_pkg::boot_rom_coverage::cg_bready_delay
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_bready_d 4        0         4       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_bready_d
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_bready_d
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+long_d    6     1        
+medium_d  48    1        
+short_d   483   1        
+immediate 498   1        
+
+
+Group : boot_rom_pkg::boot_rom_coverage::cg_rresp
+
+===============================================================================
+Group : boot_rom_pkg::boot_rom_coverage::cg_rresp
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/boot_env.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_rom_pkg::boot_rom_coverage::cg_rresp
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   3        0         3       100.00  
+
+
+Variables for Group  boot_rom_pkg::boot_rom_coverage::cg_rresp
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_rresp 2        0         2       100.00  100  1      1        0                    
+cp_oob   2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  boot_rom_pkg::boot_rom_coverage::cg_rresp
+
+
+CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_rresp_x_oob 3        0         3       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rresp
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+slverr 1886  1        
+okay   4557  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_oob
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_oob
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+oob      2093  1        
+in_range 4350  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_rresp_x_oob
+
+
+Samples crossed: cp_rresp cp_oob
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              3        0         3       100.00          
+Automatically Generated Cross Bins 3        0         3       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_rresp_x_oob
+
+
+Bins
+
+cp_rresp cp_oob   COUNT AT LEAST 
+slverr   oob      1886  1        
+okay     oob      207   1        
+okay     in_range 4350  1        
+
+
+User Defined Cross Bins for cx_rresp_x_oob
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+impossible 0     Excluded 
+
+
+Group : boot_rom_pkg::boot_rom_coverage::cg_pipeline
+
+===============================================================================
+Group : boot_rom_pkg::boot_rom_coverage::cg_pipeline
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/boot_env.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_rom_pkg::boot_rom_coverage::cg_pipeline
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   7        0         7       100.00  
+
+
+Variables for Group  boot_rom_pkg::boot_rom_coverage::cg_pipeline
+
+
+VARIABLE          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_pipeline_depth 2        0         2       100.00  100  1      1        0                    
+cp_rready_delay   4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  boot_rom_pkg::boot_rom_coverage::cg_pipeline
+
+
+CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_pipe_x_delay 7        0         7       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_pipeline_depth
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_pipeline_depth
+
+
+Excluded/Illegal bins
+
+NAME    COUNT STATUS   
+slots_0 0     Excluded 
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+slots_2 6246  1        
+slots_1 197   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rready_delay
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_rready_delay
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+long_del   501   1        
+medium_del 1569  1        
+short_del  4229  1        
+immediate  144   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_pipe_x_delay
+
+
+Samples crossed: cp_pipeline_depth cp_rready_delay
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              7        0         7       100.00          
+Automatically Generated Cross Bins 7        0         7       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_pipe_x_delay
+
+
+Bins
+
+cp_pipeline_depth cp_rready_delay COUNT AT LEAST 
+slots_2           long_del        498   1        
+slots_2           medium_del      1455  1        
+slots_2           short_del       4149  1        
+slots_2           immediate       144   1        
+slots_1           long_del        3     1        
+slots_1           medium_del      114   1        
+slots_1           short_del       80    1        
+
+
+User Defined Cross Bins for cx_pipe_x_delay
+
+
+Excluded/Illegal bins
+
+NAME                COUNT STATUS   
+cold_start_overhead 0     Excluded 
+
+
+Group : boot_rom_pkg::boot_rom_coverage::cg_addr_region
+
+===============================================================================
+Group : boot_rom_pkg::boot_rom_coverage::cg_addr_region
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/boot_env.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_rom_pkg::boot_rom_coverage::cg_addr_region
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 6        0         6       100.00  
+Crosses   8        0         8       100.00  
+
+
+Variables for Group  boot_rom_pkg::boot_rom_coverage::cg_addr_region
+
+
+VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_addr_region  4        0         4       100.00  100  1      1        0                    
+cp_decode_check 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  boot_rom_pkg::boot_rom_coverage::cg_addr_region
+
+
+CROSS            EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_addr_x_decode 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_addr_region
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_addr_region
+
+
+Bins
+
+NAME      COUNT AT LEAST 
+oob_full  609   1        
+oob_high  9     1        
+oob_low   3     1        
+in_window 5822  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_decode_check
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_decode_check
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+strict  4294  1        
+lenient 2149  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_addr_x_decode
+
+
+Samples crossed: cp_addr_region cp_decode_check
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for cx_addr_x_decode
+
+
+Bins
+
+cp_addr_region cp_decode_check COUNT AT LEAST 
+oob_full       strict          406   1        
+oob_full       lenient         203   1        
+oob_high       strict          6     1        
+oob_high       lenient         3     1        
+oob_low        strict          2     1        
+oob_low        lenient         1     1        
+in_window      strict          3880  1        
+in_window      lenient         1942  1        
+
+
+Group : boot_rom_pkg::boot_rom_coverage::cg_write_order
+
+===============================================================================
+Group : boot_rom_pkg::boot_rom_coverage::cg_write_order
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/boot/boot_env.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   boot_rom_pkg::boot_rom_coverage::cg_write_order
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 3        0         3       100.00  
+
+
+Variables for Group  boot_rom_pkg::boot_rom_coverage::cg_write_order
+
+
+VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_write_order 3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_write_order
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_write_order
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+simultaneous 3     1        
+w_first      507   1        
+aw_first     525   1        
+
+

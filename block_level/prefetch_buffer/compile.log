@@ -3,7 +3,7 @@ PrefetchBuffer_assertion.sv PrefetchBuffer_pkg.sv PrefetchBuffer_tb_top.sv +defi
 -timescale=1ns/1ps -debug_access+all -cm line+cond+tgl+branch+assert -cm_dir simv_pb.vdb \
 -cm_hier coverage_exclude.cfg -o simv_pb -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Tue Jul  7 16:10:37 2026
+         Version U-2023.03_Full64 -- Thu Jul 16 10:18:41 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -443,7 +443,7 @@ if [ -x ../simv_pb ]; then chmod a-x ../simv_pb; fi
 g++  -o ../simv_pb      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_pb.daidir -Wl,-rpath=./simv_pb.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_118591_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
+_380441_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
 rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
 -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative \
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
@@ -451,4 +451,4 @@ rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -l
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_pb up to date
-CPU time: 5.095 seconds to compile + .135 seconds to elab + .402 seconds to link
+CPU time: 5.126 seconds to compile + .148 seconds to elab + .412 seconds to link

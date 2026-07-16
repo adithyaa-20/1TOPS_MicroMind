@@ -1,7 +1,7 @@
 package extend_unit_pkg;
     import uvm_pkg::*;
     `include "uvm_macros.svh"
-
+	import riscv_pkg::*; 
     `include "extend_unit_seq_item.sv"
     `include "extend_unit_sequencer.sv"
     `include "extend_unit_sequences.sv"

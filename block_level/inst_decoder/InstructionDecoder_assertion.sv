@@ -21,7 +21,7 @@ module InstructionDecoder_assertion #(
     input logic [REG_ADDR_W-1:0]   rs_1,
     input logic [REG_ADDR_W-1:0]   rs_2,
     input logic [REG_ADDR_W-1:0]   rd,
-    input logic [IMM_WIDTH-1:0]    imm,
+    input logic [IMM_WIDTH-1:7]    imm,
     input logic [REG_ADDR_W-1:0]   zimm,
     input logic csr_imm_sel,
     input logic illegal_inst,
@@ -89,7 +89,7 @@ module InstructionDecoder_assertion #(
 
     property p_csr_reg_variant;
         @(posedge clk)
-        (op_code == `OPCODE_SYSTEM && fn_3 inside {`FUNCT3_1, `FUNCT3_2, `FUNCT3_3}) |->
+        (inst_out[6:0] == `OPCODE_SYSTEM && fn_3 inside {`FUNCT3_1, `FUNCT3_2, `FUNCT3_3}) |->
             csr_enable && !csr_imm_sel;
     endproperty
     a_csr_reg_variant: assert property (p_csr_reg_variant)
@@ -97,7 +97,7 @@ module InstructionDecoder_assertion #(
 
     property p_csr_imm_variant;
         @(posedge clk)
-        (op_code == `OPCODE_SYSTEM && fn_3 inside {`FUNCT3_5, `FUNCT3_6, `FUNCT3_7}) |->
+        (inst_out[6:0] == `OPCODE_SYSTEM && fn_3 inside {`FUNCT3_5, `FUNCT3_6, `FUNCT3_7}) |->
             csr_enable && csr_imm_sel;
     endproperty
     a_csr_imm_variant: assert property (p_csr_imm_variant)

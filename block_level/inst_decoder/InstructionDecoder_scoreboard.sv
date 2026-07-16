@@ -63,14 +63,14 @@ class InstructionDecoder_scoreboard extends uvm_scoreboard;
             fn_7    = inst_out[31:25];
             rs_1    = inst_out[19:15];
             rd      = inst_out[11:7];
-            imm     = {{20{inst_out[31]}}, inst_out[31:20]};
+            imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_LTYPE) begin
             op_code = inst_out[6:0];
             fn_3    = inst_out[14:12];
             rs_1    = inst_out[19:15];
             rd      = inst_out[11:7];
-            imm     = {{20{inst_out[31]}}, inst_out[31:20]};
+            imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_JALR) begin
             fn_3 = inst_out[14:12];
@@ -78,7 +78,7 @@ class InstructionDecoder_scoreboard extends uvm_scoreboard;
                 op_code = inst_out[6:0];
                 rs_1    = inst_out[19:15];
                 rd      = inst_out[11:7];
-                imm     = {{20{inst_out[31]}}, inst_out[31:20]};
+                imm     = inst_out[31:7];
             end
             else
                 illegal_inst = 1'b1;
@@ -88,40 +88,36 @@ class InstructionDecoder_scoreboard extends uvm_scoreboard;
             fn_3    = inst_out[14:12];
             rs_1    = inst_out[19:15];
             rs_2    = inst_out[24:20];
-            imm     = {{20{inst_out[31]}}, inst_out[31:25], inst_out[11:7]};
+            imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_BTYPE) begin
             op_code = inst_out[6:0];
             fn_3    = inst_out[14:12];
             rs_1    = inst_out[19:15];
             rs_2    = inst_out[24:20];
-            imm     = {{19{inst_out[31]}}, inst_out[31], inst_out[7],
-                       inst_out[30:25], inst_out[11:8], 1'b0};
+            imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_LUI) begin
             op_code = inst_out[6:0];
             rd      = inst_out[11:7];
-            imm     = {inst_out[31:12], 12'b0};
+            imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_AUIPC) begin
             op_code = inst_out[6:0];
             rd      = inst_out[11:7];
-            imm     = {inst_out[31:12], 12'b0};
+            imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_JAL) begin
             op_code = inst_out[6:0];
             rd      = inst_out[11:7];
-            imm     = {{11{inst_out[31]}}, inst_out[31], inst_out[19:12],
-                       inst_out[20], inst_out[30:21], 1'b0};
+            imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
             fn_3 = inst_out[14:12];
             rd   = inst_out[11:7];
 
             if (fn_3 == `FUNCT3_0) begin
-                op_code = inst_out[6:0];
-                rs_1    = inst_out[19:15];
-                imm     = {{20{1'b0}}, inst_out[31:20]};
+                
 
                 if (inst_out[31:20] == 12'h000)
                     ecall = 1'b1;
@@ -131,16 +127,16 @@ class InstructionDecoder_scoreboard extends uvm_scoreboard;
                     mret = 1'b1;
             end
             else if (fn_3 == `FUNCT3_1 || fn_3 == `FUNCT3_2 || fn_3 == `FUNCT3_3) begin
-                op_code     = inst_out[6:0];
+                
                 rs_1        = inst_out[19:15];
-                imm         = {{20{1'b0}}, inst_out[31:20]};
+                
                 csr_enable  = 1'b1;
                 csr_imm_sel = 1'b0;
             end
             else if (fn_3 == `FUNCT3_5 || fn_3 == `FUNCT3_6 || fn_3 == `FUNCT3_7) begin
-                op_code     = inst_out[6:0];
+                
                 zimm        = inst_out[19:15];
-                imm         = {{20{1'b0}}, inst_out[31:20]};
+                
                 csr_enable  = 1'b1;
                 csr_imm_sel = 1'b1;
             end

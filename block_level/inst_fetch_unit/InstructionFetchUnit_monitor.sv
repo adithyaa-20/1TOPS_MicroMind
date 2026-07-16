@@ -31,6 +31,7 @@ class InstructionFetchUnit_mon_txn extends uvm_sequence_item;
   bit                stall_i;
   bit                instruction_access_fault;
   bit                illegal_state_req;
+  bit [1:0]          dut_state;
 
   `uvm_object_utils(InstructionFetchUnit_mon_txn)
 
@@ -96,6 +97,7 @@ class InstructionFetchUnit_monitor extends uvm_monitor;
     t.stall_i                    = vif.mon_cb.stall_i;
     t.instruction_access_fault   = vif.mon_cb.instruction_access_fault;
     t.illegal_state_req          = vif.mon_cb.illegal_state_req;
+    t.dut_state                  = vif.mon_cb.dut_state;
     ap.write(t);
   endfunction
 

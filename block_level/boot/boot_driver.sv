@@ -150,4 +150,49 @@ class boot_rom_driver extends uvm_driver #(axi_seq_item_base);
         vif.master_cb.bready  <= 1'b0;
     endtask
 
+    task directed_race_test();
+        logic [31:0] a_data, b_data;
+        logic [1:0]  a_resp, b_resp;
+
+        @(posedge vif.clk iff vif.rst_n === 1'b1);
+        repeat(2) @(vif.master_cb);
+
+        vif.master_cb.araddr  <= 32'h0000_0000;
+        vif.master_cb.arprot  <= 3'b000;
+        vif.master_cb.arvalid <= 1'b1;
+        @(vif.master_cb iff vif.master_cb.arready === 1'b1);
+        @(vif.master_cb);
+        vif.master_cb.arvalid <= 1'b0;
+        vif.master_cb.araddr  <= '0;
+
+        @(vif.master_cb iff vif.master_cb.rvalid === 1'b1);
+
+        vif.master_cb.rready  <= 1'b1;
+        vif.master_cb.araddr  <= 32'h0000_0004;
+        vif.master_cb.arprot  <= 3'b000;
+        vif.master_cb.arvalid <= 1'b1;
+
+        a_data = vif.master_cb.rdata;
+        a_resp = vif.master_cb.rresp;
+
+        @(vif.master_cb);
+        vif.master_cb.rready <= 1'b0;
+
+        @(vif.master_cb iff vif.master_cb.arready === 1'b1);
+        @(vif.master_cb);
+        vif.master_cb.arvalid <= 1'b0;
+        vif.master_cb.araddr  <= '0;
+
+        @(vif.master_cb iff vif.master_cb.rvalid === 1'b1);
+        vif.master_cb.rready <= 1'b1;
+        b_data = vif.master_cb.rdata;
+        b_resp = vif.master_cb.rresp;
+        @(vif.master_cb);
+        vif.master_cb.rready <= 1'b0;
+
+        `uvm_info("RACE_TEST",
+            $sformatf("Race window: A(addr=0x0)=0x%08h/%02b  B(addr=0x4)=0x%08h/%02b",
+                      a_data, a_resp, b_data, b_resp), UVM_LOW)
+    endtask
+
 endclass : boot_rom_driver

@@ -28,7 +28,7 @@ interface InstructionDecoder_if #(
     logic [REG_ADDR_W-1:0]   rs_2;
     logic [REG_ADDR_W-1:0]   rd;
 
-    logic [IMM_WIDTH-1:0]    imm;
+    logic [IMM_WIDTH-1:7]    imm;
     logic [REG_ADDR_W-1:0]   zimm;
 
     logic csr_imm_sel;

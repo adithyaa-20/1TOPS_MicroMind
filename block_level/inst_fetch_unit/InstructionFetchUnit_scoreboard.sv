@@ -8,7 +8,19 @@
 // computed from shadow state as of cycle N plus cycle-N inputs, then
 // compared against the monitor's cycle-(N+1) sample.
 //
-// FIX (this revision): stall_i is an external INPUT to the fetch unit
+// FIX (this revision): flush_i is now sampled UNCONDITIONALLY every cycle,
+// regardless of shadow_state -- mirroring the RTL's
+//   if (flush_i) flush_pending <= 1'b1;
+// placed ahead of the state case statement. Previously this model only set
+// next_flush_pending inside the ADDR/WAIT_R branches and explicitly cleared
+// it on every IDLE->ADDR launch. The RTL no longer clears flush_pending on
+// entry to IDLE at all -- it is only cleared on a completed WAIT_R handshake
+// or on illegal-state (`default`) recovery. Matching that here is required
+// or the model will diverge from (i.e. incorrectly flag) the current RTL,
+// which intentionally lets a flush_i pulse coinciding with an IDLE->ADDR
+// launch squash that very fetch.
+//
+// FIX (earlier revision): stall_i is an external INPUT to the fetch unit
 // (backpressure), not a derived busy-output. It is no longer checked as
 // (shadow_state != IDLE); instead it is consumed by advance_model() to
 // freeze the shadow FSM/capture logic on cycles where the DUT is stalled,
@@ -127,6 +139,11 @@ class InstructionFetchUnit_scoreboard extends uvm_subscriber #(InstructionFetchU
 
     next_state = shadow_state;
 
+    // Sample flush_i unconditionally, regardless of shadow_state. Mirrors
+    // the RTL's "if (flush_i) flush_pending <= 1'b1;" which now sits ahead
+    // of the state case statement rather than inside ADDR/WAIT_R only.
+    if (t.flush_i) next_flush_pending = 1'b1;
+
     // ---- Block 1: FSM control ----
     case (shadow_state)
       IDLE: begin
@@ -134,11 +151,12 @@ class InstructionFetchUnit_scoreboard extends uvm_subscriber #(InstructionFetchU
         next_arvalid       = 1'b1;
         next_pc_latched     = t.pc_current;
         next_state          = ADDR;
-        next_flush_pending  = 1'b0;
+        // NOTE: flush_pending is intentionally NOT cleared here. The RTL
+        // no longer resets it on IDLE->ADDR launch, so a flush_i pulse
+        // landing this same cycle now squashes the fetch being launched.
       end
 
       ADDR: begin
-        if (t.flush_i) next_flush_pending = 1'b1;
         if (t.axi_arvalid && t.axi_arready) begin
           next_arvalid = 1'b0;
           next_state    = WAIT_R;
@@ -146,7 +164,6 @@ class InstructionFetchUnit_scoreboard extends uvm_subscriber #(InstructionFetchU
       end
 
       WAIT_R: begin
-        if (t.flush_i) next_flush_pending = 1'b1;
         if (t.axi_rvalid && t.axi_rready) begin
           next_state          = IDLE;
           next_flush_pending  = 1'b0;

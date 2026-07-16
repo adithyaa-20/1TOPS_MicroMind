@@ -102,6 +102,21 @@ class boot_rom_oob_read_seq extends uvm_sequence #(axi_seq_item_base);
     function new(string name = "boot_rom_oob_read_seq"); super.new(name); endfunction
     task body();
         axi_rd_seq_item item;
+        logic [19:0] region_targets[3] = '{20'h0080, 20'h0800, 20'h8000};
+
+        foreach (region_targets[i]) begin
+            item = axi_rd_seq_item::type_id::create($sformatf("oob_region_%0d", i));
+            item.in_range_c.constraint_mode(0);
+            start_item(item);
+            if (!item.randomize() with {
+                araddr[31:12] == region_targets[i];
+                araddr[1:0]   == 2'b00;
+                rready_delay  == 0;
+            }) `uvm_fatal("SEQ_OOB", "Region-targeted randomize failed")
+            item.in_range_c.constraint_mode(1);
+            finish_item(item);
+            `uvm_info("SEQ_OOB", $sformatf("OOB region hit: addr=0x%08h", item.araddr), UVM_MEDIUM)
+        end
         for (int i = 0; i < num_oob; i++) begin
             item = axi_rd_seq_item::type_id::create($sformatf("oob_%0d", i));
 
@@ -415,9 +430,11 @@ class boot_rom_cr_bready_delay_seq extends uvm_sequence #(axi_seq_item_base);
         for (int i = 0; i < num_writes; i++) begin
             item = axi_wr_seq_item::type_id::create($sformatf("brd_%0d", i));
             start_item(item);
+            item.bready_delay_c.constraint_mode(0);
             if (!item.randomize() with {
                 bready_delay inside {[1:25]};
             }) `uvm_fatal("SEQ_TC31","Randomize failed")
+            item.bready_delay_c.constraint_mode(1);
             finish_item(item);
         end
     endtask
@@ -474,10 +491,12 @@ class boot_rom_stress_read_seq extends uvm_sequence #(axi_seq_item_base);
         for (int i = 0; i < num_reads; i++) begin
             item = axi_rd_seq_item::type_id::create($sformatf("stress_rd_%0d", i));
             start_item(item);
+            item.rready_delay_c.constraint_mode(0);
             if (!item.randomize() with {
                 araddr[31:12] == 20'h0; araddr[1:0] == 2'b00;
                 rready_delay  inside {[0:max_delay]};
             }) `uvm_fatal("SEQ_TC53","Randomize failed")
+            item.rready_delay_c.constraint_mode(1);
             finish_item(item);
         end
         `uvm_info("SEQ_TC53", $sformatf("Stress: %0d reads done", num_reads), UVM_LOW)
@@ -510,6 +529,20 @@ class boot_rom_full_seq extends uvm_sequence #(axi_seq_item_base);
 
         begin boot_rom_reset_sanity_seq s = boot_rom_reset_sanity_seq::type_id::create("s1");
             s.start(m_sequencer); end
+
+        begin
+            axi_rd_seq_item iso_rd;
+            #200;
+
+            iso_rd = axi_rd_seq_item::type_id::create("iso_slots1_immediate");
+            start_item(iso_rd);
+            if (!iso_rd.randomize() with {
+                araddr[31:12] == 20'h0; araddr[1:0] == 2'b00;
+                rready_delay  == 0;
+            }) `uvm_fatal("SEQ_ISO", "Isolated randomize failed")
+            finish_item(iso_rd);
+            #200;
+        end
 
         begin boot_rom_single_read_seq s = boot_rom_single_read_seq::type_id::create("s2");
             s.target_addr = 32'h0; s.start(m_sequencer); end

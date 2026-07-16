@@ -20,7 +20,7 @@ package RegisterFile_pkg;
     `include "RegisterFile_scoreboard.sv"
     `include "RegisterFile_coverage.sv"
     `include "RegisterFile_env.sv"
-    `include "RegisterFile_test.sv"
+   `include "RegisterFile_test.sv"
 
 endpackage
 
