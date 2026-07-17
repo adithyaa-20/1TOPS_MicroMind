@@ -1,0 +1,28 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+ 98.75  99.34  98.93  99.54 --      95.92 100.00 tb_top 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT     
+   98.75  99.34  98.93  99.54 --      95.92 100.00 dut 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                      
+     97.61  98.98  97.62 100.00 --      93.85 --     u_ControlUnit        
+    100.00 100.00 --     100.00 --     100.00 --     u_ExtendUnit         
+     99.77 100.00 100.00  99.07 --     100.00 --     u_InstructionDecoder 
+     99.89 100.00 100.00  99.56 --     100.00 --     u_RegisterFile       
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                          
+       99.56 --     --      99.56 --     --     --     u_RegisterFile_assertion 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT          
+    100.00 --     100.00 100.00 --     --     100.00 u_cu_sva 
+    100.00 --     --     100.00 --     --     100.00 u_eu_sva 
+     99.07 --     --      99.07 --     --     --     u_id_sva 
+

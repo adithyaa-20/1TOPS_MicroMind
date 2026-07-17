@@ -1,0 +1,25 @@
+Module Name,Module Type,Port Name,Direction,Width,Index,Comment Source,Comment 
+FetchStage,Top_Level,clk,INPUT,1,-,module port,--------------------------------...
+FetchStage,Top_Level,rst_n,INPUT,1,-,-,-
+FetchStage,Top_Level,pc_src,INPUT,3,[2:0],module port,--------------------------------...
+FetchStage,Top_Level,pc_freeze,INPUT,1,-,-,-
+FetchStage,Top_Level,pc_target,INPUT,32,[31:0],-,-
+FetchStage,Top_Level,jalr_pc,INPUT,32,[31:0],-,-
+FetchStage,Top_Level,mret_pc,INPUT,32,[31:0],-,-
+FetchStage,Top_Level,trap_pc,INPUT,32,[31:0],-,-
+FetchStage,Top_Level,if_id_stall,INPUT,1,-,module port,--------------------------------...
+FetchStage,Top_Level,instr_out,OUTPUT,32,[31:0],-,-
+FetchStage,Top_Level,pc_out,OUTPUT,32,[31:0],-,-
+FetchStage,Top_Level,buffer_empty,OUTPUT,1,-,-,-
+FetchStage,Top_Level,flush_i,INPUT,1,-,module port,--------------------------------...
+FetchStage,Top_Level,i_axi_araddr,OUTPUT,32,[31:0],-,-
+FetchStage,Top_Level,i_axi_arvalid,OUTPUT,1,-,-,-
+FetchStage,Top_Level,i_axi_arready,INPUT,1,-,-,-
+FetchStage,Top_Level,i_axi_rdata,INPUT,32,[31:0],-,-
+FetchStage,Top_Level,i_axi_rresp,INPUT,2,[1:0],-,-
+FetchStage,Top_Level,i_axi_rvalid,INPUT,1,-,-,-
+FetchStage,Top_Level,i_axi_rready,OUTPUT,1,-,-,-
+FetchStage,Top_Level,stall_i,OUTPUT,1,-,module port,--------------------------------...
+FetchStage,Top_Level,instruction_access_fault,OUTPUT,1,-,-,-
+FetchStage,Top_Level,pc_next_in,OUTPUT,32,[31:0],-,-
+FetchStage,Top_Level,pc_current,OUTPUT,32,[31:0],-,-

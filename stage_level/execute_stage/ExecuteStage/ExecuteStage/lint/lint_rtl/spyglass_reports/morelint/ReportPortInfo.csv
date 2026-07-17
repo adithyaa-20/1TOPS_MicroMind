@@ -1,0 +1,50 @@
+Module Name,Module Type,Port Name,Direction,Width,Index,Comment Source,Comment 
+ExecuteStage,Top_Level,clk,INPUT,1,-,module port,general 32-bit datapath width
+ExecuteStage,Top_Level,rst_n,INPUT,1,-,-,-
+ExecuteStage,Top_Level,op_code_ie,INPUT,7,[6:0],module port,--------------------------------...
+ExecuteStage,Top_Level,fn_3_ie,INPUT,3,[2:0],-,-
+ExecuteStage,Top_Level,mem_wr_ie,INPUT,1,-,-,-
+ExecuteStage,Top_Level,mem_r_ie,INPUT,1,-,-,-
+ExecuteStage,Top_Level,alu_src_ie,INPUT,1,-,-,-
+ExecuteStage,Top_Level,alu_ctrl_ie,INPUT,6,[5:0],-,-
+ExecuteStage,Top_Level,result_src_ie,INPUT,3,[2:0],-,-
+ExecuteStage,Top_Level,rd_1_ie,INPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,rd_2_ie,INPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,pc_out_ie,INPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,imm_ex_ie,INPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,pc_next_ie,INPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,inst_decoder_mret,INPUT,1,-,module port,--------------------------------...
+ExecuteStage,Top_Level,trap_taken,INPUT,1,-,-,-
+ExecuteStage,Top_Level,fw_1,INPUT,1,-,module port,--------------------------------...
+ExecuteStage,Top_Level,fw_2,INPUT,1,-,-,-
+ExecuteStage,Top_Level,csr_rdata,INPUT,32,[31:0],module port,--------------------------------...
+ExecuteStage,Top_Level,d_axi_araddr,OUTPUT,32,[31:0],module port,--------------------------------...
+ExecuteStage,Top_Level,d_axi_arvalid,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_arready,INPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_rdata,INPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,d_axi_rresp,INPUT,2,[1:0],-,-
+ExecuteStage,Top_Level,d_axi_rvalid,INPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_rready,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_awaddr,OUTPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,d_axi_awvalid,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_awready,INPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_wdata,OUTPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,d_axi_wstrb,OUTPUT,4,[3:0],-,-
+ExecuteStage,Top_Level,d_axi_wvalid,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_wready,INPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_bresp,INPUT,2,[1:0],-,-
+ExecuteStage,Top_Level,d_axi_bvalid,INPUT,1,-,-,-
+ExecuteStage,Top_Level,d_axi_bready,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,pc_src,OUTPUT,3,[2:0],module port,--------------------------------...
+ExecuteStage,Top_Level,pc_target_o,OUTPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,jalr_pc,OUTPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,inst_addr_misaligned,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,load_data,OUTPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,stall_d,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,load_fault,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,store_fault,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,md_busy,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,result,OUTPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,bad_address,OUTPUT,32,[31:0],-,-
+ExecuteStage,Top_Level,misalign_load,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,misalign_store,OUTPUT,1,-,-,-

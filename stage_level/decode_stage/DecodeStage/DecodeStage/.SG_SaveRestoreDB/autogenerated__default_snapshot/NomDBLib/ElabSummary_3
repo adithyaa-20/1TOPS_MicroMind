@@ -1,0 +1,49 @@
+================================================================================
+Elaborated Name: 'InstructionDecoder'
+    (RTL Design Unit name: 'InstructionDecoder', ../../block_level/inst_decoder/InstructionDecoder.v:3)
+     Parameters (Total: 7)
+         INST_WIDTH   = 32 (default: 32)
+         OPCODE_WIDTH = 7 (default: 7)
+         FUNCT3_WIDTH = 3 (default: 3)
+         FUNCT7_WIDTH = 7 (default: 7)
+         REG_ADDR_W   = 5 (default: 5)
+         IMM_WIDTH    = 32 (default: 32)
+         CSR_ADDR_W   = 12 (default: 12)
+     Instances (Total: 1): DecodeStage.u_InstructionDecoder 
+
+================================================================================
+
+Elaborated Name: 'ControlUnit'
+    (RTL Design Unit name: 'ControlUnit', ../../block_level/control_unit/ControlUnit.v:181)
+     Parameters (Total: 6)
+         OPCODE_W     = 7 (default: 7)
+         FUN3_W       = 3 (default: 3)
+         FUN7_W       = 7 (default: 7)
+         RESULT_SRC_W = 3 (default: 3)
+         ALU_CTRL_W   = 6 (default: 6)
+         IMM_SRC_W    = 3 (default: 3)
+     Instances (Total: 1): DecodeStage.u_ControlUnit 
+
+================================================================================
+
+Elaborated Name: 'RegisterFile'
+    (RTL Design Unit name: 'RegisterFile', ../../block_level/reg_file/RegisterFile.v:1)
+     Parameters (Total: 2)
+         WIDTH  = 32 (default: 32)
+         ADDR_W = 5 (default: 5)
+     Instances (Total: 1): DecodeStage.u_RegisterFile 
+
+================================================================================
+
+Elaborated Name: 'ExtendUnit'
+    (RTL Design Unit name: 'ExtendUnit', ../../block_level/extend_unit/extend_unit.v:3)
+     Parameters (Total: 1)
+         DATA_WIDTH = 32 (default: 32)
+     Instances (Total: 1): DecodeStage.u_ExtendUnit 
+
+================================================================================
+
+Elaborated Name: 'DecodeStage'
+    (RTL Design Unit name: 'DecodeStage', DecodeStage.sv:16)
+     Parameters (Total: 0)
+================================================================================

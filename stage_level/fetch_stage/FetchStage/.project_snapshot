@@ -1,0 +1,18 @@
+##Data Import Section
+
+read_file -type verilog FetchStage.sv
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/fetch_stage/FetchStage.prj #LineNumber:3
+read_file -type sgdc FetchStage.sgdc
+read_file -type waiver ./FetchStage/FetchStage/lint/lint_rtl/FetchStage_waiver_file.awl
+
+##Common Options Section
+
+set_option enableSV yes
+set_option top FetchStage
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

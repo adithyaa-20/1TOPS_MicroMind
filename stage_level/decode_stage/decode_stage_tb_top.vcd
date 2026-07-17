@@ -1,0 +1,2211 @@
+$date
+	Fri Jul 17 09:05:13 2026
+$end
+
+$version
+	Synopsys VCS version U-2023.03_Full64
+$end
+
+$timescale
+	1ps
+$end
+
+$comment Csum: 1 274f8fe12a797d56 $end
+
+
+$scope module tb_top $end
+$var reg 1 ! clk $end
+$var reg 1 " rst_n $end
+
+$scope begin unnamed$$_vcs_4 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_0 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_1 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_2 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_3 $end
+$upscope $end
+
+
+$scope module ds_if $end
+$var reg 1 # rst_n $end
+$var reg 32 $ instr_out [31:0] $end
+$var reg 32 % result_ex [31:0] $end
+$var reg 1 & reg_wr_ie $end
+$var reg 5 ' rd_ie [4:0] $end
+$var reg 1 ( illegal_inst $end
+$var reg 1 ) ecall $end
+$var reg 1 * ebreak $end
+$var reg 12 + csr_addr [11:0] $end
+$var reg 3 , funct3 [2:0] $end
+$var reg 5 - zimm [4:0] $end
+$var reg 1 . csr_imm_sel $end
+$var reg 1 / csr_enable $end
+$var reg 1 0 mret $end
+$var reg 1 1 use_rs1 $end
+$var reg 1 2 use_rs2 $end
+$var reg 5 3 rd_id [4:0] $end
+$var reg 7 4 op_code_id [6:0] $end
+$var reg 3 5 fn_3_id [2:0] $end
+$var reg 3 6 result_src_id [2:0] $end
+$var reg 1 7 mem_wr_id $end
+$var reg 1 8 mem_r_id $end
+$var reg 6 9 alu_ctrl_id [5:0] $end
+$var reg 1 : alu_src_id $end
+$var reg 1 ; reg_wr_id $end
+$var reg 32 < rd_1_id [31:0] $end
+$var reg 32 = rd_2_id [31:0] $end
+$var reg 32 > imm_ex_id [31:0] $end
+$var reg 1 ? clk $end
+$upscope $end
+
+
+$scope module id_if $end
+$var wire 1 @ clk $end
+$var reg 32 A inst_out [31:0] $end
+$var reg 7 B op_code [6:0] $end
+$var reg 3 C fn_3 [2:0] $end
+$var reg 7 D fn_7 [6:0] $end
+$var reg 5 E rs_1 [4:0] $end
+$var reg 5 F rs_2 [4:0] $end
+$var reg 5 G rd [4:0] $end
+$var reg 25 H imm [31:7] $end
+$var reg 5 I zimm [4:0] $end
+$var reg 1 J csr_imm_sel $end
+$var reg 1 K illegal_inst $end
+$var reg 1 L ecall $end
+$var reg 1 M ebreak $end
+$var reg 1 N csr_enable $end
+$var reg 1 O mret $end
+$upscope $end
+
+
+$scope module cu_vif $end
+$var reg 7 P op_code [6:0] $end
+$var reg 3 Q fn_3 [2:0] $end
+$var reg 7 R fn_7 [6:0] $end
+$var reg 7 S op_code_id [6:0] $end
+$var reg 3 T fn_3_id [2:0] $end
+$var reg 3 U result_src [2:0] $end
+$var reg 1 V mem_wr $end
+$var reg 1 W mem_r $end
+$var reg 6 X alu_ctrl [5:0] $end
+$var reg 1 Y alu_src $end
+$var reg 1 Z reg_wr $end
+$var reg 1 [ use_rs1 $end
+$var reg 1 \ use_rs2 $end
+$var reg 3 ] imm_src [2:0] $end
+$var reg 1 ^ clk $end
+$upscope $end
+
+
+$scope module rf_if $end
+$var reg 1 _ clk $end
+$var reg 1 ` rst_n $end
+$var reg 1 a reg_wr $end
+$var reg 5 b rs1 [4:0] $end
+$var reg 5 c rs2 [4:0] $end
+$var reg 5 d rd [4:0] $end
+$var reg 32 e wd [31:0] $end
+$var reg 32 f rd1 [31:0] $end
+$var reg 32 g rd2 [31:0] $end
+$upscope $end
+
+
+$scope module eu_if $end
+$var reg 25 h imm [31:7] $end
+$var reg 3 i imm_src [2:0] $end
+$var reg 32 j imm_ex [31:0] $end
+$var reg 1 k clk $end
+$upscope $end
+
+
+$scope module dut $end
+$var reg 32 l instr_out [31:0] $end
+$var reg 32 m result_ex [31:0] $end
+$var reg 1 n reg_wr_ie $end
+$var reg 5 o rd_ie [4:0] $end
+$var reg 1 p illegal_inst $end
+$var reg 1 q ecall $end
+$var reg 1 r ebreak $end
+$var reg 5 s zimm [4:0] $end
+$var reg 1 t csr_imm_sel $end
+$var reg 1 u csr_enable $end
+$var reg 1 v mret $end
+$var reg 1 w use_rs1 $end
+$var reg 1 x use_rs2 $end
+$var reg 7 y op_code_id [6:0] $end
+$var reg 3 z fn_3_id [2:0] $end
+$var reg 32 { rd_1_id [31:0] $end
+$var reg 32 | rd_2_id [31:0] $end
+$var reg 32 } imm_ex_id [31:0] $end
+$var reg 7 ~ op_code [6:0] $end
+$var reg 3 "! fn_3 [2:0] $end
+$var reg 7 "" fn_7 [6:0] $end
+$var reg 5 "# rs_1 [4:0] $end
+$var reg 5 "$ rs_2 [4:0] $end
+$var reg 5 "% rd [4:0] $end
+$var reg 25 "& imm [31:7] $end
+$var reg 3 "' result_src [2:0] $end
+$var reg 1 "( mem_wr $end
+$var reg 1 ") mem_r $end
+$var reg 6 "* alu_ctrl [5:0] $end
+$var reg 1 "+ alu_src $end
+$var reg 1 ", reg_wr $end
+$var reg 3 "- imm_src [2:0] $end
+$var reg 1 ". clk $end
+$var reg 1 "/ rst_n $end
+$var reg 12 "0 csr_addr [11:0] $end
+$var reg 3 "1 funct3 [2:0] $end
+$var reg 5 "2 rd_id [4:0] $end
+$var reg 3 "3 result_src_id [2:0] $end
+$var reg 1 "4 mem_wr_id $end
+$var reg 1 "5 mem_r_id $end
+$var reg 6 "6 alu_ctrl_id [5:0] $end
+$var reg 1 "7 alu_src_id $end
+$var reg 1 "8 reg_wr_id $end
+
+$scope module u_InstructionDecoder $end
+$var wire 32 "9 inst_out [31:0] $end
+$var reg 7 ": op_code [6:0] $end
+$var reg 3 "; fn_3 [2:0] $end
+$var reg 7 "< fn_7 [6:0] $end
+$var reg 5 "= rs_1 [4:0] $end
+$var reg 5 "> rs_2 [4:0] $end
+$var reg 5 "? rd [4:0] $end
+$var reg 25 "@ imm [31:7] $end
+$var reg 5 "A zimm [4:0] $end
+$var reg 1 "B csr_imm_sel $end
+$var reg 1 "C illegal_inst $end
+$var reg 1 "D ecall $end
+$var reg 1 "E ebreak $end
+$var reg 1 "F csr_enable $end
+$var reg 1 "G mret $end
+$upscope $end
+
+
+$scope module u_ControlUnit $end
+$var wire 7 "H op_code [6:0] $end
+$var wire 3 "I fn_3 [2:0] $end
+$var wire 7 "J fn_7 [6:0] $end
+$var reg 7 "K op_code_id [6:0] $end
+$var reg 3 "L fn_3_id [2:0] $end
+$var reg 3 "M result_src [2:0] $end
+$var reg 1 "N mem_wr $end
+$var reg 1 "O mem_r $end
+$var reg 6 "P alu_ctrl [5:0] $end
+$var reg 1 "Q alu_src $end
+$var reg 1 "R reg_wr $end
+$var reg 1 "S use_rs1 $end
+$var reg 1 "T use_rs2 $end
+$var reg 3 "U imm_src [2:0] $end
+$upscope $end
+
+
+$scope module u_RegisterFile $end
+$var wire 1 "V clk $end
+$var wire 1 "W rst_n $end
+$var wire 1 "X reg_wr $end
+$var wire 5 "Y rs1 [4:0] $end
+$var wire 5 "Z rs2 [4:0] $end
+$var wire 5 "[ rd [4:0] $end
+$var wire 32 "\ wd [31:0] $end
+$var wire 32 "] rd1 [31:0] $end
+$var wire 32 "^ rd2 [31:0] $end
+$var integer 32 "_ k $end
+
+$scope module u_RegisterFile_assertion $end
+$var wire 1 "X reg_wr $end
+$var wire 5 "Y rs1 [4:0] $end
+$var wire 5 "Z rs2 [4:0] $end
+$var wire 5 "[ rd [4:0] $end
+$var wire 32 "\ wd [31:0] $end
+$var wire 32 "] rd1 [31:0] $end
+$var wire 32 "^ rd2 [31:0] $end
+$var wire 1 "V clk $end
+$var wire 1 "W rst_n $end
+
+$scope task _$$txp______assert_a_x0_read1 $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_x0_read2 $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_x0_read1 $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_x0_read2 $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_write_then_read1 $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_write_then_read2 $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_no_x_rd1 $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_no_x_rd2 $end
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+
+$scope module u_ExtendUnit $end
+$var wire 25 "` imm [31:7] $end
+$var wire 3 "a imm_src [2:0] $end
+$var reg 32 "b imm_ex [31:0] $end
+
+$scope begin comb_extend_unit $end
+$upscope $end
+
+$upscope $end
+
+
+$scope module u_id_sva $end
+$var reg 32 "c inst_out [31:0] $end
+$var reg 7 "d op_code [6:0] $end
+$var reg 3 "e fn_3 [2:0] $end
+$var reg 7 "f fn_7 [6:0] $end
+$var reg 5 "g rs_1 [4:0] $end
+$var reg 5 "h rs_2 [4:0] $end
+$var reg 5 "i rd [4:0] $end
+$var reg 1 "j csr_imm_sel $end
+$var reg 1 "k illegal_inst $end
+$var reg 1 "l ecall $end
+$var reg 1 "m ebreak $end
+$var reg 1 "n csr_enable $end
+$var reg 1 "o mret $end
+$var reg 1 "p clk $end
+$var reg 25 "q imm [31:7] $end
+$var reg 5 "r zimm [4:0] $end
+
+$scope task _$$txp______assert_a_rtype_fields $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_illegal_opcode $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_jalr_illegal_fn3 $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_ecall_onehot $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_ebreak_onehot $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_mret_onehot $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_csr_reg_variant $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_csr_imm_variant $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_illegal_no_side_effects $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_rtype_fields $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_illegal_opcode $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_jalr_illegal_fn3 $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_ecall_onehot $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_ebreak_onehot $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_mret_onehot $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_csr_reg_variant $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_csr_imm_variant $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_illegal_no_side_effects $end
+$upscope $end
+
+$upscope $end
+
+
+$scope module u_cu_sva $end
+$var reg 7 "s op_code [6:0] $end
+$var reg 3 "t fn_3 [2:0] $end
+$var reg 7 "u fn_7 [6:0] $end
+$var reg 7 "v op_code_id [6:0] $end
+$var reg 3 "w fn_3_id [2:0] $end
+$var reg 3 "x result_src [2:0] $end
+$var reg 1 "y mem_wr $end
+$var reg 1 "z mem_r $end
+$var reg 6 "{ alu_ctrl [5:0] $end
+$var reg 1 "| reg_wr $end
+$var reg 1 "} use_rs2 $end
+$var reg 3 "~ imm_src [2:0] $end
+$var wire 1 #! is_rtype $end
+$var wire 1 #" is_load $end
+$var wire 1 ## is_store $end
+$var wire 1 #$ is_branch $end
+$var wire 1 #% is_jal $end
+$var wire 1 #& is_jalr $end
+$var wire 1 #' is_lui $end
+$var wire 1 #( is_auipc $end
+$var wire 1 #) is_valid $end
+$var wire 1 #* is_mext $end
+$var wire 1 #+ uses_fn3 $end
+$var reg 1 #, clk $end
+$var reg 1 #- alu_src $end
+$var reg 1 #. use_rs1 $end
+$var wire 1 #/ is_itype $end
+
+$scope task _$$txp______assert_A01_REG_WR_STORE_BRANCH $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A02_MEM_MUTEX $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A03_MEM_WR_NO_REG_WR $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A04_MEM_R_NO_MEM_WR $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A05_OPCODE_ID_PASS $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A06_FN3_ID_PASS $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A07_MEXT_RESULT_MD $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A08_RTYPE_RESULT_ALU $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A09_LOAD_RESULT_MEM $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A10_JAL_RESULT_NEXT $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A11_JALR_RESULT_NEXT $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A12_LUI_RESULT_IMM $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A13_AUIPC_RESULT_TARGET $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A14_USE_RS2_ONLY_RSTB $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A15_ILLEGAL_MEM_ZERO $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A17_IMM_STYPE_ONLY_STORE $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A18_IMM_BTYPE_ONLY_BRANCH $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C01_STORE_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C02_BRANCH_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C03_MEM_MUT_SAFE $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C04_MEXT_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C05_JAL_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C06_JALR_FN3_0_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C07_LUI_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C08_AUIPC_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C09_ILLEGAL_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C10_USE_RS2_SET $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A01_REG_WR_STORE_BRANCH $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A02_MEM_MUTEX $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A03_MEM_WR_NO_REG_WR $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A04_MEM_R_NO_MEM_WR $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A05_OPCODE_ID_PASS $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A06_FN3_ID_PASS $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A07_MEXT_RESULT_MD $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A08_RTYPE_RESULT_ALU $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A09_LOAD_RESULT_MEM $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A10_JAL_RESULT_NEXT $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A11_JALR_RESULT_NEXT $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A12_LUI_RESULT_IMM $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A13_AUIPC_RESULT_TARGET $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A14_USE_RS2_ONLY_RSTB $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A15_ILLEGAL_MEM_ZERO $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A16_ALU_CTRL_NO_XZ $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A17_IMM_STYPE_ONLY_STORE $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A18_IMM_BTYPE_ONLY_BRANCH $end
+$upscope $end
+
+$upscope $end
+
+
+$scope module u_eu_sva $end
+$var reg 25 #0 imm [31:7] $end
+$var reg 3 #1 imm_src [2:0] $end
+$var reg 32 #2 imm_ex [31:0] $end
+$var reg 1 #3 clk $end
+
+$scope task _$$txp_fail_action_A01_I_TYPE_FULL $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A02_S_TYPE_FULL $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A03_B_TYPE_LSB_ZERO $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A04_U_TYPE_FULL $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A05_J_TYPE_LSB_ZERO $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A06_J_TYPE_SIGN_EXT $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A07_NO_XZ_OUTPUT $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A08_POS_SIGN_EXT $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A09_NEG_SIGN_EXT $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A01_I_TYPE_FULL $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A02_S_TYPE_FULL $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A03_B_TYPE_LSB_ZERO $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A04_U_TYPE_FULL $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A05_J_TYPE_LSB_ZERO $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A06_J_TYPE_SIGN_EXT $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A07_NO_XZ_OUTPUT $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A08_POS_SIGN_EXT $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A09_NEG_SIGN_EXT $end
+$upscope $end
+
+
+$scope task _$$txp______assert_A10_COMBINATIONAL $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C01_I_TYPE_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C02_S_TYPE_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C03_B_TYPE_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C04_U_LUI_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C05_U_AUIPC_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C06_J_TYPE_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C07_JALR_SEEN $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C08_SIGN_BIT_NEG $end
+$upscope $end
+
+
+$scope task _$$txp______assert_C09_SIGN_BIT_POS $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_A10_COMBINATIONAL $end
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+$enddefinitions $end
+
+#0
+$dumpvars
+0!
+0"
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx >
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx =
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx <
+bxxxxxx 9
+bxxx 6
+bxxx 5
+bxxxxxxx 4
+bxxxxx 3
+bxxxxx -
+bxxx ,
+bxxxxxxxxxxxx +
+bxxxxx '
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx %
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx $
+bxxxxx I
+bxxxxxxxxxxxxxxxxxxxxxxxxx H
+bxxxxx G
+bxxxxx F
+bxxxxx E
+bxxxxxxx D
+bxxx C
+bxxxxxxx B
+b00000000000000000000000000000000 A
+bxxx ]
+bxxxxxx X
+bxxx U
+bxxx T
+bxxxxxxx S
+bxxxxxxx R
+bxxx Q
+bxxxxxxx P
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx g
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx f
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx e
+bxxxxx d
+bxxxxx c
+bxxxxx b
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx j
+bxxx i
+bxxxxxxxxxxxxxxxxxxxxxxxxx h
+x"Q
+x"O
+x"N
+x"R
+x"S
+x"T
+x"F
+x"B
+x"E
+x"D
+x"C
+x"G
+x"X
+bxxxxxx "*
+bxxxxxx "6
+bxxxxxxxxxxxx "0
+bxxx "!
+bxxx z
+bxxxxxxx ""
+bxxx "1
+bxxxxxxxxxxxxxxxxxxxxxxxxx "&
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx }
+bxxx "-
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "9
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx l
+b00000000000000000000000000100000 "_
+bxxxxxxx ~
+bxxxxxxx y
+bxxxxx "%
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "]
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "^
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx {
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx |
+bxxxxx "2
+bxxxxx o
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx m
+bxxx "'
+bxxx "3
+bxxxxx "Y
+bxxxxx "Z
+bxxxxx "#
+bxxxxx "$
+bxxxxxx "P
+bxxx "I
+bxxx "L
+bxxxxxxx "J
+bxxx "U
+bxxxxxxx "H
+bxxxxxxx "K
+bxxx "M
+bxxx ";
+bxxxxxxx "<
+bxxxxxxxxxxxxxxxxxxxxxxxxx "@
+bxxxxxxx ":
+bxxxxx "?
+bxxxxx "=
+bxxxxx ">
+bxxxxx "A
+bxxxxx "[
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "\
+bxxxxx s
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "b
+bxxx "e
+bxxxxxxx "f
+bxxxxxxxxxxxxxxxxxxxxxxxxx "q
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "c
+bxxxxxxx "d
+bxxxxx "i
+bxxxxx "g
+bxxxxx "h
+bxxxxx "r
+x#(
+x#$
+x#/
+x#%
+x#&
+x#"
+x#'
+x#*
+x#!
+x##
+x#)
+x#+
+bxxxxxx "{
+bxxx "t
+bxxx "w
+bxxxxxxx "u
+bxxx "~
+bxxxxxxx "s
+bxxxxxxx "v
+bxxx "x
+bxxxxxxxxxxxxxxxxxxxxxxxxx #0
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #2
+bxxx #1
+0#
+0`
+0"/
+0_
+0".
+0"p
+0#,
+0#3
+0@
+x&
+xn
+xt
+x"j
+xJ
+x.
+xp
+x"k
+xK
+x(
+xq
+x"l
+xL
+x)
+xr
+x"m
+xM
+x*
+xu
+x"n
+xN
+x/
+xv
+x"o
+xO
+x0
+x"(
+x"4
+x"y
+xV
+x7
+x")
+x"5
+x"z
+xW
+x8
+x"+
+x"7
+x#-
+xY
+x:
+x",
+x"8
+x"|
+xZ
+x;
+xw
+x#.
+x[
+x1
+xx
+x"}
+x\
+x2
+0?
+0^
+0k
+xa
+0"W
+0"V
+bxxxxxxxxxxxxxxxxxxxxxxxxx "`
+bxxx "a
+$end
+#5000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000000000000000000000000000 $
+b00000000000000000000000000000000 l
+b00000000000000000000000000000000 "c
+b00000000000000000000000000000000 "9
+b00000000000000000000000000000000 %
+b00000000000000000000000000000000 m
+b00000000000000000000000000000000 "\
+0&
+0n
+0a
+0"X
+b00000 '
+b00000 o
+b00000 "[
+b000 "1
+b000000000000 "0
+b00000000000000000000000000000000 e
+b00000 d
+0"G
+0v
+0"o
+0O
+00
+0"F
+0u
+0"n
+0N
+0/
+0"E
+0r
+0"m
+0M
+0*
+0"D
+0q
+0"l
+0L
+0)
+1"C
+1p
+1"k
+1K
+1(
+0"B
+0t
+0"j
+0J
+0.
+b00000 "A
+b00000 s
+b00000 "r
+b00000 -
+b00000 I
+b0000000000000000000000000 "@
+b0000000000000000000000000 "&
+b0000000000000000000000000 "`
+b0000000000000000000000000 #0
+b0000000000000000000000000 "q
+b0000000000000000000000000 H
+b0000000000000000000000000 h
+b00000 "?
+b00000 "%
+b00000 "2
+b00000 3
+b00000 "i
+b00000 G
+b00000 ">
+b00000 "$
+b00000 "Z
+b00000 "h
+b00000 F
+b00000 c
+b00000 "=
+b00000 "#
+b00000 "Y
+b00000 "g
+b00000 E
+b00000 b
+b0000000 "<
+b0000000 ""
+b0000000 "J
+b0000000 "u
+0#*
+b0000000 "f
+b0000000 D
+b0000000 R
+b000 ";
+b000 "!
+b000 "I
+b000 "t
+b000 "e
+b000 C
+b000 Q
+b0000000 ":
+b0000000 ~
+b0000000 "H
+b0000000 "s
+0#(
+0#'
+0#&
+0#%
+0#$
+0##
+0#"
+0#/
+0#!
+b0000000 "d
+b0000000 B
+b0000000 P
+b000 ,
+b000000000000 +
+b00000000000000000000000000000000 "b
+b00000000000000000000000000000000 }
+b00000000000000000000000000000000 #2
+b00000000000000000000000000000000 >
+b00000000000000000000000000000000 j
+b00000000000000000000000000000000 "^
+b00000000000000000000000000000000 |
+b00000000000000000000000000000000 =
+b00000000000000000000000000000000 g
+b00000000000000000000000000000000 "]
+b00000000000000000000000000000000 {
+b00000000000000000000000000000000 <
+b00000000000000000000000000000000 f
+b000 "L
+b000 z
+b000 "w
+b000 5
+b000 T
+b0000000 "K
+b0000000 y
+b0000000 "v
+b0000000 4
+b0000000 S
+0"T
+0x
+0"}
+0\
+02
+0"S
+0w
+0#.
+0[
+01
+b000 "M
+b000 "'
+b000 "3
+b000 6
+b000 "x
+b000 U
+b000000 "P
+b000000 "*
+b000000 "6
+b000000 9
+b000000 "{
+b000000 X
+b000 "U
+b000 "-
+b000 "a
+b000 #1
+b000 "~
+b000 ]
+b000 i
+0"R
+0",
+0"8
+0"|
+0Z
+0;
+0"Q
+0"+
+0"7
+0#-
+0Y
+0:
+0"O
+0")
+0"5
+0"z
+0W
+08
+0"N
+0"(
+0"4
+0"y
+0V
+07
+0#+
+0#)
+#6000
+b0110011 P
+#10000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#15000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+#20000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#25000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+#30000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#35000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+1"
+1#
+1`
+1"/
+1"W
+b01000000001100010000000010110011 $
+b01000000001100010000000010110011 l
+b01000000001100010000000010110011 "c
+b01000000001100010000000010110011 "9
+b01111100000110011001010010110011 %
+b01111100000110011001010010110011 m
+b01111100000110011001010010110011 "\
+b01010 '
+b01010 o
+b01010 "[
+b010000000011 "0
+b01000000001100010000000010110011 A
+b01111100000110011001010010110011 e
+b01010 d
+0"C
+0p
+0"k
+0K
+0(
+b00001 "?
+b00001 "%
+b00001 "2
+b00001 3
+b00001 "i
+b00001 G
+b00011 ">
+b00011 "$
+b00011 "Z
+b00011 "h
+b00011 F
+b00011 c
+b00010 "=
+b00010 "#
+b00010 "Y
+b00010 "g
+b00010 E
+b00010 b
+b0100000 "<
+b0100000 ""
+b0100000 "J
+b0100000 "u
+b0100000 "f
+b0100000 D
+b0100000 R
+b0110011 ":
+b0110011 ~
+b0110011 "H
+b0110011 "s
+1#!
+b0110011 "d
+b0110011 B
+b010000000011 +
+b0110011 "K
+b0110011 y
+b0110011 "v
+b0110011 4
+b0110011 S
+1"T
+1x
+1"}
+1\
+12
+1"S
+1w
+1#.
+1[
+11
+b000010 "P
+b000010 "*
+b000010 "6
+b000010 9
+b000010 "{
+b000010 X
+1"R
+1",
+1"8
+1"|
+1Z
+1;
+1#+
+1#)
+#40000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#45000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000001100010001000010110011 $
+b00000000001100010001000010110011 l
+b00000000001100010001000010110011 "c
+b00000000001100010001000010110011 "9
+b10011010100110001111110000110110 %
+b10011010100110001111110000110110 m
+b10011010100110001111110000110110 "\
+b11001 '
+b11001 o
+b11001 "[
+b001 "1
+b000000000011 "0
+b00000000001100010001000010110011 A
+b10011010100110001111110000110110 e
+b11001 d
+b0000000 "<
+b0000000 ""
+b0000000 "J
+b0000000 "u
+b0000000 "f
+b0000000 D
+b0000000 R
+b001 ";
+b001 "!
+b001 "I
+b001 "t
+b001 "e
+b001 C
+b001 Q
+b001 ,
+b000000000011 +
+b001 "L
+b001 z
+b001 "w
+b001 5
+b001 T
+b000110 "P
+b000110 "*
+b000110 "6
+b000110 9
+b000110 "{
+b000110 X
+#50000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#55000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000001100010010000010110011 $
+b00000000001100010010000010110011 l
+b00000000001100010010000010110011 "c
+b00000000001100010010000010110011 "9
+b10100110011110001011000101101110 %
+b10100110011110001011000101101110 m
+b10100110011110001011000101101110 "\
+1&
+1n
+1a
+1"X
+b10101 '
+b10101 o
+b10101 "[
+b010 "1
+b00000000001100010010000010110011 A
+b10100110011110001011000101101110 e
+b10101 d
+b010 ";
+b010 "!
+b010 "I
+b010 "t
+b010 "e
+b010 C
+b010 Q
+b010 ,
+b010 "L
+b010 z
+b010 "w
+b010 5
+b010 T
+b001001 "P
+b001001 "*
+b001001 "6
+b001001 9
+b001001 "{
+b001001 X
+#60000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#65000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000010100010101000010010011 $
+b00000000010100010101000010010011 l
+b00000000010100010101000010010011 "c
+b00000000010100010101000010010011 "9
+b11010011010001011010110101100010 %
+b11010011010001011010110101100010 m
+b11010011010001011010110101100010 "\
+b11111 '
+b11111 o
+b11111 "[
+b101 "1
+b000000000101 "0
+b00000000010100010101000010010011 A
+b11010011010001011010110101100010 e
+b11111 d
+b0000000001010001010100001 "@
+b0000000001010001010100001 "&
+b0000000001010001010100001 "`
+b0000000001010001010100001 #0
+b0000000001010001010100001 "q
+b0000000001010001010100001 H
+b0000000001010001010100001 h
+b00000 ">
+b00000 "$
+b00000 "Z
+b00000 "h
+b00000 F
+b00000 c
+b101 ";
+b101 "!
+b101 "I
+b101 "t
+b101 "e
+b101 C
+b101 Q
+b0010011 ":
+b0010011 ~
+b0010011 "H
+b0010011 "s
+1#/
+0#!
+b0010011 "d
+b0010011 B
+b0010011 P
+b101 ,
+b000000000101 +
+b00000000000000000000000000000101 "b
+b00000000000000000000000000000101 }
+b00000000000000000000000000000101 #2
+b00000000000000000000000000000101 >
+b00000000000000000000000000000101 j
+b101 "L
+b101 z
+b101 "w
+b101 5
+b101 T
+b0010011 "K
+b0010011 y
+b0010011 "v
+b0010011 4
+b0010011 S
+0"T
+0x
+0"}
+0\
+02
+b010000 "P
+b010000 "*
+b010000 "6
+b010000 9
+b010000 "{
+b010000 X
+1"Q
+1"+
+1"7
+1#-
+1Y
+1:
+#70000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#75000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b01000000010100010101000010010011 $
+b01000000010100010101000010010011 l
+b01000000010100010101000010010011 "c
+b01000000010100010101000010010011 "9
+b11000101101001110100001011100100 %
+b11000101101001110100001011100100 m
+b11000101101001110100001011100100 "\
+0&
+0n
+0a
+0"X
+b00100 '
+b00100 o
+b00100 "[
+b010000000101 "0
+b01000000010100010101000010010011 A
+b11000101101001110100001011100100 e
+b00100 d
+b0100000001010001010100001 "@
+b0100000001010001010100001 "&
+b0100000001010001010100001 "`
+b0100000001010001010100001 #0
+b0100000001010001010100001 "q
+b0100000001010001010100001 H
+b0100000001010001010100001 h
+b0100000 "<
+b0100000 ""
+b0100000 "J
+b0100000 "u
+b0100000 "f
+b0100000 D
+b0100000 R
+b010000000101 +
+b00000000000000000000010000000101 "b
+b00000000000000000000010000000101 }
+b00000000000000000000010000000101 #2
+b00000000000000000000010000000101 >
+b00000000000000000000010000000101 j
+b010001 "P
+b010001 "*
+b010001 "6
+b010001 9
+b010001 "{
+b010001 X
+#80000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#85000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000010000010000000010000011 $
+b00000000010000010000000010000011 l
+b00000000010000010000000010000011 "c
+b00000000010000010000000010000011 "9
+b01110101011100100101100011110111 %
+b01110101011100100101100011110111 m
+b01110101011100100101100011110111 "\
+b11101 '
+b11101 o
+b11101 "[
+b000 "1
+b000000000100 "0
+b00000000010000010000000010000011 A
+b01110101011100100101100011110111 e
+b11101 d
+b0000000001000001000000001 "@
+b0000000001000001000000001 "&
+b0000000001000001000000001 "`
+b0000000001000001000000001 #0
+b0000000001000001000000001 "q
+b0000000001000001000000001 H
+b0000000001000001000000001 h
+b0000000 "<
+b0000000 ""
+b0000000 "J
+b0000000 "u
+b0000000 "f
+b0000000 D
+b0000000 R
+b000 ";
+b000 "!
+b000 "I
+b000 "t
+b000 "e
+b000 C
+b000 Q
+b0000011 ":
+b0000011 ~
+b0000011 "H
+b0000011 "s
+1#"
+0#/
+b0000011 "d
+b0000011 B
+b0000011 P
+b000 ,
+b000000000100 +
+b00000000000000000000000000000100 "b
+b00000000000000000000000000000100 }
+b00000000000000000000000000000100 #2
+b00000000000000000000000000000100 >
+b00000000000000000000000000000100 j
+b000 "L
+b000 z
+b000 "w
+b000 5
+b000 T
+b0000011 "K
+b0000011 y
+b0000011 "v
+b0000011 4
+b0000011 S
+b001 "M
+b001 "'
+b001 "3
+b001 6
+b001 "x
+b001 U
+b010100 "P
+b010100 "*
+b010100 "6
+b010100 9
+b010100 "{
+b010100 X
+1"O
+1")
+1"5
+1"z
+1W
+18
+#90000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#95000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000000000010001000011100111 $
+b00000000000000010001000011100111 l
+b00000000000000010001000011100111 "c
+b00000000000000010001000011100111 "9
+b01001000100111000111101111000111 %
+b01001000100111000111101111000111 m
+b01001000100111000111101111000111 "\
+b11100 '
+b11100 o
+b11100 "[
+b001 "1
+b000000000000 "0
+b00000000000000010001000011100111 A
+b01001000100111000111101111000111 e
+b11100 d
+1"C
+1p
+1"k
+1K
+1(
+b0000000000000000000000000 "@
+b0000000000000000000000000 "&
+b0000000000000000000000000 "`
+b0000000000000000000000000 #0
+b0000000000000000000000000 "q
+b0000000000000000000000000 H
+b0000000000000000000000000 h
+b00000 "?
+b00000 "%
+b00000 "2
+b00000 3
+b00000 "i
+b00000 G
+b00000 "=
+b00000 "#
+b00000 "Y
+b00000 "g
+b00000 E
+b00000 b
+b001 ";
+b001 "!
+b001 "I
+b001 "t
+b001 "e
+b001 C
+b001 Q
+b0000000 ":
+b0000000 ~
+b0000000 "H
+b0000000 "s
+0#"
+b0000000 "d
+b0000000 B
+b0000000 P
+b001 ,
+b000000000000 +
+b00000000000000000000000000000000 "b
+b00000000000000000000000000000000 }
+b00000000000000000000000000000000 #2
+b00000000000000000000000000000000 >
+b00000000000000000000000000000000 j
+b0000000 "K
+b0000000 y
+b0000000 "v
+b0000000 4
+b0000000 S
+0"S
+0w
+0#.
+0[
+01
+b000 "M
+b000 "'
+b000 "3
+b000 6
+b000 "x
+b000 U
+b000000 "P
+b000000 "*
+b000000 "6
+b000000 9
+b000000 "{
+b000000 X
+0"R
+0",
+0"8
+0"|
+0Z
+0;
+0"Q
+0"+
+0"7
+0#-
+0Y
+0:
+0"O
+0")
+0"5
+0"z
+0W
+08
+0#+
+0#)
+#100000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#105000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000000000000000000001110011 $
+b00000000000000000000000001110011 l
+b00000000000000000000000001110011 "c
+b00000000000000000000000001110011 "9
+b01000101100001001111011110110111 %
+b01000101100001001111011110110111 m
+b01000101100001001111011110110111 "\
+b10110 '
+b10110 o
+b10110 "[
+b000 "1
+b00000000000000000000000001110011 A
+b01000101100001001111011110110111 e
+b10110 d
+1"D
+1q
+1"l
+1L
+1)
+0"C
+0p
+0"k
+0K
+0(
+b000 ";
+b000 "!
+b000 "I
+b000 "t
+b000 "e
+b000 C
+b000 Q
+b000 ,
+#110000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#115000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000000100010001000011110011 $
+b00000000000100010001000011110011 l
+b00000000000100010001000011110011 "c
+b00000000000100010001000011110011 "9
+b11011111100001000001001111011000 %
+b11011111100001000001001111011000 m
+b11011111100001000001001111011000 "\
+1&
+1n
+1a
+1"X
+b11111 '
+b11111 o
+b11111 "[
+b001 "1
+b000000000001 "0
+b00000000000100010001000011110011 A
+b11011111100001000001001111011000 e
+b11111 d
+1"F
+1u
+1"n
+1N
+1/
+0"D
+0q
+0"l
+0L
+0)
+b00001 "?
+b00001 "%
+b00001 "2
+b00001 3
+b00001 "i
+b00001 G
+b00010 "=
+b00010 "#
+b00010 "Y
+b00010 "g
+b00010 E
+b00010 b
+b001 ";
+b001 "!
+b001 "I
+b001 "t
+b001 "e
+b001 C
+b001 Q
+b001 ,
+b000000000001 +
+#120000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#125000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000000100101101000011110011 $
+b00000000000100101101000011110011 l
+b00000000000100101101000011110011 "c
+b00000000000100101101000011110011 "9
+b00111111000111110110010111101000 %
+b00111111000111110110010111101000 m
+b00111111000111110110010111101000 "\
+b101 "1
+b00000000000100101101000011110011 A
+b00111111000111110110010111101000 e
+1"B
+1t
+1"j
+1J
+1.
+b00101 "A
+b00101 s
+b00101 "r
+b00101 -
+b00101 I
+b00000 "=
+b00000 "#
+b00000 "Y
+b00000 "g
+b00000 E
+b00000 b
+b101 ";
+b101 "!
+b101 "I
+b101 "t
+b101 "e
+b101 C
+b101 Q
+b101 ,
+#130000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#135000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00000000000100011111000011110011 $
+b00000000000100011111000011110011 l
+b00000000000100011111000011110011 "c
+b00000000000100011111000011110011 "9
+b01111111010001111111001011101110 %
+b01111111010001111111001011101110 m
+b01111111010001111111001011101110 "\
+b01101 '
+b01101 o
+b01101 "[
+b111 "1
+b00000000000100011111000011110011 A
+b01111111010001111111001011101110 e
+b01101 d
+b00011 "A
+b00011 s
+b00011 "r
+b00011 -
+b00011 I
+b111 ";
+b111 "!
+b111 "I
+b111 "t
+b111 "e
+b111 C
+b111 Q
+b111 ,
+#140000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#145000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00010010001100010100000011110011 $
+b00010010001100010100000011110011 l
+b00010010001100010100000011110011 "c
+b00010010001100010100000011110011 "9
+b10000011100001100110110100000010 %
+b10000011100001100110110100000010 m
+b10000011100001100110110100000010 "\
+0&
+0n
+0a
+0"X
+b11100 '
+b11100 o
+b11100 "[
+b100 "1
+b000100100011 "0
+b00010010001100010100000011110011 A
+b10000011100001100110110100000010 e
+b11100 d
+0"F
+0u
+0"n
+0N
+0/
+1"C
+1p
+1"k
+1K
+1(
+0"B
+0t
+0"j
+0J
+0.
+b00000 "A
+b00000 s
+b00000 "r
+b00000 -
+b00000 I
+b100 ";
+b100 "!
+b100 "I
+b100 "t
+b100 "e
+b100 C
+b100 Q
+b100 ,
+b000100100011 +
+#150000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#155000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k
+b00010010001100000000000001110011 $
+b00010010001100000000000001110011 l
+b00010010001100000000000001110011 "c
+b00010010001100000000000001110011 "9
+b10001100000101110110010100000110 %
+b10001100000101110110010100000110 m
+b10001100000101110110010100000110 "\
+1&
+1n
+1a
+1"X
+b11110 '
+b11110 o
+b11110 "[
+b000 "1
+b00010010001100000000000001110011 A
+b10001100000101110110010100000110 e
+b11110 d
+0"C
+0p
+0"k
+0K
+0(
+b00000 "?
+b00000 "%
+b00000 "2
+b00000 3
+b00000 "i
+b00000 G
+b000 ";
+b000 "!
+b000 "I
+b000 "t
+b000 "e
+b000 C
+b000 Q
+b000 ,
+#160000
+0!
+0@
+0?
+0^
+0_
+0".
+0"p
+0#,
+0#3
+0"V
+0k
+#165000
+1!
+1@
+1?
+1^
+1_
+1".
+1"p
+1#,
+1#3
+1"V
+1k

@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog DecodeStage.sv
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/decode_stage/Decode_stage.prj #LineNumber:1
+read_file -type sgdc DecodeStage.sgdc
+
+##Common Options Section
+
+set_option top DecodeStage
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

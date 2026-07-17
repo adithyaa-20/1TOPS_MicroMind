@@ -1,0 +1,14 @@
+set_option enableSV yes
+
+read_file -type verilog  FetchStage.sv
+
+set_option top FetchStage
+
+set_option projectwdir .
+
+read_file -type sgdc FetchStage.sgdc
+read_file -type waiver ./FetchStage/FetchStage/lint/lint_rtl/FetchStage_waiver_file.awl
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+
+current_goal lint/lint_rtl -top FetchStage

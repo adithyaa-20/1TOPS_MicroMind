@@ -1,0 +1,6 @@
+read_file -type verilog  DecodeStage.sv
+set_option top DecodeStage
+set_option projectwdir .
+read_file -type sgdc DecodeStage.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top DecodeStage

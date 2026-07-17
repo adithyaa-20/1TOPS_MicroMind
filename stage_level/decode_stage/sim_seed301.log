@@ -1,0 +1,164 @@
+Command: /home/tops/1TOPS_MicroMind/stage_level/decode_stage/./simv_decode_stage +UVM_TESTNAME=decode_stage_random_test +ntb_random_seed=301 -cm line+cond+fsm+branch+tgl -cm_dir coverage_report -cm_name decode_stage_random_test_seed301 -cm_hier ./cov.cfg -l sim_seed301.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 14 12:20 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+
+Warning-[MON-RTOPTIGN] Runtime option ignored.
+  Ignoring -cm_hier for runtime. -cm_hier can be passed only at compile 
+  time.No action will be taken for this option at runtime.
+  Please refer to VCS documentation for more information.
+
+UVM_INFO @ 0: reporter [RNTST] Running test decode_stage_random_test...
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+----------------------------------------------------------------------
+Name                         Type                          Size  Value
+----------------------------------------------------------------------
+uvm_test_top                 decode_stage_random_test      -     @363 
+  env                        decode_stage_env              -     @376 
+    cov                      decode_stage_coverage         -     @457 
+      analysis_imp           uvm_analysis_imp              -     @466 
+    cu_agt                   cu_agent                      -     @411 
+      drv                    cu_driver                     -     @615 
+        rsp_port             uvm_analysis_port             -     @634 
+        seq_item_port        uvm_seq_item_pull_port        -     @624 
+      mon                    cu_monitor                    -     @644 
+        ap_port              uvm_analysis_port             -     @654 
+      sqr                    cu_sequencer                  -     @478 
+        rsp_export           uvm_analysis_export           -     @487 
+        seq_item_export      uvm_seq_item_pull_imp         -     @605 
+        arbitration_queue    array                         0     -    
+        lock_queue           array                         0     -    
+        num_last_reqs        integral                      32    'd1  
+        num_last_rsps        integral                      32    'd1  
+    ds_agent                 decode_stage_agent            -     @393 
+      drv                    decode_stage_driver           -     @691 
+        rsp_port             uvm_analysis_port             -     @710 
+        seq_item_port        uvm_seq_item_pull_port        -     @700 
+      mon                    decode_stage_monitor          -     @672 
+        ap                   uvm_analysis_port             -     @681 
+      sqr                    decode_stage_sequencer        -     @720 
+        rsp_export           uvm_analysis_export           -     @729 
+        seq_item_export      uvm_seq_item_pull_imp         -     @847 
+        arbitration_queue    array                         0     -    
+        lock_queue           array                         0     -    
+        num_last_reqs        integral                      32    'd1  
+        num_last_rsps        integral                      32    'd1  
+    eu_agent                 extend_unit_agent             -     @429 
+      drv                    extend_unit_driver            -     @1003
+        rsp_port             uvm_analysis_port             -     @1022
+        seq_item_port        uvm_seq_item_pull_port        -     @1012
+      mon                    extend_unit_monitor           -     @1032
+        ap_port              uvm_analysis_port             -     @1042
+      sqr                    extend_unit_sequencer         -     @866 
+        rsp_export           uvm_analysis_export           -     @875 
+        seq_item_export      uvm_seq_item_pull_imp         -     @993 
+        arbitration_queue    array                         0     -    
+        lock_queue           array                         0     -    
+        num_last_reqs        integral                      32    'd1  
+        num_last_rsps        integral                      32    'd1  
+    id_agent                 InstructionDecoder_agent      -     @402 
+      driver                 InstructionDecoder_driver     -     @1060
+        rsp_port             uvm_analysis_port             -     @1079
+        seq_item_port        uvm_seq_item_pull_port        -     @1069
+      monitor                InstructionDecoder_monitor    -     @1226
+        item_collected_port  uvm_analysis_port             -     @1235
+      sequencer              InstructionDecoder_sequencer  -     @1089
+        rsp_export           uvm_analysis_export           -     @1098
+        seq_item_export      uvm_seq_item_pull_imp         -     @1216
+        arbitration_queue    array                         0     -    
+        lock_queue           array                         0     -    
+        num_last_reqs        integral                      32    'd1  
+        num_last_rsps        integral                      32    'd1  
+    rf_agent                 RegisterFile_agent            -     @420 
+      monitor                RegisterFile_monitor          -     @1254
+        ap                   uvm_analysis_port             -     @1263
+    sb                       decode_stage_scoreboard       -     @438 
+      item_export            uvm_analysis_imp              -     @447 
+----------------------------------------------------------------------
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 2225000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../../block_level/common_riscv.sv/riscv_base_driver.sv(108) @ 2225000: uvm_test_top.env.cu_agt.drv [BASE_DRV] Driver uvm_test_top.env.cu_agt.drv sent 0 transactions
+UVM_INFO ../../block_level/common_riscv.sv/riscv_base_monitor.sv(108) @ 2225000: uvm_test_top.env.cu_agt.mon [BASE_MON] Monitor uvm_test_top.env.cu_agt.mon sampled 222 transactions
+UVM_INFO ../../block_level/common_riscv.sv/riscv_base_driver.sv(108) @ 2225000: uvm_test_top.env.eu_agent.drv [BASE_DRV] Driver uvm_test_top.env.eu_agent.drv sent 0 transactions
+UVM_INFO ../../block_level/common_riscv.sv/riscv_base_monitor.sv(108) @ 2225000: uvm_test_top.env.eu_agent.mon [BASE_MON] Monitor uvm_test_top.env.eu_agent.mon sampled 222 transactions
+UVM_INFO Decode_stage_scoreboard.sv(143) @ 2225000: uvm_test_top.env.sb [SB] decode_stage_scoreboard: checked=219 errors=0
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 2225000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 2225000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   10
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[BASE_DRV]     2
+[BASE_MON]     2
+[RNTST]     1
+[SB]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time              2225000
+"../../block_level/extend_unit/extend_unit_assertions.sv", 151: tb_top.dut.u_eu_sva.C01_I_TYPE_SEEN, 222 attempts, 128 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 152: tb_top.dut.u_eu_sva.C02_S_TYPE_SEEN, 222 attempts, 14 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 153: tb_top.dut.u_eu_sva.C03_B_TYPE_SEEN, 222 attempts, 15 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 154: tb_top.dut.u_eu_sva.C04_U_LUI_SEEN, 222 attempts, 17 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 155: tb_top.dut.u_eu_sva.C05_U_AUIPC_SEEN, 222 attempts, 18 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 156: tb_top.dut.u_eu_sva.C06_J_TYPE_SEEN, 222 attempts, 11 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 157: tb_top.dut.u_eu_sva.C07_JALR_SEEN, 222 attempts, 18 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 158: tb_top.dut.u_eu_sva.C08_SIGN_BIT_NEG, 222 attempts, 81 match
+"../../block_level/extend_unit/extend_unit_assertions.sv", 159: tb_top.dut.u_eu_sva.C09_SIGN_BIT_POS, 222 attempts, 140 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 287: tb_top.dut.u_cu_sva.C01_STORE_SEEN, 222 attempts, 14 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 288: tb_top.dut.u_cu_sva.C02_BRANCH_SEEN, 222 attempts, 15 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 289: tb_top.dut.u_cu_sva.C03_MEM_MUT_SAFE, 222 attempts, 172 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 290: tb_top.dut.u_cu_sva.C04_MEXT_SEEN, 222 attempts, 17 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 291: tb_top.dut.u_cu_sva.C05_JAL_SEEN, 222 attempts, 11 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 292: tb_top.dut.u_cu_sva.C06_JALR_FN3_0_SEEN, 222 attempts, 18 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 293: tb_top.dut.u_cu_sva.C07_LUI_SEEN, 222 attempts, 17 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 294: tb_top.dut.u_cu_sva.C08_AUIPC_SEEN, 222 attempts, 18 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 295: tb_top.dut.u_cu_sva.C09_ILLEGAL_SEEN, 222 attempts, 31 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 296: tb_top.dut.u_cu_sva.C10_USE_RS2_SET, 222 attempts, 69 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 2225000 ps
+CPU Time:      0.210 seconds;       Data structure size:   0.8Mb
+Tue Jul 14 12:20:42 2026

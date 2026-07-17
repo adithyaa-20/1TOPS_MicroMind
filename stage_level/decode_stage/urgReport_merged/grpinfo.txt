@@ -1,0 +1,402 @@
+Group : decode_stage_pkg::decode_stage_coverage::cg_decode_stage
+
+===============================================================================
+Group : decode_stage_pkg::decode_stage_coverage::cg_decode_stage
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 96.43  96.43    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/stage_level/decode_stage/Decode_stage_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                          
+ 96.43 1      100    1        64           64            tb_top.me.obj.cg_decode_stage 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   decode_stage_pkg::decode_stage_coverage::cg_decode_stage
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 19       0         19      100.00  
+Crosses   8        1         7       87.50   
+
+
+Variables for Group  decode_stage_pkg::decode_stage_coverage::cg_decode_stage
+
+
+VARIABLE            EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_op_code_id       11       0         11      100.00  100  1      1        0                    
+cp_reg_wr_id        2        0         2       100.00  100  1      1        0                    
+cp_mem_wr_id        2        0         2       100.00  100  1      1        0                    
+cp_illegal_inst     2        0         2       100.00  100  1      1        0                    
+cp_writeback_bypass 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  decode_stage_pkg::decode_stage_coverage::cg_decode_stage
+
+
+CROSS                      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_decode_writeback_hazard 4        0         4       100.00  100  1      1        0                     
+cx_mem_op_illegal          4        1         3       75.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_op_code_id
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 11       0         11      100.00  
+
+
+User Defined Bins for cp_op_code_id
+
+
+Bins
+
+NAME      COUNT AT LEAST STATUS 
+b_default 66    1               
+b_system  303   1               
+b_jalr    173   1               
+b_jal     193   1               
+b_auipc   185   1               
+b_lui     152   1               
+b_btype   172   1               
+b_stype   175   1               
+b_ltype   231   1               
+b_itype   186   1               
+b_rtype   374   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reg_wr_id
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_reg_wr_id
+
+
+Bins
+
+NAME        COUNT AT LEAST STATUS 
+wr_inactive 471   1               
+wr_active   1739  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_wr_id
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mem_wr_id
+
+
+Bins
+
+NAME      COUNT AT LEAST STATUS 
+mem_none  2035  1               
+mem_write 175   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_illegal_inst
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_illegal_inst
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+illegal 66    1               
+legal   2144  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_writeback_bypass
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_writeback_bypass
+
+
+Bins
+
+NAME            COUNT AT LEAST STATUS 
+bypass_inactive 1147  1               
+bypass_active   1063  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_decode_writeback_hazard
+
+
+Samples crossed: cp_reg_wr_id cp_writeback_bypass
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for cx_decode_writeback_hazard
+
+
+Bins
+
+cp_reg_wr_id cp_writeback_bypass COUNT AT LEAST STATUS 
+wr_inactive  bypass_inactive     258   1               
+wr_inactive  bypass_active       213   1               
+wr_active    bypass_inactive     889   1               
+wr_active    bypass_active       850   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_mem_op_illegal
+
+
+Samples crossed: cp_mem_wr_id cp_illegal_inst
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        1         3       75.00   1       
+
+
+Automatically Generated Cross Bins for cx_mem_op_illegal
+
+
+Uncovered bins
+
+cp_mem_wr_id cp_illegal_inst COUNT AT LEAST NUMBER STATUS 
+[mem_write]  [illegal]       0     1        1             
+
+
+Covered bins
+
+cp_mem_wr_id cp_illegal_inst COUNT AT LEAST STATUS 
+mem_none     illegal         66    1               
+mem_none     legal           1969  1               
+mem_write    legal           175   1               
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : tb_top.me.obj.cg_decode_stage
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 96.43 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                     
+ 96.43  96.43    1      100    1        1            64           64                    decode_stage_pkg::decode_stage_coverage::cg_decode_stage 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   tb_top.me.obj.cg_decode_stage
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 19       0         19      100.00  
+Crosses   8        1         7       87.50   
+
+
+Variables for Group Instance  tb_top.me.obj.cg_decode_stage
+
+
+VARIABLE            EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_op_code_id       11       0         11      100.00  100  1      1        0                    
+cp_reg_wr_id        2        0         2       100.00  100  1      1        0                    
+cp_mem_wr_id        2        0         2       100.00  100  1      1        0                    
+cp_illegal_inst     2        0         2       100.00  100  1      1        0                    
+cp_writeback_bypass 2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  tb_top.me.obj.cg_decode_stage
+
+
+CROSS                      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_decode_writeback_hazard 4        0         4       100.00  100  1      1        0                     
+cx_mem_op_illegal          4        1         3       75.00   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_op_code_id
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 11       0         11      100.00  
+
+
+User Defined Bins for cp_op_code_id
+
+
+Bins
+
+NAME      COUNT AT LEAST STATUS 
+b_default 66    1               
+b_system  303   1               
+b_jalr    173   1               
+b_jal     193   1               
+b_auipc   185   1               
+b_lui     152   1               
+b_btype   172   1               
+b_stype   175   1               
+b_ltype   231   1               
+b_itype   186   1               
+b_rtype   374   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reg_wr_id
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_reg_wr_id
+
+
+Bins
+
+NAME        COUNT AT LEAST STATUS 
+wr_inactive 471   1               
+wr_active   1739  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_wr_id
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_mem_wr_id
+
+
+Bins
+
+NAME      COUNT AT LEAST STATUS 
+mem_none  2035  1               
+mem_write 175   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_illegal_inst
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_illegal_inst
+
+
+Bins
+
+NAME    COUNT AT LEAST STATUS 
+illegal 66    1               
+legal   2144  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_writeback_bypass
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_writeback_bypass
+
+
+Bins
+
+NAME            COUNT AT LEAST STATUS 
+bypass_inactive 1147  1               
+bypass_active   1063  1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_decode_writeback_hazard
+
+
+Samples crossed: cp_reg_wr_id cp_writeback_bypass
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for cx_decode_writeback_hazard
+
+
+Bins
+
+cp_reg_wr_id cp_writeback_bypass COUNT AT LEAST STATUS 
+wr_inactive  bypass_inactive     258   1               
+wr_inactive  bypass_active       213   1               
+wr_active    bypass_inactive     889   1               
+wr_active    bypass_active       850   1               
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_mem_op_illegal
+
+
+Samples crossed: cp_mem_wr_id cp_illegal_inst
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        1         3       75.00   1       
+
+
+Automatically Generated Cross Bins for cx_mem_op_illegal
+
+
+Uncovered bins
+
+cp_mem_wr_id cp_illegal_inst COUNT AT LEAST NUMBER STATUS 
+[mem_write]  [illegal]       0     1        1             
+
+
+Covered bins
+
+cp_mem_wr_id cp_illegal_inst COUNT AT LEAST STATUS 
+mem_none     illegal         66    1               
+mem_none     legal           1969  1               
+mem_write    legal           175   1               
+
+

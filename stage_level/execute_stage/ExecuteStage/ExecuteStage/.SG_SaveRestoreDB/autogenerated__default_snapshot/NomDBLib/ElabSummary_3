@@ -1,0 +1,78 @@
+================================================================================
+Elaborated Name: 'PcSrcCtrlUnit'
+    (RTL Design Unit name: 'PcSrcCtrlUnit', PcSrcCtrlUnit.v:3)
+     Parameters (Total: 2)
+         OPCODE_WIDTH = 7 (default: 7)
+         PC_SRC_WIDTH = 3 (default: 3)
+     Instances (Total: 1): ExecuteStage.u_pc_src_ctrl 
+
+================================================================================
+
+Elaborated Name: 'AluUnit'
+    (RTL Design Unit name: 'AluUnit', AluUnit.v:3)
+     Parameters (Total: 1)
+         WIDTH = 32 (default: 32)
+     Instances (Total: 1): ExecuteStage.u_alu 
+
+================================================================================
+
+Elaborated Name: 'LsbClear'
+    (RTL Design Unit name: 'LsbClear', LsbClear.v:3)
+     Parameters (Total: 1)
+         WIDTH = 32 (default: 32)
+     Instances (Total: 1): ExecuteStage.u_lsb_clear 
+
+================================================================================
+
+Elaborated Name: 'DataBus_AXI4Lite'
+    (RTL Design Unit name: 'DataBus_AXI4Lite', DataBus_AXI4Lite.v:3)
+     Parameters (Total: 9)
+         ADDR_WIDTH  = 32 (default: 32)
+         DATA_WIDTH  = 32 (default: 32)
+         STATE_WIDTH = 3 (default: 3)
+         IDLE        = 0 (default: 3'd0)
+         READ_ADDR   = 1 (default: 3'd1)
+         READ_DATA   = 2 (default: 3'd2)
+         WRITE_REQ   = 3 (default: 3'd3)
+         WRITE_RESP  = 4 (default: 3'd4)
+         FAULT       = 5 (default: 3'd5)
+     Instances (Total: 1): ExecuteStage.u_data_bus 
+
+================================================================================
+
+Elaborated Name: 'MulDivUnit'
+    (RTL Design Unit name: 'MulDivUnit', MulDivUnit.v:3)
+     Parameters (Total: 5)
+         DATA_WIDTH  = 32 (default: 32)
+         CTRL_WIDTH  = 6 (default: 6)
+         COUNT_WIDTH = 6 (default: 6)
+         DWIDTH2     = 64 (default: (DATA_WIDTH * 2))
+         REM_WIDTH   = 33 (default: (DATA_WIDTH + 1))
+     Instances (Total: 1): ExecuteStage.u_muldiv 
+
+================================================================================
+
+Elaborated Name: 'ResultMux'
+    (RTL Design Unit name: 'ResultMux', ResultMux.v:2)
+     Parameters (Total: 2)
+         WIDTH            = 32 (default: 32)
+         RESULT_SRC_WIDTH = 3 (default: 3)
+     Instances (Total: 1): ExecuteStage.u_result_mux 
+
+================================================================================
+
+Elaborated Name: 'ExecuteStage'
+    (RTL Design Unit name: 'ExecuteStage', ExecuteStage.sv:27)
+     Parameters (Total: 11)
+         DATA_WIDTH       = 32 (default: 32)
+         ADDR_WIDTH       = 32 (default: 32)
+         PC_WIDTH         = 32 (default: 32)
+         PC_SRC_WIDTH     = 3 (default: 3)
+         OPCODE_WIDTH     = 7 (default: 7)
+         FUNCT3_WIDTH     = 3 (default: 3)
+         RESULT_SRC_WIDTH = 3 (default: 3)
+         ALU_CTRL_WIDTH   = 6 (default: 6)
+         AXI_RESP_WIDTH   = 2 (default: 2)
+         STATE_WIDTH      = 3 (default: 3)
+         WSTRB_WIDTH      = 4 (default: (DATA_WIDTH / 8))
+================================================================================

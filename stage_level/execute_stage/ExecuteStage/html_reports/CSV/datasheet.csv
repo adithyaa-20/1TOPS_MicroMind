@@ -1,0 +1,111 @@
+IO Definitions
+Pin,Direction,Range,Type,Reference Clock,Registered,Internally Synchronized,IO Delay,Mode,Description
+alu_ctrl_ie,INPUT,[5:0],-,-,No,-,,,-
+alu_src_ie,INPUT,,-,-,No,-,,,-
+bad_address,OUTPUT,[31:0],-,-,No,-,,,-
+clk,INPUT,,-,-,Yes,-,,,general 32-bit datapath width
+csr_rdata,INPUT,[31:0],-,-,No,-,,,--------------------------------...
+d_axi_araddr,OUTPUT,[31:0],-,-,Yes,-,,,--------------------------------...
+d_axi_arready,INPUT,,-,-,No,-,,,-
+d_axi_arvalid,OUTPUT,,-,-,Yes,-,,,-
+d_axi_awaddr,OUTPUT,[31:0],-,-,Yes,-,,,-
+d_axi_awready,INPUT,,-,-,No,-,,,-
+d_axi_awvalid,OUTPUT,,-,-,Yes,-,,,-
+d_axi_bready,OUTPUT,,-,-,No,-,,,-
+d_axi_bresp,INPUT,[1:0],-,-,No,-,,,-
+d_axi_bvalid,INPUT,,-,-,No,-,,,-
+d_axi_rdata,INPUT,[31:0],-,-,No,-,,,-
+d_axi_rready,OUTPUT,,-,-,No,-,,,-
+d_axi_rresp,INPUT,[1:0],-,-,No,-,,,-
+d_axi_rvalid,INPUT,,-,-,No,-,,,-
+d_axi_wdata,OUTPUT,[31:0],-,-,Yes,-,,,-
+d_axi_wready,INPUT,,-,-,No,-,,,-
+d_axi_wstrb,OUTPUT,[3:0],-,-,Yes,-,,,-
+d_axi_wvalid,OUTPUT,,-,-,Yes,-,,,-
+fn_3_ie,INPUT,[2:0],-,-,No,-,,,-
+fw_1,INPUT,,-,-,No,-,,,--------------------------------...
+fw_2,INPUT,,-,-,No,-,,,-
+imm_ex_ie,INPUT,[31:0],-,-,No,-,,,-
+inst_addr_misaligned,OUTPUT,,-,-,No,-,,,-
+inst_decoder_mret,INPUT,,-,-,No,-,,,--------------------------------...
+jalr_pc,OUTPUT,[31:0],-,-,No,-,,,-
+load_data,OUTPUT,[31:0],-,-,Yes,-,,,-
+load_fault,OUTPUT,,-,-,Yes,-,,,-
+md_busy,OUTPUT,,-,-,Yes,-,,,-
+mem_r_ie,INPUT,,-,-,No,-,,,-
+mem_wr_ie,INPUT,,-,-,No,-,,,-
+misalign_load,OUTPUT,,-,-,No,-,,,-
+misalign_store,OUTPUT,,-,-,No,-,,,-
+op_code_ie,INPUT,[6:0],-,-,No,-,,,--------------------------------...
+pc_next_ie,INPUT,[31:0],-,-,No,-,,,-
+pc_out_ie,INPUT,[31:0],-,-,No,-,,,-
+pc_src,OUTPUT,[2:0],-,-,No,-,,,--------------------------------...
+pc_target_o,OUTPUT,[31:0],-,-,No,-,,,-
+rd_1_ie,INPUT,[31:0],-,-,No,-,,,-
+rd_2_ie,INPUT,[31:0],-,-,No,-,,,-
+result,OUTPUT,[31:0],-,-,No,-,,,-
+result_src_ie,INPUT,[2:0],-,-,No,-,,,-
+rst_n,INPUT,,-,-,Yes,-,,,-
+stall_d,OUTPUT,,-,-,No,-,,,-
+store_fault,OUTPUT,,-,-,Yes,-,,,-
+trap_taken,INPUT,,-,-,No,-,,,-
+*** Port clock info not available. Please refer to documentation for help
+*** Input/Output delay information unavailable. Please refer to documentation for help
+
+ Clock Trees
+
+Power 
+Technology - 
+Register bit width threshold for clock gating - 
+Registers enabled with clock gating -  (Total -) 
+Number of non gated registers - 
+Clock Gating percentage -% 
+Clock Gating efficiency -% 
+Annotation percentage -% 
+Inferred clock gating percentage -% 
+Number of registers with new enable(ODC) - 
+Number of registers with new enable(STC) - 
+Number of registers with stronger enable(ODC) - 
+Number of registers with stronger enable(STC) - 
+Leakage Power,Internal Power,Switching Power,Total Power,Power Savings
+-,-,-,-,-
+
+Power Clocks
+
+Potential Table
+
+Number of Registers (CGE v/s ROADF table)
+
+ VCLP Power Domain Statistics 
+Current Scope,Element Count,Level Shifter Strategies,Repeater Strategies,Isolation Strategies,Retention Strategies,Power Switch Strategies,Power,Ground,Pwell,Nwell
+*** VCLP PowerDomainStats data not available. Please refer to documentation for help
+
+ VCLP UPF Statistics 
+Statistics,Value
+*** VCLP UPFStats data not available. Please refer to documentation for help
+
+Constraints
+Ports constrained -% 
+Registers constrained -% 
+Exception Type,Total Number of exceptions
+*** Constraints data not available. Please refer to documentation for help
+*** FP/MCP data not available.Please refer to documentation for help
+
+Testability 
+*** Undetected Faults data not available.
+*** Transition Faults data not available. Please refer to documentation for help
+Testability,Fault Coverage,Test Coverage
+Stuck-at Test,-%,-% 
+Transition Fault,-%,-% 
+
+Design Statistics
+*** Gate counts not available. Please refer to documentation for help
+*** Audit counts not available. Please refer to documentation for help
+Statistic,Count
+Synthesizable gates (NAND2 equivalent),-
+Registers,-
+Latches,-
+Tristates,-
+
+Black Boxes (Analog, Mixed-Signal, Memory, Custom IP)
+Name,Number of Ports

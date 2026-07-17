@@ -1,0 +1,7 @@
+set_option enableSV yes
+read_file -type verilog  ExecuteStage.sv
+set_option top ExecuteStage
+set_option projectwdir .
+read_file -type sgdc ExecuteStage.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top ExecuteStage

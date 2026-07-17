@@ -1,0 +1,28 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE BRANCH           
+ 92.38  92.54  85.95  98.47  92.55 tb_top(X) 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE BRANCH     
+   92.38  92.54  85.95  98.47  92.55 dut 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE BRANCH                      
+     85.26  88.66  68.29  95.56  88.52 u_ControlUnit(x)     
+    100.00 100.00 --     100.00 100.00 u_ExtendUnit         
+     99.25 100.00 100.00  97.00 100.00 u_InstructionDecoder 
+     99.89 100.00 100.00  99.56 100.00 u_RegisterFile       
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE BRANCH                          
+       99.56 --     --      99.56 --     u_RegisterFile_assertion 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE BRANCH          
+     98.28 --     100.00  96.55 --     u_cu_sva 
+    100.00 --     --     100.00 --     u_eu_sva 
+     97.03 --     --      97.03 --     u_id_sva 
+
