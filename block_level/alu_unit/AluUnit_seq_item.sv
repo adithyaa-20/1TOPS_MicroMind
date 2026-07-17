@@ -12,6 +12,8 @@ class AluUnit_seq_item extends uvm_sequence_item;
     // ─── Response fields ─────────────────────────────────────────────────────
     logic [31:0] alu_result;
     logic        branch_taken;
+    logic        misalign_load;
+    logic        misalign_store;
 
     // ─── ALU ctrl encoding (matches header.vh exactly) ───────────────────────
     localparam ALU_DEFAULT = 6'd0;
@@ -66,12 +68,10 @@ class AluUnit_seq_item extends uvm_sequence_item;
     localparam ALU_MULU  = 6'd42;
 
     // ─── Constraints ─────────────────────────────────────────────────────────
-    // Keep alu_ctrl within valid opcode range
     constraint c_valid_ctrl {
         alu_ctrl inside {[6'd0:6'd42]};
     }
 
-    // Avoid divide-by-zero for M-extension ops
     constraint c_no_div_zero {
         (alu_ctrl == ALU_DIV  ||
          alu_ctrl == ALU_DIVU ||
@@ -87,8 +87,8 @@ class AluUnit_seq_item extends uvm_sequence_item;
     // ─── Utilities ───────────────────────────────────────────────────────────
     function string convert2string();
         return $sformatf(
-            "alu_ctrl=%0d data_1=0x%08h data_2=0x%08h | alu_result=0x%08h branch_taken=%0b",
-            alu_ctrl, data_1, data_2, alu_result, branch_taken
+            "alu_ctrl=%0d data_1=0x%08h data_2=0x%08h | alu_result=0x%08h branch_taken=%0b misalign_load=%0b misalign_store=%0b",
+            alu_ctrl, data_1, data_2, alu_result, branch_taken, misalign_load, misalign_store
         );
     endfunction
 
@@ -97,19 +97,23 @@ class AluUnit_seq_item extends uvm_sequence_item;
         if (!$cast(rhs_, rhs))
             `uvm_fatal("SEQ_ITEM", "do_copy: cast failed")
         super.do_copy(rhs);
-        data_1       = rhs_.data_1;
-        data_2       = rhs_.data_2;
-        alu_ctrl     = rhs_.alu_ctrl;
-        alu_result   = rhs_.alu_result;
-        branch_taken = rhs_.branch_taken;
+        data_1         = rhs_.data_1;
+        data_2         = rhs_.data_2;
+        alu_ctrl       = rhs_.alu_ctrl;
+        alu_result     = rhs_.alu_result;
+        branch_taken   = rhs_.branch_taken;
+        misalign_load  = rhs_.misalign_load;
+        misalign_store = rhs_.misalign_store;
     endfunction
 
     function bit do_compare(uvm_object rhs, uvm_comparer comparer);
         AluUnit_seq_item rhs_;
         if (!$cast(rhs_, rhs)) return 0;
-        return (super.do_compare(rhs, comparer)       &&
-                (alu_result   === rhs_.alu_result)    &&
-                (branch_taken === rhs_.branch_taken));
+        return (super.do_compare(rhs, comparer)         &&
+                (alu_result     === rhs_.alu_result)    &&
+                (branch_taken   === rhs_.branch_taken)  &&
+                (misalign_load  === rhs_.misalign_load) &&
+                (misalign_store === rhs_.misalign_store));
     endfunction
 
 endclass

@@ -46,10 +46,14 @@ class AluUnit_scoreboard extends uvm_scoreboard;
         input  logic [31:0] d1, d2,
         input  logic [5:0]  ctrl,
         output logic [31:0] exp_result,
-        output logic        exp_branch
+        output logic        exp_branch,
+        output logic        exp_misalign_load,
+        output logic        exp_misalign_store
     );
-        exp_result = 32'd0;
-        exp_branch = 1'b0;
+        exp_result         = 32'd0;
+        exp_branch         = 1'b0;
+        exp_misalign_load  = 1'b0;
+        exp_misalign_store = 1'b0;
         case (ctrl)
             // R-TYPE / I-TYPE arithmetic (same operation)
             ALU_ADD, ALU_ADDI: exp_result = d1 + d2;
@@ -63,10 +67,16 @@ class AluUnit_scoreboard extends uvm_scoreboard;
             ALU_SLT, ALU_SLTI: exp_result = ($signed(d1) < $signed(d2)) ?
                                              32'd1 : 32'd0;
             ALU_SLTU, ALU_SLTIU: exp_result = (d1 < d2) ? 32'd1 : 32'd0;
-            // LOAD / STORE
-            ALU_LB, ALU_LH, ALU_LW,
-            ALU_LBU, ALU_LHU,
-            ALU_SB, ALU_SH, ALU_SW: exp_result = d1 + d2;
+            // LOAD
+            ALU_LB, ALU_LH, ALU_LW, ALU_LBU, ALU_LHU: begin
+                exp_result = d1 + d2;
+                exp_misalign_load = (exp_result[1:0] != 2'b00);
+            end
+            // STORE
+            ALU_SB, ALU_SH, ALU_SW: begin
+                exp_result = d1 + d2;
+                exp_misalign_store = (exp_result[1:0] != 2'b00);
+            end
             // BRANCH
             ALU_BEQ:  exp_branch = (d1 == d2);
             ALU_BNE:  exp_branch = (d1 != d2);
@@ -81,8 +91,10 @@ class AluUnit_scoreboard extends uvm_scoreboard;
             ALU_MULH, ALU_DIVU, ALU_MULSU, ALU_MULU:
                 exp_result = 32'd0;
             default: begin
-                exp_result = 32'd0;
-                exp_branch = 1'b0;
+                exp_result         = 32'd0;
+                exp_branch         = 1'b0;
+                exp_misalign_load  = 1'b0;
+                exp_misalign_store = 1'b0;
             end
         endcase
     endfunction
@@ -91,18 +103,24 @@ class AluUnit_scoreboard extends uvm_scoreboard;
     function void write(AluUnit_seq_item item);
         logic [31:0] exp_result;
         logic        exp_branch;
+        logic        exp_misalign_load;
+        logic        exp_misalign_store;
 
         ref_model(item.data_1, item.data_2, item.alu_ctrl,
-                  exp_result, exp_branch);
+                  exp_result, exp_branch, exp_misalign_load, exp_misalign_store);
 
-        if ((item.alu_result === exp_result) && (item.branch_taken === exp_branch)) begin
+        if ((item.alu_result     === exp_result)         &&
+            (item.branch_taken   === exp_branch)         &&
+            (item.misalign_load  === exp_misalign_load)  &&
+            (item.misalign_store === exp_misalign_store)) begin
             pass_count++;
             `uvm_info("SCB", $sformatf("PASS – %s", item.convert2string()), UVM_MEDIUM)
         end else begin
             fail_count++;
             `uvm_error("SCB", $sformatf(
-                "FAIL – %s | exp_result=0x%08h exp_branch=%0b",
-                item.convert2string(), exp_result, exp_branch))
+                "FAIL – %s | exp_result=0x%08h exp_branch=%0b exp_misalign_load=%0b exp_misalign_store=%0b",
+                item.convert2string(), exp_result, exp_branch,
+                exp_misalign_load, exp_misalign_store))
         end
     endfunction
 

@@ -57,6 +57,33 @@ class AluUnit_coverage extends uvm_subscriber #(AluUnit_seq_item);
             bins is_zero  = {1'b1};
             bins non_zero = {1'b0};
         }
+    
+        cp_misalign_load: coverpoint item.misalign_load {
+    bins aligned    = {1'b0};
+    bins misaligned = {1'b1};
+}
+
+cp_misalign_store: coverpoint item.misalign_store {
+    bins aligned    = {1'b0};
+    bins misaligned = {1'b1};
+}
+
+// cross misalign with ldst opcodes only (ignore irrelevant opcode bins)
+cx_ldst_misalign_load: cross cp_ctrl, cp_misalign_load {
+    ignore_bins non_ldst = !binsof(cp_ctrl.ldst);
+    // Store opcodes (SB=25,SH=26,SW=27 -> 0x19-0x1b) can never set misalign_load
+    ignore_bins store_never_misalign_load =
+        (binsof(cp_ctrl.ldst) intersect {[25:27]}) &&
+        binsof(cp_misalign_load.misaligned);
+}
+cx_ldst_misalign_store: cross cp_ctrl, cp_misalign_store {
+    ignore_bins non_ldst = !binsof(cp_ctrl.ldst);
+    // Load opcodes (LB=20,LH=21,LW=22,LBU=23,LHU=24 -> 0x14-0x18) can never set misalign_store
+    ignore_bins load_never_misalign_store =
+        (binsof(cp_ctrl.ldst) intersect {[20:24]}) &&
+        binsof(cp_misalign_store.misaligned);
+}
+
     endgroup
 
     function new(string name = "AluUnit_coverage", uvm_component parent = null);

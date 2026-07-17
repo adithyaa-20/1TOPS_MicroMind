@@ -35,7 +35,9 @@ bind AluUnit AluUnit_assertion #(
     .data_2       (data_2),
     .alu_ctrl     (alu_ctrl),
     .alu_result   (alu_result),
-    .branch_taken (branch_taken)
+    .branch_taken (branch_taken),
+    .misalign_load  (misalign_load),   // ADD
+    .misalign_store (misalign_store)   // ADD
 );
     
     // ─── Interface instantiation ─────────────────────────────────────────────
@@ -47,7 +49,9 @@ bind AluUnit AluUnit_assertion #(
         .data_2       (alu_if.data_2),
         .alu_ctrl     (alu_if.alu_ctrl),
         .alu_result   (alu_if.alu_result),
-        .branch_taken (alu_if.branch_taken)
+        .branch_taken (alu_if.branch_taken),
+	.misalign_load  (alu_if.misalign_load),   // ADD
+        .misalign_store (alu_if.misalign_store)   // ADD
     );
 
     // ─── Bind assertions ─────────────────────────────────────────────────────

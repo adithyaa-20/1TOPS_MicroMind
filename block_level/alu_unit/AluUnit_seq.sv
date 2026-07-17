@@ -320,7 +320,14 @@ class AluUnit_corner_seq extends AluUnit_seq;
         `uvm_do_with(item, { alu_ctrl==`ALU_DIVU;  })
         `uvm_do_with(item, { alu_ctrl==`ALU_MULSU; })
         `uvm_do_with(item, { alu_ctrl==`ALU_MULU;  })
-
+        
+       	// LW misaligned (address ends in non-zero low bits)
+`uvm_do_with(item, { alu_ctrl==`ALU_LW; (data_1 + data_2) % 4 != 0; })
+// LW aligned
+`uvm_do_with(item, { alu_ctrl==`ALU_LW; (data_1 + data_2) % 4 == 0; })
+// SW misaligned / aligned similarly
+`uvm_do_with(item, { alu_ctrl==`ALU_SW; (data_1 + data_2) % 4 != 0; })
+`uvm_do_with(item, { alu_ctrl==`ALU_SW; (data_1 + data_2) % 4 == 0; })
     endtask
 endclass
 

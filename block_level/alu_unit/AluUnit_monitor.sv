@@ -32,7 +32,8 @@ class AluUnit_monitor extends uvm_monitor;
             item.alu_ctrl     = vif.monitor_cb.alu_ctrl;
             item.alu_result   = vif.monitor_cb.alu_result;
             item.branch_taken = vif.monitor_cb.branch_taken;
-
+            item.misalign_load  = vif.monitor_cb.misalign_load;   // ADD
+            item.misalign_store = vif.monitor_cb.misalign_store;  // ADD
             `uvm_info("MON", item.convert2string(), UVM_HIGH)
             ap.write(item);
         end

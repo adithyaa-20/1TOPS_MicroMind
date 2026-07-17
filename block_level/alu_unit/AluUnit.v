@@ -8,13 +8,17 @@ module AluUnit #(
     input  wire [5:0]       alu_ctrl,
 
     output reg  [WIDTH-1:0] alu_result,
-    output reg              branch_taken
+    output reg              branch_taken,
+    output reg              misalign_load,
+    output reg              misalign_store
 );
 
 always @(*) begin
     // Default assignments
     alu_result   = {WIDTH{1'b0}};
     branch_taken = 1'b0;
+    misalign_load = 1'b0;
+    misalign_store = 1'b0;
 
     case (alu_ctrl)
 
@@ -60,18 +64,34 @@ always @(*) begin
                                  {WIDTH{1'b0}};
 
         // =====================================
-        // LOAD / STORE
-        // =====================================
+        // LOAD
+        //=====================================
         `ALU_LB,
         `ALU_LH,
         `ALU_LW,
         `ALU_LBU,
-        `ALU_LHU,
-        `ALU_SB,
-        `ALU_SH,
-        `ALU_SW: begin
-            alu_result = data_1 + data_2;
+        `ALU_LHU: begin
+        // Calculate effective memory address
+        alu_result = data_1 + data_2;
+
+        // Common alignment check
+        if (alu_result[1:0] != 2'b00)
+           misalign_load = 1'b1;
         end
+
+       //=====================================
+       // STORE
+       //=====================================
+      `ALU_SB,
+      `ALU_SH,
+      `ALU_SW: begin
+      // Calculate effective memory address
+      alu_result = data_1 + data_2;
+
+      // Common alignment check
+       if (alu_result[1:0] != 2'b00)
+          misalign_store = 1'b1;
+       end
 
         // =====================================
         // BRANCH
@@ -108,6 +128,8 @@ always @(*) begin
         default: begin
             alu_result   = {WIDTH{1'b0}};
             branch_taken = 1'b0;
+	    misalign_load = 1'b0;
+	    misalign_store = 1'b0;
         end
 
     endcase

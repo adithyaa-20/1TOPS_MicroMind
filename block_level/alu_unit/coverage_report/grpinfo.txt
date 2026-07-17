@@ -20,26 +20,30 @@ Summary for Group   $unit::AluUnit_coverage::alu_cg
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 54       0         54      100.00  
-Crosses   48       0         48      100.00  
+Variables 58       0         58      100.00  
+Crosses   72       0         72      100.00  
 
 
 Variables for Group  $unit::AluUnit_coverage::alu_cg
 
 
-VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_ctrl        42       0         42      100.00  100  1      1        0                    
-cp_d1          4        0         4       100.00  100  1      1        0                    
-cp_d2          4        0         4       100.00  100  1      1        0                    
-cp_branch      2        0         2       100.00  100  1      1        0                    
-cp_result_zero 2        0         2       100.00  100  1      1        0                    
+VARIABLE          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_ctrl           42       0         42      100.00  100  1      1        0                    
+cp_d1             4        0         4       100.00  100  1      1        0                    
+cp_d2             4        0         4       100.00  100  1      1        0                    
+cp_branch         2        0         2       100.00  100  1      1        0                    
+cp_result_zero    2        0         2       100.00  100  1      1        0                    
+cp_misalign_load  2        0         2       100.00  100  1      1        0                    
+cp_misalign_store 2        0         2       100.00  100  1      1        0                    
 
 
 Crosses for Group  $unit::AluUnit_coverage::alu_cg
 
 
-CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_ctrl_branch 48       0         48      100.00  100  1      1        0                     
+CROSS                  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_ctrl_branch         48       0         48      100.00  100  1      1        0                     
+cx_ldst_misalign_load  13       0         13      100.00  100  1      1        0                     
+cx_ldst_misalign_store 11       0         11      100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -74,12 +78,12 @@ branch_20 26    1
 branch_21 17    1        
 ldst_14   20    1        
 ldst_15   12    1        
-ldst_16   13    1        
+ldst_16   15    1        
 ldst_17   14    1        
 ldst_18   12    1        
 ldst_19   13    1        
 ldst_1a   4     1        
-ldst_1b   9     1        
+ldst_1b   11    1        
 itype_0b  7     1        
 itype_0c  14    1        
 itype_0d  8     1        
@@ -116,13 +120,13 @@ User Defined Bins for cp_d1
 Excluded/Illegal bins
 
 NAME COUNT STATUS   
-mid  287   Excluded 
+mid  289   Excluded 
 
 
 Covered bins
 
 NAME      COUNT AT LEAST 
-neg_val   268   1        
+neg_val   270   1        
 pos_small 7     1        
 all_ones  4     1        
 zero      3     1        
@@ -143,7 +147,7 @@ User Defined Bins for cp_d2
 Excluded/Illegal bins
 
 NAME COUNT STATUS   
-mid  281   Excluded 
+mid  285   Excluded 
 
 
 Covered bins
@@ -170,7 +174,7 @@ User Defined Bins for cp_branch
 Bins
 
 NAME      COUNT AT LEAST 
-not_taken 522   1        
+not_taken 526   1        
 taken     47    1        
 
 
@@ -189,8 +193,46 @@ User Defined Bins for cp_result_zero
 Bins
 
 NAME     COUNT AT LEAST 
-non_zero 308   1        
+non_zero 312   1        
 is_zero  261   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_misalign_load
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_misalign_load
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+misaligned 51    1        
+aligned    522   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_misalign_store
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_misalign_store
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+misaligned 18    1        
+aligned    555   1        
 
 
 -------------------------------------------------------------------------------
@@ -234,12 +276,12 @@ branch_21 not_taken 9     1
 branch_21 taken     8     1        
 ldst_14   not_taken 20    1        
 ldst_15   not_taken 12    1        
-ldst_16   not_taken 13    1        
+ldst_16   not_taken 15    1        
 ldst_17   not_taken 14    1        
 ldst_18   not_taken 12    1        
 ldst_19   not_taken 13    1        
 ldst_1a   not_taken 4     1        
-ldst_1b   not_taken 9     1        
+ldst_1b   not_taken 11    1        
 itype_0b  not_taken 7     1        
 itype_0c  not_taken 14    1        
 itype_0d  not_taken 8     1        
@@ -272,5 +314,89 @@ itype_taken 0     Excluded
 ldst_taken  0     Excluded 
 jalr_taken  0     Excluded 
 mext_taken  0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ldst_misalign_load
+
+
+Samples crossed: cp_ctrl cp_misalign_load
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              13       0         13      100.00          
+Automatically Generated Cross Bins 13       0         13      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_ldst_misalign_load
+
+
+Bins
+
+cp_ctrl cp_misalign_load COUNT AT LEAST 
+ldst_14 misaligned       15    1        
+ldst_14 aligned          5     1        
+ldst_15 misaligned       9     1        
+ldst_15 aligned          3     1        
+ldst_16 misaligned       9     1        
+ldst_16 aligned          6     1        
+ldst_17 misaligned       9     1        
+ldst_17 aligned          5     1        
+ldst_18 misaligned       9     1        
+ldst_18 aligned          3     1        
+ldst_19 aligned          13    1        
+ldst_1a aligned          4     1        
+ldst_1b aligned          11    1        
+
+
+User Defined Cross Bins for cx_ldst_misalign_load
+
+
+Excluded/Illegal bins
+
+NAME                      COUNT STATUS   
+non_ldst                  0     Excluded 
+store_never_misalign_load 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ldst_misalign_store
+
+
+Samples crossed: cp_ctrl cp_misalign_store
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              11       0         11      100.00          
+Automatically Generated Cross Bins 11       0         11      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_ldst_misalign_store
+
+
+Bins
+
+cp_ctrl cp_misalign_store COUNT AT LEAST 
+ldst_14 aligned           20    1        
+ldst_15 aligned           12    1        
+ldst_16 aligned           15    1        
+ldst_17 aligned           14    1        
+ldst_18 aligned           12    1        
+ldst_19 misaligned        9     1        
+ldst_19 aligned           4     1        
+ldst_1a misaligned        2     1        
+ldst_1a aligned           2     1        
+ldst_1b misaligned        7     1        
+ldst_1b aligned           4     1        
+
+
+User Defined Cross Bins for cx_ldst_misalign_store
+
+
+Excluded/Illegal bins
+
+NAME                      COUNT STATUS   
+non_ldst                  0     Excluded 
+load_never_misalign_store 0     Excluded 
 
 
