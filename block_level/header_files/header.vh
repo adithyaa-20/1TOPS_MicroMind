@@ -256,4 +256,12 @@
 `define WSTRB_WORD       4'b1111
 
 
+//============================================================
+// Prefetch Buffer Parameters
+//============================================================
+
+`define DATA_WIDTH          32
+`define PREFETCH_DEPTH      4
+`define PREFETCH_PTR_WIDTH  2
+
 `endif
