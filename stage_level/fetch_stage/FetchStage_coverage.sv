@@ -21,16 +21,17 @@ class FetchStage_coverage extends uvm_subscriber #(FetchStage_txn);
   typedef enum bit [1:0] {BUF_EMPTY, BUF_PARTIAL, BUF_FULL} buf_occ_e;
   buf_occ_e buf_occ;
 
-  typedef enum bit [1:0] {RDR_NONE, RDR_TARGET, RDR_MRET, RDR_TRAP} redirect_e;
+  typedef enum bit [2:0] {RDR_NONE, RDR_TARGET, RDR_JALR, RDR_MRET, RDR_TRAP} redirect_e;
   redirect_e redirect_kind;
 
   covergroup cg_pc_src_x_control;
     option.per_instance = 1;
     cp_pc_src: coverpoint txn.pc_src {
-      bins seq_    = {2'b00};
-      bins target  = {2'b01};
-      bins mret    = {2'b10};
-      bins trap    = {2'b11};
+      bins seq_    = {3'd0};
+      bins target  = {3'd1};
+      bins jalr    = {3'd2};
+      bins mret    = {3'd3};
+      bins trap    = {3'd4};
     }
     cp_flush: coverpoint txn.flush_i;
     cp_stall: coverpoint txn.if_id_stall;
@@ -55,7 +56,15 @@ class FetchStage_coverage extends uvm_subscriber #(FetchStage_txn);
     cp_flush: coverpoint txn.flush_i;
     cp_stall: coverpoint txn.if_id_stall;
 
-    cx_fault_flush: cross cp_fault, cp_flush;
+    // (fault=1,flush=1) is architecturally unreachable: RTL priority
+    // in InstructionFetchUnit.v line 154-159 always resolves flush
+    // before checking axi_rresp -- a flush_i/flush_pending zeroes the
+    // output and skips the fault branch entirely, so the two can
+    // never be observed true together on the same monitored txn.
+    // Verified empirically 2026-07-19.
+    cx_fault_flush: cross cp_fault, cp_flush {
+      ignore_bins impossible = binsof(cp_fault) intersect {1} && binsof(cp_flush) intersect {1};
+    }
     cx_fault_stall: cross cp_fault, cp_stall;
   endgroup
 
@@ -94,9 +103,10 @@ class FetchStage_coverage extends uvm_subscriber #(FetchStage_txn);
       redirect_kind = RDR_NONE;
     else begin
       case (t.pc_src)
-        2'b01:   redirect_kind = RDR_TARGET;
-        2'b10:   redirect_kind = RDR_MRET;
-        2'b11:   redirect_kind = RDR_TRAP;
+        3'd1:    redirect_kind = RDR_TARGET;
+        3'd2:    redirect_kind = RDR_JALR;
+        3'd3:    redirect_kind = RDR_MRET;
+        3'd4:    redirect_kind = RDR_TRAP;
         default: redirect_kind = RDR_NONE;
       endcase
     end

@@ -61,6 +61,23 @@ class FetchStage_redirect_test extends FetchStage_base_test;
   endtask
 endclass : FetchStage_redirect_test
 
+class FetchStage_redirect_buf_full_test extends FetchStage_base_test;
+  `uvm_component_utils(FetchStage_redirect_buf_full_test)
+  function new(string name = "FetchStage_redirect_buf_full_test", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+  task run_phase(uvm_phase phase);
+    FetchStage_redirect_buf_full_seq rseq;
+    phase.raise_objection(this);
+    for (int i = 0; i < 4; i++) begin
+      rseq = FetchStage_redirect_buf_full_seq::type_id::create($sformatf("rseq_%0d", i));
+      rseq.randomize() with { redirect_kind == local::i; };
+      rseq.start(env.agent.sequencer);
+    end
+    phase.drop_objection(this);
+  endtask
+endclass : FetchStage_redirect_buf_full_test
+
 //-------------------------------------------------------------
 // Category C: fetch latency / access patterns
 //-------------------------------------------------------------
@@ -114,12 +131,18 @@ class FetchStage_flush_test extends FetchStage_base_test;
 
   task run_phase(uvm_phase phase);
     FetchStage_flush_seq seq;
+    FetchStage_flush_phase_sweep_seq sweep_seq;
     phase.raise_objection(this);
-    repeat (6) begin
+    for (int i = 0; i < 6; i++) begin
       seq = FetchStage_flush_seq::type_id::create("seq");
-      seq.randomize();
+      if (i == 0)
+        seq.randomize() with { pre_fill_cycles == 28; };
+      else
+        seq.randomize();
       seq.start(env.agent.sequencer);
     end
+    sweep_seq = FetchStage_flush_phase_sweep_seq::type_id::create("sweep_seq");
+    sweep_seq.start(env.agent.sequencer);
     phase.drop_objection(this);
   endtask
 endclass : FetchStage_flush_test
@@ -158,12 +181,15 @@ class FetchStage_fault_test extends FetchStage_base_test;
 
   task run_phase(uvm_phase phase);
     FetchStage_fault_seq seq;
+    FetchStage_fault_timing_sweep_seq sweep_seq;
     phase.raise_objection(this);
-    repeat (4) begin
+    for (int i = 0; i < 4; i++) begin
       seq = FetchStage_fault_seq::type_id::create("seq");
       seq.randomize();
       seq.start(env.agent.sequencer);
     end
+    sweep_seq = FetchStage_fault_timing_sweep_seq::type_id::create("sweep_seq");
+    sweep_seq.start(env.agent.sequencer);
     phase.drop_objection(this);
   endtask
 endclass : FetchStage_fault_test
@@ -210,5 +236,38 @@ class FetchStage_reset_test extends FetchStage_base_test;
     phase.drop_objection(this);
   endtask
 endclass : FetchStage_reset_test
+
+
+//-------------------------------------------------------------
+// TC-IF-illegal-state -- force the unused 2'b11 state encoding
+// (InstructionFetchUnit.v's default: recovery case, A09) via
+// uvm_hdl_force, timed to land during IDLE right after reset so
+// no AXI transaction is outstanding to disrupt.
+//-------------------------------------------------------------
+class FetchStage_illegal_state_test extends FetchStage_base_test;
+  `uvm_component_utils(FetchStage_illegal_state_test)
+  function new(string name = "FetchStage_illegal_state_test", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+  task run_phase(uvm_phase phase);
+    FetchStage_base_seq seq;
+    string path;
+    bit [1:0] illegal_val;
+    phase.raise_objection(this);
+    path = "FetchStage_tb_top.dut.u_inst_fetch.state";
+    illegal_val = 2'b11;
+    // reset deasserts at t=45ns (5 clk cycles); wait til the DUT
+    // has settled into IDLE post-reset, then force before it can
+    // naturally transition to ADDR.
+    #46;
+    void'(uvm_hdl_force(path, illegal_val));
+    #20;
+    void'(uvm_hdl_release(path));
+    seq = FetchStage_base_seq::type_id::create("seq");
+    seq.num_items = 20;
+    seq.start(env.agent.sequencer);
+    phase.drop_objection(this);
+  endtask
+endclass : FetchStage_illegal_state_test
 
 `endif

@@ -5,10 +5,11 @@
 `define FETCHSTAGE_MONITOR_SV
 
 class FetchStage_txn extends uvm_object;
-  bit [1:0]  pc_src;
+  bit [2:0]  pc_src;
   bit        pc_freeze;
   bit [31:0] pc_target, jalr_pc, mret_pc, trap_pc;
   bit        if_id_stall, flush_i;
+  bit        rst_n;
 
   bit [31:0] instr_out, pc_out, pc_current, pc_next_in;
   bit        buffer_empty;
@@ -32,6 +33,7 @@ class FetchStage_txn extends uvm_object;
     `uvm_field_int(trap_pc,      UVM_ALL_ON)
     `uvm_field_int(if_id_stall,  UVM_ALL_ON)
     `uvm_field_int(flush_i,      UVM_ALL_ON)
+    `uvm_field_int(rst_n,        UVM_ALL_ON)
     `uvm_field_int(instr_out,    UVM_ALL_ON)
     `uvm_field_int(pc_out,       UVM_ALL_ON)
     `uvm_field_int(pc_current,   UVM_ALL_ON)
@@ -87,6 +89,7 @@ class FetchStage_monitor extends uvm_monitor;
       txn.trap_pc       = vif.mon_cb.trap_pc;
       txn.if_id_stall   = vif.mon_cb.if_id_stall;
       txn.flush_i       = vif.mon_cb.flush_i;
+      txn.rst_n         = vif.rst_n;
 
       txn.instr_out     = vif.mon_cb.instr_out;
       txn.pc_out        = vif.mon_cb.pc_out;

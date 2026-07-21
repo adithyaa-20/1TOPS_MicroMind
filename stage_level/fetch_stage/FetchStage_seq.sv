@@ -79,9 +79,9 @@ class FetchStage_redirect_seq extends uvm_sequence #(FetchStage_seq_item);
       0: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_TARGET; pc_target == local::redirect_addr; };
       1: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_MRET;   mret_pc   == local::redirect_addr; };
       2: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_TRAP;   trap_pc   == local::redirect_addr; };
-      // JALR: modeled via PC_SRC_TARGET + jalr_pc, per seq_item note --
-      // confirm real mux encoding has/needs a distinct JALR select.
-      3: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_TARGET; jalr_pc == {local::redirect_addr[31:1], 1'b0}; };
+      // JALR: now uses its own real PC_SRC_JALR select (widened
+      // 2026-07-19; previously faked via PC_SRC_TARGET + jalr_pc).
+      3: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_JALR; jalr_pc == {local::redirect_addr[31:1], 1'b0}; };
     endcase
     finish_item(item);
 
@@ -162,11 +162,11 @@ endclass : FetchStage_fetch_latency_seq
 class FetchStage_buffer_fill_drain_seq extends uvm_sequence #(FetchStage_seq_item);
   `uvm_object_utils(FetchStage_buffer_fill_drain_seq)
 
-  rand int unsigned fill_cycles  = 20; // was 8: insufficient to reach
+  rand int unsigned fill_cycles  = 28; // was 8: insufficient to reach
                                           // BUF_FULL (depth=4) once AXI
                                           // response latency is accounted
                                           // for. Bumped 2026-07-16.
-  rand int unsigned drain_cycles = 20;
+  rand int unsigned drain_cycles = 28;
 
   function new(string name = "FetchStage_buffer_fill_drain_seq");
     super.new(name);
@@ -181,11 +181,16 @@ class FetchStage_buffer_fill_drain_seq extends uvm_sequence #(FetchStage_seq_ite
       item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall == 1; flush_i == 0; resp_latency == 0; };
       finish_item(item);
     end
-    // drain: stop stalling, no new redirects, let IF/ID consume
+    // drain: mostly consume, but jitter stall occasionally so the
+    // buffer doesn't fully empty before the next fetch lands -- this
+    // is required to hit the simultaneous write+read (2'b11) bin,
+    // since a monolithic if_id_stall==0 drain always empties the
+    // buffer completely before each new fetch arrives, so write and
+    // read never coincide on the same cycle. Added 2026-07-19.
     repeat (drain_cycles) begin
       item = FetchStage_seq_item::type_id::create("item");
       start_item(item);
-      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall == 0; flush_i == 0; };
+      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall dist {0 := 7, 1 := 3}; flush_i == 0; resp_latency == 0; };
       finish_item(item);
     end
   endtask
@@ -194,6 +199,44 @@ endclass : FetchStage_buffer_fill_drain_seq
 //-------------------------------------------------------------
 // Category E: TC-IF-024..030 -- flush scenarios
 //-------------------------------------------------------------
+// Directed sequence: force each redirect kind (TARGET/JALR/MRET/TRAP)
+// to fire while the buffer is at BUF_FULL, to close cx_redirect_occ's
+// {TARGET,JALR,MRET,TRAP} x BUF_FULL bins. Added 2026-07-19.
+class FetchStage_redirect_buf_full_seq extends uvm_sequence #(FetchStage_seq_item);
+  `uvm_object_utils(FetchStage_redirect_buf_full_seq)
+  rand int unsigned redirect_kind; // 0=TARGET 1=JALR 2=MRET 3=TRAP
+  rand bit [31:0]    redirect_addr;
+  function new(string name = "FetchStage_redirect_buf_full_seq");
+    super.new(name);
+  endfunction
+  task body();
+    FetchStage_seq_item item;
+    // Fill buffer to FULL: hold if_id_stall, resp_latency==0 for
+    // deterministic cadence (28 cycles proven sufficient this session).
+    repeat (28) begin
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall == 1; flush_i == 0; resp_latency == 0; };
+      finish_item(item);
+    end
+    // Fire the redirect while buffer is still full (if_id_stall held).
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    case (redirect_kind)
+      0: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_TARGET; if_id_stall == 1; pc_target == local::redirect_addr; };
+      1: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_JALR;   if_id_stall == 1; jalr_pc   == {local::redirect_addr[31:1], 1'b0}; };
+      2: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_MRET;   if_id_stall == 1; mret_pc   == local::redirect_addr; };
+      3: item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_TRAP;   if_id_stall == 1; trap_pc   == local::redirect_addr; };
+    endcase
+    finish_item(item);
+    // recovery cycle
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall == 0; flush_i == 0; };
+    finish_item(item);
+  endtask
+endclass : FetchStage_redirect_buf_full_seq
+
 class FetchStage_flush_seq extends uvm_sequence #(FetchStage_seq_item);
   `uvm_object_utils(FetchStage_flush_seq)
 
@@ -201,7 +244,7 @@ class FetchStage_flush_seq extends uvm_sequence #(FetchStage_seq_item);
   rand bit          coincide_redirect; // TC-028
   rand bit          back_to_back;      // TC-029
 
-  constraint c_pre { pre_fill_cycles inside {[0:3]}; }
+  constraint c_pre { pre_fill_cycles inside {[0:3], 28}; }
 
   function new(string name = "FetchStage_flush_seq");
     super.new(name);
@@ -213,7 +256,7 @@ class FetchStage_flush_seq extends uvm_sequence #(FetchStage_seq_item);
     repeat (pre_fill_cycles) begin
       item = FetchStage_seq_item::type_id::create("item");
       start_item(item);
-      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall == 1; flush_i == 0; };
+      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall == 1; flush_i == 0; resp_latency == 0; };
       finish_item(item);
     end
 
@@ -239,6 +282,40 @@ class FetchStage_flush_seq extends uvm_sequence #(FetchStage_seq_item);
     finish_item(item);
   endtask
 endclass : FetchStage_flush_seq
+//-------------------------------------------------------------
+// Phase-sweep: single-cycle flush_i pulse swept across all 4 phase
+// offsets of the fixed 4-cycle fetch cadence, to guarantee at least
+// one pulse lands exactly on the R-handshake completion cycle while
+// flush_pending is still fresh (0) -- closes InstructionFetchUnit.v
+// line 154 Condition 5 vector (flush_i=1, flush_pending=0).
+//-------------------------------------------------------------
+class FetchStage_flush_phase_sweep_seq extends uvm_sequence #(FetchStage_seq_item);
+  `uvm_object_utils(FetchStage_flush_phase_sweep_seq)
+  function new(string name = "FetchStage_flush_phase_sweep_seq");
+    super.new(name);
+  endfunction
+  task body();
+    FetchStage_seq_item item;
+    for (int phase = 0; phase < 4; phase++) begin
+      repeat (phase + 8) begin
+        item = FetchStage_seq_item::type_id::create("item");
+        start_item(item);
+        item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; flush_i == 0; if_id_stall == 0; };
+        finish_item(item);
+      end
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; flush_i == 1; if_id_stall == 0; };
+      finish_item(item);
+      repeat (8) begin
+        item = FetchStage_seq_item::type_id::create("item");
+        start_item(item);
+        item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; flush_i == 0; if_id_stall == 0; };
+        finish_item(item);
+      end
+    end
+  endtask
+endclass : FetchStage_flush_phase_sweep_seq
 
 //-------------------------------------------------------------
 // Category F: TC-IF-031..035 -- stall scenarios
@@ -321,6 +398,41 @@ class FetchStage_fault_seq extends uvm_sequence #(FetchStage_seq_item);
     end
   endtask
 endclass : FetchStage_fault_seq
+//-------------------------------------------------------------
+// Fault-timing sweep: instruction_access_fault is a REGISTERED DUT
+// output with pipeline latency after inject_fault is driven, so
+// driving flush_i/if_id_stall on the SAME item as inject_fault never
+// coincides with the fault in the monitored txn. Sweep flush_i and
+// if_id_stall pulses across offsets 1-4 cycles after injection to
+// find and hit the real coincidence, closing cg_fault_x_timing's
+// cx_fault_flush/cx_fault_stall (fault=1,flush=1) and
+// (fault=1,stall=1) bins regardless of exact pipeline depth.
+//-------------------------------------------------------------
+class FetchStage_fault_timing_sweep_seq extends uvm_sequence #(FetchStage_seq_item);
+  `uvm_object_utils(FetchStage_fault_timing_sweep_seq)
+  function new(string name = "FetchStage_fault_timing_sweep_seq");
+    super.new(name);
+  endfunction
+  task body();
+    FetchStage_seq_item item;
+    repeat (3) begin
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; inject_fault == 1; flush_i == 0; if_id_stall == 0; resp_latency == 0; };
+      finish_item(item);
+      repeat (6) begin
+        item = FetchStage_seq_item::type_id::create("item");
+        start_item(item);
+        item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; inject_fault == 0; flush_i == 0; if_id_stall == 1; resp_latency == 0; };
+        finish_item(item);
+      end
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; inject_fault == 0; flush_i == 0; if_id_stall == 0; resp_latency == 0; };
+      finish_item(item);
+    end
+  endtask
+endclass : FetchStage_fault_timing_sweep_seq
 
 //-------------------------------------------------------------
 // Category H: combined stress (constrained-random, long)

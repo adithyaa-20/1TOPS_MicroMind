@@ -23,18 +23,20 @@
 class FetchStage_seq_item extends uvm_sequence_item;
 
   // -------- PC_SRC encoding (CONFIRM against header.vh) --------
-  localparam bit [1:0] PC_SRC_SEQ    = 2'b00; // PC+4 sequential
-  localparam bit [1:0] PC_SRC_TARGET = 2'b01; // branch/jump target
-  localparam bit [1:0] PC_SRC_MRET   = 2'b10;
-  localparam bit [1:0] PC_SRC_TRAP   = 2'b11;
-  // JALR is modeled as PC_SRC_TARGET sourced from jalr_pc in the
+  localparam bit [2:0] PC_SRC_SEQ    = 3'd0; // PC+4 sequential
+  localparam bit [2:0] PC_SRC_TARGET = 3'd1; // branch/jump target
+  localparam bit [2:0] PC_SRC_JALR   = 3'd2; // JALR target
+  localparam bit [2:0] PC_SRC_MRET   = 3'd3; // return from interrupt
+  localparam bit [2:0] PC_SRC_TRAP   = 3'd4; // trap/exception handler
+  // JALR now uses its own PC_SRC_JALR select, driven from jalr_pc.
+  // (Previously modeled as PC_SRC_TARGET sourced from jalr_pc -- see
   // driver -- confirm whether the real mux has a distinct JALR
   // select value instead.
 
   //-----------------------------------------------------------
   // PC control fields
   //-----------------------------------------------------------
-  rand bit [1:0]  pc_src;
+  rand bit [2:0]  pc_src;
   rand bit        pc_freeze;
   rand bit [31:0] pc_target;
   rand bit [31:0] jalr_pc;
@@ -63,8 +65,9 @@ class FetchStage_seq_item extends uvm_sequence_item;
 
   constraint c_default_pc_src {
     pc_src dist {
-      PC_SRC_SEQ    := 60,
-      PC_SRC_TARGET := 20,
+      PC_SRC_SEQ    := 50,
+      PC_SRC_TARGET := 15,
+      PC_SRC_JALR   := 15,
       PC_SRC_MRET   := 10,
       PC_SRC_TRAP   := 10
     };
