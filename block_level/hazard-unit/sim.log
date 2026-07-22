@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/hazard-unit/./simv_ext -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name hazard_regression_v1 +UVM_TESTNAME=hazard_regression_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 14 11:59 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 21 14:23 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -215,8 +215,8 @@ $finish at simulation time               176445
 "HazardUnit_assertion.sv", 264: hazard_tb_top.dut.u_hazard_assert.C06_STALLI_SEEN, 17645 attempts, 982 match
 "HazardUnit_assertion.sv", 265: hazard_tb_top.dut.u_hazard_assert.C07_STALLD_SEEN, 17645 attempts, 470 match
 "HazardUnit_assertion.sv", 266: hazard_tb_top.dut.u_hazard_assert.C08_BUFFER_SEEN, 17645 attempts, 206 match
-"HazardUnit_assertion.sv", 267: hazard_tb_top.dut.u_hazard_assert.C09_FW1_SEEN, 17645 attempts, 672 match
-"HazardUnit_assertion.sv", 268: hazard_tb_top.dut.u_hazard_assert.C10_FW2_SEEN, 17645 attempts, 84 match
+"HazardUnit_assertion.sv", 267: hazard_tb_top.dut.u_hazard_assert.C09_FW1_SEEN, 17645 attempts, 730 match
+"HazardUnit_assertion.sv", 268: hazard_tb_top.dut.u_hazard_assert.C10_FW2_SEEN, 17645 attempts, 106 match
 "HazardUnit_assertion.sv", 269: hazard_tb_top.dut.u_hazard_assert.C11_X0_SEEN, 17645 attempts, 531 match
 "HazardUnit_assertion.sv", 270: hazard_tb_top.dut.u_hazard_assert.C12_LOAD_NO_FWD, 17645 attempts, 4766 match
 "HazardUnit_assertion.sv", 271: hazard_tb_top.dut.u_hazard_assert.C13_IDLE_SEEN, 17645 attempts, 661 match
@@ -227,5 +227,5 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 176445
-CPU Time:      0.660 seconds;       Data structure size:   0.7Mb
-Tue Jul 14 11:59:25 2026
+CPU Time:      0.650 seconds;       Data structure size:   0.7Mb
+Tue Jul 21 14:23:20 2026

@@ -1,140 +1,905 @@
-Group : $unit::IdIeRegister_coverage::cg_imm_ex
+Group : $unit::IdIeRegister_coverage::cg_fields
 
 ===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_imm_ex
+Group : $unit::IdIeRegister_coverage::cg_fields
 ===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
- 93.33 1      100    1        64           64            
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 98.61  98.61    1      100    1        1            64           64            
 
 
 Source File(s) : 
 
 /home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
 
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                 
+ 98.61 1      100    1        64           64            IdIeRegister_tb_top.me.obj.cg_fields 
+
+
 
 
 -------------------------------------------------------------------------------
 
-Summary for Group   $unit::IdIeRegister_coverage::cg_imm_ex
+Summary for Group   $unit::IdIeRegister_coverage::cg_fields
 
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-Crosses   15       3         12      80.00   
+Variables 216      16        200     98.44   
+Crosses   3        0         3       100.00  
 
 
-Variables for Group  $unit::IdIeRegister_coverage::cg_imm_ex
+Variables for Group  $unit::IdIeRegister_coverage::cg_fields
 
 
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_imm   5        0         5       100.00  100  1      1        0                    
-cp_mode  3        0         3       100.00  100  1      1        0                    
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_op_code    128      16        112     87.50   100  1      1        0                    
+cp_fn_3       8        0         8       100.00  100  1      1        0                    
+cp_result_src 8        0         8       100.00  100  1      1        0                    
+cp_alu_ctrl   64       0         64      100.00  100  1      1        0                    
+cp_mem_wr     2        0         2       100.00  100  1      1        2                    
+cp_mem_r      2        0         2       100.00  100  1      1        2                    
+cp_alu_src    2        0         2       100.00  100  1      1        2                    
+cp_reg_wr     2        0         2       100.00  100  1      1        2                    
 
 
-Crosses for Group  $unit::IdIeRegister_coverage::cg_imm_ex
+Crosses for Group  $unit::IdIeRegister_coverage::cg_fields
 
 
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_imm_mode 15       3         12      80.00   100  1      1        0                     
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_memwr_memr 3        0         3       100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
 
-Summary for Variable cp_imm
+Summary for Variable cp_op_code
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 5        0         5       100.00  
+User Defined Bins 128      16        112     87.50   
 
 
-User Defined Bins for cp_imm
+User Defined Bins for cp_op_code
+
+
+Uncovered bins
+
+NAME   COUNT AT LEAST NUMBER 
+ops_10 0     1        1      
+ops_17 0     1        1      
+ops_1c 0     1        1      
+ops_1e 0     1        1      
+ops_28 0     1        1      
+ops_35 0     1        1      
+ops_41 0     1        1      
+ops_4b 0     1        1      
+ops_4c 0     1        1      
+ops_4d 0     1        1      
+ops_52 0     1        1      
+ops_56 0     1        1      
+ops_59 0     1        1      
+ops_77 0     1        1      
+ops_78 0     1        1      
+ops_7d 0     1        1      
+
+
+Covered bins
+
+NAME   COUNT AT LEAST 
+ops_00 4     1        
+ops_01 2     1        
+ops_02 10    1        
+ops_03 2     1        
+ops_04 6     1        
+ops_05 4     1        
+ops_06 6     1        
+ops_07 6     1        
+ops_08 2     1        
+ops_09 6     1        
+ops_0a 6     1        
+ops_0b 6     1        
+ops_0c 8     1        
+ops_0d 4     1        
+ops_0e 4     1        
+ops_0f 8     1        
+ops_11 2     1        
+ops_12 8     1        
+ops_13 4     1        
+ops_14 2     1        
+ops_15 2     1        
+ops_16 4     1        
+ops_18 4     1        
+ops_19 2     1        
+ops_1a 6     1        
+ops_1b 8     1        
+ops_1d 4     1        
+ops_1f 2     1        
+ops_20 2     1        
+ops_21 4     1        
+ops_22 10    1        
+ops_23 8     1        
+ops_24 6     1        
+ops_25 8     1        
+ops_26 10    1        
+ops_27 4     1        
+ops_29 6     1        
+ops_2a 4     1        
+ops_2b 6     1        
+ops_2c 10    1        
+ops_2d 2     1        
+ops_2e 4     1        
+ops_2f 6     1        
+ops_30 4     1        
+ops_31 8     1        
+ops_32 2     1        
+ops_33 4     1        
+ops_34 4     1        
+ops_36 2     1        
+ops_37 4     1        
+ops_38 2     1        
+ops_39 2     1        
+ops_3a 6     1        
+ops_3b 8     1        
+ops_3c 4     1        
+ops_3d 12    1        
+ops_3e 2     1        
+ops_3f 6     1        
+ops_40 6     1        
+ops_42 4     1        
+ops_43 2     1        
+ops_44 4     1        
+ops_45 8     1        
+ops_46 4     1        
+ops_47 8     1        
+ops_48 2     1        
+ops_49 2     1        
+ops_4a 2     1        
+ops_4e 14    1        
+ops_4f 6     1        
+ops_50 6     1        
+ops_51 2     1        
+ops_53 2     1        
+ops_54 4     1        
+ops_55 4     1        
+ops_57 2     1        
+ops_58 4     1        
+ops_5a 4     1        
+ops_5b 8     1        
+ops_5c 4     1        
+ops_5d 6     1        
+ops_5e 4     1        
+ops_5f 2     1        
+ops_60 2     1        
+ops_61 6     1        
+ops_62 6     1        
+ops_63 6     1        
+ops_64 2     1        
+ops_65 4     1        
+ops_66 6     1        
+ops_67 6     1        
+ops_68 10    1        
+ops_69 4     1        
+ops_6a 2     1        
+ops_6b 2     1        
+ops_6c 4     1        
+ops_6d 6     1        
+ops_6e 2     1        
+ops_6f 4     1        
+ops_70 4     1        
+ops_71 4     1        
+ops_72 6     1        
+ops_73 6     1        
+ops_74 4     1        
+ops_75 6     1        
+ops_76 4     1        
+ops_79 8     1        
+ops_7a 2     1        
+ops_7b 8     1        
+ops_7c 6     1        
+ops_7e 6     1        
+ops_7f 6     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fn_3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 8        0         8       100.00  
+
+
+User Defined Bins for cp_fn_3
 
 
 Bins
 
-NAME         COUNT AT LEAST 
-typical_neg  22055 1        
-typical_pos  21708 1        
-negative_min 301   1        
-positive_max 300   1        
-zero         5635  1        
+NAME  COUNT AT LEAST 
+fns_0 70    1        
+fns_1 62    1        
+fns_2 74    1        
+fns_3 62    1        
+fns_4 84    1        
+fns_5 66    1        
+fns_6 56    1        
+fns_7 74    1        
 
 
 -------------------------------------------------------------------------------
 
-Summary for Variable cp_mode
+Summary for Variable cp_result_src
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
+User Defined Bins 8        0         8       100.00  
 
 
-User Defined Bins for cp_mode
+User Defined Bins for cp_result_src
 
 
 Bins
 
 NAME   COUNT AT LEAST 
-normal 42548 1        
-flush  5922  1        
-reset  1530  1        
+srcs_0 74    1        
+srcs_1 56    1        
+srcs_2 78    1        
+srcs_3 60    1        
+srcs_4 78    1        
+srcs_5 74    1        
+srcs_6 74    1        
+srcs_7 54    1        
 
 
 -------------------------------------------------------------------------------
 
-Summary for Cross cx_imm_mode
+Summary for Variable cp_alu_ctrl
 
 
-Samples crossed: cp_imm cp_mode
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 64       0         64      100.00  
+
+
+User Defined Bins for cp_alu_ctrl
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+ctrls_00 6     1        
+ctrls_01 12    1        
+ctrls_02 12    1        
+ctrls_03 4     1        
+ctrls_04 12    1        
+ctrls_05 4     1        
+ctrls_06 18    1        
+ctrls_07 4     1        
+ctrls_08 4     1        
+ctrls_09 10    1        
+ctrls_0a 10    1        
+ctrls_0b 4     1        
+ctrls_0c 8     1        
+ctrls_0d 6     1        
+ctrls_0e 6     1        
+ctrls_0f 20    1        
+ctrls_10 8     1        
+ctrls_11 8     1        
+ctrls_12 2     1        
+ctrls_13 12    1        
+ctrls_14 12    1        
+ctrls_15 8     1        
+ctrls_16 10    1        
+ctrls_17 10    1        
+ctrls_18 10    1        
+ctrls_19 6     1        
+ctrls_1a 10    1        
+ctrls_1b 14    1        
+ctrls_1c 4     1        
+ctrls_1d 4     1        
+ctrls_1e 10    1        
+ctrls_1f 10    1        
+ctrls_20 8     1        
+ctrls_21 10    1        
+ctrls_22 8     1        
+ctrls_23 6     1        
+ctrls_24 8     1        
+ctrls_25 12    1        
+ctrls_26 12    1        
+ctrls_27 12    1        
+ctrls_28 8     1        
+ctrls_29 6     1        
+ctrls_2a 10    1        
+ctrls_2b 6     1        
+ctrls_2c 10    1        
+ctrls_2d 10    1        
+ctrls_2e 10    1        
+ctrls_2f 10    1        
+ctrls_30 6     1        
+ctrls_31 14    1        
+ctrls_32 4     1        
+ctrls_33 6     1        
+ctrls_34 10    1        
+ctrls_35 12    1        
+ctrls_36 8     1        
+ctrls_37 6     1        
+ctrls_38 4     1        
+ctrls_39 10    1        
+ctrls_3a 4     1        
+ctrls_3b 4     1        
+ctrls_3c 8     1        
+ctrls_3d 12    1        
+ctrls_3e 10    1        
+ctrls_3f 6     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_wr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_wr
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 240   1        
+auto[1] 308   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_r
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_r
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 286   1        
+auto[1] 262   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alu_src
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_alu_src
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 270   1        
+auto[1] 278   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reg_wr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_reg_wr
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 284   1        
+auto[1] 264   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_memwr_memr
+
+
+Samples crossed: cp_mem_wr cp_mem_r
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 15       3         12      80.00   3       
+TOTAL                              3        0         3       100.00          
+Automatically Generated Cross Bins 3        0         3       100.00          
+User Defined Cross Bins            0        0         0                       
 
 
-Automatically Generated Cross Bins for cx_imm_mode
+Automatically Generated Cross Bins for cx_memwr_memr
+
+
+Bins
+
+cp_mem_wr cp_mem_r COUNT AT LEAST 
+auto[0]   auto[0]  126   1        
+auto[0]   auto[1]  114   1        
+auto[1]   auto[0]  160   1        
+
+
+User Defined Cross Bins for cx_memwr_memr
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+illegal_rw 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : IdIeRegister_tb_top.me.obj.cg_fields
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 98.61 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                    
+ 98.61  98.61    1      100    1        1            64           64                    $unit::IdIeRegister_coverage::cg_fields 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   IdIeRegister_tb_top.me.obj.cg_fields
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 216      16        200     98.44   
+Crosses   3        0         3       100.00  
+
+
+Variables for Group Instance  IdIeRegister_tb_top.me.obj.cg_fields
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_op_code    128      16        112     87.50   100  1      1        0                    
+cp_fn_3       8        0         8       100.00  100  1      1        0                    
+cp_result_src 8        0         8       100.00  100  1      1        0                    
+cp_alu_ctrl   64       0         64      100.00  100  1      1        0                    
+cp_mem_wr     2        0         2       100.00  100  1      1        2                    
+cp_mem_r      2        0         2       100.00  100  1      1        2                    
+cp_alu_src    2        0         2       100.00  100  1      1        2                    
+cp_reg_wr     2        0         2       100.00  100  1      1        2                    
+
+
+Crosses for Group Instance  IdIeRegister_tb_top.me.obj.cg_fields
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_memwr_memr 3        0         3       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_op_code
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 128      16        112     87.50   
+
+
+User Defined Bins for cp_op_code
 
 
 Uncovered bins
 
-cp_imm                               cp_mode COUNT AT LEAST NUMBER 
-[negative_min , positive_max , zero] [flush] --    --       3      
+NAME   COUNT AT LEAST NUMBER 
+ops_10 0     1        1      
+ops_17 0     1        1      
+ops_1c 0     1        1      
+ops_1e 0     1        1      
+ops_28 0     1        1      
+ops_35 0     1        1      
+ops_41 0     1        1      
+ops_4b 0     1        1      
+ops_4c 0     1        1      
+ops_4d 0     1        1      
+ops_52 0     1        1      
+ops_56 0     1        1      
+ops_59 0     1        1      
+ops_77 0     1        1      
+ops_78 0     1        1      
+ops_7d 0     1        1      
 
 
 Covered bins
 
-cp_imm       cp_mode COUNT AT LEAST 
-typical_neg  flush   2919  1        
-typical_neg  reset   705   1        
-typical_neg  normal  18431 1        
-typical_pos  flush   3003  1        
-typical_pos  reset   661   1        
-typical_pos  normal  18044 1        
-negative_min reset   80    1        
-negative_min normal  221   1        
-positive_max reset   80    1        
-positive_max normal  220   1        
-zero         reset   3     1        
-zero         normal  5632  1        
+NAME   COUNT AT LEAST 
+ops_00 4     1        
+ops_01 2     1        
+ops_02 10    1        
+ops_03 2     1        
+ops_04 6     1        
+ops_05 4     1        
+ops_06 6     1        
+ops_07 6     1        
+ops_08 2     1        
+ops_09 6     1        
+ops_0a 6     1        
+ops_0b 6     1        
+ops_0c 8     1        
+ops_0d 4     1        
+ops_0e 4     1        
+ops_0f 8     1        
+ops_11 2     1        
+ops_12 8     1        
+ops_13 4     1        
+ops_14 2     1        
+ops_15 2     1        
+ops_16 4     1        
+ops_18 4     1        
+ops_19 2     1        
+ops_1a 6     1        
+ops_1b 8     1        
+ops_1d 4     1        
+ops_1f 2     1        
+ops_20 2     1        
+ops_21 4     1        
+ops_22 10    1        
+ops_23 8     1        
+ops_24 6     1        
+ops_25 8     1        
+ops_26 10    1        
+ops_27 4     1        
+ops_29 6     1        
+ops_2a 4     1        
+ops_2b 6     1        
+ops_2c 10    1        
+ops_2d 2     1        
+ops_2e 4     1        
+ops_2f 6     1        
+ops_30 4     1        
+ops_31 8     1        
+ops_32 2     1        
+ops_33 4     1        
+ops_34 4     1        
+ops_36 2     1        
+ops_37 4     1        
+ops_38 2     1        
+ops_39 2     1        
+ops_3a 6     1        
+ops_3b 8     1        
+ops_3c 4     1        
+ops_3d 12    1        
+ops_3e 2     1        
+ops_3f 6     1        
+ops_40 6     1        
+ops_42 4     1        
+ops_43 2     1        
+ops_44 4     1        
+ops_45 8     1        
+ops_46 4     1        
+ops_47 8     1        
+ops_48 2     1        
+ops_49 2     1        
+ops_4a 2     1        
+ops_4e 14    1        
+ops_4f 6     1        
+ops_50 6     1        
+ops_51 2     1        
+ops_53 2     1        
+ops_54 4     1        
+ops_55 4     1        
+ops_57 2     1        
+ops_58 4     1        
+ops_5a 4     1        
+ops_5b 8     1        
+ops_5c 4     1        
+ops_5d 6     1        
+ops_5e 4     1        
+ops_5f 2     1        
+ops_60 2     1        
+ops_61 6     1        
+ops_62 6     1        
+ops_63 6     1        
+ops_64 2     1        
+ops_65 4     1        
+ops_66 6     1        
+ops_67 6     1        
+ops_68 10    1        
+ops_69 4     1        
+ops_6a 2     1        
+ops_6b 2     1        
+ops_6c 4     1        
+ops_6d 6     1        
+ops_6e 2     1        
+ops_6f 4     1        
+ops_70 4     1        
+ops_71 4     1        
+ops_72 6     1        
+ops_73 6     1        
+ops_74 4     1        
+ops_75 6     1        
+ops_76 4     1        
+ops_79 8     1        
+ops_7a 2     1        
+ops_7b 8     1        
+ops_7c 6     1        
+ops_7e 6     1        
+ops_7f 6     1        
 
 
-Group : $unit::IdIeRegister_coverage::cg_control_inputs
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fn_3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 8        0         8       100.00  
+
+
+User Defined Bins for cp_fn_3
+
+
+Bins
+
+NAME  COUNT AT LEAST 
+fns_0 70    1        
+fns_1 62    1        
+fns_2 74    1        
+fns_3 62    1        
+fns_4 84    1        
+fns_5 66    1        
+fns_6 56    1        
+fns_7 74    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_result_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 8        0         8       100.00  
+
+
+User Defined Bins for cp_result_src
+
+
+Bins
+
+NAME   COUNT AT LEAST 
+srcs_0 74    1        
+srcs_1 56    1        
+srcs_2 78    1        
+srcs_3 60    1        
+srcs_4 78    1        
+srcs_5 74    1        
+srcs_6 74    1        
+srcs_7 54    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alu_ctrl
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 64       0         64      100.00  
+
+
+User Defined Bins for cp_alu_ctrl
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+ctrls_00 6     1        
+ctrls_01 12    1        
+ctrls_02 12    1        
+ctrls_03 4     1        
+ctrls_04 12    1        
+ctrls_05 4     1        
+ctrls_06 18    1        
+ctrls_07 4     1        
+ctrls_08 4     1        
+ctrls_09 10    1        
+ctrls_0a 10    1        
+ctrls_0b 4     1        
+ctrls_0c 8     1        
+ctrls_0d 6     1        
+ctrls_0e 6     1        
+ctrls_0f 20    1        
+ctrls_10 8     1        
+ctrls_11 8     1        
+ctrls_12 2     1        
+ctrls_13 12    1        
+ctrls_14 12    1        
+ctrls_15 8     1        
+ctrls_16 10    1        
+ctrls_17 10    1        
+ctrls_18 10    1        
+ctrls_19 6     1        
+ctrls_1a 10    1        
+ctrls_1b 14    1        
+ctrls_1c 4     1        
+ctrls_1d 4     1        
+ctrls_1e 10    1        
+ctrls_1f 10    1        
+ctrls_20 8     1        
+ctrls_21 10    1        
+ctrls_22 8     1        
+ctrls_23 6     1        
+ctrls_24 8     1        
+ctrls_25 12    1        
+ctrls_26 12    1        
+ctrls_27 12    1        
+ctrls_28 8     1        
+ctrls_29 6     1        
+ctrls_2a 10    1        
+ctrls_2b 6     1        
+ctrls_2c 10    1        
+ctrls_2d 10    1        
+ctrls_2e 10    1        
+ctrls_2f 10    1        
+ctrls_30 6     1        
+ctrls_31 14    1        
+ctrls_32 4     1        
+ctrls_33 6     1        
+ctrls_34 10    1        
+ctrls_35 12    1        
+ctrls_36 8     1        
+ctrls_37 6     1        
+ctrls_38 4     1        
+ctrls_39 10    1        
+ctrls_3a 4     1        
+ctrls_3b 4     1        
+ctrls_3c 8     1        
+ctrls_3d 12    1        
+ctrls_3e 10    1        
+ctrls_3f 6     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_wr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_wr
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 240   1        
+auto[1] 308   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_r
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_r
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 286   1        
+auto[1] 262   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_alu_src
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_alu_src
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 270   1        
+auto[1] 278   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reg_wr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_reg_wr
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 284   1        
+auto[1] 264   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_memwr_memr
+
+
+Samples crossed: cp_mem_wr cp_mem_r
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              3        0         3       100.00          
+Automatically Generated Cross Bins 3        0         3       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_memwr_memr
+
+
+Bins
+
+cp_mem_wr cp_mem_r COUNT AT LEAST 
+auto[0]   auto[0]  126   1        
+auto[0]   auto[1]  114   1        
+auto[1]   auto[0]  160   1        
+
+
+User Defined Cross Bins for cx_memwr_memr
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+illegal_rw 0     Excluded 
+
+
+Group : $unit::IdIeRegister_coverage::cg_control
 
 ===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_control_inputs
+Group : $unit::IdIeRegister_coverage::cg_control
 ===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
 
 
 Source File(s) : 
 
 /home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
 
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                  
+100.00 1      100    1        64           64            IdIeRegister_tb_top.me.obj.cg_control 
+
+
 
 
 -------------------------------------------------------------------------------
 
-Summary for Group   $unit::IdIeRegister_coverage::cg_control_inputs
+Summary for Group   $unit::IdIeRegister_coverage::cg_control
 
 
 
@@ -143,38 +908,19 @@ Variables 4        0         4       100.00
 Crosses   4        0         4       100.00  
 
 
-Variables for Group  $unit::IdIeRegister_coverage::cg_control_inputs
+Variables for Group  $unit::IdIeRegister_coverage::cg_control
 
 
 VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_rst   2        0         2       100.00  100  1      1        0                    
-cp_flush 2        0         2       100.00  100  1      1        0                    
+cp_flush 2        0         2       100.00  100  1      1        2                    
+cp_stall 2        0         2       100.00  100  1      1        2                    
 
 
-Crosses for Group  $unit::IdIeRegister_coverage::cg_control_inputs
+Crosses for Group  $unit::IdIeRegister_coverage::cg_control
 
 
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_rst_flush 4        0         4       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_rst
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_rst
-
-
-Bins
-
-NAME         COUNT AT LEAST 
-rst_deassert 48470 1        
-rst_assert   1530  1        
+CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_flush_stall 4        0         4       100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -182,185 +928,199 @@ rst_assert   1530  1
 Summary for Variable cp_flush
 
 
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
 
 
-User Defined Bins for cp_flush
+Automatically Generated Bins for cp_flush
 
 
 Bins
 
-NAME           COUNT AT LEAST 
-flush_inactive 43954 1        
-flush_active   6045  1        
+NAME    COUNT AT LEAST 
+auto[0] 412   1        
+auto[1] 136   1        
 
 
 -------------------------------------------------------------------------------
 
-Summary for Cross cx_rst_flush
+Summary for Variable cp_stall
 
 
-Samples crossed: cp_rst cp_flush
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_stall
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 420   1        
+auto[1] 128   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_flush_stall
+
+
+Samples crossed: cp_flush cp_stall
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
 Automatically Generated Cross Bins 4        0         4       100.00          
 
 
-Automatically Generated Cross Bins for cx_rst_flush
+Automatically Generated Cross Bins for cx_flush_stall
 
 
 Bins
 
-cp_rst       cp_flush       COUNT AT LEAST 
-rst_deassert flush_active   5922  1        
-rst_deassert flush_inactive 42548 1        
-rst_assert   flush_active   123   1        
-rst_assert   flush_inactive 1406  1        
+cp_flush cp_stall COUNT AT LEAST 
+auto[0]  auto[0]  340   1        
+auto[0]  auto[1]  72    1        
+auto[1]  auto[0]  80    1        
+auto[1]  auto[1]  56    1        
 
 
-Group : $unit::IdIeRegister_coverage::cg_op_modes
-
+-------------------------------------------------------------------------------
 ===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_op_modes
+Group Instance : IdIeRegister_tb_top.me.obj.cg_control
 ===============================================================================
 SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
 100.00 1      100    1        64           64            
 
 
-Source File(s) : 
+Group:
 
-/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                     
+100.00 100.00    1      100    1        1            64           64                    $unit::IdIeRegister_coverage::cg_control 
 
 
 
 -------------------------------------------------------------------------------
 
-Summary for Group   $unit::IdIeRegister_coverage::cg_op_modes
+Summary for Group Instance   IdIeRegister_tb_top.me.obj.cg_control
 
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 5        0         5       100.00  
-Crosses   6        0         6       100.00  
+Variables 4        0         4       100.00  
+Crosses   4        0         4       100.00  
 
 
-Variables for Group  $unit::IdIeRegister_coverage::cg_op_modes
+Variables for Group Instance  IdIeRegister_tb_top.me.obj.cg_control
 
 
 VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_mode  3        0         3       100.00  100  1      1        0                    
-cp_data  2        0         2       100.00  100  1      1        0                    
+cp_flush 2        0         2       100.00  100  1      1        2                    
+cp_stall 2        0         2       100.00  100  1      1        2                    
 
 
-Crosses for Group  $unit::IdIeRegister_coverage::cg_op_modes
+Crosses for Group Instance  IdIeRegister_tb_top.me.obj.cg_control
 
 
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_mode_data 6        0         6       100.00  100  1      1        0                     
+CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_flush_stall 4        0         4       100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
 
-Summary for Variable cp_mode
+Summary for Variable cp_flush
 
 
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
 
 
-User Defined Bins for cp_mode
+Automatically Generated Bins for cp_flush
 
 
 Bins
 
-NAME        COUNT AT LEAST 
-normal_mode 42548 1        
-flush_mode  5922  1        
-reset_mode  1530  1        
+NAME    COUNT AT LEAST 
+auto[0] 412   1        
+auto[1] 136   1        
 
 
 -------------------------------------------------------------------------------
 
-Summary for Variable cp_data
+Summary for Variable cp_stall
 
 
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
 
 
-User Defined Bins for cp_data
+Automatically Generated Bins for cp_stall
 
 
 Bins
 
-NAME        COUNT AT LEAST 
-all_zero    1996  1        
-has_nonzero 48003 1        
+NAME    COUNT AT LEAST 
+auto[0] 420   1        
+auto[1] 128   1        
 
 
 -------------------------------------------------------------------------------
 
-Summary for Cross cx_mode_data
+Summary for Cross cx_flush_stall
 
 
-Samples crossed: cp_mode cp_data
+Samples crossed: cp_flush cp_stall
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 6        0         6       100.00          
+Automatically Generated Cross Bins 4        0         4       100.00          
 
 
-Automatically Generated Cross Bins for cx_mode_data
+Automatically Generated Cross Bins for cx_flush_stall
 
 
 Bins
 
-cp_mode     cp_data     COUNT AT LEAST 
-normal_mode has_nonzero 41854 1        
-normal_mode all_zero    694   1        
-flush_mode  has_nonzero 4643  1        
-flush_mode  all_zero    1279  1        
-reset_mode  has_nonzero 1506  1        
-reset_mode  all_zero    23    1        
+cp_flush cp_stall COUNT AT LEAST 
+auto[0]  auto[0]  340   1        
+auto[0]  auto[1]  72    1        
+auto[1]  auto[0]  80    1        
+auto[1]  auto[1]  56    1        
 
 
-Group : $unit::IdIeRegister_coverage::cg_rd_id
+Group : $unit::IdIeRegister_coverage::cg_rd_boundary
 
 ===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_rd_id
+Group : $unit::IdIeRegister_coverage::cg_rd_boundary
 ===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
 
 
 Source File(s) : 
 
 /home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
 
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                      
+100.00 1      100    1        64           64            IdIeRegister_tb_top.me.obj.cg_rd_boundary 
+
+
 
 
 -------------------------------------------------------------------------------
 
-Summary for Group   $unit::IdIeRegister_coverage::cg_rd_id
+Summary for Group   $unit::IdIeRegister_coverage::cg_rd_boundary
 
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 38       0         38      100.00  
-Crosses   105      0         105     100.00  
+Variables 6        0         6       100.00  
 
 
-Variables for Group  $unit::IdIeRegister_coverage::cg_rd_id
+Variables for Group  $unit::IdIeRegister_coverage::cg_rd_boundary
 
 
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_rd    35       0         35      100.00  100  1      1        0                    
-cp_mode  3        0         3       100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::IdIeRegister_coverage::cg_rd_id
-
-
-CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_rd_mode 105      0         105     100.00  100  1      1        0                     
+VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_rd          4        0         4       100.00  100  1      1        0                    
+cp_pc_boundary 2        0         2       100.00  100  1      1        0                    
 
 
 -------------------------------------------------------------------------------
@@ -369,7 +1129,7 @@ Summary for Variable cp_rd
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 35       0         35      100.00  
+User Defined Bins 4        0         4       100.00  
 
 
 User Defined Bins for cp_rd
@@ -377,1087 +1137,102 @@ User Defined Bins for cp_rd
 
 Bins
 
-NAME       COUNT AT LEAST 
-all_val_00 3059  1        
-all_val_01 6120  1        
-all_val_02 1535  1        
-all_val_03 1491  1        
-all_val_04 1480  1        
-all_val_05 1353  1        
-all_val_06 1339  1        
-all_val_07 1343  1        
-all_val_08 1329  1        
-all_val_09 1325  1        
-all_val_0a 1374  1        
-all_val_0b 1348  1        
-all_val_0c 1357  1        
-all_val_0d 1309  1        
-all_val_0e 1365  1        
-all_val_0f 1351  1        
-all_val_10 1292  1        
-all_val_11 1291  1        
-all_val_12 1342  1        
-all_val_13 1308  1        
-all_val_14 1380  1        
-all_val_15 1355  1        
-all_val_16 1344  1        
-all_val_17 1313  1        
-all_val_18 1333  1        
-all_val_19 1322  1        
-all_val_1a 1369  1        
-all_val_1b 1363  1        
-all_val_1c 1395  1        
-all_val_1d 1340  1        
-all_val_1e 1408  1        
-all_val_1f 1366  1        
-hi         21521 1        
-lo         25419 1        
-x0         3059  1        
+NAME COUNT AT LEAST 
+max  16    1        
+high 260   1        
+low  246   1        
+zero 26    1        
 
 
 -------------------------------------------------------------------------------
 
-Summary for Variable cp_mode
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_mode
-
-
-Bins
-
-NAME   COUNT AT LEAST 
-normal 42548 1        
-flush  5922  1        
-reset  1530  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_rd_mode
-
-
-Samples crossed: cp_rd cp_mode
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 105      0         105     100.00          
-
-
-Automatically Generated Cross Bins for cx_rd_mode
-
-
-Bins
-
-cp_rd      cp_mode COUNT AT LEAST 
-all_val_00 flush   1358  1        
-all_val_00 reset   49    1        
-all_val_00 normal  1652  1        
-all_val_01 reset   53    1        
-all_val_01 flush   152   1        
-all_val_01 normal  5915  1        
-all_val_02 reset   51    1        
-all_val_02 flush   139   1        
-all_val_02 normal  1345  1        
-all_val_03 reset   42    1        
-all_val_03 flush   145   1        
-all_val_03 normal  1304  1        
-all_val_04 reset   51    1        
-all_val_04 flush   140   1        
-all_val_04 normal  1289  1        
-all_val_05 reset   43    1        
-all_val_05 flush   127   1        
-all_val_05 normal  1183  1        
-all_val_06 reset   41    1        
-all_val_06 flush   159   1        
-all_val_06 normal  1139  1        
-all_val_07 reset   43    1        
-all_val_07 flush   143   1        
-all_val_07 normal  1157  1        
-all_val_08 reset   46    1        
-all_val_08 flush   146   1        
-all_val_08 normal  1137  1        
-all_val_09 reset   44    1        
-all_val_09 flush   156   1        
-all_val_09 normal  1125  1        
-all_val_0a reset   50    1        
-all_val_0a flush   163   1        
-all_val_0a normal  1161  1        
-all_val_0b flush   157   1        
-all_val_0b reset   49    1        
-all_val_0b normal  1142  1        
-all_val_0c reset   55    1        
-all_val_0c flush   136   1        
-all_val_0c normal  1166  1        
-all_val_0d reset   51    1        
-all_val_0d flush   151   1        
-all_val_0d normal  1107  1        
-all_val_0e flush   163   1        
-all_val_0e reset   55    1        
-all_val_0e normal  1147  1        
-all_val_0f reset   44    1        
-all_val_0f flush   158   1        
-all_val_0f normal  1149  1        
-all_val_10 reset   50    1        
-all_val_10 flush   153   1        
-all_val_10 normal  1089  1        
-all_val_11 reset   43    1        
-all_val_11 flush   124   1        
-all_val_11 normal  1124  1        
-all_val_12 reset   43    1        
-all_val_12 flush   153   1        
-all_val_12 normal  1146  1        
-all_val_13 reset   40    1        
-all_val_13 flush   133   1        
-all_val_13 normal  1135  1        
-all_val_14 reset   42    1        
-all_val_14 flush   156   1        
-all_val_14 normal  1182  1        
-all_val_15 reset   44    1        
-all_val_15 flush   156   1        
-all_val_15 normal  1155  1        
-all_val_16 reset   58    1        
-all_val_16 flush   136   1        
-all_val_16 normal  1150  1        
-all_val_17 reset   47    1        
-all_val_17 flush   131   1        
-all_val_17 normal  1135  1        
-all_val_18 flush   141   1        
-all_val_18 reset   48    1        
-all_val_18 normal  1144  1        
-all_val_19 reset   47    1        
-all_val_19 flush   142   1        
-all_val_19 normal  1133  1        
-all_val_1a reset   48    1        
-all_val_1a flush   157   1        
-all_val_1a normal  1164  1        
-all_val_1b reset   50    1        
-all_val_1b flush   161   1        
-all_val_1b normal  1152  1        
-all_val_1c reset   47    1        
-all_val_1c flush   152   1        
-all_val_1c normal  1196  1        
-all_val_1d reset   51    1        
-all_val_1d flush   147   1        
-all_val_1d normal  1142  1        
-all_val_1e flush   159   1        
-all_val_1e reset   56    1        
-all_val_1e normal  1193  1        
-all_val_1f reset   48    1        
-all_val_1f flush   128   1        
-all_val_1f normal  1190  1        
-hi         flush   2329  1        
-hi         reset   762   1        
-hi         normal  18430 1        
-lo         flush   2235  1        
-lo         reset   718   1        
-lo         normal  22466 1        
-x0         flush   1358  1        
-x0         reset   49    1        
-x0         normal  1652  1        
-
-
-Group : $unit::IdIeRegister_coverage::cg_alu_ctrl
-
-===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_alu_ctrl
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   $unit::IdIeRegister_coverage::cg_alu_ctrl
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 66       0         66      100.00  
-Crosses   128      0         128     100.00  
-
-
-Variables for Group  $unit::IdIeRegister_coverage::cg_alu_ctrl
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_alu   64       0         64      100.00  100  1      1        0                    
-cp_flush 2        0         2       100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::IdIeRegister_coverage::cg_alu_ctrl
-
-
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_alu_flush 128      0         128     100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_alu
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 64       0         64      100.00  
-
-
-User Defined Bins for cp_alu
-
-
-Bins
-
-NAME       COUNT AT LEAST 
-mext_30    682   1        
-mext_31    691   1        
-mext_32    709   1        
-mext_33    673   1        
-mext_34    686   1        
-mext_35    725   1        
-mext_36    648   1        
-mext_37    713   1        
-mext_38    688   1        
-mext_39    707   1        
-mext_3a    687   1        
-mext_3b    692   1        
-mext_3c    687   1        
-mext_3d    767   1        
-mext_3e    696   1        
-mext_3f    2684  1        
-shift_20   719   1        
-shift_21   685   1        
-shift_22   723   1        
-shift_23   691   1        
-shift_24   735   1        
-shift_25   701   1        
-shift_26   695   1        
-shift_27   708   1        
-shift_28   705   1        
-shift_29   648   1        
-shift_2a   751   1        
-shift_2b   764   1        
-shift_2c   647   1        
-shift_2d   736   1        
-shift_2e   738   1        
-shift_2f   723   1        
-logical_10 699   1        
-logical_11 623   1        
-logical_12 730   1        
-logical_13 722   1        
-logical_14 642   1        
-logical_15 686   1        
-logical_16 673   1        
-logical_17 664   1        
-logical_18 694   1        
-logical_19 666   1        
-logical_1a 668   1        
-logical_1b 708   1        
-logical_1c 722   1        
-logical_1d 695   1        
-logical_1e 624   1        
-logical_1f 681   1        
-arith_00   4406  1        
-arith_01   686   1        
-arith_02   714   1        
-arith_03   700   1        
-arith_04   670   1        
-arith_05   686   1        
-arith_06   689   1        
-arith_07   658   1        
-arith_08   683   1        
-arith_09   721   1        
-arith_0a   660   1        
-arith_0b   658   1        
-arith_0c   696   1        
-arith_0d   695   1        
-arith_0e   616   1        
-arith_0f   660   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_flush
+Summary for Variable cp_pc_boundary
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
 User Defined Bins 2        0         2       100.00  
 
 
-User Defined Bins for cp_flush
+User Defined Bins for cp_pc_boundary
 
 
 Bins
 
-NAME COUNT AT LEAST 
-off  43954 1        
-on   6045  1        
+NAME       COUNT AT LEAST 
+misaligned 380   1        
+aligned    168   1        
 
 
 -------------------------------------------------------------------------------
-
-Summary for Cross cx_alu_flush
-
-
-Samples crossed: cp_alu cp_flush
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 128      0         128     100.00          
-
-
-Automatically Generated Cross Bins for cx_alu_flush
-
-
-Bins
-
-cp_alu     cp_flush COUNT AT LEAST 
-mext_30    on       96    1        
-mext_30    off      586   1        
-mext_31    on       105   1        
-mext_31    off      586   1        
-mext_32    on       99    1        
-mext_32    off      610   1        
-mext_33    on       86    1        
-mext_33    off      587   1        
-mext_34    on       94    1        
-mext_34    off      592   1        
-mext_35    on       86    1        
-mext_35    off      639   1        
-mext_36    on       97    1        
-mext_36    off      551   1        
-mext_37    on       84    1        
-mext_37    off      629   1        
-mext_38    on       101   1        
-mext_38    off      587   1        
-mext_39    on       96    1        
-mext_39    off      611   1        
-mext_3a    on       103   1        
-mext_3a    off      584   1        
-mext_3b    on       88    1        
-mext_3b    off      604   1        
-mext_3c    on       95    1        
-mext_3c    off      592   1        
-mext_3d    on       122   1        
-mext_3d    off      645   1        
-mext_3e    on       97    1        
-mext_3e    off      599   1        
-mext_3f    off      2594  1        
-mext_3f    on       90    1        
-shift_20   on       116   1        
-shift_20   off      603   1        
-shift_21   on       97    1        
-shift_21   off      588   1        
-shift_22   on       90    1        
-shift_22   off      633   1        
-shift_23   on       100   1        
-shift_23   off      591   1        
-shift_24   on       102   1        
-shift_24   off      633   1        
-shift_25   on       111   1        
-shift_25   off      590   1        
-shift_26   on       93    1        
-shift_26   off      602   1        
-shift_27   on       95    1        
-shift_27   off      613   1        
-shift_28   on       84    1        
-shift_28   off      621   1        
-shift_29   on       84    1        
-shift_29   off      564   1        
-shift_2a   on       97    1        
-shift_2a   off      654   1        
-shift_2b   on       93    1        
-shift_2b   off      671   1        
-shift_2c   off      571   1        
-shift_2c   on       76    1        
-shift_2d   on       91    1        
-shift_2d   off      645   1        
-shift_2e   on       90    1        
-shift_2e   off      648   1        
-shift_2f   on       90    1        
-shift_2f   off      633   1        
-logical_10 on       97    1        
-logical_10 off      602   1        
-logical_11 on       91    1        
-logical_11 off      532   1        
-logical_12 on       92    1        
-logical_12 off      638   1        
-logical_13 on       93    1        
-logical_13 off      629   1        
-logical_14 on       73    1        
-logical_14 off      569   1        
-logical_15 on       105   1        
-logical_15 off      581   1        
-logical_16 on       90    1        
-logical_16 off      583   1        
-logical_17 on       98    1        
-logical_17 off      566   1        
-logical_18 on       97    1        
-logical_18 off      597   1        
-logical_19 on       91    1        
-logical_19 off      575   1        
-logical_1a on       96    1        
-logical_1a off      572   1        
-logical_1b on       91    1        
-logical_1b off      617   1        
-logical_1c on       115   1        
-logical_1c off      607   1        
-logical_1d on       99    1        
-logical_1d off      596   1        
-logical_1e on       85    1        
-logical_1e off      539   1        
-logical_1f on       86    1        
-logical_1f off      595   1        
-arith_00   on       97    1        
-arith_00   off      4309  1        
-arith_01   off      596   1        
-arith_01   on       90    1        
-arith_02   on       92    1        
-arith_02   off      622   1        
-arith_03   on       113   1        
-arith_03   off      587   1        
-arith_04   on       84    1        
-arith_04   off      586   1        
-arith_05   on       88    1        
-arith_05   off      598   1        
-arith_06   on       90    1        
-arith_06   off      599   1        
-arith_07   on       81    1        
-arith_07   off      577   1        
-arith_08   on       104   1        
-arith_08   off      579   1        
-arith_09   on       104   1        
-arith_09   off      617   1        
-arith_0a   on       92    1        
-arith_0a   off      568   1        
-arith_0b   on       83    1        
-arith_0b   off      575   1        
-arith_0c   on       101   1        
-arith_0c   off      595   1        
-arith_0d   on       97    1        
-arith_0d   off      598   1        
-arith_0e   on       94    1        
-arith_0e   off      522   1        
-arith_0f   on       88    1        
-arith_0f   off      572   1        
-
-
-Group : $unit::IdIeRegister_coverage::cg_data_words
-
 ===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_data_words
+Group Instance : IdIeRegister_tb_top.me.obj.cg_rd_boundary
 ===============================================================================
 SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
 100.00 1      100    1        64           64            
 
 
-Source File(s) : 
+Group:
 
-/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                         
+100.00 100.00    1      100    1        1            64           64                    $unit::IdIeRegister_coverage::cg_rd_boundary 
 
 
 
 -------------------------------------------------------------------------------
 
-Summary for Group   $unit::IdIeRegister_coverage::cg_data_words
+Summary for Group Instance   IdIeRegister_tb_top.me.obj.cg_rd_boundary
 
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-Crosses   16       0         16      100.00  
+Variables 6        0         6       100.00  
 
 
-Variables for Group  $unit::IdIeRegister_coverage::cg_data_words
+Variables for Group Instance  IdIeRegister_tb_top.me.obj.cg_rd_boundary
 
 
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_rd1   4        0         4       100.00  100  1      1        0                    
-cp_rd2   4        0         4       100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::IdIeRegister_coverage::cg_data_words
-
-
-CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_rd1_rd2 16       0         16      100.00  100  1      1        0                     
+VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_rd          4        0         4       100.00  100  1      1        0                    
+cp_pc_boundary 2        0         2       100.00  100  1      1        0                    
 
 
 -------------------------------------------------------------------------------
 
-Summary for Variable cp_rd1
+Summary for Variable cp_rd
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
 User Defined Bins 4        0         4       100.00  
 
 
-User Defined Bins for cp_rd1
-
-
-Excluded/Illegal bins
-
-NAME    COUNT STATUS   
-typical 23860 Excluded 
-
-
-Covered bins
-
-NAME     COUNT AT LEAST 
-lsb_set  241   1        
-msb_set  23751 1        
-all_ones 63    1        
-all_zero 2148  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_rd2
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_rd2
-
-
-Excluded/Illegal bins
-
-NAME    COUNT STATUS   
-typical 23625 Excluded 
-
-
-Covered bins
-
-NAME     COUNT AT LEAST 
-lsb_set  181   1        
-msb_set  23740 1        
-all_ones 122   1        
-all_zero 2454  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_rd1_rd2
-
-
-Samples crossed: cp_rd1 cp_rd2
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 16       0         16      100.00          
-
-
-Automatically Generated Cross Bins for cx_rd1_rd2
+User Defined Bins for cp_rd
 
 
 Bins
 
-cp_rd1   cp_rd2   COUNT AT LEAST 
-lsb_set  msb_set  120   1        
-lsb_set  lsb_set  60    1        
-lsb_set  all_ones 60    1        
-lsb_set  all_zero 61    1        
-msb_set  lsb_set  120   1        
-msb_set  msb_set  10614 1        
-msb_set  all_zero 204   1        
-msb_set  all_ones 2     1        
-all_ones lsb_set  60    1        
-all_ones msb_set  2     1        
-all_ones all_zero 1     1        
-all_ones all_ones 2     1        
-all_zero msb_set  121   1        
-all_zero lsb_set  1     1        
-all_zero all_ones 60    1        
-all_zero all_zero 1996  1        
-
-
-Group : $unit::IdIeRegister_coverage::cg_pc_fields
-
-===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_pc_fields
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
-
+NAME COUNT AT LEAST 
+max  16    1        
+high 260   1        
+low  246   1        
+zero 26    1        
 
 
 -------------------------------------------------------------------------------
 
-Summary for Group   $unit::IdIeRegister_coverage::cg_pc_fields
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 6        0         6       100.00  
-Crosses   9        0         9       100.00  
-
-
-Variables for Group  $unit::IdIeRegister_coverage::cg_pc_fields
-
-
-VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_pc_out  3        0         3       100.00  100  1      1        0                    
-cp_pc_next 3        0         3       100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::IdIeRegister_coverage::cg_pc_fields
-
-
-CROSS EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_pc 9        0         9       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_pc_out
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_pc_out
-
-
-Excluded/Illegal bins
-
-NAME  COUNT STATUS   
-other 44202 Excluded 
-
-
-Covered bins
-
-NAME    COUNT AT LEAST 
-typical 5431  1        
-max_pc  181   1        
-zero    186   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_pc_next
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_pc_next
-
-
-Excluded/Illegal bins
-
-NAME  COUNT STATUS   
-other 44192 Excluded 
-
-
-Covered bins
-
-NAME    COUNT AT LEAST 
-typical 5442  1        
-max_pc  181   1        
-zero    185   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_pc
-
-
-Samples crossed: cp_pc_out cp_pc_next
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 9        0         9       100.00          
-
-
-Automatically Generated Cross Bins for cx_pc
-
-
-Bins
-
-cp_pc_out cp_pc_next COUNT AT LEAST 
-typical   zero       60    1        
-typical   typical    5278  1        
-typical   max_pc     60    1        
-max_pc    zero       60    1        
-max_pc    typical    60    1        
-max_pc    max_pc     61    1        
-zero      typical    60    1        
-zero      zero       65    1        
-zero      max_pc     60    1        
-
-
-Group : $unit::IdIeRegister_coverage::cg_control_bits
-
-===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_control_bits
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   $unit::IdIeRegister_coverage::cg_control_bits
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-Crosses   16       0         16      100.00  
-
-
-Variables for Group  $unit::IdIeRegister_coverage::cg_control_bits
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_mw    2        0         2       100.00  100  1      1        0                    
-cp_mr    2        0         2       100.00  100  1      1        0                    
-cp_as    2        0         2       100.00  100  1      1        0                    
-cp_rw    2        0         2       100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::IdIeRegister_coverage::cg_control_bits
-
-
-CROSS   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_all4 16       0         16      100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_mw
+Summary for Variable cp_pc_boundary
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
 User Defined Bins 2        0         2       100.00  
 
 
-User Defined Bins for cp_mw
-
-
-Bins
-
-NAME COUNT AT LEAST 
-lo   28473 1        
-hi   21526 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_mr
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_mr
-
-
-Bins
-
-NAME COUNT AT LEAST 
-lo   27815 1        
-hi   22184 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_as
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_as
-
-
-Bins
-
-NAME COUNT AT LEAST 
-lo   27898 1        
-hi   22101 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_rw
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_rw
-
-
-Bins
-
-NAME COUNT AT LEAST 
-lo   23325 1        
-hi   26674 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_all4
-
-
-Samples crossed: cp_mw cp_mr cp_as cp_rw
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 16       0         16      100.00          
-
-
-Automatically Generated Cross Bins for cx_all4
-
-
-Bins
-
-cp_mw cp_mr cp_as cp_rw COUNT AT LEAST 
-lo    lo    lo    hi    7894  1        
-lo    lo    lo    lo    3446  1        
-lo    lo    hi    hi    2742  1        
-lo    lo    hi    lo    2964  1        
-lo    hi    lo    hi    2680  1        
-lo    hi    lo    lo    3058  1        
-lo    hi    hi    hi    2712  1        
-lo    hi    hi    lo    2977  1        
-hi    lo    lo    hi    2719  1        
-hi    lo    lo    lo    2693  1        
-hi    lo    hi    hi    2626  1        
-hi    lo    hi    lo    2731  1        
-hi    hi    lo    hi    2681  1        
-hi    hi    lo    lo    2727  1        
-hi    hi    hi    hi    2620  1        
-hi    hi    hi    lo    2729  1        
-
-
-Group : $unit::IdIeRegister_coverage::cg_reset_sequence
-
-===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_reset_sequence
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   $unit::IdIeRegister_coverage::cg_reset_sequence
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 6        0         6       100.00  
-Crosses   9        0         9       100.00  
-
-
-Variables for Group  $unit::IdIeRegister_coverage::cg_reset_sequence
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_prev  3        0         3       100.00  100  1      1        0                    
-cp_curr  3        0         3       100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::IdIeRegister_coverage::cg_reset_sequence
-
-
-CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_transition 9        0         9       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_prev
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_prev
+User Defined Bins for cp_pc_boundary
 
 
 Bins
 
 NAME       COUNT AT LEAST 
-was_normal 42547 1        
-was_flush  5922  1        
-was_reset  1531  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_curr
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_curr
-
-
-Bins
-
-NAME      COUNT AT LEAST 
-to_reset  1530  1        
-to_flush  5922  1        
-to_normal 42548 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_transition
-
-
-Samples crossed: cp_prev cp_curr
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 9        0         9       100.00          
-
-
-Automatically Generated Cross Bins for cx_transition
-
-
-Bins
-
-cp_prev    cp_curr   COUNT AT LEAST 
-was_normal to_flush  3198  1        
-was_normal to_reset  1403  1        
-was_normal to_normal 37946 1        
-was_flush  to_reset  123   1        
-was_flush  to_normal 3196  1        
-was_flush  to_flush  2603  1        
-was_reset  to_flush  121   1        
-was_reset  to_normal 1406  1        
-was_reset  to_reset  4     1        
-
-
-Group : $unit::IdIeRegister_coverage::cg_flush_sequence
-
-===============================================================================
-Group : $unit::IdIeRegister_coverage::cg_flush_sequence
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_coverage.sv
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   $unit::IdIeRegister_coverage::cg_flush_sequence
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 4        0         4       100.00  
-Crosses   3        0         3       100.00  
-
-
-Variables for Group  $unit::IdIeRegister_coverage::cg_flush_sequence
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_dur   3        0         3       100.00  100  1      1        0                    
-cp_post  1        0         1       100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::IdIeRegister_coverage::cg_flush_sequence
-
-
-CROSS       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_dur_post 3        0         3       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_dur
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_dur
-
-
-Bins
-
-NAME      COUNT AT LEAST 
-sustained 106   1        
-burst     364   1        
-single    2735  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_post
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 1        0         1       100.00  
-
-
-User Defined Bins for cp_post
-
-
-Excluded/Illegal bins
-
-NAME  COUNT STATUS   
-other 0     Excluded 
-
-
-Covered bins
-
-NAME               COUNT AT LEAST 
-post_flush_capture 3205  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_dur_post
-
-
-Samples crossed: cp_dur cp_post
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 3        0         3       100.00          
-
-
-Automatically Generated Cross Bins for cx_dur_post
-
-
-Bins
-
-cp_dur    cp_post            COUNT AT LEAST 
-sustained post_flush_capture 106   1        
-burst     post_flush_capture 364   1        
-single    post_flush_capture 2735  1        
+misaligned 380   1        
+aligned    168   1        
 
 

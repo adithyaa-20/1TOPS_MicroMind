@@ -6,6 +6,9 @@ module IdIeRegister #(
     parameter DATA_W       = 32,
     parameter RD_W         = 5
 )(
+    //==========================
+    // Inputs from ID Stage
+    //==========================
     input  wire [OP_CODE_W-1:0]    op_code_id,
     input  wire [FN_3_W-1:0]       fn_3_id,
     input  wire [RESULT_SRC_W-1:0] result_src_id,
@@ -20,9 +23,18 @@ module IdIeRegister #(
     input  wire [DATA_W-1:0]       pc_out_id,
     input  wire [DATA_W-1:0]       imm_ex_id,
     input  wire [DATA_W-1:0]       pc_next_id,
+
+    //==========================
+    // Clock & Control
+    //==========================
     input  wire                    clk,
     input  wire                    rst_n,
     input  wire                    id_ie_flush,
+    input  wire                    id_ie_stall,
+
+    //==========================
+    // Outputs to EX Stage
+    //==========================
     output reg  [OP_CODE_W-1:0]    op_code_ie,
     output reg  [FN_3_W-1:0]       fn_3_ie,
     output reg  [RESULT_SRC_W-1:0] result_src_ie,
@@ -38,6 +50,7 @@ module IdIeRegister #(
     output reg  [DATA_W-1:0]       imm_ex_ie,
     output reg  [DATA_W-1:0]       pc_next_ie
 );
+
 always @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         op_code_ie    <= {OP_CODE_W{1'b0}};
@@ -56,6 +69,7 @@ always @(posedge clk or negedge rst_n) begin
         pc_next_ie    <= {DATA_W{1'b0}};
     end
     else if (id_ie_flush) begin
+        // Insert NOP/Bubble
         op_code_ie    <= {OP_CODE_W{1'b0}};
         fn_3_ie       <= {FN_3_W{1'b0}};
         result_src_ie <= {RESULT_SRC_W{1'b0}};
@@ -71,7 +85,8 @@ always @(posedge clk or negedge rst_n) begin
         imm_ex_ie     <= {DATA_W{1'b0}};
         pc_next_ie    <= {DATA_W{1'b0}};
     end
-    else begin
+    else if (!id_ie_stall) begin
+        // Normal pipeline operation
         op_code_ie    <= op_code_id;
         fn_3_ie       <= fn_3_id;
         result_src_ie <= result_src_id;
@@ -87,5 +102,23 @@ always @(posedge clk or negedge rst_n) begin
         imm_ex_ie     <= imm_ex_id;
         pc_next_ie    <= pc_next_id;
     end
+    else begin
+        // Stall: Hold previous values
+        op_code_ie    <= op_code_ie;
+        fn_3_ie       <= fn_3_ie;
+        result_src_ie <= result_src_ie;
+        mem_wr_ie     <= mem_wr_ie;
+        mem_r_ie      <= mem_r_ie;
+        alu_ctrl_ie   <= alu_ctrl_ie;
+        alu_src_ie    <= alu_src_ie;
+        reg_wr_ie     <= reg_wr_ie;
+        rd_1_ie       <= rd_1_ie;
+        rd_2_ie       <= rd_2_ie;
+        rd_ie         <= rd_ie;
+        pc_out_ie     <= pc_out_ie;
+        imm_ex_ie     <= imm_ex_ie;
+        pc_next_ie    <= pc_next_ie;
+    end
 end
+
 endmodule

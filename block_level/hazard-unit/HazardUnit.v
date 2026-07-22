@@ -39,22 +39,20 @@ always @(*) begin
     id_ie_flush   = 1'b0;
     id_ie_stall   = 1'b0;
     flush_buffer  = 1'b0;
-    fw_1          = 1'b0;
-    fw_2          = 1'b0;
-    flush_i       = 1'b0; 
+    flush_i       = 1'b0;
 
     // Control hazard / trap
-    if (trap_flush || branch_taken || (pc_src == `PC_MRET) ) begin
+    if (trap_flush || branch_taken || (pc_src == `MRET_PC) ) begin
         if_id_flush  = 1'b1;
         id_ie_flush  = 1'b1;
         flush_buffer = 1'b1;
-	flush_i = 1'b1;
+        flush_i = 1'b1;
     end
 
     // Mult/Div busy
     else if (md_busy) begin
         if_id_stall = 1'b1;
-	id_ie_stall = 1'b1;
+        id_ie_stall = 1'b1;
         pc_freeze   = 1'b1;
     end
 
@@ -85,22 +83,26 @@ always @(*) begin
     else if (buffer_empty) begin
         if_id_stall = 1'b1;
     end
-
+end
     // Forwarding logic
-    if (!md_busy && !trap_flush && (pc_src == `PC_NEXT_IN))
-    begin
-    	if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
-        	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
-	begin
-        	fw_1 = 1'b1;
-    	end
+always @(*) begin
+    fw_1 = 1'b0;
+    fw_2 = 1'b0;
+        if (!md_busy)
+        begin
+                if ((inst_19_15 == rd_ie) && use_rs1 && reg_wr && !mem_r &&
+                        (rd_ie != {REG_ADDR_WIDTH{1'b0}}))
+                begin
+                        fw_1 = 1'b1;
+                end
 
-    	if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
-        	(rd_ie != {REG_ADDR_WIDTH{1'b0}})) 
-	begin
-        	fw_2 = 1'b1;
-    	end
-    end
+                if ((inst_24_20 == rd_ie) && use_rs2 && reg_wr && !mem_r &&
+                        (rd_ie != {REG_ADDR_WIDTH{1'b0}}))
+                begin
+                        fw_2 = 1'b1;
+                end
+        end
+    
 
 end
 

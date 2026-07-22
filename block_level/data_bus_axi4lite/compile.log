@@ -3,7 +3,7 @@ Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+../common_riscv.sv +inc
 line+cond+fsm+tgl+branch+assert -cm_hier ./cov.cfg -o simv_databus -l compile.log \
 
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Mon Jul 13 17:18:55 2026
+         Version U-2023.03_Full64 -- Wed Jul 22 12:27:54 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -510,6 +510,16 @@ Back to file 'DataBus_tb_top.sv'.
 Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
 Back to file 'DataBus_tb_top.sv'.
 Parsing included file 'DataBus_if.sv'.
+Parsing included file '/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh'.
+Back to file 'DataBus_if.sv'.
+
+Note-[SV-LCM-PPWI] Package previously wildcard imported
+DataBus_if.sv, 5
+$unit
+  Package 'uvm_pkg' already wildcard imported. 
+  Ignoring uvm_pkg::*
+  See the SystemVerilog LRM(1800-2005), section 19.2.1.
+
 Back to file 'DataBus_tb_top.sv'.
 Parsing included file 'DataBus_seq_item.sv'.
 Back to file 'DataBus_tb_top.sv'.
@@ -538,17 +548,35 @@ Top Level Modules:
        uvm_custom_install_verdi_recording
        DataBus_tb_top
 No TimeScale specified
+
+Warning-[VCM-HFUFR] Hier Config: regions not found
+  In the '-cm_hier' configuration file, pattern "+tree --- DataBus_tb_top.DUT"
+  did not match any pattern.
+  Please check the entry at line number "2" in hier config file "./cov.cfg". 
+  If the unmatched pattern is a design unit which is present in a verilog 
+  library or present under a celldefine directive and you want VCS to consider
+  it for coverage, then please pass "-cm_libs yv+celldefine".
+
+
+Warning-[IWNF] Implicit wire has no fanin
+DataBus_tb_top.sv, 96
+  Implicit wire 'rst_n' does not have any driver, please make sure this is 
+  intended.
+
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 Starting vcs inline pass...
 10 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
 recompiling module uvm_custom_install_verdi_recording
-	However, due to incremental compilation, only 1 module needs to be compiled. 
+recompiling module DataBus_tb_top
+3 of 10 modules done
+	However, due to incremental compilation, only 3 modules need to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x ../simv_databus ]; then chmod a-x ../simv_databus; fi
 g++  -o ../simv_databus      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_databus.daidir \
 -Wl,-rpath=./simv_databus.daidir -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
-uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o   _363646_archive_1.so _prev_archive_1.so \
+uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o   _264271_archive_1.so _prev_archive_1.so \
 SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
 -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
 -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
@@ -556,4 +584,4 @@ SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_databus up to date
-CPU time: 3.276 seconds to compile + .140 seconds to elab + .225 seconds to link
+CPU time: 4.327 seconds to compile + .141 seconds to elab + .224 seconds to link

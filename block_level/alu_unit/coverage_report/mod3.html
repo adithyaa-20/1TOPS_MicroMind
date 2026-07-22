@@ -160,128 +160,115 @@ Line Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <col width="122">
 <col span="4" width="82">
 <tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
-<tr class="s10"><td class="lf">TOTAL</td><td></td><td>42</td><td>42</td><td>100.00</td></tr>
-<tr class="s10"><td class="lf">ALWAYS</td><td>18</td><td>42</td><td>42</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">TOTAL</td><td></td><td>34</td><td>34</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>16</td><td>34</td><td>34</td><td>100.00</td></tr>
 </table>
 <pre class="code"><br clear=all>
-17                          // Default assignments
-18         1/1              alu_result   = {WIDTH{1'b0}};
-19         1/1              branch_taken = 1'b0;
-20         1/1              misalign_load = 1'b0;
-21         1/1              misalign_store = 1'b0;
-22                      
-23         1/1              case (alu_ctrl)
-24                      
-25                              // =====================================
-26                              // R-TYPE
-27                              // =====================================
-28         1/1                  `ALU_ADD:  alu_result = data_1 + data_2;
-29         1/1                  `ALU_SUB:  alu_result = data_1 - data_2;
-30         1/1                  `ALU_XOR:  alu_result = data_1 ^ data_2;
-31         1/1                  `ALU_OR:   alu_result = data_1 | data_2;
-32         1/1                  `ALU_AND:  alu_result = data_1 &amp; data_2;
-33                      
-34         1/1                  `ALU_SLL:  alu_result = data_1 &lt;&lt; data_2[$clog2(WIDTH)-1:0];
-35         1/1                  `ALU_SRL:  alu_result = data_1 &gt;&gt; data_2[$clog2(WIDTH)-1:0];
-36         1/1                  `ALU_SRA:  alu_result = $signed(data_1) &gt;&gt;&gt; data_2[$clog2(WIDTH)-1:0];
-37                      
-38         1/1                  `ALU_SLT:  alu_result = ($signed(data_1) &lt; $signed(data_2)) ?
-39                                                      {{(WIDTH-1){1'b0}},1'b1} :
-40                                                      {WIDTH{1'b0}};
-41                      
-42         1/1                  `ALU_SLTU: alu_result = (data_1 &lt; data_2) ?
-43                                                      {{(WIDTH-1){1'b0}},1'b1} :
-44                                                      {WIDTH{1'b0}};
-45                      
-46                              // =====================================
-47                              // I-TYPE
-48                              // =====================================
-49         1/1                  `ALU_ADDI:  alu_result = data_1 + data_2;
-50         1/1                  `ALU_XORI:  alu_result = data_1 ^ data_2;
-51         1/1                  `ALU_ORI:   alu_result = data_1 | data_2;
-52         1/1                  `ALU_ANDI:  alu_result = data_1 &amp; data_2;
-53                      
-54         1/1                  `ALU_SLLI:  alu_result = data_1 &lt;&lt; data_2[$clog2(WIDTH)-1:0];
-55         1/1                  `ALU_SRLI:  alu_result = data_1 &gt;&gt; data_2[$clog2(WIDTH)-1:0];
-56         1/1                  `ALU_SRAI:  alu_result = $signed(data_1) &gt;&gt;&gt; data_2[$clog2(WIDTH)-1:0];
-57                      
-58         1/1                  `ALU_SLTI:  alu_result = ($signed(data_1) &lt; $signed(data_2)) ?
-59                                                       {{(WIDTH-1){1'b0}},1'b1} :
-60                                                       {WIDTH{1'b0}};
-61                      
-62         1/1                  `ALU_SLTIU: alu_result = (data_1 &lt; data_2) ?
-63                                                       {{(WIDTH-1){1'b0}},1'b1} :
-64                                                       {WIDTH{1'b0}};
-65                      
-66                              // =====================================
-67                              // LOAD
-68                              //=====================================
-69                              `ALU_LB,
-70                              `ALU_LH,
-71                              `ALU_LW,
-72                              `ALU_LBU,
-73                              `ALU_LHU: begin
-74                              // Calculate effective memory address
-75         1/1                  alu_result = data_1 + data_2;
-76                      
-77                              // Common alignment check
-78         1/1                  if (alu_result[1:0] != 2'b00)
-79         1/1                     misalign_load = 1'b1;
-                        MISSING_ELSE
-80                              end
-81                      
-82                             //=====================================
-83                             // STORE
-84                             //=====================================
-85                            `ALU_SB,
-86                            `ALU_SH,
-87                            `ALU_SW: begin
-88                            // Calculate effective memory address
-89         1/1                alu_result = data_1 + data_2;
-90                      
-91                            // Common alignment check
-92         1/1                 if (alu_result[1:0] != 2'b00)
-93         1/1                    misalign_store = 1'b1;
-                        MISSING_ELSE
-94                             end
-95                      
-96                              // =====================================
-97                              // BRANCH
-98                              // =====================================
-99         1/1                  `ALU_BEQ:  branch_taken = (data_1 == data_2);
-100        1/1                  `ALU_BNE:  branch_taken = (data_1 != data_2);
-101        1/1                  `ALU_BLT:  branch_taken = ($signed(data_1) &lt; $signed(data_2));
-102        1/1                  `ALU_BGE:  branch_taken = ($signed(data_1) &gt;= $signed(data_2));
-103        1/1                  `ALU_BLTU: branch_taken = (data_1 &lt; data_2);
-104        1/1                  `ALU_BGEU: branch_taken = (data_1 &gt;= data_2);
-105                     
-106                             // =====================================
-107                             // JALR
-108                             // =====================================
-109                             `ALU_JALR: begin
-110        1/1                      alu_result = (data_1 + data_2) &amp;
-111                                              {{(WIDTH-1){1'b1}},1'b0};
-112                             end
-113                     
-114                             // =====================================
-115                             // M EXTENSION
-116                             // =====================================
-117                             `ALU_MUL,
-118                             `ALU_DIV,
-119                             `ALU_REM,
-120                             `ALU_REMU,
-121                             `ALU_MULH,
-122                             `ALU_DIVU,
-123                             `ALU_MULSU,
-124                             `ALU_MULU: begin
-125        1/1                      alu_result = {WIDTH{1'b0}};
-126                             end
-127                     
-128                             default: begin
-129        1/1                      alu_result   = {WIDTH{1'b0}};
-130        1/1                      branch_taken = 1'b0;
-131        1/1          	    misalign_load = 1'b0;
-132        1/1          	    misalign_store = 1'b0;
+15                          // Default assignments
+16         1/1              alu_result   = {WIDTH{1'b0}};
+17         1/1              branch_taken = 1'b0;
+18                          
+19                      
+20         1/1              case (alu_ctrl)
+21                      
+22                              // =====================================
+23                              // R-TYPE
+24                              // =====================================
+25         1/1                  `ALU_ADD:  alu_result = data_1 + data_2;
+26         1/1                  `ALU_SUB:  alu_result = data_1 - data_2;
+27         1/1                  `ALU_XOR:  alu_result = data_1 ^ data_2;
+28         1/1                  `ALU_OR:   alu_result = data_1 | data_2;
+29         1/1                  `ALU_AND:  alu_result = data_1 &amp; data_2;
+30                      
+31         1/1                  `ALU_SLL:  alu_result = data_1 &lt;&lt; data_2[$clog2(WIDTH)-1:0];
+32         1/1                  `ALU_SRL:  alu_result = data_1 &gt;&gt; data_2[$clog2(WIDTH)-1:0];
+33         1/1                  `ALU_SRA:  alu_result = $signed(data_1) &gt;&gt;&gt; data_2[$clog2(WIDTH)-1:0];
+34                      
+35         1/1                  `ALU_SLT:  alu_result = ($signed(data_1) &lt; $signed(data_2)) ?
+36                                                      {{(WIDTH-1){1'b0}},1'b1} :
+37                                                      {WIDTH{1'b0}};
+38                      
+39         1/1                  `ALU_SLTU: alu_result = (data_1 &lt; data_2) ?
+40                                                      {{(WIDTH-1){1'b0}},1'b1} :
+41                                                      {WIDTH{1'b0}};
+42                      
+43                              // =====================================
+44                              // I-TYPE
+45                              // =====================================
+46         1/1                  `ALU_ADDI:  alu_result = data_1 + data_2;
+47         1/1                  `ALU_XORI:  alu_result = data_1 ^ data_2;
+48         1/1                  `ALU_ORI:   alu_result = data_1 | data_2;
+49         1/1                  `ALU_ANDI:  alu_result = data_1 &amp; data_2;
+50                      
+51         1/1                  `ALU_SLLI:  alu_result = data_1 &lt;&lt; data_2[$clog2(WIDTH)-1:0];
+52         1/1                  `ALU_SRLI:  alu_result = data_1 &gt;&gt; data_2[$clog2(WIDTH)-1:0];
+53         1/1                  `ALU_SRAI:  alu_result = $signed(data_1) &gt;&gt;&gt; data_2[$clog2(WIDTH)-1:0];
+54                      
+55         1/1                  `ALU_SLTI:  alu_result = ($signed(data_1) &lt; $signed(data_2)) ?
+56                                                       {{(WIDTH-1){1'b0}},1'b1} :
+57                                                       {WIDTH{1'b0}};
+58                      
+59         1/1                  `ALU_SLTIU: alu_result = (data_1 &lt; data_2) ?
+60                                                       {{(WIDTH-1){1'b0}},1'b1} :
+61                                                       {WIDTH{1'b0}};
+62                      
+63                              // =====================================
+64                              // LOAD
+65                              //=====================================
+66                              `ALU_LB,
+67                              `ALU_LH,
+68                              `ALU_LW,
+69                              `ALU_LBU,
+70                              `ALU_LHU: begin
+71                              // Calculate effective memory address
+72         1/1                  alu_result = data_1 + data_2;
+73                              end
+74                      
+75                             //=====================================
+76                             // STORE
+77                             //=====================================
+78                            `ALU_SB,
+79                            `ALU_SH,
+80                            `ALU_SW: begin
+81                            // Calculate effective memory address
+82         1/1                alu_result = data_1 + data_2;
+83                             end
+84                      
+85                              // =====================================
+86                              // BRANCH
+87                              // =====================================
+88         1/1                  `ALU_BEQ:  branch_taken = (data_1 == data_2);
+89         1/1                  `ALU_BNE:  branch_taken = (data_1 != data_2);
+90         1/1                  `ALU_BLT:  branch_taken = ($signed(data_1) &lt; $signed(data_2));
+91         1/1                  `ALU_BGE:  branch_taken = ($signed(data_1) &gt;= $signed(data_2));
+92         1/1                  `ALU_BLTU: branch_taken = (data_1 &lt; data_2);
+93         1/1                  `ALU_BGEU: branch_taken = (data_1 &gt;= data_2);
+94                      
+95                              // =====================================
+96                              // JALR
+97                              // =====================================
+98                              `ALU_JALR: begin
+99         1/1                      alu_result = (data_1 + data_2) &amp;
+100                                              {{(WIDTH-1){1'b1}},1'b0};
+101                             end
+102                     
+103                             // =====================================
+104                             // M EXTENSION
+105                             // =====================================
+106                             `ALU_MUL,
+107                             `ALU_DIV,
+108                             `ALU_REM,
+109                             `ALU_REMU,
+110                             `ALU_MULH,
+111                             `ALU_DIVU,
+112                             `ALU_MULSU,
+113                             `ALU_MULU: begin
+114        1/1                      alu_result = {WIDTH{1'b0}};
+115                             end
+116                     
+117                             default: begin
+118        1/1                      alu_result   = {WIDTH{1'b0}};
+119        1/1                      branch_taken = 1'b0;
 </pre>
 <hr>
 <a name="Cond"></a>
@@ -290,13 +277,13 @@ Cond Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <col width="122">
 <col span="3" width="82">
 <tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
-<tr class="s10"><td class="lf">Conditions</td><td>12</td><td>12</td><td>100.00</td></tr>
-<tr class="s10"><td class="lf">Logical</td><td>12</td><td>12</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">Conditions</td><td>8</td><td>8</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">Logical</td><td>8</td><td>8</td><td>100.00</td></tr>
 <tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
 <tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       42
+<pre class="code"> LINE       39
  EXPRESSION ((data_1 &lt; data_2) ? ({{(WIDTH - 1) {1'b0}}, 1'b1}) : ({WIDTH {1'b0}}))
              --------1--------
 </pre>
@@ -307,7 +294,7 @@ Cond Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       62
+<pre class="code"> LINE       59
  EXPRESSION ((data_1 &lt; data_2) ? ({{(WIDTH - 1) {1'b0}}, 1'b1}) : ({WIDTH {1'b0}}))
              --------1--------
 </pre>
@@ -318,29 +305,7 @@ Cond Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       78
- EXPRESSION (alu_result[1:0] != 2'b0)
-            ------------1------------
-</pre>
-<table class="noborder">
-<col width="40">
-<tr><th>-1-</th><th>Status</th></tr>
-<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
-<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
-</table>
-<br clear=all>
-<pre class="code"> LINE       92
- EXPRESSION (alu_result[1:0] != 2'b0)
-            ------------1------------
-</pre>
-<table class="noborder">
-<col width="40">
-<tr><th>-1-</th><th>Status</th></tr>
-<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
-<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
-</table>
-<br clear=all>
-<pre class="code"> LINE       99
+<pre class="code"> LINE       88
  EXPRESSION (data_1 == data_2)
             ---------1--------
 </pre>
@@ -351,7 +316,7 @@ Cond Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
 </table>
 <br clear=all>
-<pre class="code"> LINE       100
+<pre class="code"> LINE       89
  EXPRESSION (data_1 != data_2)
             ---------1--------
 </pre>
@@ -368,46 +333,46 @@ Toggle Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <tr>
 <th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
 <td>Totals</td>
-<td class="rt">7</td>
-<td class="rt">7</td>
+<td class="rt">5</td>
+<td class="rt">5</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td>Total Bits</td>
-<td class="rt">210</td>
-<td class="rt">210</td>
+<td class="rt">206</td>
+<td class="rt">206</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td nowrap>Total Bits 0->1</td>
-<td class="rt">105</td>
-<td class="rt">105</td>
+<td class="rt">103</td>
+<td class="rt">103</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td nowrap>Total Bits 1->0</td>
-<td class="rt">105</td>
-<td class="rt">105</td>
+<td class="rt">103</td>
+<td class="rt">103</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <table align=left class="noborder">
 <tr>
 <th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s10">
 <td>Ports</td>
-<td class="rt">7</td>
-<td class="rt">7</td>
+<td class="rt">5</td>
+<td class="rt">5</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td>Port Bits</td>
-<td class="rt">210</td>
-<td class="rt">210</td>
+<td class="rt">206</td>
+<td class="rt">206</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td nowrap>Port Bits 0->1</td>
-<td class="rt">105</td>
-<td class="rt">105</td>
+<td class="rt">103</td>
+<td class="rt">103</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td nowrap>Port Bits 1->0</td>
-<td class="rt">105</td>
-<td class="rt">105</td>
+<td class="rt">103</td>
+<td class="rt">103</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <table align=left class="sortable noborder">
@@ -443,18 +408,6 @@ Toggle Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td class="s9 cl">Yes</td>
 <td class="s9 cl">Yes</td>
 <td>OUTPUT</td>
-</tr><tr>
-<td>misalign_load</td>
-<td class="s9 cl">Yes</td>
-<td class="s9 cl">Yes</td>
-<td class="s9 cl">Yes</td>
-<td>OUTPUT</td>
-</tr><tr>
-<td>misalign_store</td>
-<td class="s9 cl">Yes</td>
-<td class="s9 cl">Yes</td>
-<td class="s9 cl">Yes</td>
-<td>OUTPUT</td>
 </tr></table><br clear=all>
 <hr>
 <a name="Branch"></a>
@@ -464,164 +417,150 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <th nowrap width=120></th><th nowrap width=80>Line No.</th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
 <td>Branches</td>
 <td></td>
-<td class="rt">34</td>
-<td class="rt">34</td>
+<td class="rt">32</td>
+<td class="rt">32</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td>CASE</td>
-<td class="rt">23</td>
-<td class="rt">34</td>
-<td class="rt">34</td>
+<td class="rt">20</td>
+<td class="rt">32</td>
+<td class="rt">32</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <pre class="code"><br clear=all>
-23             case (alu_ctrl)
+20             case (alu_ctrl)
                <font color = "green">-1-</font>  
-24         
-25                 // =====================================
-26                 // R-TYPE
-27                 // =====================================
-28                 `ALU_ADD:  alu_result = data_1 + data_2;
+21         
+22                 // =====================================
+23                 // R-TYPE
+24                 // =====================================
+25                 `ALU_ADD:  alu_result = data_1 + data_2;
            <font color = "green">        ==></font>
-29                 `ALU_SUB:  alu_result = data_1 - data_2;
+26                 `ALU_SUB:  alu_result = data_1 - data_2;
            <font color = "green">        ==></font>
-30                 `ALU_XOR:  alu_result = data_1 ^ data_2;
+27                 `ALU_XOR:  alu_result = data_1 ^ data_2;
            <font color = "green">        ==></font>
-31                 `ALU_OR:   alu_result = data_1 | data_2;
+28                 `ALU_OR:   alu_result = data_1 | data_2;
            <font color = "green">        ==></font>
-32                 `ALU_AND:  alu_result = data_1 & data_2;
+29                 `ALU_AND:  alu_result = data_1 & data_2;
            <font color = "green">        ==></font>
-33         
-34                 `ALU_SLL:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
+30         
+31                 `ALU_SLL:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
            <font color = "green">        ==></font>
-35                 `ALU_SRL:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
+32                 `ALU_SRL:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
            <font color = "green">        ==></font>
-36                 `ALU_SRA:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
+33                 `ALU_SRA:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
            <font color = "green">        ==></font>
-37         
-38                 `ALU_SLT:  alu_result = ($signed(data_1) < $signed(data_2)) ?
+34         
+35                 `ALU_SLT:  alu_result = ($signed(data_1) < $signed(data_2)) ?
            <font color = "green">        ==></font>
-39                                         {{(WIDTH-1){1'b0}},1'b1} :
-40                                         {WIDTH{1'b0}};
-41         
-42                 `ALU_SLTU: alu_result = (data_1 < data_2) ?
+36                                         {{(WIDTH-1){1'b0}},1'b1} :
+37                                         {WIDTH{1'b0}};
+38         
+39                 `ALU_SLTU: alu_result = (data_1 < data_2) ?
                                                              <font color = "green">-2-</font>  
                                                              <font color = "green">==></font>  
                                                              <font color = "green">==></font>  
-43                                         {{(WIDTH-1){1'b0}},1'b1} :
-44                                         {WIDTH{1'b0}};
-45         
-46                 // =====================================
-47                 // I-TYPE
-48                 // =====================================
-49                 `ALU_ADDI:  alu_result = data_1 + data_2;
+40                                         {{(WIDTH-1){1'b0}},1'b1} :
+41                                         {WIDTH{1'b0}};
+42         
+43                 // =====================================
+44                 // I-TYPE
+45                 // =====================================
+46                 `ALU_ADDI:  alu_result = data_1 + data_2;
            <font color = "green">        ==></font>
-50                 `ALU_XORI:  alu_result = data_1 ^ data_2;
+47                 `ALU_XORI:  alu_result = data_1 ^ data_2;
            <font color = "green">        ==></font>
-51                 `ALU_ORI:   alu_result = data_1 | data_2;
+48                 `ALU_ORI:   alu_result = data_1 | data_2;
            <font color = "green">        ==></font>
-52                 `ALU_ANDI:  alu_result = data_1 & data_2;
+49                 `ALU_ANDI:  alu_result = data_1 & data_2;
            <font color = "green">        ==></font>
-53         
-54                 `ALU_SLLI:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
+50         
+51                 `ALU_SLLI:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
            <font color = "green">        ==></font>
-55                 `ALU_SRLI:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
+52                 `ALU_SRLI:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
            <font color = "green">        ==></font>
-56                 `ALU_SRAI:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
+53                 `ALU_SRAI:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
            <font color = "green">        ==></font>
-57         
-58                 `ALU_SLTI:  alu_result = ($signed(data_1) < $signed(data_2)) ?
+54         
+55                 `ALU_SLTI:  alu_result = ($signed(data_1) < $signed(data_2)) ?
            <font color = "green">        ==></font>
-59                                          {{(WIDTH-1){1'b0}},1'b1} :
-60                                          {WIDTH{1'b0}};
-61         
-62                 `ALU_SLTIU: alu_result = (data_1 < data_2) ?
+56                                          {{(WIDTH-1){1'b0}},1'b1} :
+57                                          {WIDTH{1'b0}};
+58         
+59                 `ALU_SLTIU: alu_result = (data_1 < data_2) ?
                                                               <font color = "green">-3-</font>  
                                                               <font color = "green">==></font>  
                                                               <font color = "green">==></font>  
-63                                          {{(WIDTH-1){1'b0}},1'b1} :
-64                                          {WIDTH{1'b0}};
-65         
-66                 // =====================================
-67                 // LOAD
-68                 //=====================================
-69                 `ALU_LB,
-70                 `ALU_LH,
-71                 `ALU_LW,
-72                 `ALU_LBU,
-73                 `ALU_LHU: begin
-74                 // Calculate effective memory address
-75                 alu_result = data_1 + data_2;
-76         
-77                 // Common alignment check
-78                 if (alu_result[1:0] != 2'b00)
-                   <font color = "green">-4-</font>  
-79                    misalign_load = 1'b1;
-           <font color = "green">           ==></font>
-                      MISSING_ELSE
-           <font color = "green">           ==></font>
-80                 end
-81         
-82                //=====================================
-83                // STORE
-84                //=====================================
-85               `ALU_SB,
-86               `ALU_SH,
-87               `ALU_SW: begin
-88               // Calculate effective memory address
-89               alu_result = data_1 + data_2;
-90         
-91               // Common alignment check
-92                if (alu_result[1:0] != 2'b00)
-                  <font color = "green">-5-</font>  
-93                   misalign_store = 1'b1;
-           <font color = "green">          ==></font>
-                     MISSING_ELSE
-           <font color = "green">          ==></font>
-94                end
-95         
-96                 // =====================================
-97                 // BRANCH
-98                 // =====================================
-99                 `ALU_BEQ:  branch_taken = (data_1 == data_2);
+60                                          {{(WIDTH-1){1'b0}},1'b1} :
+61                                          {WIDTH{1'b0}};
+62         
+63                 // =====================================
+64                 // LOAD
+65                 //=====================================
+66                 `ALU_LB,
+67                 `ALU_LH,
+68                 `ALU_LW,
+69                 `ALU_LBU,
+70                 `ALU_LHU: begin
+71                 // Calculate effective memory address
+72                 alu_result = data_1 + data_2;
            <font color = "green">        ==></font>
-100                `ALU_BNE:  branch_taken = (data_1 != data_2);
+73                 end
+74         
+75                //=====================================
+76                // STORE
+77                //=====================================
+78               `ALU_SB,
+79               `ALU_SH,
+80               `ALU_SW: begin
+81               // Calculate effective memory address
+82               alu_result = data_1 + data_2;
+           <font color = "green">      ==></font>
+83                end
+84         
+85                 // =====================================
+86                 // BRANCH
+87                 // =====================================
+88                 `ALU_BEQ:  branch_taken = (data_1 == data_2);
            <font color = "green">        ==></font>
-101                `ALU_BLT:  branch_taken = ($signed(data_1) < $signed(data_2));
+89                 `ALU_BNE:  branch_taken = (data_1 != data_2);
            <font color = "green">        ==></font>
-102                `ALU_BGE:  branch_taken = ($signed(data_1) >= $signed(data_2));
+90                 `ALU_BLT:  branch_taken = ($signed(data_1) < $signed(data_2));
            <font color = "green">        ==></font>
-103                `ALU_BLTU: branch_taken = (data_1 < data_2);
+91                 `ALU_BGE:  branch_taken = ($signed(data_1) >= $signed(data_2));
            <font color = "green">        ==></font>
-104                `ALU_BGEU: branch_taken = (data_1 >= data_2);
+92                 `ALU_BLTU: branch_taken = (data_1 < data_2);
            <font color = "green">        ==></font>
-105        
-106                // =====================================
-107                // JALR
-108                // =====================================
-109                `ALU_JALR: begin
-110                    alu_result = (data_1 + data_2) &
+93                 `ALU_BGEU: branch_taken = (data_1 >= data_2);
+           <font color = "green">        ==></font>
+94         
+95                 // =====================================
+96                 // JALR
+97                 // =====================================
+98                 `ALU_JALR: begin
+99                     alu_result = (data_1 + data_2) &
            <font color = "green">            ==></font>
-111                                 {{(WIDTH-1){1'b1}},1'b0};
-112                end
-113        
-114                // =====================================
-115                // M EXTENSION
-116                // =====================================
-117                `ALU_MUL,
-118                `ALU_DIV,
-119                `ALU_REM,
-120                `ALU_REMU,
-121                `ALU_MULH,
-122                `ALU_DIVU,
-123                `ALU_MULSU,
-124                `ALU_MULU: begin
-125                    alu_result = {WIDTH{1'b0}};
+100                                 {{(WIDTH-1){1'b1}},1'b0};
+101                end
+102        
+103                // =====================================
+104                // M EXTENSION
+105                // =====================================
+106                `ALU_MUL,
+107                `ALU_DIV,
+108                `ALU_REM,
+109                `ALU_REMU,
+110                `ALU_MULH,
+111                `ALU_DIVU,
+112                `ALU_MULSU,
+113                `ALU_MULU: begin
+114                    alu_result = {WIDTH{1'b0}};
            <font color = "green">            ==></font>
-126                end
-127        
-128                default: begin
-129                    alu_result   = {WIDTH{1'b0}};
+115                end
+116        
+117                default: begin
+118                    alu_result   = {WIDTH{1'b0}};
            <font color = "green">            ==></font>
 </pre>
 <br clear=all>
@@ -629,10 +568,8 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <br clear=all>
 <table align=left class="noborder">
 <tr>
-<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>-5-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
 <td align=center>6'b1 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -640,13 +577,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd2 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd3 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -654,13 +587,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd4 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd5 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -668,13 +597,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd6 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd7 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -682,13 +607,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd8 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd9 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -696,20 +617,14 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd10 </td>
 <td align=center>1</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd10 </td>
 <td align=center>0</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd11 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -717,13 +632,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd12 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd13 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -731,13 +642,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd14 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd15 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -745,13 +652,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd16 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd17 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -759,55 +662,29 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd18 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd19 </td>
 <td align=center nowrap>-</td>
 <td align=center>1</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd19 </td>
 <td align=center nowrap>-</td>
 <td align=center>0</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd20 6'd21 6'd22 6'd23 6'd24 </td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center>1</td>
-<td align=center nowrap>-</td>
-<td>Covered</td>
-</tr><tr class="uGreen">
-<td align=center>6'd20 6'd21 6'd22 6'd23 6'd24 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center>0</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd25 6'd26 6'd27 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center>1</td>
-<td>Covered</td>
-</tr><tr class="uGreen">
-<td align=center>6'd25 6'd26 6'd27 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center>0</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd28 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -815,13 +692,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd29 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd30 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -829,13 +702,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd31 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd32 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -843,13 +712,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd33 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>6'd34 </td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>
@@ -857,13 +722,9 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 <td align=center>6'd35 6'd36 6'd37 6'd38 6'd39 6'd40 6'd41 6'd42 </td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td>Covered</td>
 </tr><tr class="uGreen">
 <td align=center>default</td>
-<td align=center nowrap>-</td>
-<td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td align=center nowrap>-</td>
 <td>Covered</td>

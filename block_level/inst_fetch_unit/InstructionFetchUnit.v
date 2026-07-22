@@ -91,13 +91,13 @@ module InstructionFetchUnit #(
                 // Wait for Address Handshake Completion
                 //-------------------------------------------------
                 ADDR: begin
-		    /* VCS coverage_off */
+		    
                     if (axi_arvalid && axi_arready) begin
 		    
                         axi_arvalid <= 1'b0;
                         state       <= WAIT_R;
                     end
-		    /* VCS coverage_on */
+		    
                 end
 
                 //-------------------------------------------------

@@ -51,6 +51,7 @@ module DataBus_tb_top;
     initial begin
         dut_if.rst_n = 1'b0;
         repeat (5) @(posedge clk);
+        #1;
         dut_if.rst_n = 1'b1;
     end
 
@@ -67,7 +68,7 @@ module DataBus_tb_top;
     // uncontested clock edge to actually take effect -- this is
     // what A11_legal_state_recovery requires.
     //---------------------------------------------------------
-    assign dut_if.dut_state = DUT.state;
+    assign dut_if.dut_state = dut.state;
 
     reg state_is_forced;
 
@@ -75,14 +76,14 @@ module DataBus_tb_top;
 
     always @(posedge clk) begin
         if (dut_if.force_state_en && !state_is_forced) begin
-            force DUT.state = dut_if.force_state_val;
+            force dut.state = dut_if.force_state_val;
             state_is_forced <= 1'b1;
         end
     end
 
     always @(negedge clk) begin
         if (!dut_if.force_state_en && state_is_forced) begin
-            release DUT.state;
+            release dut.state;
             state_is_forced <= 1'b0;
         end
     end
@@ -90,47 +91,45 @@ module DataBus_tb_top;
     //---------------------------------------------------------
     // DUT instantiation
     //---------------------------------------------------------
-    DataBus_AXI4Lite #(
-        .ADDR_WIDTH  (32),
-        .DATA_WIDTH  (32),
-        .STATE_WIDTH (3)
-    ) DUT (
-        .clk         (dut_if.clk),
-        .rst_n       (dut_if.rst_n),
+    DataBus_AXI4Lite dut (
+    .clk            (clk),
+    .rst_n          (rst_n),
 
-        .mem_r       (dut_if.mem_r),
-        .mem_wr      (dut_if.mem_wr),
-        .funct3      (dut_if.funct3),
-        .alu_result  (dut_if.alu_result),
-        .rd2         (dut_if.rd2),
+    .mem_r          (dut_if.mem_r),
+    .mem_wr         (dut_if.mem_wr),
+    .funct3         (dut_if.funct3),
+    .alu_result     (dut_if.alu_result),
+    .rd2            (dut_if.rd2),
 
-        .load_data   (dut_if.load_data),
-        .stall_d     (dut_if.stall_d),
-        .load_fault  (dut_if.load_fault),
-        .store_fault (dut_if.store_fault),
+    .load_data      (dut_if.load_data),
+    .stall_d        (dut_if.stall_d),
+    .load_fault     (dut_if.load_fault),
+    .store_fault    (dut_if.store_fault),
+    .misalign_load  (dut_if.misalign_load),
+    .misalign_store (dut_if.misalign_store),
 
-        .axi_araddr  (dut_if.axi_araddr),
-        .axi_arvalid (dut_if.axi_arvalid),
-        .axi_arready (dut_if.axi_arready),
+    .axi_araddr     (dut_if.axi_araddr),
+    .axi_arvalid    (dut_if.axi_arvalid),
+    .axi_arready    (dut_if.axi_arready),
 
-        .axi_rdata   (dut_if.axi_rdata),
-        .axi_rresp   (dut_if.axi_rresp),
-        .axi_rvalid  (dut_if.axi_rvalid),
-        .axi_rready  (dut_if.axi_rready),
+    .axi_rdata      (dut_if.axi_rdata),
+    .axi_rresp      (dut_if.axi_rresp),
+    .axi_rvalid     (dut_if.axi_rvalid),
+    .axi_rready     (dut_if.axi_rready),
 
-        .axi_awaddr  (dut_if.axi_awaddr),
-        .axi_awvalid (dut_if.axi_awvalid),
-        .axi_awready (dut_if.axi_awready),
+    .axi_awaddr     (dut_if.axi_awaddr),
+    .axi_awvalid    (dut_if.axi_awvalid),
+    .axi_awready    (dut_if.axi_awready),
 
-        .axi_wdata   (dut_if.axi_wdata),
-        .axi_wstrb   (dut_if.axi_wstrb),
-        .axi_wvalid  (dut_if.axi_wvalid),
-        .axi_wready  (dut_if.axi_wready),
+    .axi_wdata      (dut_if.axi_wdata),
+    .axi_wstrb      (dut_if.axi_wstrb),
+    .axi_wvalid     (dut_if.axi_wvalid),
+    .axi_wready     (dut_if.axi_wready),
 
-        .axi_bresp   (dut_if.axi_bresp),
-        .axi_bvalid  (dut_if.axi_bvalid),
-        .axi_bready  (dut_if.axi_bready)
-    );
+    .axi_bresp      (dut_if.axi_bresp),
+    .axi_bvalid     (dut_if.axi_bvalid),
+    .axi_bready     (dut_if.axi_bready)
+  );
 
     //---------------------------------------------------------
     // UVM entry point

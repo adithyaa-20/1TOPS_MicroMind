@@ -54,138 +54,125 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 Line Coverage for Module : AluUnit
 
              Line No.   Total   Covered  Percent
-TOTAL                       42       42   100.00
-ALWAYS             18       42       42   100.00
+TOTAL                       34       34   100.00
+ALWAYS             16       34       34   100.00
 
-17                          // Default assignments
-18         1/1              alu_result   = {WIDTH{1'b0}};
-19         1/1              branch_taken = 1'b0;
-20         1/1              misalign_load = 1'b0;
-21         1/1              misalign_store = 1'b0;
-22                      
-23         1/1              case (alu_ctrl)
-24                      
-25                              // =====================================
-26                              // R-TYPE
-27                              // =====================================
-28         1/1                  `ALU_ADD:  alu_result = data_1 + data_2;
-29         1/1                  `ALU_SUB:  alu_result = data_1 - data_2;
-30         1/1                  `ALU_XOR:  alu_result = data_1 ^ data_2;
-31         1/1                  `ALU_OR:   alu_result = data_1 | data_2;
-32         1/1                  `ALU_AND:  alu_result = data_1 & data_2;
-33                      
-34         1/1                  `ALU_SLL:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
-35         1/1                  `ALU_SRL:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
-36         1/1                  `ALU_SRA:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
-37                      
-38         1/1                  `ALU_SLT:  alu_result = ($signed(data_1) < $signed(data_2)) ?
-39                                                      {{(WIDTH-1){1'b0}},1'b1} :
-40                                                      {WIDTH{1'b0}};
-41                      
-42         1/1                  `ALU_SLTU: alu_result = (data_1 < data_2) ?
-43                                                      {{(WIDTH-1){1'b0}},1'b1} :
-44                                                      {WIDTH{1'b0}};
-45                      
-46                              // =====================================
-47                              // I-TYPE
-48                              // =====================================
-49         1/1                  `ALU_ADDI:  alu_result = data_1 + data_2;
-50         1/1                  `ALU_XORI:  alu_result = data_1 ^ data_2;
-51         1/1                  `ALU_ORI:   alu_result = data_1 | data_2;
-52         1/1                  `ALU_ANDI:  alu_result = data_1 & data_2;
-53                      
-54         1/1                  `ALU_SLLI:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
-55         1/1                  `ALU_SRLI:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
-56         1/1                  `ALU_SRAI:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
-57                      
-58         1/1                  `ALU_SLTI:  alu_result = ($signed(data_1) < $signed(data_2)) ?
-59                                                       {{(WIDTH-1){1'b0}},1'b1} :
-60                                                       {WIDTH{1'b0}};
-61                      
-62         1/1                  `ALU_SLTIU: alu_result = (data_1 < data_2) ?
-63                                                       {{(WIDTH-1){1'b0}},1'b1} :
-64                                                       {WIDTH{1'b0}};
-65                      
-66                              // =====================================
-67                              // LOAD
-68                              //=====================================
-69                              `ALU_LB,
-70                              `ALU_LH,
-71                              `ALU_LW,
-72                              `ALU_LBU,
-73                              `ALU_LHU: begin
-74                              // Calculate effective memory address
-75         1/1                  alu_result = data_1 + data_2;
-76                      
-77                              // Common alignment check
-78         1/1                  if (alu_result[1:0] != 2'b00)
-79         1/1                     misalign_load = 1'b1;
-                        MISSING_ELSE
-80                              end
-81                      
-82                             //=====================================
-83                             // STORE
-84                             //=====================================
-85                            `ALU_SB,
-86                            `ALU_SH,
-87                            `ALU_SW: begin
-88                            // Calculate effective memory address
-89         1/1                alu_result = data_1 + data_2;
-90                      
-91                            // Common alignment check
-92         1/1                 if (alu_result[1:0] != 2'b00)
-93         1/1                    misalign_store = 1'b1;
-                        MISSING_ELSE
-94                             end
-95                      
-96                              // =====================================
-97                              // BRANCH
-98                              // =====================================
-99         1/1                  `ALU_BEQ:  branch_taken = (data_1 == data_2);
-100        1/1                  `ALU_BNE:  branch_taken = (data_1 != data_2);
-101        1/1                  `ALU_BLT:  branch_taken = ($signed(data_1) < $signed(data_2));
-102        1/1                  `ALU_BGE:  branch_taken = ($signed(data_1) >= $signed(data_2));
-103        1/1                  `ALU_BLTU: branch_taken = (data_1 < data_2);
-104        1/1                  `ALU_BGEU: branch_taken = (data_1 >= data_2);
-105                     
-106                             // =====================================
-107                             // JALR
-108                             // =====================================
-109                             `ALU_JALR: begin
-110        1/1                      alu_result = (data_1 + data_2) &
-111                                              {{(WIDTH-1){1'b1}},1'b0};
-112                             end
-113                     
-114                             // =====================================
-115                             // M EXTENSION
-116                             // =====================================
-117                             `ALU_MUL,
-118                             `ALU_DIV,
-119                             `ALU_REM,
-120                             `ALU_REMU,
-121                             `ALU_MULH,
-122                             `ALU_DIVU,
-123                             `ALU_MULSU,
-124                             `ALU_MULU: begin
-125        1/1                      alu_result = {WIDTH{1'b0}};
-126                             end
-127                     
-128                             default: begin
-129        1/1                      alu_result   = {WIDTH{1'b0}};
-130        1/1                      branch_taken = 1'b0;
-131        1/1          	    misalign_load = 1'b0;
-132        1/1          	    misalign_store = 1'b0;
+15                          // Default assignments
+16         1/1              alu_result   = {WIDTH{1'b0}};
+17         1/1              branch_taken = 1'b0;
+18                          
+19                      
+20         1/1              case (alu_ctrl)
+21                      
+22                              // =====================================
+23                              // R-TYPE
+24                              // =====================================
+25         1/1                  `ALU_ADD:  alu_result = data_1 + data_2;
+26         1/1                  `ALU_SUB:  alu_result = data_1 - data_2;
+27         1/1                  `ALU_XOR:  alu_result = data_1 ^ data_2;
+28         1/1                  `ALU_OR:   alu_result = data_1 | data_2;
+29         1/1                  `ALU_AND:  alu_result = data_1 & data_2;
+30                      
+31         1/1                  `ALU_SLL:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
+32         1/1                  `ALU_SRL:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
+33         1/1                  `ALU_SRA:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
+34                      
+35         1/1                  `ALU_SLT:  alu_result = ($signed(data_1) < $signed(data_2)) ?
+36                                                      {{(WIDTH-1){1'b0}},1'b1} :
+37                                                      {WIDTH{1'b0}};
+38                      
+39         1/1                  `ALU_SLTU: alu_result = (data_1 < data_2) ?
+40                                                      {{(WIDTH-1){1'b0}},1'b1} :
+41                                                      {WIDTH{1'b0}};
+42                      
+43                              // =====================================
+44                              // I-TYPE
+45                              // =====================================
+46         1/1                  `ALU_ADDI:  alu_result = data_1 + data_2;
+47         1/1                  `ALU_XORI:  alu_result = data_1 ^ data_2;
+48         1/1                  `ALU_ORI:   alu_result = data_1 | data_2;
+49         1/1                  `ALU_ANDI:  alu_result = data_1 & data_2;
+50                      
+51         1/1                  `ALU_SLLI:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
+52         1/1                  `ALU_SRLI:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
+53         1/1                  `ALU_SRAI:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
+54                      
+55         1/1                  `ALU_SLTI:  alu_result = ($signed(data_1) < $signed(data_2)) ?
+56                                                       {{(WIDTH-1){1'b0}},1'b1} :
+57                                                       {WIDTH{1'b0}};
+58                      
+59         1/1                  `ALU_SLTIU: alu_result = (data_1 < data_2) ?
+60                                                       {{(WIDTH-1){1'b0}},1'b1} :
+61                                                       {WIDTH{1'b0}};
+62                      
+63                              // =====================================
+64                              // LOAD
+65                              //=====================================
+66                              `ALU_LB,
+67                              `ALU_LH,
+68                              `ALU_LW,
+69                              `ALU_LBU,
+70                              `ALU_LHU: begin
+71                              // Calculate effective memory address
+72         1/1                  alu_result = data_1 + data_2;
+73                              end
+74                      
+75                             //=====================================
+76                             // STORE
+77                             //=====================================
+78                            `ALU_SB,
+79                            `ALU_SH,
+80                            `ALU_SW: begin
+81                            // Calculate effective memory address
+82         1/1                alu_result = data_1 + data_2;
+83                             end
+84                      
+85                              // =====================================
+86                              // BRANCH
+87                              // =====================================
+88         1/1                  `ALU_BEQ:  branch_taken = (data_1 == data_2);
+89         1/1                  `ALU_BNE:  branch_taken = (data_1 != data_2);
+90         1/1                  `ALU_BLT:  branch_taken = ($signed(data_1) < $signed(data_2));
+91         1/1                  `ALU_BGE:  branch_taken = ($signed(data_1) >= $signed(data_2));
+92         1/1                  `ALU_BLTU: branch_taken = (data_1 < data_2);
+93         1/1                  `ALU_BGEU: branch_taken = (data_1 >= data_2);
+94                      
+95                              // =====================================
+96                              // JALR
+97                              // =====================================
+98                              `ALU_JALR: begin
+99         1/1                      alu_result = (data_1 + data_2) &
+100                                              {{(WIDTH-1){1'b1}},1'b0};
+101                             end
+102                     
+103                             // =====================================
+104                             // M EXTENSION
+105                             // =====================================
+106                             `ALU_MUL,
+107                             `ALU_DIV,
+108                             `ALU_REM,
+109                             `ALU_REMU,
+110                             `ALU_MULH,
+111                             `ALU_DIVU,
+112                             `ALU_MULSU,
+113                             `ALU_MULU: begin
+114        1/1                      alu_result = {WIDTH{1'b0}};
+115                             end
+116                     
+117                             default: begin
+118        1/1                      alu_result   = {WIDTH{1'b0}};
+119        1/1                      branch_taken = 1'b0;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : AluUnit
 
                Total   Covered  Percent
-Conditions         12       12   100.00
-Logical            12       12   100.00
+Conditions          8        8   100.00
+Logical             8        8   100.00
 Non-Logical         0        0
 Event               0        0
 
- LINE       42
+ LINE       39
  EXPRESSION ((data_1 < data_2) ? ({{(WIDTH - 1) {1'b0}}, 1'b1}) : ({WIDTH {1'b0}}))
              --------1--------
 
@@ -193,7 +180,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       62
+ LINE       59
  EXPRESSION ((data_1 < data_2) ? ({{(WIDTH - 1) {1'b0}}, 1'b1}) : ({WIDTH {1'b0}}))
              --------1--------
 
@@ -201,23 +188,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       78
- EXPRESSION (alu_result[1:0] != 2'b0)
-            ------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       92
- EXPRESSION (alu_result[1:0] != 2'b0)
-            ------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       99
+ LINE       88
  EXPRESSION (data_1 == data_2)
             ---------1--------
 
@@ -225,7 +196,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       100
+ LINE       89
  EXPRESSION (data_1 != data_2)
             ---------1--------
 
@@ -236,16 +207,16 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : AluUnit
                 Total Covered Percent 
-Totals          7     7       100.00  
-Total Bits      210   210     100.00  
-Total Bits 0->1 105   105     100.00  
-Total Bits 1->0 105   105     100.00  
+Totals          5     5       100.00  
+Total Bits      206   206     100.00  
+Total Bits 0->1 103   103     100.00  
+Total Bits 1->0 103   103     100.00  
 
                               
-Ports          7   7   100.00 
-Port Bits      210 210 100.00 
-Port Bits 0->1 105 105 100.00 
-Port Bits 1->0 105 105 100.00 
+Ports          5   5   100.00 
+Port Bits      206 206 100.00 
+Port Bits 0->1 103 103 100.00 
+Port Bits 1->0 103 103 100.00 
 
 Port Details
                  Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -254,203 +225,185 @@ data_2[31:0]     Yes    Yes         Yes         INPUT
 alu_ctrl[5:0]    Yes    Yes         Yes         INPUT     
 alu_result[31:0] Yes    Yes         Yes         OUTPUT    
 branch_taken     Yes    Yes         Yes         OUTPUT    
-misalign_load    Yes    Yes         Yes         OUTPUT    
-misalign_store   Yes    Yes         Yes         OUTPUT    
 
 
 -------------------------------------------------------------------------------
 Branch Coverage for Module : AluUnit
          Line No. Total Covered Percent 
-Branches          34    34      100.00  
-CASE     23       34    34      100.00  
+Branches          32    32      100.00  
+CASE     20       32    32      100.00  
 
 
-23             case (alu_ctrl)
+20             case (alu_ctrl)
                -1-  
-24         
-25                 // =====================================
-26                 // R-TYPE
-27                 // =====================================
-28                 `ALU_ADD:  alu_result = data_1 + data_2;
+21         
+22                 // =====================================
+23                 // R-TYPE
+24                 // =====================================
+25                 `ALU_ADD:  alu_result = data_1 + data_2;
                    ==>
-29                 `ALU_SUB:  alu_result = data_1 - data_2;
+26                 `ALU_SUB:  alu_result = data_1 - data_2;
                    ==>
-30                 `ALU_XOR:  alu_result = data_1 ^ data_2;
+27                 `ALU_XOR:  alu_result = data_1 ^ data_2;
                    ==>
-31                 `ALU_OR:   alu_result = data_1 | data_2;
+28                 `ALU_OR:   alu_result = data_1 | data_2;
                    ==>
-32                 `ALU_AND:  alu_result = data_1 & data_2;
+29                 `ALU_AND:  alu_result = data_1 & data_2;
                    ==>
-33         
-34                 `ALU_SLL:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
+30         
+31                 `ALU_SLL:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
                    ==>
-35                 `ALU_SRL:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
+32                 `ALU_SRL:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
                    ==>
-36                 `ALU_SRA:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
+33                 `ALU_SRA:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
                    ==>
-37         
-38                 `ALU_SLT:  alu_result = ($signed(data_1) < $signed(data_2)) ?
+34         
+35                 `ALU_SLT:  alu_result = ($signed(data_1) < $signed(data_2)) ?
                    ==>
-39                                         {{(WIDTH-1){1'b0}},1'b1} :
-40                                         {WIDTH{1'b0}};
-41         
-42                 `ALU_SLTU: alu_result = (data_1 < data_2) ?
+36                                         {{(WIDTH-1){1'b0}},1'b1} :
+37                                         {WIDTH{1'b0}};
+38         
+39                 `ALU_SLTU: alu_result = (data_1 < data_2) ?
                                                              -2-  
                                                              ==>  
                                                              ==>  
-43                                         {{(WIDTH-1){1'b0}},1'b1} :
-44                                         {WIDTH{1'b0}};
-45         
-46                 // =====================================
-47                 // I-TYPE
-48                 // =====================================
-49                 `ALU_ADDI:  alu_result = data_1 + data_2;
+40                                         {{(WIDTH-1){1'b0}},1'b1} :
+41                                         {WIDTH{1'b0}};
+42         
+43                 // =====================================
+44                 // I-TYPE
+45                 // =====================================
+46                 `ALU_ADDI:  alu_result = data_1 + data_2;
                    ==>
-50                 `ALU_XORI:  alu_result = data_1 ^ data_2;
+47                 `ALU_XORI:  alu_result = data_1 ^ data_2;
                    ==>
-51                 `ALU_ORI:   alu_result = data_1 | data_2;
+48                 `ALU_ORI:   alu_result = data_1 | data_2;
                    ==>
-52                 `ALU_ANDI:  alu_result = data_1 & data_2;
+49                 `ALU_ANDI:  alu_result = data_1 & data_2;
                    ==>
-53         
-54                 `ALU_SLLI:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
+50         
+51                 `ALU_SLLI:  alu_result = data_1 << data_2[$clog2(WIDTH)-1:0];
                    ==>
-55                 `ALU_SRLI:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
+52                 `ALU_SRLI:  alu_result = data_1 >> data_2[$clog2(WIDTH)-1:0];
                    ==>
-56                 `ALU_SRAI:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
+53                 `ALU_SRAI:  alu_result = $signed(data_1) >>> data_2[$clog2(WIDTH)-1:0];
                    ==>
-57         
-58                 `ALU_SLTI:  alu_result = ($signed(data_1) < $signed(data_2)) ?
+54         
+55                 `ALU_SLTI:  alu_result = ($signed(data_1) < $signed(data_2)) ?
                    ==>
-59                                          {{(WIDTH-1){1'b0}},1'b1} :
-60                                          {WIDTH{1'b0}};
-61         
-62                 `ALU_SLTIU: alu_result = (data_1 < data_2) ?
+56                                          {{(WIDTH-1){1'b0}},1'b1} :
+57                                          {WIDTH{1'b0}};
+58         
+59                 `ALU_SLTIU: alu_result = (data_1 < data_2) ?
                                                               -3-  
                                                               ==>  
                                                               ==>  
-63                                          {{(WIDTH-1){1'b0}},1'b1} :
-64                                          {WIDTH{1'b0}};
-65         
-66                 // =====================================
-67                 // LOAD
-68                 //=====================================
-69                 `ALU_LB,
-70                 `ALU_LH,
-71                 `ALU_LW,
-72                 `ALU_LBU,
-73                 `ALU_LHU: begin
-74                 // Calculate effective memory address
-75                 alu_result = data_1 + data_2;
-76         
-77                 // Common alignment check
-78                 if (alu_result[1:0] != 2'b00)
-                   -4-  
-79                    misalign_load = 1'b1;
-                      ==>
-                      MISSING_ELSE
-                      ==>
-80                 end
-81         
-82                //=====================================
-83                // STORE
-84                //=====================================
-85               `ALU_SB,
-86               `ALU_SH,
-87               `ALU_SW: begin
-88               // Calculate effective memory address
-89               alu_result = data_1 + data_2;
-90         
-91               // Common alignment check
-92                if (alu_result[1:0] != 2'b00)
-                  -5-  
-93                   misalign_store = 1'b1;
-                     ==>
-                     MISSING_ELSE
-                     ==>
-94                end
-95         
-96                 // =====================================
-97                 // BRANCH
-98                 // =====================================
-99                 `ALU_BEQ:  branch_taken = (data_1 == data_2);
+60                                          {{(WIDTH-1){1'b0}},1'b1} :
+61                                          {WIDTH{1'b0}};
+62         
+63                 // =====================================
+64                 // LOAD
+65                 //=====================================
+66                 `ALU_LB,
+67                 `ALU_LH,
+68                 `ALU_LW,
+69                 `ALU_LBU,
+70                 `ALU_LHU: begin
+71                 // Calculate effective memory address
+72                 alu_result = data_1 + data_2;
                    ==>
-100                `ALU_BNE:  branch_taken = (data_1 != data_2);
+73                 end
+74         
+75                //=====================================
+76                // STORE
+77                //=====================================
+78               `ALU_SB,
+79               `ALU_SH,
+80               `ALU_SW: begin
+81               // Calculate effective memory address
+82               alu_result = data_1 + data_2;
+                 ==>
+83                end
+84         
+85                 // =====================================
+86                 // BRANCH
+87                 // =====================================
+88                 `ALU_BEQ:  branch_taken = (data_1 == data_2);
                    ==>
-101                `ALU_BLT:  branch_taken = ($signed(data_1) < $signed(data_2));
+89                 `ALU_BNE:  branch_taken = (data_1 != data_2);
                    ==>
-102                `ALU_BGE:  branch_taken = ($signed(data_1) >= $signed(data_2));
+90                 `ALU_BLT:  branch_taken = ($signed(data_1) < $signed(data_2));
                    ==>
-103                `ALU_BLTU: branch_taken = (data_1 < data_2);
+91                 `ALU_BGE:  branch_taken = ($signed(data_1) >= $signed(data_2));
                    ==>
-104                `ALU_BGEU: branch_taken = (data_1 >= data_2);
+92                 `ALU_BLTU: branch_taken = (data_1 < data_2);
                    ==>
-105        
-106                // =====================================
-107                // JALR
-108                // =====================================
-109                `ALU_JALR: begin
-110                    alu_result = (data_1 + data_2) &
+93                 `ALU_BGEU: branch_taken = (data_1 >= data_2);
+                   ==>
+94         
+95                 // =====================================
+96                 // JALR
+97                 // =====================================
+98                 `ALU_JALR: begin
+99                     alu_result = (data_1 + data_2) &
                        ==>
-111                                 {{(WIDTH-1){1'b1}},1'b0};
-112                end
-113        
-114                // =====================================
-115                // M EXTENSION
-116                // =====================================
-117                `ALU_MUL,
-118                `ALU_DIV,
-119                `ALU_REM,
-120                `ALU_REMU,
-121                `ALU_MULH,
-122                `ALU_DIVU,
-123                `ALU_MULSU,
-124                `ALU_MULU: begin
-125                    alu_result = {WIDTH{1'b0}};
+100                                 {{(WIDTH-1){1'b1}},1'b0};
+101                end
+102        
+103                // =====================================
+104                // M EXTENSION
+105                // =====================================
+106                `ALU_MUL,
+107                `ALU_DIV,
+108                `ALU_REM,
+109                `ALU_REMU,
+110                `ALU_MULH,
+111                `ALU_DIVU,
+112                `ALU_MULSU,
+113                `ALU_MULU: begin
+114                    alu_result = {WIDTH{1'b0}};
                        ==>
-126                end
-127        
-128                default: begin
-129                    alu_result   = {WIDTH{1'b0}};
+115                end
+116        
+117                default: begin
+118                    alu_result   = {WIDTH{1'b0}};
                        ==>
 
 Branches:
 
--1-                                              -2- -3- -4- -5- Status  
-6'b1                                             -   -   -   -   Covered 
-6'd2                                             -   -   -   -   Covered 
-6'd3                                             -   -   -   -   Covered 
-6'd4                                             -   -   -   -   Covered 
-6'd5                                             -   -   -   -   Covered 
-6'd6                                             -   -   -   -   Covered 
-6'd7                                             -   -   -   -   Covered 
-6'd8                                             -   -   -   -   Covered 
-6'd9                                             -   -   -   -   Covered 
-6'd10                                            1   -   -   -   Covered 
-6'd10                                            0   -   -   -   Covered 
-6'd11                                            -   -   -   -   Covered 
-6'd12                                            -   -   -   -   Covered 
-6'd13                                            -   -   -   -   Covered 
-6'd14                                            -   -   -   -   Covered 
-6'd15                                            -   -   -   -   Covered 
-6'd16                                            -   -   -   -   Covered 
-6'd17                                            -   -   -   -   Covered 
-6'd18                                            -   -   -   -   Covered 
-6'd19                                            -   1   -   -   Covered 
-6'd19                                            -   0   -   -   Covered 
-6'd20 6'd21 6'd22 6'd23 6'd24                    -   -   1   -   Covered 
-6'd20 6'd21 6'd22 6'd23 6'd24                    -   -   0   -   Covered 
-6'd25 6'd26 6'd27                                -   -   -   1   Covered 
-6'd25 6'd26 6'd27                                -   -   -   0   Covered 
-6'd28                                            -   -   -   -   Covered 
-6'd29                                            -   -   -   -   Covered 
-6'd30                                            -   -   -   -   Covered 
-6'd31                                            -   -   -   -   Covered 
-6'd32                                            -   -   -   -   Covered 
-6'd33                                            -   -   -   -   Covered 
-6'd34                                            -   -   -   -   Covered 
-6'd35 6'd36 6'd37 6'd38 6'd39 6'd40 6'd41 6'd42  -   -   -   -   Covered 
-default                                          -   -   -   -   Covered 
+-1-                                              -2- -3- Status  
+6'b1                                             -   -   Covered 
+6'd2                                             -   -   Covered 
+6'd3                                             -   -   Covered 
+6'd4                                             -   -   Covered 
+6'd5                                             -   -   Covered 
+6'd6                                             -   -   Covered 
+6'd7                                             -   -   Covered 
+6'd8                                             -   -   Covered 
+6'd9                                             -   -   Covered 
+6'd10                                            1   -   Covered 
+6'd10                                            0   -   Covered 
+6'd11                                            -   -   Covered 
+6'd12                                            -   -   Covered 
+6'd13                                            -   -   Covered 
+6'd14                                            -   -   Covered 
+6'd15                                            -   -   Covered 
+6'd16                                            -   -   Covered 
+6'd17                                            -   -   Covered 
+6'd18                                            -   -   Covered 
+6'd19                                            -   1   Covered 
+6'd19                                            -   0   Covered 
+6'd20 6'd21 6'd22 6'd23 6'd24                    -   -   Covered 
+6'd25 6'd26 6'd27                                -   -   Covered 
+6'd28                                            -   -   Covered 
+6'd29                                            -   -   Covered 
+6'd30                                            -   -   Covered 
+6'd31                                            -   -   Covered 
+6'd32                                            -   -   Covered 
+6'd33                                            -   -   Covered 
+6'd34                                            -   -   Covered 
+6'd35 6'd36 6'd37 6'd38 6'd39 6'd40 6'd41 6'd42  -   -   Covered 
+default                                          -   -   Covered 
 
 
 -------------------------------------------------------------------------------
@@ -511,16 +464,16 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : AluUnit_assertion
                 Total Covered Percent 
-Totals          8     8       100.00  
-Total Bits      212   212     100.00  
-Total Bits 0->1 106   106     100.00  
-Total Bits 1->0 106   106     100.00  
+Totals          6     6       100.00  
+Total Bits      208   208     100.00  
+Total Bits 0->1 104   104     100.00  
+Total Bits 1->0 104   104     100.00  
 
                               
-Ports          8   8   100.00 
-Port Bits      212 212 100.00 
-Port Bits 0->1 106 106 100.00 
-Port Bits 1->0 106 106 100.00 
+Ports          6   6   100.00 
+Port Bits      208 208 100.00 
+Port Bits 0->1 104 104 100.00 
+Port Bits 1->0 104 104 100.00 
 
 Port Details
                  Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -530,17 +483,15 @@ data_2[31:0]     Yes    Yes         Yes         INPUT
 alu_ctrl[5:0]    Yes    Yes         Yes         INPUT     
 alu_result[31:0] Yes    Yes         Yes         INPUT     
 branch_taken     Yes    Yes         Yes         INPUT     
-misalign_load    Yes    Yes         Yes         INPUT     
-misalign_store   Yes    Yes         Yes         INPUT     
 
 
 -------------------------------------------------------------------------------
 Assert Coverage for Module : AluUnit_assertion
                  Total Attempted Percent Succeeded/Matched Percent 
-Assertions       11    11        100.00  11                100.00  
+Assertions       7     7         100.00  7                 100.00  
 Cover properties 0     0                 0                         
 Cover sequences  0     0                 0                         
-Total            11    11        100.00  11                100.00  
+Total            7     7         100.00  7                 100.00  
 
 
 
@@ -548,18 +499,14 @@ Total            11    11        100.00  11                100.00
 
 Assertion Details
 
-Name                   Attempts Real Successes Failures Incomplete 
-a_add                  1147     26             0        0          
-a_beq                  1147     28             0        0          
-a_bne                  1147     14             0        0          
-a_branch_result_zero   1147     176            0        0          
-a_jalr_lsb             1147     32             0        0          
-a_misalign_load        1147     146            0        0          
-a_misalign_mutex       1147     1146           0        0          
-a_misalign_store       1147     56             0        0          
-a_no_spurious_branch   1147     970            0        0          
-a_no_spurious_misalign 1147     944            0        0          
-a_sub                  1147     28             0        0          
+Name                 Attempts Real Successes Failures Incomplete 
+a_add                1147     26             0        0          
+a_beq                1147     28             0        0          
+a_bne                1147     14             0        0          
+a_branch_result_zero 1147     176            0        0          
+a_jalr_lsb           1147     32             0        0          
+a_no_spurious_branch 1147     970            0        0          
+a_sub                1147     28             0        0          
 
 
 -------------------------------------------------------------------------------

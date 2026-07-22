@@ -1,0 +1,187 @@
+===============================================================================
+Module : IdIeRegister
+===============================================================================
+SCORE  BRANCH 
+ 75.00  75.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister.v
+
+Module self-instances :
+
+SCORE  BRANCH NAME                    
+ 75.00  75.00 IdIeRegister_tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : IdIeRegister
+         Line No. Total Covered Percent 
+Branches          4     3       75.00   
+IF       55       4     3       75.00   
+
+
+55             if (!rst_n) begin
+               -1-  
+56                 op_code_ie    <= {OP_CODE_W{1'b0}};
+                   ==>
+57                 fn_3_ie       <= {FN_3_W{1'b0}};
+58                 result_src_ie <= {RESULT_SRC_W{1'b0}};
+59                 mem_wr_ie     <= 1'b0;
+60                 mem_r_ie      <= 1'b0;
+61                 alu_ctrl_ie   <= {ALU_CTRL_W{1'b0}};
+62                 alu_src_ie    <= 1'b0;
+63                 reg_wr_ie     <= 1'b0;
+64                 rd_1_ie       <= {DATA_W{1'b0}};
+65                 rd_2_ie       <= {DATA_W{1'b0}};
+66                 rd_ie         <= {RD_W{1'b0}};
+67                 pc_out_ie     <= {DATA_W{1'b0}};
+68                 imm_ex_ie     <= {DATA_W{1'b0}};
+69                 pc_next_ie    <= {DATA_W{1'b0}};
+70             end
+71             else if (id_ie_flush) begin
+                    -2-  
+72                 // Insert NOP/Bubble
+73                 op_code_ie    <= {OP_CODE_W{1'b0}};
+                   ==>
+74                 fn_3_ie       <= {FN_3_W{1'b0}};
+75                 result_src_ie <= {RESULT_SRC_W{1'b0}};
+76                 mem_wr_ie     <= 1'b0;
+77                 mem_r_ie      <= 1'b0;
+78                 alu_ctrl_ie   <= {ALU_CTRL_W{1'b0}};
+79                 alu_src_ie    <= 1'b0;
+80                 reg_wr_ie     <= 1'b0;
+81                 rd_1_ie       <= {DATA_W{1'b0}};
+82                 rd_2_ie       <= {DATA_W{1'b0}};
+83                 rd_ie         <= {RD_W{1'b0}};
+84                 pc_out_ie     <= {DATA_W{1'b0}};
+85                 imm_ex_ie     <= {DATA_W{1'b0}};
+86                 pc_next_ie    <= {DATA_W{1'b0}};
+87             end
+88             else if (!id_ie_stall) begin
+                    -3-  
+89                 // Normal pipeline operation
+90                 op_code_ie    <= op_code_id;
+                   ==>
+91                 fn_3_ie       <= fn_3_id;
+92                 result_src_ie <= result_src_id;
+93                 mem_wr_ie     <= mem_wr_id;
+94                 mem_r_ie      <= mem_r_id;
+95                 alu_ctrl_ie   <= alu_ctrl_id;
+96                 alu_src_ie    <= alu_src_id;
+97                 reg_wr_ie     <= reg_wr_id;
+98                 rd_1_ie       <= rd_1_id;
+99                 rd_2_ie       <= rd_2_id;
+100                rd_ie         <= rd_id;
+101                pc_out_ie     <= pc_out_id;
+102                imm_ex_ie     <= imm_ex_id;
+103                pc_next_ie    <= pc_next_id;
+104            end
+105            else begin
+106                // Stall: Hold previous values
+107                op_code_ie    <= op_code_ie;
+                   ==>
+
+Branches:
+
+-1- -2- -3- Status      
+1   -   -   Covered     
+0   1   -   Covered     
+0   0   1   Not Covered 
+0   0   0   Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : IdIeRegister_tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  BRANCH 
+ 75.00  75.00 
+
+
+Instance's subtree :
+
+SCORE  BRANCH 
+ 75.00  75.00 
+
+
+Module : 
+
+SCORE  BRANCH NAME         
+ 75.00  75.00 IdIeRegister 
+
+
+Parent : 
+
+SCORE  BRANCH NAME                
+--     --     IdIeRegister_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : IdIeRegister_tb_top
+===============================================================================
+SCORE  BRANCH 
+--     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/IdIeRegister_tb_top.sv
+
+Module self-instances :
+
+SCORE  BRANCH NAME                
+--     --     IdIeRegister_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : IdIeRegister_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  BRANCH 
+--     --     
+
+
+Instance's subtree :
+
+SCORE  BRANCH 
+ 75.00  75.00 
+
+
+Module : 
+
+SCORE  BRANCH NAME                
+--     --     IdIeRegister_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  BRANCH NAME 
+ 75.00  75.00 dut  
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

@@ -175,7 +175,7 @@ class hazard_coverage extends uvm_subscriber #(hazard_seq_item);
     covergroup cg_priority_chain;
         cp_prio: coverpoint (
             // Encode the active priority level as an integer
-            (tx.trap_flush || tx.branch_taken || (tx.pc_src == `PC_MRET)) ? 3'd1 :
+            (tx.trap_flush || tx.branch_taken || (tx.pc_src == `MRET_PC)) ? 3'd1 :
             tx.md_busy                                     ? 3'd2 :
             (((tx.use_rs1 && (tx.inst_19_15 == tx.rd_ie)) ||
               (tx.use_rs2 && (tx.inst_24_20 == tx.rd_ie))) &&
@@ -207,7 +207,7 @@ class hazard_coverage extends uvm_subscriber #(hazard_seq_item);
             bins no_fwd = {1'b0};
             bins fwd    = {1'b1};
         }
-        cp_flush: coverpoint (tx.trap_flush || tx.branch_taken || (tx.pc_src == `PC_MRET)) {
+        cp_flush: coverpoint (tx.trap_flush || tx.branch_taken || (tx.pc_src == `MRET_PC)) {
             bins no_flush = {1'b0};
             bins flush    = {1'b1};
         }

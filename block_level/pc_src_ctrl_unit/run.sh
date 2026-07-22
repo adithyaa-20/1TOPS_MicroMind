@@ -2,7 +2,7 @@
 
 # ── Clean slate ──────────────────────────────────────────────
 TEST=${1:-PcSrcCtrlUnit_regression_test}
-rm -rf simv_coverage.vdb simv coverage_report urgReport
+rm -rf simv_coverage.vdb simv simv.daidir coverage_report urgReport csrc
 
 # ── Compile ──────────────────────────────────────────────────
 vcs -sverilog -full64 -ntb_opts uvm-1.2 \

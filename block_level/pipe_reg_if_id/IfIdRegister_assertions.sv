@@ -25,8 +25,7 @@ module IfIdRegister_assertions (
 
     // ─── A-01 : Async reset clears all outputs ─────────────────
     property p_a01_async_reset;
-        @(negedge rst_n)
-        ##[0:1] `IFID_CLEARED_STATE;
+        @(posedge clk) $fell(rst_n) |-> ##[0:1] `IFID_CLEARED_STATE;
     endproperty
     A_01: assert property (p_a01_async_reset)
         else `uvm_error("ASSERT","A-01: Async reset did not clear outputs")

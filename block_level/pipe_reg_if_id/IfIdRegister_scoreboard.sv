@@ -51,6 +51,10 @@ class IfIdRegister_scoreboard extends uvm_scoreboard;
     int unsigned fail_count;
     int unsigned skip_count;
     int unsigned total_count;
+    // ── Deferred flush check (RTL clears flush on NEXT posedge,
+    //    per DUT: outputs <= 0 registered on if_id_flush_mux) ──
+    bit          pending_flush_check;
+    int unsigned pending_flush_id;
 
     function new(string name = "IfIdRegister_scoreboard",
                  uvm_component parent = null);
@@ -60,6 +64,8 @@ class IfIdRegister_scoreboard extends uvm_scoreboard;
         skip_count        = 0;
         total_count       = 0;
         first_after_clear = 1;
+        pending_flush_check = 0;
+        pending_flush_id     = 0;
         clear_shadow();
     endfunction
 
@@ -92,6 +98,16 @@ class IfIdRegister_scoreboard extends uvm_scoreboard;
         // Always check X/Z on outputs
         check_no_xz(tx);
 
+        // ── Deferred SYNC_FLUSH check ─────────────────────────
+        // RTL clears outputs on the posedge AFTER if_id_flush_mux
+        // was sampled high (non-blocking assignment), so the
+        // cleared state must be verified against THIS tx's
+        // outputs -- one cycle later than the flush was asserted.
+        if (pending_flush_check) begin
+            check_cleared(tx, "SYNC_FLUSH");
+            pending_flush_check = 0;
+        end
+
         case (tx.op_mode)
 
             // ── RESET ─────────────────────────────────────────
@@ -104,8 +120,11 @@ class IfIdRegister_scoreboard extends uvm_scoreboard;
 
             // ── FLUSH ─────────────────────────────────────────
             IFID_FLUSH: begin
-                // Outputs sampled one cycle after flush edge
-                check_cleared(tx, "SYNC_FLUSH");
+                // Outputs sampled one cycle after flush edge --
+                // defer the actual check to the NEXT transaction
+                // (see pending_flush_check handling above).
+                pending_flush_check = 1;
+                pending_flush_id     = tx.trans_id;
                 clear_shadow();
                 first_after_clear = 1;
             end

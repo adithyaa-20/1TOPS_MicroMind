@@ -9,8 +9,7 @@ interface AluUnit_if #(parameter WIDTH = 32) (input logic clk);
     logic [5:0]       alu_ctrl;
     logic [WIDTH-1:0] alu_result;
     logic             branch_taken;
-    logic             misalign_load;   // ADD
-    logic             misalign_store;  // ADD
+    
     // ─── Clocking block – driver (@ posedge) ─────────────────────────────────
     clocking driver_cb @(posedge clk);
         default input #1 output #1;
@@ -27,8 +26,6 @@ interface AluUnit_if #(parameter WIDTH = 32) (input logic clk);
         input alu_ctrl;
         input alu_result;
         input branch_taken;
-	input misalign_load;    // ADD
-        input misalign_store;   // ADD
     endclocking
 
     // ─── Modports ────────────────────────────────────────────────────────────

@@ -184,7 +184,7 @@ class hazard_seq_item extends uvm_sequence_item;
 
     // Returns 1 if flush condition is active
     function bit is_flush_condition();
-        return (trap_flush || branch_taken || (pc_src == `PC_MRET) );
+        return (trap_flush || branch_taken || (pc_src == `MRET_PC) );
     endfunction
 
     // Returns 1 if load-use hazard condition is met

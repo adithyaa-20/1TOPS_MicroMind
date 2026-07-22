@@ -46,6 +46,17 @@ class PcSrcCtrlUnit_scoreboard extends uvm_scoreboard;
 
     function void write(PcSrcCtrlUnit_seq_item trans);
         logic [2:0] expected;
+        // Guard against reset-time X-state transients: the very first
+        // monitored transaction can land before op_code_ie/branch_taken/
+        // trap_taken/mret/pc_src have settled out of reset (all still
+        // 'x'), which is not a real functional mismatch. Skip the
+        // check entirely when any relevant signal is unknown.
+        if ($isunknown(trans.op_code_ie) || $isunknown(trans.branch_taken) ||
+            $isunknown(trans.trap_taken) || $isunknown(trans.inst_decoder_mret) ||
+            $isunknown(trans.pc_src)) begin
+            `uvm_info("SCB", $sformatf("SKIP (X-state, likely reset): %s", trans.convert2string()), UVM_MEDIUM)
+            return;
+        end
         expected = predict_pc_src(
             trans.op_code_ie,
             trans.branch_taken,

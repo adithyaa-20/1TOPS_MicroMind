@@ -96,7 +96,7 @@ class IfIdRegister_monitor extends uvm_monitor;
             tx.op_mode        = IFID_RESET;
             tx.trans_id       = mon_count;
             tx.timestamp      = $time;
-            sample_outputs(tx);
+            sample_outputs_async(tx);
             `uvm_info("IFID_MON",
                 $sformatf("Async rst sampled @%0t — expect cleared outputs",
                 $time), UVM_MEDIUM)
@@ -122,13 +122,34 @@ class IfIdRegister_monitor extends uvm_monitor;
     // SAMPLE_OUTPUTS — read directly from interface signals
     // (both sync and async paths share this helper)
     // ─────────────────────────────────────────────────────────
+    // Used by sync_loop() only -- reads via the mon_cb clocking
+    // block (posedge-synchronized, #1 input skew) so it captures
+    // the settled value carried in from the previous edge, matching
+    // the golden model's timing expectation. Fixed 2026-07-22.
     task sample_outputs(IfIdRegister_seq_item tx);
+        tx.instr_out    = vif.mon_cb.instr_out;
+        tx.pc_out       = vif.mon_cb.pc_out;
+        tx.pc_next      = vif.mon_cb.pc_next;
+        tx.buffer_empty = vif.mon_cb.buffer_empty;
+        tx.instr_19_15  = vif.mon_cb.instr_19_15;   // combinational
+        tx.instr_24_20  = vif.mon_cb.instr_24_20;   // combinational
+    endtask
+
+    // Used by async_reset_loop() only -- rst_n can assert MID-CYCLE
+    // (not aligned to posedge clk), so the mon_cb clocking block
+    // (which only samples at posedge clk) cannot be used here; its
+    // buffered values would still reflect the pre-reset state until
+    // the next posedge. Read the raw vif.* signals instead, which by
+    // the time this task runs (called #1 after negedge rst_n, i.e.
+    // well after the DUT's async-clear NBA update for that same
+    // event has landed) correctly reflect the just-cleared outputs.
+    task sample_outputs_async(IfIdRegister_seq_item tx);
         tx.instr_out    = vif.instr_out;
         tx.pc_out       = vif.pc_out;
         tx.pc_next      = vif.pc_next;
         tx.buffer_empty = vif.buffer_empty;
-        tx.instr_19_15  = vif.instr_19_15;   // combinational
-        tx.instr_24_20  = vif.instr_24_20;   // combinational
+        tx.instr_19_15  = vif.instr_19_15;
+        tx.instr_24_20  = vif.instr_24_20;
     endtask
 
     // ─────────────────────────────────────────────────────────

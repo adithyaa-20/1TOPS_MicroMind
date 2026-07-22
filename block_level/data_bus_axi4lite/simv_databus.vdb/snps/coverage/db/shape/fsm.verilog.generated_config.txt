@@ -1,6 +1,6 @@
 // Synopsys, Inc.
 // User: tops
-// Date: Mon Jul 13 17:18:58 2026
+// Date: Wed Jul 22 12:27:56 2026
 
 // ==================================================================================================
 // This config file prototype is produced from the last run using the complete list of extracted fsms.
@@ -74,17 +74,3 @@
 //SEQ_NUMBER_MAX=10000
 //SEQ_LENGTH_MAX=32
 
-MODULE=DataBus_AXI4Lite
-CURRENT=state
-NEXT=state
-STATES=FAULT,IDLE,READ_ADDR,READ_DATA,WRITE_REQ,WRITE_RESP
-TRANSITIONS=FAULT->IDLE,
-IDLE->FAULT,
-IDLE->READ_ADDR,
-IDLE->WRITE_REQ,
-READ_ADDR->IDLE,
-READ_ADDR->READ_DATA,
-READ_DATA->IDLE,
-WRITE_REQ->IDLE,
-WRITE_REQ->WRITE_RESP,
-WRITE_RESP->IDLE

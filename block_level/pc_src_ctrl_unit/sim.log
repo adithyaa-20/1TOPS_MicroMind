@@ -2,7 +2,7 @@ Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detec
 Please use '-no_save' simv switch to avoid this.
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jun 11 12:00 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 22 09:23 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -24,196 +24,196 @@ UVM-1.2.Synopsys
 
  VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 UVM_INFO @ 0: reporter [RNTST] Running test PcSrcCtrlUnit_regression_test...
-UVM_ERROR PcSrcCtrlUnit_scoreboard.sv(60) @ 5: uvm_test_top.env.scoreboard [SCB] FAIL: op_code_ie=xxxxxxx branch_taken=x trap_taken=x mret=x | pc_src=xxx | expected pc_src=000 got=xxx
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 5: uvm_test_top.env.scoreboard [SCB] SKIP (X-state, likely reset): op_code_ie=xxxxxxx branch_taken=x trap_taken=x mret=x | pc_src=xxx
 "PcSrcCtrlUnit_assertion.sv", 62: PcSrcCtrlUnit_tb_top.u_assert.unnamed$$_6: started at 5s failed at 5s
 	Offending '(pc_src inside {3'b0, 3'b1, 3'd2, 3'd4, 3'd3})'
 Error: "PcSrcCtrlUnit_assertion.sv", 62: PcSrcCtrlUnit_tb_top.u_assert.unnamed$$_6: at time 5
 ASSERT FAIL: invalid pc_src value
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 15: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 25: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 35: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 45: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 55: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 65: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 75: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 85: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 95: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 105: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 115: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 125: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 135: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 145: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 155: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 165: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 175: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 185: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 195: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 205: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 215: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 225: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 235: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 245: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 255: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 265: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 275: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 285: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 295: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 305: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 315: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 325: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 335: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 345: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 355: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 365: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 375: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 385: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 395: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 405: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 415: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 425: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 435: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 445: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 455: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 465: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 475: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 485: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 495: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 505: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 515: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 525: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 535: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 545: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 555: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 565: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 575: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 585: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 595: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 605: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 615: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 625: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 635: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 645: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 655: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 665: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 675: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 685: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 695: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 705: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 715: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 725: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 735: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 745: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 755: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 765: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 775: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 785: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 795: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 805: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 815: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 825: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 835: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 845: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 855: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 865: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 875: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 885: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 895: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 905: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 915: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 925: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 935: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 945: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 955: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 965: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 975: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 985: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 995: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1005: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1015: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1025: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1035: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1045: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1055: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1065: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1075: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1085: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1095: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1105: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1115: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1125: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1135: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1145: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1155: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1165: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1175: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1185: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1195: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1205: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1215: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1225: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1235: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1245: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1255: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1265: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1275: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1285: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1295: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1305: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1315: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1325: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1335: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1345: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1355: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1365: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1375: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1385: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1395: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1405: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1415: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1425: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1435: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1445: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1455: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1465: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1475: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1485: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1495: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1505: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1515: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1525: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1535: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1545: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1555: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1565: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1575: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1585: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1595: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1605: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1615: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1625: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1635: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1645: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1655: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1665: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1675: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1685: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1695: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1705: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1715: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1725: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1735: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1745: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1755: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1765: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(57) @ 1775: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
-UVM_INFO PcSrcCtrlUnit_scoreboard.sv(66) @ 1785: uvm_test_top.env.scoreboard [SCB] === Scoreboard Summary: PASS=177 FAIL=1 ===
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 15: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 25: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 35: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 45: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 55: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 65: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 75: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 85: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 95: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 105: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 115: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 125: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 135: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 145: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 155: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 165: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 175: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 185: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 195: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 205: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 215: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 225: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 235: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 245: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 255: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 265: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 275: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 285: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 295: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 305: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 315: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 325: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 335: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 345: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 355: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 365: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 375: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 385: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 395: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 405: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 415: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 425: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 435: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 445: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 455: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 465: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 475: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 485: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 495: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 505: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 515: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 525: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 535: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 545: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 555: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 565: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 575: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 585: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=1 trap_taken=1 mret=1 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 595: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 605: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 615: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 625: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=1 mret=0 | pc_src=100
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 635: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 645: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 655: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 665: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 675: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 685: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 695: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 705: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 715: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 725: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 735: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 745: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 755: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 765: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 775: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 785: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 795: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 805: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 815: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 825: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 835: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 845: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=1 | pc_src=011
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 855: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 865: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 875: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 885: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 895: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 905: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 915: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 925: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 935: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 945: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 955: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 965: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 975: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 985: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 995: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1005: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1015: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1025: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1035: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1045: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1055: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1065: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1075: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1085: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1095: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1105: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1115: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1125: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1135: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1145: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100011 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1155: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1165: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1175: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1185: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1195: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1205: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1215: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1225: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1235: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1245: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1255: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1265: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1275: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1285: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1295: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1305: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1315: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1325: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=1 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1335: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1345: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1101111 branch_taken=0 trap_taken=0 mret=0 | pc_src=001
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1355: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1365: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1375: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1385: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1395: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1405: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1415: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1425: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1435: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1445: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1455: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1465: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1475: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1485: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1495: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1505: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1515: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1525: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=1 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1535: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1545: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=1100111 branch_taken=0 trap_taken=0 mret=0 | pc_src=010
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1555: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1565: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1575: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1585: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1595: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1605: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1615: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1625: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1635: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1645: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1655: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1665: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1675: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1685: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1695: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1705: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1715: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1725: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1735: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1745: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1755: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1765: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0010000 branch_taken=0 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(68) @ 1775: uvm_test_top.env.scoreboard [SCB] PASS: op_code_ie=0000000 branch_taken=1 trap_taken=0 mret=0 | pc_src=000
+UVM_INFO PcSrcCtrlUnit_scoreboard.sv(77) @ 1785: uvm_test_top.env.scoreboard [SCB] === Scoreboard Summary: PASS=177 FAIL=0 ===
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 1785: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  180
+UVM_INFO :  181
 UVM_WARNING :    0
-UVM_ERROR :    1
+UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
 [RNTST]     1
@@ -231,5 +231,5 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
 
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 1785
-CPU Time:      0.150 seconds;       Data structure size:   0.3Mb
-Thu Jun 11 12:00:41 2026
+CPU Time:      0.140 seconds;       Data structure size:   0.3Mb
+Wed Jul 22 09:23:28 2026

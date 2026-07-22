@@ -25,6 +25,9 @@ module DataBus_AXI4Lite #(
     output reg                     load_fault,
     output reg                     store_fault,
 
+    output wire                    misalign_load,
+    output wire                    misalign_store,
+
     //---------------------------------------------------------
     // AXI4-Lite Read Address Channel
     //---------------------------------------------------------
@@ -132,6 +135,9 @@ wire w_done_now  = w_hs_done  || (axi_wvalid  && axi_wready);
 
 wire misaligned = (mem_size[1]        && (alu_result[1:0] != 2'b00)) ||
                   ((mem_size == `MEM_SIZE_HALF) && alu_result[0]);
+
+assign misalign_load  = mem_r  && misaligned;
+assign misalign_store = mem_wr && misaligned;
 
 //---------------------------------------------------------
 // Byte-Lane / WSTRB Generation (combinational)

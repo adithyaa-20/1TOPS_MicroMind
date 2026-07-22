@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/alu_unit/./simv_alu -cm line+cond+tgl+branch+assert -cm_dir simv_alu.vdb -cm_hier coverage_exclude.cfg -cm_name alu_regression_v1 +UVM_TESTNAME=AluUnit_full_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 17 08:55 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 22 12:35 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -34,9 +34,9 @@ UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463
 UVM_INFO @ 0: reporter [RNTST] Running test AluUnit_full_test...
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 11475000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO AluUnit_coverage.sv(100) @ 11475000: uvm_test_top.env.coverage [COV] Functional Coverage = 100.00%
-UVM_INFO AluUnit_scoreboard.sv(128) @ 11475000: uvm_test_top.env.scoreboard [SCB] === Scoreboard Summary: PASS=573  FAIL=0 ===
-UVM_INFO AluUnit_scoreboard.sv(134) @ 11475000: uvm_test_top.env.scoreboard [SCB] All transactions PASSED.
+UVM_INFO AluUnit_coverage.sv(65) @ 11475000: uvm_test_top.env.coverage [COV] Functional Coverage = 100.00%
+UVM_INFO AluUnit_scoreboard.sv(110) @ 11475000: uvm_test_top.env.scoreboard [SCB] === Scoreboard Summary: PASS=573  FAIL=0 ===
+UVM_INFO AluUnit_scoreboard.sv(116) @ 11475000: uvm_test_top.env.scoreboard [SCB] All transactions PASSED.
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 11475000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
@@ -75,4 +75,4 @@ VCS Coverage Metrics: during simulation line, cond, branch, tgl was monitored
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 11475000 ps
 CPU Time:      0.230 seconds;       Data structure size:   0.6Mb
-Fri Jul 17 08:55:46 2026
+Wed Jul 22 12:35:05 2026
