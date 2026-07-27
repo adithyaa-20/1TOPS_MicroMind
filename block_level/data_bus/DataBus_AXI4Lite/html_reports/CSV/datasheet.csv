@@ -1,0 +1,92 @@
+IO Definitions
+Pin,Direction,Range,Type,Reference Clock,Registered,Internally Synchronized,IO Delay,Mode,Description
+alu_result,INPUT,[31:0],-,-,No,-,,,-
+axi_araddr,OUTPUT,[31:0],-,-,Yes,-,,,--------------------------------...
+axi_arready,INPUT,,-,-,No,-,,,-
+axi_arvalid,OUTPUT,,-,-,Yes,-,,,-
+axi_awaddr,OUTPUT,[31:0],-,-,Yes,-,,,--------------------------------...
+axi_awready,INPUT,,-,-,No,-,,,-
+axi_awvalid,OUTPUT,,-,-,Yes,-,,,-
+axi_bready,OUTPUT,,-,-,No,-,,,-
+axi_bresp,INPUT,[1:0],-,-,No,-,,,--------------------------------...
+axi_bvalid,INPUT,,-,-,No,-,,,-
+axi_rdata,INPUT,[31:0],-,-,No,-,,,--------------------------------...
+axi_rready,OUTPUT,,-,-,No,-,,,-
+axi_rresp,INPUT,[1:0],-,-,No,-,,,-
+axi_rvalid,INPUT,,-,-,No,-,,,-
+axi_wdata,OUTPUT,[31:0],-,-,Yes,-,,,--------------------------------...
+axi_wready,INPUT,,-,-,No,-,,,-
+axi_wstrb,OUTPUT,[3:0],-,-,Yes,-,,,-
+axi_wvalid,OUTPUT,,-,-,Yes,-,,,-
+clk,INPUT,,-,-,Yes,-,,,-
+funct3,INPUT,[2:0],-,-,No,-,,,RISC-V funct3 field for load/sto...
+load_data,OUTPUT,[31:0],-,-,Yes,-,,,-
+load_fault,OUTPUT,,-,-,Yes,-,,,-
+mem_r,INPUT,,-,-,No,-,,,--------------------------------...
+mem_wr,INPUT,,-,-,No,-,,,-
+misalign_load,OUTPUT,,-,-,No,-,,,-
+misalign_store,OUTPUT,,-,-,No,-,,,-
+rd2,INPUT,[31:0],-,-,No,-,,,-
+rst_n,INPUT,,-,-,Yes,-,,,-
+stall_d,OUTPUT,,-,-,No,-,,,-
+store_fault,OUTPUT,,-,-,Yes,-,,,-
+*** Port clock info not available. Please refer to documentation for help
+*** Input/Output delay information unavailable. Please refer to documentation for help
+
+ Clock Trees
+
+Power 
+Technology - 
+Register bit width threshold for clock gating - 
+Registers enabled with clock gating -  (Total -) 
+Number of non gated registers - 
+Clock Gating percentage -% 
+Clock Gating efficiency -% 
+Annotation percentage -% 
+Inferred clock gating percentage -% 
+Number of registers with new enable(ODC) - 
+Number of registers with new enable(STC) - 
+Number of registers with stronger enable(ODC) - 
+Number of registers with stronger enable(STC) - 
+Leakage Power,Internal Power,Switching Power,Total Power,Power Savings
+-,-,-,-,-
+
+Power Clocks
+
+Potential Table
+
+Number of Registers (CGE v/s ROADF table)
+
+ VCLP Power Domain Statistics 
+Current Scope,Element Count,Level Shifter Strategies,Repeater Strategies,Isolation Strategies,Retention Strategies,Power Switch Strategies,Power,Ground,Pwell,Nwell
+*** VCLP PowerDomainStats data not available. Please refer to documentation for help
+
+ VCLP UPF Statistics 
+Statistics,Value
+*** VCLP UPFStats data not available. Please refer to documentation for help
+
+Constraints
+Ports constrained -% 
+Registers constrained -% 
+Exception Type,Total Number of exceptions
+*** Constraints data not available. Please refer to documentation for help
+*** FP/MCP data not available.Please refer to documentation for help
+
+Testability 
+*** Undetected Faults data not available.
+*** Transition Faults data not available. Please refer to documentation for help
+Testability,Fault Coverage,Test Coverage
+Stuck-at Test,-%,-% 
+Transition Fault,-%,-% 
+
+Design Statistics
+*** Gate counts not available. Please refer to documentation for help
+*** Audit counts not available. Please refer to documentation for help
+Statistic,Count
+Synthesizable gates (NAND2 equivalent),-
+Registers,-
+Latches,-
+Tristates,-
+
+Black Boxes (Analog, Mixed-Signal, Memory, Custom IP)
+Name,Number of Ports

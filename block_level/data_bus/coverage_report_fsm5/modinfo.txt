@@ -1,0 +1,141 @@
+===============================================================================
+Module : DataBus_AXI4Lite
+===============================================================================
+SCORE  FSM    
+ 80.00  80.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus/DataBus_AXI4Lite.v
+
+Module self-instances :
+
+SCORE  FSM    NAME                        
+ 80.00  80.00 DataBus_AXI4Lite_tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+FSM Coverage for Module : DataBus_AXI4Lite
+Summary for FSM :: state
+            Total Covered Percent                         
+States      6     6       100.00  (Not included in score) 
+Transitions 10    8       80.00                           
+Sequences   0     0                                       
+
+State, Transition and Sequence Details for FSM :: state
+-------------------------------------------------------------------------------
+states     Line No. Covered 
+FAULT      316      Covered 
+IDLE       237      Covered 
+READ_ADDR  328      Covered 
+READ_DATA  379      Covered 
+WRITE_REQ  359      Covered 
+WRITE_RESP 454      Covered 
+
+transitions           Line No. Covered     
+FAULT->IDLE           237      Covered     
+IDLE->FAULT           316      Covered     
+IDLE->READ_ADDR       328      Covered     
+IDLE->WRITE_REQ       359      Covered     
+READ_ADDR->IDLE       237      Not Covered 
+READ_ADDR->READ_DATA  379      Covered     
+READ_DATA->IDLE       237      Covered     
+WRITE_REQ->IDLE       237      Not Covered 
+WRITE_REQ->WRITE_RESP 454      Covered     
+WRITE_RESP->IDLE      237      Covered     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : DataBus_AXI4Lite_tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  FSM    
+ 80.00  80.00 
+
+
+Instance's subtree :
+
+SCORE  FSM    
+ 80.00  80.00 
+
+
+Module : 
+
+SCORE  FSM    NAME             
+ 80.00  80.00 DataBus_AXI4Lite 
+
+
+Parent : 
+
+SCORE  FSM    NAME                    
+--     --     DataBus_AXI4Lite_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : DataBus_AXI4Lite_tb_top
+===============================================================================
+SCORE  FSM    
+--     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus/DataBus_AXI4Lite_tb_top.sv
+
+Module self-instances :
+
+SCORE  FSM    NAME                    
+--     --     DataBus_AXI4Lite_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : DataBus_AXI4Lite_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  FSM    
+--     --     
+
+
+Instance's subtree :
+
+SCORE  FSM    
+ 80.00  80.00 
+
+
+Module : 
+
+SCORE  FSM    NAME                    
+--     --     DataBus_AXI4Lite_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  FSM    NAME 
+ 80.00  80.00 dut  
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

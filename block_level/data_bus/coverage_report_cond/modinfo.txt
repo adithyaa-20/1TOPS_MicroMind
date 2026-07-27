@@ -1,0 +1,855 @@
+===============================================================================
+Module : DataBus_AXI4Lite
+===============================================================================
+SCORE  COND   
+ 91.53  91.53 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus/DataBus_AXI4Lite.v
+
+Module self-instances :
+
+SCORE  COND   NAME                        
+ 91.53  91.53 DataBus_AXI4Lite_tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : DataBus_AXI4Lite
+
+               Total   Covered  Percent
+Conditions         59       54    91.53
+Logical            59       54    91.53
+Non-Logical         0        0
+Event               0        0
+
+ LINE       374
+ EXPRESSION (axi_arvalid && axi_arready)
+             -----1-----    -----2-----
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       392
+ EXPRESSION (axi_rvalid && axi_rready)
+             -----1----    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       398
+ EXPRESSION (axi_rresp == 2'b0)
+            ---------1---------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       430
+ EXPRESSION (axi_awvalid && axi_awready)
+             -----1-----    -----2-----
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       442
+ EXPRESSION (axi_wvalid && axi_wready)
+             -----1----    -----2----
+
+-1- -2- Status
+ 0   1  Not Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       452
+ EXPRESSION (aw_done_now && w_done_now)
+             -----1-----    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       466
+ EXPRESSION (axi_bvalid && axi_bready)
+             -----1----    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       472
+ EXPRESSION (axi_bresp == 2'b0)
+            ---------1---------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       110
+ EXPRESSION (state == READ_DATA)
+            ----------1---------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       112
+ EXPRESSION (state == WRITE_RESP)
+            ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       118
+ EXPRESSION (state != IDLE)
+            -------1-------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       125
+ EXPRESSION (aw_hs_done || (axi_awvalid && axi_awready))
+             -----1----    --------------2-------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       125
+ SUB-EXPRESSION (axi_awvalid && axi_awready)
+                 -----1-----    -----2-----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       126
+ EXPRESSION (w_hs_done || (axi_wvalid && axi_wready))
+             ----1----    -------------2------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       126
+ SUB-EXPRESSION (axi_wvalid && axi_wready)
+                 -----1----    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       136
+ EXPRESSION ((mem_size[1] && (alu_result[1:0] != 2'b0)) || ((mem_size == 2'b1) && alu_result[0]))
+             ---------------------1--------------------    ------------------2------------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       136
+ SUB-EXPRESSION (mem_size[1] && (alu_result[1:0] != 2'b0))
+                 -----1-----    ------------2------------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       136
+ SUB-EXPRESSION (alu_result[1:0] != 2'b0)
+                ------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       136
+ SUB-EXPRESSION ((mem_size == 2'b1) && alu_result[0])
+                 ---------1--------    ------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       136
+ SUB-EXPRESSION (mem_size == 2'b1)
+                ---------1--------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       139
+ EXPRESSION (mem_r && misaligned)
+             --1--    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       140
+ EXPRESSION (mem_wr && misaligned)
+             ---1--    -----2----
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : DataBus_AXI4Lite_tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  COND   
+ 91.53  91.53 
+
+
+Instance's subtree :
+
+SCORE  COND   
+ 91.53  91.53 
+
+
+Module : 
+
+SCORE  COND   NAME             
+ 91.53  91.53 DataBus_AXI4Lite 
+
+
+Parent : 
+
+SCORE  COND   NAME                    
+--     --     DataBus_AXI4Lite_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : DataBus_AXI4Lite_assertion
+===============================================================================
+SCORE  COND   
+100.00 100.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus/DataBus_AXI4Lite_assertion.sv
+
+Module self-instances :
+
+SCORE  COND   NAME                               
+100.00 100.00 DataBus_AXI4Lite_tb_top.assertions 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : DataBus_AXI4Lite_assertion
+
+               Total   Covered  Percent
+Conditions         13       13   100.00
+Logical            13       13   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       65
+ EXPRESSION ((funct3[1] && (alu_result[1:0] != 2'b0)) || ((funct3[1:0] == 2'b1) && alu_result[0]))
+             --------------------1-------------------    --------------------2-------------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       65
+ SUB-EXPRESSION (funct3[1] && (alu_result[1:0] != 2'b0))
+                 ----1----    ------------2------------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       65
+ SUB-EXPRESSION (alu_result[1:0] != 2'b0)
+                ------------1------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       65
+ SUB-EXPRESSION ((funct3[1:0] == 2'b1) && alu_result[0])
+                 ----------1----------    ------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       65
+ SUB-EXPRESSION (funct3[1:0] == 2'b1)
+                ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : DataBus_AXI4Lite_tb_top.assertions
+===============================================================================
+
+Instance :
+
+SCORE  COND   
+100.00 100.00 
+
+
+Instance's subtree :
+
+SCORE  COND   
+100.00 100.00 
+
+
+Module : 
+
+SCORE  COND   NAME                       
+100.00 100.00 DataBus_AXI4Lite_assertion 
+
+
+Parent : 
+
+SCORE  COND   NAME                    
+--     --     DataBus_AXI4Lite_tb_top 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : DataBus_AXI4Lite_tb_top
+===============================================================================
+SCORE  COND   
+--     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/data_bus/DataBus_AXI4Lite_tb_top.sv
+
+Module self-instances :
+
+SCORE  COND   NAME                    
+--     --     DataBus_AXI4Lite_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : DataBus_AXI4Lite_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  COND   
+--     --     
+
+
+Instance's subtree :
+
+SCORE  COND   
+ 93.06  93.06 
+
+
+Module : 
+
+SCORE  COND   NAME                    
+--     --     DataBus_AXI4Lite_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  COND   NAME       
+100.00 100.00 assertions 
+ 91.53  91.53 dut        
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : uvm_custom_install_recording(X)
+===============================================================================
+SCORE  COND   
+--     --     
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
+
+Module self-instances :
+
+SCORE  COND   NAME                            
+--     --     uvm_custom_install_recording(X) 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : uvm_custom_install_recording(X)
+
+               Total   Covered  Percent
+Conditions          0        0
+Logical             0        0
+Non-Logical         0        0
+Event               0        0
+
+ LINE       60
+ EXPRESSION (vc_env_str != "\000")
+            -----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       63
+ EXPRESSION (file_handle != 0)
+            ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+===============================================================================
+Module : uvm_custom_install_verdi_recording(X)
+===============================================================================
+SCORE  COND   
+--     --     
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
+
+Module self-instances :
+
+SCORE  COND   NAME                                  
+--     --     uvm_custom_install_verdi_recording(X) 
+
+
+
+-------------------------------------------------------------------------------
+Cond Coverage for Module : uvm_custom_install_verdi_recording(X)
+
+               Total   Covered  Percent
+Conditions          0        0
+Logical             0        0
+Non-Logical         0        0
+Event               0        0
+
+ LINE       130
+ EXPRESSION (handle == 0)
+            ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       361
+ EXPRESSION (refId != 0)
+            ------1-----
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       389
+ EXPRESSION ((refId != 0) && (refId != _classRefId))
+             ------1-----    -----------2----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       389
+ SUB-EXPRESSION (refId != 0)
+                ------1-----
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       389
+ SUB-EXPRESSION (refId != _classRefId)
+                -----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       391
+ EXPRESSION ((_classRefId != 0) && (_classRefId != refId))
+             ---------1--------    -----------2----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       391
+ SUB-EXPRESSION (_classRefId != 0)
+                ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       391
+ SUB-EXPRESSION (_classRefId != refId)
+                -----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       393
+ EXPRESSION ((refId != 0) && (refId == _classRefId))
+             ------1-----    -----------2----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       393
+ SUB-EXPRESSION (refId != 0)
+                ------1-----
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       393
+ SUB-EXPRESSION (refId == _classRefId)
+                -----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       397
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       404
+ EXPRESSION ((_decl == 0) && (_parent_reg != null))
+             ------1-----    ----------2----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       404
+ SUB-EXPRESSION (_decl == 0)
+                ------1-----
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       404
+ SUB-EXPRESSION (_parent_reg != null)
+                ----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       410
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       413
+ EXPRESSION (_objid != 0)
+            ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       460
+ EXPRESSION (_refId == 0)
+            ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       478
+ EXPRESSION ((_decl == 0) && (_top_blk != null))
+             ------1-----    ---------2--------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       478
+ SUB-EXPRESSION (_decl == 0)
+                ------1-----
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       478
+ SUB-EXPRESSION (_top_blk != null)
+                ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       510
+ EXPRESSION (_refId != 0)
+            ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       589
+ EXPRESSION ((_refId == 0) && (_parent_blk != null))
+             ------1------    ----------2----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       589
+ SUB-EXPRESSION (_refId == 0)
+                ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       589
+ SUB-EXPRESSION (_parent_blk != null)
+                ----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       634
+ EXPRESSION ((_refId != 0) && (_classRefId != _refId))
+             ------1------    -----------2-----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       634
+ SUB-EXPRESSION (_refId != 0)
+                ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       634
+ SUB-EXPRESSION (_classRefId != _refId)
+                -----------1-----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       636
+ EXPRESSION ((_classRefId != 0) && (_classRefId != _refId))
+             ---------1--------    -----------2-----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       636
+ SUB-EXPRESSION (_classRefId != 0)
+                ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       636
+ SUB-EXPRESSION (_classRefId != _refId)
+                -----------1-----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       638
+ EXPRESSION ((_refId != 0) && (_classRefId == _refId))
+             ------1------    -----------2-----------
+
+-1- -2- Status
+ 0   1  Excluded
+ 1   0  Excluded
+ 1   1  Excluded
+
+ LINE       638
+ SUB-EXPRESSION (_refId != 0)
+                ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       638
+ SUB-EXPRESSION (_classRefId == _refId)
+                -----------1-----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       659
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       666
+ EXPRESSION (_classRefId == 0)
+            ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       669
+ EXPRESSION (_objid != 0)
+            ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       701
+ EXPRESSION (_refId == 0)
+            ------1------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       831
+ EXPRESSION (max_reg_dump_limit_check == 0)
+            ---------------1---------------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       855
+ EXPRESSION (is_limit_message_recorded == 0)
+            ----------------1---------------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       145
+ EXPRESSION (env_vcs_home != "\000")
+            ------------1-----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       148
+ EXPRESSION (env_vcs_uvm_home != "\000")
+            --------------1-------------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       154
+ EXPRESSION (vc_env_str != "\000")
+            -----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       157
+ EXPRESSION (file_handle != 0)
+            ---------1--------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+
+ LINE       197
+ EXPRESSION (user_verbosity == 0)
+            ----------1----------
+
+-1- Status
+ 0  Excluded
+ 1  Excluded
+

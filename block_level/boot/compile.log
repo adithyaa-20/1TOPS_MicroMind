@@ -2,7 +2,7 @@ Command: vcs -full64 -sverilog -ntb_opts uvm-1.2 -timescale=1ns/1ps -f filelist.
 -pvalue+boot_tb_top.ADDR_WIDTH=10 -pvalue+boot_tb_top.ADDR_DECODE_CHECK=0 -cm line+cond+tgl+branch+fsm+assert \
 -cm_dir simv.vdb -l compile.log -o simv
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Wed Jul 15 14:25:16 2026
+         Version U-2023.03_Full64 -- Fri Jul 24 09:07:01 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -370,14 +370,11 @@ boot_tb_top.sv, 75
 Starting vcs inline pass...
 8 modules and 0 UDP read.
 recompiling package vcs_paramclassrepository
-recompiling package _vcs_DPI_package
 recompiling package uvm_pkg
 recompiling module boot_rom
-recompiling module boot_rom_coverage_bind
 recompiling module boot_rom_if
-recompiling package boot_rom_pkg
-recompiling module boot_tb_top
-All of 8 modules done
+4 of 8 modules done
+	However, due to incremental compilation, only 4 modules need to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
 -c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/dpi/uvm_dpi.cc
@@ -385,11 +382,11 @@ if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vpdlogstub.o \
-uvm_dpi.o   objs/amcQw_d.o   _300394_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o \
-rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf \
--lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
+uvm_dpi.o   objs/amcQw_d.o   _38946_archive_1.so _prev_archive_1.so  SIM_l.o     \
+rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o        \
+-lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
 -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
 -lvcsucli    -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o    /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv up to date
-CPU time: 2.760 seconds to compile + .142 seconds to elab + .200 seconds to link
+CPU time: 2.931 seconds to compile + .148 seconds to elab + .195 seconds to link

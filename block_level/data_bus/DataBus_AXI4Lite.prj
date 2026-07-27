@@ -1,0 +1,6 @@
+read_file -type verilog  DataBus_AXI4Lite.v
+set_option top DataBus_AXI4Lite
+set_option projectwdir .
+read_file -type sgdc DataBus_AXI4Lite.sgdc
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top DataBus_AXI4Lite

@@ -287,7 +287,7 @@
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/systemverilog/reg/snps_uvm_reg_bank.svh
 0 vcs/vcs_uvm_alt.sv
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/systemverilog/vcs/vcs_uvm_alt.sv
-37
+42
 +incdir+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2
 +incdir+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/
 -Mamsrun=
@@ -309,25 +309,30 @@
 -Mxllcflags=
 -P
 -cm
+-cm_dir
 -f filelist.f
 -full64
--full64
 -gen_obj
+-l
 -ntb_opts
 -o simv
 -picarchive
+-pvalue+boot_tb_top.ADDR_DECODE_CHECK=0
+-pvalue+boot_tb_top.ADDR_WIDTH=10
 -sverilog
 -timescale=1ns/1ps
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/bin/vcs1
+compile.log
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
 uvm-1.2
-line+cond+branch+tgl
+line+cond+tgl+branch+fsm+assert
+simv.vdb
 simv
 filelist.f
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdstub.tab
-39
+40
 which_declare=declare -f
-XDG_SESSION_ID=59
+XDG_SESSION_ID=22
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -336,6 +341,7 @@ VCS_UVM_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2
 VCS_PATHMAP_PRELOAD_DONE=1
 VCS_MX_HOME_INTERNAL=1
 VCS_MODE_FLAG=64
+VCS_LOG_FILE=compile.log
 VCS_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03
 VCS_EXEC_DONE=1
 VCS_DEPTH=0
@@ -346,9 +352,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/0
-SSH_CONNECTION=127.0.0.1 44728 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 44728 22
+SSH_TTY=/dev/pts/3
+SSH_CONNECTION=127.0.0.1 52172 127.0.0.1 22
+SSH_CLIENT=127.0.0.1 52172 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -538,5 +544,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1784105751 simv.daidir
+1784864229 simv.daidir
 -1 partitionlib

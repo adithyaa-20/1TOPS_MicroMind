@@ -1,0 +1,16 @@
+##Data Import Section
+
+read_file -type verilog DataBus_AXI4Lite.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/block_level/data_bus/DataBus_AXI4Lite.prj #LineNumber:1
+read_file -type sgdc DataBus_AXI4Lite.sgdc
+
+##Common Options Section
+
+set_option top DataBus_AXI4Lite
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+
