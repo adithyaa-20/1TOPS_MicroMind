@@ -49,6 +49,15 @@ module MulDivUnit #(
     reg  [COUNT_WIDTH-1:0] count;
     reg  [CTRL_WIDTH-1:0]  alu_ctrl_reg;
 
+    // ------------------------------------------------------------
+
+    // md_result is already valid when this is set; the only job of
+    // the extra cycle is to give HazardUnit's existing md_busy stall
+    // one real cycle to fire, so downstream consumers of md_result
+    // don't read it before it's registered.
+    // ------------------------------------------------------------
+    reg                     shortcut_pending;
+
     // ============================================================
     // OPERATION ENABLE
     // ============================================================
@@ -110,6 +119,7 @@ module MulDivUnit #(
             negate_mul_result   <= 1'b0;
             negate_quotient     <= 1'b0;
             negate_remainder    <= 1'b0;
+            shortcut_pending    <= 1'b0;
         end
         else
         begin
@@ -122,58 +132,65 @@ module MulDivUnit #(
                 // zero-operand shortcut: anything x 0 = 0
                 if (rd_1 == `ZERO_32 || rd_2 == `ZERO_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= `ZERO_32;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= `ZERO_32;
                 end
                 // identity shortcut: rd_2 == 1
                 else if (alu_ctrl == `ALU_MUL && rd_2 == `ONE_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= rd_1;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= rd_1;
                 end
                 // identity shortcut: rd_1 == 1
                 else if (alu_ctrl == `ALU_MUL && rd_1 == `ONE_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= rd_2;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= rd_2;
                 end
                 // negation shortcut: rd_2 == -1
                 else if (alu_ctrl == `ALU_MUL && rd_2 == `NEG_ONE_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= (~rd_1 + 1'b1);
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= (~rd_1 + 1'b1);
                 end
                 // negation shortcut: rd_1 == -1
                 else if (alu_ctrl == `ALU_MUL && rd_1 == `NEG_ONE_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= (~rd_2 + 1'b1);
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= (~rd_2 + 1'b1);
                 end
                 // sign-extension shortcut: MULH, rd_2 == -1
                 else if (alu_ctrl == `ALU_MULH && rd_2 == `NEG_ONE_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
                 end
                 // sign-extension shortcut: MULH, rd_1 == -1
                 else if (alu_ctrl == `ALU_MULH && rd_1 == `NEG_ONE_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
                 end
                 // sign-extension shortcut: MULH/MULU/MULSU, operand == 1
                 else if ((alu_ctrl == `ALU_MULH  ||
@@ -181,9 +198,10 @@ module MulDivUnit #(
                           alu_ctrl == `ALU_MULSU) &&
                          (rd_1 == `ONE_32 || rd_2 == `ONE_32))
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
                     if (alu_ctrl == `ALU_MULU)
                         // unsigned × unsigned, one operand is 1:
                         // upper 32 bits always 0
@@ -228,12 +246,13 @@ module MulDivUnit #(
                     else
                         negate_mul_result <= 1'b0;
 
-                    product      <= {DWIDTH2{1'b0}};
-                    count        <= {COUNT_WIDTH{1'b0}};
-                    alu_ctrl_reg <= alu_ctrl;
-                    md_busy      <= 1'b1;
-                    mul_active   <= 1'b1;
-                    div_active   <= 1'b0;
+                    product          <= {DWIDTH2{1'b0}};
+                    count            <= {COUNT_WIDTH{1'b0}};
+                    alu_ctrl_reg     <= alu_ctrl;
+                    md_busy          <= 1'b1;
+                    mul_active       <= 1'b1;
+                    div_active       <= 1'b0;
+                    shortcut_pending <= 1'b0;
                 end
             end
 
@@ -245,9 +264,10 @@ module MulDivUnit #(
                 // divide-by-zero shortcut (architectural fixed result)
                 if (rd_2 == `ZERO_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
                     case (alu_ctrl)
                         `ALU_DIV  : md_result <= `NEG_ONE_32;
                         `ALU_DIVU : md_result <= `NEG_ONE_32;
@@ -260,9 +280,10 @@ module MulDivUnit #(
                 else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
                          (rd_1 == `INT_MIN_32) && (rd_2 == `NEG_ONE_32))
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
                     case (alu_ctrl)
                         `ALU_DIV : md_result <= `INT_MIN_32;
                         `ALU_REM : md_result <= `ZERO_32;
@@ -272,17 +293,19 @@ module MulDivUnit #(
                 // zero-dividend shortcut: 0 / anything = 0
                 else if (rd_1 == `ZERO_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
-                    md_result  <= `ZERO_32;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
+                    md_result        <= `ZERO_32;
                 end
                 // identity shortcut: divisor == 1
                 else if (rd_2 == `ONE_32)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
                     case (alu_ctrl)
                         `ALU_DIV  : md_result <= rd_1;
                         `ALU_DIVU : md_result <= rd_1;
@@ -294,9 +317,10 @@ module MulDivUnit #(
                 // equal-operand shortcut: rd_1 == rd_2
                 else if (rd_1 == rd_2)
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
                     case (alu_ctrl)
                         `ALU_DIV  : md_result <= `ONE_32;
                         `ALU_DIVU : md_result <= `ONE_32;
@@ -309,9 +333,10 @@ module MulDivUnit #(
                 else if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &&
                          (rd_1 < rd_2))
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
                     case (alu_ctrl)
                         `ALU_DIVU : md_result <= `ZERO_32;
                         `ALU_REMU : md_result <= rd_1;
@@ -322,9 +347,10 @@ module MulDivUnit #(
                 else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
                          (abs_rd1 < abs_rd2))
                 begin
-                    md_busy    <= 1'b0;
-                    mul_active <= 1'b0;
-                    div_active <= 1'b0;
+                    md_busy          <= 1'b1;
+                    shortcut_pending <= 1'b1;
+                    mul_active       <= 1'b0;
+                    div_active       <= 1'b0;
                     case (alu_ctrl)
                         `ALU_DIV : md_result <= `ZERO_32;
                         `ALU_REM : md_result <= rd_1;
@@ -353,12 +379,13 @@ module MulDivUnit #(
                             (alu_ctrl == `ALU_REM) &&
                             rd_1[DATA_WIDTH-1];
 
-                    remainder    <= {REM_WIDTH{1'b0}};
-                    count        <= {COUNT_WIDTH{1'b0}};
-                    alu_ctrl_reg <= alu_ctrl;
-                    md_busy      <= 1'b1;
-                    div_active   <= 1'b1;
-                    mul_active   <= 1'b0;
+                    remainder        <= {REM_WIDTH{1'b0}};
+                    count            <= {COUNT_WIDTH{1'b0}};
+                    alu_ctrl_reg     <= alu_ctrl;
+                    md_busy          <= 1'b1;
+                    div_active       <= 1'b1;
+                    mul_active       <= 1'b0;
+                    shortcut_pending <= 1'b0;
                 end
             end
 
@@ -367,7 +394,20 @@ module MulDivUnit #(
             // ====================================================
             else if (md_busy)
             begin
-                if (mul_active)
+                // --------------------------------------------------
+
+                // load cycle. This cycle just releases md_busy so
+                // HazardUnit's existing (md_busy) stall condition
+                // has covered exactly one cycle for the consumer.
+                // Do NOT touch md_result here — it's already correct.
+                // --------------------------------------------------
+                if (shortcut_pending)
+                begin
+                    md_busy          <= 1'b0;
+                    shortcut_pending <= 1'b0;
+                end
+
+                else if (mul_active)
                 begin
                     if (count == (DATA_WIDTH - 1))   // count==31
                     begin

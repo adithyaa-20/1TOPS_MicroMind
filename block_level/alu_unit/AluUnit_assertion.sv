@@ -67,13 +67,14 @@ module AluUnit_assertion #(parameter WIDTH = 32) (
     a_sub: assert property (p_sub)
         else `uvm_error("ASSERT", "SUB result mismatch")
 
-    // ─── JALR: LSB of result must be 0 ───────────────────────────────────────
-    property p_jalr_lsb;
+    // ─── JALR: result = data_1 + data_2 (no LSB masking in current RTL) ──────
+    property p_jalr_result;
         @(posedge clk)
-        (alu_ctrl == ALU_JALR) |-> (alu_result[0] == 1'b0);
+        (alu_ctrl == ALU_JALR) |->
+            (alu_result == (data_1 + data_2));
     endproperty
-    a_jalr_lsb: assert property (p_jalr_lsb)
-        else `uvm_error("ASSERT", "JALR result LSB is not 0")
+    a_jalr_result: assert property (p_jalr_result)
+        else `uvm_error("ASSERT", "JALR result mismatch")
 
     // ─── branch ops must NOT change alu_result ────────────────────────────────
     property p_branch_result_zero;

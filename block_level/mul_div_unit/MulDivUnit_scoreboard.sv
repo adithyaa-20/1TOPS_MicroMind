@@ -14,7 +14,7 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
     int unsigned reset_skip_count;
 
     localparam int unsigned NORMAL_BUSY_CYCLES  = 32;
-    localparam int unsigned SPECIAL_BUSY_CYCLES = 0;
+    localparam int unsigned SPECIAL_BUSY_CYCLES = 1;
 
     function new(string name, uvm_component parent);
         super.new(name, parent);
@@ -90,7 +90,10 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
     endfunction
 
     // ----------------------------------------------------------------
-    // UPDATED: matches all DUT shortcuts in MulDivUnit.sv
+    // Matches all DUT shortcuts in MulDivUnit.sv. SPECIAL_BUSY_CYCLES
+    // reflects the current RTL, where every shortcut asserts md_busy
+    // for exactly one cycle (the load cycle latches md_result, and
+    // md_busy is dropped one cycle later).
     // ----------------------------------------------------------------
     function automatic int unsigned expected_busy_cycles(
         input logic [5:0]  alu_ctrl,

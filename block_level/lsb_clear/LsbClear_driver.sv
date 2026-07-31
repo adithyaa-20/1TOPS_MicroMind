@@ -22,6 +22,7 @@ class LsbClear_driver #(parameter WIDTH = 32) extends uvm_driver #(LsbClear_seq_
             seq_item_port.get_next_item(req);
             @(posedge vif.clk);
             vif.alu_result <= req.alu_result;
+            vif.alu_op     <= req.alu_op;
             @(posedge vif.clk);   // one cycle for combinational output to settle
             seq_item_port.item_done();
         end

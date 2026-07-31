@@ -3576,7 +3576,7 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : MulDivUnit
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 95.71  96.08  98.75  98.72 --      89.29 --     
+ 95.83  96.44  98.75  98.72 --      89.41 --     
 
 Source File(s) : 
 
@@ -3585,7 +3585,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                  
- 95.71  96.08  98.75  98.72 --      89.29 --     MulDivUnit_tb_top.dut 
+ 95.83  96.44  98.75  98.72 --      89.41 --     MulDivUnit_tb_top.dut 
 
 
 
@@ -3593,393 +3593,424 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : MulDivUnit
 
              Line No.   Total   Covered  Percent
-TOTAL                      204      196    96.08
-ALWAYS             96      204      196    96.08
+TOTAL                      225      217    96.44
+ALWAYS            105      225      217    96.44
 
-95                          begin
-96         1/1                  if (!rst_n)    // active-LOW: reset when rst_n=0
-97                              begin
-98         1/1                      md_result           <= `ZERO_32;
-99         1/1                      md_busy             <= 1'b0;
-100        1/1                      product             <= {DWIDTH2{1'b0}};
-101        1/1                      m_reg               <= {DWIDTH2{1'b0}};
-102        1/1                      q_reg               <= `ZERO_32;
-103        1/1                      remainder           <= {REM_WIDTH{1'b0}};
-104        1/1                      quotient            <= `ZERO_32;
-105        1/1                      divisor             <= `ZERO_32;
-106        1/1                      count               <= {COUNT_WIDTH{1'b0}};
-107        1/1                      alu_ctrl_reg        <= {CTRL_WIDTH{1'b0}};
-108        1/1                      mul_active          <= 1'b0;
-109        1/1                      div_active          <= 1'b0;
-110        1/1                      negate_mul_result   <= 1'b0;
-111        1/1                      negate_quotient     <= 1'b0;
-112        1/1                      negate_remainder    <= 1'b0;
-113                             end
-114                             else
-115                             begin
-116                     
-117                                 // ====================================================
-118                                 // MULTIPLICATION LOAD
-119                                 // ====================================================
-120        1/1                      if (mul_en && !md_busy)
-121                                 begin
-122                                     // zero-operand shortcut: anything x 0 = 0
-123        1/1                          if (rd_1 == `ZERO_32 || rd_2 == `ZERO_32)
-124                                     begin
-125        1/1                              md_busy    <= 1'b0;
-126        1/1                              mul_active <= 1'b0;
-127        1/1                              div_active <= 1'b0;
-128        1/1                              md_result  <= `ZERO_32;
-129                                     end
-130                                     // identity shortcut: rd_2 == 1
-131        1/1                          else if (alu_ctrl == `ALU_MUL && rd_2 == `ONE_32)
-132                                     begin
-133        1/1                              md_busy    <= 1'b0;
-134        1/1                              mul_active <= 1'b0;
-135        1/1                              div_active <= 1'b0;
-136        1/1                              md_result  <= rd_1;
-137                                     end
-138                                     // identity shortcut: rd_1 == 1
-139        1/1                          else if (alu_ctrl == `ALU_MUL && rd_1 == `ONE_32)
-140                                     begin
-141        1/1                              md_busy    <= 1'b0;
-142        1/1                              mul_active <= 1'b0;
-143        1/1                              div_active <= 1'b0;
-144        1/1                              md_result  <= rd_2;
-145                                     end
-146                                     // negation shortcut: rd_2 == -1
-147        1/1                          else if (alu_ctrl == `ALU_MUL && rd_2 == `NEG_ONE_32)
-148                                     begin
-149        1/1                              md_busy    <= 1'b0;
-150        1/1                              mul_active <= 1'b0;
-151        1/1                              div_active <= 1'b0;
-152        1/1                              md_result  <= (~rd_1 + 1'b1);
-153                                     end
-154                                     // negation shortcut: rd_1 == -1
-155        1/1                          else if (alu_ctrl == `ALU_MUL && rd_1 == `NEG_ONE_32)
-156                                     begin
-157        1/1                              md_busy    <= 1'b0;
-158        1/1                              mul_active <= 1'b0;
-159        1/1                              div_active <= 1'b0;
-160        1/1                              md_result  <= (~rd_2 + 1'b1);
-161                                     end
-162                                     // sign-extension shortcut: MULH, rd_2 == -1
-163        1/1                          else if (alu_ctrl == `ALU_MULH && rd_2 == `NEG_ONE_32)
-164                                     begin
-165        1/1                              md_busy    <= 1'b0;
-166        1/1                              mul_active <= 1'b0;
-167        1/1                              div_active <= 1'b0;
-168        1/1                              md_result  <= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
-169                                     end
-170                                     // sign-extension shortcut: MULH, rd_1 == -1
-171        1/1                          else if (alu_ctrl == `ALU_MULH && rd_1 == `NEG_ONE_32)
-172                                     begin
-173        1/1                              md_busy    <= 1'b0;
-174        1/1                              mul_active <= 1'b0;
-175        1/1                              div_active <= 1'b0;
-176        1/1                              md_result  <= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
-177                                     end
-178                                     // sign-extension shortcut: MULH/MULU/MULSU, operand == 1
-179        1/1                          else if ((alu_ctrl == `ALU_MULH  ||
-180                                               alu_ctrl == `ALU_MULU  ||
-181                                               alu_ctrl == `ALU_MULSU) &&
-182                                              (rd_1 == `ONE_32 || rd_2 == `ONE_32))
-183                                     begin
-184        1/1                              md_busy    <= 1'b0;
-185        1/1                              mul_active <= 1'b0;
-186        1/1                              div_active <= 1'b0;
-187        1/1                              if (alu_ctrl == `ALU_MULU)
-188                                             // unsigned × unsigned, one operand is 1:
-189                                             // upper 32 bits always 0
-190        1/1                                  md_result <= `ZERO_32;
-191        1/1                              else if (alu_ctrl == `ALU_MULH) begin
-192                                             // signed × signed, one operand is 1:
-193                                             // upper 32 bits = sign extension of the other operand
-194        1/1                                  if (rd_1 == `ONE_32)
-195        1/1                                      md_result <= {32{rd_2[DATA_WIDTH-1]}};
-196                                             else
-197        1/1                                      md_result <= {32{rd_1[DATA_WIDTH-1]}};
-198                                         end else begin
-199                                             // MULSU: signed rd_1 × unsigned rd_2, one operand is 1:
-200        1/1                                  if (rd_2 == `ONE_32)
-201                                                 // upper bits = sign extension of signed rd_1
-202        1/1                                      md_result <= {32{rd_1[DATA_WIDTH-1]}};
-203                                             else
-204                                                 // rd_1 == 1 (positive): upper bits = 0
-205        1/1                                      md_result <= `ZERO_32;
-206                                         end
-207                                     end
-208                                     else
-209                                     begin
-210        1/1                              if ((alu_ctrl == `ALU_MUL  ||
-211                                              alu_ctrl == `ALU_MULH ||
-212                                              alu_ctrl == `ALU_MULSU) && rd_1[DATA_WIDTH-1])
-213        1/1                                  m_reg <= {{DATA_WIDTH{1'b0}}, (~rd_1 + 1'b1)};
-214                                         else
-215        1/1                                  m_reg <= {{DATA_WIDTH{1'b0}}, rd_1};
-216                     
-217        1/1                              if ((alu_ctrl == `ALU_MUL ||
-218                                              alu_ctrl == `ALU_MULH) && rd_2[DATA_WIDTH-1])
-219        1/1                                  q_reg <= (~rd_2 + 1'b1);
-220                                         else
-221        1/1                                  q_reg <= rd_2;
-222                     
-223        1/1                              if (alu_ctrl == `ALU_MUL ||
-224                                             alu_ctrl == `ALU_MULH)
-225        1/1                                  negate_mul_result <= rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1];
-226        1/1                              else if (alu_ctrl == `ALU_MULSU)
-227        1/1                                  negate_mul_result <= rd_1[DATA_WIDTH-1];
-228                                         else
-229        1/1                                  negate_mul_result <= 1'b0;
-230                     
-231        1/1                              product      <= {DWIDTH2{1'b0}};
-232        1/1                              count        <= {COUNT_WIDTH{1'b0}};
-233        1/1                              alu_ctrl_reg <= alu_ctrl;
-234        1/1                              md_busy      <= 1'b1;
-235        1/1                              mul_active   <= 1'b1;
-236        1/1                              div_active   <= 1'b0;
-237                                     end
-238                                 end
-239                     
-240                                 // ====================================================
-241                                 // DIVISION LOAD
-242                                 // ====================================================
-243        1/1                      else if (div_en && !md_busy)
-244                                 begin
-245                                     // divide-by-zero shortcut (architectural fixed result)
-246        1/1                          if (rd_2 == `ZERO_32)
-247                                     begin
-248        1/1                              md_busy    <= 1'b0;
-249        1/1                              mul_active <= 1'b0;
-250        1/1                              div_active <= 1'b0;
-251        1/1                              case (alu_ctrl)
-252        1/1                                  `ALU_DIV  : md_result <= `NEG_ONE_32;
-253        1/1                                  `ALU_DIVU : md_result <= `NEG_ONE_32;
-254        1/1                                  `ALU_REM  : md_result <= rd_1;
-255        1/1                                  `ALU_REMU : md_result <= rd_1;
-256        0/1     ==>                          default   : md_result <= `ZERO_32;
-257                                         endcase
-258                                     end
-259                                     // signed-overflow shortcut: INT_MIN / -1 (architectural fixed result)
-260        1/1                          else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
-261                                              (rd_1 == `INT_MIN_32) && (rd_2 == `NEG_ONE_32))
-262                                     begin
-263        1/1                              md_busy    <= 1'b0;
-264        1/1                              mul_active <= 1'b0;
-265        1/1                              div_active <= 1'b0;
-266        1/1                              case (alu_ctrl)
-267        1/1                                  `ALU_DIV : md_result <= `INT_MIN_32;
-268        1/1                                  `ALU_REM : md_result <= `ZERO_32;
-269        0/1     ==>                          default  : md_result <= `ZERO_32;
-270                                         endcase
-271                                     end
-272                                     // zero-dividend shortcut: 0 / anything = 0
-273        1/1                          else if (rd_1 == `ZERO_32)
-274                                     begin
-275        1/1                              md_busy    <= 1'b0;
-276        1/1                              mul_active <= 1'b0;
-277        1/1                              div_active <= 1'b0;
-278        1/1                              md_result  <= `ZERO_32;
-279                                     end
-280                                     // identity shortcut: divisor == 1
-281        1/1                          else if (rd_2 == `ONE_32)
+104                         begin
+105        1/1                  if (!rst_n)    // active-LOW: reset when rst_n=0
+106                             begin
+107        1/1                      md_result           <= `ZERO_32;
+108        1/1                      md_busy             <= 1'b0;
+109        1/1                      product             <= {DWIDTH2{1'b0}};
+110        1/1                      m_reg               <= {DWIDTH2{1'b0}};
+111        1/1                      q_reg               <= `ZERO_32;
+112        1/1                      remainder           <= {REM_WIDTH{1'b0}};
+113        1/1                      quotient            <= `ZERO_32;
+114        1/1                      divisor             <= `ZERO_32;
+115        1/1                      count               <= {COUNT_WIDTH{1'b0}};
+116        1/1                      alu_ctrl_reg        <= {CTRL_WIDTH{1'b0}};
+117        1/1                      mul_active          <= 1'b0;
+118        1/1                      div_active          <= 1'b0;
+119        1/1                      negate_mul_result   <= 1'b0;
+120        1/1                      negate_quotient     <= 1'b0;
+121        1/1                      negate_remainder    <= 1'b0;
+122        1/1                      shortcut_pending    <= 1'b0;
+123                             end
+124                             else
+125                             begin
+126                     
+127                                 // ====================================================
+128                                 // MULTIPLICATION LOAD
+129                                 // ====================================================
+130        1/1                      if (mul_en && !md_busy)
+131                                 begin
+132                                     // zero-operand shortcut: anything x 0 = 0
+133        1/1                          if (rd_1 == `ZERO_32 || rd_2 == `ZERO_32)
+134                                     begin
+135        1/1                              md_busy          <= 1'b1;
+136        1/1                              shortcut_pending <= 1'b1;
+137        1/1                              mul_active       <= 1'b0;
+138        1/1                              div_active       <= 1'b0;
+139        1/1                              md_result        <= `ZERO_32;
+140                                     end
+141                                     // identity shortcut: rd_2 == 1
+142        1/1                          else if (alu_ctrl == `ALU_MUL && rd_2 == `ONE_32)
+143                                     begin
+144        1/1                              md_busy          <= 1'b1;
+145        1/1                              shortcut_pending <= 1'b1;
+146        1/1                              mul_active       <= 1'b0;
+147        1/1                              div_active       <= 1'b0;
+148        1/1                              md_result        <= rd_1;
+149                                     end
+150                                     // identity shortcut: rd_1 == 1
+151        1/1                          else if (alu_ctrl == `ALU_MUL && rd_1 == `ONE_32)
+152                                     begin
+153        1/1                              md_busy          <= 1'b1;
+154        1/1                              shortcut_pending <= 1'b1;
+155        1/1                              mul_active       <= 1'b0;
+156        1/1                              div_active       <= 1'b0;
+157        1/1                              md_result        <= rd_2;
+158                                     end
+159                                     // negation shortcut: rd_2 == -1
+160        1/1                          else if (alu_ctrl == `ALU_MUL && rd_2 == `NEG_ONE_32)
+161                                     begin
+162        1/1                              md_busy          <= 1'b1;
+163        1/1                              shortcut_pending <= 1'b1;
+164        1/1                              mul_active       <= 1'b0;
+165        1/1                              div_active       <= 1'b0;
+166        1/1                              md_result        <= (~rd_1 + 1'b1);
+167                                     end
+168                                     // negation shortcut: rd_1 == -1
+169        1/1                          else if (alu_ctrl == `ALU_MUL && rd_1 == `NEG_ONE_32)
+170                                     begin
+171        1/1                              md_busy          <= 1'b1;
+172        1/1                              shortcut_pending <= 1'b1;
+173        1/1                              mul_active       <= 1'b0;
+174        1/1                              div_active       <= 1'b0;
+175        1/1                              md_result        <= (~rd_2 + 1'b1);
+176                                     end
+177                                     // sign-extension shortcut: MULH, rd_2 == -1
+178        1/1                          else if (alu_ctrl == `ALU_MULH && rd_2 == `NEG_ONE_32)
+179                                     begin
+180        1/1                              md_busy          <= 1'b1;
+181        1/1                              shortcut_pending <= 1'b1;
+182        1/1                              mul_active       <= 1'b0;
+183        1/1                              div_active       <= 1'b0;
+184        1/1                              md_result        <= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+185                                     end
+186                                     // sign-extension shortcut: MULH, rd_1 == -1
+187        1/1                          else if (alu_ctrl == `ALU_MULH && rd_1 == `NEG_ONE_32)
+188                                     begin
+189        1/1                              md_busy          <= 1'b1;
+190        1/1                              shortcut_pending <= 1'b1;
+191        1/1                              mul_active       <= 1'b0;
+192        1/1                              div_active       <= 1'b0;
+193        1/1                              md_result        <= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+194                                     end
+195                                     // sign-extension shortcut: MULH/MULU/MULSU, operand == 1
+196        1/1                          else if ((alu_ctrl == `ALU_MULH  ||
+197                                               alu_ctrl == `ALU_MULU  ||
+198                                               alu_ctrl == `ALU_MULSU) &&
+199                                              (rd_1 == `ONE_32 || rd_2 == `ONE_32))
+200                                     begin
+201        1/1                              md_busy          <= 1'b1;
+202        1/1                              shortcut_pending <= 1'b1;
+203        1/1                              mul_active       <= 1'b0;
+204        1/1                              div_active       <= 1'b0;
+205        1/1                              if (alu_ctrl == `ALU_MULU)
+206                                             // unsigned × unsigned, one operand is 1:
+207                                             // upper 32 bits always 0
+208        1/1                                  md_result <= `ZERO_32;
+209        1/1                              else if (alu_ctrl == `ALU_MULH) begin
+210                                             // signed × signed, one operand is 1:
+211                                             // upper 32 bits = sign extension of the other operand
+212        1/1                                  if (rd_1 == `ONE_32)
+213        1/1                                      md_result <= {32{rd_2[DATA_WIDTH-1]}};
+214                                             else
+215        1/1                                      md_result <= {32{rd_1[DATA_WIDTH-1]}};
+216                                         end else begin
+217                                             // MULSU: signed rd_1 × unsigned rd_2, one operand is 1:
+218        1/1                                  if (rd_2 == `ONE_32)
+219                                                 // upper bits = sign extension of signed rd_1
+220        1/1                                      md_result <= {32{rd_1[DATA_WIDTH-1]}};
+221                                             else
+222                                                 // rd_1 == 1 (positive): upper bits = 0
+223        1/1                                      md_result <= `ZERO_32;
+224                                         end
+225                                     end
+226                                     else
+227                                     begin
+228        1/1                              if ((alu_ctrl == `ALU_MUL  ||
+229                                              alu_ctrl == `ALU_MULH ||
+230                                              alu_ctrl == `ALU_MULSU) && rd_1[DATA_WIDTH-1])
+231        1/1                                  m_reg <= {{DATA_WIDTH{1'b0}}, (~rd_1 + 1'b1)};
+232                                         else
+233        1/1                                  m_reg <= {{DATA_WIDTH{1'b0}}, rd_1};
+234                     
+235        1/1                              if ((alu_ctrl == `ALU_MUL ||
+236                                              alu_ctrl == `ALU_MULH) && rd_2[DATA_WIDTH-1])
+237        1/1                                  q_reg <= (~rd_2 + 1'b1);
+238                                         else
+239        1/1                                  q_reg <= rd_2;
+240                     
+241        1/1                              if (alu_ctrl == `ALU_MUL ||
+242                                             alu_ctrl == `ALU_MULH)
+243        1/1                                  negate_mul_result <= rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1];
+244        1/1                              else if (alu_ctrl == `ALU_MULSU)
+245        1/1                                  negate_mul_result <= rd_1[DATA_WIDTH-1];
+246                                         else
+247        1/1                                  negate_mul_result <= 1'b0;
+248                     
+249        1/1                              product          <= {DWIDTH2{1'b0}};
+250        1/1                              count            <= {COUNT_WIDTH{1'b0}};
+251        1/1                              alu_ctrl_reg     <= alu_ctrl;
+252        1/1                              md_busy          <= 1'b1;
+253        1/1                              mul_active       <= 1'b1;
+254        1/1                              div_active       <= 1'b0;
+255        1/1                              shortcut_pending <= 1'b0;
+256                                     end
+257                                 end
+258                     
+259                                 // ====================================================
+260                                 // DIVISION LOAD
+261                                 // ====================================================
+262        1/1                      else if (div_en && !md_busy)
+263                                 begin
+264                                     // divide-by-zero shortcut (architectural fixed result)
+265        1/1                          if (rd_2 == `ZERO_32)
+266                                     begin
+267        1/1                              md_busy          <= 1'b1;
+268        1/1                              shortcut_pending <= 1'b1;
+269        1/1                              mul_active       <= 1'b0;
+270        1/1                              div_active       <= 1'b0;
+271        1/1                              case (alu_ctrl)
+272        1/1                                  `ALU_DIV  : md_result <= `NEG_ONE_32;
+273        1/1                                  `ALU_DIVU : md_result <= `NEG_ONE_32;
+274        1/1                                  `ALU_REM  : md_result <= rd_1;
+275        1/1                                  `ALU_REMU : md_result <= rd_1;
+276        0/1     ==>                          default   : md_result <= `ZERO_32;
+277                                         endcase
+278                                     end
+279                                     // signed-overflow shortcut: INT_MIN / -1 (architectural fixed result)
+280        1/1                          else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
+281                                              (rd_1 == `INT_MIN_32) && (rd_2 == `NEG_ONE_32))
 282                                     begin
-283        1/1                              md_busy    <= 1'b0;
-284        1/1                              mul_active <= 1'b0;
-285        1/1                              div_active <= 1'b0;
-286        1/1                              case (alu_ctrl)
-287        1/1                                  `ALU_DIV  : md_result <= rd_1;
-288        1/1                                  `ALU_DIVU : md_result <= rd_1;
-289        1/1                                  `ALU_REM  : md_result <= `ZERO_32;
-290        1/1                                  `ALU_REMU : md_result <= `ZERO_32;
-291        0/1     ==>                          default   : md_result <= `ZERO_32;
-292                                         endcase
-293                                     end
-294                                     // equal-operand shortcut: rd_1 == rd_2
-295        1/1                          else if (rd_1 == rd_2)
-296                                     begin
-297        1/1                              md_busy    <= 1'b0;
-298        1/1                              mul_active <= 1'b0;
-299        1/1                              div_active <= 1'b0;
-300        1/1                              case (alu_ctrl)
-301        1/1                                  `ALU_DIV  : md_result <= `ONE_32;
-302        1/1                                  `ALU_DIVU : md_result <= `ONE_32;
-303        1/1                                  `ALU_REM  : md_result <= `ZERO_32;
-304        1/1                                  `ALU_REMU : md_result <= `ZERO_32;
-305        0/1     ==>                          default   : md_result <= `ZERO_32;
-306                                         endcase
-307                                     end
-308                                     // magnitude-comparison shortcut (unsigned): rd_1 < rd_2
-309        1/1                          else if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &&
-310                                              (rd_1 < rd_2))
-311                                     begin
-312        1/1                              md_busy    <= 1'b0;
-313        1/1                              mul_active <= 1'b0;
-314        1/1                              div_active <= 1'b0;
-315        1/1                              case (alu_ctrl)
-316        1/1                                  `ALU_DIVU : md_result <= `ZERO_32;
-317        1/1                                  `ALU_REMU : md_result <= rd_1;
-318        0/1     ==>                          default   : md_result <= `ZERO_32;
-319                                         endcase
-320                                     end
-321                                     // magnitude-comparison shortcut (signed): |rd_1| < |rd_2|
-322        1/1                          else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
-323                                              (abs_rd1 < abs_rd2))
-324                                     begin
-325        1/1                              md_busy    <= 1'b0;
-326        1/1                              mul_active <= 1'b0;
-327        1/1                              div_active <= 1'b0;
-328        1/1                              case (alu_ctrl)
-329        1/1                                  `ALU_DIV : md_result <= `ZERO_32;
-330        1/1                                  `ALU_REM : md_result <= rd_1;
-331        0/1     ==>                          default  : md_result <= `ZERO_32;
-332                                         endcase
-333                                     end
-334                                     else
+283        1/1                              md_busy          <= 1'b1;
+284        1/1                              shortcut_pending <= 1'b1;
+285        1/1                              mul_active       <= 1'b0;
+286        1/1                              div_active       <= 1'b0;
+287        1/1                              case (alu_ctrl)
+288        1/1                                  `ALU_DIV : md_result <= `INT_MIN_32;
+289        1/1                                  `ALU_REM : md_result <= `ZERO_32;
+290        0/1     ==>                          default  : md_result <= `ZERO_32;
+291                                         endcase
+292                                     end
+293                                     // zero-dividend shortcut: 0 / anything = 0
+294        1/1                          else if (rd_1 == `ZERO_32)
+295                                     begin
+296        1/1                              md_busy          <= 1'b1;
+297        1/1                              shortcut_pending <= 1'b1;
+298        1/1                              mul_active       <= 1'b0;
+299        1/1                              div_active       <= 1'b0;
+300        1/1                              md_result        <= `ZERO_32;
+301                                     end
+302                                     // identity shortcut: divisor == 1
+303        1/1                          else if (rd_2 == `ONE_32)
+304                                     begin
+305        1/1                              md_busy          <= 1'b1;
+306        1/1                              shortcut_pending <= 1'b1;
+307        1/1                              mul_active       <= 1'b0;
+308        1/1                              div_active       <= 1'b0;
+309        1/1                              case (alu_ctrl)
+310        1/1                                  `ALU_DIV  : md_result <= rd_1;
+311        1/1                                  `ALU_DIVU : md_result <= rd_1;
+312        1/1                                  `ALU_REM  : md_result <= `ZERO_32;
+313        1/1                                  `ALU_REMU : md_result <= `ZERO_32;
+314        0/1     ==>                          default   : md_result <= `ZERO_32;
+315                                         endcase
+316                                     end
+317                                     // equal-operand shortcut: rd_1 == rd_2
+318        1/1                          else if (rd_1 == rd_2)
+319                                     begin
+320        1/1                              md_busy          <= 1'b1;
+321        1/1                              shortcut_pending <= 1'b1;
+322        1/1                              mul_active       <= 1'b0;
+323        1/1                              div_active       <= 1'b0;
+324        1/1                              case (alu_ctrl)
+325        1/1                                  `ALU_DIV  : md_result <= `ONE_32;
+326        1/1                                  `ALU_DIVU : md_result <= `ONE_32;
+327        1/1                                  `ALU_REM  : md_result <= `ZERO_32;
+328        1/1                                  `ALU_REMU : md_result <= `ZERO_32;
+329        0/1     ==>                          default   : md_result <= `ZERO_32;
+330                                         endcase
+331                                     end
+332                                     // magnitude-comparison shortcut (unsigned): rd_1 < rd_2
+333        1/1                          else if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &&
+334                                              (rd_1 < rd_2))
 335                                     begin
-336        1/1                              if ((alu_ctrl == `ALU_DIV ||
-337                                              alu_ctrl == `ALU_REM) && rd_1[DATA_WIDTH-1])
-338        1/1                                  quotient <= (~rd_1 + 1'b1);
-339                                         else
-340        1/1                                  quotient <= rd_1;
-341                     
-342        1/1                              if ((alu_ctrl == `ALU_DIV ||
-343                                              alu_ctrl == `ALU_REM) && rd_2[DATA_WIDTH-1])
-344        1/1                                  divisor <= (~rd_2 + 1'b1);
-345                                         else
-346        1/1                                  divisor <= rd_2;
-347                     
-348        1/1                              negate_quotient <=
-349                                                 (alu_ctrl == `ALU_DIV) &&
-350                                                 (rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1]);
-351                     
-352        1/1                              negate_remainder <=
-353                                                 (alu_ctrl == `ALU_REM) &&
-354                                                 rd_1[DATA_WIDTH-1];
-355                     
-356        1/1                              remainder    <= {REM_WIDTH{1'b0}};
-357        1/1                              count        <= {COUNT_WIDTH{1'b0}};
-358        1/1                              alu_ctrl_reg <= alu_ctrl;
-359        1/1                              md_busy      <= 1'b1;
-360        1/1                              div_active   <= 1'b1;
-361        1/1                              mul_active   <= 1'b0;
-362                                     end
-363                                 end
-364                     
-365                                 // ====================================================
-366                                 // EXECUTION
-367                                 // ====================================================
-368        1/1                      else if (md_busy)
-369                                 begin
-370        1/1                          if (mul_active)
-371                                     begin
-372        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
-373                                         begin
-374        1/1                                  md_busy    <= 1'b0;
-375        1/1                                  mul_active <= 1'b0;
-376        1/1                                  case (alu_ctrl_reg)
-377                                                 `ALU_MUL:
-378                                                 begin
-379        1/1                                          if (negate_mul_result)
-380        1/1                                              md_result <= neg_product_next[DATA_WIDTH-1:0];
-381                                                     else
-382        1/1                                              md_result <= product_next[DATA_WIDTH-1:0];
-383                                                 end
-384                                                 `ALU_MULU:
-385                                                 begin
-386        1/1                                          md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
-387                                                 end
-388                                                 `ALU_MULSU:
-389                                                 begin
-390        1/1                                          if (negate_mul_result)
-391        1/1                                              md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
-392                                                     else
-393        1/1                                              md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
-394                                                 end
-395                                                 `ALU_MULH:
-396                                                 begin
-397        1/1                                          if (negate_mul_result)
-398        1/1                                              md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
-399                                                     else
-400        1/1                                              md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
-401                                                 end
-402                                                 default:
-403        0/1     ==>                                  md_result <= `ZERO_32;
-404                                             endcase
-405                                         end
-406                                         else
-407                                         begin
-408        1/1                                  product <= product_next;
-409        1/1                                  m_reg   <= m_reg << 1;
-410        1/1                                  q_reg   <= q_reg >> 1;
-411        1/1                                  count   <= count + 1'b1;
-412                                         end
-413                                     end
-414                     
-415        1/1                          else if (div_active)
-416                                     begin
-417        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
-418                                         begin
-419        1/1                                  md_busy    <= 1'b0;
-420        1/1                                  div_active <= 1'b0;
-421        1/1                                  quotient   <= quotient_next;
-422                     
-423        1/1                                  if (temp_remainder[DATA_WIDTH])
-424        1/1                                      remainder <= shifted_value[DWIDTH2:DATA_WIDTH];
-425                                             else
-426        1/1                                      remainder <= temp_remainder;
-427                     
-428        1/1                                  case (alu_ctrl_reg)
-429                                                 `ALU_DIV:
-430                                                 begin
-431        1/1                                          if (negate_quotient)
-432        1/1                                              md_result <= ~quotient_next + 1'b1;
-433                                                     else
-434        1/1                                              md_result <= quotient_next;
-435                                                 end
-436                                                 `ALU_DIVU:
-437                                                 begin
-438        1/1                                          md_result <= quotient_next;
-439                                                 end
-440                                                 `ALU_REM:
-441                                                 begin
-442        1/1                                          if (negate_remainder)
-443                                                     begin
-444        1/1                                              if (temp_remainder[DATA_WIDTH])
-445        1/1                                                  md_result <= ~shifted_value[DWIDTH2-1:DATA_WIDTH] + 1'b1;
-446                                                         else
-447        1/1                                                  md_result <= ~temp_remainder[DATA_WIDTH-1:0] + 1'b1;
-448                                                     end
-449                                                     else
-450                                                     begin
-451        1/1                                              if (temp_remainder[DATA_WIDTH])
-452        1/1                                                  md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
-453                                                         else
-454        1/1                                                  md_result <= temp_remainder[DATA_WIDTH-1:0];
-455                                                     end
-456                                                 end
-457                                                 `ALU_REMU:
-458                                                 begin
-459        1/1                                          if (temp_remainder[DATA_WIDTH])
-460        1/1                                              md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
-461                                                     else
-462        1/1                                              md_result <= temp_remainder[DATA_WIDTH-1:0];
-463                                                 end
-464                                                 default:
-465        0/1     ==>                                  md_result <= `ZERO_32;
-466                                             endcase
-467                                         end
-468                                         else
-469                                         begin
-470        1/1                                  remainder <= temp_remainder[DATA_WIDTH] ?
-471                                                          shifted_value[DWIDTH2:DATA_WIDTH] :
-472                                                          temp_remainder;
-473        1/1                                  quotient  <= quotient_next;
-474        1/1                                  count     <= count + 1'b1;
-475                                         end
-476                                     end
+336        1/1                              md_busy          <= 1'b1;
+337        1/1                              shortcut_pending <= 1'b1;
+338        1/1                              mul_active       <= 1'b0;
+339        1/1                              div_active       <= 1'b0;
+340        1/1                              case (alu_ctrl)
+341        1/1                                  `ALU_DIVU : md_result <= `ZERO_32;
+342        1/1                                  `ALU_REMU : md_result <= rd_1;
+343        0/1     ==>                          default   : md_result <= `ZERO_32;
+344                                         endcase
+345                                     end
+346                                     // magnitude-comparison shortcut (signed): |rd_1| < |rd_2|
+347        1/1                          else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
+348                                              (abs_rd1 < abs_rd2))
+349                                     begin
+350        1/1                              md_busy          <= 1'b1;
+351        1/1                              shortcut_pending <= 1'b1;
+352        1/1                              mul_active       <= 1'b0;
+353        1/1                              div_active       <= 1'b0;
+354        1/1                              case (alu_ctrl)
+355        1/1                                  `ALU_DIV : md_result <= `ZERO_32;
+356        1/1                                  `ALU_REM : md_result <= rd_1;
+357        0/1     ==>                          default  : md_result <= `ZERO_32;
+358                                         endcase
+359                                     end
+360                                     else
+361                                     begin
+362        1/1                              if ((alu_ctrl == `ALU_DIV ||
+363                                              alu_ctrl == `ALU_REM) && rd_1[DATA_WIDTH-1])
+364        1/1                                  quotient <= (~rd_1 + 1'b1);
+365                                         else
+366        1/1                                  quotient <= rd_1;
+367                     
+368        1/1                              if ((alu_ctrl == `ALU_DIV ||
+369                                              alu_ctrl == `ALU_REM) && rd_2[DATA_WIDTH-1])
+370        1/1                                  divisor <= (~rd_2 + 1'b1);
+371                                         else
+372        1/1                                  divisor <= rd_2;
+373                     
+374        1/1                              negate_quotient <=
+375                                                 (alu_ctrl == `ALU_DIV) &&
+376                                                 (rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1]);
+377                     
+378        1/1                              negate_remainder <=
+379                                                 (alu_ctrl == `ALU_REM) &&
+380                                                 rd_1[DATA_WIDTH-1];
+381                     
+382        1/1                              remainder        <= {REM_WIDTH{1'b0}};
+383        1/1                              count            <= {COUNT_WIDTH{1'b0}};
+384        1/1                              alu_ctrl_reg     <= alu_ctrl;
+385        1/1                              md_busy          <= 1'b1;
+386        1/1                              div_active       <= 1'b1;
+387        1/1                              mul_active       <= 1'b0;
+388        1/1                              shortcut_pending <= 1'b0;
+389                                     end
+390                                 end
+391                     
+392                                 // ====================================================
+393                                 // EXECUTION
+394                                 // ====================================================
+395        1/1                      else if (md_busy)
+396                                 begin
+397                                     // --------------------------------------------------
+398                     
+399                                     // load cycle. This cycle just releases md_busy so
+400                                     // HazardUnit's existing (md_busy) stall condition
+401                                     // has covered exactly one cycle for the consumer.
+402                                     // Do NOT touch md_result here — it's already correct.
+403                                     // --------------------------------------------------
+404        1/1                          if (shortcut_pending)
+405                                     begin
+406        1/1                              md_busy          <= 1'b0;
+407        1/1                              shortcut_pending <= 1'b0;
+408                                     end
+409                     
+410        1/1                          else if (mul_active)
+411                                     begin
+412        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
+413                                         begin
+414        1/1                                  md_busy    <= 1'b0;
+415        1/1                                  mul_active <= 1'b0;
+416        1/1                                  case (alu_ctrl_reg)
+417                                                 `ALU_MUL:
+418                                                 begin
+419        1/1                                          if (negate_mul_result)
+420        1/1                                              md_result <= neg_product_next[DATA_WIDTH-1:0];
+421                                                     else
+422        1/1                                              md_result <= product_next[DATA_WIDTH-1:0];
+423                                                 end
+424                                                 `ALU_MULU:
+425                                                 begin
+426        1/1                                          md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+427                                                 end
+428                                                 `ALU_MULSU:
+429                                                 begin
+430        1/1                                          if (negate_mul_result)
+431        1/1                                              md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+432                                                     else
+433        1/1                                              md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+434                                                 end
+435                                                 `ALU_MULH:
+436                                                 begin
+437        1/1                                          if (negate_mul_result)
+438        1/1                                              md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+439                                                     else
+440        1/1                                              md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+441                                                 end
+442                                                 default:
+443        0/1     ==>                                  md_result <= `ZERO_32;
+444                                             endcase
+445                                         end
+446                                         else
+447                                         begin
+448        1/1                                  product <= product_next;
+449        1/1                                  m_reg   <= m_reg << 1;
+450        1/1                                  q_reg   <= q_reg >> 1;
+451        1/1                                  count   <= count + 1'b1;
+452                                         end
+453                                     end
+454                     
+455        1/1                          else if (div_active)
+456                                     begin
+457        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
+458                                         begin
+459        1/1                                  md_busy    <= 1'b0;
+460        1/1                                  div_active <= 1'b0;
+461        1/1                                  quotient   <= quotient_next;
+462                     
+463        1/1                                  if (temp_remainder[DATA_WIDTH])
+464        1/1                                      remainder <= shifted_value[DWIDTH2:DATA_WIDTH];
+465                                             else
+466        1/1                                      remainder <= temp_remainder;
+467                     
+468        1/1                                  case (alu_ctrl_reg)
+469                                                 `ALU_DIV:
+470                                                 begin
+471        1/1                                          if (negate_quotient)
+472        1/1                                              md_result <= ~quotient_next + 1'b1;
+473                                                     else
+474        1/1                                              md_result <= quotient_next;
+475                                                 end
+476                                                 `ALU_DIVU:
+477                                                 begin
+478        1/1                                          md_result <= quotient_next;
+479                                                 end
+480                                                 `ALU_REM:
+481                                                 begin
+482        1/1                                          if (negate_remainder)
+483                                                     begin
+484        1/1                                              if (temp_remainder[DATA_WIDTH])
+485        1/1                                                  md_result <= ~shifted_value[DWIDTH2-1:DATA_WIDTH] + 1'b1;
+486                                                         else
+487        1/1                                                  md_result <= ~temp_remainder[DATA_WIDTH-1:0] + 1'b1;
+488                                                     end
+489                                                     else
+490                                                     begin
+491        1/1                                              if (temp_remainder[DATA_WIDTH])
+492        1/1                                                  md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
+493                                                         else
+494        1/1                                                  md_result <= temp_remainder[DATA_WIDTH-1:0];
+495                                                     end
+496                                                 end
+497                                                 `ALU_REMU:
+498                                                 begin
+499        1/1                                          if (temp_remainder[DATA_WIDTH])
+500        1/1                                              md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
+501                                                     else
+502        1/1                                              md_result <= temp_remainder[DATA_WIDTH-1:0];
+503                                                 end
+504                                                 default:
+505        0/1     ==>                                  md_result <= `ZERO_32;
+506                                             endcase
+507                                         end
+508                                         else
+509                                         begin
+510        1/1                                  remainder <= temp_remainder[DATA_WIDTH] ?
+511                                                          shifted_value[DWIDTH2:DATA_WIDTH] :
+512                                                          temp_remainder;
+513        1/1                                  quotient  <= quotient_next;
+514        1/1                                  count     <= count + 1'b1;
+515                                         end
+516                                     end
                    ==>  MISSING_ELSE
-477                                 end
+517                                 end
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
@@ -3991,7 +4022,7 @@ Logical           240      237    98.75
 Non-Logical         0        0
 Event               0        0
 
- LINE       120
+ LINE       130
  EXPRESSION (mul_en && ((!md_busy)))
              ---1--    ------2-----
 
@@ -4000,7 +4031,7 @@ Event               0        0
  1   0  Not Covered
  1   1  Covered
 
- LINE       123
+ LINE       133
  EXPRESSION ((rd_1 == 32'b0) || (rd_2 == 32'b0))
              -------1-------    -------2-------
 
@@ -4009,7 +4040,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       123
+ LINE       133
  SUB-EXPRESSION (rd_1 == 32'b0)
                 -------1-------
 
@@ -4017,7 +4048,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       123
+ LINE       133
  SUB-EXPRESSION (rd_2 == 32'b0)
                 -------1-------
 
@@ -4025,7 +4056,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       131
+ LINE       142
  EXPRESSION ((alu_ctrl == 6'd35) && (rd_2 == 32'b1))
              ---------1---------    -------2-------
 
@@ -4034,7 +4065,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       131
+ LINE       142
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4042,7 +4073,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       131
+ LINE       142
  SUB-EXPRESSION (rd_2 == 32'b1)
                 -------1-------
 
@@ -4050,7 +4081,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       139
+ LINE       151
  EXPRESSION ((alu_ctrl == 6'd35) && (rd_1 == 32'b1))
              ---------1---------    -------2-------
 
@@ -4059,7 +4090,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       139
+ LINE       151
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4067,7 +4098,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       139
+ LINE       151
  SUB-EXPRESSION (rd_1 == 32'b1)
                 -------1-------
 
@@ -4075,7 +4106,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       147
+ LINE       160
  EXPRESSION ((alu_ctrl == 6'd35) && (rd_2 == 32'hffffffff))
              ---------1---------    -----------2----------
 
@@ -4084,7 +4115,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       147
+ LINE       160
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4092,7 +4123,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       147
+ LINE       160
  SUB-EXPRESSION (rd_2 == 32'hffffffff)
                 -----------1----------
 
@@ -4100,7 +4131,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       155
+ LINE       169
  EXPRESSION ((alu_ctrl == 6'd35) && (rd_1 == 32'hffffffff))
              ---------1---------    -----------2----------
 
@@ -4109,7 +4140,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       155
+ LINE       169
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4117,7 +4148,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       155
+ LINE       169
  SUB-EXPRESSION (rd_1 == 32'hffffffff)
                 -----------1----------
 
@@ -4125,7 +4156,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       163
+ LINE       178
  EXPRESSION ((alu_ctrl == 6'd39) && (rd_2 == 32'hffffffff))
              ---------1---------    -----------2----------
 
@@ -4134,7 +4165,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       163
+ LINE       178
  SUB-EXPRESSION (alu_ctrl == 6'd39)
                 ---------1---------
 
@@ -4142,7 +4173,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       163
+ LINE       178
  SUB-EXPRESSION (rd_2 == 32'hffffffff)
                 -----------1----------
 
@@ -4150,7 +4181,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       168
+ LINE       184
  EXPRESSION (rd_1[(DATA_WIDTH - 1)] ? 32'b0 : 32'hffffffff)
              -----------1----------
 
@@ -4158,7 +4189,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       171
+ LINE       187
  EXPRESSION ((alu_ctrl == 6'd39) && (rd_1 == 32'hffffffff))
              ---------1---------    -----------2----------
 
@@ -4167,7 +4198,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       171
+ LINE       187
  SUB-EXPRESSION (alu_ctrl == 6'd39)
                 ---------1---------
 
@@ -4175,7 +4206,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       171
+ LINE       187
  SUB-EXPRESSION (rd_1 == 32'hffffffff)
                 -----------1----------
 
@@ -4183,7 +4214,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       176
+ LINE       193
  EXPRESSION (rd_2[(DATA_WIDTH - 1)] ? 32'b0 : 32'hffffffff)
              -----------1----------
 
@@ -4191,7 +4222,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       179
+ LINE       196
  EXPRESSION (((alu_ctrl == 6'd39) || (alu_ctrl == 6'd42) || (alu_ctrl == 6'd41)) && ((rd_1 == 32'b1) || (rd_2 == 32'b1)))
              ---------------------------------1---------------------------------    ------------------2-----------------
 
@@ -4200,7 +4231,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       179
+ LINE       196
  SUB-EXPRESSION ((alu_ctrl == 6'd39) || (alu_ctrl == 6'd42) || (alu_ctrl == 6'd41))
                  ---------1---------    ---------2---------    ---------3---------
 
@@ -4210,7 +4241,7 @@ Event               0        0
  0   1   0  Covered
  1   0   0  Covered
 
- LINE       179
+ LINE       196
  SUB-EXPRESSION (alu_ctrl == 6'd39)
                 ---------1---------
 
@@ -4218,7 +4249,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       179
+ LINE       196
  SUB-EXPRESSION (alu_ctrl == 6'd42)
                 ---------1---------
 
@@ -4226,7 +4257,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       179
+ LINE       196
  SUB-EXPRESSION (alu_ctrl == 6'd41)
                 ---------1---------
 
@@ -4234,7 +4265,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       179
+ LINE       196
  SUB-EXPRESSION ((rd_1 == 32'b1) || (rd_2 == 32'b1))
                  -------1-------    -------2-------
 
@@ -4243,7 +4274,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       179
+ LINE       196
  SUB-EXPRESSION (rd_1 == 32'b1)
                 -------1-------
 
@@ -4251,7 +4282,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       179
+ LINE       196
  SUB-EXPRESSION (rd_2 == 32'b1)
                 -------1-------
 
@@ -4259,7 +4290,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       187
+ LINE       205
  EXPRESSION (alu_ctrl == 6'd42)
             ---------1---------
 
@@ -4267,7 +4298,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       191
+ LINE       209
  EXPRESSION (alu_ctrl == 6'd39)
             ---------1---------
 
@@ -4275,7 +4306,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       194
+ LINE       212
  EXPRESSION (rd_1 == 32'b1)
             -------1-------
 
@@ -4283,7 +4314,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       200
+ LINE       218
  EXPRESSION (rd_2 == 32'b1)
             -------1-------
 
@@ -4291,7 +4322,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       210
+ LINE       228
  EXPRESSION (((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39) || (alu_ctrl == 6'd41)) && rd_1[(DATA_WIDTH - 1)])
              ---------------------------------1---------------------------------    -----------2----------
 
@@ -4300,7 +4331,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       210
+ LINE       228
  SUB-EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39) || (alu_ctrl == 6'd41))
                  ---------1---------    ---------2---------    ---------3---------
 
@@ -4310,7 +4341,7 @@ Event               0        0
  0   1   0  Covered
  1   0   0  Covered
 
- LINE       210
+ LINE       228
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4318,7 +4349,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       210
+ LINE       228
  SUB-EXPRESSION (alu_ctrl == 6'd39)
                 ---------1---------
 
@@ -4326,7 +4357,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       210
+ LINE       228
  SUB-EXPRESSION (alu_ctrl == 6'd41)
                 ---------1---------
 
@@ -4334,7 +4365,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       217
+ LINE       235
  EXPRESSION (((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39)) && rd_2[(DATA_WIDTH - 1)])
              ----------------------1---------------------    -----------2----------
 
@@ -4343,7 +4374,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       217
+ LINE       235
  SUB-EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39))
                  ---------1---------    ---------2---------
 
@@ -4352,7 +4383,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       217
+ LINE       235
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4360,7 +4391,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       217
+ LINE       235
  SUB-EXPRESSION (alu_ctrl == 6'd39)
                 ---------1---------
 
@@ -4368,7 +4399,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       223
+ LINE       241
  EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39))
              ---------1---------    ---------2---------
 
@@ -4377,7 +4408,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       223
+ LINE       241
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4385,7 +4416,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       223
+ LINE       241
  SUB-EXPRESSION (alu_ctrl == 6'd39)
                 ---------1---------
 
@@ -4393,7 +4424,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       225
+ LINE       243
  EXPRESSION (rd_1[(DATA_WIDTH - 1)] ^ rd_2[(DATA_WIDTH - 1)])
              -----------1----------   -----------2----------
 
@@ -4403,7 +4434,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       226
+ LINE       244
  EXPRESSION (alu_ctrl == 6'd41)
             ---------1---------
 
@@ -4411,7 +4442,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       243
+ LINE       262
  EXPRESSION (div_en && ((!md_busy)))
              ---1--    ------2-----
 
@@ -4420,7 +4451,7 @@ Event               0        0
  1   0  Not Covered
  1   1  Covered
 
- LINE       246
+ LINE       265
  EXPRESSION (rd_2 == 32'b0)
             -------1-------
 
@@ -4428,7 +4459,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       260
+ LINE       280
  EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) && (rd_1 == 32'h80000000) && (rd_2 == 32'hffffffff))
              ----------------------1---------------------    -----------2----------    -----------3----------
 
@@ -4438,7 +4469,7 @@ Event               0        0
  1   1   0  Covered
  1   1   1  Covered
 
- LINE       260
+ LINE       280
  SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
                  ---------1---------    ---------2---------
 
@@ -4447,7 +4478,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       260
+ LINE       280
  SUB-EXPRESSION (alu_ctrl == 6'd36)
                 ---------1---------
 
@@ -4455,7 +4486,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       260
+ LINE       280
  SUB-EXPRESSION (alu_ctrl == 6'd37)
                 ---------1---------
 
@@ -4463,7 +4494,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       260
+ LINE       280
  SUB-EXPRESSION (rd_1 == 32'h80000000)
                 -----------1----------
 
@@ -4471,7 +4502,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       260
+ LINE       280
  SUB-EXPRESSION (rd_2 == 32'hffffffff)
                 -----------1----------
 
@@ -4479,7 +4510,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       273
+ LINE       294
  EXPRESSION (rd_1 == 32'b0)
             -------1-------
 
@@ -4487,7 +4518,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       281
+ LINE       303
  EXPRESSION (rd_2 == 32'b1)
             -------1-------
 
@@ -4495,7 +4526,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       295
+ LINE       318
  EXPRESSION (rd_1 == rd_2)
             -------1------
 
@@ -4503,7 +4534,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       309
+ LINE       333
  EXPRESSION (((alu_ctrl == 6'd40) || (alu_ctrl == 6'd38)) && (rd_1 < rd_2))
              ----------------------1---------------------    ------2------
 
@@ -4512,7 +4543,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       309
+ LINE       333
  SUB-EXPRESSION ((alu_ctrl == 6'd40) || (alu_ctrl == 6'd38))
                  ---------1---------    ---------2---------
 
@@ -4521,7 +4552,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       309
+ LINE       333
  SUB-EXPRESSION (alu_ctrl == 6'd40)
                 ---------1---------
 
@@ -4529,7 +4560,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       309
+ LINE       333
  SUB-EXPRESSION (alu_ctrl == 6'd38)
                 ---------1---------
 
@@ -4537,7 +4568,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       322
+ LINE       347
  EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) && (abs_rd1 < abs_rd2))
              ----------------------1---------------------    ---------2---------
 
@@ -4546,7 +4577,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       322
+ LINE       347
  SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
                  ---------1---------    ---------2---------
 
@@ -4555,7 +4586,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       322
+ LINE       347
  SUB-EXPRESSION (alu_ctrl == 6'd36)
                 ---------1---------
 
@@ -4563,7 +4594,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       322
+ LINE       347
  SUB-EXPRESSION (alu_ctrl == 6'd37)
                 ---------1---------
 
@@ -4571,7 +4602,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       336
+ LINE       362
  EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) && rd_1[(DATA_WIDTH - 1)])
              ----------------------1---------------------    -----------2----------
 
@@ -4580,7 +4611,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       336
+ LINE       362
  SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
                  ---------1---------    ---------2---------
 
@@ -4589,7 +4620,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       336
+ LINE       362
  SUB-EXPRESSION (alu_ctrl == 6'd36)
                 ---------1---------
 
@@ -4597,7 +4628,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       336
+ LINE       362
  SUB-EXPRESSION (alu_ctrl == 6'd37)
                 ---------1---------
 
@@ -4605,7 +4636,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       342
+ LINE       368
  EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) && rd_2[(DATA_WIDTH - 1)])
              ----------------------1---------------------    -----------2----------
 
@@ -4614,7 +4645,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       342
+ LINE       368
  SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
                  ---------1---------    ---------2---------
 
@@ -4623,7 +4654,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       342
+ LINE       368
  SUB-EXPRESSION (alu_ctrl == 6'd36)
                 ---------1---------
 
@@ -4631,7 +4662,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       342
+ LINE       368
  SUB-EXPRESSION (alu_ctrl == 6'd37)
                 ---------1---------
 
@@ -4639,7 +4670,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       348
+ LINE       374
  EXPRESSION ((alu_ctrl == 6'd36) && (rd_1[(DATA_WIDTH - 1)] ^ rd_2[(DATA_WIDTH - 1)]))
              ---------1---------    ------------------------2------------------------
 
@@ -4648,7 +4679,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       348
+ LINE       374
  SUB-EXPRESSION (alu_ctrl == 6'd36)
                 ---------1---------
 
@@ -4656,7 +4687,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       348
+ LINE       374
  SUB-EXPRESSION (rd_1[(DATA_WIDTH - 1)] ^ rd_2[(DATA_WIDTH - 1)])
                  -----------1----------   -----------2----------
 
@@ -4666,7 +4697,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       352
+ LINE       378
  EXPRESSION ((alu_ctrl == 6'd37) && rd_1[(DATA_WIDTH - 1)])
              ---------1---------    -----------2----------
 
@@ -4675,7 +4706,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       352
+ LINE       378
  SUB-EXPRESSION (alu_ctrl == 6'd37)
                 ---------1---------
 
@@ -4683,7 +4714,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       372
+ LINE       412
  EXPRESSION (count == (DATA_WIDTH - 1))
             -------------1-------------
 
@@ -4691,7 +4722,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       417
+ LINE       457
  EXPRESSION (count == (DATA_WIDTH - 1))
             -------------1-------------
 
@@ -4699,7 +4730,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       470
+ LINE       510
  EXPRESSION (temp_remainder[DATA_WIDTH] ? shifted_value[DWIDTH2:DATA_WIDTH] : temp_remainder)
              -------------1------------
 
@@ -4707,7 +4738,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       55
+ LINE       64
  EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd42) || (alu_ctrl == 6'd41) || (alu_ctrl == 6'd39))
              ---------1---------    ---------2---------    ---------3---------    ---------4---------
 
@@ -4718,7 +4749,7 @@ Event               0        0
  0   1   0   0  Covered
  1   0   0   0  Covered
 
- LINE       55
+ LINE       64
  SUB-EXPRESSION (alu_ctrl == 6'd35)
                 ---------1---------
 
@@ -4726,7 +4757,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       55
+ LINE       64
  SUB-EXPRESSION (alu_ctrl == 6'd42)
                 ---------1---------
 
@@ -4734,7 +4765,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       55
+ LINE       64
  SUB-EXPRESSION (alu_ctrl == 6'd41)
                 ---------1---------
 
@@ -4742,7 +4773,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       55
+ LINE       64
  SUB-EXPRESSION (alu_ctrl == 6'd39)
                 ---------1---------
 
@@ -4750,7 +4781,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       61
+ LINE       70
  EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd40) || (alu_ctrl == 6'd37) || (alu_ctrl == 6'd38))
              ---------1---------    ---------2---------    ---------3---------    ---------4---------
 
@@ -4761,7 +4792,7 @@ Event               0        0
  0   1   0   0  Covered
  1   0   0   0  Covered
 
- LINE       61
+ LINE       70
  SUB-EXPRESSION (alu_ctrl == 6'd36)
                 ---------1---------
 
@@ -4769,7 +4800,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       61
+ LINE       70
  SUB-EXPRESSION (alu_ctrl == 6'd40)
                 ---------1---------
 
@@ -4777,7 +4808,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       61
+ LINE       70
  SUB-EXPRESSION (alu_ctrl == 6'd37)
                 ---------1---------
 
@@ -4785,7 +4816,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       61
+ LINE       70
  SUB-EXPRESSION (alu_ctrl == 6'd38)
                 ---------1---------
 
@@ -4793,7 +4824,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       70
+ LINE       79
  EXPRESSION (q_reg[0] ? ((product + m_reg)) : product)
              ----1---
 
@@ -4801,7 +4832,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       78
+ LINE       87
  EXPRESSION (temp_remainder[DATA_WIDTH] ? ({shifted_value[(DATA_WIDTH - 1):1], 1'b0}) : ({shifted_value[(DATA_WIDTH - 1):1], 1'b1}))
              -------------1------------
 
@@ -4809,7 +4840,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       86
+ LINE       95
  EXPRESSION (rd_1[(DATA_WIDTH - 1)] ? (((~rd_1) + 1'b1)) : rd_1)
              -----------1----------
 
@@ -4817,7 +4848,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       88
+ LINE       97
  EXPRESSION (rd_2[(DATA_WIDTH - 1)] ? (((~rd_2) + 1'b1)) : rd_2)
              -----------1----------
 
@@ -4828,10 +4859,10 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : MulDivUnit
                 Total Covered Percent 
-Totals          29    22      75.86   
-Total Bits      1406  1388    98.72   
-Total Bits 0->1 703   694     98.72   
-Total Bits 1->0 703   694     98.72   
+Totals          30    23      76.67   
+Total Bits      1408  1390    98.72   
+Total Bits 0->1 704   695     98.72   
+Total Bits 1->0 704   695     98.72   
 
                               
 Ports          7   6   85.71  
@@ -4840,10 +4871,10 @@ Port Bits 0->1 105 104 99.05
 Port Bits 1->0 105 104 99.05  
 
                                   
-Signals          22   16   72.73  
-Signal Bits      1196 1180 98.66  
-Signal Bits 0->1 598  590  98.66  
-Signal Bits 1->0 598  590  98.66  
+Signals          23   17   73.91  
+Signal Bits      1198 1182 98.66  
+Signal Bits 0->1 599  591  98.66  
+Signal Bits 1->0 599  591  98.66  
 
 Port Details
                 Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -4887,6 +4918,7 @@ count[5]               No     No          No
 alu_ctrl_reg[3:0]      Yes    Yes         Yes         
 alu_ctrl_reg[4]        No     No          No          
 alu_ctrl_reg[5]        Yes    Yes         Yes         
+shortcut_pending       Yes    Yes         Yes         
 abs_rd1[31:0]          Yes    Yes         Yes         
 abs_rd2[31:0]          Yes    Yes         Yes         
 
@@ -4894,15 +4926,15 @@ abs_rd2[31:0]          Yes    Yes         Yes
 -------------------------------------------------------------------------------
 Branch Coverage for Module : MulDivUnit
          Line No. Total Covered Percent 
-Branches          84    75      89.29   
-TERNARY  70       2     2       100.00  
-TERNARY  78       2     2       100.00  
-TERNARY  86       2     2       100.00  
-TERNARY  88       2     2       100.00  
-IF       96       76    67      88.16   
+Branches          85    76      89.41   
+TERNARY  79       2     2       100.00  
+TERNARY  87       2     2       100.00  
+TERNARY  95       2     2       100.00  
+TERNARY  97       2     2       100.00  
+IF       105      77    68      88.31   
 
 
-70             assign product_next     = (q_reg[0]) ? (product + m_reg) : product;
+79             assign product_next     = (q_reg[0]) ? (product + m_reg) : product;
                                                     -1-  
                                                     ==>  
                                                     ==>  
@@ -4914,9 +4946,9 @@ Branches:
 0   Covered 
 
 
-78             assign quotient_next  =
+87             assign quotient_next  =
                                       
-79                     temp_remainder[DATA_WIDTH] ?
+88                     temp_remainder[DATA_WIDTH] ?
                                                   -1-  
                                                   ==>  
                                                   ==>  
@@ -4928,9 +4960,9 @@ Branches:
 0   Covered 
 
 
-86             wire [DATA_WIDTH-1:0] abs_rd1 =
+95             wire [DATA_WIDTH-1:0] abs_rd1 =
                                               
-87                     rd_1[DATA_WIDTH-1] ? (~rd_1 + 1'b1) : rd_1;
+96                     rd_1[DATA_WIDTH-1] ? (~rd_1 + 1'b1) : rd_1;
                                           -1-  
                                           ==>  
                                           ==>  
@@ -4942,9 +4974,9 @@ Branches:
 0   Covered 
 
 
-88             wire [DATA_WIDTH-1:0] abs_rd2 =
+97             wire [DATA_WIDTH-1:0] abs_rd2 =
                                               
-89                     rd_2[DATA_WIDTH-1] ? (~rd_2 + 1'b1) : rd_2;
+98                     rd_2[DATA_WIDTH-1] ? (~rd_2 + 1'b1) : rd_2;
                                           -1-  
                                           ==>  
                                           ==>  
@@ -4956,599 +4988,633 @@ Branches:
 0   Covered 
 
 
-96                 if (!rst_n)    // active-LOW: reset when rst_n=0
+105                if (!rst_n)    // active-LOW: reset when rst_n=0
                    -1-  
-97                 begin
-98                     md_result           <= `ZERO_32;
+106                begin
+107                    md_result           <= `ZERO_32;
                        ==>
-99                     md_busy             <= 1'b0;
-100                    product             <= {DWIDTH2{1'b0}};
-101                    m_reg               <= {DWIDTH2{1'b0}};
-102                    q_reg               <= `ZERO_32;
-103                    remainder           <= {REM_WIDTH{1'b0}};
-104                    quotient            <= `ZERO_32;
-105                    divisor             <= `ZERO_32;
-106                    count               <= {COUNT_WIDTH{1'b0}};
-107                    alu_ctrl_reg        <= {CTRL_WIDTH{1'b0}};
-108                    mul_active          <= 1'b0;
-109                    div_active          <= 1'b0;
-110                    negate_mul_result   <= 1'b0;
-111                    negate_quotient     <= 1'b0;
-112                    negate_remainder    <= 1'b0;
-113                end
-114                else
-115                begin
-116        
-117                    // ====================================================
-118                    // MULTIPLICATION LOAD
-119                    // ====================================================
-120                    if (mul_en && !md_busy)
+108                    md_busy             <= 1'b0;
+109                    product             <= {DWIDTH2{1'b0}};
+110                    m_reg               <= {DWIDTH2{1'b0}};
+111                    q_reg               <= `ZERO_32;
+112                    remainder           <= {REM_WIDTH{1'b0}};
+113                    quotient            <= `ZERO_32;
+114                    divisor             <= `ZERO_32;
+115                    count               <= {COUNT_WIDTH{1'b0}};
+116                    alu_ctrl_reg        <= {CTRL_WIDTH{1'b0}};
+117                    mul_active          <= 1'b0;
+118                    div_active          <= 1'b0;
+119                    negate_mul_result   <= 1'b0;
+120                    negate_quotient     <= 1'b0;
+121                    negate_remainder    <= 1'b0;
+122                    shortcut_pending    <= 1'b0;
+123                end
+124                else
+125                begin
+126        
+127                    // ====================================================
+128                    // MULTIPLICATION LOAD
+129                    // ====================================================
+130                    if (mul_en && !md_busy)
                        -2-  
-121                    begin
-122                        // zero-operand shortcut: anything x 0 = 0
-123                        if (rd_1 == `ZERO_32 || rd_2 == `ZERO_32)
+131                    begin
+132                        // zero-operand shortcut: anything x 0 = 0
+133                        if (rd_1 == `ZERO_32 || rd_2 == `ZERO_32)
                            -3-  
-124                        begin
-125                            md_busy    <= 1'b0;
+134                        begin
+135                            md_busy          <= 1'b1;
                                ==>
-126                            mul_active <= 1'b0;
-127                            div_active <= 1'b0;
-128                            md_result  <= `ZERO_32;
-129                        end
-130                        // identity shortcut: rd_2 == 1
-131                        else if (alu_ctrl == `ALU_MUL && rd_2 == `ONE_32)
+136                            shortcut_pending <= 1'b1;
+137                            mul_active       <= 1'b0;
+138                            div_active       <= 1'b0;
+139                            md_result        <= `ZERO_32;
+140                        end
+141                        // identity shortcut: rd_2 == 1
+142                        else if (alu_ctrl == `ALU_MUL && rd_2 == `ONE_32)
                                 -4-  
-132                        begin
-133                            md_busy    <= 1'b0;
+143                        begin
+144                            md_busy          <= 1'b1;
                                ==>
-134                            mul_active <= 1'b0;
-135                            div_active <= 1'b0;
-136                            md_result  <= rd_1;
-137                        end
-138                        // identity shortcut: rd_1 == 1
-139                        else if (alu_ctrl == `ALU_MUL && rd_1 == `ONE_32)
+145                            shortcut_pending <= 1'b1;
+146                            mul_active       <= 1'b0;
+147                            div_active       <= 1'b0;
+148                            md_result        <= rd_1;
+149                        end
+150                        // identity shortcut: rd_1 == 1
+151                        else if (alu_ctrl == `ALU_MUL && rd_1 == `ONE_32)
                                 -5-  
-140                        begin
-141                            md_busy    <= 1'b0;
+152                        begin
+153                            md_busy          <= 1'b1;
                                ==>
-142                            mul_active <= 1'b0;
-143                            div_active <= 1'b0;
-144                            md_result  <= rd_2;
-145                        end
-146                        // negation shortcut: rd_2 == -1
-147                        else if (alu_ctrl == `ALU_MUL && rd_2 == `NEG_ONE_32)
+154                            shortcut_pending <= 1'b1;
+155                            mul_active       <= 1'b0;
+156                            div_active       <= 1'b0;
+157                            md_result        <= rd_2;
+158                        end
+159                        // negation shortcut: rd_2 == -1
+160                        else if (alu_ctrl == `ALU_MUL && rd_2 == `NEG_ONE_32)
                                 -6-  
-148                        begin
-149                            md_busy    <= 1'b0;
+161                        begin
+162                            md_busy          <= 1'b1;
                                ==>
-150                            mul_active <= 1'b0;
-151                            div_active <= 1'b0;
-152                            md_result  <= (~rd_1 + 1'b1);
-153                        end
-154                        // negation shortcut: rd_1 == -1
-155                        else if (alu_ctrl == `ALU_MUL && rd_1 == `NEG_ONE_32)
+163                            shortcut_pending <= 1'b1;
+164                            mul_active       <= 1'b0;
+165                            div_active       <= 1'b0;
+166                            md_result        <= (~rd_1 + 1'b1);
+167                        end
+168                        // negation shortcut: rd_1 == -1
+169                        else if (alu_ctrl == `ALU_MUL && rd_1 == `NEG_ONE_32)
                                 -7-  
-156                        begin
-157                            md_busy    <= 1'b0;
+170                        begin
+171                            md_busy          <= 1'b1;
                                ==>
-158                            mul_active <= 1'b0;
-159                            div_active <= 1'b0;
-160                            md_result  <= (~rd_2 + 1'b1);
-161                        end
-162                        // sign-extension shortcut: MULH, rd_2 == -1
-163                        else if (alu_ctrl == `ALU_MULH && rd_2 == `NEG_ONE_32)
+172                            shortcut_pending <= 1'b1;
+173                            mul_active       <= 1'b0;
+174                            div_active       <= 1'b0;
+175                            md_result        <= (~rd_2 + 1'b1);
+176                        end
+177                        // sign-extension shortcut: MULH, rd_2 == -1
+178                        else if (alu_ctrl == `ALU_MULH && rd_2 == `NEG_ONE_32)
                                 -8-  
-164                        begin
-165                            md_busy    <= 1'b0;
-166                            mul_active <= 1'b0;
-167                            div_active <= 1'b0;
-168                            md_result  <= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
-                                                                -9-  
-                                                                ==>  
-                                                                ==>  
-169                        end
-170                        // sign-extension shortcut: MULH, rd_1 == -1
-171                        else if (alu_ctrl == `ALU_MULH && rd_1 == `NEG_ONE_32)
+179                        begin
+180                            md_busy          <= 1'b1;
+181                            shortcut_pending <= 1'b1;
+182                            mul_active       <= 1'b0;
+183                            div_active       <= 1'b0;
+184                            md_result        <= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+                                                                      -9-  
+                                                                      ==>  
+                                                                      ==>  
+185                        end
+186                        // sign-extension shortcut: MULH, rd_1 == -1
+187                        else if (alu_ctrl == `ALU_MULH && rd_1 == `NEG_ONE_32)
                                 -10-  
-172                        begin
-173                            md_busy    <= 1'b0;
-174                            mul_active <= 1'b0;
-175                            div_active <= 1'b0;
-176                            md_result  <= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
-                                                                -11-  
-                                                                ==>  
-                                                                ==>  
-177                        end
-178                        // sign-extension shortcut: MULH/MULU/MULSU, operand == 1
-179                        else if ((alu_ctrl == `ALU_MULH  ||
+188                        begin
+189                            md_busy          <= 1'b1;
+190                            shortcut_pending <= 1'b1;
+191                            mul_active       <= 1'b0;
+192                            div_active       <= 1'b0;
+193                            md_result        <= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+                                                                      -11-  
+                                                                      ==>  
+                                                                      ==>  
+194                        end
+195                        // sign-extension shortcut: MULH/MULU/MULSU, operand == 1
+196                        else if ((alu_ctrl == `ALU_MULH  ||
                                 -12-  
-180                                  alu_ctrl == `ALU_MULU  ||
-181                                  alu_ctrl == `ALU_MULSU) &&
-182                                 (rd_1 == `ONE_32 || rd_2 == `ONE_32))
-183                        begin
-184                            md_busy    <= 1'b0;
-185                            mul_active <= 1'b0;
-186                            div_active <= 1'b0;
-187                            if (alu_ctrl == `ALU_MULU)
+197                                  alu_ctrl == `ALU_MULU  ||
+198                                  alu_ctrl == `ALU_MULSU) &&
+199                                 (rd_1 == `ONE_32 || rd_2 == `ONE_32))
+200                        begin
+201                            md_busy          <= 1'b1;
+202                            shortcut_pending <= 1'b1;
+203                            mul_active       <= 1'b0;
+204                            div_active       <= 1'b0;
+205                            if (alu_ctrl == `ALU_MULU)
                                -13-  
-188                                // unsigned × unsigned, one operand is 1:
-189                                // upper 32 bits always 0
-190                                md_result <= `ZERO_32;
+206                                // unsigned × unsigned, one operand is 1:
+207                                // upper 32 bits always 0
+208                                md_result <= `ZERO_32;
                                    ==>
-191                            else if (alu_ctrl == `ALU_MULH) begin
+209                            else if (alu_ctrl == `ALU_MULH) begin
                                     -14-  
-192                                // signed × signed, one operand is 1:
-193                                // upper 32 bits = sign extension of the other operand
-194                                if (rd_1 == `ONE_32)
+210                                // signed × signed, one operand is 1:
+211                                // upper 32 bits = sign extension of the other operand
+212                                if (rd_1 == `ONE_32)
                                    -15-  
-195                                    md_result <= {32{rd_2[DATA_WIDTH-1]}};
+213                                    md_result <= {32{rd_2[DATA_WIDTH-1]}};
                                        ==>
-196                                else
-197                                    md_result <= {32{rd_1[DATA_WIDTH-1]}};
+214                                else
+215                                    md_result <= {32{rd_1[DATA_WIDTH-1]}};
                                        ==>
-198                            end else begin
-199                                // MULSU: signed rd_1 × unsigned rd_2, one operand is 1:
-200                                if (rd_2 == `ONE_32)
+216                            end else begin
+217                                // MULSU: signed rd_1 × unsigned rd_2, one operand is 1:
+218                                if (rd_2 == `ONE_32)
                                    -16-  
-201                                    // upper bits = sign extension of signed rd_1
-202                                    md_result <= {32{rd_1[DATA_WIDTH-1]}};
+219                                    // upper bits = sign extension of signed rd_1
+220                                    md_result <= {32{rd_1[DATA_WIDTH-1]}};
                                        ==>
-203                                else
-204                                    // rd_1 == 1 (positive): upper bits = 0
-205                                    md_result <= `ZERO_32;
+221                                else
+222                                    // rd_1 == 1 (positive): upper bits = 0
+223                                    md_result <= `ZERO_32;
                                        ==>
-206                            end
-207                        end
-208                        else
-209                        begin
-210                            if ((alu_ctrl == `ALU_MUL  ||
+224                            end
+225                        end
+226                        else
+227                        begin
+228                            if ((alu_ctrl == `ALU_MUL  ||
                                -17-  
-211                                 alu_ctrl == `ALU_MULH ||
-212                                 alu_ctrl == `ALU_MULSU) && rd_1[DATA_WIDTH-1])
-213                                m_reg <= {{DATA_WIDTH{1'b0}}, (~rd_1 + 1'b1)};
+229                                 alu_ctrl == `ALU_MULH ||
+230                                 alu_ctrl == `ALU_MULSU) && rd_1[DATA_WIDTH-1])
+231                                m_reg <= {{DATA_WIDTH{1'b0}}, (~rd_1 + 1'b1)};
                                    ==>
-214                            else
-215                                m_reg <= {{DATA_WIDTH{1'b0}}, rd_1};
+232                            else
+233                                m_reg <= {{DATA_WIDTH{1'b0}}, rd_1};
                                    ==>
-216        
-217                            if ((alu_ctrl == `ALU_MUL ||
+234        
+235                            if ((alu_ctrl == `ALU_MUL ||
                                -18-  
-218                                 alu_ctrl == `ALU_MULH) && rd_2[DATA_WIDTH-1])
-219                                q_reg <= (~rd_2 + 1'b1);
+236                                 alu_ctrl == `ALU_MULH) && rd_2[DATA_WIDTH-1])
+237                                q_reg <= (~rd_2 + 1'b1);
                                    ==>
-220                            else
-221                                q_reg <= rd_2;
+238                            else
+239                                q_reg <= rd_2;
                                    ==>
-222        
-223                            if (alu_ctrl == `ALU_MUL ||
+240        
+241                            if (alu_ctrl == `ALU_MUL ||
                                -19-  
-224                                alu_ctrl == `ALU_MULH)
-225                                negate_mul_result <= rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1];
+242                                alu_ctrl == `ALU_MULH)
+243                                negate_mul_result <= rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1];
                                    ==>
-226                            else if (alu_ctrl == `ALU_MULSU)
+244                            else if (alu_ctrl == `ALU_MULSU)
                                     -20-  
-227                                negate_mul_result <= rd_1[DATA_WIDTH-1];
+245                                negate_mul_result <= rd_1[DATA_WIDTH-1];
                                    ==>
-228                            else
-229                                negate_mul_result <= 1'b0;
+246                            else
+247                                negate_mul_result <= 1'b0;
                                    ==>
-230        
-231                            product      <= {DWIDTH2{1'b0}};
-232                            count        <= {COUNT_WIDTH{1'b0}};
-233                            alu_ctrl_reg <= alu_ctrl;
-234                            md_busy      <= 1'b1;
-235                            mul_active   <= 1'b1;
-236                            div_active   <= 1'b0;
-237                        end
-238                    end
-239        
-240                    // ====================================================
-241                    // DIVISION LOAD
-242                    // ====================================================
-243                    else if (div_en && !md_busy)
+248        
+249                            product          <= {DWIDTH2{1'b0}};
+250                            count            <= {COUNT_WIDTH{1'b0}};
+251                            alu_ctrl_reg     <= alu_ctrl;
+252                            md_busy          <= 1'b1;
+253                            mul_active       <= 1'b1;
+254                            div_active       <= 1'b0;
+255                            shortcut_pending <= 1'b0;
+256                        end
+257                    end
+258        
+259                    // ====================================================
+260                    // DIVISION LOAD
+261                    // ====================================================
+262                    else if (div_en && !md_busy)
                             -21-  
-244                    begin
-245                        // divide-by-zero shortcut (architectural fixed result)
-246                        if (rd_2 == `ZERO_32)
+263                    begin
+264                        // divide-by-zero shortcut (architectural fixed result)
+265                        if (rd_2 == `ZERO_32)
                            -22-  
-247                        begin
-248                            md_busy    <= 1'b0;
-249                            mul_active <= 1'b0;
-250                            div_active <= 1'b0;
-251                            case (alu_ctrl)
+266                        begin
+267                            md_busy          <= 1'b1;
+268                            shortcut_pending <= 1'b1;
+269                            mul_active       <= 1'b0;
+270                            div_active       <= 1'b0;
+271                            case (alu_ctrl)
                                -23-  
-252                                `ALU_DIV  : md_result <= `NEG_ONE_32;
+272                                `ALU_DIV  : md_result <= `NEG_ONE_32;
                                    ==>
-253                                `ALU_DIVU : md_result <= `NEG_ONE_32;
+273                                `ALU_DIVU : md_result <= `NEG_ONE_32;
                                    ==>
-254                                `ALU_REM  : md_result <= rd_1;
+274                                `ALU_REM  : md_result <= rd_1;
                                    ==>
-255                                `ALU_REMU : md_result <= rd_1;
+275                                `ALU_REMU : md_result <= rd_1;
                                    ==>
-256                                default   : md_result <= `ZERO_32;
+276                                default   : md_result <= `ZERO_32;
                                    ==>
-257                            endcase
-258                        end
-259                        // signed-overflow shortcut: INT_MIN / -1 (architectural fixed result)
-260                        else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
+277                            endcase
+278                        end
+279                        // signed-overflow shortcut: INT_MIN / -1 (architectural fixed result)
+280                        else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
                                 -24-  
-261                                 (rd_1 == `INT_MIN_32) && (rd_2 == `NEG_ONE_32))
-262                        begin
-263                            md_busy    <= 1'b0;
-264                            mul_active <= 1'b0;
-265                            div_active <= 1'b0;
-266                            case (alu_ctrl)
-                               -25-  
-267                                `ALU_DIV : md_result <= `INT_MIN_32;
-                                   ==>
-268                                `ALU_REM : md_result <= `ZERO_32;
-                                   ==>
-269                                default  : md_result <= `ZERO_32;
-                                   ==>
-270                            endcase
-271                        end
-272                        // zero-dividend shortcut: 0 / anything = 0
-273                        else if (rd_1 == `ZERO_32)
-                                -26-  
-274                        begin
-275                            md_busy    <= 1'b0;
-                               ==>
-276                            mul_active <= 1'b0;
-277                            div_active <= 1'b0;
-278                            md_result  <= `ZERO_32;
-279                        end
-280                        // identity shortcut: divisor == 1
-281                        else if (rd_2 == `ONE_32)
-                                -27-  
+281                                 (rd_1 == `INT_MIN_32) && (rd_2 == `NEG_ONE_32))
 282                        begin
-283                            md_busy    <= 1'b0;
-284                            mul_active <= 1'b0;
-285                            div_active <= 1'b0;
-286                            case (alu_ctrl)
+283                            md_busy          <= 1'b1;
+284                            shortcut_pending <= 1'b1;
+285                            mul_active       <= 1'b0;
+286                            div_active       <= 1'b0;
+287                            case (alu_ctrl)
+                               -25-  
+288                                `ALU_DIV : md_result <= `INT_MIN_32;
+                                   ==>
+289                                `ALU_REM : md_result <= `ZERO_32;
+                                   ==>
+290                                default  : md_result <= `ZERO_32;
+                                   ==>
+291                            endcase
+292                        end
+293                        // zero-dividend shortcut: 0 / anything = 0
+294                        else if (rd_1 == `ZERO_32)
+                                -26-  
+295                        begin
+296                            md_busy          <= 1'b1;
+                               ==>
+297                            shortcut_pending <= 1'b1;
+298                            mul_active       <= 1'b0;
+299                            div_active       <= 1'b0;
+300                            md_result        <= `ZERO_32;
+301                        end
+302                        // identity shortcut: divisor == 1
+303                        else if (rd_2 == `ONE_32)
+                                -27-  
+304                        begin
+305                            md_busy          <= 1'b1;
+306                            shortcut_pending <= 1'b1;
+307                            mul_active       <= 1'b0;
+308                            div_active       <= 1'b0;
+309                            case (alu_ctrl)
                                -28-  
-287                                `ALU_DIV  : md_result <= rd_1;
+310                                `ALU_DIV  : md_result <= rd_1;
                                    ==>
-288                                `ALU_DIVU : md_result <= rd_1;
+311                                `ALU_DIVU : md_result <= rd_1;
                                    ==>
-289                                `ALU_REM  : md_result <= `ZERO_32;
+312                                `ALU_REM  : md_result <= `ZERO_32;
                                    ==>
-290                                `ALU_REMU : md_result <= `ZERO_32;
+313                                `ALU_REMU : md_result <= `ZERO_32;
                                    ==>
-291                                default   : md_result <= `ZERO_32;
+314                                default   : md_result <= `ZERO_32;
                                    ==>
-292                            endcase
-293                        end
-294                        // equal-operand shortcut: rd_1 == rd_2
-295                        else if (rd_1 == rd_2)
+315                            endcase
+316                        end
+317                        // equal-operand shortcut: rd_1 == rd_2
+318                        else if (rd_1 == rd_2)
                                 -29-  
-296                        begin
-297                            md_busy    <= 1'b0;
-298                            mul_active <= 1'b0;
-299                            div_active <= 1'b0;
-300                            case (alu_ctrl)
+319                        begin
+320                            md_busy          <= 1'b1;
+321                            shortcut_pending <= 1'b1;
+322                            mul_active       <= 1'b0;
+323                            div_active       <= 1'b0;
+324                            case (alu_ctrl)
                                -30-  
-301                                `ALU_DIV  : md_result <= `ONE_32;
+325                                `ALU_DIV  : md_result <= `ONE_32;
                                    ==>
-302                                `ALU_DIVU : md_result <= `ONE_32;
+326                                `ALU_DIVU : md_result <= `ONE_32;
                                    ==>
-303                                `ALU_REM  : md_result <= `ZERO_32;
+327                                `ALU_REM  : md_result <= `ZERO_32;
                                    ==>
-304                                `ALU_REMU : md_result <= `ZERO_32;
+328                                `ALU_REMU : md_result <= `ZERO_32;
                                    ==>
-305                                default   : md_result <= `ZERO_32;
+329                                default   : md_result <= `ZERO_32;
                                    ==>
-306                            endcase
-307                        end
-308                        // magnitude-comparison shortcut (unsigned): rd_1 < rd_2
-309                        else if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &&
+330                            endcase
+331                        end
+332                        // magnitude-comparison shortcut (unsigned): rd_1 < rd_2
+333                        else if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &&
                                 -31-  
-310                                 (rd_1 < rd_2))
-311                        begin
-312                            md_busy    <= 1'b0;
-313                            mul_active <= 1'b0;
-314                            div_active <= 1'b0;
-315                            case (alu_ctrl)
-                               -32-  
-316                                `ALU_DIVU : md_result <= `ZERO_32;
-                                   ==>
-317                                `ALU_REMU : md_result <= rd_1;
-                                   ==>
-318                                default   : md_result <= `ZERO_32;
-                                   ==>
-319                            endcase
-320                        end
-321                        // magnitude-comparison shortcut (signed): |rd_1| < |rd_2|
-322                        else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
-                                -33-  
-323                                 (abs_rd1 < abs_rd2))
-324                        begin
-325                            md_busy    <= 1'b0;
-326                            mul_active <= 1'b0;
-327                            div_active <= 1'b0;
-328                            case (alu_ctrl)
-                               -34-  
-329                                `ALU_DIV : md_result <= `ZERO_32;
-                                   ==>
-330                                `ALU_REM : md_result <= rd_1;
-                                   ==>
-331                                default  : md_result <= `ZERO_32;
-                                   ==>
-332                            endcase
-333                        end
-334                        else
+334                                 (rd_1 < rd_2))
 335                        begin
-336                            if ((alu_ctrl == `ALU_DIV ||
+336                            md_busy          <= 1'b1;
+337                            shortcut_pending <= 1'b1;
+338                            mul_active       <= 1'b0;
+339                            div_active       <= 1'b0;
+340                            case (alu_ctrl)
+                               -32-  
+341                                `ALU_DIVU : md_result <= `ZERO_32;
+                                   ==>
+342                                `ALU_REMU : md_result <= rd_1;
+                                   ==>
+343                                default   : md_result <= `ZERO_32;
+                                   ==>
+344                            endcase
+345                        end
+346                        // magnitude-comparison shortcut (signed): |rd_1| < |rd_2|
+347                        else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
+                                -33-  
+348                                 (abs_rd1 < abs_rd2))
+349                        begin
+350                            md_busy          <= 1'b1;
+351                            shortcut_pending <= 1'b1;
+352                            mul_active       <= 1'b0;
+353                            div_active       <= 1'b0;
+354                            case (alu_ctrl)
+                               -34-  
+355                                `ALU_DIV : md_result <= `ZERO_32;
+                                   ==>
+356                                `ALU_REM : md_result <= rd_1;
+                                   ==>
+357                                default  : md_result <= `ZERO_32;
+                                   ==>
+358                            endcase
+359                        end
+360                        else
+361                        begin
+362                            if ((alu_ctrl == `ALU_DIV ||
                                -35-  
-337                                 alu_ctrl == `ALU_REM) && rd_1[DATA_WIDTH-1])
-338                                quotient <= (~rd_1 + 1'b1);
+363                                 alu_ctrl == `ALU_REM) && rd_1[DATA_WIDTH-1])
+364                                quotient <= (~rd_1 + 1'b1);
                                    ==>
-339                            else
-340                                quotient <= rd_1;
+365                            else
+366                                quotient <= rd_1;
                                    ==>
-341        
-342                            if ((alu_ctrl == `ALU_DIV ||
+367        
+368                            if ((alu_ctrl == `ALU_DIV ||
                                -36-  
-343                                 alu_ctrl == `ALU_REM) && rd_2[DATA_WIDTH-1])
-344                                divisor <= (~rd_2 + 1'b1);
+369                                 alu_ctrl == `ALU_REM) && rd_2[DATA_WIDTH-1])
+370                                divisor <= (~rd_2 + 1'b1);
                                    ==>
-345                            else
-346                                divisor <= rd_2;
+371                            else
+372                                divisor <= rd_2;
                                    ==>
-347        
-348                            negate_quotient <=
-349                                    (alu_ctrl == `ALU_DIV) &&
-350                                    (rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1]);
-351        
-352                            negate_remainder <=
-353                                    (alu_ctrl == `ALU_REM) &&
-354                                    rd_1[DATA_WIDTH-1];
-355        
-356                            remainder    <= {REM_WIDTH{1'b0}};
-357                            count        <= {COUNT_WIDTH{1'b0}};
-358                            alu_ctrl_reg <= alu_ctrl;
-359                            md_busy      <= 1'b1;
-360                            div_active   <= 1'b1;
-361                            mul_active   <= 1'b0;
-362                        end
-363                    end
-364        
-365                    // ====================================================
-366                    // EXECUTION
-367                    // ====================================================
-368                    else if (md_busy)
+373        
+374                            negate_quotient <=
+375                                    (alu_ctrl == `ALU_DIV) &&
+376                                    (rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1]);
+377        
+378                            negate_remainder <=
+379                                    (alu_ctrl == `ALU_REM) &&
+380                                    rd_1[DATA_WIDTH-1];
+381        
+382                            remainder        <= {REM_WIDTH{1'b0}};
+383                            count            <= {COUNT_WIDTH{1'b0}};
+384                            alu_ctrl_reg     <= alu_ctrl;
+385                            md_busy          <= 1'b1;
+386                            div_active       <= 1'b1;
+387                            mul_active       <= 1'b0;
+388                            shortcut_pending <= 1'b0;
+389                        end
+390                    end
+391        
+392                    // ====================================================
+393                    // EXECUTION
+394                    // ====================================================
+395                    else if (md_busy)
                             -37-  
-369                    begin
-370                        if (mul_active)
+396                    begin
+397                        // --------------------------------------------------
+398        
+399                        // load cycle. This cycle just releases md_busy so
+400                        // HazardUnit's existing (md_busy) stall condition
+401                        // has covered exactly one cycle for the consumer.
+402                        // Do NOT touch md_result here — it's already correct.
+403                        // --------------------------------------------------
+404                        if (shortcut_pending)
                            -38-  
-371                        begin
-372                            if (count == (DATA_WIDTH - 1))   // count==31
-                               -39-  
-373                            begin
-374                                md_busy    <= 1'b0;
-375                                mul_active <= 1'b0;
-376                                case (alu_ctrl_reg)
-                                   -40-  
-377                                    `ALU_MUL:
-378                                    begin
-379                                        if (negate_mul_result)
-                                           -41-  
-380                                            md_result <= neg_product_next[DATA_WIDTH-1:0];
-                                               ==>
-381                                        else
-382                                            md_result <= product_next[DATA_WIDTH-1:0];
-                                               ==>
-383                                    end
-384                                    `ALU_MULU:
-385                                    begin
-386                                        md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
-                                           ==>
-387                                    end
-388                                    `ALU_MULSU:
-389                                    begin
-390                                        if (negate_mul_result)
+405                        begin
+406                            md_busy          <= 1'b0;
+                               ==>
+407                            shortcut_pending <= 1'b0;
+408                        end
+409        
+410                        else if (mul_active)
+                                -39-  
+411                        begin
+412                            if (count == (DATA_WIDTH - 1))   // count==31
+                               -40-  
+413                            begin
+414                                md_busy    <= 1'b0;
+415                                mul_active <= 1'b0;
+416                                case (alu_ctrl_reg)
+                                   -41-  
+417                                    `ALU_MUL:
+418                                    begin
+419                                        if (negate_mul_result)
                                            -42-  
-391                                            md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+420                                            md_result <= neg_product_next[DATA_WIDTH-1:0];
                                                ==>
-392                                        else
-393                                            md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+421                                        else
+422                                            md_result <= product_next[DATA_WIDTH-1:0];
                                                ==>
-394                                    end
-395                                    `ALU_MULH:
-396                                    begin
-397                                        if (negate_mul_result)
+423                                    end
+424                                    `ALU_MULU:
+425                                    begin
+426                                        md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+                                           ==>
+427                                    end
+428                                    `ALU_MULSU:
+429                                    begin
+430                                        if (negate_mul_result)
                                            -43-  
-398                                            md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+431                                            md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
                                                ==>
-399                                        else
-400                                            md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+432                                        else
+433                                            md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
                                                ==>
-401                                    end
-402                                    default:
-403                                        md_result <= `ZERO_32;
+434                                    end
+435                                    `ALU_MULH:
+436                                    begin
+437                                        if (negate_mul_result)
+                                           -44-  
+438                                            md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+                                               ==>
+439                                        else
+440                                            md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+                                               ==>
+441                                    end
+442                                    default:
+443                                        md_result <= `ZERO_32;
                                            ==>
-404                                endcase
-405                            end
-406                            else
-407                            begin
-408                                product <= product_next;
+444                                endcase
+445                            end
+446                            else
+447                            begin
+448                                product <= product_next;
                                    ==>
-409                                m_reg   <= m_reg << 1;
-410                                q_reg   <= q_reg >> 1;
-411                                count   <= count + 1'b1;
-412                            end
-413                        end
-414        
-415                        else if (div_active)
-                                -44-  
-416                        begin
-417                            if (count == (DATA_WIDTH - 1))   // count==31
-                               -45-  
-418                            begin
-419                                md_busy    <= 1'b0;
-420                                div_active <= 1'b0;
-421                                quotient   <= quotient_next;
-422        
-423                                if (temp_remainder[DATA_WIDTH])
-                                   -46-  
-424                                    remainder <= shifted_value[DWIDTH2:DATA_WIDTH];
-                                       ==>
-425                                else
-426                                    remainder <= temp_remainder;
-                                       ==>
-427        
-428                                case (alu_ctrl_reg)
+449                                m_reg   <= m_reg << 1;
+450                                q_reg   <= q_reg >> 1;
+451                                count   <= count + 1'b1;
+452                            end
+453                        end
+454        
+455                        else if (div_active)
+                                -45-  
+456                        begin
+457                            if (count == (DATA_WIDTH - 1))   // count==31
+                               -46-  
+458                            begin
+459                                md_busy    <= 1'b0;
+460                                div_active <= 1'b0;
+461                                quotient   <= quotient_next;
+462        
+463                                if (temp_remainder[DATA_WIDTH])
                                    -47-  
-429                                    `ALU_DIV:
-430                                    begin
-431                                        if (negate_quotient)
-                                           -48-  
-432                                            md_result <= ~quotient_next + 1'b1;
-                                               ==>
-433                                        else
-434                                            md_result <= quotient_next;
-                                               ==>
-435                                    end
-436                                    `ALU_DIVU:
-437                                    begin
-438                                        md_result <= quotient_next;
-                                           ==>
-439                                    end
-440                                    `ALU_REM:
-441                                    begin
-442                                        if (negate_remainder)
+464                                    remainder <= shifted_value[DWIDTH2:DATA_WIDTH];
+                                       ==>
+465                                else
+466                                    remainder <= temp_remainder;
+                                       ==>
+467        
+468                                case (alu_ctrl_reg)
+                                   -48-  
+469                                    `ALU_DIV:
+470                                    begin
+471                                        if (negate_quotient)
                                            -49-  
-443                                        begin
-444                                            if (temp_remainder[DATA_WIDTH])
-                                               -50-  
-445                                                md_result <= ~shifted_value[DWIDTH2-1:DATA_WIDTH] + 1'b1;
-                                                   ==>
-446                                            else
-447                                                md_result <= ~temp_remainder[DATA_WIDTH-1:0] + 1'b1;
-                                                   ==>
-448                                        end
-449                                        else
-450                                        begin
-451                                            if (temp_remainder[DATA_WIDTH])
-                                               -51-  
-452                                                md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
-                                                   ==>
-453                                            else
-454                                                md_result <= temp_remainder[DATA_WIDTH-1:0];
-                                                   ==>
-455                                        end
-456                                    end
-457                                    `ALU_REMU:
-458                                    begin
-459                                        if (temp_remainder[DATA_WIDTH])
-                                           -52-  
-460                                            md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
+472                                            md_result <= ~quotient_next + 1'b1;
                                                ==>
-461                                        else
-462                                            md_result <= temp_remainder[DATA_WIDTH-1:0];
+473                                        else
+474                                            md_result <= quotient_next;
                                                ==>
-463                                    end
-464                                    default:
-465                                        md_result <= `ZERO_32;
+475                                    end
+476                                    `ALU_DIVU:
+477                                    begin
+478                                        md_result <= quotient_next;
                                            ==>
-466                                endcase
-467                            end
-468                            else
-469                            begin
-470                                remainder <= temp_remainder[DATA_WIDTH] ?
-                                                                           -53-  
+479                                    end
+480                                    `ALU_REM:
+481                                    begin
+482                                        if (negate_remainder)
+                                           -50-  
+483                                        begin
+484                                            if (temp_remainder[DATA_WIDTH])
+                                               -51-  
+485                                                md_result <= ~shifted_value[DWIDTH2-1:DATA_WIDTH] + 1'b1;
+                                                   ==>
+486                                            else
+487                                                md_result <= ~temp_remainder[DATA_WIDTH-1:0] + 1'b1;
+                                                   ==>
+488                                        end
+489                                        else
+490                                        begin
+491                                            if (temp_remainder[DATA_WIDTH])
+                                               -52-  
+492                                                md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
+                                                   ==>
+493                                            else
+494                                                md_result <= temp_remainder[DATA_WIDTH-1:0];
+                                                   ==>
+495                                        end
+496                                    end
+497                                    `ALU_REMU:
+498                                    begin
+499                                        if (temp_remainder[DATA_WIDTH])
+                                           -53-  
+500                                            md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
+                                               ==>
+501                                        else
+502                                            md_result <= temp_remainder[DATA_WIDTH-1:0];
+                                               ==>
+503                                    end
+504                                    default:
+505                                        md_result <= `ZERO_32;
+                                           ==>
+506                                endcase
+507                            end
+508                            else
+509                            begin
+510                                remainder <= temp_remainder[DATA_WIDTH] ?
+                                                                           -54-  
                                                                            ==>  
                                                                            ==>  
-471                                             shifted_value[DWIDTH2:DATA_WIDTH] :
-472                                             temp_remainder;
-473                                quotient  <= quotient_next;
-474                                count     <= count + 1'b1;
-475                            end
-476                        end
+511                                             shifted_value[DWIDTH2:DATA_WIDTH] :
+512                                             temp_remainder;
+513                                quotient  <= quotient_next;
+514                                count     <= count + 1'b1;
+515                            end
+516                        end
                            MISSING_ELSE
                            ==>
-477                    end
+517                    end
                        MISSING_ELSE
                        ==>
 
 Branches:
 
 Branch                                                                                                                                          Status      
-(1)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                                             Covered     
-(!1)->(2)->(3)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                                  Covered     
-(!1)->(2)->(!3)->(4)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                            Covered     
-(!1)->(2)->(!3)->(!4)->(5)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                      Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(6)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(7)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                          Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(8)->(9)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                               Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(8)->(!9)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                              Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(10)->(11)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                       Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(10)->(!11)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                      Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(13)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(14)->(15)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)   Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(14)->(!15)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)  Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(!14)->(16)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)  Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(!14)->(!16)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-) Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(17)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)               Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!17)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)              Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(18)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)               Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!18)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)              Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(19)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)               Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!19)->(20)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)        Covered     
-(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!19)->(!20)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)       Covered     
-(!1)->(!2)->(21)->(22)->(23.6'd36 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                     Covered     
-(!1)->(!2)->(21)->(22)->(23.6'd40 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                     Covered     
-(!1)->(!2)->(21)->(22)->(23.6'd37 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                     Covered     
-(!1)->(!2)->(21)->(22)->(23.6'd38 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                     Covered     
-(!1)->(!2)->(21)->(22)->(23.default)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                                    Not Covered 
-(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.6'd36 )->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                              Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.6'd37 )->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                              Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.default)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                             Not Covered 
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(26)->(28.-)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                            Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd36 )->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd40 )->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd37 )->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd38 )->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                                Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.default)->(30.-)->(32.-)->(34.-)->(40.-)->(47.-)                               Not Covered 
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd36 )->(32.-)->(34.-)->(40.-)->(47.-)                         Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd40 )->(32.-)->(34.-)->(40.-)->(47.-)                         Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd37 )->(32.-)->(34.-)->(40.-)->(47.-)                         Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd38 )->(32.-)->(34.-)->(40.-)->(47.-)                         Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.default)->(32.-)->(34.-)->(40.-)->(47.-)                        Not Covered 
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.6'd40 )->(34.-)->(40.-)->(47.-)                  Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.6'd38 )->(34.-)->(40.-)->(47.-)                  Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.default)->(34.-)->(40.-)->(47.-)                 Not Covered 
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.6'd36 )->(40.-)->(47.-)           Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.6'd37 )->(40.-)->(47.-)           Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.default)->(40.-)->(47.-)          Not Covered 
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(35)->(40.-)->(47.-)         Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(!35)->(40.-)->(47.-)        Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(36)->(40.-)->(47.-)         Covered     
-(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(!36)->(40.-)->(47.-)        Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.6'd35 )->(41)->(47.-)                                  Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.6'd35 )->(!41)->(47.-)                                 Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.6'd42 )->(47.-)                                        Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.6'd41 )->(42)->(47.-)                                  Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.6'd41 )->(!42)->(47.-)                                 Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.6'd39 )->(43)->(47.-)                                  Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.6'd39 )->(!43)->(47.-)                                 Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(39)->(40.default)->(47.-)                                       Not Covered 
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(!39)->(40.-)->(47.-)                                            Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(46)->(47.-)                                Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(!46)->(47.-)                               Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd36 )->(48)                           Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd36 )->(!48)                          Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd40 )                                 Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd37 )->(49)->(50)                     Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd37 )->(49)->(!50)                    Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd37 )->(!49)->(51)                    Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd37 )->(!49)->(!51)                   Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd38 )->(52)                           Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.6'd38 )->(!52)                          Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(45)->(47.default)                                Not Covered 
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(!45)->(47.-)->(53)                               Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(44)->(!45)->(47.-)->(!53)                              Covered     
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(40.-)->(!44)->(47.-)                                           Not Covered 
-(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(!37)->(40.-)->(47.-)                                                        Covered     
+(1)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                                             Covered     
+(!1)->(2)->(3)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                                  Covered     
+(!1)->(2)->(!3)->(4)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                            Covered     
+(!1)->(2)->(!3)->(!4)->(5)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                      Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(6)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(7)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                          Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(8)->(9)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                               Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(8)->(!9)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                              Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(10)->(11)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                       Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(10)->(!11)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                      Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(13)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(14)->(15)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)   Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(14)->(!15)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)  Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(!14)->(16)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)  Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(!14)->(!16)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-) Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(17)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)               Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!17)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)              Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(18)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)               Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!18)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)              Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(19)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)               Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!19)->(20)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)        Covered     
+(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!19)->(!20)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)       Covered     
+(!1)->(!2)->(21)->(22)->(23.6'd36 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                     Covered     
+(!1)->(!2)->(21)->(22)->(23.6'd40 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                     Covered     
+(!1)->(!2)->(21)->(22)->(23.6'd37 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                     Covered     
+(!1)->(!2)->(21)->(22)->(23.6'd38 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                     Covered     
+(!1)->(!2)->(21)->(22)->(23.default)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                                    Not Covered 
+(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.6'd36 )->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                              Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.6'd37 )->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                              Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.default)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                             Not Covered 
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(26)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                            Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd36 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd40 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd37 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd38 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                                Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.default)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)                               Not Covered 
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd36 )->(32.-)->(34.-)->(41.-)->(48.-)                         Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd40 )->(32.-)->(34.-)->(41.-)->(48.-)                         Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd37 )->(32.-)->(34.-)->(41.-)->(48.-)                         Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd38 )->(32.-)->(34.-)->(41.-)->(48.-)                         Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.default)->(32.-)->(34.-)->(41.-)->(48.-)                        Not Covered 
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.6'd40 )->(34.-)->(41.-)->(48.-)                  Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.6'd38 )->(34.-)->(41.-)->(48.-)                  Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.default)->(34.-)->(41.-)->(48.-)                 Not Covered 
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.6'd36 )->(41.-)->(48.-)           Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.6'd37 )->(41.-)->(48.-)           Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.default)->(41.-)->(48.-)          Not Covered 
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(35)->(41.-)->(48.-)         Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(!35)->(41.-)->(48.-)        Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(36)->(41.-)->(48.-)         Covered     
+(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(!36)->(41.-)->(48.-)        Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(41.-)->(48.-)                                                   Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd35 )->(42)->(48.-)                           Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd35 )->(!42)->(48.-)                          Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd42 )->(48.-)                                 Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd41 )->(43)->(48.-)                           Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd41 )->(!43)->(48.-)                          Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd39 )->(44)->(48.-)                           Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd39 )->(!44)->(48.-)                          Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.default)->(48.-)                                Not Covered 
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(!40)->(41.-)->(48.-)                                     Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(47)->(48.-)                         Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(!47)->(48.-)                        Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd36 )->(49)                    Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd36 )->(!49)                   Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd40 )                          Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(50)->(51)              Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(50)->(!51)             Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(!50)->(52)             Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(!50)->(!52)            Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd38 )->(53)                    Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd38 )->(!53)                   Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.default)                         Not Covered 
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(!46)->(48.-)->(54)                        Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(!46)->(48.-)->(!54)                       Covered     
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(!45)->(48.-)                                    Not Covered 
+(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(!37)->(41.-)->(48.-)                                                        Covered     
 
 
 -------------------------------------------------------------------------------
@@ -5559,19 +5625,19 @@ Module Instance : MulDivUnit_tb_top.dut
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 95.71  96.08  98.75  98.72 --      89.29 --     
+ 95.83  96.44  98.75  98.72 --      89.41 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 95.74  96.54  99.29  98.77 --      91.82  92.31 
+ 95.82  96.83  99.29  98.77 --      91.89  92.31 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 95.71  96.08  98.75  98.72 --      89.29 --     MulDivUnit 
+ 95.83  96.44  98.75  98.72 --      89.41 --     MulDivUnit 
 
 
 Parent : 
@@ -6578,10 +6644,10 @@ Assertion Details
 
 Name                       Attempts Real Successes Failures Incomplete 
 A01_normal_busy_duration   80331    2120           0        0          
-A02_special_no_busy        80331    1516           0        0          
+A02_special_one_cycle_busy 80331    1516           0        0          
 A03_mutual_exclusion       80331    80317          0        0          
-A04_result_stability       80331    2120           0        0          
-A05_no_restart_during_busy 80331    67849          0        0          
+A04_result_stability       80331    3634           0        0          
+A05_no_restart_during_busy 80331    69365          0        0          
 A06_rst_clears_state       80331    14             0        0          
 A07_no_x_md_result         80331    80317          0        0          
 A08_no_x_md_busy           80331    80317          0        0          
@@ -6592,8 +6658,8 @@ A08_no_x_md_busy           80331    80317          0        0
 Cover Directives for Properties: Details
 
 Name         Attempts Matches Incomplete 
-C_busy_fell  80331    2120    0          
-C_busy_high  80331    67858   0          
+C_busy_fell  80331    3636    0          
+C_busy_high  80331    69374   0          
 C_normal_op  80331    2129    0          
 C_rst_busy   80331    0       0          
 C_special_op 80331    1516    0          
@@ -6625,7 +6691,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 95.71  96.08  98.75  98.72 --      89.29 --     dut  
+ 95.83  96.44  98.75  98.72 --      89.41 --     dut  
 
 
 Subtrees :
@@ -6864,7 +6930,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 95.79  96.71  99.29  98.80 --      91.82  92.31 
+ 95.85  96.97  99.29  98.80 --      91.89  92.31 
 
 
 Module : 
@@ -6882,7 +6948,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
- 95.74  96.54  99.29  98.77 --      91.82  92.31 dut    
+ 95.82  96.83  99.29  98.77 --      91.89  92.31 dut    
  99.52 100.00 --      99.05 --     --     --     dut_if 
 
 

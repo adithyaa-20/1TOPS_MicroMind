@@ -2657,17 +2657,18 @@ extern "C" {
 #endif
 void  rmaPropagate0_simv_lsbclear_daidir (UB  * pcode, vec32  * I1103, U  I991);
 void  rmaPropagate1_simv_lsbclear_daidir (UB  * pcode, vec32  * I1103, U  I991);
-void  rmaPropagate2_simv_lsbclear_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate2_simv_lsbclear_daidir (UB  * pcode, vec32  * I1103, U  I991);
 void  rmaPropagate3_simv_lsbclear_daidir (UB  * pcode, vec32  * I1103, U  I991);
 void  rmaPropagate4_simv_lsbclear_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate5_simv_lsbclear_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate6_simv_lsbclear_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate6_t0_simv_lsbclear_daidir (UB  * pcode, UB  val);
 void  rmaPropagate7_simv_lsbclear_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate7_t0_simv_lsbclear_daidir (UB  * pcode, UB  val);
 void  rmaPropagate8_simv_lsbclear_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate9_simv_lsbclear_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate10_simv_lsbclear_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate11_simv_lsbclear_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate12_simv_lsbclear_daidir (UB  * pcode, scalar  val);
 void  schedNewEvent (struct dummyq_struct * I1403, EBLK  * I1398, U  I624);
 #ifdef __cplusplus
 }

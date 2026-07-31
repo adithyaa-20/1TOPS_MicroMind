@@ -93,15 +93,19 @@ module MulDivUnit_assertion (
     A01_normal_busy_duration: assert property (p_normal_busy_duration)
         else $error("A01: md_busy not exactly 32 cycles for normal op");
 
-    // A02: special-case ops must NOT assert busy
-    property p_special_no_busy;
+    // A02: special-case ops assert busy for exactly 1 cycle, then drop.
+    // (Previously special-case ops never asserted md_busy at all; the
+    // RTL fix now gives every shortcut a single busy cycle so the
+    // hazard unit's existing md_busy stall condition covers the
+    // result-register delay, without any change to the hazard unit.)
+    property p_special_one_cycle_busy;
         @(posedge clk) disable iff (!rst_n)
         ((is_mul_op(alu_ctrl) || is_div_op(alu_ctrl)) &&
          !md_busy && is_special_case(alu_ctrl, rd_1, rd_2))
-        |=> !md_busy;
+        |=> md_busy ##1 !md_busy;
     endproperty
-    A02_special_no_busy: assert property (p_special_no_busy)
-        else $error("A02: md_busy asserted for special-case op");
+    A02_special_one_cycle_busy: assert property (p_special_one_cycle_busy)
+        else $error("A02: md_busy not exactly 1 cycle for special-case op");
 
     // A03: mul_active and div_active never both high
     property p_mutual_exclusion;

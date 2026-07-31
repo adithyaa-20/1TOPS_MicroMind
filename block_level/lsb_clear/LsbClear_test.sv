@@ -24,16 +24,19 @@ class LsbClear_test_base #(parameter WIDTH = 32) extends LsbClear_base_test #(WI
     task run_phase(uvm_phase phase);
         LsbClear_toggle_seq       #(WIDTH) tog_seq;
         LsbClear_directed_lsb_seq #(WIDTH) lsb_seq;
+        LsbClear_non_jalr_seq     #(WIDTH) non_jalr_seq;
         LsbClear_corner_seq       #(WIDTH) corner_seq;
         LsbClear_rand_seq         #(WIDTH) rand_seq;
         phase.raise_objection(this);
-        tog_seq    = LsbClear_toggle_seq       #(WIDTH)::type_id::create("tog_seq");
+        tog_seq       = LsbClear_toggle_seq       #(WIDTH)::type_id::create("tog_seq");
         tog_seq.start(env.agent.seqr);
-        lsb_seq    = LsbClear_directed_lsb_seq #(WIDTH)::type_id::create("lsb_seq");
+        lsb_seq       = LsbClear_directed_lsb_seq #(WIDTH)::type_id::create("lsb_seq");
         lsb_seq.start(env.agent.seqr);
-        corner_seq = LsbClear_corner_seq       #(WIDTH)::type_id::create("corner_seq");
+        non_jalr_seq  = LsbClear_non_jalr_seq     #(WIDTH)::type_id::create("non_jalr_seq");
+        non_jalr_seq.start(env.agent.seqr);
+        corner_seq    = LsbClear_corner_seq       #(WIDTH)::type_id::create("corner_seq");
         corner_seq.start(env.agent.seqr);
-        rand_seq   = LsbClear_rand_seq         #(WIDTH)::type_id::create("rand_seq");
+        rand_seq      = LsbClear_rand_seq         #(WIDTH)::type_id::create("rand_seq");
         rand_seq.start(env.agent.seqr);
         phase.drop_objection(this);
     endtask

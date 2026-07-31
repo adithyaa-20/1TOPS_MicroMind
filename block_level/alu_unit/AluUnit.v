@@ -96,8 +96,7 @@ always @(*) begin
         // JALR
         // =====================================
         `ALU_JALR: begin
-            alu_result = (data_1 + data_2) &
-                         {{(WIDTH-1){1'b1}},1'b0};
+            alu_result = (data_1 + data_2);
         end
 
         // =====================================

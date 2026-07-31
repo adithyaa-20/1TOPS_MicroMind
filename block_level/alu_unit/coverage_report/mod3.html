@@ -248,27 +248,26 @@ Line Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 96                              // JALR
 97                              // =====================================
 98                              `ALU_JALR: begin
-99         1/1                      alu_result = (data_1 + data_2) &amp;
-100                                              {{(WIDTH-1){1'b1}},1'b0};
-101                             end
-102                     
-103                             // =====================================
-104                             // M EXTENSION
-105                             // =====================================
-106                             `ALU_MUL,
-107                             `ALU_DIV,
-108                             `ALU_REM,
-109                             `ALU_REMU,
-110                             `ALU_MULH,
-111                             `ALU_DIVU,
-112                             `ALU_MULSU,
-113                             `ALU_MULU: begin
-114        1/1                      alu_result = {WIDTH{1'b0}};
-115                             end
-116                     
-117                             default: begin
-118        1/1                      alu_result   = {WIDTH{1'b0}};
-119        1/1                      branch_taken = 1'b0;
+99         1/1                      alu_result = (data_1 + data_2);
+100                             end
+101                     
+102                             // =====================================
+103                             // M EXTENSION
+104                             // =====================================
+105                             `ALU_MUL,
+106                             `ALU_DIV,
+107                             `ALU_REM,
+108                             `ALU_REMU,
+109                             `ALU_MULH,
+110                             `ALU_DIVU,
+111                             `ALU_MULSU,
+112                             `ALU_MULU: begin
+113        1/1                      alu_result = {WIDTH{1'b0}};
+114                             end
+115                     
+116                             default: begin
+117        1/1                      alu_result   = {WIDTH{1'b0}};
+118        1/1                      branch_taken = 1'b0;
 </pre>
 <hr>
 <a name="Cond"></a>
@@ -539,28 +538,27 @@ Branch Coverage for Module : <a href="mod3.html" >AluUnit</a><br clear=all>
 96                 // JALR
 97                 // =====================================
 98                 `ALU_JALR: begin
-99                     alu_result = (data_1 + data_2) &
+99                     alu_result = (data_1 + data_2);
            <font color = "green">            ==></font>
-100                                 {{(WIDTH-1){1'b1}},1'b0};
-101                end
-102        
-103                // =====================================
-104                // M EXTENSION
-105                // =====================================
-106                `ALU_MUL,
-107                `ALU_DIV,
-108                `ALU_REM,
-109                `ALU_REMU,
-110                `ALU_MULH,
-111                `ALU_DIVU,
-112                `ALU_MULSU,
-113                `ALU_MULU: begin
-114                    alu_result = {WIDTH{1'b0}};
+100                end
+101        
+102                // =====================================
+103                // M EXTENSION
+104                // =====================================
+105                `ALU_MUL,
+106                `ALU_DIV,
+107                `ALU_REM,
+108                `ALU_REMU,
+109                `ALU_MULH,
+110                `ALU_DIVU,
+111                `ALU_MULSU,
+112                `ALU_MULU: begin
+113                    alu_result = {WIDTH{1'b0}};
            <font color = "green">            ==></font>
-115                end
-116        
-117                default: begin
-118                    alu_result   = {WIDTH{1'b0}};
+114                end
+115        
+116                default: begin
+117                    alu_result   = {WIDTH{1'b0}};
            <font color = "green">            ==></font>
 </pre>
 <br clear=all>

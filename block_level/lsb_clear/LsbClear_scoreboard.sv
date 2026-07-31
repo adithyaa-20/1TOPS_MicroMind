@@ -24,7 +24,7 @@ class LsbClear_scoreboard #(parameter WIDTH = 32) extends uvm_scoreboard;
 
         // Reference model
         exp_jalr_pc  = {trans.alu_result[WIDTH-1:1], 1'b0};
-        exp_misalign = (trans.alu_result[1:0] != 2'b00);
+        exp_misalign = (trans.alu_op == `ALU_JALR) && (exp_jalr_pc[1:0] != 2'b00);
 
         if (trans.jalr_pc !== exp_jalr_pc) begin
             `uvm_error("SB_FAIL",
@@ -40,13 +40,13 @@ class LsbClear_scoreboard #(parameter WIDTH = 32) extends uvm_scoreboard;
 
         if (trans.instruction_address_misalign !== exp_misalign) begin
             `uvm_error("SB_FAIL",
-                $sformatf("misalign MISMATCH: alu_result=0x%0h got=%0b exp=%0b",
-                          trans.alu_result, trans.instruction_address_misalign, exp_misalign))
+                $sformatf("misalign MISMATCH: alu_result=0x%0h alu_op=%0d got=%0b exp=%0b",
+                          trans.alu_result, trans.alu_op, trans.instruction_address_misalign, exp_misalign))
             fail_count++;
         end else begin
             `uvm_info("SB_PASS",
-                $sformatf("misalign OK: alu_result=0x%0h misalign=%0b",
-                          trans.alu_result, trans.instruction_address_misalign), UVM_HIGH)
+                $sformatf("misalign OK: alu_result=0x%0h alu_op=%0d misalign=%0b",
+                          trans.alu_result, trans.alu_op, trans.instruction_address_misalign), UVM_HIGH)
             pass_count++;
         end
     endfunction

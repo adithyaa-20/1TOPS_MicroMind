@@ -115,10 +115,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="s9 cl rt"> 99.62</td>
+<td class="s9 cl rt"> 99.65</td>
 <td class="s10 cl rt">100.00</td>
 <td class="s10 cl rt">100.00</td>
-<td class="s9 cl rt"> 98.48</td>
+<td class="s9 cl rt"> 98.61</td>
 <td class="wht cl rt"></td>
 <td class="wht cl rt"></td>
 <td class="s10 cl rt">100.00</td>
@@ -135,10 +135,10 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
 <td class="wht cl wordwrap"><a href="mod4.html#inst_tag_4" id="tag_urg_inst_4">dut</a></td>
-<td class="s9 cl rt"> 99.49</td>
+<td class="s9 cl rt"> 99.53</td>
 <td class="wht cl rt"></td>
 <td class="s10 cl rt">100.00</td>
-<td class="s9 cl rt"> 98.47</td>
+<td class="s9 cl rt"> 98.60</td>
 <td class="wht cl rt"></td>
 <td class="wht cl rt"></td>
 <td class="s10 cl rt">100.00</td>
@@ -168,7 +168,7 @@ Line Coverage for Module : <a href="mod3.html" >LsbClear_tb_top</a><br clear=all
 <tr class="s10"><td class="lf">TOTAL</td><td></td><td>5</td><td>5</td><td>100.00</td></tr>
 <tr class="s10"><td class="lf">INITIAL</td><td>23</td><td>1</td><td>1</td><td>100.00</td></tr>
 <tr class="s10"><td class="lf">ALWAYS</td><td>24</td><td>2</td><td>2</td><td>100.00</td></tr>
-<tr class="s10"><td class="lf">INITIAL</td><td>45</td><td>2</td><td>2</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">INITIAL</td><td>47</td><td>2</td><td>2</td><td>100.00</td></tr>
 </table>
 <pre class="code"><br clear=all>
 22                          logic clk;
@@ -181,21 +181,23 @@ Line Coverage for Module : <a href="mod3.html" >LsbClear_tb_top</a><br clear=all
 29                          // DUT
 30                          LsbClear #(.WIDTH(WIDTH)) dut (
 31                              .alu_result                   (if0.alu_result),
-32                              .jalr_pc                      (if0.jalr_pc),
-33                              .instruction_address_misalign (if0.instruction_address_misalign)
-34                          );
-35                      
-36                          // Bind assertion module to DUT
-37                          bind LsbClear LsbClear_assertion #(.WIDTH(WIDTH)) assert_inst (
-38                              .clk                          (LsbClear_tb_top.clk),
-39                              .alu_result                   (alu_result),
-40                              .jalr_pc                      (jalr_pc),
-41                              .instruction_address_misalign (instruction_address_misalign)
-42                          );
-43                      
-44                          initial begin
-45         1/1                  uvm_config_db #(virtual LsbClear_if #(WIDTH))::set(null, &quot;uvm_test_top.*&quot;, &quot;vif&quot;, if0);
-46         1/1                  run_test();
+32                              .alu_op                       (if0.alu_op),
+33                              .jalr_pc                      (if0.jalr_pc),
+34                              .instruction_address_misalign (if0.instruction_address_misalign)
+35                          );
+36                      
+37                          // Bind assertion module to DUT
+38                          bind LsbClear LsbClear_assertion #(.WIDTH(WIDTH)) assert_inst (
+39                              .clk                          (LsbClear_tb_top.clk),
+40                              .alu_result                   (alu_result),
+41                              .alu_op                       (alu_op),
+42                              .jalr_pc                      (jalr_pc),
+43                              .instruction_address_misalign (instruction_address_misalign)
+44                          );
+45                      
+46                          initial begin
+47         1/1                  uvm_config_db #(virtual LsbClear_if #(WIDTH))::set(null, &quot;uvm_test_top.*&quot;, &quot;vif&quot;, if0);
+48         1/1                  run_test();
 </pre>
 </div>
 </div>

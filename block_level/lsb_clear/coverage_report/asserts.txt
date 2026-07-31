@@ -3,15 +3,15 @@ Assertions
 
 Assertions by Category
            ASSERT PROPERTIES SEQUENCES
-Total           9          9         0
-Category 0      9          9         0
+Total           9         11         0
+Category 0      9         11         0
 
 -------------------------------------------------------------------------------
 
 Assertions by Severity
            ASSERT PROPERTIES SEQUENCES
-Total           9          9         0
-Severity 0      9          9         0
+Total           9         11         0
+Severity 0      9         11         0
 
 -------------------------------------------------------------------------------
 
@@ -28,9 +28,9 @@ Without Attempts      2   22.22
 
 Summary for Cover Properties
              NUMBER PERCENT
-Total Number      9  100.00
+Total Number     11  100.00
 Uncovered         0    0.00
-Matches           9  100.00
+Matches          11  100.00
 
 -------------------------------------------------------------------------------
 
@@ -43,12 +43,12 @@ uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0       
 
 Assertions Success:
                           ASSERTIONS                          CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-LsbClear_tb_top.dut.assert_inst.A_ALL_ONES                           0        0     1423             66        0          0
-LsbClear_tb_top.dut.assert_inst.A_ALL_ZEROS                          0        0     1423             66        0          0
-LsbClear_tb_top.dut.assert_inst.A_JALR_LSB_ZERO                      0        0     1423           1423        0          0
-LsbClear_tb_top.dut.assert_inst.A_JALR_UPPER_BITS                    0        0     1423           1423        0          0
-LsbClear_tb_top.dut.assert_inst.A_MISALIGN_CLEAR                     0        0     1423            428        0          0
-LsbClear_tb_top.dut.assert_inst.A_MISALIGN_SET                       0        0     1423            994        0          0
+LsbClear_tb_top.dut.assert_inst.A_ALL_ONES                           0        0     1503             66        0          0
+LsbClear_tb_top.dut.assert_inst.A_ALL_ZEROS                          0        0     1503             66        0          0
+LsbClear_tb_top.dut.assert_inst.A_JALR_LSB_ZERO                      0        0     1503           1503        0          0
+LsbClear_tb_top.dut.assert_inst.A_JALR_UPPER_BITS                    0        0     1503           1503        0          0
+LsbClear_tb_top.dut.assert_inst.A_MISALIGN_CLEAR                     0        0     1503           1112        0          0
+LsbClear_tb_top.dut.assert_inst.A_MISALIGN_SET                       0        0     1503            390        0          0
 uvm_pkg.\uvm_component_name_check_visitor::visit .unnamed$$_0        0        0       28             28        0          0
 
 Assertions Without Attempts:
@@ -62,14 +62,16 @@ Detail Report for Cover Properties
 
 Cover Properties Matches:
                COVER PROPERTIES               CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
-LsbClear_tb_top.dut.assert_inst.C_ALIGNED            0        0     1423     428          0
-LsbClear_tb_top.dut.assert_inst.C_ALL_ONES           0        0     1423      66          0
-LsbClear_tb_top.dut.assert_inst.C_ALL_ZEROS          0        0     1423      66          0
-LsbClear_tb_top.dut.assert_inst.C_BIT1_SET           0        0     1423     292          0
-LsbClear_tb_top.dut.assert_inst.C_BOTH_SET           0        0     1423     386          0
-LsbClear_tb_top.dut.assert_inst.C_JALR_LSB0          0        0     1423    1423          0
-LsbClear_tb_top.dut.assert_inst.C_LSB1_SET           0        0     1423     316          0
-LsbClear_tb_top.dut.assert_inst.C_MISALIGN_HI        0        0     1423     994          0
-LsbClear_tb_top.dut.assert_inst.C_MISALIGN_LO        0        0     1423     428          0
+LsbClear_tb_top.dut.assert_inst.C_ALIGNED            0        0     1503     448          0
+LsbClear_tb_top.dut.assert_inst.C_ALL_ONES           0        0     1503      66          0
+LsbClear_tb_top.dut.assert_inst.C_ALL_ZEROS          0        0     1503      66          0
+LsbClear_tb_top.dut.assert_inst.C_BIT1_SET           0        0     1503     312          0
+LsbClear_tb_top.dut.assert_inst.C_BOTH_SET           0        0     1503     406          0
+LsbClear_tb_top.dut.assert_inst.C_IS_JALR            0        0     1503     822          0
+LsbClear_tb_top.dut.assert_inst.C_JALR_LSB0          0        0     1503    1503          0
+LsbClear_tb_top.dut.assert_inst.C_LSB1_SET           0        0     1503     336          0
+LsbClear_tb_top.dut.assert_inst.C_MISALIGN_HI        0        0     1503     390          0
+LsbClear_tb_top.dut.assert_inst.C_MISALIGN_LO        0        0     1503    1112          0
+LsbClear_tb_top.dut.assert_inst.C_NOT_JALR           0        0     1503     680          0
 
 

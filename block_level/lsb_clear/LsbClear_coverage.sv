@@ -23,6 +23,12 @@ class LsbClear_coverage #(parameter WIDTH = 32) extends uvm_component;
             bins misalign     = {1'b1};
         }
 
+        // Is the op a JALR?
+        cp_op: coverpoint (trans.alu_op == `ALU_JALR) {
+            bins is_jalr  = {1'b1};
+            bins not_jalr = {1'b0};
+        }
+
         // jalr_pc LSB must always be 0
         cp_jalr_lsb: coverpoint trans.jalr_pc[0] {
             bins lsb_zero     = {1'b0};
@@ -35,14 +41,24 @@ class LsbClear_coverage #(parameter WIDTH = 32) extends uvm_component;
             bins others       = default;
         }
 
-        // Cross: all LSB patterns vs misalign flag
-        cx_lsb_misalign: cross cp_lsb2, cp_misalign {
-            // aligned input never causes misalign
-            illegal_bins no_misalign_when_unaligned =
-                binsof(cp_lsb2.aligned) && binsof(cp_misalign.misalign);
-            // unaligned input always causes misalign
-            illegal_bins misalign_when_aligned =
-                (binsof(cp_lsb2.lsb_set) || binsof(cp_lsb2.bit1_set) || binsof(cp_lsb2.both_set))
+        // Cross: op qualifier vs LSB pattern vs misalign flag
+        cx_op_lsb_misalign: cross cp_op, cp_lsb2, cp_misalign {
+            // non-JALR ops must never assert misalign
+            illegal_bins misalign_when_not_jalr =
+                binsof(cp_op.not_jalr) && binsof(cp_misalign.misalign);
+
+            // JALR + aligned(00) or lsb_set(01) both collapse to jalr_pc[1:0]==00
+            // after bit-0 clear -> misalign must NEVER assert
+            illegal_bins misalign_when_post_clear_aligned =
+                binsof(cp_op.is_jalr)
+                && (binsof(cp_lsb2.aligned) || binsof(cp_lsb2.lsb_set))
+                && binsof(cp_misalign.misalign);
+
+            // JALR + bit1_set(10) or both_set(11) -> jalr_pc[1:0]==10 after clear
+            // -> misalign must ALWAYS assert
+            illegal_bins no_misalign_when_jalr_bit1_set =
+                binsof(cp_op.is_jalr)
+                && (binsof(cp_lsb2.bit1_set) || binsof(cp_lsb2.both_set))
                 && binsof(cp_misalign.no_misalign);
         }
     endgroup

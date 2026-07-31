@@ -83,15 +83,15 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
 <td><a href="#var_tbl_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg" >Variables</a></td>
-<td class="rt">9</td>
+<td class="rt">11</td>
 <td class="rt">0</td>
-<td class="rt">9</td>
+<td class="rt">11</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td><a href="#crs_tbl_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg" >Crosses</a></td>
-<td class="rt">4</td>
+<td class="rt">8</td>
 <td class="rt">0</td>
-<td class="rt">4</td>
+<td class="rt">8</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -113,6 +113,17 @@ $(document).ready(function () {
 <td></td>
 </tr><tr class="s10">
 <td><a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_misalign"  onclick="checkLink(this)" target="detailFrame">cp_misalign</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_op"  onclick="checkLink(this)" target="detailFrame">cp_op</a></td>
 <td class="rt">2</td>
 <td class="rt">0</td>
 <td class="rt">2</td>
@@ -152,10 +163,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s10">
-<td><a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_lsb_misalign"  onclick="checkLink(this)" target="detailFrame">cx_lsb_misalign</a></td>
-<td class="rt">4</td>
+<td><a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_op_lsb_misalign"  onclick="checkLink(this)" target="detailFrame">cx_op_lsb_misalign</a></td>
+<td class="rt">8</td>
 <td class="rt">0</td>
-<td class="rt">4</td>
+<td class="rt">8</td>
 <td class="rt">100.00</td>
 <td class="rt">100</td>
 <td class="rt">1</td>
@@ -191,19 +202,19 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>both_set</td>
-<td class="rt">387</td>
+<td class="rt">407</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>bit1_set</td>
-<td class="rt">292</td>
+<td class="rt">312</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>lsb_set</td>
-<td class="rt">316</td>
+<td class="rt">336</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>aligned</td>
-<td class="rt">428</td>
+<td class="rt">448</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -230,11 +241,42 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>misalign</td>
-<td class="rt">995</td>
+<td class="rt">390</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>no_misalign</td>
-<td class="rt">428</td>
+<td class="rt">1113</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_op"></a><span class="repname" id="inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_op">Summary for Variable cp_op</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_op</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>not_jalr</td>
+<td class="rt">681</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>is_jalr</td>
+<td class="rt">822</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -261,7 +303,7 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>lsb_zero</td>
-<td class="rt">1423</td>
+<td class="rt">1503</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -288,7 +330,7 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
 <td>others</td>
-<td class="rt">1291</td>
+<td class="rt">1371</td>
 <td>Excluded</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -307,24 +349,24 @@ $(document).ready(function () {
 </tr></table><br clear=all>
 <hr>
 <br clear=all>
-<a name="inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_lsb_misalign"></a><span class="repname" id="inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_lsb_misalign">Summary for Cross cx_lsb_misalign</span>
+<a name="inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_op_lsb_misalign"></a><span class="repname" id="inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_op_lsb_misalign">Summary for Cross cx_op_lsb_misalign</span>
 <br clear=all>
 <br clear=all>
-Samples crossed: cp_lsb2 cp_misalign<br clear=all>
+Samples crossed: cp_op cp_lsb2 cp_misalign<br clear=all>
 <table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
 <td>TOTAL</td>
-<td class="rt">4</td>
+<td class="rt">8</td>
 <td class="rt">0</td>
-<td class="rt">4</td>
+<td class="rt">8</td>
 <td class="rt">100.00</td>
 <td></td>
 </tr><tr class="s10">
 <td>Automatically Generated Cross Bins</td>
-<td class="rt">4</td>
+<td class="rt">8</td>
 <td class="rt">0</td>
-<td class="rt">4</td>
+<td class="rt">8</td>
 <td class="rt">100.00</td>
 <td></td>
 </tr><tr class="wht">
@@ -336,36 +378,64 @@ Samples crossed: cp_lsb2 cp_misalign<br clear=all>
 <td></td>
 </tr></table><br clear=all>
 <br clear=all>
-<span class=repname>Automatically Generated Cross Bins for cx_lsb_misalign</span>
+<span class=repname>Automatically Generated Cross Bins for cx_op_lsb_misalign</span>
 <br clear=all>
 <br clear=all>
 <span class=repname>Bins</span>
 <br clear=all>
 <table align=left class="sortable">
 <tr class="sortablehead">
-<td class="alfsrt">cp_lsb2</td><td class="alfsrt">cp_misalign</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td nowrap width=40 class="alfsrt">cp_op</td><td class="alfsrt">cp_lsb2</td><td class="alfsrt">cp_misalign</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>not_jalr</td>
 <td>both_set</td>
-<td>misalign</td>
-<td class="rt">387</td>
+<td>no_misalign</td>
+<td class="rt">149</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
+<td>not_jalr</td>
 <td>bit1_set</td>
-<td>misalign</td>
-<td class="rt">292</td>
+<td>no_misalign</td>
+<td class="rt">180</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
+<td>not_jalr</td>
 <td>lsb_set</td>
-<td>misalign</td>
-<td class="rt">316</td>
+<td>no_misalign</td>
+<td class="rt">186</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
+<td>not_jalr</td>
 <td>aligned</td>
 <td>no_misalign</td>
-<td class="rt">428</td>
+<td class="rt">166</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>is_jalr</td>
+<td>both_set</td>
+<td>misalign</td>
+<td class="rt">258</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>is_jalr</td>
+<td>bit1_set</td>
+<td>misalign</td>
+<td class="rt">132</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>is_jalr</td>
+<td>lsb_set</td>
+<td>no_misalign</td>
+<td class="rt">150</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>is_jalr</td>
+<td>aligned</td>
+<td>no_misalign</td>
+<td class="rt">282</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <br clear=all>
-<span class=repname>User Defined Cross Bins for cx_lsb_misalign</span>
+<span class=repname>User Defined Cross Bins for cx_op_lsb_misalign</span>
 <br clear=all>
 <br clear=all>
 <span class=repname>Excluded/Illegal bins</span>
@@ -373,11 +443,15 @@ Samples crossed: cp_lsb2 cp_misalign<br clear=all>
 <table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
-<td>no_misalign_when_unaligned</td>
+<td>misalign_when_not_jalr</td>
 <td class="rt">0</td>
 <td>Illegal</td>
 </tr><tr class="wht">
-<td>misalign_when_aligned</td>
+<td>misalign_when_post_clear_aligned</td>
+<td class="rt">0</td>
+<td>Illegal</td>
+</tr><tr class="wht">
+<td>no_misalign_when_jalr_bit1_set</td>
 <td class="rt">0</td>
 <td>Illegal</td>
 </tr></table><br clear=all>
@@ -391,11 +465,13 @@ Samples crossed: cp_lsb2 cp_misalign<br clear=all>
     <li>
       <a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_misalign">Variable : cp_misalign</a>    </li>
     <li>
+      <a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_op">Variable : cp_op</a>    </li>
+    <li>
       <a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_jalr_lsb">Variable : cp_jalr_lsb</a>    </li>
     <li>
       <a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cp_corners">Variable : cp_corners</a>    </li>
     <li>
-      <a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_lsb_misalign">Cross : cx_lsb_misalign</a>    </li>
+      <a href="#inst_tag_LsbClear_tb_top::LsbClear_coverage#(32)::lsb_clear_cg.cx_op_lsb_misalign">Cross : cx_op_lsb_misalign</a>    </li>
   </ul>
 </div>
 </div>

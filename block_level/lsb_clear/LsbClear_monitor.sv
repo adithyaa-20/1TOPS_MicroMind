@@ -25,6 +25,7 @@ class LsbClear_monitor #(parameter WIDTH = 32) extends uvm_monitor;
             #1; // small delay to let combinational outputs settle
             trans = LsbClear_seq_item #(WIDTH)::type_id::create("trans");
             trans.alu_result                   = vif.alu_result;
+            trans.alu_op                       = vif.alu_op;
             trans.jalr_pc                      = vif.jalr_pc;
             trans.instruction_address_misalign = vif.instruction_address_misalign;
             ap.write(trans);

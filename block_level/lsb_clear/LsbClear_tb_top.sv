@@ -29,6 +29,7 @@ module LsbClear_tb_top;
     // DUT
     LsbClear #(.WIDTH(WIDTH)) dut (
         .alu_result                   (if0.alu_result),
+        .alu_op                       (if0.alu_op),
         .jalr_pc                      (if0.jalr_pc),
         .instruction_address_misalign (if0.instruction_address_misalign)
     );
@@ -37,6 +38,7 @@ module LsbClear_tb_top;
     bind LsbClear LsbClear_assertion #(.WIDTH(WIDTH)) assert_inst (
         .clk                          (LsbClear_tb_top.clk),
         .alu_result                   (alu_result),
+        .alu_op                       (alu_op),
         .jalr_pc                      (jalr_pc),
         .instruction_address_misalign (instruction_address_misalign)
     );

@@ -75,7 +75,7 @@ class AluUnit_scoreboard extends uvm_scoreboard;
             ALU_BLTU: exp_branch = (d1 < d2);
             ALU_BGEU: exp_branch = (d1 >= d2);
             // JALR – clear LSB
-            ALU_JALR: exp_result = (d1 + d2) & 32'hFFFF_FFFE;
+            ALU_JALR: exp_result = (d1 + d2);
             // M-EXT stub (not implemented in RTL → expect 0)
             ALU_MUL, ALU_DIV, ALU_REM, ALU_REMU,
             ALU_MULH, ALU_DIVU, ALU_MULSU, ALU_MULU:
