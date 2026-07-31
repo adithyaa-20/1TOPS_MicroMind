@@ -3906,7 +3906,7 @@ ALWAYS            105      225      217    96.44
 411                                     begin
 412        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
 413                                         begin
-414        1/1                                  md_busy    <= 1'b0;
+414        1/1                                  shortcut_pending <= 1'b1;
 415        1/1                                  mul_active <= 1'b0;
 416        1/1                                  case (alu_ctrl_reg)
 417                                                 `ALU_MUL:
@@ -3951,7 +3951,7 @@ ALWAYS            105      225      217    96.44
 456                                     begin
 457        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
 458                                         begin
-459        1/1                                  md_busy    <= 1'b0;
+459        1/1                                  shortcut_pending <= 1'b1;
 460        1/1                                  div_active <= 1'b0;
 461        1/1                                  quotient   <= quotient_next;
 462                     
@@ -5389,7 +5389,7 @@ Branches:
 412                            if (count == (DATA_WIDTH - 1))   // count==31
                                -40-  
 413                            begin
-414                                md_busy    <= 1'b0;
+414                                shortcut_pending <= 1'b1;
 415                                mul_active <= 1'b0;
 416                                case (alu_ctrl_reg)
                                    -41-  
@@ -5449,7 +5449,7 @@ Branches:
 457                            if (count == (DATA_WIDTH - 1))   // count==31
                                -46-  
 458                            begin
-459                                md_busy    <= 1'b0;
+459                                shortcut_pending <= 1'b1;
 460                                div_active <= 1'b0;
 461                                quotient   <= quotient_next;
 462        
@@ -6643,14 +6643,14 @@ Total            13    13        100.00  12                92.31
 Assertion Details
 
 Name                       Attempts Real Successes Failures Incomplete 
-A01_normal_busy_duration   80331    2120           0        0          
-A02_special_one_cycle_busy 80331    1516           0        0          
-A03_mutual_exclusion       80331    80317          0        0          
-A04_result_stability       80331    3634           0        0          
-A05_no_restart_during_busy 80331    69365          0        0          
-A06_rst_clears_state       80331    14             0        0          
-A07_no_x_md_result         80331    80317          0        0          
-A08_no_x_md_busy           80331    80317          0        0          
+A01_normal_busy_duration   82451    2120           0        0          
+A02_special_one_cycle_busy 82451    1516           0        0          
+A03_mutual_exclusion       82451    82437          0        0          
+A04_result_stability       82451    3634           0        0          
+A05_no_restart_during_busy 82451    71485          0        0          
+A06_rst_clears_state       82451    14             0        0          
+A07_no_x_md_result         82451    82437          0        0          
+A08_no_x_md_busy           82451    82437          0        0          
 
 
 -------------------------------------------------------------------------------
@@ -6658,11 +6658,11 @@ A08_no_x_md_busy           80331    80317          0        0
 Cover Directives for Properties: Details
 
 Name         Attempts Matches Incomplete 
-C_busy_fell  80331    3636    0          
-C_busy_high  80331    69374   0          
-C_normal_op  80331    2129    0          
-C_rst_busy   80331    0       0          
-C_special_op 80331    1516    0          
+C_busy_fell  82451    3636    0          
+C_busy_high  82451    71494   0          
+C_normal_op  82451    2129    0          
+C_rst_busy   82451    0       0          
+C_special_op 82451    1516    0          
 
 
 -------------------------------------------------------------------------------

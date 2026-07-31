@@ -13,7 +13,11 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
     int unsigned latency_fail_count;
     int unsigned reset_skip_count;
 
-    localparam int unsigned NORMAL_BUSY_CYCLES  = 32;
+    // NORMAL_BUSY_CYCLES = 33: the 32-iteration path now also routes
+    // its completion through shortcut_pending, adding one extra
+    // "settle" cycle after the last iteration before md_busy drops
+    // (identical release mechanism to the 1-cycle shortcut pulse).
+    localparam int unsigned NORMAL_BUSY_CYCLES  = 33;
     localparam int unsigned SPECIAL_BUSY_CYCLES = 1;
 
     function new(string name, uvm_component parent);

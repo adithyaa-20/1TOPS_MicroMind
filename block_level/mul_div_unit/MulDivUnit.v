@@ -411,7 +411,7 @@ module MulDivUnit #(
                 begin
                     if (count == (DATA_WIDTH - 1))   // count==31
                     begin
-                        md_busy    <= 1'b0;
+                        shortcut_pending <= 1'b1;
                         mul_active <= 1'b0;
                         case (alu_ctrl_reg)
                             `ALU_MUL:
@@ -456,7 +456,7 @@ module MulDivUnit #(
                 begin
                     if (count == (DATA_WIDTH - 1))   // count==31
                     begin
-                        md_busy    <= 1'b0;
+                        shortcut_pending <= 1'b1;
                         div_active <= 1'b0;
                         quotient   <= quotient_next;
 

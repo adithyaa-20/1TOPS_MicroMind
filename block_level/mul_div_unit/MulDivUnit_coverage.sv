@@ -48,12 +48,12 @@ class MulDivUnit_coverage extends uvm_subscriber #(MulDivUnit_seq_item);
         }
 
         // Busy-duration bins reflect current RTL timing: every
-        // shortcut now holds md_busy high for exactly 1 cycle
-        // (was 0 before the hazard-timing fix); normal ops still
-        // take the full 32-cycle iterative path.
+        // shortcut holds md_busy high for exactly 1 cycle; normal
+        // ops now take 33 cycles (32 iterations + 1 shared settle
+        // cycle through the same shortcut_pending release path).
         cp_busy_duration: coverpoint item.busy_cycle_count {
             bins shortcut_1cycle = {1};
-            bins full_32         = {32};
+            bins full_33         = {33};
             bins other           = default;
         }
 

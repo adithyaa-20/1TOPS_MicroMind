@@ -83,15 +83,18 @@ module MulDivUnit_assertion (
     endfunction
 
     // disable iff (!rst_n) means assertions off while reset active
-    // A01: normal ops assert busy for exactly 32 cycles
+    // A01: normal ops assert busy for exactly 33 cycles (32 iterations
+    // of the shift-add/shift-subtract loop, plus one shared "settle"
+    // cycle shared with the shortcut-release mechanism before md_busy
+    // drops)
     property p_normal_busy_duration;
         @(posedge clk) disable iff (!rst_n)
         ((is_mul_op(alu_ctrl) || is_div_op(alu_ctrl)) &&
          !md_busy && !is_special_case(alu_ctrl, rd_1, rd_2))
-        |-> ##1 md_busy [*32] ##1 !md_busy;
+        |-> ##1 md_busy [*33] ##1 !md_busy;
     endproperty
     A01_normal_busy_duration: assert property (p_normal_busy_duration)
-        else $error("A01: md_busy not exactly 32 cycles for normal op");
+        else $error("A01: md_busy not exactly 33 cycles for normal op");
 
     // A02: special-case ops assert busy for exactly 1 cycle, then drop.
     // (Previously special-case ops never asserted md_busy at all; the
