@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Module :: InstructionFetchUnit</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Module Definition</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | asserts</div>
+
+</div>
+<div class="ui-layout-west">
+<div name='tag_InstructionFetchUnit'>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module : <a href="#"  onclick="showContent('tag_InstructionFetchUnit')">InstructionFetchUnit</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="s9 cl rt"> 96.19</td>
+<td class="s10 cl rt"><a href="mod0.html#Line" >100.00</a></td>
+<td class="s8 cl rt"><a href="mod0.html#Cond" > 80.95</a></td>
+<td class="s10 cl rt"><a href="mod0.html#Toggle" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod0.html#FSM" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod0.html#Branch" >100.00</a></td>
+</tr></table><br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/home/tops/1TOPS_MicroMind/stage_level/fetch_stage/InstructionFetchUnit.v')">/home/tops/1TOPS_MicroMind/stage_level/fetch_stage/InstructionFetchUnit.v</a><br clear=all>
+<br clear=all>
+<span class=repname>Module self-instances :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="wht cl wordwrap"><a href="mod0.html#inst_tag_0"  onclick="showContent('inst_tag_0')">FetchStage_tb_top.dut.u_inst_fetch</a></td>
+<td class="s9 cl rt"> 96.19</td>
+<td class="s10 cl rt"><a href="mod0.html#Line" >100.00</a></td>
+<td class="s8 cl rt"><a href="mod0.html#Cond" > 80.95</a></td>
+<td class="s10 cl rt"><a href="mod0.html#Toggle" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod0.html#FSM" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod0.html#Branch" >100.00</a></td>
+</tr></table></div>
+</div>
+<br clear=all>
+<div name='tag_InstructionFetchUnit'>
+<hr>
+<a name="inst_tag_0"></a>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module Instance : <a href="hierarchy.html#tag_urg_inst_0" >FetchStage_tb_top.dut.u_inst_fetch</a></span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Instance :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="s9 cl rt"> 96.19</td>
+<td class="s10 cl rt"><a href="mod0.html#Line" >100.00</a></td>
+<td class="s8 cl rt"><a href="mod0.html#Cond" > 80.95</a></td>
+<td class="s10 cl rt"><a href="mod0.html#Toggle" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod0.html#FSM" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod0.html#Branch" >100.00</a></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Instance's subtree :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="s9 cl rt"> 96.19</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s8 cl rt"> 80.95</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Parent : </span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td class="alfsrt">NAME</td></tr><tr>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td><a href="mod17.html#inst_tag_17" >dut</a></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Subtrees :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td colspan=7>no children</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<hr>
+Since this is the module's only instance, the coverage report is the same as for the module.</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div name='tag_InstructionFetchUnit'>
+<a name="Line"></a>
+Line Coverage for Module : <a href="mod0.html" >InstructionFetchUnit</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="4" width="82">
+<tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s10"><td class="lf">TOTAL</td><td></td><td>42</td><td>42</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>59</td><td>22</td><td>22</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>138</td><td>20</td><td>20</td><td>100.00</td></tr>
+</table>
+<pre class="code"><br clear=all>
+58                          always @(posedge clk or negedge rst_n) begin
+59         1/1                  if (!rst_n) begin
+60         1/1                      state         &lt;= IDLE;
+61         1/1                      axi_araddr    &lt;= {ADDR_WIDTH{1'b0}};
+62         1/1                      axi_arvalid   &lt;= 1'b0;
+63         1/1                      pc_latched    &lt;= {ADDR_WIDTH{1'b0}};
+64         1/1                      flush_pending &lt;= 1'b0;
+65                              end
+66                              else begin
+67                      
+68                                  // Sample flush_i unconditionally, regardless of state.
+69                                  // Previously this was only checked inside the ADDR and
+70                                  // WAIT_R branches, so a single-cycle flush_i pulse that
+71                                  // landed while state == IDLE was silently dropped: the
+72                                  // in-flight fetch kicked off that same cycle would be
+73                                  // captured as valid instead of being squashed. Cleared
+74                                  // below whenever a fetch actually completes/restarts.
+75         1/1                      if (flush_i)
+76         1/1                          flush_pending &lt;= 1'b1;
+                        MISSING_ELSE
+77                      
+78         1/1                      case (state)
+79                      
+80                                      //-------------------------------------------------
+81                                      // Initiate AXI Read Transaction
+82                                      //-------------------------------------------------
+83                                      IDLE: begin
+84         1/1                              axi_araddr  &lt;= pc_current;
+85         1/1                              axi_arvalid &lt;= 1'b1;
+86         1/1                              pc_latched  &lt;= pc_current;
+87         1/1                              state       &lt;= ADDR;
+88                                      end
+89                      
+90                                      //-------------------------------------------------
+91                                      // Wait for Address Handshake Completion
+92                                      //-------------------------------------------------
+93                                      ADDR: begin
+94                      		    
+95         1/1                              if (axi_arvalid &amp;&amp; axi_arready) begin
+96                      		    
+97         1/1                                  axi_arvalid &lt;= 1'b0;
+98         1/1                                  state       &lt;= WAIT_R;
+99                                          end
+                        MISSING_ELSE
+100                     		    
+101                                     end
+102                     
+103                                     //-------------------------------------------------
+104                                     // Wait for Read Data
+105                                     //-------------------------------------------------
+106                                     WAIT_R: begin
+107                     		    /* VCS coverage_off */
+108        1/1                              if (axi_rvalid &amp;&amp; axi_rready) begin
+109                     	            
+110        1/1                                  state         &lt;= IDLE;
+111        1/1                                  flush_pending &lt;= 1'b0;
+112                                         end
+                        MISSING_ELSE
+113                     		    /* VCS coverage_on */
+114                                     end
+115                     
+116                                     //-------------------------------------------------
+117                                     // Illegal / unreachable-by-design encoding recovery.
+118                                     // 2 bits gives 4 encodings but only 3 are used
+119                                     // (IDLE/ADDR/WAIT_R); without this branch a glitch,
+120                                     // reset race, or forced fault (2'b11) leaves `state`
+121                                     // permanently latched since no other logic ever
+122                                     // rewrites it -&gt; FSM hangs forever.
+123                                     //-------------------------------------------------
+124                                     default: begin
+125        1/1                              state         &lt;= IDLE;
+126        1/1                              axi_arvalid   &lt;= 1'b0;
+127        1/1                              flush_pending &lt;= 1'b0;
+128                                     end
+129                     
+130                                 endcase
+131                             end
+132                         end
+133                     
+134                         //---------------------------------------------------------
+135                         // Instruction Capture Logic
+136                         //---------------------------------------------------------
+137                         always @(posedge clk or negedge rst_n) begin
+138        1/1                  if (!rst_n) begin
+139        1/1                      instr_fetch_out          &lt;= {DATA_WIDTH{1'b0}};
+140        1/1                      pc_current_o             &lt;= {ADDR_WIDTH{1'b0}};
+141        1/1                      fetch_valid              &lt;= 1'b0;
+142        1/1                      instruction_access_fault &lt;= 1'b0;
+143                             end
+144                             else begin
+145                     
+146        1/1                      fetch_valid              &lt;= 1'b0;
+147        1/1                      instruction_access_fault &lt;= 1'b0;
+148                     	    /* VCS coverage_off */
+149        1/1                      if ((state == WAIT_R) &amp;&amp;
+150                                     axi_rvalid &amp;&amp;
+151                                     axi_rready) begin
+152                     	    /* VCS coverage_on */
+153                     
+154        1/1                          if (flush_i || flush_pending) begin
+155        1/1                              instr_fetch_out          &lt;= {DATA_WIDTH{1'b0}};
+156        1/1                              pc_current_o             &lt;= {ADDR_WIDTH{1'b0}};
+157        1/1                              fetch_valid              &lt;= 1'b0;
+158        1/1                              instruction_access_fault &lt;= 1'b0;
+159                                     end
+160                                     else begin
+161        1/1                              pc_current_o &lt;= pc_latched;
+162                     
+163                                         // Successful AXI response
+164        1/1                              if (axi_rresp == 2'b00) begin
+165        1/1                                  instr_fetch_out &lt;= axi_rdata;
+166        1/1                                  fetch_valid     &lt;= 1'b1;
+167                                         end
+168                                         else begin
+169        1/1                                  instr_fetch_out          &lt;= {DATA_WIDTH{1'b0}};
+170        1/1                                  pc_current_o             &lt;= {ADDR_WIDTH{1'b0}};
+171        1/1                                  instruction_access_fault &lt;= 1'b1;
+172                                         end
+173                                     end
+174                                 end
+                        MISSING_ELSE
+</pre>
+<hr>
+<a name="Cond"></a>
+Cond Coverage for Module : <a href="mod0.html" >InstructionFetchUnit</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="3" width="82">
+<tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s8"><td class="lf">Conditions</td><td>21</td><td>17</td><td>80.95</td></tr>
+<tr class="s8"><td class="lf">Logical</td><td>21</td><td>17</td><td>80.95</td></tr>
+<tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
+<tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       51
+ EXPRESSION (state == WAIT_R)
+            --------1--------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       53
+ EXPRESSION (state != IDLE)
+            -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       95
+ EXPRESSION (axi_arvalid &amp;&amp; axi_arready)
+             -----1-----    -----2-----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uRed"><td>0</td><td>1</td><td class="lf">Not Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       108
+ EXPRESSION (axi_rvalid &amp;&amp; axi_rready)
+             -----1----    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uRed"><td>1</td><td>0</td><td class="lf">Not Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       149
+ EXPRESSION ((state == WAIT_R) &amp;&amp; axi_rvalid &amp;&amp; axi_rready)
+             --------1--------    -----2----    -----3----
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uRed"><td>0</td><td>1</td><td>1</td><td class="lf">Not Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uRed"><td>1</td><td>1</td><td>0</td><td class="lf">Not Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       149
+ SUB-EXPRESSION (state == WAIT_R)
+                --------1--------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       154
+ EXPRESSION (flush_i || flush_pending)
+             ---1---    ------2------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       164
+ EXPRESSION (axi_rresp == 2'b0)
+            ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<hr>
+<a name="Toggle"></a>
+Toggle Coverage for Module : <a href="mod0.html" >InstructionFetchUnit</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
+<td>Totals</td>
+<td class="rt">19</td>
+<td class="rt">19</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>Total Bits</td>
+<td class="rt">414</td>
+<td class="rt">414</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Total Bits 0->1</td>
+<td class="rt">207</td>
+<td class="rt">207</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Total Bits 1->0</td>
+<td class="rt">207</td>
+<td class="rt">207</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s10">
+<td>Ports</td>
+<td class="rt">16</td>
+<td class="rt">16</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>Port Bits</td>
+<td class="rt">344</td>
+<td class="rt">344</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Port Bits 0->1</td>
+<td class="rt">172</td>
+<td class="rt">172</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Port Bits 1->0</td>
+<td class="rt">172</td>
+<td class="rt">172</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s10">
+<td>Signals</td>
+<td class="rt">3</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>Signal Bits</td>
+<td class="rt">70</td>
+<td class="rt">70</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Signal Bits 0->1</td>
+<td class="rt">35</td>
+<td class="rt">35</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Signal Bits 1->0</td>
+<td class="rt">35</td>
+<td class="rt">35</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Port Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td><td class="alfsrt">Direction</td></tr><tr>
+<td>clk</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>rst_n</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>pc_current[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>flush_i</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_araddr[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_arvalid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_arready</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rdata[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rresp[1:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rvalid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rready</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>instr_fetch_out[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>pc_current_o[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>fetch_valid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>stall_i</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>instruction_access_fault</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Signal Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td></tr><tr>
+<td>flush_pending</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>state[1:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>pc_latched[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr></table><br clear=all>
+<hr>
+<a name="FSM"></a>
+FSM Coverage for Module : <a href="mod0.html" >InstructionFetchUnit</a><br clear=all>
+<table align=left class="noborder">
+<caption><b>Summary for FSM :: state</b></caption>
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th><th nowrap width=200></th></tr><tr class="wht">
+<td>States</td>
+<td class="rt">3</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+<td>(Not included in score)</td>
+</tr><tr class="s10">
+<td>Transitions</td>
+<td class="rt">4</td>
+<td class="rt">4</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>Sequences</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<b>State, Transition and Sequence Details for FSM :: state</b><hr>
+<table align=left class="sortable noborder">
+<tr class="sortablehead">
+<td class="alfsrt">states</td><td>Line No.</td><td class="alfsrt">Covered</td></tr><tr class="uGreen">
+<td nowrap>ADDR</td>
+<td class="rt">87</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>IDLE</td>
+<td class="rt">60</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>WAIT_R</td>
+<td class="rt">98</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<br clear=all>
+<table align=left class="sortable noborder">
+<tr class="sortablehead">
+<td class="alfsrt">transitions</td><td>Line No.</td><td class="alfsrt">Covered</td></tr><tr class="uGreen">
+<td nowrap>ADDR->IDLE</td>
+<td class="rt">60</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>ADDR->WAIT_R</td>
+<td class="rt">98</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>IDLE->ADDR</td>
+<td class="rt">87</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>WAIT_R->IDLE</td>
+<td class="rt">60</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<br clear=all>
+<hr>
+<a name="Branch"></a>
+Branch Coverage for Module : <a href="mod0.html" >InstructionFetchUnit</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Line No.</th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
+<td>Branches</td>
+<td></td>
+<td class="rt">14</td>
+<td class="rt">14</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>IF</td>
+<td class="rt">59</td>
+<td class="rt">9</td>
+<td class="rt">9</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>IF</td>
+<td class="rt">138</td>
+<td class="rt">5</td>
+<td class="rt">5</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+59                 if (!rst_n) begin
+                   <font color = "green">-1-</font>  
+60                     state         <= IDLE;
+           <font color = "green">            ==></font>
+61                     axi_araddr    <= {ADDR_WIDTH{1'b0}};
+62                     axi_arvalid   <= 1'b0;
+63                     pc_latched    <= {ADDR_WIDTH{1'b0}};
+64                     flush_pending <= 1'b0;
+65                 end
+66                 else begin
+67         
+68                     // Sample flush_i unconditionally, regardless of state.
+69                     // Previously this was only checked inside the ADDR and
+70                     // WAIT_R branches, so a single-cycle flush_i pulse that
+71                     // landed while state == IDLE was silently dropped: the
+72                     // in-flight fetch kicked off that same cycle would be
+73                     // captured as valid instead of being squashed. Cleared
+74                     // below whenever a fetch actually completes/restarts.
+75                     if (flush_i)
+                       <font color = "green">-2-</font>  
+76                         flush_pending <= 1'b1;
+           <font color = "green">                ==></font>
+                           MISSING_ELSE
+           <font color = "green">                ==></font>
+77         
+78                     case (state)
+                       <font color = "green">-3-</font>  
+79         
+80                         //-------------------------------------------------
+81                         // Initiate AXI Read Transaction
+82                         //-------------------------------------------------
+83                         IDLE: begin
+84                             axi_araddr  <= pc_current;
+           <font color = "green">                    ==></font>
+85                             axi_arvalid <= 1'b1;
+86                             pc_latched  <= pc_current;
+87                             state       <= ADDR;
+88                         end
+89         
+90                         //-------------------------------------------------
+91                         // Wait for Address Handshake Completion
+92                         //-------------------------------------------------
+93                         ADDR: begin
+94         		    
+95                             if (axi_arvalid && axi_arready) begin
+                               <font color = "green">-4-</font>  
+96         		    
+97                                 axi_arvalid <= 1'b0;
+           <font color = "green">                        ==></font>
+98                                 state       <= WAIT_R;
+99                             end
+                               MISSING_ELSE
+           <font color = "green">                    ==></font>
+100        		    
+101                        end
+102        
+103                        //-------------------------------------------------
+104                        // Wait for Read Data
+105                        //-------------------------------------------------
+106                        WAIT_R: begin
+107        		    /* VCS coverage_off */
+108                            if (axi_rvalid && axi_rready) begin
+                               <font color = "green">-5-</font>  
+109        	            
+110                                state         <= IDLE;
+           <font color = "green">                        ==></font>
+111                                flush_pending <= 1'b0;
+112                            end
+                               MISSING_ELSE
+           <font color = "green">                    ==></font>
+113        		    /* VCS coverage_on */
+114                        end
+115        
+116                        //-------------------------------------------------
+117                        // Illegal / unreachable-by-design encoding recovery.
+118                        // 2 bits gives 4 encodings but only 3 are used
+119                        // (IDLE/ADDR/WAIT_R); without this branch a glitch,
+120                        // reset race, or forced fault (2'b11) leaves `state`
+121                        // permanently latched since no other logic ever
+122                        // rewrites it -> FSM hangs forever.
+123                        //-------------------------------------------------
+124                        default: begin
+125                            state         <= IDLE;
+           <font color = "green">                    ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>-5-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>IDLE </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>ADDR </td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>ADDR </td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>WAIT_R </td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>WAIT_R </td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>default</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+138                if (!rst_n) begin
+                   <font color = "green">-1-</font>  
+139                    instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+           <font color = "green">            ==></font>
+140                    pc_current_o             <= {ADDR_WIDTH{1'b0}};
+141                    fetch_valid              <= 1'b0;
+142                    instruction_access_fault <= 1'b0;
+143                end
+144                else begin
+145        
+146                    fetch_valid              <= 1'b0;
+147                    instruction_access_fault <= 1'b0;
+148        	    /* VCS coverage_off */
+149                    if ((state == WAIT_R) &&
+                       <font color = "green">-2-</font>  
+150                        axi_rvalid &&
+151                        axi_rready) begin
+152        	    /* VCS coverage_on */
+153        
+154                        if (flush_i || flush_pending) begin
+                           <font color = "green">-3-</font>  
+155                            instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+           <font color = "green">                    ==></font>
+156                            pc_current_o             <= {ADDR_WIDTH{1'b0}};
+157                            fetch_valid              <= 1'b0;
+158                            instruction_access_fault <= 1'b0;
+159                        end
+160                        else begin
+161                            pc_current_o <= pc_latched;
+162        
+163                            // Successful AXI response
+164                            if (axi_rresp == 2'b00) begin
+                               <font color = "green">-4-</font>  
+165                                instr_fetch_out <= axi_rdata;
+           <font color = "green">                        ==></font>
+166                                fetch_valid     <= 1'b1;
+167                            end
+168                            else begin
+169                                instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+           <font color = "green">                        ==></font>
+170                                pc_current_o             <= {ADDR_WIDTH{1'b0}};
+171                                instruction_access_fault <= 1'b1;
+172                            end
+173                        end
+174                    end
+                       MISSING_ELSE
+           <font color = "green">            ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul name="inst_tag_0">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#FSM">FSM</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+  <ul name="tag_InstructionFetchUnit">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#FSM">FSM</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

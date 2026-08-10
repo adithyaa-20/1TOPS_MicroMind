@@ -2,8 +2,8 @@
 
 module PcSrcCtrlUnit #(
        parameter OPCODE_WIDTH = 7,
-       parameter PC_SRC_WIDTH = 3
-) (
+       parameter PC_SRC_WIDTH = 3)
+(
     input  wire [OPCODE_WIDTH-1:0] op_code_ie,
     input  wire       branch_taken,
     input  wire       trap_taken,

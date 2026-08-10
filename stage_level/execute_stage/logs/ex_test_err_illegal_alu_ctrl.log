@@ -1,0 +1,124 @@
+Command: /home/tops/1TOPS_MicroMind/stage_level/execute_stage/work/simv -cm line+cond+branch+tgl+assert -cm_dir work/cm.vdb -cm_name ex_test_err_illegal_alu_ctrl +UVM_TESTNAME=ex_test_err_illegal_alu_ctrl +UVM_VERBOSITY=UVM_LOW +uvm_set_action=*,*,UVM_ERROR,UVM_DISPLAY|UVM_COUNT|UVM_STOP +uvm_max_quit_count=1 -sv_seed 15409 -l logs/ex_test_err_illegal_alu_ctrl.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug 10 11:01 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test ex_test_err_illegal_alu_ctrl...
+UVM_INFO ExecuteStage_test.sv(80) @ 0: uvm_test_top [EX_TEST] reset handled by ExecuteStage_tb_top; waiting for rst_n deassertion
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 45000: uvm_test_top.env.sb.model [EX_DEBUG] t=45000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 55000: uvm_test_top.env.sb.model [EX_DEBUG] t=55000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 65000: uvm_test_top.env.sb.model [EX_DEBUG] t=65000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x2c alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 75000: uvm_test_top.env.sb.model [EX_DEBUG] t=75000 fw_1=1 rd_1_ie=0x26bdc910 fw_reg_model=0x0 data_1=0x26bdc910 alu_ctrl=0x2d alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 85000: uvm_test_top.env.sb.model [EX_DEBUG] t=85000 fw_1=1 rd_1_ie=0xc5137770 fw_reg_model=0x0 data_1=0xc5137770 alu_ctrl=0x2e alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 95000: uvm_test_top.env.sb.model [EX_DEBUG] t=95000 fw_1=1 rd_1_ie=0x3e8eb851 fw_reg_model=0x0 data_1=0x3e8eb851 alu_ctrl=0x2f alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 105000: uvm_test_top.env.sb.model [EX_DEBUG] t=105000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x30 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 115000: uvm_test_top.env.sb.model [EX_DEBUG] t=115000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x31 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 125000: uvm_test_top.env.sb.model [EX_DEBUG] t=125000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x32 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 135000: uvm_test_top.env.sb.model [EX_DEBUG] t=135000 fw_1=1 rd_1_ie=0x971bbfcf fw_reg_model=0x0 data_1=0x971bbfcf alu_ctrl=0x33 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 145000: uvm_test_top.env.sb.model [EX_DEBUG] t=145000 fw_1=1 rd_1_ie=0xf1100673 fw_reg_model=0x0 data_1=0xf1100673 alu_ctrl=0x34 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 155000: uvm_test_top.env.sb.model [EX_DEBUG] t=155000 fw_1=1 rd_1_ie=0x1 fw_reg_model=0x0 data_1=0x1 alu_ctrl=0x35 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 165000: uvm_test_top.env.sb.model [EX_DEBUG] t=165000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x36 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 175000: uvm_test_top.env.sb.model [EX_DEBUG] t=175000 fw_1=1 rd_1_ie=0x7e54033a fw_reg_model=0x0 data_1=0x7e54033a alu_ctrl=0x37 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 185000: uvm_test_top.env.sb.model [EX_DEBUG] t=185000 fw_1=1 rd_1_ie=0x4d24809 fw_reg_model=0x0 data_1=0x4d24809 alu_ctrl=0x38 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 195000: uvm_test_top.env.sb.model [EX_DEBUG] t=195000 fw_1=1 rd_1_ie=0x627b7623 fw_reg_model=0x0 data_1=0x627b7623 alu_ctrl=0x39 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 205000: uvm_test_top.env.sb.model [EX_DEBUG] t=205000 fw_1=1 rd_1_ie=0x686ae03a fw_reg_model=0x0 data_1=0x686ae03a alu_ctrl=0x3a alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 215000: uvm_test_top.env.sb.model [EX_DEBUG] t=215000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x3b alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 225000: uvm_test_top.env.sb.model [EX_DEBUG] t=225000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x3c alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 235000: uvm_test_top.env.sb.model [EX_DEBUG] t=235000 fw_1=1 rd_1_ie=0x53d0aa0c fw_reg_model=0x0 data_1=0x53d0aa0c alu_ctrl=0x3d alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 245000: uvm_test_top.env.sb.model [EX_DEBUG] t=245000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x3e alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 255000: uvm_test_top.env.sb.model [EX_DEBUG] t=255000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x3f alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 265000: uvm_test_top.env.sb.model [EX_DEBUG] t=265000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 275000: uvm_test_top.env.sb.model [EX_DEBUG] t=275000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 285000: uvm_test_top.env.sb.model [EX_DEBUG] t=285000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 295000: uvm_test_top.env.sb.model [EX_DEBUG] t=295000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 305000: uvm_test_top.env.sb.model [EX_DEBUG] t=305000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 315000: uvm_test_top.env.sb.model [EX_DEBUG] t=315000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 325000: uvm_test_top.env.sb.model [EX_DEBUG] t=325000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 335000: uvm_test_top.env.sb.model [EX_DEBUG] t=335000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 345000: uvm_test_top.env.sb.model [EX_DEBUG] t=345000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 355000: uvm_test_top.env.sb.model [EX_DEBUG] t=355000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 365000: uvm_test_top.env.sb.model [EX_DEBUG] t=365000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 375000: uvm_test_top.env.sb.model [EX_DEBUG] t=375000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 385000: uvm_test_top.env.sb.model [EX_DEBUG] t=385000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 395000: uvm_test_top.env.sb.model [EX_DEBUG] t=395000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 405000: uvm_test_top.env.sb.model [EX_DEBUG] t=405000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 415000: uvm_test_top.env.sb.model [EX_DEBUG] t=415000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 425000: uvm_test_top.env.sb.model [EX_DEBUG] t=425000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 435000: uvm_test_top.env.sb.model [EX_DEBUG] t=435000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 445000: uvm_test_top.env.sb.model [EX_DEBUG] t=445000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 455000: uvm_test_top.env.sb.model [EX_DEBUG] t=455000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 465000: uvm_test_top.env.sb.model [EX_DEBUG] t=465000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 475000: uvm_test_top.env.sb.model [EX_DEBUG] t=475000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 485000: uvm_test_top.env.sb.model [EX_DEBUG] t=485000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 495000: uvm_test_top.env.sb.model [EX_DEBUG] t=495000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 505000: uvm_test_top.env.sb.model [EX_DEBUG] t=505000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 515000: uvm_test_top.env.sb.model [EX_DEBUG] t=515000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 525000: uvm_test_top.env.sb.model [EX_DEBUG] t=525000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 535000: uvm_test_top.env.sb.model [EX_DEBUG] t=535000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 545000: uvm_test_top.env.sb.model [EX_DEBUG] t=545000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 555000: uvm_test_top.env.sb.model [EX_DEBUG] t=555000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 565000: uvm_test_top.env.sb.model [EX_DEBUG] t=565000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(506) @ 575000: uvm_test_top.env.sb.model [EX_DEBUG] t=575000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 585000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ExecuteStage_coverage.sv(173) @ 585000: uvm_test_top.env.cov [EX_COV] Coverage: opcode=40.0% alu_ctrl=33.3% result_src=66.7% pc_src=28.9% fwd=41.7% mem=51.0% misalign=50.0% muldiv_special=50.0%
+UVM_INFO ExecuteStage_scoreboard.sv(804) @ 585000: uvm_test_top.env.sb [EX_SB] Scoreboard summary: checked=54 mismatches=0 x/z=0
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 585000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 585000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   61
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[EX_COV]     1
+[EX_DEBUG]    54
+[EX_SB]     1
+[EX_TEST]     1
+[RNTST]     1
+[TEST_DONE]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time               585000
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 585000 ps
+CPU Time:      0.200 seconds;       Data structure size:   0.9Mb
+Mon Aug 10 11:01:11 2026

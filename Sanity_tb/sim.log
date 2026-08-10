@@ -1,0 +1,83 @@
+Command: /home/tops/1TOPS_MicroMind/Sanity_tb/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug 10 10:57 2026
+==============================================
+  RV32IM CORE SANITY TESTBENCH
+  Reset PC : 0x00000000
+  IMEM base: 0x00010000
+  DMEM base: 0x00020000
+==============================================
+
+[RESET] Released. Core fetching from PC=0x00000000
+
+[GROUP 1] Arithmetic Tests
+  [FAIL] ADDI x1,x0,5 expected=5 got=0
+  [FAIL] ADD x3,x1,x2 expected=9 got=0
+  [FAIL] SUB x4,x3,x1 expected=4 got=0
+  [FAIL] AND x5,x1,x2 expected=1 got=0
+  [FAIL] OR x6,x1,x2 expected=7 got=0
+  [FAIL] XOR x7,x1,x2 expected=6 got=0
+  [FAIL] SLL x8,x1,x2 expected=4 got=0
+  [FAIL] LUI expected=0x12345000 got=0x00000000
+  [FAIL] SLTI expected=1 got=0
+
+[GROUP 2] Branch Tests
+  [FAIL] BEQ taken: expected=1 got=0
+  [FAIL] BEQ not-taken: expected=2 got=0
+  [FAIL] BNE taken: expected=3 got=0
+  [FAIL] BLT taken: expected=4 got=0
+  [FAIL] BGE taken: expected=5 got=0
+  [FAIL] BLTU taken: expected=6 got=0
+
+[GROUP 3] Jump Tests
+  [FAIL] JAL: expected x2=1 got=0
+  [FAIL] JALR: expected x3=2 got=0
+
+[GROUP 4] Load/Store Tests
+  [FAIL] SW/LW: expected=0xDEA got=0x00000000
+  [FAIL] SH/LH sign-ext: expected=0xFFFFFFFF got=0x00000000
+  [FAIL] LHU zero-ext: expected=0x0000FFFF got=0x00000000
+  [FAIL] SB/LBU: expected=0xAB got=0x00000000
+
+[GROUP 5] M-Extension Tests
+  [FAIL] MUL expected=42 got=0
+  [FAIL] DIV expected=7 got=0
+  [FAIL] REM expected=1 got=0
+  [FAIL] DIV-by-zero expected=0xFFFFFFFF got=0x00000000
+
+[GROUP 6] Data Hazard Tests
+  [FAIL] RAW EX-EX forward: expected=10 got=0
+  [FAIL] RAW load-use: expected=0xAA got=0x00000000
+  [FAIL] WAW: expected=10 got=0
+  [FAIL] RAR: expected=10 got=0
+
+[GROUP 7] Control Hazard Tests
+  [FAIL] Control hazard flush: expected=1 got=0
+  [FAIL] Dense branch flush: expected=2 got=0
+
+[GROUP 8] Structural Hazard Tests
+  [FAIL] MDU stall: expected=84 got=0
+
+[GROUP 9] Interrupt Tests
+  [IRQ]  irq_external asserted at time 7725000
+  [FAIL] IRQ: trap handler never ran dmem[0]=0
+  [IRQ]  irq_timer asserted at time 8235000
+  [INFO] Timer IRQ fired — verify in waveform
+  [IRQ]  irq_software asserted at time 8545000
+  [INFO] Software IRQ fired — verify in waveform
+
+==============================================
+  SANITY TB COMPLETE
+  PASS : 2
+  FAIL : 33
+  TOTAL: 35
+  RESULT: 33 TEST(S) FAILED
+==============================================
+
+$finish called from file "core_sanity_tb.sv", line 272.
+$finish at simulation time              8755000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 8755000 ps
+CPU Time:      0.120 seconds;       Data structure size:   0.2Mb
+Mon Aug 10 10:57:38 2026

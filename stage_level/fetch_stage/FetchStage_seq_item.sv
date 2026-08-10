@@ -16,6 +16,19 @@
 // running -- everything downstream (driver, sequences, scoreboard)
 // keys off these symbolic names, not raw values, so a single edit
 // here should be enough to correct it project-wide.
+//
+// NOTE on spurious_arready/spurious_rvalid (removed 2026-07-20):
+// these were originally modeled as per-item fields, but the
+// driver's item-per-cycle handoff (latest_resp_item, overwritten
+// every clock) races against axi_memory_responder()'s multi-cycle
+// polling loop, so a single-cycle injection request set here could
+// be silently overwritten before the responder ever samples it.
+// Moved to sticky driver-owned flags (FetchStage_driver.pending_*)
+// set directly by the test, matching the uvm_hdl_force pattern
+// already used by FetchStage_illegal_state_test for similar
+// exact-cycle-timing needs. fault_rresp remains item-based since
+// it is sampled at a non-racy point (end of an in-flight AXI
+// transaction the responder is already actively servicing).
 //=============================================================
 `ifndef FETCHSTAGE_SEQ_ITEM_SV
 `define FETCHSTAGE_SEQ_ITEM_SV
@@ -54,12 +67,18 @@ class FetchStage_seq_item extends uvm_sequence_item;
   //-----------------------------------------------------------
   rand bit [31:0] rdata;
   rand int        resp_latency;   // extra cycles before RVALID
-  rand bit        inject_fault;   // forces RRESP = SLVERR
+  rand bit        inject_fault;   // forces RRESP != OKAY (see fault_rresp)
   rand bit        force_buffer_full; // future hook: currently
                                       // Buffer_full is DUT-internal
                                       // and cannot be forced from
                                       // outside; kept for scoreboard
                                       // bookkeeping / TC-IF-020 intent
+
+  // Expanded fault response coding -- closes InstructionFetchUnit
+  // axi_rresp[0] toggle gap (driver previously only ever produced
+  // 2'b10/SLVERR). Sampled non-racily at end of an in-flight AXI
+  // transaction, so item-based encoding is safe here.
+  rand bit [1:0] fault_rresp;
 
   constraint c_latency { resp_latency inside {[0:8]}; }
 
@@ -80,6 +99,11 @@ class FetchStage_seq_item extends uvm_sequence_item;
 
   constraint c_rare_fault { inject_fault dist {0 := 95, 1 := 5}; }
 
+  constraint c_fault_rresp {
+    fault_rresp inside {2'b01, 2'b10, 2'b11};
+    fault_rresp dist {2'b01 := 1, 2'b10 := 1, 2'b11 := 1};
+  }
+
   `uvm_object_utils_begin(FetchStage_seq_item)
     `uvm_field_int(pc_src,            UVM_ALL_ON)
     `uvm_field_int(pc_freeze,         UVM_ALL_ON)
@@ -93,6 +117,7 @@ class FetchStage_seq_item extends uvm_sequence_item;
     `uvm_field_int(resp_latency,      UVM_ALL_ON)
     `uvm_field_int(inject_fault,      UVM_ALL_ON)
     `uvm_field_int(force_buffer_full, UVM_ALL_ON)
+    `uvm_field_int(fault_rresp,       UVM_ALL_ON)
   `uvm_object_utils_end
 
   function new(string name = "FetchStage_seq_item");

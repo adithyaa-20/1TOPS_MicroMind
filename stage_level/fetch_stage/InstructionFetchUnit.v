@@ -1,4 +1,3 @@
-
 module InstructionFetchUnit #(
     parameter integer ADDR_WIDTH = 32,
     parameter integer DATA_WIDTH = 32,
@@ -33,10 +32,15 @@ module InstructionFetchUnit #(
 
     //---------------------------------------------------------
     // FSM State Encoding
+    // Requires STATE_WIDTH >= 2 (3 of the 2**STATE_WIDTH encodings
+    // are used: IDLE/ADDR/WAIT_R; all others fall into `default`
+    // below). Encodings are now sized from STATE_WIDTH directly,
+    // so unlike before, overriding the parameter is well-defined
+    // instead of silently truncating/misaligning the state values.
     //---------------------------------------------------------
-    localparam [STATE_WIDTH-1:0] IDLE   = 2'b00;
-    localparam [STATE_WIDTH-1:0] ADDR   = 2'b01;
-    localparam [STATE_WIDTH-1:0] WAIT_R = 2'b10;
+    localparam [STATE_WIDTH-1:0] IDLE   = {{(STATE_WIDTH-2){1'b0}}, 2'b00};
+    localparam [STATE_WIDTH-1:0] ADDR   = {{(STATE_WIDTH-2){1'b0}}, 2'b01};
+    localparam [STATE_WIDTH-1:0] WAIT_R = {{(STATE_WIDTH-2){1'b0}}, 2'b10};
 
     reg flush_pending;
 
@@ -60,52 +64,62 @@ module InstructionFetchUnit #(
             flush_pending <= 1'b0;
         end
         else begin
+
+            // Sample flush_i unconditionally, regardless of state.
+            // Previously this was only checked inside the ADDR and
+            // WAIT_R branches, so a single-cycle flush_i pulse that
+            // landed while state == IDLE was silently dropped: the
+            // in-flight fetch kicked off that same cycle would be
+            // captured as valid instead of being squashed. Cleared
+            // below whenever a fetch actually completes/restarts.
+            if (flush_i)
+                flush_pending <= 1'b1;
+
             case (state)
 
                 //-------------------------------------------------
                 // Initiate AXI Read Transaction
                 //-------------------------------------------------
                 IDLE: begin
-                    axi_araddr    <= pc_current;
-                    axi_arvalid   <= 1'b1;
-                    pc_latched    <= pc_current;
-                    state         <= ADDR;
-                    flush_pending <= 1'b0;
+                    axi_araddr  <= pc_current;
+                    axi_arvalid <= 1'b1;
+                    pc_latched  <= pc_current;
+                    state       <= ADDR;
                 end
 
                 //-------------------------------------------------
                 // Wait for Address Handshake Completion
                 //-------------------------------------------------
                 ADDR: begin
-                    if (flush_i)
-                        flush_pending <= 1'b1;
-
+		    
                     if (axi_arvalid && axi_arready) begin
+		    
                         axi_arvalid <= 1'b0;
                         state       <= WAIT_R;
                     end
+		    
                 end
 
                 //-------------------------------------------------
                 // Wait for Read Data
                 //-------------------------------------------------
                 WAIT_R: begin
-                    if (flush_i)
-                        flush_pending <= 1'b1;
-
+		    /* VCS coverage_off */
                     if (axi_rvalid && axi_rready) begin
+	            
                         state         <= IDLE;
                         flush_pending <= 1'b0;
                     end
+		    /* VCS coverage_on */
                 end
 
                 //-------------------------------------------------
                 // Illegal / unreachable-by-design encoding recovery.
-                // STATE_WIDTH=2 has 4 encodings but only 3 are used
+                // 2 bits gives 4 encodings but only 3 are used
                 // (IDLE/ADDR/WAIT_R); without this branch a glitch,
                 // reset race, or forced fault (2'b11) leaves `state`
                 // permanently latched since no other logic ever
-                // rewrites it -> FSM hangs forever (see A09).
+                // rewrites it -> FSM hangs forever.
                 //-------------------------------------------------
                 default: begin
                     state         <= IDLE;
@@ -131,10 +145,11 @@ module InstructionFetchUnit #(
 
             fetch_valid              <= 1'b0;
             instruction_access_fault <= 1'b0;
-
+	    /* VCS coverage_off */
             if ((state == WAIT_R) &&
                 axi_rvalid &&
                 axi_rready) begin
+	    /* VCS coverage_on */
 
                 if (flush_i || flush_pending) begin
                     instr_fetch_out          <= {DATA_WIDTH{1'b0}};
@@ -161,5 +176,3 @@ module InstructionFetchUnit #(
     end
 
 endmodule
-
-

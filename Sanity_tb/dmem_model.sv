@@ -44,7 +44,7 @@ module dmem_model #(
     rstate_t rstate;
     logic [31:0] raddr_latch;
 
-    always_ff @(posedge clk or negedge rst_n) begin
+    always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             s_awready   <= 1'b0;
             s_wready    <= 1'b0;

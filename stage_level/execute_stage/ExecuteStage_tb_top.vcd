@@ -1,0 +1,1403 @@
+$date
+	Mon Aug 10 10:27:51 2026
+$end
+
+$version
+	Synopsys VCS version U-2023.03_Full64
+$end
+
+$timescale
+	1ps
+$end
+
+$comment Csum: 1 6186aaa69c4c7037 $end
+
+
+$scope module ExecuteStage_tb_top $end
+$var reg 1 ! clk $end
+$var reg 1 " rst_n $end
+
+$scope begin unnamed$$_vcs_4 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_0 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_1 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_2 $end
+$upscope $end
+
+
+$scope begin unnamed$$_vcs_3 $end
+$upscope $end
+
+
+$scope module ex_if $end
+$var reg 1 # clk $end
+$var reg 1 $ rst_n $end
+$var reg 7 % op_code_ie [6:0] $end
+$var reg 3 & fn_3_ie [2:0] $end
+$var reg 1 ' mem_wr_ie $end
+$var reg 1 ( mem_r_ie $end
+$var reg 1 ) alu_src_ie $end
+$var reg 6 * alu_ctrl_ie [5:0] $end
+$var reg 3 + result_src_ie [2:0] $end
+$var reg 32 , rd_1_ie [31:0] $end
+$var reg 32 - rd_2_ie [31:0] $end
+$var reg 32 . pc_out_ie [31:0] $end
+$var reg 32 / imm_ex_ie [31:0] $end
+$var reg 32 0 pc_next_ie [31:0] $end
+$var reg 1 1 inst_decoder_mret $end
+$var reg 1 2 trap_taken $end
+$var reg 1 3 fw_1 $end
+$var reg 1 4 fw_2 $end
+$var reg 32 5 csr_rdata [31:0] $end
+$var reg 3 6 pc_src [2:0] $end
+$var reg 32 7 pc_target_o [31:0] $end
+$var reg 32 8 jalr_pc [31:0] $end
+$var reg 1 9 inst_addr_misaligned $end
+$var reg 32 : load_data [31:0] $end
+$var reg 1 ; stall_d $end
+$var reg 1 < load_fault $end
+$var reg 1 = store_fault $end
+$var reg 1 > md_busy $end
+$var reg 32 ? result [31:0] $end
+$var reg 32 @ bad_address [31:0] $end
+$var reg 1 A misalign_load $end
+$var reg 1 B misalign_store $end
+
+$scope task _$$txp______assert_a_no_x_result $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_no_x_pc_src $end
+$upscope $end
+
+
+$scope task _$$txp______assert_a_jalr_lsb_clear $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_no_x_result $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_no_x_pc_src $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_jalr_lsb_clear $end
+$upscope $end
+
+$upscope $end
+
+
+$scope module axi_if $end
+$var reg 1 C clk $end
+$var reg 1 D rst_n $end
+$var reg 32 E araddr [31:0] $end
+$var reg 1 F arvalid $end
+$var reg 1 G arready $end
+$var reg 32 H rdata [31:0] $end
+$var reg 2 I rresp [1:0] $end
+$var reg 1 J rvalid $end
+$var reg 1 K rready $end
+$var reg 32 L awaddr [31:0] $end
+$var reg 1 M awvalid $end
+$var reg 1 N awready $end
+$var reg 32 O wdata [31:0] $end
+$var reg 4 P wstrb [3:0] $end
+$var reg 1 Q wvalid $end
+$var reg 1 R wready $end
+$var reg 2 S bresp [1:0] $end
+$var reg 1 T bvalid $end
+$var reg 1 U bready $end
+$var reg 1 V r_outstanding $end
+$var reg 1 W w_outstanding $end
+
+$scope task _$$txp______assert_a_one_hot_outstanding $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_ar_stable $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_aw_stable $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_w_stable $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_bready_bound $end
+$upscope $end
+
+
+$scope task _$$txp_fail_action_a_one_hot_outstanding $end
+$upscope $end
+
+$upscope $end
+
+
+$scope module u_dut $end
+$var reg 1 X clk $end
+$var reg 1 Y rst_n $end
+$var reg 7 Z op_code_ie [6:0] $end
+$var reg 3 [ fn_3_ie [2:0] $end
+$var reg 1 \ mem_wr_ie $end
+$var reg 1 ] mem_r_ie $end
+$var reg 1 ^ alu_src_ie $end
+$var reg 6 _ alu_ctrl_ie [5:0] $end
+$var reg 3 ` result_src_ie [2:0] $end
+$var reg 32 a rd_1_ie [31:0] $end
+$var reg 32 b rd_2_ie [31:0] $end
+$var reg 32 c pc_out_ie [31:0] $end
+$var reg 32 d imm_ex_ie [31:0] $end
+$var reg 32 e pc_next_ie [31:0] $end
+$var reg 1 f inst_decoder_mret $end
+$var reg 1 g trap_taken $end
+$var reg 1 h fw_1 $end
+$var reg 1 i fw_2 $end
+$var reg 32 j csr_rdata [31:0] $end
+$var reg 32 k d_axi_araddr [31:0] $end
+$var reg 1 l d_axi_arvalid $end
+$var reg 1 m d_axi_arready $end
+$var reg 32 n d_axi_rdata [31:0] $end
+$var reg 2 o d_axi_rresp [1:0] $end
+$var reg 1 p d_axi_rvalid $end
+$var reg 1 q d_axi_rready $end
+$var reg 32 r d_axi_awaddr [31:0] $end
+$var reg 1 s d_axi_awvalid $end
+$var reg 1 t d_axi_awready $end
+$var reg 32 u d_axi_wdata [31:0] $end
+$var reg 4 v d_axi_wstrb [3:0] $end
+$var reg 1 w d_axi_wvalid $end
+$var reg 1 x d_axi_wready $end
+$var reg 2 y d_axi_bresp [1:0] $end
+$var reg 1 z d_axi_bvalid $end
+$var reg 1 { d_axi_bready $end
+$var reg 3 | pc_src [2:0] $end
+$var reg 32 } pc_target_o [31:0] $end
+$var reg 32 ~ jalr_pc [31:0] $end
+$var reg 1 "! inst_addr_misaligned $end
+$var reg 32 "" load_data [31:0] $end
+$var reg 1 "# stall_d $end
+$var reg 1 "$ load_fault $end
+$var reg 1 "% store_fault $end
+$var reg 1 "& md_busy $end
+$var reg 1 "' branch_taken_o $end
+$var reg 32 "( result [31:0] $end
+$var reg 32 ") bad_address [31:0] $end
+$var reg 1 "* misalign_load $end
+$var reg 1 "+ misalign_store $end
+$var reg 32 ", data_1 [31:0] $end
+$var reg 32 "- data_2_fw2 [31:0] $end
+$var reg 32 ". data_2 [31:0] $end
+$var reg 32 "/ alu_result [31:0] $end
+$var reg 1 "0 branch_taken $end
+$var reg 32 "1 pc_target [31:0] $end
+$var reg 32 "2 md_result [31:0] $end
+$var reg 6 "3 alu_op [5:0] $end
+$var reg 32 "4 alu_result_fw_reg [31:0] $end
+
+$scope module u_pc_src_ctrl $end
+$var wire 7 "5 op_code_ie [6:0] $end
+$var wire 1 "6 branch_taken $end
+$var wire 1 "7 trap_taken $end
+$var wire 1 "8 inst_decoder_mret $end
+$var reg 3 "9 pc_src [2:0] $end
+$upscope $end
+
+
+$scope module u_alu $end
+$var wire 32 ": data_1 [31:0] $end
+$var wire 32 "; data_2 [31:0] $end
+$var wire 6 "< alu_ctrl [5:0] $end
+$var reg 32 "= alu_result [31:0] $end
+$var reg 1 "> branch_taken $end
+$upscope $end
+
+
+$scope module u_lsb_clear $end
+$var wire 32 "? alu_result [31:0] $end
+$var wire 6 "@ alu_op [5:0] $end
+$var wire 32 "A jalr_pc [31:0] $end
+$var wire 1 "B instruction_address_misalign $end
+$upscope $end
+
+
+$scope module u_data_bus $end
+$var wire 1 "C clk $end
+$var wire 1 "D rst_n $end
+$var wire 1 "E mem_r $end
+$var wire 1 "F mem_wr $end
+$var wire 3 "G funct3 [2:0] $end
+$var wire 32 "H alu_result [31:0] $end
+$var wire 32 "I rd2 [31:0] $end
+$var reg 32 "J load_data [31:0] $end
+$var wire 1 "K stall_d $end
+$var reg 1 "L load_fault $end
+$var reg 1 "M store_fault $end
+$var wire 1 "N misalign_load $end
+$var wire 1 "O misalign_store $end
+$var reg 32 "P axi_araddr [31:0] $end
+$var reg 1 "Q axi_arvalid $end
+$var wire 1 "R axi_arready $end
+$var wire 32 "S axi_rdata [31:0] $end
+$var wire 2 "T axi_rresp [1:0] $end
+$var wire 1 "U axi_rvalid $end
+$var wire 1 "V axi_rready $end
+$var reg 32 "W axi_awaddr [31:0] $end
+$var reg 1 "X axi_awvalid $end
+$var wire 1 "Y axi_awready $end
+$var reg 32 "Z axi_wdata [31:0] $end
+$var reg 4 "[ axi_wstrb [3:0] $end
+$var reg 1 "\ axi_wvalid $end
+$var wire 1 "] axi_wready $end
+$var wire 2 "^ axi_bresp [1:0] $end
+$var wire 1 "_ axi_bvalid $end
+$var wire 1 "` axi_bready $end
+$var reg 3 "a state [2:0] $end
+$var wire 2 "b mem_size [1:0] $end
+$var reg 1 "c aw_hs_done $end
+$var reg 1 "d w_hs_done $end
+$var reg 3 "e load_funct3_r [2:0] $end
+$var reg 2 "f load_byte_addr [1:0] $end
+$var wire 1 "g aw_done_now $end
+$var wire 1 "h w_done_now $end
+$var wire 1 "i misaligned $end
+$var reg 4 "j wstrb_gen [3:0] $end
+$var reg 32 "k wdata_gen [31:0] $end
+$var wire 8 "l load_byte_sel [7:0] $end
+$var wire 16 "m load_half_sel [15:0] $end
+$var reg 32 "n load_value_ext [31:0] $end
+$upscope $end
+
+
+$scope module u_muldiv $end
+$var wire 1 "o clk $end
+$var wire 1 "p rst_n $end
+$var wire 6 "q alu_ctrl [5:0] $end
+$var wire 32 "r rd_1 [31:0] $end
+$var wire 32 "s rd_2 [31:0] $end
+$var reg 32 "t md_result [31:0] $end
+$var reg 1 "u md_busy $end
+$var wire 1 "v mul_en $end
+$var reg 64 "w product [63:0] $end
+$var wire 64 "x product_next [63:0] $end
+$var wire 64 "y neg_product_next [63:0] $end
+$var reg 64 "z m_reg [63:0] $end
+$var reg 32 "{ q_reg [31:0] $end
+$var reg 1 "| mul_active $end
+$var reg 1 "} negate_mul_result $end
+$var wire 1 "~ div_en $end
+$var reg 33 #! remainder [32:0] $end
+$var reg 32 #" quotient [31:0] $end
+$var reg 32 ## divisor [31:0] $end
+$var wire 65 #$ shifted_value [64:0] $end
+$var wire 33 #% temp_remainder [32:0] $end
+$var wire 32 #& quotient_next [31:0] $end
+$var reg 1 #' div_active $end
+$var reg 1 #( negate_quotient $end
+$var reg 1 #) negate_remainder $end
+$var reg 6 #* count [5:0] $end
+$var reg 6 #+ alu_ctrl_reg [5:0] $end
+$var reg 1 #, shortcut_pending $end
+$var wire 32 #- abs_rd1 [31:0] $end
+$var wire 32 #. abs_rd2 [31:0] $end
+$upscope $end
+
+
+$scope module u_result_mux $end
+$var wire 32 #/ alu_result [31:0] $end
+$var wire 32 #0 rd_mem [31:0] $end
+$var wire 32 #1 pc_next [31:0] $end
+$var wire 32 #2 pc_target [31:0] $end
+$var wire 32 #3 imm_ex [31:0] $end
+$var wire 32 #4 md_result [31:0] $end
+$var wire 32 #5 csr_rdata [31:0] $end
+$var wire 3 #6 result_src_ie [2:0] $end
+$var reg 32 #7 result [31:0] $end
+$upscope $end
+
+$upscope $end
+
+$upscope $end
+
+$enddefinitions $end
+
+#0
+$dumpvars
+0!
+0"
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx @
+b00000000000000000000000000000000 ?
+b00000000000000000000000000000000 :
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0 8
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 7
+bxxx 6
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 5
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 0
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx /
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx .
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ,
+bxxx +
+bxxxxxx *
+bxxx &
+bxxxxxxx %
+bxx S
+b0000 P
+b00000000000000000000000000000000 O
+b00000000000000000000000000000000 L
+bxx I
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx H
+b00000000000000000000000000000000 E
+0"g
+0"c
+0"Q
+0"X
+0"\
+x"i
+x">
+0"L
+0"D
+0"M
+x"6
+0"h
+0"d
+bxxxxxx "<
+bxxxxxx _
+bxxxxxx "3
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "/
+b00000000000000000000000000000000 "4
+b00000000000000000000000000000000 "P
+b00000000000000000000000000000000 "W
+bxx "^
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "S
+bxx "T
+b00000000000000000000000000000000 "Z
+b0000 "[
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ")
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx j
+b00000000000000000000000000000000 k
+b00000000000000000000000000000000 r
+bxx y
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx n
+bxx o
+b00000000000000000000000000000000 u
+b0000 v
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ",
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ".
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "-
+bxxx [
+bxxx "G
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx d
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0 ~
+b00 "f
+bxxxxxxxx "l
+b00000000000000000000000000000000 ""
+b000 "e
+bxxxxxxxxxxxxxxxx "m
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "n
+b00000000000000000000000000000000 "2
+bxx "b
+bxxxxxxx Z
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx e
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx c
+bxxx |
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "1
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx }
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "I
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx b
+b00000000000000000000000000000000 "(
+bxxx `
+b000 "a
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "=
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ":
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ";
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "H
+b00000000000000000000000000000000 "J
+bxxxxxx "@
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "?
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx0 "A
+bxxxxxxx "5
+bxxx "9
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "k
+bxxxx "j
+0#'
+x"~
+0"u
+0"|
+x"v
+0"}
+0#(
+0#)
+0#,
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #-
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #.
+b000000 #+
+b000000 #*
+b00000000000000000000000000000000 ##
+b0000000000000000000000000000000000000000000000000000000000000000 "z
+b00000000000000000000000000000000 "t
+b0000000000000000000000000000000000000000000000000000000000000000 "y
+b0000000000000000000000000000000000000000000000000000000000000000 "w
+b0000000000000000000000000000000000000000000000000000000000000000 "x
+b00000000000000000000000000000000 "{
+b00000000000000000000000000000000 #"
+b00000000000000000000000000000001 #&
+b000000000000000000000000000000000 #!
+b00000000000000000000000000000000000000000000000000000000000000000 #$
+b000000000000000000000000000000000 #%
+b00000000000000000000000000000000 #7
+0$
+0D
+0Y
+x)
+x^
+x3
+xh
+x4
+xi
+x1
+xf
+x(
+x]
+x'
+x\
+x2
+xg
+xG
+xm
+xN
+xt
+xT
+xz
+xJ
+xp
+xR
+xx
+0"V
+0"`
+x"B
+0"K
+x"0
+x"'
+x"N
+x"O
+0"&
+0>
+0l
+0F
+0q
+0K
+0s
+0M
+0w
+0Q
+0{
+0U
+x"!
+x9
+0"#
+0;
+0"$
+0<
+0"%
+0=
+x"*
+xA
+x"+
+xB
+0"C
+0"o
+0X
+0#
+0C
+0V
+0W
+x"F
+x"E
+x"8
+x"7
+x"R
+x"U
+x"Y
+x"]
+x"_
+bxxxxxx "q
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "r
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "s
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #/
+b00000000000000000000000000000000 #0
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #1
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #2
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #3
+b00000000000000000000000000000000 #4
+bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx #5
+bxxx #6
+0"p
+$end
+#5000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#7000
+0G
+0m
+0"R
+b00000000000000000000000000000000 H
+b00000000000000000000000000000000 n
+b00000000000000000000000000000000 "S
+b00 I
+b00 o
+b00 "T
+0J
+0p
+0"U
+0N
+0t
+0"Y
+0R
+0x
+0"]
+b00 S
+b00 y
+b00 "^
+0T
+0z
+0"_
+b0000000 %
+b0000000 Z
+b0000000 "5
+b000 &
+b000 [
+b000 "G
+0'
+0\
+0"F
+0"O
+0"+
+0B
+0(
+0]
+0"E
+0"N
+0"*
+0A
+0)
+0^
+b000000 *
+b000000 _
+b000000 "@
+b000000 "<
+b000 +
+b000 `
+b00000000000000000000000000000000 ,
+b00000000000000000000000000000000 a
+b00000000000000000000000000000000 -
+b00000000000000000000000000000000 b
+b00000000000000000000000000000000 "I
+b00000000000000000000000000000000 .
+b00000000000000000000000000000000 c
+b00000000000000000000000000000000 /
+b00000000000000000000000000000000 d
+b00000000000000000000000000000000 0
+b00000000000000000000000000000000 e
+01
+0f
+0"8
+02
+0g
+0"7
+13
+1h
+14
+1i
+b00000000000000000000000000000000 5
+b00000000000000000000000000000000 j
+b00000000 "l
+b0000000000000000 "m
+b00 "b
+b000000 "q
+b000 #6
+b00000000000000000000000000000000 "r
+b00000000000000000000000000000000 "s
+b00000000000000000000000000000000 #3
+b00000000000000000000000000000000 "1
+b00000000000000000000000000000000 #2
+b00000000000000000000000000000000 }
+b00000000000000000000000000000000 #1
+b00000000000000000000000000000000 #5
+b00000000000000000000000000000000 "n
+b000 "9
+b000 |
+b000 6
+0">
+0"0
+0"'
+0"6
+b00000000000000000000000000000000 "=
+b00000000000000000000000000000000 "/
+b00000000000000000000000000000000 #/
+b00000000000000000000000000000000 "H
+b00000000000000000000000000000000 "?
+b00000000000000000000000000000000 "A
+b00000000000000000000000000000000 ~
+b00000000000000000000000000000000 8
+b00000000000000000000000000000000 ")
+b00000000000000000000000000000000 @
+b00000000000000000000000000000000 "k
+b0001 "j
+0"i
+0"~
+0"v
+0"B
+0"!
+09
+b00000000000000000000000000000000 #-
+b00000000000000000000000000000000 ",
+b00000000000000000000000000000000 ":
+b00000000000000000000000000000000 #.
+b00000000000000000000000000000000 "-
+b00000000000000000000000000000000 ".
+b00000000000000000000000000000000 ";
+b00000000000000000000000000000000 7
+#10000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#15000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#20000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#25000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#30000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#35000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#40000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#45000
+1!
+1#
+1C
+1X
+1"C
+1"o
+1"
+1$
+1D
+1Y
+1"p
+1"D
+#50000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#55000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#57000
+b111 &
+b111 [
+b111 "G
+1)
+1^
+b10000000000000000000000000000000 ,
+b10000000000000000000000000000000 a
+b00000000000000000000000000000001 -
+b00000000000000000000000000000001 b
+b00000000000000000000000000000001 "I
+b01010100001001000110100110100110 .
+b01010100001001000110100110100110 c
+b11111111111111111111111111111111 /
+b11111111111111111111111111111111 d
+b00011000000000010110001001110100 0
+b00011000000000010110001001110100 e
+b11110110000110011100011000111011 5
+b11110110000110011100011000111011 j
+b11 "b
+b10000000000000000000000000000000 "r
+b00000000000000000000000000000001 "s
+b01010100001001000110100110100110 "1
+b01010100001001000110100110100110 #2
+b01010100001001000110100110100110 }
+b11111111111111111111111111111111 #3
+b01010100001001000110100110100101 "1
+b01010100001001000110100110100101 #2
+b01010100001001000110100110100101 }
+b00011000000000010110001001110100 #1
+b11110110000110011100011000111011 #5
+b00000000000000000000000000000001 "k
+b1111 "j
+b10000000000000000000000000000000 #-
+b10000000000000000000000000000000 ",
+b10000000000000000000000000000000 ":
+b00000000000000000000000000000001 #.
+b00000000000000000000000000000001 "-
+b01010100001001000110100110100101 7
+b00000000000000000000000000000001 ".
+b00000000000000000000000000000001 ";
+#60000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#65000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#67000
+b100 &
+b100 [
+b100 "G
+b00100110101111011100100100010000 ,
+b00100110101111011100100100010000 a
+b11001010001010101110111100000101 -
+b11001010001010101110111100000101 b
+b11001010001010101110111100000101 "I
+b10001111101100000000101001000011 .
+b10001111101100000000101001000011 c
+b11111000101011100111100011010111 /
+b11111000101011100111100011010111 d
+b11001001110010000011001001110011 0
+b11001001110010000011001001110011 e
+b01001010010110100001111100110101 5
+b01001010010110100001111100110101 j
+b00 "b
+b00100110101111011100100100010000 "r
+b11001010001010101110111100000101 "s
+b10001111101100000000101001000010 "1
+b10001111101100000000101001000010 #2
+b10001111101100000000101001000010 }
+b11111000101011100111100011010111 #3
+b10001000010111101000001100011010 "1
+b10001000010111101000001100011010 #2
+b10001000010111101000001100011010 }
+b11001001110010000011001001110011 #1
+b01001010010110100001111100110101 #5
+b00000101000001010000010100000101 "k
+b0001 "j
+b00100110101111011100100100010000 #-
+b00100110101111011100100100010000 ",
+b00100110101111011100100100010000 ":
+b00110101110101010001000011111011 #.
+b11001010001010101110111100000101 "-
+b10001000010111101000001100011010 7
+b11001010001010101110111100000101 ".
+b11001010001010101110111100000101 ";
+#70000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#75000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#77000
+b010 &
+b010 [
+b010 "G
+b11000101000100110111011101110000 ,
+b11000101000100110111011101110000 a
+b10010000100011000111010111100001 -
+b10010000100011000111010111100001 b
+b10010000100011000111010111100001 "I
+b00001111001110010011111110101111 .
+b00001111001110010011111110101111 c
+b00001101101011111111111001010010 /
+b00001101101011111111111001010010 d
+b01100000100010000010010010011010 0
+b01100000100010000010010010011010 e
+b10000111100111010011100110111001 5
+b10000111100111010011100110111001 j
+b10 "b
+b11000101000100110111011101110000 "r
+b10010000100011000111010111100001 "s
+b00000111111001111011100010000110 "1
+b00000111111001111011100010000110 #2
+b00000111111001111011100010000110 }
+b00001101101011111111111001010010 #3
+b00011100111010010011111000000001 "1
+b00011100111010010011111000000001 #2
+b00011100111010010011111000000001 }
+b01100000100010000010010010011010 #1
+b10000111100111010011100110111001 #5
+b10010000100011000111010111100001 "k
+b1111 "j
+b00111010111011001000100010010000 #-
+b11000101000100110111011101110000 ",
+b11000101000100110111011101110000 ":
+b01101111011100111000101000011111 #.
+b10010000100011000111010111100001 "-
+b00011100111010010011111000000001 7
+b10010000100011000111010111100001 ".
+b10010000100011000111010111100001 ";
+#80000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#85000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#87000
+b110 &
+b110 [
+b110 "G
+0)
+0^
+b00111110100011101011100001010001 ,
+b00111110100011101011100001010001 a
+b00101101110011011010011100100110 -
+b00101101110011011010011100100110 b
+b00101101110011011010011100100110 "I
+b00101001011111000111011100001111 .
+b00101001011111000111011100001111 c
+b11100100001101000010000000001010 /
+b11100100001101000010000000001010 d
+b01111000100000011011100010100100 0
+b01111000100000011011100010100100 e
+b11011000101000110001000001010011 5
+b11011000101000110001000001010011 j
+b00001101101011111111111001010010 ".
+b00001101101011111111111001010010 ";
+b00111110100011101011100001010001 "r
+b00101101110011011010011100100110 "s
+b00110111001011000111010101100001 "1
+b00110111001011000111010101100001 #2
+b00110111001011000111010101100001 }
+b11100100001101000010000000001010 #3
+b00001101101100001001011100011001 "1
+b00001101101100001001011100011001 #2
+b00001101101100001001011100011001 }
+b01111000100000011011100010100100 #1
+b11011000101000110001000001010011 #5
+b00101101110011011010011100100110 "k
+b00111110100011101011100001010001 #-
+b00111110100011101011100001010001 ",
+b00111110100011101011100001010001 ":
+b00101101110011011010011100100110 #.
+b00101101110011011010011100100110 "-
+b00001101101100001001011100011001 7
+b11100100001101000010000000001010 ".
+b11100100001101000010000000001010 ";
+#90000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#95000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#100000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#105000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#110000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#115000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#120000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#125000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#130000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#135000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#140000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#145000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#150000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#155000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#160000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#165000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#170000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#175000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#180000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#185000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#190000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#195000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#200000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#205000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#210000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#215000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#220000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#225000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#230000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#235000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#240000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#245000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#250000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#255000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#260000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#265000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#270000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#275000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#280000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#285000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#290000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#295000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#300000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#305000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#310000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#315000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#320000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#325000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#330000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#335000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#340000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#345000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#350000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#355000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#360000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#365000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#370000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#375000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#380000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#385000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#390000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#395000
+1!
+1#
+1C
+1X
+1"C
+1"o
+#400000
+0!
+0#
+0C
+0X
+0"C
+0"o
+#405000
+1!
+1#
+1C
+1X
+1"C
+1"o

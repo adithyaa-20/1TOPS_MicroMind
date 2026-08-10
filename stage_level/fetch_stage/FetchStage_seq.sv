@@ -94,6 +94,44 @@ class FetchStage_redirect_seq extends uvm_sequence #(FetchStage_seq_item);
     end
   endtask
 endclass : FetchStage_redirect_seq
+//-------------------------------------------------------------
+// Redirect-while-buffer-full sweep: fills the buffer (28 stall
+// cycles, same margin as FetchStage_buffer_fill_drain_seq) then
+// issues each of the 4 non-NONE redirect kinds (TARGET/JALR/MRET/
+// TRAP) while still full, closing cg_redirect_x_occ's
+// {TARGET,JALR,MRET,TRAP} x BUF_FULL cross bins.
+//-------------------------------------------------------------
+class FetchStage_redirect_buffer_full_seq extends uvm_sequence #(FetchStage_seq_item);
+  `uvm_object_utils(FetchStage_redirect_buffer_full_seq)
+  function new(string name = "FetchStage_redirect_buffer_full_seq");
+    super.new(name);
+  endfunction
+  task body();
+    FetchStage_seq_item item;
+    repeat (28) begin
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; if_id_stall == 1; flush_i == 0; resp_latency == 0; };
+      finish_item(item);
+    end
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_TARGET; if_id_stall == 1; flush_i == 0; };
+    finish_item(item);
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_JALR; if_id_stall == 1; flush_i == 0; };
+    finish_item(item);
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_MRET; if_id_stall == 1; flush_i == 0; };
+    finish_item(item);
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_TRAP; if_id_stall == 1; flush_i == 0; };
+    finish_item(item);
+  endtask
+endclass : FetchStage_redirect_buffer_full_seq
 
 //-------------------------------------------------------------
 // Category B: TC-IF-008 -- PC rollover at address-space boundary
@@ -355,7 +393,7 @@ endclass : FetchStage_stall_seq
 
 //-------------------------------------------------------------
 // Category G: TC-IF-036..039 -- access-fault propagation
-// (drives inject_fault -> memory responder returns RRESP=SLVERR)
+// (drives inject_fault -> memory responder returns RRESP=fault_rresp)
 //-------------------------------------------------------------
 class FetchStage_fault_seq extends uvm_sequence #(FetchStage_seq_item);
   `uvm_object_utils(FetchStage_fault_seq)
@@ -463,5 +501,57 @@ endclass : FetchStage_stress_seq
 // test/tb_top level (asserting rst_n) rather than in-sequence;
 // see FetchStage_test.sv (reset_test) and FetchStage_tb_top.sv.
 //-------------------------------------------------------------
+
+//-------------------------------------------------------------
+// Category J: AXI slave protocol-violation robustness --
+// non-standard RRESP fault codes. Closes InstructionFetchUnit
+// axi_rresp[0] toggle gap (driver previously only ever produced
+// 2'b10/SLVERR).
+//
+// NOTE: the spurious-arready / spurious-rvalid protocol violations
+// (InstructionFetchUnit line 95 {arvalid=0,arready=1} and line
+// 108/149 {rvalid=1,rready=0} condition bins) are NOT driven from
+// this sequence. They require single-cycle timing precision that
+// races against the driver's per-cycle item handoff if routed
+// through sequence items -- see FetchStage_driver.sv header note.
+// Those are instead triggered directly from
+// FetchStage_axi_protocol_viol_test via
+// env.agent.driver.pending_spurious_arready/pending_spurious_rvalid.
+//-------------------------------------------------------------
+class FetchStage_axi_protocol_viol_seq extends uvm_sequence #(FetchStage_seq_item);
+  `uvm_object_utils(FetchStage_axi_protocol_viol_seq)
+
+  function new(string name = "FetchStage_axi_protocol_viol_seq");
+    super.new(name);
+  endfunction
+
+  task body();
+    FetchStage_seq_item item;
+
+    // DECERR (2'b11)
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; inject_fault == 1; fault_rresp == 2'b11; };
+    finish_item(item);
+
+    // reserved/EXOKAY-coded (2'b01)
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; inject_fault == 1; fault_rresp == 2'b01; };
+    finish_item(item);
+
+    // SLVERR (2'b10) -- included for completeness/regression stability
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; inject_fault == 1; fault_rresp == 2'b10; };
+    finish_item(item);
+
+    // recovery cycle
+    item = FetchStage_seq_item::type_id::create("item");
+    start_item(item);
+    item.randomize() with { pc_src == FetchStage_seq_item::PC_SRC_SEQ; inject_fault == 0; flush_i == 0; if_id_stall == 0; };
+    finish_item(item);
+  endtask
+endclass : FetchStage_axi_protocol_viol_seq
 
 `endif

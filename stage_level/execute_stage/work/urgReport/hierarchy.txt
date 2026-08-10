@@ -1,0 +1,27 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT                     
+ 97.55  97.32  96.99  99.27  94.15 100.00 ExecuteStage_tb_top 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE BRANCH ASSERT        
+   93.27 100.00  66.67  99.67 100.00 100.00 axi_if 
+   99.81 --     --      99.62 --     100.00 ex_if  
+   97.33  97.65  98.12  99.21  94.35 --     u_dut  
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE BRANCH ASSERT               
+    100.00 100.00 100.00 100.00 100.00 --     u_alu         
+     96.92  99.01  91.53  99.86  97.30 --     u_data_bus    
+     99.30 --     100.00  98.59 --     --     u_lsb_clear   
+     96.04  96.44  99.58  98.72  89.41 --     u_muldiv      
+    100.00 100.00 --     100.00 100.00 --     u_pc_src_ctrl 
+    100.00 100.00 --     100.00 100.00 --     u_result_mux  
+
+----------------
+SCORE  LINE   COND   TOGGLE BRANCH ASSERT                                    
+ 28.94  31.82  25.00 --      30.00 --     uvm_custom_install_recording       
+  3.20   5.10   3.03   0.00   4.66 --     uvm_custom_install_verdi_recording 
+

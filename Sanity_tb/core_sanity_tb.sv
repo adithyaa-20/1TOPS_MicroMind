@@ -3,10 +3,21 @@
 // RV32IM Core Sanity Testbench
 // Reset   : Active-low asynchronous (rst_n)
 // Memory  : AXI-Lite behavioral models
+//
+// CHANGE (wired to RiscvTop): DUT instantiated. RiscvTop speaks
+// packed axi_lite_req_t/axi_lite_resp_t (from core_memory_pkg);
+// the imem_model/dmem_model behavioral memories speak flat AXI
+// signals. The "AXI pack/unpack glue" block below bridges the
+// two -- it is the exact mirror of the packing RiscvTop itself
+// does at its own boundary, just from the opposite (slave) side.
+// wb_reg_wr/wb_rd/wb_result/wb_pc are now driven by RiscvTop's
+// o_reg_wr/o_rd/o_result/o_pc outputs, so their initializers
+// were dropped (a DUT output port drives them continuously).
 // ============================================================
 `timescale 1ns/1ps
 
 module core_sanity_tb;
+    import core_memory_pkg::*;
 
     // ── Parameters ────────────────────────────────────────────
     parameter RESET_PC      = 32'h0000_0000;
@@ -25,14 +36,14 @@ module core_sanity_tb;
     logic irq_timer    = 0;
     logic irq_software = 0;
 
-    // ── AXI-Lite: Instruction bus ─────────────────────────────
+    // ── AXI-Lite: Instruction bus (flat -- memory-model side) ──
     logic        i_arvalid, i_arready;
     logic [31:0] i_araddr;
     logic        i_rvalid,  i_rready;
     logic [31:0] i_rdata;
     logic [1:0]  i_rresp;
 
-    // ── AXI-Lite: Data bus ────────────────────────────────────
+    // ── AXI-Lite: Data bus (flat -- memory-model side) ─────────
     logic        d_awvalid, d_awready;
     logic [31:0] d_awaddr;
     logic        d_wvalid,  d_wready;
@@ -46,12 +57,18 @@ module core_sanity_tb;
     logic [31:0] d_rdata;
     logic [1:0]  d_rresp;
 
+    // ── AXI-Lite: packed structs -- DUT side ────────────────────
+    axi_lite_req_t   instr_req;
+    axi_lite_resp_t  instr_resp;
+    axi_lite_req_t   data_req;
+    axi_lite_resp_t  data_resp;
+
     // ── Writeback observation ─────────────────────────────────
-    // UPDATE these names when RTL is available
-    logic        wb_reg_wr  = 0;
-    logic [4:0]  wb_rd      = 0;
-    logic [31:0] wb_result  = 0;
-    logic [31:0] wb_pc      = 0;
+    // Driven by RiscvTop's o_reg_wr/o_rd/o_result/o_pc ports below.
+    logic        wb_reg_wr;
+    logic [4:0]  wb_rd;
+    logic [31:0] wb_result;
+    logic [31:0] wb_pc;
 
     // ── Test counters ─────────────────────────────────────────
     integer total_pass = 0;
@@ -89,34 +106,68 @@ module core_sanity_tb;
         .s_rdata  (d_rdata),   .s_rresp  (d_rresp)
     );
 
-    // ── DUT — uncomment when RTL is available ─────────────────
-    /*
-    riscv_core u_core (
+    // ── AXI pack/unpack glue ────────────────────────────────────
+    // Instruction bus: DUT (packed, master) <-> imem_model (flat, slave)
+    assign i_araddr     = instr_req.ar.addr;
+    assign i_arvalid    = instr_req.ar_valid;
+    assign i_rready     = instr_req.r_ready;
+
+    always_comb begin
+        instr_resp           = '0;
+        instr_resp.ar_ready  = i_arready;
+        instr_resp.r.data    = i_rdata;
+        instr_resp.r.resp    = i_rresp;
+        instr_resp.r_valid   = i_rvalid;
+    end
+
+    // Data bus: DUT (packed, master) <-> dmem_model (flat, slave)
+    assign d_araddr   = data_req.ar.addr;
+    assign d_arvalid  = data_req.ar_valid;
+    assign d_rready   = data_req.r_ready;
+
+    assign d_awaddr   = data_req.aw.addr;
+    assign d_awvalid  = data_req.aw_valid;
+
+    assign d_wdata    = data_req.w.data;
+    assign d_wstrb    = data_req.w.strb;
+    assign d_wvalid   = data_req.w_valid;
+
+    assign d_bready   = data_req.b_ready;
+
+    always_comb begin
+        data_resp           = '0;
+        data_resp.ar_ready  = d_arready;
+        data_resp.r.data    = d_rdata;
+        data_resp.r.resp    = d_rresp;
+        data_resp.r_valid   = d_rvalid;
+
+        data_resp.aw_ready  = d_awready;
+        data_resp.w_ready   = d_wready;
+
+        data_resp.b.resp    = d_bresp;
+        data_resp.b_valid   = d_bvalid;
+    end
+
+    // ── DUT ──────────────────────────────────────────────────
+    RiscvTop u_core (
         .clk          (clk),
         .rst_n        (rst_n),
-        .i_arvalid    (i_arvalid), .i_arready(i_arready),
-        .i_araddr     (i_araddr),
-        .i_rvalid     (i_rvalid),  .i_rready (i_rready),
-        .i_rdata      (i_rdata),   .i_rresp  (i_rresp),
-        .d_awvalid    (d_awvalid), .d_awready(d_awready),
-        .d_awaddr     (d_awaddr),
-        .d_wvalid     (d_wvalid),  .d_wready (d_wready),
-        .d_wdata      (d_wdata),   .d_wstrb  (d_wstrb),
-        .d_bvalid     (d_bvalid),  .d_bready (d_bready),
-        .d_bresp      (d_bresp),
-        .d_arvalid    (d_arvalid), .d_arready(d_arready),
-        .d_araddr     (d_araddr),
-        .d_rvalid     (d_rvalid),  .d_rready (d_rready),
-        .d_rdata      (d_rdata),   .d_rresp  (d_rresp),
+
         .irq_external (irq_external),
         .irq_timer    (irq_timer),
         .irq_software (irq_software),
+
+        .instr_req_o  (instr_req),
+        .instr_resp_i (instr_resp),
+
+        .data_req_o   (data_req),
+        .data_resp_i  (data_resp),
+
         .o_reg_wr     (wb_reg_wr),
         .o_rd         (wb_rd),
         .o_result     (wb_result),
         .o_pc         (wb_pc)
     );
-    */
 
     // ── Utility tasks ─────────────────────────────────────────
     task apply_reset();

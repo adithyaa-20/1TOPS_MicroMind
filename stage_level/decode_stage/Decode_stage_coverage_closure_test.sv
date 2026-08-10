@@ -13,13 +13,17 @@ class decode_stage_coverage_closure_test extends decode_stage_base_test; // <-- 
     endfunction
 
     task run_phase(uvm_phase phase);
-        decode_stage_coverage_closure_seq seq;
-        phase.raise_objection(this);
+    	decode_stage_coverage_closure_seq seq;
+    	close_slt_xor_mext_seq seq2;
+    	phase.raise_objection(this);
 
-        seq = decode_stage_coverage_closure_seq::type_id::create("seq");
-        seq.start(env.ds_agent.sqr);
+    	seq = decode_stage_coverage_closure_seq::type_id::create("seq");
+    	seq.start(env.ds_agent.sqr);
 
-        phase.drop_objection(this);
+    	seq2 = close_slt_xor_mext_seq::type_id::create("seq2");
+    	seq2.start(env.ds_agent.sqr);
+
+    	phase.drop_objection(this);
     endtask
 
 endclass : decode_stage_coverage_closure_test

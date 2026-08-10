@@ -533,6 +533,15 @@ module i2c_master_bit_ctrl
                         sda_chk <= 1'b0; // don't check SDA output (SCL low)
                     end
 
+		    default:
+		    begin
+    			c_state <= idle;
+    			cmd_ack <= 1'b0;
+    			scl_oen <= 1'b1;
+    			sda_oen <= 1'b1;
+    			sda_chk <= 1'b0;
+		    end
+
               endcase
       end
 

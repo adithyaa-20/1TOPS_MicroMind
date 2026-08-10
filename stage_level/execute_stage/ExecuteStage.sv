@@ -16,13 +16,7 @@
 //
 //=====================================================================
 
-`include "header.vh"
-`include "PcSrcCtrlUnit.v"
-`include "AluUnit.v"
-`include "DataBus_AXI4Lite.v"
-`include "LsbClear.v"
-`include "ResultMux.v"
-`include "MulDivUnit.v"
+
 
 module ExecuteStage #(
     parameter DATA_WIDTH       = `PC_WIDTH,     // general 32-bit datapath width
@@ -110,7 +104,7 @@ module ExecuteStage #(
     output logic                        stall_d,
     output logic                        load_fault,
     output logic                        store_fault,
-    output logic                        md_busy,
+    output logic                        md_busy,branch_taken_o,
     output logic [DATA_WIDTH-1:0]       result,
     output logic [DATA_WIDTH-1:0]       bad_address,
     output logic                        misalign_load,misalign_store
@@ -127,6 +121,7 @@ module ExecuteStage #(
     logic                   branch_taken;
     logic [PC_WIDTH-1:0]    pc_target;
     logic [DATA_WIDTH-1:0]  md_result;
+    logic [ALU_CTRL_WIDTH-1:0]   alu_op;
 
     //----------------------------------------------------------
     // Registered copy of alu_result, one cycle delayed.
@@ -198,9 +193,7 @@ module ExecuteStage #(
         .data_2       (data_2),
         .alu_ctrl     (alu_ctrl_ie),
         .alu_result   (alu_result),
-        .branch_taken (branch_taken),
-	.misalign_load (misalign_load),
-	.misalign_store (misalign_store)
+        .branch_taken (branch_taken)
     );
 
    
@@ -213,6 +206,7 @@ module ExecuteStage #(
     ) u_lsb_clear (
         .alu_result                    (alu_result),
         .jalr_pc                       (jalr_pc),
+	.alu_op			       (alu_ctrl_ie),	
         .instruction_address_misalign  (inst_addr_misaligned)
     );
 
@@ -236,6 +230,9 @@ module ExecuteStage #(
 
         .load_data   (load_data),
         .stall_d     (stall_d),
+        
+	.misalign_load (misalign_load),
+        .misalign_store (misalign_store),
 
         .load_fault  (load_fault),
         .store_fault (store_fault),
@@ -298,6 +295,6 @@ module ExecuteStage #(
         .result        (result)
     );
 
-    
+    assign branch_taken_o = branch_taken;
 
 endmodule

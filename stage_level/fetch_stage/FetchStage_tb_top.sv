@@ -30,10 +30,15 @@ module FetchStage_tb_top;
   end
 
   initial begin
-    if ($test$plusargs("RESET_MID_TEST")) begin
+    string testname;
+    void'($value$plusargs("UVM_TESTNAME=%s", testname));
+    if ($test$plusargs("RESET_MID_TEST") || testname == "FetchStage_reset_test") begin
       int unsigned reset_at_cycle;
       if (!$value$plusargs("RESET_MID_TEST=%d", reset_at_cycle))
-        reset_at_cycle = 40;
+        reset_at_cycle = 7; // lands mid-ADDR by default (TC-IF-046/047
+                             // + FSM ADDR->IDLE transition coverage);
+                             // override with +RESET_MID_TEST=<n> for a
+                             // later/different-state reset point.
       repeat (reset_at_cycle) @(posedge clk);
       rst_n = 0;
       repeat (3) @(posedge clk);
@@ -75,6 +80,7 @@ module FetchStage_tb_top;
     .buffer_full (fs_if.buffer_full),
 
     .flush_i     (fs_if.flush_i),
+    .flush_buffer(fs_if.flush_i),
     .i_axi_araddr (fs_if.i_axi_araddr),
     .i_axi_arvalid(fs_if.i_axi_arvalid),
     .i_axi_arready(fs_if.i_axi_arready),
@@ -89,6 +95,7 @@ module FetchStage_tb_top;
     .pc_next_in  (fs_if.pc_next_in),
     .pc_current  (fs_if.pc_current)
   );
+
 
   //-----------------------------------------------------------
   // UVM startup
@@ -107,4 +114,8 @@ module FetchStage_tb_top;
     $dumpvars(0, FetchStage_tb_top);
   end
 
+  initial begin
+  $fsdbDumpfile("wave.fsdb");
+  $fsdbDumpvars(0, FetchStage_tb_top);
+end
 endmodule : FetchStage_tb_top

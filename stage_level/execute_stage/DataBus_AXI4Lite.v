@@ -25,6 +25,9 @@ module DataBus_AXI4Lite #(
     output reg                     load_fault,
     output reg                     store_fault,
 
+    output wire                    misalign_load,
+    output wire                    misalign_store,
+
     //---------------------------------------------------------
     // AXI4-Lite Read Address Channel
     //---------------------------------------------------------
@@ -132,6 +135,9 @@ wire w_done_now  = w_hs_done  || (axi_wvalid  && axi_wready);
 
 wire misaligned = (mem_size[1]        && (alu_result[1:0] != 2'b00)) ||
                   ((mem_size == `MEM_SIZE_HALF) && alu_result[0]);
+
+assign misalign_load  = mem_r  && misaligned;
+assign misalign_store = mem_wr && misaligned;
 
 //---------------------------------------------------------
 // Byte-Lane / WSTRB Generation (combinational)
@@ -355,10 +361,10 @@ begin
 
         READ_ADDR:
         begin
-
+	    $display("[DUT][%0t] READ_ADDR: arvalid=%0b arready=%0b", $time, axi_arvalid, axi_arready);
             if(axi_arvalid && axi_arready)
             begin
-
+		$display("[DUT][%0t] AR HANDSHAKE FIRES -> READ_DATA", $time);
                 axi_arvalid <= 1'b0;
 
                 state <= READ_DATA;
@@ -373,9 +379,11 @@ begin
 
         READ_DATA:
         begin
-
+		 $display("[DUT][%0t] READ_DATA: rvalid=%0b rready=%0b rresp=%0b", $time, axi_rvalid, axi_rready, axi_rresp);
             if(axi_rvalid && axi_rready)
             begin
+		$display("[DUT][%0t] R HANDSHAKE FIRES, sampled rresp=%0b (OKAY=%0b) -> IDLE",
+                $time, axi_rresp, (axi_rresp == `AXI_RESP_OKAY));
 
                 //--------------------------------------------
                 // Successful Read
@@ -406,7 +414,8 @@ begin
 
         WRITE_REQ:
         begin
-
+		$display("[DUT][%0t] WRITE_REQ: awvalid=%0b awready=%0b wvalid=%0b wready=%0b aw_hs_done=%0b w_hs_done=%0b",
+                      $time, axi_awvalid, axi_awready, axi_wvalid, axi_wready, aw_hs_done, w_hs_done);
             //------------------------------------------------
             // Address Handshake
             //------------------------------------------------
@@ -417,6 +426,7 @@ begin
                 begin
                     axi_awvalid <= 1'b0;
                     aw_hs_done  <= 1'b1;
+		     $display("[DUT][%0t] AW HANDSHAKE FIRES", $time);
                 end
             end
 
@@ -429,6 +439,7 @@ begin
                 begin
                     axi_wvalid <= 1'b0;
                     w_hs_done  <= 1'b1;
+		     $display("[DUT][%0t] W HANDSHAKE FIRES", $time);
                 end
             end
 
@@ -438,6 +449,7 @@ begin
             if(aw_done_now && w_done_now)
             begin
                 state <= WRITE_RESP;
+		 $display("[DUT][%0t] BOTH DONE -> WRITE_RESP", $time);
             end
 
         end
@@ -448,10 +460,11 @@ begin
 
         WRITE_RESP:
         begin
-
+		$display("[DUT][%0t] WRITE_RESP: bvalid=%0b bready=%0b bresp=%0b", $time, axi_bvalid, axi_bready, axi_bresp);
             if(axi_bvalid && axi_bready)
             begin
-
+		 $display("[DUT][%0t] B HANDSHAKE FIRES, sampled bresp=%0b (OKAY=%0b) -> IDLE",
+                          $time, axi_bresp, (axi_bresp == `AXI_RESP_OKAY));
                 //--------------------------------------------
                 // Successful Write
                 //--------------------------------------------

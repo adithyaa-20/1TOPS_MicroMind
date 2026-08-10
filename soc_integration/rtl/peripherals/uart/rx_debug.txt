@@ -1,0 +1,409 @@
+30-  logic timing_bit_center_edge;
+31-  logic timing_clear;
+32-  logic timing_init_clear;
+33-  logic timing_load;
+34-  logic [4:0] timing_offset;
+35-  logic [4:0] timing_count;
+36-
+37-  //--Synchronization-Signals---------------------------------------------------------------------
+38-  logic sync_rxd;
+39-
+40-  //--Majority-Filter-Signals---------------------------------------------------------------------
+41-  logic [1:0] high_count_q, high_count_d;
+42-  logic filtered_rxd_q, filtered_rxd_d;
+43-
+44-  //--FIFO-signals--------------------------------------------------------------------------------
+45:  logic fifo_clear;
+46-  logic fifo_full;
+47-  logic fifo_empty;
+48-  logic [3:0] fifo_usage;
+49-  logic [10:0] fifo_data_i;
+50-  logic [10:0] fifo_data_o;
+51-  logic fifo_push;
+52-  logic fifo_pop;
+53-  // FIFO Write
+54-  logic break_interrupt;
+55-  logic [3:0] fifo_error_index_q, fifo_error_index_d;
+56-  // FIFO trigger
+57-  logic [3:0] tl_characters;
+58-  // FIFO timeout
+59-  // longest character: 1 start, 8 data, 1 parity, 2 stop -> 12bit
+60-  // timeout occurs after 4 characters -> 48bit -> $clog2(48) = 6
+61-  logic [3:0] character_length;
+62-  logic [5:0] timeout_level;
+63-  logic [5:0] timeout_count_q, timeout_count_d;
+64-
+65-  //--Write-Read-FIFO-or-Write-RHR----------------------------------------------------------------
+66:  logic rhr_full_q, rhr_full_d;
+67-
+68-  //--Statemachine-Transition-Signals-------------------------------------------------------------
+69-  state_type_rx_e state_q, state_d;
+70-  logic rsr_finish;
+71-  logic par_finish;
+72-  logic stop_finish;
+73-  logic write_init;
+74-
+75-  //--Statemachine-RSR-Signals--------------------------------------------------------------------
+76-  logic [7:0] rsr_q, rsr_d;
+77-  logic [2:0] bitcount_q, bitcount_d; // Count up to character_len
+78-  logic [2:0] word_len_bits;          // 5-8 Bits
+79-
+80-  //--Statemachine-Error-Signals------------------------------------------------------------------
+81-  // Parity Check
+82-  logic parity_err_q, parity_err_d;
+83-  logic data_parity;
+84-  // Stop Bit Check
+85-  logic framing_err_q, framing_err_d;
+86-  logic break_q, break_d;
+87-
+88-  ////////////////////////////////////////////////////////////////////////////////////////////////
+89-  // Timing //
+90-  ////////////////////////////////////////////////////////////////////////////////////////////////
+91-
+92-  //----------------------------------------------------------------------------------------------
+93-  // Counter Instantiation
+94-  //----------------------------------------------------------------------------------------------
+95-
+96-  //--Clear-Counter-------------------------------------------------------------------------------
+--
+131-  //----------------------------------------------------------------------------------------------
+132-  sync #(
+133-    .STAGES (NrSyncStages)
+134-  ) i_sync (
+135-    .clk_i,
+136-    .rst_ni,
+137-    .serial_i(rxd_i),
+138-    .serial_o(sync_rxd)
+139-  );
+140-
+141-  //----------------------------------------------------------------------------------------------
+142-  // 3-Sample Majority Filter
+143-  //----------------------------------------------------------------------------------------------
+144-  // The Majority Filter takes 3 samples and sets filtered_rxd high if at least 2 of them are high
+145-
+146:  always_comb begin
+147-
+148-    high_count_d = high_count_q;
+149-    filtered_rxd_d = filtered_rxd_q;
+150-
+151-    // no timing lock yet, use as last sync_rxd value
+152-    if( (state_q == RXIDLE) || (state_q == RXRESYNCHRONIZE) ) begin
+153-      filtered_rxd_d = sync_rxd;
+154-    end
+155-
+156-    if (timing_count == 5'b00100) begin // Start reset in cycle 5: "Majority Init"
+157-      high_count_d = 2'b00;
+158-    end else if (oversample_rate_edge_i) begin
+159-      if (sync_rxd & (timing_count < 5'b00111)) begin // Take samples in Cycle 6, 7, 8
+160-        high_count_d = high_count_q + 1;
+161-      end else if (timing_count == 5'b00111) begin // filtered_rxd is set for Oversample Cycle 8
+162-        if ((high_count_q == 2'b10) | (high_count_q == 2'b11) ) begin
+163-          filtered_rxd_d = 1'b1;
+164-        end else begin
+165-          filtered_rxd_d = 1'b0;
+166-        end
+167-      end
+168-    end
+169-
+170-  end
+171-
+172-  `FF(high_count_q, high_count_d, '0, clk_i, rst_ni)
+173-  `FF(filtered_rxd_q, filtered_rxd_d, 1'b1, clk_i, rst_ni)
+174-
+175-  ////////////////////////////////////////////////////////////////////////////////////////////////
+176-  // FIFO Instantiation//
+177-  ////////////////////////////////////////////////////////////////////////////////////////////////
+178-
+179-  fifo_v3 # (
+180-    .FALL_THROUGH(),
+181-    .DATA_WIDTH  (11),
+182-    .DEPTH       (16),
+183-    .dtype       (),
+184-    .ADDR_DEPTH  ()  // DO NOT OVERWRITE THIS PARAMETER
+185-  ) i_fifo_v3 (
+186-    .clk_i,                   // Clock
+187-    .rst_ni,                  // Asynchronous reset active low
+188:    .flush_i   (fifo_clear),  // flush the queue
+189-    .testmode_i(1'b0),
+190-    // status flags
+191-    .full_o    (fifo_full),   // queue is full
+192-    .empty_o   (fifo_empty),  // queue is empty
+193-    .usage_o   (fifo_usage),  // fill pointer
+194-    // as long as the queue is not full we can push new data
+195-    .data_i    (fifo_data_i), // data to push into the queue
+196-    .push_i    (fifo_push),   // data is valid and can be pushed to the queue
+197-    // as long as the queue is not empty we can pop new elements
+198-    .data_o    (fifo_data_o), // output data
+199-    .pop_i     (fifo_pop)     // pop head from queue
+200-  );
+201-
+202-  ////////////////////////////////////////////////////////////////////////////////////////////////
+203-  // General Logic //
+204-  ////////////////////////////////////////////////////////////////////////////////////////////////
+205:  always_comb begin
+206-
+207-    //--------------------------------------------------------------------------------------------
+208-    // Defaults
+209-    //--------------------------------------------------------------------------------------------
+210-    // Character is all zeros, parity and stop indicate break, current line is still 0 -> break
+211-    break_interrupt = (rsr_q == '0) & (break_q | break_d) & (~filtered_rxd_q);
+212-
+213-    //--FIFO Combinational------------------------------------------------------------------------
+214:    fifo_clear    = 1'b1; // Reset
+215-
+216-    trigger_o       = 1'b0;    // trigger_o
+217-    tl_characters = 4'b0001; // trigger_o
+218-
+219-    fifo_push     = 1'b0; // Write
+220-    fifo_data_i   = '0;   // Write
+221-
+222-    timeout_count_d = timeout_count_q;
+223-    timeout_o         = 1'b0; // timeout_o
+224-    // timeout_level = (character_length * 4) +1
+225-    character_length = (6'd02 +word_len_bits +reg_read_i.lcr.par_en +reg_read_i.lcr.stop_bits);
+226-    timeout_level = (character_length << 2) + 6'd01;
+227-
+228-    fifo_error_index_d = fifo_error_index_q; // FIFO Error
+229-
+230-    //--Register Interface------------------------------------------------------------------------
+231-    reg_write_o = '0;
+232-
+233-    //--Statemachine Combinational----------------------------------------------------------------
+234-    state_d       = state_q; // Pass along state
+235-    rsr_d         = rsr_q;
+236-    bitcount_d    = bitcount_q;
+237-    parity_err_d  = parity_err_q;
+238-    framing_err_d = framing_err_q;
+239-    break_d       = break_q; // Break Interrupt information for Parity and Stop Bits
+240-
+241-    rsr_finish  = 1'b0;
+242-    par_finish  = 1'b0;
+243-    stop_finish = 1'b0;
+244-    write_init  = 1'b0;
+245-
+246-    data_parity = 1'b0;
+247-
+248-    timing_init_clear = 1'b0;
+249-    timing_load       = 1'b0;
+250-    timing_offset     = 5'b00000;
+251-
+252-    //--RHR-Combinational-------------------------------------------------------------------------
+253:    fifo_clear = 1'b1;
+254-    fifo_pop   = 1'b0;
+255:    rhr_full_d = rhr_full_q;
+256-
+257-    //--------------------------------------------------------------------------------------------
+258-    // Word Length
+259-    //--------------------------------------------------------------------------------------------
+260-    case (reg_read_i.lcr.word_len)
+261-      2'b00: word_len_bits = 3'b100; // 5 Bits (4th index in rsr)
+262-      2'b01: word_len_bits = 3'b101; // 6 Bits (5th index in rsr)
+263-      2'b10: word_len_bits = 3'b110; // 7 Bits (6th index in rsr)
+264-      2'b11: word_len_bits = 3'b111; // 8 Bits (7th index in rsr)
+265-      default: word_len_bits = 3'b111;
+266-    endcase
+267-
+268-    //--------------------------------------------------------------------------------------------
+269-    // Clear RHR & LSR after OBI read
+270-    //--------------------------------------------------------------------------------------------
+271-
+272-    //-Clear-RHR-and-Reset-Data-Ready-Bit---------------------------------------------------------
+273-    if (reg_read_i.obi_read_rhr) begin
+274-      reg_write_o.rhr        = '0;
+275-      reg_write_o.rhr_valid  = 1'b1;
+276-
+277:      rhr_full_d             = 1'b0;
+278-
+279:      reg_write_o.data_ready = 1'b0;
+280-      reg_write_o.dr_valid   = 1'b1;
+281-    end
+282-
+283-    if (reg_read_i.obi_read_lsr) begin // Clear LSR
+284-      reg_write_o.overrun   = 1'b0;
+285-      reg_write_o.par_err       = 1'b0;
+286-      reg_write_o.frame_err     = 1'b0;
+287-      reg_write_o.break_ind  = 1'b0;
+288-      reg_write_o.overrun_valid = 1'b0;
+289-      reg_write_o.par_valid     = 1'b0;
+290-      reg_write_o.frame_valid   = 1'b0;
+291-      reg_write_o.break_valid   = 1'b0;
+292-      if (fifo_error_index_q == 4'b0000) begin
+293-        reg_write_o.fifo_err       = 1'b0;
+294-        reg_write_o.fifo_err_valid = 1'b1;
+295-      end
+296-    end
+297-
+298-  ////////////////////////////////////////////////////////////////////////////////////////////////
+299-  // Statemachine Combinational //
+300-  ////////////////////////////////////////////////////////////////////////////////////////////////
+301-
+302-    //--------------------------------------------------------------------------------------------
+303-    // RSR - Receiver Shift Register (serial to parallel)
+304-    //--------------------------------------------------------------------------------------------
+305-    // After rsr_finish, rsr_q is stored until the next time we are in START state
+306-    if (state_q == RXDATA) begin
+307-      if (timing_bit_center_edge & (bitcount_q <= word_len_bits)) begin
+308-        rsr_d[bitcount_q] = filtered_rxd_q;
+309-        bitcount_d        = bitcount_q + 1;
+--
+414-
+415-      default: state_d = RXIDLE;
+416-    endcase
+417-
+418-  ////////////////////////////////////////////////////////////////////////////////////////////////
+419-  // WRITE RHR Combinational //
+420-  ////////////////////////////////////////////////////////////////////////////////////////////////
+421-
+422-    //--------------------------------------------------------------------------------------------
+423-    // Write RHR
+424-    //--------------------------------------------------------------------------------------------
+425-    if (reg_read_i.fcr.fifo_en) begin // FIFO enabled
+426-
+427-      // data ready when a character is moved from rsr or fifo to rhr or rhr already has data
+428-      reg_write_o.dr_valid   = 1'b1;
+429:      reg_write_o.data_ready = write_init | ~fifo_empty | rhr_full_q;
+430-
+431-      //--Write-FIFO-to-RHR-----------------------------------------------------------------------
+432:      if ((~rhr_full_q) & (~fifo_empty)) begin
+433-        reg_write_o.rhr         = fifo_data_o[7:0];
+434-        reg_write_o.rhr_valid   = 1'b1;
+435:        reg_write_o.data_ready  = 1'b1;
+436:        rhr_full_d              = 1'b1;
+437-
+438-        // If Fifo Enabled, always set LSR bits with the Data on top of the FIFO
+439-        reg_write_o.break_ind   = fifo_data_o[8];
+440-        reg_write_o.frame_err   = fifo_data_o[9];
+441-        reg_write_o.par_err     = fifo_data_o[10];
+442-        reg_write_o.break_valid = 1'b1;
+443-        reg_write_o.frame_valid = 1'b1;
+444-        reg_write_o.par_valid   = 1'b1;
+445-        fifo_pop                = 1'b1;
+446-
+447-        if (4'b0000 != fifo_error_index_q) begin
+448-          fifo_error_index_d = fifo_error_index_q - 'b0001;
+449-        end
+450-      end
+451-
+452-    end else begin // FIFO disabled : RHR acts as 1-Byte Holding Register
+453-
+454-      //--Write-RSR-to-RHR------------------------------------------------------------------------
+455-      if (write_init) begin
+456:        if (rhr_full_q) begin
+457-          reg_write_o.overrun   = 1'b1;
+458-          reg_write_o.overrun_valid = 1'b1;
+459-        end
+460-        reg_write_o.rhr          = rsr_q; // If full, RHR just gets overwritten
+461-        reg_write_o.rhr_valid    = 1'b1;
+462:        rhr_full_d               = 1'b1;
+463-
+464:        reg_write_o.data_ready   = 1'b1; // Set Data Ready Bit
+465-        reg_write_o.dr_valid     = 1'b1;
+466-        reg_write_o.par_err      = parity_err_q;
+467-        reg_write_o.frame_err    = framing_err_q;
+468-        reg_write_o.break_ind    = break_interrupt;
+469-        reg_write_o.break_ind    = 1'b1;
+470-        reg_write_o.break_valid  = 1'b1;
+471-        reg_write_o.par_valid    = 1'b1;
+472-        reg_write_o.frame_valid  = 1'b1;
+473-      end
+474-
+475-    end
+476-
+477-  ////////////////////////////////////////////////////////////////////////////////////////////////
+478-  // FIFO Combinational //
+479-  ////////////////////////////////////////////////////////////////////////////////////////////////
+480-
+481-    if (reg_read_i.fcr.fifo_en) begin
+482-      //------------------------------------------------------------------------------------------
+483-      // FIFO Reset
+484-      //------------------------------------------------------------------------------------------
+485:      fifo_clear = 1'b0;
+486-
+487-      if (reg_read_i.fcr.rx_fifo_rst) begin
+488:        fifo_clear                  = 1'b1;
+489-        reg_write_o.fifo_rst        = 1'b0;
+490-        reg_write_o.fifo_rst_valid  = 1'b1;
+491-      end
+492-      //------------------------------------------------------------------------------------------
+493-      // FIFO trigger_o Output
+494-      //------------------------------------------------------------------------------------------
+495-      case (reg_read_i.fcr.rx_fifo_tl)
+496-        2'b00: tl_characters = 4'b0001; // 1 Character
+497-        2'b01: tl_characters = 4'b0100; // 4 Characters
+498-        2'b10: tl_characters = 4'b1000; // 8 Characters
+499-        2'b11: tl_characters = 4'b1110; // 14 Characters
+500-        default: tl_characters = 4'b0001;
+501-      endcase
+502-
+503-      if (tl_characters <= fifo_usage) begin
+504-        trigger_o = 1'b1;
+505-      end
+506-      //------------------------------------------------------------------------------------------
+507-      // FIFO Write from RSR
+508-      //------------------------------------------------------------------------------------------
+509-      if (write_init) begin
+510-        if (fifo_full) begin
+511-          reg_write_o.overrun   = 1'b1;
+512-          reg_write_o.overrun_valid = 1'b1;
+513-        end else begin
+514-          fifo_push       = 1'b1;
+515-          fifo_data_i     = {parity_err_q, framing_err_q, break_interrupt, rsr_q}; // 11 Bits
+516-
+517-          if (parity_err_q | framing_err_q | break_interrupt) begin
+518-            fifo_error_index_d         = fifo_usage;
+519-            reg_write_o.fifo_err       = 1'b1;
+520-            reg_write_o.fifo_err_valid = 1'b1;
+521-          end
+522-        end
+523-      end
+524-      //------------------------------------------------------------------------------------------
+525-      // FIFO timeout
+526-      //------------------------------------------------------------------------------------------
+527-      if (reg_read_i.obi_read_rhr | write_init) begin
+528-        timeout_count_d = '0;
+529:      end else if (~fifo_empty | rhr_full_q) begin
+530-        if (baud_rate_edge_i) begin
+531-          timeout_count_d = timeout_count_q + 1;
+532-        end
+533-        if (timeout_count_q == timeout_level) begin
+534-          timeout_o = 1'b1;
+535-          timeout_count_d = timeout_count_q;
+536-        end
+537-      end
+538-
+539-    end // fifo enabled
+540-
+541:  end // always_comb
+542-
+543-  ////////////////////////////////////////////////////////////////////////////////////////////////
+544-  // FIFO & WRITE RHR Sequential //
+545-  ////////////////////////////////////////////////////////////////////////////////////////////////
+546-
+547-  //--FIFO----------------------------------------------------------------------------------------
+548-  `FF(fifo_error_index_q, fifo_error_index_d, '0, clk_i, rst_ni)
+549-  `FF(timeout_count_q, timeout_count_d, '0, clk_i, rst_ni)
+550-
+551-  //--Write-RHR-----------------------------------------------------------------------------------
+552:  `FF(rhr_full_q, rhr_full_d, '0, clk_i, rst_ni)
+553-
+554-  ////////////////////////////////////////////////////////////////////////////////////////////////
+555-  // Statemachine Sequential//
+556-  ////////////////////////////////////////////////////////////////////////////////////////////////
+557-
+558-  //--Statelogic----------------------------------------------------------------------------------
+559-  `FF(state_q, state_d, RXIDLE, clk_i, rst_ni)
+560-
+561-  //--RSR-----------------------------------------------------------------------------------------
+562-  `FF(rsr_q, rsr_d, '0, clk_i, rst_ni)
+563-  `FF(bitcount_q, bitcount_d, '0, clk_i, rst_ni)
+564-
+565-  //--Parity--------------------------------------------------------------------------------------
+566-  `FF(parity_err_q, parity_err_d, '0, clk_i, rst_ni)
+567-
+568-  //--Stop----------------------------------------------------------------------------------------
+569-  `FF(framing_err_q, framing_err_d, '0, clk_i, rst_ni)
+570-
+571-  //--Break-Interrupt-----------------------------------------------------------------------------
+572-  `FF(break_q, break_d, '0, clk_i, rst_ni)
+573-
+574-endmodule

@@ -66,6 +66,30 @@ class FetchStage_scoreboard extends uvm_scoreboard;
   // live t.flush_i at that moment misses the drop and pushes a
   // phantom entry into shadow_q, corrupting FIFO order.
   bit outstanding_flush_pending;
+  bit           flush_pending_shadow;  // mirrors RTL flush_pending: sticky on ANY flush_i, cleared at R-handshake resolve
+  // fetch_valid in InstructionFetchUnit.v is a REGISTERED
+  // (non-blocking) output: it goes high the cycle AFTER
+  // rvalid&&rready is seen in WAIT_R, not the same cycle. The real
+  // fifo_write = fetch_valid && !Buffer_full decision therefore
+  // happens one cycle later than the R-handshake, using whatever
+  // buffer_full is at THAT cycle -- which can differ from the
+  // R-handshake cycle if a pop drains the buffer in between. Must
+  // hold the candidate entry one cycle and resolve push/drop then.
+  fetch_entry_t pending_push_e;
+  bit           pending_push_valid;
+  bit           pending_push_flush;
+  bit           ar_requested;
+  bit           flush_i_d1;  // t.flush_i delayed 1 cycle, to cover a
+                              // 1-cycle monitor sampling skew vs real DUT  // true from arvalid assertion (ADDR entry),
+                                 // not just from completed AR handshake --
+                                 // real RTL latches flush_pending as soon as
+                                 // it enters ADDR, before arready ever fires  // captures t.flush_i AT THE R-HANDSHAKE
+                                      // cycle itself, since a same-cycle flush
+                                      // zeroes outstanding_valid before the
+                                      // separate flush-latch check runs,
+                                      // making that check structurally blind
+                                      // to a flush landing exactly on the
+                                      // R-handshake cycle.
   bit [31:0] outstanding_pc;
   bit        outstanding_valid;
 
@@ -81,6 +105,25 @@ class FetchStage_scoreboard extends uvm_scoreboard;
   // write(): called once per sampled cycle from the monitor
   // ----------------------------------------------------------
   function void write(FetchStage_txn t);
+    // Mid-stream reset resync (TC-IF-046/047): the DUT clears all
+    // FSM/buffer state on any rst_n deassertion, not just power-on.
+    // Without this, a reset firing after warmup_done stays latched
+    // forever and the model silently diverges from a freshly-reset
+    // DUT for the rest of the test.
+    if (!t.rst_n) begin
+      first_sample              = 1;
+      warmup_done                = 0;
+      outstanding_valid          = 0;
+      ar_requested                = 0;
+      flush_i_d1                  = 0;
+      outstanding_flush_pending  = 0;
+      flush_pending_shadow       = 0;
+      pending_push_valid          = 0;
+      pending_push_flush          = 0;
+      pending_valid                = 0;
+      shadow_q.delete();
+      return;
+    end
 
     if (first_sample) begin
       // can't predict pc_current on the very first observed edge
@@ -155,35 +198,63 @@ class FetchStage_scoreboard extends uvm_scoreboard;
   // AXI completion -> shadow FIFO push, buffer pop tracking
   // ----------------------------------------------------------
   function void track_axi_and_buffer(FetchStage_txn t);
+    if (t.flush_i)
+      flush_pending_shadow = 1;
     // detect AR handshake to remember which PC this fetch was for
+    if ((t.flush_i || flush_i_d1) && ar_requested && !outstanding_valid) begin
+      outstanding_flush_pending = 1;
+    end
+    if (t.axi_arvalid && !ar_requested && !outstanding_valid) begin
+      ar_requested = 1;
+    end
+    if (t.flush_i && outstanding_valid) begin
+      outstanding_flush_pending = 1;
+    end
     if (t.axi_arvalid && t.axi_arready && !outstanding_valid) begin
       outstanding_pc    = t.axi_araddr;
       outstanding_valid = 1;
+      ar_requested      = 0;
     end
 
+    // Resolve a push queued on the PREVIOUS cycle (see below): the
+    // real fifo_write decision uses buffer_full/flush as of THIS
+    // cycle, one cycle after the R-handshake, matching fetch_valid's
+    // registered latency in InstructionFetchUnit.v.
+    if (pending_push_valid) begin
+      // instruction_access_fault is a registered IFU output that
+      // pulses exactly one cycle after the R-handshake, UNCONDITIONALLY
+      // (not gated by if_id_stall/buffer_empty like the buffer-pop
+      // path used for instr_out/pc_out). Checking it via pending_valid
+      // (buffer-pop-gated) mismatches real timing whenever a stall
+      // delays the pop -- check it here instead, at the same one-
+      // cycle-after-handshake point pending_push_valid resolves,
+      // regardless of flush/buffer-full (which govern whether the
+      // entry gets PUSHED, not whether the fault pulse itself fired).
+      begin
+        bit expected_fault = pending_push_e.fault && !pending_push_flush;
+        if (t.instruction_access_fault !== expected_fault) begin
+          `uvm_error("SB_FAULT_MISMATCH",
+            $sformatf("instruction_access_fault=%0b expected=%0b (pc=0x%0h)",
+                       t.instruction_access_fault, expected_fault, pending_push_e.pc))
+          mismatch_count++;
+        end
+      end
+      if (!t.flush_i && !flush_i_d1 && !outstanding_flush_pending && !pending_push_flush && !t.buffer_full && !pending_push_e.fault) begin
+        shadow_q.push_back(pending_push_e);
+      end
+      pending_push_valid = 0;
+      pending_push_flush = 0;
+    end
     // detect R handshake completion -> a fetch result exists
     if (t.axi_rvalid && t.axi_rready && outstanding_valid) begin
       fetch_entry_t e;
       e.pc    = outstanding_pc;
       e.instr = t.axi_rdata;
       e.fault = (t.axi_rresp != 2'b00);
-      `uvm_info("SB_DEBUG_PUSH",
-        $sformatf("RHANDSHAKE pc=0x%0h instr=0x%0h flush=%0b outstanding_flush_pending=%0b buf_full=%0b buf_empty=%0b shadow_sz_before=%0d",
-                   outstanding_pc, t.axi_rdata, t.flush_i, outstanding_flush_pending,
-                   t.buffer_full, t.buffer_empty, shadow_q.size()),
-        UVM_LOW)
-      if (!t.flush_i && !outstanding_flush_pending && !t.buffer_full) begin
-        // TC-IF-025: flush during outstanding fetch discards the
-        // result rather than pushing it into the shadow FIFO.
-        // Mirrors RTL's fifo_write = fetch_valid && !Buffer_full
-        // (PrefetchBuffer.v): if the buffer is already full when
-        // this fetch completes, real hardware silently drops it,
-        // so the shadow model must not record a phantom entry.
-        // outstanding_flush_pending covers the case where flush_i
-        // pulsed earlier in ADDR/WAIT_R and has since deasserted --
-        // RTL still discards via its own latched flush_pending.
-        shadow_q.push_back(e);
-      end
+      pending_push_e     = e;
+      pending_push_valid = 1;
+      pending_push_flush = t.flush_i || outstanding_flush_pending || flush_pending_shadow;
+      flush_pending_shadow = 0;
       outstanding_valid        = 0;
       outstanding_flush_pending = 0;
     end
@@ -202,6 +273,13 @@ class FetchStage_scoreboard extends uvm_scoreboard;
       // pending_e from the cycle before flush must not be checked
       // against this cycle's (now-flushed) instr_out/pc_out.
       pending_valid = 0;
+      // A flush landing between the R-handshake and the deferred
+      // push-resolve cycle must also cancel that queued push -- the
+      // real fetch_valid pulse (and thus fifo_write) is itself gated
+      // by (flush_i || flush_pending) at resolve time, so RTL would
+      // discard it too.
+      pending_push_valid = 0;
+      pending_push_flush = 0;
     end
 
     // Buffer read is a REGISTERED read (PrefetchBuffer.v: inst_out_in/
@@ -224,26 +302,33 @@ class FetchStage_scoreboard extends uvm_scoreboard;
           $sformatf("pc_out=0x%0h expected=0x%0h", t.pc_out, pending_e.pc))
         mismatch_count++;
       end
-      // Fault check moved here too: instruction_access_fault reflects
-      // the same registered-read latency as instr_out/pc_out, so it
-      // must be checked against the entry popped LAST cycle, not the
-      // one popped this cycle.
-      if (t.instruction_access_fault !== pending_e.fault) begin
-        `uvm_error("SB_FAULT_MISMATCH",
-          $sformatf("instruction_access_fault=%0b expected=%0b (pc=0x%0h)",
-                     t.instruction_access_fault, pending_e.fault, pending_e.pc))
-        mismatch_count++;
-      end
       pending_valid = 0;
     end
     // 2) Pop on the same read_enable condition as the RTL
     // (read_enable = ~if_id_stall), guarded by non-empty shadow.
     // Result is held in `pending_e` and checked next cycle (step 1
     // above), not compared now.
-    if (!t.if_id_stall && shadow_q.size() > 0 && !t.buffer_empty) begin
-      pending_e     = shadow_q.pop_front();
-      pending_valid = 1;
+    // Trust real RTL's buffer_empty as authoritative for the pop
+    // gate, matching read_enable && !Buffer_Empty_in exactly -- do
+    // NOT additionally gate on shadow_q.size(). shadow_q's push
+    // (via the deferred pending_push mechanism) and real
+    // PrefetchBuffer.v's registered count/Buffer_Empty_in update
+    // land on the same cycle by design, but shadow_q.size() becomes
+    // visible to SystemVerilog code immediately within that cycle
+    // while t.buffer_empty is sampled via the clocking block --
+    // double-gating on both risked a one-cycle skew that silently
+    // dropped a pop and permanently offset shadow_q's FIFO order
+    // relative to the real buffer.
+    if (!t.if_id_stall && !t.buffer_empty && !t.flush_i) begin
+      if (shadow_q.size() == 0) begin
+        `uvm_error("SB_SHADOW_UNDERFLOW",
+          $sformatf("Popping empty shadow_q while buffer_empty=0 -- model desync"))
+      end else begin
+        pending_e     = shadow_q.pop_front();
+        pending_valid = 1;
+      end
     end
+      flush_i_d1 = t.flush_i;
   endfunction
 
   function void report_phase(uvm_phase phase);

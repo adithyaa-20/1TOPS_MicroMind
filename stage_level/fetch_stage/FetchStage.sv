@@ -44,12 +44,13 @@ module FetchStage #(
     output logic [ADDR_WIDTH-1:0]   pc_out,
 
     output logic                    buffer_empty,
-
+    output logic                    buffer_full,
 
     //---------------------------------------------------------
     // AXI4-Lite Interface
     //---------------------------------------------------------
     input  logic                    flush_i,
+    input  logic                    flush_buffer,
     output logic [ADDR_WIDTH-1:0]   i_axi_araddr,
     output logic                    i_axi_arvalid,
     input  logic                    i_axi_arready,
@@ -76,7 +77,6 @@ module FetchStage #(
     logic [DATA_WIDTH-1:0] instr_fetch_out;
     logic fetch_valid;
     logic read_enable;
-    logic buffer_full;
     //---------------------------------------------------------
     // Generate Read Enable
     //---------------------------------------------------------
@@ -159,7 +159,7 @@ module FetchStage #(
 
         .clk              (clk),
         .rst_n            (rst_n),
-        .flush_buffer     (flush_i),
+        .flush_buffer     (flush_buffer),
 
         .PC_Current       (pc_current_fetched),
         .instr_fetch_out  (instr_fetch_out),

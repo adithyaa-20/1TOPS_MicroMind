@@ -1,0 +1,2943 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Module :: MulDivUnit</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Module Definition</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-west">
+<div name='tag_MulDivUnit'>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module : <a href="#"  onclick="showContent('tag_MulDivUnit')">MulDivUnit</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s9 cl rt"> 96.04</td>
+<td class="s9 cl rt"><a href="mod19.html#Line" > 96.44</a></td>
+<td class="s9 cl rt"><a href="mod19.html#Cond" > 99.58</a></td>
+<td class="s9 cl rt"><a href="mod19.html#Toggle" > 98.72</a></td>
+<td class="s8 cl rt"><a href="mod19.html#Branch" > 89.41</a></td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/home/tops/1TOPS_MicroMind/stage_level/execute_stage/MulDivUnit.v')">/home/tops/1TOPS_MicroMind/stage_level/execute_stage/MulDivUnit.v</a><br clear=all>
+<br clear=all>
+<span class=repname>Module self-instances :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="wht cl wordwrap"><a href="mod19.html#inst_tag_19"  onclick="showContent('inst_tag_19')">ExecuteStage_tb_top.u_dut.u_muldiv</a></td>
+<td class="s9 cl rt"> 96.04</td>
+<td class="s9 cl rt"><a href="mod19.html#Line" > 96.44</a></td>
+<td class="s9 cl rt"><a href="mod19.html#Cond" > 99.58</a></td>
+<td class="s9 cl rt"><a href="mod19.html#Toggle" > 98.72</a></td>
+<td class="s8 cl rt"><a href="mod19.html#Branch" > 89.41</a></td>
+<td class="wht cl rt"></td>
+</tr></table></div>
+</div>
+<br clear=all>
+<div name='tag_MulDivUnit'>
+<hr>
+<a name="inst_tag_19"></a>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module Instance : <a href="hierarchy.html#tag_urg_inst_19" >ExecuteStage_tb_top.u_dut.u_muldiv</a></span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Instance :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s9 cl rt"> 96.04</td>
+<td class="s9 cl rt"><a href="mod19.html#Line" > 96.44</a></td>
+<td class="s9 cl rt"><a href="mod19.html#Cond" > 99.58</a></td>
+<td class="s9 cl rt"><a href="mod19.html#Toggle" > 98.72</a></td>
+<td class="s8 cl rt"><a href="mod19.html#Branch" > 89.41</a></td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Instance's subtree :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s9 cl rt"> 96.04</td>
+<td class="s9 cl rt"> 96.44</td>
+<td class="s9 cl rt"> 99.58</td>
+<td class="s9 cl rt"> 98.72</td>
+<td class="s8 cl rt"> 89.41</td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Parent : </span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td><td class="alfsrt">NAME</td></tr><tr>
+<td class="s9 cl rt"> 99.76</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s9 cl rt"> 99.02</td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+<td><a href="mod2.html#inst_tag_2" >u_dut</a></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Subtrees :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td colspan=7>no children</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<hr>
+Since this is the module's only instance, the coverage report is the same as for the module.</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div name='tag_MulDivUnit'>
+<a name="Line"></a>
+Line Coverage for Module : <a href="mod19.html" >MulDivUnit</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="4" width="82">
+<tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s9"><td class="lf">TOTAL</td><td></td><td>225</td><td>217</td><td>96.44</td></tr>
+<tr class="s9"><td class="lf">ALWAYS</td><td>105</td><td>225</td><td>217</td><td>96.44</td></tr>
+</table>
+<pre class="code"><br clear=all>
+104                         begin
+105        1/1                  if (!rst_n)    // active-LOW: reset when rst_n=0
+106                             begin
+107        1/1                      md_result           &lt;= `ZERO_32;
+108        1/1                      md_busy             &lt;= 1'b0;
+109        1/1                      product             &lt;= {DWIDTH2{1'b0}};
+110        1/1                      m_reg               &lt;= {DWIDTH2{1'b0}};
+111        1/1                      q_reg               &lt;= `ZERO_32;
+112        1/1                      remainder           &lt;= {REM_WIDTH{1'b0}};
+113        1/1                      quotient            &lt;= `ZERO_32;
+114        1/1                      divisor             &lt;= `ZERO_32;
+115        1/1                      count               &lt;= {COUNT_WIDTH{1'b0}};
+116        1/1                      alu_ctrl_reg        &lt;= {CTRL_WIDTH{1'b0}};
+117        1/1                      mul_active          &lt;= 1'b0;
+118        1/1                      div_active          &lt;= 1'b0;
+119        1/1                      negate_mul_result   &lt;= 1'b0;
+120        1/1                      negate_quotient     &lt;= 1'b0;
+121        1/1                      negate_remainder    &lt;= 1'b0;
+122        1/1                      shortcut_pending    &lt;= 1'b0;
+123                             end
+124                             else
+125                             begin
+126                     
+127                                 // ====================================================
+128                                 // MULTIPLICATION LOAD
+129                                 // ====================================================
+130        1/1                      if (mul_en &amp;&amp; !md_busy)
+131                                 begin
+132                                     // zero-operand shortcut: anything x 0 = 0
+133        1/1                          if (rd_1 == `ZERO_32 || rd_2 == `ZERO_32)
+134                                     begin
+135        1/1                              md_busy          &lt;= 1'b1;
+136        1/1                              shortcut_pending &lt;= 1'b1;
+137        1/1                              mul_active       &lt;= 1'b0;
+138        1/1                              div_active       &lt;= 1'b0;
+139        1/1                              md_result        &lt;= `ZERO_32;
+140                                     end
+141                                     // identity shortcut: rd_2 == 1
+142        1/1                          else if (alu_ctrl == `ALU_MUL &amp;&amp; rd_2 == `ONE_32)
+143                                     begin
+144        1/1                              md_busy          &lt;= 1'b1;
+145        1/1                              shortcut_pending &lt;= 1'b1;
+146        1/1                              mul_active       &lt;= 1'b0;
+147        1/1                              div_active       &lt;= 1'b0;
+148        1/1                              md_result        &lt;= rd_1;
+149                                     end
+150                                     // identity shortcut: rd_1 == 1
+151        1/1                          else if (alu_ctrl == `ALU_MUL &amp;&amp; rd_1 == `ONE_32)
+152                                     begin
+153        1/1                              md_busy          &lt;= 1'b1;
+154        1/1                              shortcut_pending &lt;= 1'b1;
+155        1/1                              mul_active       &lt;= 1'b0;
+156        1/1                              div_active       &lt;= 1'b0;
+157        1/1                              md_result        &lt;= rd_2;
+158                                     end
+159                                     // negation shortcut: rd_2 == -1
+160        1/1                          else if (alu_ctrl == `ALU_MUL &amp;&amp; rd_2 == `NEG_ONE_32)
+161                                     begin
+162        1/1                              md_busy          &lt;= 1'b1;
+163        1/1                              shortcut_pending &lt;= 1'b1;
+164        1/1                              mul_active       &lt;= 1'b0;
+165        1/1                              div_active       &lt;= 1'b0;
+166        1/1                              md_result        &lt;= (~rd_1 + 1'b1);
+167                                     end
+168                                     // negation shortcut: rd_1 == -1
+169        1/1                          else if (alu_ctrl == `ALU_MUL &amp;&amp; rd_1 == `NEG_ONE_32)
+170                                     begin
+171        1/1                              md_busy          &lt;= 1'b1;
+172        1/1                              shortcut_pending &lt;= 1'b1;
+173        1/1                              mul_active       &lt;= 1'b0;
+174        1/1                              div_active       &lt;= 1'b0;
+175        1/1                              md_result        &lt;= (~rd_2 + 1'b1);
+176                                     end
+177                                     // sign-extension shortcut: MULH, rd_2 == -1
+178        1/1                          else if (alu_ctrl == `ALU_MULH &amp;&amp; rd_2 == `NEG_ONE_32)
+179                                     begin
+180        1/1                              md_busy          &lt;= 1'b1;
+181        1/1                              shortcut_pending &lt;= 1'b1;
+182        1/1                              mul_active       &lt;= 1'b0;
+183        1/1                              div_active       &lt;= 1'b0;
+184        1/1                              md_result        &lt;= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+185                                     end
+186                                     // sign-extension shortcut: MULH, rd_1 == -1
+187        1/1                          else if (alu_ctrl == `ALU_MULH &amp;&amp; rd_1 == `NEG_ONE_32)
+188                                     begin
+189        1/1                              md_busy          &lt;= 1'b1;
+190        1/1                              shortcut_pending &lt;= 1'b1;
+191        1/1                              mul_active       &lt;= 1'b0;
+192        1/1                              div_active       &lt;= 1'b0;
+193        1/1                              md_result        &lt;= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+194                                     end
+195                                     // sign-extension shortcut: MULH/MULU/MULSU, operand == 1
+196        1/1                          else if ((alu_ctrl == `ALU_MULH  ||
+197                                               alu_ctrl == `ALU_MULU  ||
+198                                               alu_ctrl == `ALU_MULSU) &amp;&amp;
+199                                              (rd_1 == `ONE_32 || rd_2 == `ONE_32))
+200                                     begin
+201        1/1                              md_busy          &lt;= 1'b1;
+202        1/1                              shortcut_pending &lt;= 1'b1;
+203        1/1                              mul_active       &lt;= 1'b0;
+204        1/1                              div_active       &lt;= 1'b0;
+205        1/1                              if (alu_ctrl == `ALU_MULU)
+206                                             // unsigned × unsigned, one operand is 1:
+207                                             // upper 32 bits always 0
+208        1/1                                  md_result &lt;= `ZERO_32;
+209        1/1                              else if (alu_ctrl == `ALU_MULH) begin
+210                                             // signed × signed, one operand is 1:
+211                                             // upper 32 bits = sign extension of the other operand
+212        1/1                                  if (rd_1 == `ONE_32)
+213        1/1                                      md_result &lt;= {32{rd_2[DATA_WIDTH-1]}};
+214                                             else
+215        1/1                                      md_result &lt;= {32{rd_1[DATA_WIDTH-1]}};
+216                                         end else begin
+217                                             // MULSU: signed rd_1 × unsigned rd_2, one operand is 1:
+218        1/1                                  if (rd_2 == `ONE_32)
+219                                                 // upper bits = sign extension of signed rd_1
+220        1/1                                      md_result &lt;= {32{rd_1[DATA_WIDTH-1]}};
+221                                             else
+222                                                 // rd_1 == 1 (positive): upper bits = 0
+223        1/1                                      md_result &lt;= `ZERO_32;
+224                                         end
+225                                     end
+226                                     else
+227                                     begin
+228        1/1                              if ((alu_ctrl == `ALU_MUL  ||
+229                                              alu_ctrl == `ALU_MULH ||
+230                                              alu_ctrl == `ALU_MULSU) &amp;&amp; rd_1[DATA_WIDTH-1])
+231        1/1                                  m_reg &lt;= {{DATA_WIDTH{1'b0}}, (~rd_1 + 1'b1)};
+232                                         else
+233        1/1                                  m_reg &lt;= {{DATA_WIDTH{1'b0}}, rd_1};
+234                     
+235        1/1                              if ((alu_ctrl == `ALU_MUL ||
+236                                              alu_ctrl == `ALU_MULH) &amp;&amp; rd_2[DATA_WIDTH-1])
+237        1/1                                  q_reg &lt;= (~rd_2 + 1'b1);
+238                                         else
+239        1/1                                  q_reg &lt;= rd_2;
+240                     
+241        1/1                              if (alu_ctrl == `ALU_MUL ||
+242                                             alu_ctrl == `ALU_MULH)
+243        1/1                                  negate_mul_result &lt;= rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1];
+244        1/1                              else if (alu_ctrl == `ALU_MULSU)
+245        1/1                                  negate_mul_result &lt;= rd_1[DATA_WIDTH-1];
+246                                         else
+247        1/1                                  negate_mul_result &lt;= 1'b0;
+248                     
+249        1/1                              product          &lt;= {DWIDTH2{1'b0}};
+250        1/1                              count            &lt;= {COUNT_WIDTH{1'b0}};
+251        1/1                              alu_ctrl_reg     &lt;= alu_ctrl;
+252        1/1                              md_busy          &lt;= 1'b1;
+253        1/1                              mul_active       &lt;= 1'b1;
+254        1/1                              div_active       &lt;= 1'b0;
+255        1/1                              shortcut_pending &lt;= 1'b0;
+256                                     end
+257                                 end
+258                     
+259                                 // ====================================================
+260                                 // DIVISION LOAD
+261                                 // ====================================================
+262        1/1                      else if (div_en &amp;&amp; !md_busy)
+263                                 begin
+264                                     // divide-by-zero shortcut (architectural fixed result)
+265        1/1                          if (rd_2 == `ZERO_32)
+266                                     begin
+267        1/1                              md_busy          &lt;= 1'b1;
+268        1/1                              shortcut_pending &lt;= 1'b1;
+269        1/1                              mul_active       &lt;= 1'b0;
+270        1/1                              div_active       &lt;= 1'b0;
+271        1/1                              case (alu_ctrl)
+272        1/1                                  `ALU_DIV  : md_result &lt;= `NEG_ONE_32;
+273        1/1                                  `ALU_DIVU : md_result &lt;= `NEG_ONE_32;
+274        1/1                                  `ALU_REM  : md_result &lt;= rd_1;
+275        1/1                                  `ALU_REMU : md_result &lt;= rd_1;
+276        <font color = "red">0/1     ==>                          default   : md_result &lt;= `ZERO_32;</font>
+277                                         endcase
+278                                     end
+279                                     // signed-overflow shortcut: INT_MIN / -1 (architectural fixed result)
+280        1/1                          else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &amp;&amp;
+281                                              (rd_1 == `INT_MIN_32) &amp;&amp; (rd_2 == `NEG_ONE_32))
+282                                     begin
+283        1/1                              md_busy          &lt;= 1'b1;
+284        1/1                              shortcut_pending &lt;= 1'b1;
+285        1/1                              mul_active       &lt;= 1'b0;
+286        1/1                              div_active       &lt;= 1'b0;
+287        1/1                              case (alu_ctrl)
+288        1/1                                  `ALU_DIV : md_result &lt;= `INT_MIN_32;
+289        1/1                                  `ALU_REM : md_result &lt;= `ZERO_32;
+290        <font color = "red">0/1     ==>                          default  : md_result &lt;= `ZERO_32;</font>
+291                                         endcase
+292                                     end
+293                                     // zero-dividend shortcut: 0 / anything = 0
+294        1/1                          else if (rd_1 == `ZERO_32)
+295                                     begin
+296        1/1                              md_busy          &lt;= 1'b1;
+297        1/1                              shortcut_pending &lt;= 1'b1;
+298        1/1                              mul_active       &lt;= 1'b0;
+299        1/1                              div_active       &lt;= 1'b0;
+300        1/1                              md_result        &lt;= `ZERO_32;
+301                                     end
+302                                     // identity shortcut: divisor == 1
+303        1/1                          else if (rd_2 == `ONE_32)
+304                                     begin
+305        1/1                              md_busy          &lt;= 1'b1;
+306        1/1                              shortcut_pending &lt;= 1'b1;
+307        1/1                              mul_active       &lt;= 1'b0;
+308        1/1                              div_active       &lt;= 1'b0;
+309        1/1                              case (alu_ctrl)
+310        1/1                                  `ALU_DIV  : md_result &lt;= rd_1;
+311        1/1                                  `ALU_DIVU : md_result &lt;= rd_1;
+312        1/1                                  `ALU_REM  : md_result &lt;= `ZERO_32;
+313        1/1                                  `ALU_REMU : md_result &lt;= `ZERO_32;
+314        <font color = "red">0/1     ==>                          default   : md_result &lt;= `ZERO_32;</font>
+315                                         endcase
+316                                     end
+317                                     // equal-operand shortcut: rd_1 == rd_2
+318        1/1                          else if (rd_1 == rd_2)
+319                                     begin
+320        1/1                              md_busy          &lt;= 1'b1;
+321        1/1                              shortcut_pending &lt;= 1'b1;
+322        1/1                              mul_active       &lt;= 1'b0;
+323        1/1                              div_active       &lt;= 1'b0;
+324        1/1                              case (alu_ctrl)
+325        1/1                                  `ALU_DIV  : md_result &lt;= `ONE_32;
+326        1/1                                  `ALU_DIVU : md_result &lt;= `ONE_32;
+327        1/1                                  `ALU_REM  : md_result &lt;= `ZERO_32;
+328        1/1                                  `ALU_REMU : md_result &lt;= `ZERO_32;
+329        <font color = "red">0/1     ==>                          default   : md_result &lt;= `ZERO_32;</font>
+330                                         endcase
+331                                     end
+332                                     // magnitude-comparison shortcut (unsigned): rd_1 &lt; rd_2
+333        1/1                          else if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &amp;&amp;
+334                                              (rd_1 &lt; rd_2))
+335                                     begin
+336        1/1                              md_busy          &lt;= 1'b1;
+337        1/1                              shortcut_pending &lt;= 1'b1;
+338        1/1                              mul_active       &lt;= 1'b0;
+339        1/1                              div_active       &lt;= 1'b0;
+340        1/1                              case (alu_ctrl)
+341        1/1                                  `ALU_DIVU : md_result &lt;= `ZERO_32;
+342        1/1                                  `ALU_REMU : md_result &lt;= rd_1;
+343        <font color = "red">0/1     ==>                          default   : md_result &lt;= `ZERO_32;</font>
+344                                         endcase
+345                                     end
+346                                     // magnitude-comparison shortcut (signed): |rd_1| &lt; |rd_2|
+347        1/1                          else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &amp;&amp;
+348                                              (abs_rd1 &lt; abs_rd2))
+349                                     begin
+350        1/1                              md_busy          &lt;= 1'b1;
+351        1/1                              shortcut_pending &lt;= 1'b1;
+352        1/1                              mul_active       &lt;= 1'b0;
+353        1/1                              div_active       &lt;= 1'b0;
+354        1/1                              case (alu_ctrl)
+355        1/1                                  `ALU_DIV : md_result &lt;= `ZERO_32;
+356        1/1                                  `ALU_REM : md_result &lt;= rd_1;
+357        <font color = "red">0/1     ==>                          default  : md_result &lt;= `ZERO_32;</font>
+358                                         endcase
+359                                     end
+360                                     else
+361                                     begin
+362        1/1                              if ((alu_ctrl == `ALU_DIV ||
+363                                              alu_ctrl == `ALU_REM) &amp;&amp; rd_1[DATA_WIDTH-1])
+364        1/1                                  quotient &lt;= (~rd_1 + 1'b1);
+365                                         else
+366        1/1                                  quotient &lt;= rd_1;
+367                     
+368        1/1                              if ((alu_ctrl == `ALU_DIV ||
+369                                              alu_ctrl == `ALU_REM) &amp;&amp; rd_2[DATA_WIDTH-1])
+370        1/1                                  divisor &lt;= (~rd_2 + 1'b1);
+371                                         else
+372        1/1                                  divisor &lt;= rd_2;
+373                     
+374        1/1                              negate_quotient &lt;=
+375                                                 (alu_ctrl == `ALU_DIV) &amp;&amp;
+376                                                 (rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1]);
+377                     
+378        1/1                              negate_remainder &lt;=
+379                                                 (alu_ctrl == `ALU_REM) &amp;&amp;
+380                                                 rd_1[DATA_WIDTH-1];
+381                     
+382        1/1                              remainder        &lt;= {REM_WIDTH{1'b0}};
+383        1/1                              count            &lt;= {COUNT_WIDTH{1'b0}};
+384        1/1                              alu_ctrl_reg     &lt;= alu_ctrl;
+385        1/1                              md_busy          &lt;= 1'b1;
+386        1/1                              div_active       &lt;= 1'b1;
+387        1/1                              mul_active       &lt;= 1'b0;
+388        1/1                              shortcut_pending &lt;= 1'b0;
+389                                     end
+390                                 end
+391                     
+392                                 // ====================================================
+393                                 // EXECUTION
+394                                 // ====================================================
+395        1/1                      else if (md_busy)
+396                                 begin
+397                                     // --------------------------------------------------
+398                     
+399                                     // load cycle. This cycle just releases md_busy so
+400                                     // HazardUnit's existing (md_busy) stall condition
+401                                     // has covered exactly one cycle for the consumer.
+402                                     // Do NOT touch md_result here — it's already correct.
+403                                     // --------------------------------------------------
+404        1/1                          if (shortcut_pending)
+405                                     begin
+406        1/1                              md_busy          &lt;= 1'b0;
+407        1/1                              shortcut_pending &lt;= 1'b0;
+408                                     end
+409                     
+410        1/1                          else if (mul_active)
+411                                     begin
+412        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
+413                                         begin
+414        1/1                                  shortcut_pending &lt;= 1'b1;
+415        1/1                                  mul_active &lt;= 1'b0;
+416        1/1                                  case (alu_ctrl_reg)
+417                                                 `ALU_MUL:
+418                                                 begin
+419        1/1                                          if (negate_mul_result)
+420        1/1                                              md_result &lt;= neg_product_next[DATA_WIDTH-1:0];
+421                                                     else
+422        1/1                                              md_result &lt;= product_next[DATA_WIDTH-1:0];
+423                                                 end
+424                                                 `ALU_MULU:
+425                                                 begin
+426        1/1                                          md_result &lt;= product_next[DWIDTH2-1:DATA_WIDTH];
+427                                                 end
+428                                                 `ALU_MULSU:
+429                                                 begin
+430        1/1                                          if (negate_mul_result)
+431        1/1                                              md_result &lt;= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+432                                                     else
+433        1/1                                              md_result &lt;= product_next[DWIDTH2-1:DATA_WIDTH];
+434                                                 end
+435                                                 `ALU_MULH:
+436                                                 begin
+437        1/1                                          if (negate_mul_result)
+438        1/1                                              md_result &lt;= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+439                                                     else
+440        1/1                                              md_result &lt;= product_next[DWIDTH2-1:DATA_WIDTH];
+441                                                 end
+442                                                 default:
+443        <font color = "red">0/1     ==>                                  md_result &lt;= `ZERO_32;</font>
+444                                             endcase
+445                                         end
+446                                         else
+447                                         begin
+448        1/1                                  product &lt;= product_next;
+449        1/1                                  m_reg   &lt;= m_reg &lt;&lt; 1;
+450        1/1                                  q_reg   &lt;= q_reg &gt;&gt; 1;
+451        1/1                                  count   &lt;= count + 1'b1;
+452                                         end
+453                                     end
+454                     
+455        1/1                          else if (div_active)
+456                                     begin
+457        1/1                              if (count == (DATA_WIDTH - 1))   // count==31
+458                                         begin
+459        1/1                                  shortcut_pending &lt;= 1'b1;
+460        1/1                                  div_active &lt;= 1'b0;
+461        1/1                                  quotient   &lt;= quotient_next;
+462                     
+463        1/1                                  if (temp_remainder[DATA_WIDTH])
+464        1/1                                      remainder &lt;= shifted_value[DWIDTH2:DATA_WIDTH];
+465                                             else
+466        1/1                                      remainder &lt;= temp_remainder;
+467                     
+468        1/1                                  case (alu_ctrl_reg)
+469                                                 `ALU_DIV:
+470                                                 begin
+471        1/1                                          if (negate_quotient)
+472        1/1                                              md_result &lt;= ~quotient_next + 1'b1;
+473                                                     else
+474        1/1                                              md_result &lt;= quotient_next;
+475                                                 end
+476                                                 `ALU_DIVU:
+477                                                 begin
+478        1/1                                          md_result &lt;= quotient_next;
+479                                                 end
+480                                                 `ALU_REM:
+481                                                 begin
+482        1/1                                          if (negate_remainder)
+483                                                     begin
+484        1/1                                              if (temp_remainder[DATA_WIDTH])
+485        1/1                                                  md_result &lt;= ~shifted_value[DWIDTH2-1:DATA_WIDTH] + 1'b1;
+486                                                         else
+487        1/1                                                  md_result &lt;= ~temp_remainder[DATA_WIDTH-1:0] + 1'b1;
+488                                                     end
+489                                                     else
+490                                                     begin
+491        1/1                                              if (temp_remainder[DATA_WIDTH])
+492        1/1                                                  md_result &lt;= shifted_value[DWIDTH2-1:DATA_WIDTH];
+493                                                         else
+494        1/1                                                  md_result &lt;= temp_remainder[DATA_WIDTH-1:0];
+495                                                     end
+496                                                 end
+497                                                 `ALU_REMU:
+498                                                 begin
+499        1/1                                          if (temp_remainder[DATA_WIDTH])
+500        1/1                                              md_result &lt;= shifted_value[DWIDTH2-1:DATA_WIDTH];
+501                                                     else
+502        1/1                                              md_result &lt;= temp_remainder[DATA_WIDTH-1:0];
+503                                                 end
+504                                                 default:
+505        <font color = "red">0/1     ==>                                  md_result &lt;= `ZERO_32;</font>
+506                                             endcase
+507                                         end
+508                                         else
+509                                         begin
+510        1/1                                  remainder &lt;= temp_remainder[DATA_WIDTH] ?
+511                                                          shifted_value[DWIDTH2:DATA_WIDTH] :
+512                                                          temp_remainder;
+513        1/1                                  quotient  &lt;= quotient_next;
+514        1/1                                  count     &lt;= count + 1'b1;
+515                                         end
+516                                     end
+                   <font color = "red">==>  MISSING_ELSE</font>
+517                                 end
+                        MISSING_ELSE
+</pre>
+<hr>
+<a name="Cond"></a>
+Cond Coverage for Module : <a href="mod19.html" >MulDivUnit</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="3" width="82">
+<tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s9"><td class="lf">Conditions</td><td>240</td><td>239</td><td>99.58</td></tr>
+<tr class="s9"><td class="lf">Logical</td><td>240</td><td>239</td><td>99.58</td></tr>
+<tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
+<tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       64
+ EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd42) || (alu_ctrl == 6'd41) || (alu_ctrl == 6'd39))
+             ---------1---------    ---------2---------    ---------3---------    ---------4---------
+</pre>
+<table class="noborder">
+<col span="4" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       64
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       64
+ SUB-EXPRESSION (alu_ctrl == 6'd42)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       64
+ SUB-EXPRESSION (alu_ctrl == 6'd41)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       64
+ SUB-EXPRESSION (alu_ctrl == 6'd39)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       70
+ EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd40) || (alu_ctrl == 6'd37) || (alu_ctrl == 6'd38))
+             ---------1---------    ---------2---------    ---------3---------    ---------4---------
+</pre>
+<table class="noborder">
+<col span="4" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       70
+ SUB-EXPRESSION (alu_ctrl == 6'd36)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       70
+ SUB-EXPRESSION (alu_ctrl == 6'd40)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       70
+ SUB-EXPRESSION (alu_ctrl == 6'd37)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       70
+ SUB-EXPRESSION (alu_ctrl == 6'd38)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       79
+ EXPRESSION (q_reg[0] ? ((product + m_reg)) : product)
+             ----1---
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       87
+ EXPRESSION (temp_remainder[DATA_WIDTH] ? ({shifted_value[(DATA_WIDTH - 1):1], 1'b0}) : ({shifted_value[(DATA_WIDTH - 1):1], 1'b1}))
+             -------------1------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       95
+ EXPRESSION (rd_1[(DATA_WIDTH - 1)] ? (((~rd_1) + 1'b1)) : rd_1)
+             -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       97
+ EXPRESSION (rd_2[(DATA_WIDTH - 1)] ? (((~rd_2) + 1'b1)) : rd_2)
+             -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       130
+ EXPRESSION (mul_en &amp;&amp; ((!md_busy)))
+             ---1--    ------2-----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       133
+ EXPRESSION ((rd_1 == 32'b0) || (rd_2 == 32'b0))
+             -------1-------    -------2-------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       133
+ SUB-EXPRESSION (rd_1 == 32'b0)
+                -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       133
+ SUB-EXPRESSION (rd_2 == 32'b0)
+                -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       142
+ EXPRESSION ((alu_ctrl == 6'd35) &amp;&amp; (rd_2 == 32'b1))
+             ---------1---------    -------2-------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       142
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       142
+ SUB-EXPRESSION (rd_2 == 32'b1)
+                -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       151
+ EXPRESSION ((alu_ctrl == 6'd35) &amp;&amp; (rd_1 == 32'b1))
+             ---------1---------    -------2-------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       151
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       151
+ SUB-EXPRESSION (rd_1 == 32'b1)
+                -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       160
+ EXPRESSION ((alu_ctrl == 6'd35) &amp;&amp; (rd_2 == 32'hffffffff))
+             ---------1---------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       160
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       160
+ SUB-EXPRESSION (rd_2 == 32'hffffffff)
+                -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       169
+ EXPRESSION ((alu_ctrl == 6'd35) &amp;&amp; (rd_1 == 32'hffffffff))
+             ---------1---------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       169
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       169
+ SUB-EXPRESSION (rd_1 == 32'hffffffff)
+                -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       178
+ EXPRESSION ((alu_ctrl == 6'd39) &amp;&amp; (rd_2 == 32'hffffffff))
+             ---------1---------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       178
+ SUB-EXPRESSION (alu_ctrl == 6'd39)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       178
+ SUB-EXPRESSION (rd_2 == 32'hffffffff)
+                -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       184
+ EXPRESSION (rd_1[(DATA_WIDTH - 1)] ? 32'b0 : 32'hffffffff)
+             -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       187
+ EXPRESSION ((alu_ctrl == 6'd39) &amp;&amp; (rd_1 == 32'hffffffff))
+             ---------1---------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       187
+ SUB-EXPRESSION (alu_ctrl == 6'd39)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       187
+ SUB-EXPRESSION (rd_1 == 32'hffffffff)
+                -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       193
+ EXPRESSION (rd_2[(DATA_WIDTH - 1)] ? 32'b0 : 32'hffffffff)
+             -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ EXPRESSION (((alu_ctrl == 6'd39) || (alu_ctrl == 6'd42) || (alu_ctrl == 6'd41)) &amp;&amp; ((rd_1 == 32'b1) || (rd_2 == 32'b1)))
+             ---------------------------------1---------------------------------    ------------------2-----------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uRed"><td>0</td><td>1</td><td class="lf">Not Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ SUB-EXPRESSION ((alu_ctrl == 6'd39) || (alu_ctrl == 6'd42) || (alu_ctrl == 6'd41))
+                 ---------1---------    ---------2---------    ---------3---------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ SUB-EXPRESSION (alu_ctrl == 6'd39)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ SUB-EXPRESSION (alu_ctrl == 6'd42)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ SUB-EXPRESSION (alu_ctrl == 6'd41)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ SUB-EXPRESSION ((rd_1 == 32'b1) || (rd_2 == 32'b1))
+                 -------1-------    -------2-------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ SUB-EXPRESSION (rd_1 == 32'b1)
+                -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ SUB-EXPRESSION (rd_2 == 32'b1)
+                -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       205
+ EXPRESSION (alu_ctrl == 6'd42)
+            ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       209
+ EXPRESSION (alu_ctrl == 6'd39)
+            ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       212
+ EXPRESSION (rd_1 == 32'b1)
+            -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       218
+ EXPRESSION (rd_2 == 32'b1)
+            -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       228
+ EXPRESSION (((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39) || (alu_ctrl == 6'd41)) &amp;&amp; rd_1[(DATA_WIDTH - 1)])
+             ---------------------------------1---------------------------------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       228
+ SUB-EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39) || (alu_ctrl == 6'd41))
+                 ---------1---------    ---------2---------    ---------3---------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       228
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       228
+ SUB-EXPRESSION (alu_ctrl == 6'd39)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       228
+ SUB-EXPRESSION (alu_ctrl == 6'd41)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ EXPRESSION (((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39)) &amp;&amp; rd_2[(DATA_WIDTH - 1)])
+             ----------------------1---------------------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ SUB-EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39))
+                 ---------1---------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       235
+ SUB-EXPRESSION (alu_ctrl == 6'd39)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       241
+ EXPRESSION ((alu_ctrl == 6'd35) || (alu_ctrl == 6'd39))
+             ---------1---------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       241
+ SUB-EXPRESSION (alu_ctrl == 6'd35)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       241
+ SUB-EXPRESSION (alu_ctrl == 6'd39)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       243
+ EXPRESSION (rd_1[(DATA_WIDTH - 1)] ^ rd_2[(DATA_WIDTH - 1)])
+             -----------1----------   -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       244
+ EXPRESSION (alu_ctrl == 6'd41)
+            ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       262
+ EXPRESSION (div_en &amp;&amp; ((!md_busy)))
+             ---1--    ------2-----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       265
+ EXPRESSION (rd_2 == 32'b0)
+            -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       280
+ EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) &amp;&amp; (rd_1 == 32'h80000000) &amp;&amp; (rd_2 == 32'hffffffff))
+             ----------------------1---------------------    -----------2----------    -----------3----------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       280
+ SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
+                 ---------1---------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       280
+ SUB-EXPRESSION (alu_ctrl == 6'd36)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       280
+ SUB-EXPRESSION (alu_ctrl == 6'd37)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       280
+ SUB-EXPRESSION (rd_1 == 32'h80000000)
+                -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       280
+ SUB-EXPRESSION (rd_2 == 32'hffffffff)
+                -----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       294
+ EXPRESSION (rd_1 == 32'b0)
+            -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       303
+ EXPRESSION (rd_2 == 32'b1)
+            -------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       318
+ EXPRESSION (rd_1 == rd_2)
+            -------1------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       333
+ EXPRESSION (((alu_ctrl == 6'd40) || (alu_ctrl == 6'd38)) &amp;&amp; (rd_1 &lt; rd_2))
+             ----------------------1---------------------    ------2------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       333
+ SUB-EXPRESSION ((alu_ctrl == 6'd40) || (alu_ctrl == 6'd38))
+                 ---------1---------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       333
+ SUB-EXPRESSION (alu_ctrl == 6'd40)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       333
+ SUB-EXPRESSION (alu_ctrl == 6'd38)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       347
+ EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) &amp;&amp; (abs_rd1 &lt; abs_rd2))
+             ----------------------1---------------------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       347
+ SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
+                 ---------1---------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       347
+ SUB-EXPRESSION (alu_ctrl == 6'd36)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       347
+ SUB-EXPRESSION (alu_ctrl == 6'd37)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       362
+ EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) &amp;&amp; rd_1[(DATA_WIDTH - 1)])
+             ----------------------1---------------------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       362
+ SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
+                 ---------1---------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       362
+ SUB-EXPRESSION (alu_ctrl == 6'd36)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       362
+ SUB-EXPRESSION (alu_ctrl == 6'd37)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       368
+ EXPRESSION (((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37)) &amp;&amp; rd_2[(DATA_WIDTH - 1)])
+             ----------------------1---------------------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       368
+ SUB-EXPRESSION ((alu_ctrl == 6'd36) || (alu_ctrl == 6'd37))
+                 ---------1---------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       368
+ SUB-EXPRESSION (alu_ctrl == 6'd36)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       368
+ SUB-EXPRESSION (alu_ctrl == 6'd37)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       374
+ EXPRESSION ((alu_ctrl == 6'd36) &amp;&amp; (rd_1[(DATA_WIDTH - 1)] ^ rd_2[(DATA_WIDTH - 1)]))
+             ---------1---------    ------------------------2------------------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       374
+ SUB-EXPRESSION (alu_ctrl == 6'd36)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       374
+ SUB-EXPRESSION (rd_1[(DATA_WIDTH - 1)] ^ rd_2[(DATA_WIDTH - 1)])
+                 -----------1----------   -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       378
+ EXPRESSION ((alu_ctrl == 6'd37) &amp;&amp; rd_1[(DATA_WIDTH - 1)])
+             ---------1---------    -----------2----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       378
+ SUB-EXPRESSION (alu_ctrl == 6'd37)
+                ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       412
+ EXPRESSION (count == (DATA_WIDTH - 1))
+            -------------1-------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       457
+ EXPRESSION (count == (DATA_WIDTH - 1))
+            -------------1-------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       510
+ EXPRESSION (temp_remainder[DATA_WIDTH] ? shifted_value[DWIDTH2:DATA_WIDTH] : temp_remainder)
+             -------------1------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<hr>
+<a name="Toggle"></a>
+Toggle Coverage for Module : <a href="mod19.html" >MulDivUnit</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s7">
+<td>Totals</td>
+<td class="rt">30</td>
+<td class="rt">23</td>
+<td class="rt">76.67 </td>
+</tr><tr class="s9">
+<td>Total Bits</td>
+<td class="rt">1408</td>
+<td class="rt">1390</td>
+<td class="rt">98.72 </td>
+</tr><tr class="s9">
+<td nowrap>Total Bits 0->1</td>
+<td class="rt">704</td>
+<td class="rt">696</td>
+<td class="rt">98.86 </td>
+</tr><tr class="s9">
+<td nowrap>Total Bits 1->0</td>
+<td class="rt">704</td>
+<td class="rt">694</td>
+<td class="rt">98.58 </td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s8">
+<td>Ports</td>
+<td class="rt">7</td>
+<td class="rt">6</td>
+<td class="rt">85.71 </td>
+</tr><tr class="s9">
+<td>Port Bits</td>
+<td class="rt">210</td>
+<td class="rt">209</td>
+<td class="rt">99.52 </td>
+</tr><tr class="s10">
+<td nowrap>Port Bits 0->1</td>
+<td class="rt">105</td>
+<td class="rt">105</td>
+<td class="rt">100.00</td>
+</tr><tr class="s9">
+<td nowrap>Port Bits 1->0</td>
+<td class="rt">105</td>
+<td class="rt">104</td>
+<td class="rt">99.05 </td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s7">
+<td>Signals</td>
+<td class="rt">23</td>
+<td class="rt">17</td>
+<td class="rt">73.91 </td>
+</tr><tr class="s9">
+<td>Signal Bits</td>
+<td class="rt">1198</td>
+<td class="rt">1181</td>
+<td class="rt">98.58 </td>
+</tr><tr class="s9">
+<td nowrap>Signal Bits 0->1</td>
+<td class="rt">599</td>
+<td class="rt">591</td>
+<td class="rt">98.66 </td>
+</tr><tr class="s9">
+<td nowrap>Signal Bits 1->0</td>
+<td class="rt">599</td>
+<td class="rt">590</td>
+<td class="rt">98.50 </td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Port Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td><td class="alfsrt">Direction</td></tr><tr>
+<td>clk</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>rst_n</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>alu_ctrl[5:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>rd_1[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>rd_2[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>md_result[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>md_busy</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Signal Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td></tr><tr>
+<td>mul_en</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>product[62:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>product[63]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>product_next[63:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>neg_product_next[63:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>m_reg[62:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>m_reg[63]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>q_reg[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>mul_active</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>negate_mul_result</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>div_en</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>remainder[30:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>remainder[32:31]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>quotient[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>divisor[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>shifted_value[0]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>shifted_value[63:1]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>shifted_value[64]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>temp_remainder[32:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>quotient_next[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>div_active</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>negate_quotient</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>negate_remainder</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>count[4:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>count[5]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>alu_ctrl_reg[3:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>alu_ctrl_reg[4]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr><tr>
+<td>alu_ctrl_reg[5]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>shortcut_pending</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>abs_rd1[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>abs_rd2[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr></table><br clear=all>
+<hr>
+<a name="Branch"></a>
+Branch Coverage for Module : <a href="mod19.html" >MulDivUnit</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Line No.</th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s8">
+<td>Branches</td>
+<td></td>
+<td class="rt">85</td>
+<td class="rt">76</td>
+<td class="rt">89.41 </td>
+</tr><tr class="s10">
+<td>TERNARY</td>
+<td class="rt">79</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>TERNARY</td>
+<td class="rt">87</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>TERNARY</td>
+<td class="rt">95</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>TERNARY</td>
+<td class="rt">97</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s8">
+<td>IF</td>
+<td class="rt">105</td>
+<td class="rt">77</td>
+<td class="rt">68</td>
+<td class="rt">88.31 </td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+79             assign product_next     = (q_reg[0]) ? (product + m_reg) : product;
+                                                    <font color = "green">-1-</font>  
+                                                    <font color = "green">==></font>  
+                                                    <font color = "green">==></font>  
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+87             assign quotient_next  =
+                                      
+88                     temp_remainder[DATA_WIDTH] ?
+                                                  <font color = "green">-1-</font>  
+                                                  <font color = "green">==></font>  
+                                                  <font color = "green">==></font>  
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+95             wire [DATA_WIDTH-1:0] abs_rd1 =
+                                              
+96                     rd_1[DATA_WIDTH-1] ? (~rd_1 + 1'b1) : rd_1;
+                                          <font color = "green">-1-</font>  
+                                          <font color = "green">==></font>  
+                                          <font color = "green">==></font>  
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+97             wire [DATA_WIDTH-1:0] abs_rd2 =
+                                              
+98                     rd_2[DATA_WIDTH-1] ? (~rd_2 + 1'b1) : rd_2;
+                                          <font color = "green">-1-</font>  
+                                          <font color = "green">==></font>  
+                                          <font color = "green">==></font>  
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+105                if (!rst_n)    // active-LOW: reset when rst_n=0
+                   <font color = "green">-1-</font>  
+106                begin
+107                    md_result           <= `ZERO_32;
+           <font color = "green">            ==></font>
+108                    md_busy             <= 1'b0;
+109                    product             <= {DWIDTH2{1'b0}};
+110                    m_reg               <= {DWIDTH2{1'b0}};
+111                    q_reg               <= `ZERO_32;
+112                    remainder           <= {REM_WIDTH{1'b0}};
+113                    quotient            <= `ZERO_32;
+114                    divisor             <= `ZERO_32;
+115                    count               <= {COUNT_WIDTH{1'b0}};
+116                    alu_ctrl_reg        <= {CTRL_WIDTH{1'b0}};
+117                    mul_active          <= 1'b0;
+118                    div_active          <= 1'b0;
+119                    negate_mul_result   <= 1'b0;
+120                    negate_quotient     <= 1'b0;
+121                    negate_remainder    <= 1'b0;
+122                    shortcut_pending    <= 1'b0;
+123                end
+124                else
+125                begin
+126        
+127                    // ====================================================
+128                    // MULTIPLICATION LOAD
+129                    // ====================================================
+130                    if (mul_en && !md_busy)
+                       <font color = "green">-2-</font>  
+131                    begin
+132                        // zero-operand shortcut: anything x 0 = 0
+133                        if (rd_1 == `ZERO_32 || rd_2 == `ZERO_32)
+                           <font color = "green">-3-</font>  
+134                        begin
+135                            md_busy          <= 1'b1;
+           <font color = "green">                    ==></font>
+136                            shortcut_pending <= 1'b1;
+137                            mul_active       <= 1'b0;
+138                            div_active       <= 1'b0;
+139                            md_result        <= `ZERO_32;
+140                        end
+141                        // identity shortcut: rd_2 == 1
+142                        else if (alu_ctrl == `ALU_MUL && rd_2 == `ONE_32)
+                                <font color = "green">-4-</font>  
+143                        begin
+144                            md_busy          <= 1'b1;
+           <font color = "green">                    ==></font>
+145                            shortcut_pending <= 1'b1;
+146                            mul_active       <= 1'b0;
+147                            div_active       <= 1'b0;
+148                            md_result        <= rd_1;
+149                        end
+150                        // identity shortcut: rd_1 == 1
+151                        else if (alu_ctrl == `ALU_MUL && rd_1 == `ONE_32)
+                                <font color = "green">-5-</font>  
+152                        begin
+153                            md_busy          <= 1'b1;
+           <font color = "green">                    ==></font>
+154                            shortcut_pending <= 1'b1;
+155                            mul_active       <= 1'b0;
+156                            div_active       <= 1'b0;
+157                            md_result        <= rd_2;
+158                        end
+159                        // negation shortcut: rd_2 == -1
+160                        else if (alu_ctrl == `ALU_MUL && rd_2 == `NEG_ONE_32)
+                                <font color = "green">-6-</font>  
+161                        begin
+162                            md_busy          <= 1'b1;
+           <font color = "green">                    ==></font>
+163                            shortcut_pending <= 1'b1;
+164                            mul_active       <= 1'b0;
+165                            div_active       <= 1'b0;
+166                            md_result        <= (~rd_1 + 1'b1);
+167                        end
+168                        // negation shortcut: rd_1 == -1
+169                        else if (alu_ctrl == `ALU_MUL && rd_1 == `NEG_ONE_32)
+                                <font color = "green">-7-</font>  
+170                        begin
+171                            md_busy          <= 1'b1;
+           <font color = "green">                    ==></font>
+172                            shortcut_pending <= 1'b1;
+173                            mul_active       <= 1'b0;
+174                            div_active       <= 1'b0;
+175                            md_result        <= (~rd_2 + 1'b1);
+176                        end
+177                        // sign-extension shortcut: MULH, rd_2 == -1
+178                        else if (alu_ctrl == `ALU_MULH && rd_2 == `NEG_ONE_32)
+                                <font color = "green">-8-</font>  
+179                        begin
+180                            md_busy          <= 1'b1;
+181                            shortcut_pending <= 1'b1;
+182                            mul_active       <= 1'b0;
+183                            div_active       <= 1'b0;
+184                            md_result        <= rd_1[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+                                                                      <font color = "green">-9-</font>  
+                                                                      <font color = "green">==></font>  
+                                                                      <font color = "green">==></font>  
+185                        end
+186                        // sign-extension shortcut: MULH, rd_1 == -1
+187                        else if (alu_ctrl == `ALU_MULH && rd_1 == `NEG_ONE_32)
+                                <font color = "green">-10-</font>  
+188                        begin
+189                            md_busy          <= 1'b1;
+190                            shortcut_pending <= 1'b1;
+191                            mul_active       <= 1'b0;
+192                            div_active       <= 1'b0;
+193                            md_result        <= rd_2[DATA_WIDTH-1] ? `ZERO_32 : `NEG_ONE_32;
+                                                                      <font color = "green">-11-</font>  
+                                                                      <font color = "green">==></font>  
+                                                                      <font color = "green">==></font>  
+194                        end
+195                        // sign-extension shortcut: MULH/MULU/MULSU, operand == 1
+196                        else if ((alu_ctrl == `ALU_MULH  ||
+                                <font color = "green">-12-</font>  
+197                                  alu_ctrl == `ALU_MULU  ||
+198                                  alu_ctrl == `ALU_MULSU) &&
+199                                 (rd_1 == `ONE_32 || rd_2 == `ONE_32))
+200                        begin
+201                            md_busy          <= 1'b1;
+202                            shortcut_pending <= 1'b1;
+203                            mul_active       <= 1'b0;
+204                            div_active       <= 1'b0;
+205                            if (alu_ctrl == `ALU_MULU)
+                               <font color = "green">-13-</font>  
+206                                // unsigned × unsigned, one operand is 1:
+207                                // upper 32 bits always 0
+208                                md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+209                            else if (alu_ctrl == `ALU_MULH) begin
+                                    <font color = "green">-14-</font>  
+210                                // signed × signed, one operand is 1:
+211                                // upper 32 bits = sign extension of the other operand
+212                                if (rd_1 == `ONE_32)
+                                   <font color = "green">-15-</font>  
+213                                    md_result <= {32{rd_2[DATA_WIDTH-1]}};
+           <font color = "green">                            ==></font>
+214                                else
+215                                    md_result <= {32{rd_1[DATA_WIDTH-1]}};
+           <font color = "green">                            ==></font>
+216                            end else begin
+217                                // MULSU: signed rd_1 × unsigned rd_2, one operand is 1:
+218                                if (rd_2 == `ONE_32)
+                                   <font color = "green">-16-</font>  
+219                                    // upper bits = sign extension of signed rd_1
+220                                    md_result <= {32{rd_1[DATA_WIDTH-1]}};
+           <font color = "green">                            ==></font>
+221                                else
+222                                    // rd_1 == 1 (positive): upper bits = 0
+223                                    md_result <= `ZERO_32;
+           <font color = "green">                            ==></font>
+224                            end
+225                        end
+226                        else
+227                        begin
+228                            if ((alu_ctrl == `ALU_MUL  ||
+                               <font color = "green">-17-</font>  
+229                                 alu_ctrl == `ALU_MULH ||
+230                                 alu_ctrl == `ALU_MULSU) && rd_1[DATA_WIDTH-1])
+231                                m_reg <= {{DATA_WIDTH{1'b0}}, (~rd_1 + 1'b1)};
+           <font color = "green">                        ==></font>
+232                            else
+233                                m_reg <= {{DATA_WIDTH{1'b0}}, rd_1};
+           <font color = "green">                        ==></font>
+234        
+235                            if ((alu_ctrl == `ALU_MUL ||
+                               <font color = "green">-18-</font>  
+236                                 alu_ctrl == `ALU_MULH) && rd_2[DATA_WIDTH-1])
+237                                q_reg <= (~rd_2 + 1'b1);
+           <font color = "green">                        ==></font>
+238                            else
+239                                q_reg <= rd_2;
+           <font color = "green">                        ==></font>
+240        
+241                            if (alu_ctrl == `ALU_MUL ||
+                               <font color = "green">-19-</font>  
+242                                alu_ctrl == `ALU_MULH)
+243                                negate_mul_result <= rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1];
+           <font color = "green">                        ==></font>
+244                            else if (alu_ctrl == `ALU_MULSU)
+                                    <font color = "green">-20-</font>  
+245                                negate_mul_result <= rd_1[DATA_WIDTH-1];
+           <font color = "green">                        ==></font>
+246                            else
+247                                negate_mul_result <= 1'b0;
+           <font color = "green">                        ==></font>
+248        
+249                            product          <= {DWIDTH2{1'b0}};
+250                            count            <= {COUNT_WIDTH{1'b0}};
+251                            alu_ctrl_reg     <= alu_ctrl;
+252                            md_busy          <= 1'b1;
+253                            mul_active       <= 1'b1;
+254                            div_active       <= 1'b0;
+255                            shortcut_pending <= 1'b0;
+256                        end
+257                    end
+258        
+259                    // ====================================================
+260                    // DIVISION LOAD
+261                    // ====================================================
+262                    else if (div_en && !md_busy)
+                            <font color = "green">-21-</font>  
+263                    begin
+264                        // divide-by-zero shortcut (architectural fixed result)
+265                        if (rd_2 == `ZERO_32)
+                           <font color = "green">-22-</font>  
+266                        begin
+267                            md_busy          <= 1'b1;
+268                            shortcut_pending <= 1'b1;
+269                            mul_active       <= 1'b0;
+270                            div_active       <= 1'b0;
+271                            case (alu_ctrl)
+                               <font color = "red">-23-</font>  
+272                                `ALU_DIV  : md_result <= `NEG_ONE_32;
+           <font color = "green">                        ==></font>
+273                                `ALU_DIVU : md_result <= `NEG_ONE_32;
+           <font color = "green">                        ==></font>
+274                                `ALU_REM  : md_result <= rd_1;
+           <font color = "green">                        ==></font>
+275                                `ALU_REMU : md_result <= rd_1;
+           <font color = "green">                        ==></font>
+276                                default   : md_result <= `ZERO_32;
+           <font color = "red">                        ==></font>
+277                            endcase
+278                        end
+279                        // signed-overflow shortcut: INT_MIN / -1 (architectural fixed result)
+280                        else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
+                                <font color = "green">-24-</font>  
+281                                 (rd_1 == `INT_MIN_32) && (rd_2 == `NEG_ONE_32))
+282                        begin
+283                            md_busy          <= 1'b1;
+284                            shortcut_pending <= 1'b1;
+285                            mul_active       <= 1'b0;
+286                            div_active       <= 1'b0;
+287                            case (alu_ctrl)
+                               <font color = "red">-25-</font>  
+288                                `ALU_DIV : md_result <= `INT_MIN_32;
+           <font color = "green">                        ==></font>
+289                                `ALU_REM : md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+290                                default  : md_result <= `ZERO_32;
+           <font color = "red">                        ==></font>
+291                            endcase
+292                        end
+293                        // zero-dividend shortcut: 0 / anything = 0
+294                        else if (rd_1 == `ZERO_32)
+                                <font color = "green">-26-</font>  
+295                        begin
+296                            md_busy          <= 1'b1;
+           <font color = "green">                    ==></font>
+297                            shortcut_pending <= 1'b1;
+298                            mul_active       <= 1'b0;
+299                            div_active       <= 1'b0;
+300                            md_result        <= `ZERO_32;
+301                        end
+302                        // identity shortcut: divisor == 1
+303                        else if (rd_2 == `ONE_32)
+                                <font color = "green">-27-</font>  
+304                        begin
+305                            md_busy          <= 1'b1;
+306                            shortcut_pending <= 1'b1;
+307                            mul_active       <= 1'b0;
+308                            div_active       <= 1'b0;
+309                            case (alu_ctrl)
+                               <font color = "red">-28-</font>  
+310                                `ALU_DIV  : md_result <= rd_1;
+           <font color = "green">                        ==></font>
+311                                `ALU_DIVU : md_result <= rd_1;
+           <font color = "green">                        ==></font>
+312                                `ALU_REM  : md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+313                                `ALU_REMU : md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+314                                default   : md_result <= `ZERO_32;
+           <font color = "red">                        ==></font>
+315                            endcase
+316                        end
+317                        // equal-operand shortcut: rd_1 == rd_2
+318                        else if (rd_1 == rd_2)
+                                <font color = "green">-29-</font>  
+319                        begin
+320                            md_busy          <= 1'b1;
+321                            shortcut_pending <= 1'b1;
+322                            mul_active       <= 1'b0;
+323                            div_active       <= 1'b0;
+324                            case (alu_ctrl)
+                               <font color = "red">-30-</font>  
+325                                `ALU_DIV  : md_result <= `ONE_32;
+           <font color = "green">                        ==></font>
+326                                `ALU_DIVU : md_result <= `ONE_32;
+           <font color = "green">                        ==></font>
+327                                `ALU_REM  : md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+328                                `ALU_REMU : md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+329                                default   : md_result <= `ZERO_32;
+           <font color = "red">                        ==></font>
+330                            endcase
+331                        end
+332                        // magnitude-comparison shortcut (unsigned): rd_1 < rd_2
+333                        else if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &&
+                                <font color = "green">-31-</font>  
+334                                 (rd_1 < rd_2))
+335                        begin
+336                            md_busy          <= 1'b1;
+337                            shortcut_pending <= 1'b1;
+338                            mul_active       <= 1'b0;
+339                            div_active       <= 1'b0;
+340                            case (alu_ctrl)
+                               <font color = "red">-32-</font>  
+341                                `ALU_DIVU : md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+342                                `ALU_REMU : md_result <= rd_1;
+           <font color = "green">                        ==></font>
+343                                default   : md_result <= `ZERO_32;
+           <font color = "red">                        ==></font>
+344                            endcase
+345                        end
+346                        // magnitude-comparison shortcut (signed): |rd_1| < |rd_2|
+347                        else if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
+                                <font color = "green">-33-</font>  
+348                                 (abs_rd1 < abs_rd2))
+349                        begin
+350                            md_busy          <= 1'b1;
+351                            shortcut_pending <= 1'b1;
+352                            mul_active       <= 1'b0;
+353                            div_active       <= 1'b0;
+354                            case (alu_ctrl)
+                               <font color = "red">-34-</font>  
+355                                `ALU_DIV : md_result <= `ZERO_32;
+           <font color = "green">                        ==></font>
+356                                `ALU_REM : md_result <= rd_1;
+           <font color = "green">                        ==></font>
+357                                default  : md_result <= `ZERO_32;
+           <font color = "red">                        ==></font>
+358                            endcase
+359                        end
+360                        else
+361                        begin
+362                            if ((alu_ctrl == `ALU_DIV ||
+                               <font color = "green">-35-</font>  
+363                                 alu_ctrl == `ALU_REM) && rd_1[DATA_WIDTH-1])
+364                                quotient <= (~rd_1 + 1'b1);
+           <font color = "green">                        ==></font>
+365                            else
+366                                quotient <= rd_1;
+           <font color = "green">                        ==></font>
+367        
+368                            if ((alu_ctrl == `ALU_DIV ||
+                               <font color = "green">-36-</font>  
+369                                 alu_ctrl == `ALU_REM) && rd_2[DATA_WIDTH-1])
+370                                divisor <= (~rd_2 + 1'b1);
+           <font color = "green">                        ==></font>
+371                            else
+372                                divisor <= rd_2;
+           <font color = "green">                        ==></font>
+373        
+374                            negate_quotient <=
+375                                    (alu_ctrl == `ALU_DIV) &&
+376                                    (rd_1[DATA_WIDTH-1] ^ rd_2[DATA_WIDTH-1]);
+377        
+378                            negate_remainder <=
+379                                    (alu_ctrl == `ALU_REM) &&
+380                                    rd_1[DATA_WIDTH-1];
+381        
+382                            remainder        <= {REM_WIDTH{1'b0}};
+383                            count            <= {COUNT_WIDTH{1'b0}};
+384                            alu_ctrl_reg     <= alu_ctrl;
+385                            md_busy          <= 1'b1;
+386                            div_active       <= 1'b1;
+387                            mul_active       <= 1'b0;
+388                            shortcut_pending <= 1'b0;
+389                        end
+390                    end
+391        
+392                    // ====================================================
+393                    // EXECUTION
+394                    // ====================================================
+395                    else if (md_busy)
+                            <font color = "green">-37-</font>  
+396                    begin
+397                        // --------------------------------------------------
+398        
+399                        // load cycle. This cycle just releases md_busy so
+400                        // HazardUnit's existing (md_busy) stall condition
+401                        // has covered exactly one cycle for the consumer.
+402                        // Do NOT touch md_result here — it's already correct.
+403                        // --------------------------------------------------
+404                        if (shortcut_pending)
+                           <font color = "green">-38-</font>  
+405                        begin
+406                            md_busy          <= 1'b0;
+           <font color = "green">                    ==></font>
+407                            shortcut_pending <= 1'b0;
+408                        end
+409        
+410                        else if (mul_active)
+                                <font color = "green">-39-</font>  
+411                        begin
+412                            if (count == (DATA_WIDTH - 1))   // count==31
+                               <font color = "green">-40-</font>  
+413                            begin
+414                                shortcut_pending <= 1'b1;
+415                                mul_active <= 1'b0;
+416                                case (alu_ctrl_reg)
+                                   <font color = "red">-41-</font>  
+417                                    `ALU_MUL:
+418                                    begin
+419                                        if (negate_mul_result)
+                                           <font color = "green">-42-</font>  
+420                                            md_result <= neg_product_next[DATA_WIDTH-1:0];
+           <font color = "green">                                    ==></font>
+421                                        else
+422                                            md_result <= product_next[DATA_WIDTH-1:0];
+           <font color = "green">                                    ==></font>
+423                                    end
+424                                    `ALU_MULU:
+425                                    begin
+426                                        md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+           <font color = "green">                                ==></font>
+427                                    end
+428                                    `ALU_MULSU:
+429                                    begin
+430                                        if (negate_mul_result)
+                                           <font color = "green">-43-</font>  
+431                                            md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+           <font color = "green">                                    ==></font>
+432                                        else
+433                                            md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+           <font color = "green">                                    ==></font>
+434                                    end
+435                                    `ALU_MULH:
+436                                    begin
+437                                        if (negate_mul_result)
+                                           <font color = "green">-44-</font>  
+438                                            md_result <= neg_product_next[DWIDTH2-1:DATA_WIDTH];
+           <font color = "green">                                    ==></font>
+439                                        else
+440                                            md_result <= product_next[DWIDTH2-1:DATA_WIDTH];
+           <font color = "green">                                    ==></font>
+441                                    end
+442                                    default:
+443                                        md_result <= `ZERO_32;
+           <font color = "red">                                ==></font>
+444                                endcase
+445                            end
+446                            else
+447                            begin
+448                                product <= product_next;
+           <font color = "green">                        ==></font>
+449                                m_reg   <= m_reg << 1;
+450                                q_reg   <= q_reg >> 1;
+451                                count   <= count + 1'b1;
+452                            end
+453                        end
+454        
+455                        else if (div_active)
+                                <font color = "red">-45-</font>  
+456                        begin
+457                            if (count == (DATA_WIDTH - 1))   // count==31
+                               <font color = "green">-46-</font>  
+458                            begin
+459                                shortcut_pending <= 1'b1;
+460                                div_active <= 1'b0;
+461                                quotient   <= quotient_next;
+462        
+463                                if (temp_remainder[DATA_WIDTH])
+                                   <font color = "green">-47-</font>  
+464                                    remainder <= shifted_value[DWIDTH2:DATA_WIDTH];
+           <font color = "green">                            ==></font>
+465                                else
+466                                    remainder <= temp_remainder;
+           <font color = "green">                            ==></font>
+467        
+468                                case (alu_ctrl_reg)
+                                   <font color = "red">-48-</font>  
+469                                    `ALU_DIV:
+470                                    begin
+471                                        if (negate_quotient)
+                                           <font color = "green">-49-</font>  
+472                                            md_result <= ~quotient_next + 1'b1;
+           <font color = "green">                                    ==></font>
+473                                        else
+474                                            md_result <= quotient_next;
+           <font color = "green">                                    ==></font>
+475                                    end
+476                                    `ALU_DIVU:
+477                                    begin
+478                                        md_result <= quotient_next;
+           <font color = "green">                                ==></font>
+479                                    end
+480                                    `ALU_REM:
+481                                    begin
+482                                        if (negate_remainder)
+                                           <font color = "green">-50-</font>  
+483                                        begin
+484                                            if (temp_remainder[DATA_WIDTH])
+                                               <font color = "green">-51-</font>  
+485                                                md_result <= ~shifted_value[DWIDTH2-1:DATA_WIDTH] + 1'b1;
+           <font color = "green">                                        ==></font>
+486                                            else
+487                                                md_result <= ~temp_remainder[DATA_WIDTH-1:0] + 1'b1;
+           <font color = "green">                                        ==></font>
+488                                        end
+489                                        else
+490                                        begin
+491                                            if (temp_remainder[DATA_WIDTH])
+                                               <font color = "green">-52-</font>  
+492                                                md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
+           <font color = "green">                                        ==></font>
+493                                            else
+494                                                md_result <= temp_remainder[DATA_WIDTH-1:0];
+           <font color = "green">                                        ==></font>
+495                                        end
+496                                    end
+497                                    `ALU_REMU:
+498                                    begin
+499                                        if (temp_remainder[DATA_WIDTH])
+                                           <font color = "green">-53-</font>  
+500                                            md_result <= shifted_value[DWIDTH2-1:DATA_WIDTH];
+           <font color = "green">                                    ==></font>
+501                                        else
+502                                            md_result <= temp_remainder[DATA_WIDTH-1:0];
+           <font color = "green">                                    ==></font>
+503                                    end
+504                                    default:
+505                                        md_result <= `ZERO_32;
+           <font color = "red">                                ==></font>
+506                                endcase
+507                            end
+508                            else
+509                            begin
+510                                remainder <= temp_remainder[DATA_WIDTH] ?
+                                                                           <font color = "green">-54-</font>  
+                                                                           <font color = "green">==></font>  
+                                                                           <font color = "green">==></font>  
+511                                             shifted_value[DWIDTH2:DATA_WIDTH] :
+512                                             temp_remainder;
+513                                quotient  <= quotient_next;
+514                                count     <= count + 1'b1;
+515                            end
+516                        end
+                           MISSING_ELSE
+           <font color = "red">                ==></font>
+517                    end
+                       MISSING_ELSE
+           <font color = "green">            ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>Branch</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td nowrap>(1)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(3)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(4)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(5)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(6)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(7)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(8)->(9)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(8)->(!9)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(10)->(11)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(10)->(!11)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(13)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(14)->(15)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(14)->(!15)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(!14)->(16)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(12)->(!13)->(!14)->(!16)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(17)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!17)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(18)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!18)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(19)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!19)->(20)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(2)->(!3)->(!4)->(!5)->(!6)->(!7)->(!8)->(!10)->(!12)->(!19)->(!20)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(22)->(23.6'd36 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(22)->(23.6'd40 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(22)->(23.6'd37 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(22)->(23.6'd38 )->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(21)->(22)->(23.default)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.6'd36 )->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.6'd37 )->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(24)->(25.default)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(26)->(28.-)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd36 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd40 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd37 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.6'd38 )->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(27)->(28.default)->(30.-)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd36 )->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd40 )->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd37 )->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.6'd38 )->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(29)->(30.default)->(32.-)->(34.-)->(41.-)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.6'd40 )->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.6'd38 )->(34.-)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(31)->(32.default)->(34.-)->(41.-)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.6'd36 )->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.6'd37 )->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(33)->(34.default)->(41.-)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(35)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(!35)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(36)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(21)->(!22)->(23.-)->(!24)->(25.-)->(!26)->(!27)->(28.-)->(!29)->(30.-)->(!31)->(32.-)->(!33)->(34.-)->(!36)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(38)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd35 )->(42)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd35 )->(!42)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd42 )->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd41 )->(43)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd41 )->(!43)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd39 )->(44)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.6'd39 )->(!44)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(40)->(41.default)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(39)->(!40)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(47)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(!47)->(48.-)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd36 )->(49)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd36 )->(!49)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd40 )</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(50)->(51)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(50)->(!51)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(!50)->(52)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd37 )->(!50)->(!52)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd38 )->(53)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.6'd38 )->(!53)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(46)->(48.default)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(!46)->(48.-)->(54)</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(45)->(!46)->(48.-)->(!54)</td>
+<td>Covered</td>
+</tr><tr class="uRed">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(37)->(!38)->(!39)->(41.-)->(!45)->(48.-)</td>
+<td>Not Covered</td>
+</tr><tr class="uGreen">
+<td nowrap>(!1)->(!2)->(!21)->(23.-)->(25.-)->(28.-)->(30.-)->(32.-)->(34.-)->(!37)->(41.-)->(48.-)</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul name="inst_tag_19">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+  <ul name="tag_MulDivUnit">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

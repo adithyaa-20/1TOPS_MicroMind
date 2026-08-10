@@ -1,8 +1,8 @@
-<session version="1.1" release="U-2023.03" timestp="2026-07-17 03:35:13 GMT">
+<session version="1.1" release="U-2023.03" timestp="2026-07-23 05:19:26 GMT">
   <info>
-    <attr name="datetime" value="Fri Jul 17 09:15:34 2026
+    <attr name="datetime" value="Thu Jul 23 10:49:29 2026
 "/>
-    <attr name="command" value="urg -dir coverage_report.vdb -report urgReport -format text -metric line+cond+branch+tgl -elfile justified_exclusions.el"/>
+    <attr name="command" value="urg -dir coverage_report.vdb -report urgReport -format text"/>
     <attr name="top_instance" value="tb_top,uvm_custom_install_recording,uvm_custom_install_verdi_recording"/>
   </info>
   <hvp>
@@ -10,21 +10,41 @@
       <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="FSM" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Assert" type="ratio" aggregator="average" builtin="1" />
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
     </datadef>
   </hvp>
   <old_coverage>
   <scope type="top" name="top">
-    <metric name="Line" value="273/295" />
-    <metric name="Cond" value="159/185" />
-    <metric name="Toggle" value="1871/1900" />
-    <metric name="Branch" value="87/94" />
+    <metric name="Line" value="278/282" />
+    <metric name="Cond" value="161/163" />
+    <metric name="Toggle" value="1891/1900" />
+    <metric name="Branch" value="90/94" />
+    <metric name="Assert" value="19/19" />
+    <metric name="Group" value="98.7013%" />
   </scope>
   <scope type="instance" name="top">
   </scope>
   <scope type="group" name="top">
+    <scope type="group" name="decode_stage_pkg::decode_stage_coverage::cg_decode_stage">
+      <metric name="Group" value="98.7013%" />
+    </scope>
   </scope>
   <scope type="assert" name="Statistics">
+    <scorelist type="total" name="Design Hierarchy Assert">
+      <score name="Assert" value="19/19" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+    <scorelist type="total" name="Module List Assert">
+      <score name="Assert" value="19/19" />
+      <score name="Score" value="100.00" />
+    </scorelist>
+    <scorelist type="total" name="Assertion">
+      <score name="Assert" value="19/19" />
+      <score name="Score" value="100.00" />
+    </scorelist>
   </scope>
   </old_coverage>
 </session>

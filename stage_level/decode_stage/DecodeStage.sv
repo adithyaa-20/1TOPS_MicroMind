@@ -13,18 +13,26 @@
 //   IfIdRegister, IdIeRegister, HazardUnit, TrapHandler, CsrUnit
 //=====================================================================
 
-module DecodeStage (
+module DecodeStage #(
+	parameter INSTRUCTION_WIDTH = 32,
+	parameter RD_WIDTH = 5,
+	parameter CSR_ADDR_WIDTH = 12,
+        parameter FUNCT3 = 3,
+        parameter RESULT_SRC = 3,
+	parameter OPCODE_WIDTH = 7,
+	parameter ALU_CTRL = 6
+)(
 
     // -----------------------------------------------------------------
     // IfIdRegister -> decode_stage (IF -> ID)
     // -----------------------------------------------------------------
-    input  logic [31:0] instr_out,
+    input  logic [INSTRUCTION_WIDTH-1:0] instr_out,
 
     // -----------------------------------------------------------------
     // EX-stage ResultMux -> RegisterFile.wd
     // Direct combinational bypass; does NOT pass through IdIeRegister
     // -----------------------------------------------------------------
-    input  logic [31:0] result_ex,
+    input  logic [INSTRUCTION_WIDTH-1:0] result_ex,
 
     // -----------------------------------------------------------------
     // RegisterFile clock/reset
@@ -36,7 +44,7 @@ module DecodeStage (
     // IdIeRegister -> decode_stage (write-back info for EX/WB instr)
     // -----------------------------------------------------------------
     input  logic         reg_wr_ie,
-    input  logic [4:0]   rd_ie,
+    input  logic [RD_WIDTH-1:0]   rd_ie,
 
     // -----------------------------------------------------------------
     // decode_stage -> TrapHandler
@@ -48,9 +56,9 @@ module DecodeStage (
     // -----------------------------------------------------------------
     // decode_stage -> CsrUnit
     // -----------------------------------------------------------------
-    output logic [11:0]  csr_addr,
-    output logic [2:0]   funct3,
-    output logic [4:0]   zimm,
+    output logic [CSR_ADDR_WIDTH-1:0]  csr_addr,
+    output logic [FUNCT3-1:0]   funct3,
+    output logic [RD_WIDTH-1:0]   zimm,
     output logic         csr_imm_sel,
     output logic         csr_enable,
     output logic         mret,
@@ -64,41 +72,41 @@ module DecodeStage (
     // -----------------------------------------------------------------
     // decode_stage -> IdIeRegister (ID -> EX)
     // -----------------------------------------------------------------
-    output logic [4:0]   rd_id,
-    output logic [6:0]   op_code_id,
-    output logic [2:0]   fn_3_id,
-    output logic [2:0]   result_src_id,
+    output logic [RD_WIDTH-1:0]   rd_id,
+    output logic [OPCODE_WIDTH-1:0]   op_code_id,
+    output logic [FUNCT3-1:0]   fn_3_id,
+    output logic [RESULT_SRC-1:0]   result_src_id,
     output logic         mem_wr_id,
     output logic         mem_r_id,
-    output logic [5:0]   alu_ctrl_id,
+    output logic [ALU_CTRL-1:0]   alu_ctrl_id,
     output logic         alu_src_id,
     output logic         reg_wr_id,
-    output logic [31:0]  rd_1_id,
-    output logic [31:0]  rd_2_id,
-    output logic [31:0]  imm_ex_id
+    output logic [INSTRUCTION_WIDTH-1:0]  rd_1_id,
+    output logic [INSTRUCTION_WIDTH-1:0]  rd_2_id,
+    output logic [INSTRUCTION_WIDTH-1:0]  imm_ex_id
 );
 
     // -----------------------------------------------------------------
     // Internal nets - InstructionDecoder outputs
     // -----------------------------------------------------------------
-    logic [6:0]  op_code;
-    logic [2:0]  fn_3;
-    logic [6:0]  fn_7;
-    logic [4:0]  rs_1;
-    logic [4:0]  rs_2;
-    logic [4:0]  rd;
-    logic [31:7] imm;
+    logic [OPCODE_WIDTH-1:0]  op_code;
+    logic [FUNCT3-1:0]  fn_3;
+    logic [OPCODE_WIDTH-1:0]  fn_7;
+    logic [RD_WIDTH-1:0]  rs_1;
+    logic [RD_WIDTH-1:0]  rs_2;
+    logic [RD_WIDTH-1:0]  rd;
+    logic [INSTRUCTION_WIDTH-1:OPCODE_WIDTH] imm;
 
     // -----------------------------------------------------------------
     // Internal nets - ControlUnit outputs
     // -----------------------------------------------------------------
-    logic [2:0]  result_src;
+    logic [RESULT_SRC-1:0]  result_src;
     logic        mem_wr;
     logic        mem_r;
-    logic [5:0]  alu_ctrl;
+    logic [ALU_CTRL-1:0]  alu_ctrl;
     logic        alu_src;
     logic        reg_wr;
-    logic [2:0]  imm_src;
+    logic [RESULT_SRC-1:0]  imm_src;
 
 
     // ===================================================================

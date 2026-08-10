@@ -8,7 +8,8 @@ use SpyGlass;
 use SpyGlass::Objects;
 spyRebootMsgTagSupport();
 
-spySetMsgTagCount(98,46);
+spySetMsgTagCount(396,62);
+spyCacheTagValuesFromBatch(["pe_crossprobe_tag"]);
 spyParseTextMessageTagFile("./FetchStage/FetchStage/lint/lint_rtl/spyglass_spysch/sg_msgtag.txt");
 
 if(!defined $::spyInIspy || !$::spyInIspy)
@@ -20,6 +21,6 @@ if(!defined $::spyInIspy || !$::spyInIspy)
 )
 );
 }
-spyMessageTagTestBenchmark(24,"./FetchStage/FetchStage/lint/lint_rtl/spyglass.vdb");
+spyMessageTagTestBenchmark(25,"./FetchStage/FetchStage/lint/lint_rtl/spyglass.vdb");
 
 1;

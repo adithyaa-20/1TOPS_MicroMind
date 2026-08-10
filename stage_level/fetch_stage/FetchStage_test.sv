@@ -49,6 +49,7 @@ class FetchStage_redirect_test extends FetchStage_base_test;
   task run_phase(uvm_phase phase);
     FetchStage_redirect_seq rseq;
     FetchStage_pc_rollover_seq bseq;
+    FetchStage_redirect_buffer_full_seq fseq;
     phase.raise_objection(this);
     for (int i = 0; i < 4; i++) begin
       rseq = FetchStage_redirect_seq::type_id::create($sformatf("rseq_%0d", i));
@@ -57,6 +58,8 @@ class FetchStage_redirect_test extends FetchStage_base_test;
     end
     bseq = FetchStage_pc_rollover_seq::type_id::create("bseq");
     bseq.start(env.agent.sequencer);
+    fseq = FetchStage_redirect_buffer_full_seq::type_id::create("fseq");
+    fseq.start(env.agent.sequencer);
     phase.drop_objection(this);
   endtask
 endclass : FetchStage_redirect_test
@@ -269,5 +272,71 @@ class FetchStage_illegal_state_test extends FetchStage_base_test;
     phase.drop_objection(this);
   endtask
 endclass : FetchStage_illegal_state_test
+
+//-------------------------------------------------------------
+// Category J: AXI slave protocol-violation robustness.
+//
+// Two distinct mechanisms are used here:
+//  - spurious_arready / spurious_rvalid: driven DIRECTLY via the
+//    driver's sticky pending_* flags (env.agent.driver.pending_*),
+//    NOT through sequence items. These need single-cycle timing
+//    precision that races against the driver's per-cycle item
+//    handoff if routed through the item stream -- see
+//    FetchStage_driver.sv header note for the full explanation.
+//  - non-standard RRESP fault codes (2'b01/2'b11): driven through
+//    FetchStage_axi_protocol_viol_seq as normal item fields, since
+//    that value is sampled at a non-racy point.
+//
+// Closes InstructionFetchUnit condition-coverage gaps:
+//   line 95  (axi_arvalid && axi_arready) bin {0,1}
+//   line 108/149 (axi_rvalid && axi_rready) bin {1,0}
+// and the axi_rresp[0] toggle gap.
+//-------------------------------------------------------------
+class FetchStage_axi_protocol_viol_test extends FetchStage_base_test;
+  `uvm_component_utils(FetchStage_axi_protocol_viol_test)
+
+  function new(string name = "FetchStage_axi_protocol_viol_test", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  task run_phase(uvm_phase phase);
+    FetchStage_base_seq            bg_seq;
+    FetchStage_axi_protocol_viol_seq viol_seq;
+
+    phase.raise_objection(this);
+
+    // Let a few base cycles run so we're settled post-reset before
+    // arming any injection.
+    bg_seq = FetchStage_base_seq::type_id::create("bg_seq");
+    bg_seq.num_items = 3;
+    bg_seq.start(env.agent.sequencer);
+
+    // Arm spurious-arready: responder will grant AR-ready on the
+    // next cycle it observes arvalid still low (structurally, that
+    // is the IDLE cycle before the next fetch's AR is issued).
+    env.agent.driver.pending_spurious_arready = 1;
+    bg_seq = FetchStage_base_seq::type_id::create("bg_seq");
+    bg_seq.num_items = 5;
+    bg_seq.start(env.agent.sequencer);
+
+    // Arm spurious-rvalid: responder will assert RVALID one cycle
+    // before granting ARREADY on the next transaction it services.
+    env.agent.driver.pending_spurious_rvalid = 1;
+    bg_seq = FetchStage_base_seq::type_id::create("bg_seq");
+    bg_seq.num_items = 5;
+    bg_seq.start(env.agent.sequencer);
+
+    // Non-standard RRESP fault codes (item-based, non-racy).
+    viol_seq = FetchStage_axi_protocol_viol_seq::type_id::create("viol_seq");
+    viol_seq.start(env.agent.sequencer);
+
+    // Trailing recovery cycles.
+    bg_seq = FetchStage_base_seq::type_id::create("bg_seq");
+    bg_seq.num_items = 5;
+    bg_seq.start(env.agent.sequencer);
+
+    phase.drop_objection(this);
+  endtask
+endclass : FetchStage_axi_protocol_viol_test
 
 `endif
