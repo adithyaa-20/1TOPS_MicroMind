@@ -6,6 +6,16 @@
 //
 // This module basically doing IE & IP based on priority and threshold.
 // Keep in mind that increasing MAX_PRIO affects logic size a lot.
+//
+// FIX: max_prio was declared [PRIOW-1:0] (3 bits for MAX_PRIO=7), and
+// computed as threshold + 1'b1. When threshold=7 (max), 7+1=8 requires
+// 4 bits; the 3-bit target silently wrapped to 0, turning "priority
+// strictly greater than threshold" into "priority >= 0" -- true for
+// every enabled+pending source regardless of priority. This broke
+// threshold_masking_test (PRI_04), which specifically sets threshold=7
+// to verify max threshold masks everything: the DUT fired and returned
+// a nonzero claim ID instead of masking. Widened max_prio (and the
+// prio[i] comparison operand) by one bit so the +1 can never overflow.
 
 module rv_plic_target #(
   parameter int N_SOURCE = 32,
@@ -29,32 +39,20 @@ module rv_plic_target #(
   output logic [SRCW-1:0] irq_id
 );
 
-
-//always_ff @(posedge clk_i, negedge rst_ni) begin
-//  if (!rst_ni) begin
-//    gt_th <= '0;
-//  end else begin
-//    for (int i = 0 ; i < N_SOURCE ; i++) begin
-//      gt_th[i] = (prio[i] > threshold) ? 1'b1 : 1'b0 ;
-//    end
-//  end
-//end
-
-
 if (ALGORITHM == "SEQUENTIAL") begin : gen_sequential
   // Let first implementation be brute-force
   // As N_SOURCE increasing logic depth increases O(logN)
   // This approach slows down the simulation.
-  logic [PRIOW-1:0] max_prio;
+  logic [PRIOW:0] max_prio;   // FIX: widened by 1 bit so threshold+1 can't wrap
   logic irq_next;
   logic [SRCW-1:0] irq_id_next;
   always_comb begin
-    max_prio = threshold + 1'b1; // Priority strictly greater than threshold
+    max_prio = {1'b0, threshold} + 1'b1; // Priority strictly greater than threshold
     irq_id_next = '0; // default: No Interrupt
     irq_next = 1'b0;
     for (int i = N_SOURCE-1 ; i >= 0 ; i--) begin
-      if ((ip[i] & ie[i]) == 1'b1 && prio[i] >= max_prio) begin
-        max_prio = prio[i];
+      if ((ip[i] & ie[i]) == 1'b1 && ({1'b0, prio[i]} >= max_prio)) begin
+        max_prio = {1'b0, prio[i]};
         irq_id_next = SRCW'(i+1);
         irq_next = 1'b1;
       end
@@ -78,6 +76,9 @@ end else if (ALGORITHM == "MATRIX") begin : gen_mat
   //
   // This uses a lot of comparators: (N x (N-1))/2.
   // So if above approach(ALGORITHM 1) meets timing, don't use this algorithm.
+  //
+  // NOTE: no overflow bug here -- this branch never adds 1 to threshold,
+  // it compares prio[i] <= threshold and prio[i] >= prio[j] directly.
   logic [N_SOURCE-1:0] is;
 
   logic [N_SOURCE-1:0][N_SOURCE-1:0] mat;
@@ -122,4 +123,3 @@ end else if (ALGORITHM == "MATRIX") begin : gen_mat
 end // ALGORITHM
 
 endmodule
-
