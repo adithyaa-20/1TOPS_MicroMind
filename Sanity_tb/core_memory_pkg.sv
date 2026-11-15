@@ -1,8 +1,14 @@
-`include "header.vh"
 // core_memory_pkg.sv
 // AXI4-Lite request/response typedefs shared between RiscvTop and the
 // core memory subsystem (instruction + data buses).
+//
+// FIX: `include "header.vh" added directly here so this package no
+// longer depends on compile order (previously relied on some other
+// file including header.vh first, which broke when the filelist/
+// directory layout changed).
 package core_memory_pkg;
+
+  `include "header.vh"
 
   localparam int AXI_ADDR_WIDTH = `PC_WIDTH;
   localparam int AXI_DATA_WIDTH = `PC_WIDTH;

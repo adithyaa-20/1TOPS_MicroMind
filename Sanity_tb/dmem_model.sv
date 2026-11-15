@@ -31,8 +31,14 @@ module dmem_model #(
 );
     logic [31:0] mem [0:MEM_DEPTH-1];
 
+    // Read-only code window (0 .. BASE_ADDR-1) so data loads from the
+    // program image work like Spike's flat memory. Loaded by the TB.
+    localparam int ROM_WORDS = BASE_ADDR >> 2;
+    logic [31:0] rom [0:ROM_WORDS-1];
+
     initial begin
         for (int i = 0; i < MEM_DEPTH; i++) mem[i] = 32'h0;
+        for (int i = 0; i < ROM_WORDS; i++) rom[i] = 32'h0;
     end
 
     logic [31:0] waddr_latch;
@@ -103,7 +109,8 @@ module dmem_model #(
                     end
                 end
                 R_DATA: begin
-                    s_rdata  <= mem[(raddr_latch-BASE_ADDR)>>2];
+                    s_rdata  <= (raddr_latch < BASE_ADDR) ? rom[raddr_latch>>2]
+                                                         : mem[(raddr_latch-BASE_ADDR)>>2];
                     s_rvalid <= 1'b1;
                     s_rresp  <= 2'b00;
                     if (s_rvalid && s_rready) begin
