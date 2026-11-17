@@ -27,6 +27,8 @@ class IdIeRegister_seq_item extends uvm_sequence_item;
     rand bit [DATA_W-1:0]       pc_out_id;
     rand bit [DATA_W-1:0]       imm_ex_id;
     rand bit [DATA_W-1:0]       pc_next_id;
+    rand bit                    fw_1_id;   // <-- new
+    rand bit                    fw_2_id;   // <-- new
 
     //==========================
     // Control knobs
@@ -51,6 +53,9 @@ class IdIeRegister_seq_item extends uvm_sequence_item;
     bit [DATA_W-1:0]       pc_out_ie;
     bit [DATA_W-1:0]       imm_ex_ie;
     bit [DATA_W-1:0]       pc_next_ie;
+    bit                    fw_1_ie;   // <-- new
+    bit                    fw_2_ie;   // <-- new
+    bit                    reg_wr_commit;
     bit                    rst_n_sampled;
 
     //==========================
@@ -75,6 +80,8 @@ class IdIeRegister_seq_item extends uvm_sequence_item;
         `uvm_field_int(pc_out_id,     UVM_ALL_ON)
         `uvm_field_int(imm_ex_id,     UVM_ALL_ON)
         `uvm_field_int(pc_next_id,    UVM_ALL_ON)
+        `uvm_field_int(fw_1_id,       UVM_ALL_ON)
+        `uvm_field_int(fw_2_id,       UVM_ALL_ON)
         `uvm_field_int(id_ie_flush,   UVM_ALL_ON)
         `uvm_field_int(id_ie_stall,   UVM_ALL_ON)
     `uvm_object_utils_end
@@ -98,10 +105,10 @@ class IdIeRegister_seq_item extends uvm_sequence_item;
     endfunction
 
     function string convert2str();
-        return $sformatf("op_code_id=0x%0h fn_3_id=0x%0h result_src_id=0x%0h mem_wr_id=%0b mem_r_id=%0b alu_ctrl_id=0x%0h alu_src_id=%0b reg_wr_id=%0b rd_1_id=0x%0h rd_2_id=0x%0h rd_id=%0d pc_out_id=0x%0h imm_ex_id=0x%0h pc_next_id=0x%0h flush=%0b stall=%0b",
+        return $sformatf("op_code_id=0x%0h fn_3_id=0x%0h result_src_id=0x%0h mem_wr_id=%0b mem_r_id=%0b alu_ctrl_id=0x%0h alu_src_id=%0b reg_wr_id=%0b rd_1_id=0x%0h rd_2_id=0x%0h rd_id=%0d pc_out_id=0x%0h imm_ex_id=0x%0h pc_next_id=0x%0h fw_1_id=%0b fw_2_id=%0b flush=%0b stall=%0b",
             op_code_id, fn_3_id, result_src_id, mem_wr_id, mem_r_id, alu_ctrl_id,
             alu_src_id, reg_wr_id, rd_1_id, rd_2_id, rd_id, pc_out_id, imm_ex_id,
-            pc_next_id, id_ie_flush, id_ie_stall);
+            pc_next_id, fw_1_id, fw_2_id, id_ie_flush, id_ie_stall);
     endfunction
 
 endclass

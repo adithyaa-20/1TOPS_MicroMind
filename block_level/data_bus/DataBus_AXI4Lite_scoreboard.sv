@@ -81,14 +81,14 @@ class databus_scoreboard extends uvm_component;
             // once popped, since the same object handle in the queue is
             // mutated in place by the monitor.
             if (t.mem_r && exp_misaligned) begin
-                check_result(t.load_fault === 1'b1, $sformatf(
-                    "load_fault expected 1 for misaligned load (funct3=%0b addr=%0h), got %0b",
-                    t.funct3, t.alu_result, t.load_fault));
+                check_result(t.misalign_load === 1'b1 && t.load_fault === 1'b0, $sformatf(
+                    "misaligned load (funct3=%0b addr=%0h): misalign_load=%0b load_fault=%0b, expected 1/0",
+                    t.funct3, t.alu_result, t.misalign_load, t.load_fault));
             end
             else if (t.mem_wr && exp_misaligned) begin
-                check_result(t.store_fault === 1'b1, $sformatf(
-                    "store_fault expected 1 for misaligned store (funct3=%0b addr=%0h), got %0b",
-                    t.funct3, t.alu_result, t.store_fault));
+                check_result(t.misalign_store === 1'b1 && t.store_fault === 1'b0, $sformatf(
+                    "misaligned store (funct3=%0b addr=%0h): misalign_store=%0b store_fault=%0b, expected 1/0",
+                    t.funct3, t.alu_result, t.misalign_store, t.store_fault));
             end
         end
     endfunction

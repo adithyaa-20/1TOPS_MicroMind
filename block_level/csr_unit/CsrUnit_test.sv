@@ -1,9 +1,9 @@
 // =============================================================================
 // CsrUnit_test.sv
-// csr_base_test — top-level UVM test base class (Section 3.1). Builds the
-// env, fetches the vif, wires up the virtual sequence's sequencer handles,
-// and runs it. One thin test class per test-plan row (TC01-TC46) extends
-// csr_base_test and simply names which virtual sequence to run.
+// csr_base_test + one thin test class per vseq.
+// RTL-sync changes: tests registered for TC47/TC48 and the new TC50-TC62,
+// plus counter / rev3 regression tests; small drain delay before dropping the
+// objection so the last monitor samples reach the scoreboard.
 // =============================================================================
 
 class csr_base_test extends uvm_test;
@@ -23,7 +23,6 @@ class csr_base_test extends uvm_test;
             `uvm_fatal("TEST", "virtual interface not set for csr_base_test")
     endfunction
 
-    // override in each TC-specific test to return the sequence to run
     virtual function csr_vseq_base create_vseq();
         `uvm_fatal("TEST", "create_vseq() must be overridden")
         return null;
@@ -33,22 +32,20 @@ class csr_base_test extends uvm_test;
         csr_vseq_base vseq;
         phase.raise_objection(this);
 
-        vseq         = create_vseq();
+        vseq          = create_vseq();
         vseq.p_decode = env.decode_agt.sequencer;
         vseq.p_trap   = env.trap_agt.sequencer;
         vseq.p_irq    = env.irq_agt.sequencer;
         vseq.vif      = vif;
         vseq.start(null);
 
+        repeat (4) @(posedge vif.clk);   // drain: let last samples reach the scoreboard
         phase.drop_objection(this);
     endtask
 
 endclass : csr_base_test
 
 
-// -----------------------------------------------------------------------
-// Macro to declare a thin TC-specific test class bound to its vseq.
-// -----------------------------------------------------------------------
 `define CSR_TEST(TEST_NAME, VSEQ_TYPE) \
 class TEST_NAME extends csr_base_test; \
     `uvm_component_utils(TEST_NAME) \
@@ -121,10 +118,14 @@ endclass : TEST_NAME
 `CSR_TEST(test_tc45_stress_irq_flapping,          vseq_tc45_stress_irq_flapping)
 `CSR_TEST(test_tc46_stress_max_duration,          vseq_tc46_stress_max_duration)
 
-// 5.8 Full regression — single test that runs every TC01-TC46 vseq in order
+// Coverage-closure vseqs (previously only reachable through the rev2 regression)
+`CSR_TEST(test_tc47_toggle_unused_addr_bits,      vseq_tc47_toggle_unused_addr_bits)
+`CSR_TEST(test_tc48_noop_cross_closure,           vseq_tc48_noop_cross_closure)
+
+// 5.8 Full regression TC01-TC46
 `CSR_TEST(csr_regression_test,                    vseq_csr_regression)
 
-// Rev 2: STEP 0 mux (rd_1/zimm/csr_imm_sel) directed/crand/corner/illegal/stress tests
+// Mux tests
 `CSR_TEST(test_mux_tc17_imm0_write_rd1,            vseq_mux_tc17_imm0_write_rd1)
 `CSR_TEST(test_mux_tc18_imm1_write_zimm_max,       vseq_mux_tc18_imm1_write_zimm_max)
 `CSR_TEST(test_mux_tc19_imm1_zero_zimm,            vseq_mux_tc19_imm1_zero_zimm)
@@ -141,8 +142,25 @@ endclass : TEST_NAME
 `CSR_TEST(test_mux_tc44_illegal_upper_rd1_ignored, vseq_mux_tc44_illegal_upper_rd1_ignored)
 `CSR_TEST(test_mux_tc49_stress_toggle_fullspeed,   vseq_mux_tc49_stress_toggle_fullspeed)
 
-// Mux-only regression (all mux TCs above, one test)
 `CSR_TEST(csr_mux_regression_test,                 vseq_csr_mux_regression)
 
-// Full Rev 2 regression: original 46 TCs + all mux TCs, one test
+// Rev 3: counters / mstatus WARL / direct-only mtvec / long mixed random
+`CSR_TEST(test_tc50_cnt_reset_values,              vseq_tc50_cnt_reset_values)
+`CSR_TEST(test_tc51_mcycle_free_run,               vseq_tc51_mcycle_free_run)
+`CSR_TEST(test_tc52_minstret_commit,               vseq_tc52_minstret_commit)
+`CSR_TEST(test_tc53_mcycle_write,                  vseq_tc53_mcycle_write)
+`CSR_TEST(test_tc54_minstret_write,                vseq_tc54_minstret_write)
+`CSR_TEST(test_tc55_cnt_rollover,                  vseq_tc55_cnt_rollover)
+`CSR_TEST(test_tc56_cnt_write_priority,            vseq_tc56_cnt_write_priority)
+`CSR_TEST(test_tc57_cnt_set_clear,                 vseq_tc57_cnt_set_clear)
+`CSR_TEST(test_tc58_cnt_trap_reset,                vseq_tc58_cnt_trap_reset)
+`CSR_TEST(test_tc59_mstatus_mpp_warl,              vseq_tc59_mstatus_mpp_warl)
+`CSR_TEST(test_tc60_mtvec_direct_only,             vseq_tc60_mtvec_direct_only)
+`CSR_TEST(test_tc61_mixed_random_5k,               vseq_tc61_mixed_random_5k)
+`CSR_TEST(test_tc62_cnt_random_10k,                vseq_tc62_cnt_random_10k)
+
+`CSR_TEST(csr_cnt_regression_test,                 vseq_csr_cnt_regression)
+
+// Combined regressions
 `CSR_TEST(csr_regression_test_rev2,                vseq_csr_regression_rev2)
+`CSR_TEST(csr_regression_test_rev3,                vseq_csr_regression_rev3)

@@ -3,7 +3,7 @@ RegisterFile_assertion.sv RegisterFile_pkg.sv RegisterFile_tb_top.sv RegisterFil
 +define+UVM_NO_DPI -timescale=1ns/1ps -debug_access+all -cm line+cond+tgl+branch+assert \
 -cm_dir simv_rf.vdb -cm_hier coverage_exclude.cfg -o simv_rf -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Thu Jul  9 09:14:18 2026
+         Version U-2023.03_Full64 -- Tue Oct 27 18:47:02 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -396,14 +396,21 @@ TimeScale is 1 ns / 1 ps
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 Starting vcs inline pass...
 10 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling package uvm_pkg
+recompiling module uvm_custom_install_recording
 recompiling module uvm_custom_install_verdi_recording
-	However, due to incremental compilation, only 1 module needs to be compiled. 
+recompiling module RegisterFile_if
+recompiling package RegisterFile_pkg
+recompiling module RegisterFile_tb_top
+7 of 10 modules done
+	However, due to incremental compilation, only 7 modules need to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x ../simv_rf ]; then chmod a-x ../simv_rf; fi
 g++  -o ../simv_rf      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_rf.daidir -Wl,-rpath=./simv_rf.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_24848_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+_165506_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
 rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
 -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
 -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
@@ -411,4 +418,4 @@ rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnps
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_rf up to date
-CPU time: 2.657 seconds to compile + .132 seconds to elab + .195 seconds to link
+CPU time: 4.698 seconds to compile + .135 seconds to elab + .205 seconds to link

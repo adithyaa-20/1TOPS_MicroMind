@@ -1,7 +1,7 @@
 `ifndef ALUUNIT_TB_TOP_SV
 `define ALUUNIT_TB_TOP_SV
 
-// ─── Package / include order ─────────────────────────────────────────────────
+// ---- Package / include order -----------------------------------------------
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
@@ -21,28 +21,16 @@ import uvm_pkg::*;
 
 module AluUnit_tb_top;
 
-    // ─── Clock (used by interface clocking blocks & assertions) ──────────────
+    // ---- Clock (used by interface clocking blocks & assertions) ------------
     logic clk;
     initial clk = 0;
     always #5 clk = ~clk;   // 100 MHz
 
-    // ─── Bind assertions ─────────────────────────────────────────────────────
-bind AluUnit AluUnit_assertion #(
-    .WIDTH(WIDTH)
-) u_assert (
-    .clk          (AluUnit_tb_top.clk),
-    .data_1       (data_1),
-    .data_2       (data_2),
-    .alu_ctrl     (alu_ctrl),
-    .alu_result   (alu_result),
-    .branch_taken (branch_taken)
-);
-    
-    // ─── Interface instantiation ─────────────────────────────────────────────
-    AluUnit_if #(.WIDTH(32)) alu_if (.clk(clk));
+    // ---- Interface instantiation -------------------------------------------
+    AluUnit_if #(.WIDTH(32), .CTRL_WIDTH(6)) alu_if (.clk(clk));
 
-    // ─── DUT ─────────────────────────────────────────────────────────────────
-    AluUnit #(.WIDTH(32)) dut (
+    // ---- DUT ---------------------------------------------------------------
+    AluUnit #(.WIDTH(32), .CTRL_WIDTH(6)) dut (
         .data_1       (alu_if.data_1),
         .data_2       (alu_if.data_2),
         .alu_ctrl     (alu_if.alu_ctrl),
@@ -50,18 +38,31 @@ bind AluUnit AluUnit_assertion #(
         .branch_taken (alu_if.branch_taken)
     );
 
-    // ─── Bind assertions ─────────────────────────────────────────────────────
+    // ---- Bind assertions ---------------------------------------------------
+    bind AluUnit AluUnit_assertion #(
+        .WIDTH(WIDTH),
+        .CTRL_WIDTH(CTRL_WIDTH)
+    ) u_assert (
+        .clk          (AluUnit_tb_top.clk),
+        .data_1       (data_1),
+        .data_2       (data_2),
+        .alu_ctrl     (alu_ctrl),
+        .alu_result   (alu_result),
+        .branch_taken (branch_taken)
+    );
 
-    // ─── UVM config-db & kick-off ─────────────────────────────────────────────
+    // ---- UVM config-db & kick-off -------------------------------------------
     initial begin
         uvm_config_db #(virtual AluUnit_if)::set(
             null, "uvm_test_top.*", "vif", alu_if);
         run_test();   // test name via +UVM_TESTNAME=<test>
     end
 
-    // ─── Timeout guard ────────────────────────────────────────────────────────
+    // ---- Timeout guard ------------------------------------------------------
+    // Each transaction takes 2 clock cycles (20 time units). The full
+    // regression is ~25,500 transactions (~510,000 units), so allow 20x that.
     initial begin
-        #1_000_000;
+        #10_000_000;
         `uvm_fatal("TB_TOP", "Simulation timeout!")
     end
 

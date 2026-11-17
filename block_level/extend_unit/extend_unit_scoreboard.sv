@@ -53,12 +53,7 @@ class extend_unit_scoreboard extends riscv_base_scoreboard #(extend_unit_seq_ite
             `J_TYPE:   return {{12{imm[31]}}, imm[19:12], imm[20], imm[30:21], 1'b0};
             `I_JALR:   return {{20{imm[31]}}, imm[31:20]};
 
-            default: begin
-                `uvm_warning("EXT_SBD",
-                    $sformatf("Undefined imm_src=%3b — skipping check",
-                              tx.imm_src))
-                return {`DATA_WIDTH{1'bx}};
-            end
+            default: return {`DATA_WIDTH{1'b0}};   // RTL default arm drives 0
         endcase
     endfunction
 

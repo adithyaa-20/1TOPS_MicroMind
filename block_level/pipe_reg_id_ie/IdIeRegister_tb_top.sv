@@ -73,6 +73,8 @@ module IdIeRegister_tb_top;
         .pc_out_id(tb_if.pc_out_id),
         .imm_ex_id(tb_if.imm_ex_id),
         .pc_next_id(tb_if.pc_next_id),
+        .fw_1_id(tb_if.fw_1_id),   // <-- new
+        .fw_2_id(tb_if.fw_2_id),   // <-- new
 
         .clk(clk),
         .rst_n(rst_n),
@@ -92,7 +94,10 @@ module IdIeRegister_tb_top;
         .rd_ie(tb_if.rd_ie),
         .pc_out_ie(tb_if.pc_out_ie),
         .imm_ex_ie(tb_if.imm_ex_ie),
-        .pc_next_ie(tb_if.pc_next_ie)
+        .pc_next_ie(tb_if.pc_next_ie),
+        .fw_1_ie(tb_if.fw_1_ie),   // <-- new
+        .fw_2_ie(tb_if.fw_2_ie),   // <-- new
+        .reg_wr_commit(tb_if.reg_wr_commit)
     );
 
     //==========================
@@ -109,6 +114,8 @@ module IdIeRegister_tb_top;
         .op_code_id(tb_if.op_code_id),
         .rd_1_id(tb_if.rd_1_id),
         .rd_id(tb_if.rd_id),
+        .fw_1_id(tb_if.fw_1_id),   // <-- new
+        .fw_2_id(tb_if.fw_2_id),   // <-- new
         .op_code_ie(tb_if.op_code_ie),
         .fn_3_ie(tb_if.fn_3_ie),
         .result_src_ie(tb_if.result_src_ie),
@@ -122,7 +129,10 @@ module IdIeRegister_tb_top;
         .rd_ie(tb_if.rd_ie),
         .pc_out_ie(tb_if.pc_out_ie),
         .imm_ex_ie(tb_if.imm_ex_ie),
-        .pc_next_ie(tb_if.pc_next_ie)
+        .pc_next_ie(tb_if.pc_next_ie),
+        .fw_1_ie(tb_if.fw_1_ie),   // <-- new
+        .fw_2_ie(tb_if.fw_2_ie),   // <-- new
+        .reg_wr_commit(tb_if.reg_wr_commit)
     );
 
     //==========================

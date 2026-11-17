@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/mul_div_unit/./simv_muldiv -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name muldiv_regression_v1 +UVM_TESTNAME=MulDivUnit_final_fix_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=2000000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 31 15:48 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug 31 13:48 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -27,10 +27,10 @@ UVM-1.2.Synopsys
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
 UVM_INFO @ 0: reporter [RNTST] Running test MulDivUnit_final_fix_test...
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 824505: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO MulDivUnit_scoreboard.sv(229) @ 824505: uvm_test_top.env.scoreboard [SCOREBOARD] Results : PASS=3636 FAIL=0 | Latency: PASS=3636 FAIL=0 | Reset-skipped=22
-UVM_INFO MulDivUnit_scoreboard.sv(237) @ 824505: uvm_test_top.env.scoreboard [SCOREBOARD] *** TEST PASSED ***
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 824505: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 831275: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO MulDivUnit_scoreboard.sv(229) @ 831275: uvm_test_top.env.scoreboard [SCOREBOARD] Results : PASS=3687 FAIL=0 | Latency: PASS=3687 FAIL=0 | Reset-skipped=22
+UVM_INFO MulDivUnit_scoreboard.sv(237) @ 831275: uvm_test_top.env.scoreboard [SCOREBOARD] *** TEST PASSED ***
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 831275: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -41,7 +41,7 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 824505: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 831275: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -59,17 +59,18 @@ UVM_FATAL :    0
 [UVM/REPORT/CATCHER]     1
 
 $finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time               824505
-"MulDivUnit_assertions.sv", 162: MulDivUnit_tb_top.dut.u_assert.C_normal_op, 82451 attempts, 2129 match
-"MulDivUnit_assertions.sv", 166: MulDivUnit_tb_top.dut.u_assert.C_special_op, 82451 attempts, 1516 match
-"MulDivUnit_assertions.sv", 170: MulDivUnit_tb_top.dut.u_assert.C_busy_high, 82451 attempts, 71494 match
-"MulDivUnit_assertions.sv", 171: MulDivUnit_tb_top.dut.u_assert.C_busy_fell, 82451 attempts, 3636 match
-"MulDivUnit_assertions.sv", 172: MulDivUnit_tb_top.dut.u_assert.C_rst_busy, 82451 attempts, 0 match
+$finish at simulation time               831275
+"MulDivUnit_assertions.sv", 238: MulDivUnit_tb_top.dut.u_assert.C_normal_op, 83128 attempts, 2159 match
+"MulDivUnit_assertions.sv", 242: MulDivUnit_tb_top.dut.u_assert.C_special_op, 83128 attempts, 1639 match
+"MulDivUnit_assertions.sv", 246: MulDivUnit_tb_top.dut.u_assert.C_busy_high, 83128 attempts, 71865 match
+"MulDivUnit_assertions.sv", 247: MulDivUnit_tb_top.dut.u_assert.C_busy_fell, 83128 attempts, 3687 match
+"MulDivUnit_assertions.sv", 248: MulDivUnit_tb_top.dut.u_assert.C_rst_busy, 83128 attempts, 0 match
+"MulDivUnit_assertions.sv", 258: MulDivUnit_tb_top.dut.u_assert.C_ctrl_held_across_completion, 83128 attempts, 51 match
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 824505
-CPU Time:      0.480 seconds;       Data structure size:   0.6Mb
-Fri Jul 31 15:48:38 2026
+Time: 831275
+CPU Time:      0.510 seconds;       Data structure size:   0.6Mb
+Mon Aug 31 13:48:06 2026

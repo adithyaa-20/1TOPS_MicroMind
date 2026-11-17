@@ -18,4 +18,8 @@ interface RegisterFile_if #(
     logic [WIDTH-1:0]    rd1;
     logic [WIDTH-1:0]    rd2;
 
+    // Reset control hook for tests: driven low by a test to assert a
+    // mid-run reset. ANDed with the power-on reset in RegisterFile_tb_top.
+    logic                rst_ctrl = 1'b1;
+
 endinterface

@@ -1,5 +1,5 @@
 ##spyglass_version: SpyGlass_vU-2023.03-SP2
-##date: Mon Jul  6 11:58:58 2026
+##date: Thu Aug 13 09:10:57 2026
 ##user: tops
 ##cwd: /home/tops/1TOPS_MicroMind/block_level/prefetch_buffer
 ##lang: verilog+vhdl
@@ -1578,13 +1578,14 @@ ElabSummary@@ElabSummary@@Info@@./PrefetchBuffer/PrefetchBuffer/lint/lint_rtl/sp
 ##sde_property: msg_label DEFAULT
 ##sde_property: msg_id DEFAULT
 ##files_verilog: PrefetchBuffer.v
-##sde_property: file PrefetchBuffer.v -id 1
-##sde_property: file PrefetchBuffer.sgdc -id 2 -inactiveList slc 1 1 0 slc 4 5 0 slc 8 10 0
-#span PrefetchBuffer PrefetchBuffer.v 1 94
+##sde_property: file PrefetchBuffer.sgdc -id 1 -inactiveList slc 1 1 0 slc 1 1 0 slc 4 5 0 slc 4 5 0 slc 8 10 0 slc 8 10 0
+##sde_property: file /home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/PrefetchBuffer.v -id 2 -include header.vh -inactiveList slc 20 21 1 slc 40 40 1 slc 51 51 1 slc 58 58 1 slc 72 72 1
+##sde_property: file header.vh -id 4 -inactiveList slc 7 9 1 slc 24 26 1 slc 32 34 1 slc 45 47 1 slc 57 59 1 slc 69 71 1 slc 74 74 1 slc 86 86 1 slc 97 97 1 slc 104 104 1 slc 109 109 1 slc 117 117 1 slc 120 120 1 slc 130 132 1 slc 140 142 1 slc 148 150 1 slc 162 164 1 slc 171 173 1 slc 180 182 1 slc 193 195 1 slc 200 202 1 slc 204 206 1 slc 208 210 1 slc 212 214 1 slc 216 218 1 slc 222 224 1 slc 231 233 1 slc 241 243 1 slc 245 245 1 slc 251 251 1 slc 255 255 1
+#span PrefetchBuffer PrefetchBuffer.v 2 84 header.vh 7 255
 #rtl_idmap PrefetchBuffer 1 -lang 1
 #greybox PrefetchBuffer 15
 ##files_sgdc: PrefetchBuffer.sgdc
-DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@PrefetchBuffer.v@@1@@1@@2@@Module PrefetchBuffer is a top level design unit
+DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@PrefetchBuffer.v@@2@@1@@2@@Module PrefetchBuffer is a top level design unit
 ##sde_property: violation -duId 1 
 #rtl_top_modules PrefetchBuffer
 ##file_label: SPG_CHECKSUM_RPT_FILE -file ./PrefetchBuffer/PrefetchBuffer/lint/lint_rtl/spyglass_reports/SpyGlass/checksum.rpt -policy SpyGlass -external
@@ -1594,39 +1595,51 @@ ReportPortInfo-ML@@@@Data@@./PrefetchBuffer/PrefetchBuffer/lint/lint_rtl/spyglas
 #top_modules PrefetchBuffer
 #bbox_modules
 #precompiled_dulist
-RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@59@@1@@10@@Port 'flush_buffer' is not registered [Hierarchy: 'PrefetchBuffer']@@0
+RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@62@@1@@10@@Port 'flush_buffer' is not registered [Hierarchy: 'PrefetchBuffer']@@0
 ##continue: S.1
 ##sde_property: container S.1 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@30@@1@@10@@Port 'fetch_valid' is not registered [Hierarchy: 'PrefetchBuffer']@@0
+RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@34@@1@@10@@Port 'fetch_valid' is not registered [Hierarchy: 'PrefetchBuffer']@@0
 ##continue: S.2
 ##sde_property: container S.2 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@31@@1@@10@@Port 'read_enable' is not registered [Hierarchy: 'PrefetchBuffer']@@0
+RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@35@@1@@10@@Port 'read_enable' is not registered [Hierarchy: 'PrefetchBuffer']@@0
 ##continue: S.3
 ##sde_property: container S.3 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@33@@1@@10@@Port 'Buffer_full' is not registered [Hierarchy: 'PrefetchBuffer']@@0
+RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@37@@1@@10@@Port 'Buffer_full' is not registered [Hierarchy: 'PrefetchBuffer']@@0
 ##continue: S.4
 ##sde_property: container S.4 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@34@@1@@10@@Port 'Buffer_Empty_in' is not registered [Hierarchy: 'PrefetchBuffer']@@0
+RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@38@@1@@10@@Port 'Buffer_Empty_in' is not registered [Hierarchy: 'PrefetchBuffer']@@0
 ##continue: S.5
 ##sde_property: container S.5 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-STARC05-1.3.1.3@@AsyncResetOtherUse@@Warning@@PrefetchBuffer.v@@38@@1@@10@@Asynchronous reset signal 'PrefetchBuffer.rst_n' (flop: 'PrefetchBuffer.inst_out_in[0]') used as non-reset/synchronous-reset at instance 'PrefetchBuffer.\inst_fifo_reg[3][0] .EN' (File Name: 'PrefetchBuffer.v' ,Line no.: '38')@@0
-##continue: S.6 ST.1(multi_line_viewer)
-##sde_property: container S.6 -rtlpath 1 -nonprob
+RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@42@@1@@10@@Port 'PC_out_in[31:0]' is not registered [Hierarchy: 'PrefetchBuffer']@@0
+##continue: S.7
+##sde_property: container S.7 -rtlpath 1 
+##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 PC_out_in -mergeRange1 31:0 -completeRange1 31:0  
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@PrefetchBuffer.v@@41@@1@@10@@Port 'inst_out_in[31:0]' is not registered [Hierarchy: 'PrefetchBuffer']@@0
+##continue: S.6
+##sde_property: container S.6 -rtlpath 1 
+##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 inst_out_in -mergeRange1 31:0 -completeRange1 31:0  
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+STARC05-1.3.1.3@@AsyncResetOtherUse@@Warning@@PrefetchBuffer.v@@46@@1@@10@@Asynchronous reset signal 'PrefetchBuffer.rst_n' (flop: 'PrefetchBuffer.wr_ptr[0]') used as non-reset/synchronous-reset at instance 'PrefetchBuffer.\inst_fifo_reg[3][0] .EN' (File Name: 'PrefetchBuffer.v' ,Line no.: '46')@@0
+##continue: S.8 ST.1(multi_line_viewer)
+##sde_property: container S.8 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 
 ##sde_property: msg_label STARC-1.3.1.3
 ##sde_property: msg_id STARC-1.3.1.3
@@ -1639,6 +1652,6 @@ STARC05-1.3.1.3@@AsyncResetOtherUse@@Warning@@PrefetchBuffer.v@@38@@1@@10@@Async
 ##totalGeneratedCount:         3
 ##totalWaivedViolationCount:         0
 ##totalReportCount:         3
-##totalDataSeverityCount:         6
+##totalDataSeverityCount:         8
 ##totalSuppressedCount:         0
 ##Active_Rules  BlockHeader BufClock CheckDelayTimescale-ML CombLoop FlopClockConstant FlopEConst LatchFeedback NoAssignX-ML NoXInCase-ML ParamWidthMismatch-ML STARC05-1.2.1.2 STARC05-1.3.1.3 STARC05-2.1.3.1 STARC05-2.1.4.5 STARC05-2.1.5.3 STARC05-2.1.6.5 STARC05-2.10.1.4a STARC05-2.10.1.4b STARC05-2.10.2.3 STARC05-2.10.3.2a STARC05-2.11.3.1 STARC05-2.2.3.3 STARC05-2.3.1.2c STARC05-2.3.1.5b STARC05-2.3.1.6 STARC05-2.3.3.1 STARC05-2.3.4.1v STARC05-2.4.1.5 STARC05-2.5.1.2 STARC05-2.5.1.7 STARC05-2.5.1.9 UndrivenInTerm-ML W110 W110a W116 W122 W123 W156 W19 W215 W216 W218 W224 W240 W263 W287a W287b W289 W292 W293 W317 W336 W337 W339a W352 W362 W392 W398 W414 W415 W415a W416 W421 W422 W424 W426 W442a W442b W442c W442f W450L W467 W480 W481a W481b W486 W496a W496b W499 W502 W505 W528 W66 W71 badimplicitSM1 badimplicitSM2 badimplicitSM4 bothedges mixedsenselist sim_race02

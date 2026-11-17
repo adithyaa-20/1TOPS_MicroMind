@@ -1,8 +1,9 @@
-Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+. +define+UVM_NO_DPI -debug_access+all \
--debug_region+cell+encrypt -cm line+cond+fsm+tgl+branch+assert MulDivUnit.v MulDivUnit_tb_top.sv \
--o simv_muldiv -l compile.log
+Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+. -timescale=1ns/1ps +define+UVM_NO_DPI \
+-debug_access+all -debug_region+cell+encrypt -cm line+cond+fsm+tgl+branch+assert \
+-cm_dir simv_muldiv.vdb -cm_hier coverage_exclude.cfg -o simv_muldiv MulDivUnit.v \
+MulDivUnit_tb_top.sv -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Fri Jul 31 15:48:27 2026
+         Version U-2023.03_Full64 -- Tue Nov 17 19:02:46 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -388,17 +389,34 @@ Parsing included file 'MulDivUnit_seq.sv'.
 Back to file 'MulDivUnit_tb_top.sv'.
 Parsing included file 'MulDivUnit_coverage_fix_seq.sv'.
 Back to file 'MulDivUnit_tb_top.sv'.
+Parsing included file 'MulDivUnit_new_seq.sv'.
+Back to file 'MulDivUnit_tb_top.sv'.
 Parsing included file 'MulDivUnit_test.sv'.
 Back to file 'MulDivUnit_tb_top.sv'.
 Top Level Modules:
        uvm_custom_install_recording
        uvm_custom_install_verdi_recording
        MulDivUnit_tb_top
-No TimeScale specified
+TimeScale is 1 ns / 1 ps
+
+Warning-[ASSERT-HIER-MPPWT] Multiple pattern passed with +/- tree
+coverage_exclude.cfg, 2
+  Multiple pattern passed with +/- tree. Except first one rest will be ignored
+
+
+Warning-[VCM-HFUFR] Hier Config: regions not found
+  In the '-cm_hier' configuration file, pattern "+tree --- assert" did not 
+  match any pattern.
+  Please check the entry at line number "2" in hier config file 
+  "coverage_exclude.cfg". If the unmatched pattern is a design unit which is 
+  present in a verilog library or present under a celldefine directive and you
+  want VCS to consider it for coverage, then please pass "-cm_libs 
+  yv+celldefine".
+
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 
 Warning-[INTFDV] VCD dumping of interface/program/package
-MulDivUnit_tb_top.sv, 64
+MulDivUnit_tb_top.sv, 68
   Selective VCD dumping of interface 'MulDivUnit_if' is not supported.  
   Selective VCD dumping for interfaces, packages and programs is not 
   supported.
@@ -407,17 +425,16 @@ MulDivUnit_tb_top.sv, 64
 
 Starting vcs inline pass...
 10 modules and 0 UDP read.
-recompiling package vcs_paramclassrepository
+recompiling package uvm_pkg
 recompiling module uvm_custom_install_verdi_recording
-recompiling module MulDivUnit_assertion
-3 of 10 modules done
-	However, due to incremental compilation, only 3 modules need to be compiled. 
+Both modules done.
+	However, due to incremental compilation, only 2 modules need to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x ../simv_muldiv ]; then chmod a-x ../simv_muldiv; fi
 g++  -o ../simv_muldiv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_muldiv.daidir -Wl,-rpath=./simv_muldiv.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_1873799_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+_1317589_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
 rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
 -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
 -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
@@ -425,4 +442,4 @@ rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnps
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_muldiv up to date
-CPU time: 3.758 seconds to compile + .136 seconds to elab + .208 seconds to link
+CPU time: 4.398 seconds to compile + .137 seconds to elab + .214 seconds to link

@@ -1,34 +1,35 @@
 Dashboard
 
-Date: Sat Jul 25 22:07:45 2026
+Date: Sat Aug 29 10:00:02 2026
 
 User: tops
 
 Version: U-2023.03
-Command line: urg -dir simv_databus.vdb -hier Coverage_exclude.cfg -format text -report coverage_report_detail -metric line+cond+fsm+tgl+branch+assert+group 
-
-Number of tests: 8
+Command line: urg -dir simv_databus.vdb -format both -report coverage_report_detail
+Number of tests: 31
 
 -------------------------------------------------------------------------------
 Total Coverage Summary 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
- 90.69  99.03  93.06  99.74  80.00  97.30 100.00  65.73 
+ 67.00  23.92  45.85  99.24  80.00  20.00 100.00 100.00 
 
 
 -------------------------------------------------------------------------------
 Hierarchical coverage data for top-level instances 
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                    
- 94.85  99.03  93.06  99.74  80.00  97.30 100.00 DataBus_AXI4Lite_tb_top 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                               
+ 94.12  99.06  88.24 100.00  80.00  97.44 100.00 DataBus_AXI4Lite_tb_top            
+ 28.94  31.82  25.00 --     --      30.00 --     uvm_custom_install_recording       
+  3.10   4.91   3.03   0.00 --       4.48 --     uvm_custom_install_verdi_recording 
 
 
 -------------------------------------------------------------------------------
 Total Module Definition Coverage Summary 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 85.22  99.03  93.06  99.74  80.00  97.30  42.22 
+ 49.50  23.92  45.85  99.24  80.00  20.00  28.00 
 
 
 -------------------------------------------------------------------------------
 Total Groups Coverage Summary 
 SCORE  INST SCORE WEIGHT 
- 65.73  65.73     1      
+100.00 100.00     1      
 

@@ -8,6 +8,7 @@ clk,INPUT,,-,-,Yes,-,,,-
 fn_3_id,INPUT,[2:0],-,-,No,-,,,-
 fn_3_ie,OUTPUT,[2:0],-,-,Yes,-,,,-
 id_ie_flush,INPUT,,-,-,No,-,,,-
+id_ie_stall,INPUT,,-,-,No,-,,,-
 imm_ex_id,INPUT,[31:0],-,-,No,-,,,-
 imm_ex_ie,OUTPUT,[31:0],-,-,Yes,-,,,-
 mem_r_id,INPUT,,-,-,No,-,,,-
@@ -26,6 +27,7 @@ rd_2_id,INPUT,[31:0],-,-,No,-,,,-
 rd_2_ie,OUTPUT,[31:0],-,-,Yes,-,,,-
 rd_id,INPUT,[4:0],-,-,No,-,,,-
 rd_ie,OUTPUT,[4:0],-,-,Yes,-,,,-
+reg_wr_commit,OUTPUT,,-,-,No,-,,,while this instruction is still ...
 reg_wr_id,INPUT,,-,-,No,-,,,-
 reg_wr_ie,OUTPUT,,-,-,Yes,-,,,-
 result_src_id,INPUT,[2:0],-,-,No,-,,,-

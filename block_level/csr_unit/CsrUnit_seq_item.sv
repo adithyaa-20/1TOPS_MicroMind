@@ -1,7 +1,13 @@
 // =============================================================================
 // CsrUnit_seq_item.sv
-// UVM sequence items — one per agent (Section 3.1) — plus the monitor's
-// combined transaction used for scoreboard/coverage broadcast.
+// UVM sequence items -- one per agent -- plus the monitor's combined
+// transaction used for scoreboard/coverage broadcast.
+//
+// RTL-sync changes:
+//   * csr_decode_seq_item: new rand field instret_commit (soft 70/30 dist).
+//   * c_valid_addr now also contains mcycle/mcycleh/minstret/minstreth.
+//   * csr_mon_txn: now carries csr_imm_sel, zimm and instret_commit so the
+//     scoreboard / coverage no longer have to infer them.
 // =============================================================================
 
 // -----------------------------------------------------------------------
@@ -13,65 +19,45 @@ class csr_decode_seq_item extends uvm_sequence_item;
     rand bit [11:0]   csr_addr;
     rand bit [2:0]    funct3;
     rand bit          mret;
-    rand bit [31:0]   rd_1;         // == csr_wdata_in (csr_imm_sel forced 0)
-
-    // NOTE: previously plain (non-rand) fields hardcoded to 0. That made
-    // them fixed CONSTANTS to the solver -- any inline `with{}` override
-    // trying to set csr_imm_sel==1 (e.g. the Rev 2 mux tests) hit
-    // "0 == 1", an unsatisfiable constraint, causing randomize() to fail
-    // on essentially every mux-directed write (Error-[CNST-CIF] /
-    // UVM_ERROR [VSEQ] randomize failed). Now genuinely `rand`, with a
-    // `soft` default of 0 so do_write()/do_write_and_mret()/
-    // do_write_and_trap() (used by the original 46 TCs, none of which
-    // mention csr_imm_sel in their own with{} blocks) still default to
-    // the rd_1 path and stay behaviourally identical to before -- while
-    // do_write_mux() and any other explicit override can now actually
-    // force csr_imm_sel/zimm to whatever value the test needs.
+    rand bit [31:0]   rd_1;
     rand bit          csr_imm_sel;
     rand bit [4:0]    zimm;
+    rand bit          instret_commit;   // NEW: retire pulse (minstret)
 
+    // rd_1 path by default; mux tests override explicitly
     constraint c_default_imm_sel {
         soft csr_imm_sel == 1'b0;
         soft zimm         == 5'b0;
     }
 
-    // valid CSR addresses, weighted per Section 5.4 (TC24) round-robin
-    //
-    // NOTE: marked `soft` -- TC38 (vseq_tc38_corner_unimplemented_csr)
-    // deliberately writes to csr_addr=12'h001, an address OUTSIDE this
-    // set, to exercise A13 (unimplemented CSR reads zero). A hard
-    // constraint here makes that address unreachable and the inline
-    // `with { csr_addr == addr; }` override in do_write() fails to
-    // solve (Error-[CNST-CIF]). `soft` lets the inline override win for
-    // TC38 while still applying this restriction for every other test
-    // that doesn't override it.
+    // retire pulse: mostly 1 so minstret moves, sometimes 0 (bubble/stall)
+    constraint c_default_instret {
+        soft instret_commit dist { 1'b1 := 70, 1'b0 := 30 };
+    }
+
+    // valid CSR addresses (soft: TC38/TC47 deliberately go outside the set)
     constraint c_valid_addr {
         soft csr_addr inside {
             12'h300, 12'h304, 12'h305, 12'h340,
-            12'h341, 12'h342, 12'h343, 12'h344
+            12'h341, 12'h342, 12'h343, 12'h344,
+            12'hB00, 12'hB80, 12'hB02, 12'hB82   // mcycle/h, minstret/h
         };
     }
 
-    // funct3[1:0]: 50% WRITE(01) / 25% SET(10) / 25% CLEAR(11)
-    //
-    // NOTE: marked `soft` -- TC40 (vseq_tc40_illegal_funct3_default)
-    // deliberately drives funct3[1:0]==2'b00 (the reserved/no-op
-    // encoding) to exercise the DUT's default-case handling. The dist
-    // above only enumerates 01/10/11, so as a hard constraint it makes
-    // 2'b00 unreachable and the inline `with { funct3[1:0] == op; }`
-    // override fails to solve. `soft` fixes the same way as above.
+    // funct3[1:0]: 50% WRITE / 25% SET / 25% CLEAR (soft: TC40 uses 2'b00)
     constraint c_op_weight {
         soft funct3[1:0] dist { 2'b01 := 50, 2'b10 := 25, 2'b11 := 25 };
     }
 
     `uvm_object_utils_begin(csr_decode_seq_item)
-        `uvm_field_int(csr_enable,   UVM_ALL_ON)
-        `uvm_field_int(csr_addr,     UVM_ALL_ON)
-        `uvm_field_int(funct3,       UVM_ALL_ON)
-        `uvm_field_int(mret,         UVM_ALL_ON)
-        `uvm_field_int(rd_1,         UVM_ALL_ON)
-        `uvm_field_int(csr_imm_sel,  UVM_ALL_ON)
-        `uvm_field_int(zimm,         UVM_ALL_ON)
+        `uvm_field_int(csr_enable,     UVM_ALL_ON)
+        `uvm_field_int(csr_addr,       UVM_ALL_ON)
+        `uvm_field_int(funct3,         UVM_ALL_ON)
+        `uvm_field_int(mret,           UVM_ALL_ON)
+        `uvm_field_int(rd_1,           UVM_ALL_ON)
+        `uvm_field_int(csr_imm_sel,    UVM_ALL_ON)
+        `uvm_field_int(zimm,           UVM_ALL_ON)
+        `uvm_field_int(instret_commit, UVM_ALL_ON)
     `uvm_object_utils_end
 
     function new(string name = "csr_decode_seq_item");
@@ -93,14 +79,7 @@ class csr_trap_seq_item extends uvm_sequence_item;
     rand bit [31:0] pc_location;
     rand bit [31:0] mtval_data;
 
-    // TC25 CRand_Trap_Heavy default weighting; overridden by sequences
-    //
-    // NOTE: marked `soft` -- TC39 (vseq_tc39_illegal_simult_excp_interrupt)
-    // deliberately forces exception_taken==1 AND interrupt_taken==1
-    // (2'b11) simultaneously, to exercise the illegal/error-input case.
-    // The dist above only enumerates 2'b10/01/00, so as a hard
-    // constraint 2'b11 is unreachable and TC39's inline `with {}`
-    // override fails to solve. `soft` fixes the same way as above.
+    // soft: TC39 forces both taken (2'b11)
     constraint c_trap_heavy {
         soft {exception_taken, interrupt_taken} dist {
             2'b10 := 40, // exception only
@@ -134,7 +113,6 @@ class csr_irq_seq_item extends uvm_sequence_item;
     rand bit irq_timer;
     rand bit irq_external;
 
-    // TC26 flapping: allow every combination, incl. all 8 patterns (CG4)
     constraint c_all_combos { 1; }
 
     `uvm_object_utils_begin(csr_irq_seq_item)
@@ -151,8 +129,7 @@ endclass : csr_irq_seq_item
 
 
 // -----------------------------------------------------------------------
-// Monitor transaction: full cycle snapshot (inputs + outputs) broadcast
-// to the scoreboard and coverage collector (Section 3.3).
+// Monitor transaction: full cycle snapshot (inputs + outputs)
 // -----------------------------------------------------------------------
 class csr_mon_txn extends uvm_sequence_item;
 
@@ -164,6 +141,9 @@ class csr_mon_txn extends uvm_sequence_item;
     bit [2:0]    funct3;
     bit          mret;
     bit [31:0]   csr_wdata_in;
+    bit          csr_imm_sel;        // NEW
+    bit [4:0]    zimm;               // NEW
+    bit          instret_commit;     // NEW
     bit          exception_taken;
     bit [3:0]    exception_code;
     bit          interrupt_taken;
@@ -188,6 +168,9 @@ class csr_mon_txn extends uvm_sequence_item;
         `uvm_field_int(funct3,          UVM_ALL_ON)
         `uvm_field_int(mret,            UVM_ALL_ON)
         `uvm_field_int(csr_wdata_in,    UVM_ALL_ON)
+        `uvm_field_int(csr_imm_sel,     UVM_ALL_ON)
+        `uvm_field_int(zimm,            UVM_ALL_ON)
+        `uvm_field_int(instret_commit,  UVM_ALL_ON)
         `uvm_field_int(exception_taken, UVM_ALL_ON)
         `uvm_field_int(exception_code,  UVM_ALL_ON)
         `uvm_field_int(interrupt_taken, UVM_ALL_ON)

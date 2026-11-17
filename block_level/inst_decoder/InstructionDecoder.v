@@ -189,8 +189,8 @@ always @(*) begin
     // SYSTEM
     //----------------------------------------------------------
     else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
-
-	fn_3 = inst_out[14:12];
+	op_code = inst_out[6:0];  
+        fn_3 = inst_out[14:12];
         rd   = inst_out[11:7];
 
         if(fn_3 == `FUNCT3_0) begin
@@ -208,7 +208,7 @@ always @(*) begin
                 fn_3==`FUNCT3_2 ||
                 fn_3==`FUNCT3_3) begin
 
-            
+
             rs_1        = inst_out[19:15];
             csr_enable  = 1'b1;
             csr_imm_sel = 1'b0;
@@ -228,6 +228,15 @@ always @(*) begin
         else
             illegal_inst = 1'b1;
 
+    end
+
+    //----------------------------------------------------------
+    // FENCE
+    //----------------------------------------------------------
+    else if (inst_out[6:0] == `OPCODE_FENCE) begin
+
+        op_code = inst_out[6:0];
+        fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
     end
 
     //----------------------------------------------------------

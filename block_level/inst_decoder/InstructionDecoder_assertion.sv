@@ -48,12 +48,35 @@ module InstructionDecoder_assertion #(
     a_rtype_fields: assert property (p_rtype_fields)
         else `uvm_error("ASSERT_ERR", "R-type field mismatch")
 
+    // FENCE / FENCE.I (MISC-MEM) is a legal, recognized opcode in this
+    // RTL: it decodes as an architectural NOP. op_code and fn_3 must
+    // be reflected combinationally, illegal_inst must stay low, and
+    // rs_1/rs_2/rd/imm must remain at their zero defaults since the
+    // RTL never reassigns them for this opcode.
+    property p_fence_fields;
+        @(posedge clk)
+        (inst_out[6:0] == `OPCODE_FENCE) |->
+            (op_code      == inst_out[6:0])   &&
+            (fn_3         == inst_out[14:12]) &&
+            (illegal_inst == 1'b0)            &&
+            (rs_1         == '0)              &&
+            (rs_2         == '0)              &&
+            (rd           == '0)              &&
+            (imm          == '0);
+    endproperty
+    a_fence_fields: assert property (p_fence_fields)
+        else `uvm_error("ASSERT_ERR", "FENCE/FENCE.I field mismatch")
+
+    // OPCODE_FENCE is included in the legal set here: it is a
+    // recognized, legal opcode in this RTL and must NOT assert
+    // illegal_inst. (p_fence_fields above separately checks its
+    // positive decode behavior.)
     property p_illegal_opcode;
         @(posedge clk)
         !(inst_out[6:0] inside {
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE, `OPCODE_JALR,
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_LUI,   `OPCODE_AUIPC,
-            `OPCODE_JAL,   `OPCODE_SYSTEM
+            `OPCODE_JAL,   `OPCODE_SYSTEM, `OPCODE_FENCE
         }) |-> illegal_inst;
     endproperty
     a_illegal_opcode: assert property (p_illegal_opcode)

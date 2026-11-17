@@ -342,15 +342,48 @@ class cu_scoreboard extends riscv_base_scoreboard #(cu_seq_item);
             end
 
             // ─────────────────────────────────────────────────
+            // FENCE / FENCE.I (MISC-MEM) — architectural NOP.
+            // Mirrors RTL: only op_code_id/fn_3_id pass through,
+            // every other signal stays at the top-of-block default.
+            // ─────────────────────────────────────────────────
+            `OPCODE_FENCE: begin
+                tx.exp_op_code_id = tx.cu_op_code;
+                tx.exp_fn_3_id    = tx.cu_fn_3;
+            end
+
+            // ─────────────────────────────────────────────────
             // ILLEGAL / UNDEFINED opcode → all defaults
             // ─────────────────────────────────────────────────
             default: begin
                 // All fields already set to defaults above
             end
+	    // ─────────────────────────────────────────────────
+	    // SYSTEM (CSR / ecall / ebreak / mret)
+	    // Mirrors RTL: op_code_id/fn_3_id always pass through.
+	    // ─────────────────────────────────────────────────
+	    `OPCODE_SYSTEM: begin
+		    tx.exp_op_code_id = tx.cu_op_code;
+		    tx.exp_fn_3_id    = tx.cu_fn_3;
 
+		    // CSRRW / CSRRS / CSRRC (register source)
+		    if (tx.cu_fn_3 inside {`FUNCT3_1, `FUNCT3_2, `FUNCT3_3}) begin
+			        tx.exp_reg_wr     = 1'b1;
+			        tx.exp_use_rs1    = 1'b1;
+        			tx.exp_result_src = `RESULT_CSR;
+    		    end
+   		    // CSRRWI / CSRRSI / CSRRCI (zimm source, no rs1 use)
+  		    else if (tx.cu_fn_3 inside {`FUNCT3_5, `FUNCT3_6, `FUNCT3_7}) begin
+  			        tx.exp_reg_wr     = 1'b1;
+          			tx.exp_use_rs1    = 1'b0;
+          			tx.exp_result_src = `RESULT_CSR;
+    		    end
+    			// fn_3 = 0 (ecall/ebreak/mret) and fn_3 = 4 (reserved):
+    			// no writeback, everything else at default
+	    end
         endcase
 
         return {26'd0, tx.exp_alu_ctrl};
+
     endfunction
 
     // ─────────────────────────────────────────────────────────

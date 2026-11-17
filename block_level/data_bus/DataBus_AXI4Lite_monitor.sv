@@ -57,7 +57,7 @@ class req_monitor extends uvm_monitor;
                 @(vif.mon_cb);
 
                 if (!waiting_complete) begin
-                    if (!vif.mon_cb.stall_d && (vif.mon_cb.mem_r || vif.mon_cb.mem_wr)) begin
+                    if ((vif.mon_cb.fsm_state == 3'd0) && (vif.mon_cb.mem_r || vif.mon_cb.mem_wr)) begin
                         item = req_mon_item::type_id::create("item");
                         item.mem_r          = vif.mon_cb.mem_r;
                         item.mem_wr         = vif.mon_cb.mem_wr;
@@ -101,8 +101,13 @@ class req_monitor extends uvm_monitor;
                         waiting_complete = 1'b0;
 
                         // same-cycle check: a back-to-back request may already be
-                        // asserted on this exact IDLE cycle
-                        if (!vif.mon_cb.stall_d && (vif.mon_cb.mem_r || vif.mon_cb.mem_wr)) begin
+                        // asserted on this exact IDLE cycle. Exclude the
+                        // just_completed release cycle, where mem_r/mem_wr are
+                        // stale-high from the transaction we just captured above
+                        // (IE has not advanced yet) -- without this guard we'd
+                        // spawn a phantom duplicate item for a non-new request.
+                        if ((vif.mon_cb.fsm_state == 3'd0) && !vif.mon_cb.just_completed &&
+                            (vif.mon_cb.mem_r || vif.mon_cb.mem_wr)) begin
                             item = req_mon_item::type_id::create("item");
                             item.mem_r          = vif.mon_cb.mem_r;
                             item.mem_wr         = vif.mon_cb.mem_wr;

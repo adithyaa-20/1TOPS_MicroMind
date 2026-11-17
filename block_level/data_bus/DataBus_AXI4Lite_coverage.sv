@@ -12,6 +12,12 @@
 
 class databus_coverage extends uvm_component;
 
+    // Set by illegal_state_recovery_test around its deliberate
+    // force/release of dut.state to an unused encoding, so that
+    // intentional injection doesn't trip cg01_fsm_state's
+    // illegal_bins (which correctly flags organic RTL bugs).
+    static bit illegal_state_test_active = 0;
+
     `uvm_component_utils(databus_coverage)
 
     virtual DataBus_AXI4Lite_if.MON vif;
@@ -219,7 +225,7 @@ class databus_coverage extends uvm_component;
             misaligned_s = vif.mon_cb.misalign_load || vif.mon_cb.misalign_store;
             wstrb_s      = vif.mon_cb.axi_wstrb;
 
-            cg01_fsm_state.sample();
+            if (!databus_coverage::illegal_state_test_active) cg01_fsm_state.sample();
             cg02_access_size_align.sample();
             if (vif.mon_cb.axi_wvalid) cg06_wstrb_pattern.sample();
         end

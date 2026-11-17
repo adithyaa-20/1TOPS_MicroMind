@@ -1,0 +1,331 @@
+Group : $unit::extend_unit_coverage::cg_extend
+
+===============================================================================
+Group : $unit::extend_unit_coverage::cg_extend
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/extend_unit/extend_unit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::extend_unit_coverage::cg_extend
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 21       0         21      100.00  
+Crosses   56       0         56      100.00  
+
+
+Variables for Group  $unit::extend_unit_coverage::cg_extend
+
+
+VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_imm_src      8        0         8       100.00  100  1      1        0                    
+cp_sign_bit     2        0         2       100.00  100  1      1        0                    
+cp_imm_extremes 4        0         4       100.00  100  1      1        0                    
+cp_imm_ex_out   3        0         3       100.00  100  1      1        0                    
+cp_result_msbs  2        0         2       100.00  100  1      1        0                    
+cp_result_lsb   2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::extend_unit_coverage::cg_extend
+
+
+CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_type_sign    14       0         14      100.00  100  1      1        0                     
+cx_type_extreme 28       0         28      100.00  100  1      1        0                     
+cx_type_msbs    14       0         14      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_imm_src
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 8        0         8       100.00  
+
+
+User Defined Bins for cp_imm_src
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+undef   1026  1        
+i_jalr  5108  1        
+j_type  5128  1        
+u_auipc 5146  1        
+u_lui   5098  1        
+b_type  5224  1        
+s_type  5279  1        
+i_type  25673 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_sign_bit
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_sign_bit
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+negative 28742 1        
+positive 28940 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_imm_extremes
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_imm_extremes
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS   
+other 57469 Excluded 
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+max_neg_i 14    1        
+max_pos_i 14    1        
+all_ones  85    1        
+all_zero  100   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_imm_ex_out
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_imm_ex_out
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS   
+other 17815 Excluded 
+
+
+Covered bins
+
+NAME     COUNT AT LEAST 
+lsb_zero 39667 1        
+all_ones 200   1        
+all_zero 1420  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_result_msbs
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_result_msbs
+
+
+Excluded/Illegal bins
+
+NAME  COUNT STATUS   
+mixed 9980  Excluded 
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+ones_msbs 23305 1        
+zero_msbs 24397 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_result_lsb
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_result_lsb
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+lsb_one  18015 1        
+lsb_zero 39667 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_type_sign
+
+
+Samples crossed: cp_imm_src cp_sign_bit
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              14       0         14      100.00          
+Automatically Generated Cross Bins 14       0         14      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_type_sign
+
+
+Bins
+
+cp_imm_src cp_sign_bit COUNT AT LEAST 
+i_jalr     negative    2563  1        
+i_jalr     positive    2545  1        
+j_type     negative    2492  1        
+j_type     positive    2636  1        
+u_auipc    negative    2498  1        
+u_auipc    positive    2648  1        
+u_lui      negative    2574  1        
+u_lui      positive    2524  1        
+b_type     negative    2714  1        
+b_type     positive    2510  1        
+s_type     negative    2514  1        
+s_type     positive    2765  1        
+i_type     negative    12894 1        
+i_type     positive    12779 1        
+
+
+User Defined Cross Bins for cx_type_sign
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+ig_undef 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_type_extreme
+
+
+Samples crossed: cp_imm_src cp_imm_extremes
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              28       0         28      100.00          
+Automatically Generated Cross Bins 28       0         28      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_type_extreme
+
+
+Bins
+
+cp_imm_src cp_imm_extremes COUNT AT LEAST 
+i_jalr     max_neg_i       2     1        
+i_jalr     max_pos_i       2     1        
+i_jalr     all_ones        12    1        
+i_jalr     all_zero        10    1        
+j_type     max_neg_i       2     1        
+j_type     max_pos_i       2     1        
+j_type     all_ones        12    1        
+j_type     all_zero        12    1        
+u_auipc    max_neg_i       2     1        
+u_auipc    max_pos_i       2     1        
+u_auipc    all_ones        10    1        
+u_auipc    all_zero        10    1        
+u_lui      max_neg_i       2     1        
+u_lui      max_pos_i       2     1        
+u_lui      all_ones        10    1        
+u_lui      all_zero        10    1        
+b_type     max_neg_i       2     1        
+b_type     max_pos_i       2     1        
+b_type     all_ones        12    1        
+b_type     all_zero        10    1        
+s_type     max_neg_i       2     1        
+s_type     max_pos_i       2     1        
+s_type     all_ones        10    1        
+s_type     all_zero        10    1        
+i_type     max_neg_i       2     1        
+i_type     max_pos_i       2     1        
+i_type     all_ones        12    1        
+i_type     all_zero        30    1        
+
+
+User Defined Cross Bins for cx_type_extreme
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+ig_undef 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_type_msbs
+
+
+Samples crossed: cp_imm_src cp_result_msbs
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              14       0         14      100.00          
+Automatically Generated Cross Bins 14       0         14      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_type_msbs
+
+
+Bins
+
+cp_imm_src cp_result_msbs COUNT AT LEAST 
+i_jalr     ones_msbs      2563  1        
+i_jalr     zero_msbs      2545  1        
+j_type     ones_msbs      2492  1        
+j_type     zero_msbs      2636  1        
+u_auipc    ones_msbs      64    1        
+u_auipc    zero_msbs      68    1        
+u_lui      ones_msbs      64    1        
+u_lui      zero_msbs      68    1        
+b_type     ones_msbs      2714  1        
+b_type     zero_msbs      2510  1        
+s_type     ones_msbs      2514  1        
+s_type     zero_msbs      2765  1        
+i_type     ones_msbs      12894 1        
+i_type     zero_msbs      12779 1        
+
+
+User Defined Cross Bins for cx_type_msbs
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+ig_undef 0     Excluded 
+
+

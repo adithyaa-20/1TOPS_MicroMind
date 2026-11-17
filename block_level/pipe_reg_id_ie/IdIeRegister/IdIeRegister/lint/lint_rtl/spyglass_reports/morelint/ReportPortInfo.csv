@@ -16,6 +16,7 @@ IdIeRegister,Top_Level,pc_next_id,INPUT,32,[31:0],-,-
 IdIeRegister,Top_Level,clk,INPUT,1,-,-,-
 IdIeRegister,Top_Level,rst_n,INPUT,1,-,-,-
 IdIeRegister,Top_Level,id_ie_flush,INPUT,1,-,-,-
+IdIeRegister,Top_Level,id_ie_stall,INPUT,1,-,-,-
 IdIeRegister,Top_Level,op_code_ie,OUTPUT,7,[6:0],-,-
 IdIeRegister,Top_Level,fn_3_ie,OUTPUT,3,[2:0],-,-
 IdIeRegister,Top_Level,result_src_ie,OUTPUT,3,[2:0],-,-
@@ -30,3 +31,4 @@ IdIeRegister,Top_Level,rd_ie,OUTPUT,5,[4:0],-,-
 IdIeRegister,Top_Level,pc_out_ie,OUTPUT,32,[31:0],-,-
 IdIeRegister,Top_Level,imm_ex_ie,OUTPUT,32,[31:0],-,-
 IdIeRegister,Top_Level,pc_next_ie,OUTPUT,32,[31:0],-,-
+IdIeRegister,Top_Level,reg_wr_commit,OUTPUT,1,-,module port,while this instruction is still ...

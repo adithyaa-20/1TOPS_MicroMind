@@ -1,7 +1,7 @@
 Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
 Please use '-no_save' simv switch to avoid this.
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Thu Jul 30 11:30:53 2026
+         Version U-2023.03_Full64 -- Wed Oct 14 08:56:30 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -348,10 +348,9 @@ No TimeScale specified
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 Starting vcs inline pass...
 6 modules and 0 UDP read.
-recompiling module LsbClear_tb_top
-	However, due to incremental compilation, only 1 module needs to be compiled. 
+	However, due to incremental compilation, no re-compilation is necessary.
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x /home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear ]; then chmod a-x /home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear; fi
-g++  -o /home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_lsbclear.daidir -Wl,-rpath=./simv_lsbclear.daidir -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vpdlogstub.o uvm_dpi.o   objs/amcQw_d.o   _1481363_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive       ./../simv_lsbclear.daidir/vc_hdrs.o    /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o -ldl  -lc -lm -lpthread -ldl 
+g++  -o /home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_lsbclear.daidir -Wl,-rpath=./simv_lsbclear.daidir -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vpdlogstub.o uvm_dpi.o   objs/amcQw_d.o   _208930_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive       ./../simv_lsbclear.daidir/vc_hdrs.o    /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o -ldl  -lc -lm -lpthread -ldl 
 /home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear up to date
-CPU time: 1.911 seconds to compile + .142 seconds to elab + .124 seconds to link
+CPU time: 1.700 seconds to compile + .134 seconds to elab + .118 seconds to link

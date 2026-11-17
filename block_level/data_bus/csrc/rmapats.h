@@ -2724,18 +2724,23 @@ void  rmaPropagate18_simv_databus_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate18_f_simv_databus_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
 void  rmaPropagate18_r_simv_databus_daidir (UB  * pcode);
 void  rmaPropagate18_wn_simv_databus_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate19_p_simv_databus_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate19_simv_databus_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate19_f_simv_databus_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
+void  rmaPropagate19_r_simv_databus_daidir (UB  * pcode);
+void  rmaPropagate19_wn_simv_databus_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate20_simv_databus_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate21_p_simv_databus_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate21_simv_databus_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate21_f_simv_databus_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
-void  rmaPropagate21_r_simv_databus_daidir (UB  * pcode);
-void  rmaPropagate21_wn_simv_databus_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate22_p_simv_databus_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate22_simv_databus_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate22_f_simv_databus_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
 void  rmaPropagate22_r_simv_databus_daidir (UB  * pcode);
 void  rmaPropagate22_wn_simv_databus_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate23_p_simv_databus_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate23_simv_databus_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate23_f_simv_databus_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
+void  rmaPropagate23_r_simv_databus_daidir (UB  * pcode);
+void  rmaPropagate23_wn_simv_databus_daidir (UB  * pcode, scalar  val);
 void  schedNewEvent (struct dummyq_struct * I1403, EBLK  * I1398, U  I624);
 #ifdef __cplusplus
 }

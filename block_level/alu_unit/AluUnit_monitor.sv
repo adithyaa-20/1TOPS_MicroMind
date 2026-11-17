@@ -22,21 +22,21 @@ class AluUnit_monitor extends uvm_monitor;
     task run_phase(uvm_phase phase);
         AluUnit_seq_item item;
         forever begin
-            // Wait for inputs to be driven (posedge + 1 settle cycle)
             @(vif.monitor_cb);
-            @(vif.monitor_cb);
-
-            item = AluUnit_seq_item::type_id::create("mon_item");
-            item.data_1       = vif.monitor_cb.data_1;
-            item.data_2       = vif.monitor_cb.data_2;
-            item.alu_ctrl     = vif.monitor_cb.alu_ctrl;
-            item.alu_result   = vif.monitor_cb.alu_result;
-            item.branch_taken = vif.monitor_cb.branch_taken;
-            `uvm_info("MON", item.convert2string(), UVM_HIGH)
-            ap.write(item);
+            // Sample only when the driver is presenting a transaction
+            if (vif.monitor_cb.txn_valid === 1'b1) begin
+                item = AluUnit_seq_item::type_id::create("mon_item");
+                item.data_1       = vif.monitor_cb.data_1;
+                item.data_2       = vif.monitor_cb.data_2;
+                item.alu_ctrl     = vif.monitor_cb.alu_ctrl;
+                item.alu_result   = vif.monitor_cb.alu_result;
+                item.branch_taken = vif.monitor_cb.branch_taken;
+                `uvm_info("MON", item.convert2string(), UVM_HIGH)
+                ap.write(item);
+            end
         end
     endtask
 
 endclass
 
-`endif // ALUUNIT_MONITOR_SV	
+`endif // ALUUNIT_MONITOR_SV

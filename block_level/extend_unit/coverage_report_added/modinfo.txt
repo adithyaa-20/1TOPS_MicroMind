@@ -1,0 +1,345 @@
+===============================================================================
+Module : uvm_pkg
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+  0.00 --     --     --     --     --       0.00 
+
+Source File(s) : 
+
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
+
+Module self-instances :
+
+SCORE LINE COND TOGGLE FSM BRANCH ASSERT NAME 
+
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : uvm_pkg
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       2     0         0.00    0                 0.00    
+Cover properties 0     0                 0                         
+Cover sequences  0     0                 0                         
+Total            2     0         0.00    0                 0.00    
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                                            Attempts Real Successes Failures Incomplete 
+\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1  0        0              0        0          
+\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1 0        0              0        0          
+
+
+===============================================================================
+Module : ExtendUnit
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/extend_unit/extend_unit.v
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                             
+100.00 100.00 --     100.00 --     100.00 --     extend_unit_tb_top.u_extend_unit 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : ExtendUnit
+
+             Line No.   Total   Covered  Percent
+TOTAL                       10       10   100.00
+ALWAYS             12       10       10   100.00
+
+11                          always @(*) begin : comb_extend_unit
+12         1/1                  imm_ex = {DATA_WIDTH{1'b0}};
+13                      
+14         1/1                  case (imm_src)
+15         1/1                      `IMM_ITYPE : imm_ex = {{20{imm[31]}}, imm[31:20]};
+16         1/1                      `IMM_STYPE : imm_ex = {{20{imm[31]}}, imm[31:25], imm[11:7]};
+17         1/1                      `IMM_BTYPE : imm_ex = {{19{imm[31]}}, imm[31], imm[7], imm[30:25], imm[11:8], 1'b0};
+18         1/1                      `IMM_LUI   : imm_ex = {imm[31:12], 12'b0};
+19         1/1                      `IMM_AUIPC : imm_ex = {imm[31:12], 12'b0};
+20         1/1                      `IMM_JAL   : imm_ex = {{11{imm[31]}}, imm[31], imm[19:12], imm[20], imm[30:21], 1'b0};
+21         1/1                      `IMM_JALR  : imm_ex = {{20{imm[31]}}, imm[31:20]};
+22         1/1                      default    : imm_ex = {DATA_WIDTH{1'b0}};
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : ExtendUnit
+                Total Covered Percent 
+Totals          3     3       100.00  
+Total Bits      120   120     100.00  
+Total Bits 0->1 60    60      100.00  
+Total Bits 1->0 60    60      100.00  
+
+                              
+Ports          3   3   100.00 
+Port Bits      120 120 100.00 
+Port Bits 0->1 60  60  100.00 
+Port Bits 1->0 60  60  100.00 
+
+Port Details
+             Toggle Toggle 1->0 Toggle 0->1 Direction 
+imm[31:7]    Yes    Yes         Yes         INPUT     
+imm_src[2:0] Yes    Yes         Yes         INPUT     
+imm_ex[31:0] Yes    Yes         Yes         OUTPUT    
+
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : ExtendUnit
+         Line No. Total Covered Percent 
+Branches          8     8       100.00  
+CASE     14       8     8       100.00  
+
+
+14                 case (imm_src)
+                   -1-  
+15                     `IMM_ITYPE : imm_ex = {{20{imm[31]}}, imm[31:20]};
+                       ==>
+16                     `IMM_STYPE : imm_ex = {{20{imm[31]}}, imm[31:25], imm[11:7]};
+                       ==>
+17                     `IMM_BTYPE : imm_ex = {{19{imm[31]}}, imm[31], imm[7], imm[30:25], imm[11:8], 1'b0};
+                       ==>
+18                     `IMM_LUI   : imm_ex = {imm[31:12], 12'b0};
+                       ==>
+19                     `IMM_AUIPC : imm_ex = {imm[31:12], 12'b0};
+                       ==>
+20                     `IMM_JAL   : imm_ex = {{11{imm[31]}}, imm[31], imm[19:12], imm[20], imm[30:21], 1'b0};
+                       ==>
+21                     `IMM_JALR  : imm_ex = {{20{imm[31]}}, imm[31:20]};
+                       ==>
+22                     default    : imm_ex = {DATA_WIDTH{1'b0}};
+                       ==>
+
+Branches:
+
+-1-     Status  
+3'b000  Covered 
+3'b001  Covered 
+3'b010  Covered 
+3'b011  Covered 
+3'b100  Covered 
+3'b101  Covered 
+3'b110  Covered 
+default Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : extend_unit_tb_top.u_extend_unit
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+100.00 100.00 --     100.00 --     100.00 --     ExtendUnit 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME               
+--     --     --     --     --     --     --     extend_unit_tb_top 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME         
+100.00 --     --     100.00 --     --     100.00 u_ext_assert 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : extend_unit_assertions
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     100.00 
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/extend_unit/extend_unit_assertions.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                                          
+100.00 --     --     100.00 --     --     100.00 extend_unit_tb_top.u_extend_unit.u_ext_assert 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : extend_unit_assertions
+                Total Covered Percent 
+Totals          4     4       100.00  
+Total Bits      122   122     100.00  
+Total Bits 0->1 61    61      100.00  
+Total Bits 1->0 61    61      100.00  
+
+                              
+Ports          4   4   100.00 
+Port Bits      122 122 100.00 
+Port Bits 0->1 61  61  100.00 
+Port Bits 1->0 61  61  100.00 
+
+Port Details
+             Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk          Yes    Yes         Yes         INPUT     
+imm[31:7]    Yes    Yes         Yes         INPUT     
+imm_src[2:0] Yes    Yes         Yes         INPUT     
+imm_ex[31:0] Yes    Yes         Yes         INPUT     
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : extend_unit_assertions
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       10    10        100.00  10                100.00  
+Cover properties 9     9         100.00  9                 100.00  
+Cover sequences  0     0                 0                         
+Total            19    19        100.00  19                100.00  
+
+
+
+-------------------------------------------------------------------------------
+
+Assertion Details
+
+Name                Attempts Real Successes Failures Incomplete 
+A01_I_TYPE_FULL     57682    30771          0        0          
+A02_S_TYPE_FULL     57682    5279           0        0          
+A03_B_TYPE_LSB_ZERO 57682    5224           0        0          
+A04_U_TYPE_FULL     57682    10244          0        0          
+A05_J_TYPE_LSB_ZERO 57682    5128           0        0          
+A06_J_TYPE_SIGN_EXT 57682    5128           0        0          
+A07_NO_XZ_OUTPUT    57682    56646          0        0          
+A08_POS_SIGN_EXT    57682    23225          0        0          
+A09_NEG_SIGN_EXT    57682    23177          0        0          
+A10_COMBINATIONAL   57682    56646          0        0          
+
+
+-------------------------------------------------------------------------------
+
+Cover Directives for Properties: Details
+
+Name             Attempts Matches Incomplete 
+C01_I_TYPE_SEEN  57682    25663   0          
+C02_S_TYPE_SEEN  57682    5279    0          
+C03_B_TYPE_SEEN  57682    5224    0          
+C04_U_LUI_SEEN   57682    5098    0          
+C05_U_AUIPC_SEEN 57682    5146    0          
+C06_J_TYPE_SEEN  57682    5128    0          
+C07_JALR_SEEN    57682    5108    0          
+C08_SIGN_BIT_NEG 57682    28742   0          
+C09_SIGN_BIT_POS 57682    28930   0          
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : extend_unit_tb_top.u_extend_unit.u_ext_assert
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     100.00 
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 --     --     100.00 --     --     100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                   
+100.00 --     --     100.00 --     --     100.00 extend_unit_assertions 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+100.00 100.00 --     100.00 --     100.00 --     u_extend_unit 
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : extend_unit_tb_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/extend_unit/extend_unit_tb_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME               
+--     --     --     --     --     --     --     extend_unit_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : extend_unit_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+--     --     --     --     --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+100.00 100.00 --     100.00 --     100.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME               
+--     --     --     --     --     --     --     extend_unit_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+100.00 100.00 --     100.00 --     100.00 100.00 u_extend_unit 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.

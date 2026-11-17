@@ -13,10 +13,25 @@
 //   Registered : instr_out, pc_out, pc_next, buffer_empty
 //   Comb       : instr_19_15 (instr_out[19:15])
 //                instr_24_20 (instr_out[24:20])
+//
+// CONCURRENCY NOTE (fixed 2026-08-12):
+//   sync_loop() and async_reset_loop() run as two independent
+//   forked processes, both of which read/increment mon_count
+//   and call ap_port.write(). With no arbitration, a mid-test
+//   reset (driven by drive_reset() from the sequence, not just
+//   the driver's one-time init) could interleave an async-loop
+//   write with a sync-loop write in the same or adjacent delta
+//   cycle, producing duplicated/skipped trans_id values and
+//   out-of-temporal-order transactions landing in the
+//   scoreboard's txQ. This silently desynced the scoreboard's
+//   shadow registers, surfacing only on STALL-hold checks
+//   (which depend on state carried over from a still-desynced
+//   earlier transaction) -- see sim.log FAIL pattern where
+//   100% of failures were STALL-hold and never NORMAL/FLUSH.
+//   Fixed by serializing mon_count/ap_port access with a
+//   semaphore so the two loops can never interleave a
+//   read-modify-write of mon_count or an ap_port.write() call.
 // ============================================================
-
-
-
 
 class IfIdRegister_monitor extends uvm_monitor;
 
@@ -27,6 +42,11 @@ class IfIdRegister_monitor extends uvm_monitor;
 
     virtual IfIdRegister_if vif;
     int unsigned mon_count;
+
+    // Serializes mon_count increment + ap_port.write() between
+    // sync_loop() and async_reset_loop() so a mid-test async
+    // reset can never interleave with a posedge sample.
+    semaphore mon_lock;
 
     function new(string name = "IfIdRegister_monitor",
                  uvm_component parent = null);
@@ -39,7 +59,8 @@ class IfIdRegister_monitor extends uvm_monitor;
     // ─────────────────────────────────────────────────────────
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
-        ap_port = new("ap_port", this);
+        ap_port  = new("ap_port", this);
+        mon_lock = new(1);   // single-key mutex
         if (!uvm_config_db #(virtual IfIdRegister_if)::get(
                 this, "", "vif", vif))
             `uvm_fatal("IFID_MON",
@@ -69,13 +90,17 @@ class IfIdRegister_monitor extends uvm_monitor;
             sample_inputs(tx);
             sample_outputs(tx);
             tx.op_mode   = tx.get_mode();
-            tx.trans_id  = mon_count;
             tx.timestamp = $time;
+
+            // ── Serialized publish ──────────────────────────
+            mon_lock.get(1);
+            tx.trans_id = mon_count;
             `uvm_info("IFID_MON",
                 $sformatf("Sampled tx#%0d mode=%s @%0t",
                 mon_count, tx.op_mode.name(), $time), UVM_HIGH)
             ap_port.write(tx);
             mon_count++;
+            mon_lock.put(1);
         end
     endtask
 
@@ -94,14 +119,18 @@ class IfIdRegister_monitor extends uvm_monitor;
             tx.if_id_flush_mux = vif.if_id_flush_mux;
             tx.if_id_stall    = vif.if_id_stall;
             tx.op_mode        = IFID_RESET;
-            tx.trans_id       = mon_count;
             tx.timestamp      = $time;
             sample_outputs_async(tx);
+
+            // ── Serialized publish ──────────────────────────
+            mon_lock.get(1);
+            tx.trans_id = mon_count;
             `uvm_info("IFID_MON",
-                $sformatf("Async rst sampled @%0t — expect cleared outputs",
-                $time), UVM_MEDIUM)
+                $sformatf("Async rst sampled tx#%0d @%0t — expect cleared outputs",
+                mon_count, $time), UVM_MEDIUM)
             ap_port.write(tx);
             mon_count++;
+            mon_lock.put(1);
         end
     endtask
 

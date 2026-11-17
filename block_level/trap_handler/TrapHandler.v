@@ -26,6 +26,7 @@ module TrapHandler #(
 
     output reg trap_flush,
     output reg trap_taken,
+    output reg ie_trap,        // 1 only when the trapping instruction is the one in IE (suppress its reg write)
     output reg exception_taken,
     output reg [3:0] exception_code,
     output reg interrupt_taken,
@@ -40,6 +41,7 @@ always @(*) begin
 
     trap_taken      = 1'b0;
     trap_flush      = 1'b0;
+    ie_trap         = 1'b0;
     exception_taken = 1'b0;
     exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
     interrupt_taken = 1'b0;
@@ -50,7 +52,7 @@ always @(*) begin
     // External Interrupt //
 
     if (irq_external == 1'b1 && global_mie == 1'b1 &&
-       (mie_bits == `MIE || mie_bits == `MEIE))
+       (mie_bits & `MEIE))
     begin
         trap_taken      = 1'b1;
         trap_flush      = 1'b1;
@@ -58,13 +60,14 @@ always @(*) begin
         interrupt_taken = 1'b1;
         interrupt_code  = `EXTERNAL_INTERRUPT;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = {DATA_WIDTH{1'b0}};
     end
 
     // Timer Interrupt //
 
     else if (irq_timer == 1'b1 && global_mie == 1'b1 &&
-            (mie_bits == `MIE || mie_bits == `MTIE))
+            (mie_bits & `MTIE))
     begin
         trap_taken      = 1'b1;
         trap_flush      = 1'b1;
@@ -72,13 +75,14 @@ always @(*) begin
         interrupt_taken = 1'b1;
         interrupt_code  = `TIMER_INTERRUPT;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = {DATA_WIDTH{1'b0}};
     end
 
     // Software Interrupt //
 
     else if (irq_software == 1'b1 && global_mie == 1'b1 &&
-            (mie_bits == `MIE || mie_bits == `MSIE))
+            (mie_bits & `MSIE))
     begin
         trap_taken      = 1'b1;
         trap_flush      = 1'b1;
@@ -86,10 +90,22 @@ always @(*) begin
         interrupt_taken = 1'b1;
         interrupt_code  = `SOFTWARE_INTERRUPT;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = {DATA_WIDTH{1'b0}};
     end
 
     // Instruction Access Fault ----> Occurs when pc tries to fetch an invalid address
+    //
+    // NOTE: this fault is detected combinationally in the FETCH stage (see
+    // FetchStage.sv / InstructionFetchUnit.v), NOT the EX stage like every
+    // other exception below. It is fed into this module the same cycle it
+    // occurs, with no pipeline register carrying it forward. That means the
+    // instruction that actually faulted is the one currently sitting in
+    // Fetch -- i.e. `current_pc` -- NOT whatever unrelated instruction
+    // happens to be in EX right now (`id_ex_pc_out`). Both pc_location
+    // (-> mepc) and mtval_data must therefore use current_pc so mepc and
+    // mtval both point at the faulting instruction instead of mepc
+    // pointing at a different, unrelated one.
 
     else if (instruction_access_fault == 1'b1)
     begin
@@ -98,12 +114,17 @@ always @(*) begin
         exception_taken = 1'b1;
         exception_code  = `INSTRUCTION_ACCESS_FAULT;
         interrupt_taken = 1'b0;
-        pc_location     = id_ex_pc_out;
+        pc_location     = current_pc;
         mtval_data      = current_pc;
     end
 
     // Illegal Instruction ----> Occurs when the current instruction is incorrect //
     // (eg : incorrect opcode)
+    //
+    // FIX: illegal_inst is detected in the ID stage, so the faulting
+    // instruction's address is if_id_pc_out (the instruction in ID),
+    // not id_ex_pc_out (the previous instruction, now in IE).
+    // mtval_data = inst_out was already the ID-stage instruction.
 
     else if (illegal_inst == 1'b1)
     begin
@@ -112,7 +133,7 @@ always @(*) begin
         exception_taken = 1'b1;
         exception_code  = `ILLEGAL_INSTRUCTION;
         interrupt_taken = 1'b0;
-        pc_location     = id_ex_pc_out;
+        pc_location     = if_id_pc_out;
         mtval_data      = inst_out;
     end
 
@@ -127,6 +148,7 @@ always @(*) begin
         exception_code  = `LOAD_MISALIGNED;
         interrupt_taken = 1'b0;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = bad_address;
     end
 
@@ -141,6 +163,7 @@ always @(*) begin
         exception_code  = `STORE_MISALIGNED;
         interrupt_taken = 1'b0;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = bad_address;
     end
 
@@ -155,6 +178,7 @@ always @(*) begin
         exception_code  = `LOAD_FAULT;
         interrupt_taken = 1'b0;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = bad_address;
     end
 
@@ -169,6 +193,7 @@ always @(*) begin
         exception_code  = `STORE_FAULT;
         interrupt_taken = 1'b0;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = bad_address;
     end
 
@@ -183,10 +208,12 @@ always @(*) begin
         exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
         interrupt_taken = 1'b0;
         pc_location     = id_ex_pc_out;
+        ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
         mtval_data      = jalr_pc;
     end
 
     // Ecall ----> if the current instruction is ecall //
+    // FIX: ecall is detected in ID, so mepc = address of the ecall = if_id_pc_out.
 
     else if (ecall == 1'b1)
     begin
@@ -195,11 +222,12 @@ always @(*) begin
         exception_taken = 1'b1;
         exception_code  = `ECALL;
         interrupt_taken = 1'b0;
-        pc_location     = id_ex_pc_out;
+        pc_location     = if_id_pc_out;
         mtval_data      = {DATA_WIDTH{1'b0}};
     end
 
     // Ebreak ----> if the current instruction is ebreak //
+    // FIX: ebreak is detected in ID, so mepc = address of the ebreak = if_id_pc_out.
 
     else if (ebreak == 1'b1)
     begin
@@ -208,8 +236,8 @@ always @(*) begin
         exception_taken = 1'b1;
         exception_code  = `EBREAK;
         interrupt_taken = 1'b0;
-        pc_location     = id_ex_pc_out;
-        mtval_data      = {DATA_WIDTH{1'b0}};
+        pc_location     = if_id_pc_out;
+        mtval_data      = if_id_pc_out;   // FIX: Spike sets mtval = PC of the ebreak (ecall stays 0)
     end
 
 end

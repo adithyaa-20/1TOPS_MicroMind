@@ -110,7 +110,7 @@ A08_sim_rw_count     11558    10621          0        5
 A09_write_inc        11558    297            0        4          
 A10_read_dec         11558    228            0        0          
 A13_no_xz            11558    11422          0        0          
-A14_hold_on_idle     11558    520            0        25         
+A14_hold_on_idle     11558    322            0        10         
 A15_flush_over_write 11558    15             0        0          
 A16_flush_over_read  11558    1              0        0          
 
@@ -174,53 +174,46 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 Line Coverage for Module : PrefetchBuffer
 
              Line No.   Total   Covered  Percent
-TOTAL                       25       25   100.00
-ALWAYS             53       25       25   100.00
+TOTAL                       19       19   100.00
+ALWAYS             46       19       19   100.00
 
-52                          begin
-53         1/1                  if (!rst_n)
+45                          begin
+46         1/1                  if (!rst_n)
+47                              begin
+48         1/1                      wr_ptr <= {PTR_WIDTH{1'b0}};
+49         1/1                      rd_ptr <= {PTR_WIDTH{1'b0}};
+50         1/1                      count  <= {(PTR_WIDTH+1){1'b0}};
+51                                  // NOTHING here for inst_out_in / PC_out_in
+52                              end
+53         1/1                  else if (flush_buffer)
 54                              begin
-55         1/1                      wr_ptr      <= {PTR_WIDTH{1'b0}};
-56         1/1                      rd_ptr      <= {PTR_WIDTH{1'b0}};
-57         1/1                      count       <= {(PTR_WIDTH+1){1'b0}};
-58         1/1                      inst_out_in <= {DATA_WIDTH{1'b0}};
-59         1/1                      PC_out_in   <= {DATA_WIDTH{1'b0}};
-60                              end
-61         1/1                  else if (flush_buffer)
-62                              begin
-63         1/1                      wr_ptr      <= {PTR_WIDTH{1'b0}};
-64         1/1                      rd_ptr      <= {PTR_WIDTH{1'b0}};
-65         1/1                      count       <= {(PTR_WIDTH+1){1'b0}};
-66         1/1                      inst_out_in <= {DATA_WIDTH{1'b0}};
-67         1/1                      PC_out_in   <= {DATA_WIDTH{1'b0}};
-68                              end
-69                              else
-70                              begin
-71                      
-72                                  // Write into FIFO
-73         1/1                      if (fifo_write)
-74                                  begin
-75         1/1                          inst_fifo[wr_ptr] <= instr_fetch_out;
-76         1/1                          pc_fifo[wr_ptr]   <= PC_Current;
-77         1/1                          wr_ptr            <= wr_ptr + 1'b1;
-78                                  end
+55         1/1                      wr_ptr <= {PTR_WIDTH{1'b0}};
+56         1/1                      rd_ptr <= {PTR_WIDTH{1'b0}};
+57         1/1                      count  <= {(PTR_WIDTH+1){1'b0}};
+58                                  // NOTHING here either
+59                              end
+60                              else
+61                              begin
+62         1/1                      if (fifo_write)
+63                                  begin
+64         1/1                          inst_fifo[wr_ptr] <= instr_fetch_out;
+65         1/1                          pc_fifo[wr_ptr]   <= PC_Current;
+66         1/1                          wr_ptr            <= wr_ptr + 1'b1;
+67                                  end
                         MISSING_ELSE
-79                      
-80                                  // Read from FIFO
-81         1/1                      if (fifo_read)
-82                                  begin
-83         1/1                          inst_out_in <= inst_fifo[rd_ptr];
-84         1/1                          PC_out_in   <= pc_fifo[rd_ptr];
-85         1/1                          rd_ptr      <= rd_ptr + 1'b1;
-86                                  end
+68                      
+69         1/1                      if (fifo_read)
+70                                  begin
+71         1/1                          rd_ptr <= rd_ptr + 1'b1;
+72                                      // NOTHING else here — no inst_out_in/PC_out_in assignment
+73                                  end
                         MISSING_ELSE
-87                      
-88                                  // Update FIFO Count
-89         1/1                      case ({fifo_write,fifo_read})
-90         1/1                          2'b10: count <= count + 1'b1;
-91         1/1                          2'b01: count <= count - 1'b1;
-92         1/1                          2'b11: count <= count;
-93         1/1                          default: count <= count;
+74                      
+75         1/1                      case ({fifo_write,fifo_read})
+76         1/1                          2'b10: count <= count + 1'b1;
+77         1/1                          2'b01: count <= count - 1'b1;
+78         1/1                          2'b11: count <= count;
+79         1/1                          default: count <= count;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : PrefetchBuffer
@@ -231,7 +224,7 @@ Logical            10       10   100.00
 Non-Logical         0        0
 Event               0        0
 
- LINE       42
+ LINE       34
  EXPRESSION (fetch_valid && ((!Buffer_full)))
              -----1-----    --------2-------
 
@@ -240,7 +233,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       43
+ LINE       35
  EXPRESSION (read_enable && ((!Buffer_Empty_in)))
              -----1-----    ----------2---------
 
@@ -249,7 +242,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       45
+ LINE       37
  EXPRESSION (count == FIFO_DEPTH)
             ----------1----------
 
@@ -257,7 +250,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       46
+ LINE       38
  EXPRESSION (count == 3'b0)
             -------1-------
 
@@ -312,66 +305,59 @@ fifo_read   Yes    Yes         Yes
 Branch Coverage for Module : PrefetchBuffer
          Line No. Total Covered Percent 
 Branches          10    10      100.00  
-IF       53       10    10      100.00  
+IF       46       10    10      100.00  
 
 
-53                 if (!rst_n)
+46                 if (!rst_n)
                    -1-  
-54                 begin
-55                     wr_ptr      <= {PTR_WIDTH{1'b0}};
+47                 begin
+48                     wr_ptr <= {PTR_WIDTH{1'b0}};
                        ==>
-56                     rd_ptr      <= {PTR_WIDTH{1'b0}};
-57                     count       <= {(PTR_WIDTH+1){1'b0}};
-58                     inst_out_in <= {DATA_WIDTH{1'b0}};
-59                     PC_out_in   <= {DATA_WIDTH{1'b0}};
-60                 end
-61                 else if (flush_buffer)
+49                     rd_ptr <= {PTR_WIDTH{1'b0}};
+50                     count  <= {(PTR_WIDTH+1){1'b0}};
+51                     // NOTHING here for inst_out_in / PC_out_in
+52                 end
+53                 else if (flush_buffer)
                         -2-  
-62                 begin
-63                     wr_ptr      <= {PTR_WIDTH{1'b0}};
+54                 begin
+55                     wr_ptr <= {PTR_WIDTH{1'b0}};
                        ==>
-64                     rd_ptr      <= {PTR_WIDTH{1'b0}};
-65                     count       <= {(PTR_WIDTH+1){1'b0}};
-66                     inst_out_in <= {DATA_WIDTH{1'b0}};
-67                     PC_out_in   <= {DATA_WIDTH{1'b0}};
-68                 end
-69                 else
-70                 begin
-71         
-72                     // Write into FIFO
-73                     if (fifo_write)
+56                     rd_ptr <= {PTR_WIDTH{1'b0}};
+57                     count  <= {(PTR_WIDTH+1){1'b0}};
+58                     // NOTHING here either
+59                 end
+60                 else
+61                 begin
+62                     if (fifo_write)
                        -3-     
-74                     begin
-75                         inst_fifo[wr_ptr] <= instr_fetch_out;
+63                     begin
+64                         inst_fifo[wr_ptr] <= instr_fetch_out;
                            ==>
-76                         pc_fifo[wr_ptr]   <= PC_Current;
-77                         wr_ptr            <= wr_ptr + 1'b1;
-78                     end
+65                         pc_fifo[wr_ptr]   <= PC_Current;
+66                         wr_ptr            <= wr_ptr + 1'b1;
+67                     end
                        MISSING_ELSE
                        ==>
-79         
-80                     // Read from FIFO
-81                     if (fifo_read)
+68         
+69                     if (fifo_read)
                        -4-     
-82                     begin
-83                         inst_out_in <= inst_fifo[rd_ptr];
+70                     begin
+71                         rd_ptr <= rd_ptr + 1'b1;
                            ==>
-84                         PC_out_in   <= pc_fifo[rd_ptr];
-85                         rd_ptr      <= rd_ptr + 1'b1;
-86                     end
+72                         // NOTHING else here — no inst_out_in/PC_out_in assignment
+73                     end
                        MISSING_ELSE
                        ==>
-87         
-88                     // Update FIFO Count
-89                     case ({fifo_write,fifo_read})
+74         
+75                     case ({fifo_write,fifo_read})
                        -5-  
-90                         2'b10: count <= count + 1'b1;
+76                         2'b10: count <= count + 1'b1;
                            ==>
-91                         2'b01: count <= count - 1'b1;
+77                         2'b01: count <= count - 1'b1;
                            ==>
-92                         2'b11: count <= count;
+78                         2'b11: count <= count;
                            ==>
-93                         default: count <= count;
+79                         default: count <= count;
                            ==>
 
 Branches:

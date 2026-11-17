@@ -1,8 +1,8 @@
-<session version="1.1" release="U-2023.03" timestp="2026-07-31 10:18:38 GMT">
+<session version="1.1" release="U-2023.03" timestp="2026-11-17 13:34:20 GMT">
   <info>
-    <attr name="datetime" value="Fri Jul 31 15:48:42 2026
+    <attr name="datetime" value="Tue Nov 17 19:04:23 2026
 "/>
-    <attr name="command" value="urg -dir simv_muldiv.vdb -report coverage_report -format text"/>
+    <attr name="command" value="urg -dir simv_muldiv.vdb -report coverage_report -format both -metric line+cond+fsm+tgl+branch+assert+group"/>
     <attr name="top_instance" value="MulDivUnit_tb_top,uvm_custom_install_recording,uvm_custom_install_verdi_recording"/>
   </info>
   <hvp>
@@ -18,35 +18,35 @@
   </hvp>
   <old_coverage>
   <scope type="top" name="top">
-    <metric name="Line" value="284/714" />
-    <metric name="Cond" value="425/527" />
-    <metric name="Toggle" value="1812/1846" />
-    <metric name="Branch" value="114/322" />
-    <metric name="Assert" value="12/13" />
+    <metric name="Line" value="258/266" />
+    <metric name="Cond" value="452/456" />
+    <metric name="Toggle" value="1742/1758" />
+    <metric name="Branch" value="108/117" />
+    <metric name="Assert" value="18/19" />
     <metric name="Group" value="100%" />
   </scope>
   <scope type="instance" name="top">
   </scope>
   <scope type="group" name="top">
-    <scope type="group" name="$unit::MulDivUnit_coverage::cg_reset">
+    <scope type="group" name="$unit::MulDivUnit_coverage::cg_muldiv">
       <metric name="Group" value="100%" />
     </scope>
-    <scope type="group" name="$unit::MulDivUnit_coverage::cg_muldiv">
+    <scope type="group" name="$unit::MulDivUnit_coverage::cg_reset">
       <metric name="Group" value="100%" />
     </scope>
   </scope>
   <scope type="assert" name="Statistics">
     <scorelist type="total" name="Design Hierarchy Assert">
-      <score name="Assert" value="12/13" />
-      <score name="Score" value="92.31" />
+      <score name="Assert" value="18/19" />
+      <score name="Score" value="94.74" />
     </scorelist>
     <scorelist type="total" name="Module List Assert">
-      <score name="Assert" value="12/15" />
-      <score name="Score" value="80.00" />
+      <score name="Assert" value="18/21" />
+      <score name="Score" value="85.71" />
     </scorelist>
     <scorelist type="total" name="Assertion">
-      <score name="Assert" value="12/15" />
-      <score name="Score" value="80.00" />
+      <score name="Assert" value="18/21" />
+      <score name="Score" value="85.71" />
     </scorelist>
   </scope>
   </old_coverage>

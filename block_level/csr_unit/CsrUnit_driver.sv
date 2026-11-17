@@ -1,13 +1,10 @@
 // =============================================================================
 // CsrUnit_driver.sv
-// decode_driver / trap_driver / irq_driver (Section 3.1).
-// All drivers drive on the interface's negedge clocking block so the
-// values are stable well before the DUT's posedge sequential update.
+// decode_driver / trap_driver / irq_driver.
+// decode/trap drivers drive on the interface's negedge clocking block.
+// RTL-sync change: decode_driver also drives instret_commit.
 // =============================================================================
 
-// -----------------------------------------------------------------------
-// decode_driver — Agent 1
-// -----------------------------------------------------------------------
 class decode_driver extends uvm_driver #(csr_decode_seq_item);
     `uvm_component_utils(decode_driver)
 
@@ -28,13 +25,14 @@ class decode_driver extends uvm_driver #(csr_decode_seq_item);
         forever begin
             seq_item_port.get_next_item(tr);
             @(vif.drv_cb);
-            vif.drv_cb.csr_enable  <= tr.csr_enable;
-            vif.drv_cb.csr_addr    <= tr.csr_addr;
-            vif.drv_cb.funct3      <= tr.funct3;
-            vif.drv_cb.mret        <= tr.mret;
-            vif.drv_cb.rd_1        <= tr.rd_1;
-            vif.drv_cb.csr_imm_sel <= tr.csr_imm_sel;
-            vif.drv_cb.zimm        <= tr.zimm;
+            vif.drv_cb.csr_enable     <= tr.csr_enable;
+            vif.drv_cb.csr_addr       <= tr.csr_addr;
+            vif.drv_cb.funct3         <= tr.funct3;
+            vif.drv_cb.mret           <= tr.mret;
+            vif.drv_cb.rd_1           <= tr.rd_1;
+            vif.drv_cb.csr_imm_sel    <= tr.csr_imm_sel;
+            vif.drv_cb.zimm           <= tr.zimm;
+            vif.drv_cb.instret_commit <= tr.instret_commit;   // NEW
             seq_item_port.item_done();
         end
     endtask
@@ -42,11 +40,6 @@ class decode_driver extends uvm_driver #(csr_decode_seq_item);
 endclass : decode_driver
 
 
-// -----------------------------------------------------------------------
-// trap_driver — Agent 2
-// Guarantees mutual exclusivity of exception_taken/interrupt_taken unless
-// a sequence deliberately sets both (TC39 illegal-input case).
-// -----------------------------------------------------------------------
 class trap_driver extends uvm_driver #(csr_trap_seq_item);
     `uvm_component_utils(trap_driver)
 
@@ -80,12 +73,7 @@ class trap_driver extends uvm_driver #(csr_trap_seq_item);
 endclass : trap_driver
 
 
-// -----------------------------------------------------------------------
-// irq_driver — Agent 3
-// Transitions asynchronously to clk to model real IRQ-fabric behavior
-// (Section 3.1 / 3.3). Drives directly on the interface signals rather
-// than through the clocking block so edges can land off-clock.
-// -----------------------------------------------------------------------
+// irq_driver: transitions asynchronously to clk (off-clock edges)
 class irq_driver extends uvm_driver #(csr_irq_seq_item);
     `uvm_component_utils(irq_driver)
 
@@ -105,7 +93,6 @@ class irq_driver extends uvm_driver #(csr_irq_seq_item);
         csr_irq_seq_item tr;
         forever begin
             seq_item_port.get_next_item(tr);
-            // small randomized delay to decorrelate from clk edges
             #(($urandom_range(0, 3) * 1ns) + 0.3ns);
             vif.irq_software <= tr.irq_software;
             vif.irq_timer    <= tr.irq_timer;

@@ -60,10 +60,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="s9 cl rt"> 99.92</td>
+<td class="s9 cl rt"> 97.04</td>
 <td class="wht cl rt"></td>
-<td class="wht cl rt"></td>
-<td class="s9 cl rt"><a href="mod4.html#Toggle" > 99.84</a></td>
+<td class="s10 cl rt"><a href="mod4.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod4.html#Toggle" > 91.12</a></td>
 <td class="wht cl rt"></td>
 <td class="s10 cl rt"><a href="mod4.html#Assert" >100.00</a></td>
 </tr></table><br clear=all>
@@ -77,10 +77,10 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
 <td class="wht cl wordwrap"><a href="mod4.html#inst_tag_4"  onclick="showContent('inst_tag_4')">TrapHandler_tb_top.dut.u_assert</a></td>
-<td class="s9 cl rt"> 99.92</td>
+<td class="s9 cl rt"> 97.04</td>
 <td class="wht cl rt"></td>
-<td class="wht cl rt"></td>
-<td class="s9 cl rt"><a href="mod4.html#Toggle" > 99.84</a></td>
+<td class="s10 cl rt"><a href="mod4.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod4.html#Toggle" > 91.12</a></td>
 <td class="wht cl rt"></td>
 <td class="s10 cl rt"><a href="mod4.html#Assert" >100.00</a></td>
 </tr></table></div>
@@ -99,10 +99,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="s9 cl rt"> 99.92</td>
+<td class="s9 cl rt"> 97.04</td>
 <td class="wht cl rt"></td>
-<td class="wht cl rt"></td>
-<td class="s9 cl rt"><a href="mod4.html#Toggle" > 99.84</a></td>
+<td class="s10 cl rt"><a href="mod4.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod4.html#Toggle" > 91.12</a></td>
 <td class="wht cl rt"></td>
 <td class="s10 cl rt"><a href="mod4.html#Assert" >100.00</a></td>
 </tr></table><br clear=all>
@@ -112,10 +112,10 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
-<td class="s9 cl rt"> 99.92</td>
+<td class="s9 cl rt"> 97.04</td>
 <td class="wht cl rt"></td>
-<td class="wht cl rt"></td>
-<td class="s9 cl rt"> 99.84</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s9 cl rt"> 91.12</td>
 <td class="wht cl rt"></td>
 <td class="s10 cl rt">100.00</td>
 </tr></table><br clear=all>
@@ -148,53 +148,367 @@ Since this is the module's only instance, the coverage report is the same as for
 <div class="ui-layout-center">
 <div class="ui-layout-center-inner-center">
 <div name='tag_TrapHandler_assertion'>
+<a name="Cond"></a>
+Cond Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="3" width="82">
+<tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s10"><td class="lf">Conditions</td><td>99</td><td>99</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">Logical</td><td>99</td><td>99</td><td>100.00</td></tr>
+<tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
+<tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       44
+ EXPRESSION (irq_external &amp;&amp; global_mie &amp;&amp; ((|(mie_bits &amp; 32'h00000800))))
+             ------1-----    -----2----    ---------------3--------------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       45
+ EXPRESSION (irq_timer &amp;&amp; global_mie &amp;&amp; ((|(mie_bits &amp; 32'h00000080))))
+             ----1----    -----2----    ---------------3--------------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       46
+ EXPRESSION (irq_software &amp;&amp; global_mie &amp;&amp; ((|(mie_bits &amp; 32'h00000008))))
+             ------1-----    -----2----    ---------------3--------------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       47
+ EXPRESSION (ext_en | tmr_en | sw_en)
+             ---1--   ---2--   --3--
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       50
+ EXPRESSION (((!ext_en)) &amp;&amp; tmr_en)
+             -----1-----    ---2--
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       51
+ EXPRESSION (((!ext_en)) &amp;&amp; ((!tmr_en)) &amp;&amp; sw_en)
+             -----1-----    -----2-----    --3--
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       52
+ EXPRESSION (((!any_irq)) &amp;&amp; instruction_access_fault)
+             ------1-----    ------------2-----------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       53
+ EXPRESSION (((!any_irq)) &amp;&amp; ((!instruction_access_fault)) &amp;&amp; illegal_inst)
+             ------1-----    --------------2--------------    ------3-----
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       54
+ EXPRESSION (((!any_irq)) &amp;&amp; ((!instruction_access_fault)) &amp;&amp; ((!illegal_inst)) &amp;&amp; misalign_load)
+             ------1-----    --------------2--------------    --------3--------    ------4------
+</pre>
+<table class="noborder">
+<col span="4" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       55
+ EXPRESSION (((!any_irq)) &amp;&amp; ((!instruction_access_fault)) &amp;&amp; ((!illegal_inst)) &amp;&amp; ((!misalign_load)) &amp;&amp; misalign_store)
+             ------1-----    --------------2--------------    --------3--------    ---------4--------    -------5------
+</pre>
+<table class="noborder">
+<col span="5" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>-5-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       57
+ EXPRESSION (((!any_irq)) &amp;&amp; ((!instruction_access_fault)) &amp;&amp; ((!illegal_inst)) &amp;&amp; ((!misalign_load)) &amp;&amp; ((!misalign_store)) &amp;&amp; load_fault)
+             ------1-----    --------------2--------------    --------3--------    ---------4--------    ---------5---------    -----6----
+</pre>
+<table class="noborder">
+<col span="6" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>-5-</th><th>-6-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       59
+ EXPRESSION (((!any_irq)) &amp;&amp; ((!instruction_access_fault)) &amp;&amp; ((!illegal_inst)) &amp;&amp; ((!misalign_load)) &amp;&amp; ((!misalign_store)) &amp;&amp; ((!load_fault)) &amp;&amp; store_fault)
+             ------1-----    --------------2--------------    --------3--------    ---------4--------    ---------5---------    -------6-------    -----7-----
+</pre>
+<table class="noborder">
+<col span="7" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>-5-</th><th>-6-</th><th>-7-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       61
+ EXPRESSION 
+ Number  Term
+      1  ((!any_irq)) &amp;&amp; 
+      2  ((!instruction_access_fault)) &amp;&amp; 
+      3  ((!illegal_inst)) &amp;&amp; 
+      4  ((!misalign_load)) &amp;&amp; 
+      5  ((!misalign_store)) &amp;&amp; 
+      6  ((!load_fault)) &amp;&amp; 
+      7  ((!store_fault)) &amp;&amp; 
+      8  instruction_address_misalign)
+</pre>
+<table class="noborder">
+<col span="8" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>-5-</th><th>-6-</th><th>-7-</th><th>-8-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       63
+ EXPRESSION 
+ Number  Term
+      1  ((!any_irq)) &amp;&amp; 
+      2  ((!instruction_access_fault)) &amp;&amp; 
+      3  ((!illegal_inst)) &amp;&amp; 
+      4  ((!misalign_load)) &amp;&amp; 
+      5  ((!misalign_store)) &amp;&amp; 
+      6  ((!load_fault)) &amp;&amp; 
+      7  ((!store_fault)) &amp;&amp; 
+      8  ((!instruction_address_misalign)) &amp;&amp; 
+      9  ecall)
+</pre>
+<table class="noborder">
+<col span="9" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>-5-</th><th>-6-</th><th>-7-</th><th>-8-</th><th>-9-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       66
+ EXPRESSION 
+ Number  Term
+      1  ((!any_irq)) &amp;&amp; 
+      2  ((!instruction_access_fault)) &amp;&amp; 
+      3  ((!illegal_inst)) &amp;&amp; 
+      4  ((!misalign_load)) &amp;&amp; 
+      5  ((!misalign_store)) &amp;&amp; 
+      6  ((!load_fault)) &amp;&amp; 
+      7  ((!store_fault)) &amp;&amp; 
+      8  ((!instruction_address_misalign)) &amp;&amp; 
+      9  ((!ecall)) &amp;&amp; 
+     10  ebreak)
+</pre>
+<table class="noborder">
+<col span="10" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>-5-</th><th>-6-</th><th>-7-</th><th>-8-</th><th>-9-</th><th>-10-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       70
+ EXPRESSION (instruction_access_fault | illegal_inst | misalign_load | misalign_store | load_fault | store_fault | instruction_address_misalign | ecall | ebreak)
+             ------------1-----------   ------2-----   ------3------   -------4------   -----5----   -----6-----   --------------7-------------   --8--   ---9--
+</pre>
+<table class="noborder">
+<col span="9" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>-4-</th><th>-5-</th><th>-6-</th><th>-7-</th><th>-8-</th><th>-9-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       72
+ EXPRESSION (any_irq | any_exc)
+             ---1---   ---2---
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<hr>
 <a name="Toggle"></a>
 Toggle Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br clear=all>
 <table align=left class="noborder">
 <tr>
 <th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s9">
 <td>Totals</td>
-<td class="rt">30</td>
-<td class="rt">29</td>
-<td class="rt">96.67 </td>
+<td class="rt">50</td>
+<td class="rt">48</td>
+<td class="rt">96.00 </td>
 </tr><tr class="s9">
 <td>Total Bits</td>
-<td class="rt">630</td>
-<td class="rt">629</td>
-<td class="rt">99.84 </td>
-</tr><tr class="s10">
+<td class="rt">732</td>
+<td class="rt">667</td>
+<td class="rt">91.12 </td>
+</tr><tr class="s9">
 <td nowrap>Total Bits 0->1</td>
-<td class="rt">315</td>
-<td class="rt">315</td>
-<td class="rt">100.00</td>
+<td class="rt">366</td>
+<td class="rt">334</td>
+<td class="rt">91.26 </td>
 </tr><tr class="s9">
 <td nowrap>Total Bits 1->0</td>
-<td class="rt">315</td>
-<td class="rt">314</td>
-<td class="rt">99.68 </td>
+<td class="rt">366</td>
+<td class="rt">333</td>
+<td class="rt">90.98 </td>
 </tr></table><br clear=all>
 <table align=left class="noborder">
 <tr>
 <th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s9">
 <td>Ports</td>
+<td class="rt">31</td>
 <td class="rt">30</td>
-<td class="rt">29</td>
-<td class="rt">96.67 </td>
+<td class="rt">96.77 </td>
 </tr><tr class="s9">
 <td>Port Bits</td>
-<td class="rt">630</td>
-<td class="rt">629</td>
+<td class="rt">632</td>
+<td class="rt">631</td>
 <td class="rt">99.84 </td>
 </tr><tr class="s10">
 <td nowrap>Port Bits 0->1</td>
-<td class="rt">315</td>
-<td class="rt">315</td>
+<td class="rt">316</td>
+<td class="rt">316</td>
 <td class="rt">100.00</td>
 </tr><tr class="s9">
 <td nowrap>Port Bits 1->0</td>
+<td class="rt">316</td>
 <td class="rt">315</td>
-<td class="rt">314</td>
 <td class="rt">99.68 </td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s9">
+<td>Signals</td>
+<td class="rt">19</td>
+<td class="rt">18</td>
+<td class="rt">94.74 </td>
+</tr><tr class="s3">
+<td>Signal Bits</td>
+<td class="rt">100</td>
+<td class="rt">36</td>
+<td class="rt">36.00 </td>
+</tr><tr class="s3">
+<td nowrap>Signal Bits 0->1</td>
+<td class="rt">50</td>
+<td class="rt">18</td>
+<td class="rt">36.00 </td>
+</tr><tr class="s3">
+<td nowrap>Signal Bits 1->0</td>
+<td class="rt">50</td>
+<td class="rt">18</td>
+<td class="rt">36.00 </td>
 </tr></table><br clear=all>
 <table align=left class="sortable noborder">
 <caption><b>Port Details</b></caption>
@@ -344,6 +658,12 @@ Toggle Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br c
 <td class="s9 cl">Yes</td>
 <td>INPUT</td>
 </tr><tr>
+<td>ie_trap</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
 <td>exception_taken</td>
 <td class="s9 cl">Yes</td>
 <td class="s9 cl">Yes</td>
@@ -380,6 +700,105 @@ Toggle Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br c
 <td class="s9 cl">Yes</td>
 <td>INPUT</td>
 </tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Signal Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td></tr><tr>
+<td>ext_en</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>tmr_en</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sw_en</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>any_irq</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_ext</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_tmr</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_sw</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_iaf</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_ill</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_ml</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_ms</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_lf</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_sf</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_iam</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_ec</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>sel_eb</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>any_exc</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>any_src</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+</tr><tr>
+<td>ZERO[31:0]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+</tr></table><br clear=all>
 <hr>
 <a name="Assert"></a>
 Assert Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br clear=all>
@@ -387,10 +806,10 @@ Assert Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br c
 <tr>
 <th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Attempted</th><th nowrap width=80>Percent</th><th nowrap width=80>Succeeded/Matched</th><th nowrap width=80>Percent</th></tr><tr>
 <td class="wht cl"><a href="#1958730449" >Assertions</a></td>
-<td class="wht cl rt">16</td>
-<td class="s10 cl rt">16</td>
+<td class="wht cl rt">18</td>
+<td class="s10 cl rt">18</td>
 <td class="s10 cl rt">100.00</td>
-<td class="s10 cl rt">16</td>
+<td class="s10 cl rt">18</td>
 <td class="s10 cl rt">100.00</td>
 </tr><tr>
 <td class="wht cl"><a href="#1446708132" >Cover properties</a></td>
@@ -408,10 +827,10 @@ Assert Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br c
 <td class="wht cl"></td>
 </tr><tr>
 <td class="wht cl"><b>Total</b></td>
-<td class="wht cl rt">16</td>
-<td class="s10 cl rt">16</td>
+<td class="wht cl rt">18</td>
+<td class="s10 cl rt">18</td>
 <td class="s10 cl rt">100.00</td>
-<td class="s10 cl rt">16</td>
+<td class="s10 cl rt">18</td>
 <td class="s10 cl rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -423,115 +842,129 @@ Assert Coverage for Module : <a href="mod4.html" >TrapHandler_assertion</a><br c
 <table align=left class="sortable noborder">
 <tr class="sortablehead">
 <td class="alfsrt">Name</td><td>Attempts</td><td>Real Successes</td><td>Failures</td><td>Incomplete</td></tr><tr>
-<td class="wht cl"><a name="989513702"></a>
-A_EBREAK_CODE</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">69</td>
+<td class="wht cl"><a name="159970522"></a>
+A_EBREAK</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">3974</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="223446059"></a>
-A_ECALL_CODE</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">60</td>
+<td class="wht cl"><a name="1720707255"></a>
+A_ECALL</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">6746</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="104273484"></a>
 A_EXC_INT_MUTEX</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">1681</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">110510</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="62569234"></a>
-A_EXT_IRQ_CODE</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">52</td>
+<td class="wht cl"><a name="116534430"></a>
+A_EXT_IRQ</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">8592</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="1533431300"></a>
-A_IAM_MTVAL</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">256</td>
+<td class="wht cl"><a name="798112830"></a>
+A_IAF</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">16546</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="1409629477"></a>
-A_ILLEGAL_MTVAL</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">182</td>
+<td class="wht cl"><a name="1638217993"></a>
+A_IAM</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">13872</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="240241680"></a>
-A_LOAD_FAULT_MTVAL</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">50</td>
+<td class="wht cl"><a name="754995824"></a>
+A_IE_TRAP_IMPLIES_TRAP</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">49174</td>
+<td class="s9 cl rt">0</td>
+<td class="wht cl rt">0</td>
+</tr><tr>
+<td class="wht cl"><a name="81977942"></a>
+A_ILLEGAL</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">28112</td>
+<td class="s9 cl rt">0</td>
+<td class="wht cl rt">0</td>
+</tr><tr>
+<td class="wht cl"><a name="985216693"></a>
+A_LOAD_FAULT</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">2910</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1356571644"></a>
 A_MASKED_WHEN_MIE_OFF</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">465</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">32764</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="1729564678"></a>
-A_MISALIGN_LOAD_MTVAL</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">182</td>
+<td class="wht cl"><a name="274970827"></a>
+A_MISALIGN_LOAD</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">5870</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="400801367"></a>
-A_MISALIGN_STORE_MTVAL</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">70</td>
+<td class="wht cl"><a name="1751429508"></a>
+A_MISALIGN_STORE</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">4012</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="118151783"></a>
-A_NO_SOURCE_NO_TRAP</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">466</td>
+<td class="wht cl"><a name="1085445778"></a>
+A_NO_TRAP_DEFAULTS</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">5958</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="1987042603"></a>
-A_PC_LOCATION</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">1215</td>
+<td class="wht cl"><a name="1611549352"></a>
+A_STORE_FAULT</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">2224</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="7839571"></a>
-A_STORE_FAULT_MTVAL</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">52</td>
+<td class="wht cl"><a name="641915385"></a>
+A_SW_IRQ</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">5146</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
-<td class="wht cl"><a name="187627795"></a>
-A_SW_IRQ_CODE</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">30</td>
-<td class="s9 cl rt">0</td>
-<td class="wht cl rt">0</td>
-</tr><tr>
-<td class="wht cl"><a name="999721546"></a>
-A_TMR_IRQ_CODE</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">26</td>
+<td class="wht cl"><a name="1053686742"></a>
+A_TMR_IRQ</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">6548</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr><tr>
 <td class="wht cl"><a name="1563072267"></a>
 A_TRAP_FLUSH_EQ_TAKEN</td>
-<td class="s9 cl rt">1682</td>
-<td class="s9 cl rt">1681</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">110510</td>
+<td class="s9 cl rt">0</td>
+<td class="wht cl rt">0</td>
+</tr><tr>
+<td class="wht cl"><a name="122103479"></a>
+A_TRAP_IFF_SOURCE</td>
+<td class="s9 cl rt">110546</td>
+<td class="s9 cl rt">110510</td>
 <td class="s9 cl rt">0</td>
 <td class="wht cl rt">0</td>
 </tr></table><br clear=all>
@@ -541,11 +974,15 @@ A_TRAP_FLUSH_EQ_TAKEN</td>
 <div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
   <ul name="inst_tag_4">
     <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
       <a href="#Toggle">Toggle</a>    </li>
     <li>
       <a href="#Assert">Assert</a>    </li>
   </ul>
   <ul name="tag_TrapHandler_assertion">
+    <li>
+      <a href="#Cond">Cond</a>    </li>
     <li>
       <a href="#Toggle">Toggle</a>    </li>
     <li>

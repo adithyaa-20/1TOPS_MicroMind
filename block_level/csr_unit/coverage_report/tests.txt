@@ -2,11 +2,91 @@ Tests
 
 Total Coverage Summary 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
- 57.37  17.09  14.66  94.71 --      17.77 100.00 100.00 
+ 98.45 100.00 100.00  90.73 --     100.00 100.00 100.00 
 
 
-Total tests in report: 1
+Total tests in report: 81
 -------------------------------------------------------------------------------
 Data from the following tests was used to generate this report
-simv_ext/csr_regression_rev2_v1 
+simv_ext/test_tc01_sanity_reset                   
+simv_ext/test_tc02_mstatus_write                  
+simv_ext/test_tc03_mie_set                        
+simv_ext/test_tc04_mie_clear                      
+simv_ext/test_tc05_mtvec_direct                   
+simv_ext/test_tc06_mtvec_vectored                 
+simv_ext/test_tc07_mtvec_reserved_block           
+simv_ext/test_tc08_mepc_alignment                 
+simv_ext/test_tc09_mscratch_rw                    
+simv_ext/test_tc10_mip_readonly                   
+simv_ext/test_tc11_trapentry_exception            
+simv_ext/test_tc12_trapentry_interrupt            
+simv_ext/test_tc13_mret                           
+simv_ext/test_tc14_trappc_direct                  
+simv_ext/test_tc15_trappc_vectored_irq            
+simv_ext/test_tc16_trappc_vectored_exception      
+simv_ext/test_tc17_csr_op_noop                    
+simv_ext/test_tc18_irq_lines_mip                  
+simv_ext/test_tc19_priority_trap_over_write       
+simv_ext/test_tc20_priority_mret_over_write       
+simv_ext/test_tc21_priority_trap_over_mret        
+simv_ext/test_tc22_random_unconstrained           
+simv_ext/test_tc23_random_unconstrained_50k       
+simv_ext/test_tc24_crand_round_robin              
+simv_ext/test_tc25_crand_trap_heavy               
+simv_ext/test_tc26_crand_irq_pattern              
+simv_ext/test_tc27_crand_mtvec_mode_toggle        
+simv_ext/test_tc28_crand_priority_storm           
+simv_ext/test_tc29_crand_mie_gate                 
+simv_ext/test_tc30_corner_reset_mid_trap          
+simv_ext/test_tc31_corner_allcsr_allones          
+simv_ext/test_tc32_corner_mtvec_maxbase           
+simv_ext/test_tc33_corner_mtvec_vectored_maxcause 
+simv_ext/test_tc34_corner_mcause_interrupt_bit    
+simv_ext/test_tc35_corner_mepc_zero_pc            
+simv_ext/test_tc36_corner_consecutive_traps       
+simv_ext/test_tc37_corner_mret_without_prior_trap 
+simv_ext/test_tc38_corner_unimplemented_csr       
+simv_ext/test_tc39_illegal_simult_excp_interrupt  
+simv_ext/test_tc40_illegal_funct3_default         
+simv_ext/test_tc41_illegal_mip_write_attempt      
+simv_ext/test_tc42_illegal_alloutputs_noxz        
+simv_ext/test_tc43_stress_rapid_csr_cycle         
+simv_ext/test_tc44_stress_trap_mret_chain         
+simv_ext/test_tc45_stress_irq_flapping            
+simv_ext/test_tc46_stress_max_duration            
+simv_ext/test_tc47_toggle_unused_addr_bits        
+simv_ext/test_tc48_noop_cross_closure             
+simv_ext/test_mux_tc17_imm0_write_rd1             
+simv_ext/test_mux_tc18_imm1_write_zimm_max        
+simv_ext/test_mux_tc19_imm1_zero_zimm             
+simv_ext/test_mux_tc20_imm1_set_zimm              
+simv_ext/test_mux_tc21_imm1_clear_zimm            
+simv_ext/test_mux_tc22_imm0_vs_imm1_same_result   
+simv_ext/test_mux_tc23_imm1_all_zimm_values       
+simv_ext/test_mux_tc24_toggle_between_ops         
+simv_ext/test_mux_tc29_crand_all_zimm             
+simv_ext/test_mux_tc35_corner_maxzimm_allones_rd1 
+simv_ext/test_mux_tc36_corner_maxrd1_zerozimm     
+simv_ext/test_mux_tc37_corner_toggle_at_reset     
+simv_ext/test_mux_tc38_corner_imm1_during_trap    
+simv_ext/test_mux_tc44_illegal_upper_rd1_ignored  
+simv_ext/test_mux_tc49_stress_toggle_fullspeed    
+simv_ext/test_tc50_cnt_reset_values               
+simv_ext/test_tc51_mcycle_free_run                
+simv_ext/test_tc52_minstret_commit                
+simv_ext/test_tc53_mcycle_write                   
+simv_ext/test_tc54_minstret_write                 
+simv_ext/test_tc55_cnt_rollover                   
+simv_ext/test_tc56_cnt_write_priority             
+simv_ext/test_tc57_cnt_set_clear                  
+simv_ext/test_tc58_cnt_trap_reset                 
+simv_ext/test_tc59_mstatus_mpp_warl               
+simv_ext/test_tc60_mtvec_direct_only              
+simv_ext/test_tc61_mixed_random_5k                
+simv_ext/test_tc62_cnt_random_10k                 
+simv_ext/csr_regression_test                      
+simv_ext/csr_mux_regression_test                  
+simv_ext/csr_cnt_regression_test                  
+simv_ext/csr_regression_test_rev2                 
+simv_ext/csr_regression_test_rev3                 
 

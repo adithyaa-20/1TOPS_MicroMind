@@ -1,8 +1,8 @@
-<session version="1.1" release="U-2023.03" timestp="2026-07-10 09:09:36 GMT">
+<session version="1.1" release="U-2023.03" timestp="2026-11-17 13:21:31 GMT">
   <info>
-    <attr name="datetime" value="Fri Jul 10 14:39:39 2026
+    <attr name="datetime" value="Tue Nov 17 18:51:33 2026
 "/>
-    <attr name="command" value="urg -dir simv_ext.vdb -report coverage_report -format text"/>
+    <attr name="command" value="urg -dir simv_ext.vdb -report coverage_report -format both -metric line+cond+fsm+tgl+branch+assert+group"/>
     <attr name="top_instance" value="uvm_custom_install_recording,uvm_custom_install_verdi_recording,CsrUnit_tb_top"/>
   </info>
   <hvp>
@@ -18,47 +18,53 @@
   </hvp>
   <old_coverage>
   <scope type="top" name="top">
-    <metric name="Line" value="87/509" />
-    <metric name="Cond" value="17/116" />
-    <metric name="Toggle" value="2614/2760" />
-    <metric name="Branch" value="43/242" />
-    <metric name="Assert" value="18/18" />
+    <metric name="Line" value="67/67" />
+    <metric name="Cond" value="10/10" />
+    <metric name="Toggle" value="2486/2740" />
+    <metric name="Branch" value="39/39" />
+    <metric name="Assert" value="27/27" />
     <metric name="Group" value="100%" />
   </scope>
   <scope type="instance" name="top">
   </scope>
   <scope type="group" name="top">
-    <scope type="group" name="$unit::csr_coverage::cg_csr_addr_op">
-      <metric name="Group" value="100%" />
-    </scope>
-    <scope type="group" name="$unit::csr_coverage::cg_mie_gate">
+    <scope type="group" name="$unit::csr_coverage::cg_mtvec_trap">
       <metric name="Group" value="100%" />
     </scope>
     <scope type="group" name="$unit::csr_coverage::cg_irq_combo">
       <metric name="Group" value="100%" />
     </scope>
-    <scope type="group" name="$unit::csr_coverage::cg_mtvec_trap">
+    <scope type="group" name="$unit::csr_coverage::cg_mie_gate">
       <metric name="Group" value="100%" />
     </scope>
     <scope type="group" name="$unit::csr_coverage::cg_priority">
       <metric name="Group" value="100%" />
     </scope>
+    <scope type="group" name="$unit::csr_coverage::cg_counters">
+      <metric name="Group" value="100%" />
+    </scope>
     <scope type="group" name="$unit::csr_coverage::cg_mux_step0">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="$unit::csr_coverage::cg_csr_addr_op">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="$unit::csr_coverage::cg_mtvec_mode_req">
       <metric name="Group" value="100%" />
     </scope>
   </scope>
   <scope type="assert" name="Statistics">
     <scorelist type="total" name="Design Hierarchy Assert">
-      <score name="Assert" value="18/18" />
+      <score name="Assert" value="27/27" />
       <score name="Score" value="100.00" />
     </scorelist>
     <scorelist type="total" name="Module List Assert">
-      <score name="Assert" value="18/20" />
-      <score name="Score" value="90.00" />
+      <score name="Assert" value="27/29" />
+      <score name="Score" value="93.10" />
     </scorelist>
     <scorelist type="total" name="Assertion">
-      <score name="Assert" value="18/20" />
-      <score name="Score" value="90.00" />
+      <score name="Assert" value="27/29" />
+      <score name="Score" value="93.10" />
     </scorelist>
   </scope>
   </old_coverage>

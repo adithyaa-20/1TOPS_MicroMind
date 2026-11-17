@@ -20,11 +20,27 @@ class ResultMux_coverage extends uvm_subscriber #(ResultMux_seq_item);
             bins DEFAULT   = {3'b111};
         }
 
-        // Output result corner values
+        // Output result corner values.
+        // NOTE: 'others' is now an explicit range (was 'default') because
+        // default bins are excluded from cross coverage by the LRM.
         cp_result_out: coverpoint item.result {
             bins zero     = {32'h0};
             bins all_ones = {32'hFFFF_FFFF};
-            bins others   = default;
+            bins others   = {[32'h1:32'hFFFF_FFFE]};
+        }
+
+        // NEW: every select value x every output class.
+        // Select 3'b111 can only ever produce 0, so its other two combinations
+        // are unreachable and ignored.  Reachable bins: 8x3 - 2 = 22.
+        cx_src_result: cross cp_result_src, cp_result_out {
+            ignore_bins def_nonzero =
+                binsof(cp_result_src.DEFAULT) &&
+                (binsof(cp_result_out.all_ones) || binsof(cp_result_out.others));
+        }
+
+        // NEW: all 64 select-to-select transitions (consecutive samples)
+        cp_src_trans: coverpoint item.result_src_ie {
+            bins trans[] = ([0:7] => [0:7]);
         }
 
         // Each input corner values

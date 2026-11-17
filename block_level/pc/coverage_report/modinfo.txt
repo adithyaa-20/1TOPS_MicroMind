@@ -37,7 +37,7 @@ Name                                            Attempts Real Successes Failures
 Module : \$unit::../header_files/header.vh::/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/snps_macros.svp...@3894139725 
 ===============================================================================
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 37.50 --     --     --     --      37.50 
+ 33.33 --     --     --     --      33.33 
 
 Source File(s) : 
 
@@ -52,10 +52,10 @@ SCORE LINE COND TOGGLE BRANCH ASSERT NAME
 -------------------------------------------------------------------------------
 Assert Coverage for Module : \$unit::../header_files/header.vh::/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/snps_macros.svp...@3894139725 
                  Total Attempted Percent Succeeded/Matched Percent 
-Assertions       8     3         37.50   3                 37.50   
+Assertions       9     3         33.33   3                 33.33   
 Cover properties 0     0                 0                         
 Cover sequences  0     0                 0                         
-Total            8     3         37.50   3                 37.50   
+Total            9     3         33.33   3                 33.33   
 
 
 
@@ -72,6 +72,7 @@ Name                                               Attempts Real Successes Failu
 \Pc_random_test::run_phase .unnamed$$_0            0        0              0        0          
 \Pc_reset_seq::body .unnamed$$_0                   3        3              0        0          
 \Pc_reset_seq::body .unnamed$$_1                   1        1              0        0          
+\Pc_stress_seq::body .unnamed$$_0                  0        0              0        0          
 
 
 ===============================================================================
@@ -106,10 +107,10 @@ Total            4     4         100.00  4                 100.00
 Assertion Details
 
 Name                 Attempts Real Successes Failures Incomplete 
-a_freeze_holds_pc    133      57             0        3          
-a_no_x_on_pc_current 133      103            0        0          
-a_pc_next_in_correct 133      103            0        0          
-a_reset_clears_pc    133      10             0        0          
+a_freeze_holds_pc    3313     1048           0        4          
+a_no_x_on_pc_current 3313     3160           0        0          
+a_pc_next_in_correct 3313     3160           0        0          
+a_reset_clears_pc    3313     85             0        0          
 
 
 -------------------------------------------------------------------------------
@@ -172,29 +173,29 @@ Line Coverage for Module : Pc
 
              Line No.   Total   Covered  Percent
 TOTAL                       11       11   100.00
-ALWAYS             39        7        7   100.00
-ALWAYS             54        4        4   100.00
+ALWAYS             40        7        7   100.00
+ALWAYS             55        4        4   100.00
 
-38                          always @(*) begin
-39         1/1                  case (pc_src)
-40         1/1                      `PC_NEXT_IN   : new_pc = pc_next_in; // Normal sequential execution
-41         1/1                      `PC_TARGET : new_pc = pc_target;  // Branch or JAL target
-42         1/1                      `JALR_PC   : new_pc = jalr_pc;    // JALR target
-43         1/1                      `MRET_PC   : new_pc = mret_pc;    // Return from interrupt
-44         1/1                      `TRAP_PC   : new_pc = trap_pc;    // Trap/exception handler
-45         1/1                      default    : new_pc = pc_next_in; // Safe default
-46                              endcase
-47                          end
-48                      
-49                          // PC register
-50                      
+39                          always @(*) begin
+40         1/1                  case (pc_src)
+41         1/1                      `PC_NEXT_IN   : new_pc = pc_next_in; // Normal sequential execution
+42         1/1                      `PC_TARGET : new_pc = pc_target;  // Branch or JAL target
+43         1/1                      `JALR_PC   : new_pc = jalr_pc;    // JALR target
+44         1/1                      `MRET_PC   : new_pc = mret_pc;    // Return from interrupt
+45         1/1                      `TRAP_PC   : new_pc = trap_pc;    // Trap/exception handler
+46         1/1                      default    : new_pc = pc_next_in; // Safe default
+47                              endcase
+48                          end
+49                      
+50                          // PC register
 51                      
 52                      
-53                          always @(posedge clk or negedge rst_n) begin
-54         1/1                  if (!rst_n)
-55         1/1                      pc_current <= {PC_WIDTH{1'b0}};
-56         1/1                  else if (!newpc_freeze)
-57         1/1                      pc_current <= new_pc;
+53                      
+54                          always @(posedge clk or negedge rst_n) begin
+55         1/1                  if (!rst_n)
+56         1/1                      pc_current <= {PC_WIDTH{1'b0}};
+57         1/1                  else if (!newpc_freeze)
+58         1/1                      pc_current <= new_pc;
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
@@ -206,7 +207,7 @@ Logical             3        3   100.00
 Non-Logical         0        0
 Event               0        0
 
- LINE       35
+ LINE       36
  EXPRESSION (pc_freeze | buffer_full)
              ----1----   -----2-----
 
@@ -259,23 +260,23 @@ newpc_freeze Yes    Yes         Yes
 Branch Coverage for Module : Pc
          Line No. Total Covered Percent 
 Branches          9     9       100.00  
-CASE     39       6     6       100.00  
-IF       54       3     3       100.00  
+CASE     40       6     6       100.00  
+IF       55       3     3       100.00  
 
 
-39                 case (pc_src)
+40                 case (pc_src)
                    -1-  
-40                     `PC_NEXT_IN   : new_pc = pc_next_in; // Normal sequential execution
+41                     `PC_NEXT_IN   : new_pc = pc_next_in; // Normal sequential execution
                        ==>
-41                     `PC_TARGET : new_pc = pc_target;  // Branch or JAL target
+42                     `PC_TARGET : new_pc = pc_target;  // Branch or JAL target
                        ==>
-42                     `JALR_PC   : new_pc = jalr_pc;    // JALR target
+43                     `JALR_PC   : new_pc = jalr_pc;    // JALR target
                        ==>
-43                     `MRET_PC   : new_pc = mret_pc;    // Return from interrupt
+44                     `MRET_PC   : new_pc = mret_pc;    // Return from interrupt
                        ==>
-44                     `TRAP_PC   : new_pc = trap_pc;    // Trap/exception handler
+45                     `TRAP_PC   : new_pc = trap_pc;    // Trap/exception handler
                        ==>
-45                     default    : new_pc = pc_next_in; // Safe default
+46                     default    : new_pc = pc_next_in; // Safe default
                        ==>
 
 Branches:
@@ -289,13 +290,13 @@ Branches:
 default Covered 
 
 
-54                 if (!rst_n)
+55                 if (!rst_n)
                    -1-  
-55                     pc_current <= {PC_WIDTH{1'b0}};
+56                     pc_current <= {PC_WIDTH{1'b0}};
                        ==>
-56                 else if (!newpc_freeze)
+57                 else if (!newpc_freeze)
                         -2-  
-57                     pc_current <= new_pc;
+58                     pc_current <= new_pc;
                        ==>
                        MISSING_ELSE
                        ==>

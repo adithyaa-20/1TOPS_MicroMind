@@ -73,7 +73,7 @@ module InstructionFetchUnit_tb_top;
 
     .pc_current  (vif.pc_current),
     .flush_i     (vif.flush_i),
-
+    .pc_freeze   (vif.pc_freeze),
     .axi_araddr  (vif.axi_araddr),
     .axi_arvalid (vif.axi_arvalid),
     .axi_arready (vif.axi_arready),

@@ -45,11 +45,16 @@ class InstructionDecoder_seq_item extends uvm_sequence_item;
     // Bias random generation toward legal opcodes (with a couple of
     // illegal ones mixed in) so pure-random sequences still land on
     // meaningful bins; directed sequences hit the exact corner cases.
+    //
+    // OPCODE_FENCE (MISC-MEM) is a recognized, LEGAL opcode in this
+    // RTL: it decodes as an architectural NOP (op_code/fn_3 populated,
+    // illegal_inst stays 0). It belongs in the legal group here, not
+    // alongside the illegal-opcode literals below.
     constraint c_opcode_dist {
         inst_out[6:0] inside {
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE, `OPCODE_JALR,
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_LUI,   `OPCODE_AUIPC,
-            `OPCODE_JAL,   `OPCODE_SYSTEM,
+            `OPCODE_JAL,   `OPCODE_SYSTEM, `OPCODE_FENCE,
             7'h7F, 7'h55, 7'h00
         };
     }
@@ -115,6 +120,18 @@ class InstructionDecoder_seq_item extends uvm_sequence_item;
 
     function void build_illegal_opcode(bit [6:0] bad_opcode);
         inst_out = {25'(uinst_rand()), bad_opcode};
+    endfunction
+
+    // FENCE / FENCE.I encoding (opcode `OPCODE_FENCE`, MISC-MEM).
+    // This RTL decodes FENCE as a legal architectural NOP: op_code and
+    // fn_3 are populated from the instruction, illegal_inst stays 0,
+    // and rs_1/rs_2/rd/imm are left at their zero defaults (the
+    // decoder never reassigns them for this opcode). f3=000 selects
+    // FENCE, f3=001 selects FENCE.I; rs1/rd/imm12 are accepted here
+    // purely so callers can construct varied raw encodings, but they
+    // have no effect on the DUT's outputs.
+    function void build_fence(bit [2:0] f3 = 3'b000, bit [4:0] rs1 = 5'd0, rd_f = 5'd0, bit [11:0] imm12 = 12'h000);
+        inst_out = {imm12, rs1, f3, rd_f, `OPCODE_FENCE};
     endfunction
 
     local function int uinst_rand();

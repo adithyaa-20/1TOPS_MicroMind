@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Tests</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.colResizable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    }  });
+  $("table").colResizable({    liveDrag:true,
+    fixed:false,
+    draggingClass:"dragging"
+  });
+});
+</script>
+</head>
+<body><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Tests</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-center">
+<b>Total Coverage Summary</b>&nbsp;<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td nowrap width=65>SCORE</td><td nowrap width=65>LINE</td><td nowrap width=65>COND</td><td nowrap width=65>TOGGLE</td><td nowrap width=65>FSM</td><td nowrap width=65>BRANCH</td><td nowrap width=65>ASSERT</td><td nowrap width=65>GROUP</td></tr><tr>
+<td class="s9 cl rt"> 97.04</td>
+<td class="s9 cl rt"> 96.99</td>
+<td class="s9 cl rt"> 99.12</td>
+<td class="s9 cl rt"> 99.09</td>
+<td class="wht cl rt"></td>
+<td class="s9 cl rt"> 92.31</td>
+<td class="s9 cl rt"> 94.74</td>
+<td class="s10 cl rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+Total tests in report: 44<hr>
+<b>Data from the following tests was used to generate this report</b><br clear=all>
+<table align=left>
+<tr>
+<td>simv_muldiv/MulDivUnit_sanity_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_directed_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_reset_mid_op_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_backtoback_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_pure_rand_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_rand_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mul_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_corner_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_error_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_stress_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_regression_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_coverage_boost_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_final_fix_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_hold_req_isolated_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mul_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mulh_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mulu_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mulsu_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_signed_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_unsigned_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_rem_signed_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_rem_unsigned_result_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mul_shortcut_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_shortcut_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_unsigned_shortcut_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_signed_shortcut_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mul_iteration_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_iteration_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_mul_bit_pattern_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_div_bit_pattern_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_md_req_once_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_hold_instruction_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_back_to_back_opcode_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_operand_latching_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_idle_transition_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_reset_idle_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_reset_mul_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_reset_div_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_reset_shortcut_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_result_stability_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_invalid_alu_ctrl_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_recovery_after_invalid_test</td>
+</tr><tr>
+<td>simv_muldiv/MulDivUnit_same_instruction_reissue_test</td>
+</tr></table></div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

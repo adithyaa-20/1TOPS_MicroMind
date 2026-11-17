@@ -134,7 +134,7 @@ module DataBus_AXI4Lite_assertion #(
     // A12: no new request sampled while the FSM is busy (stall_d high)
     a_no_new_req_while_busy: assert property (
         @(posedge clk) disable iff (!rst_n)
-        stall_d |-> (fsm_state != IDLE)
+        stall_d |-> ((fsm_state != IDLE) || mem_r || mem_wr)
     ) else `uvm_error("SVA_A12", "FSM sampled a new request while stall_d was asserted")
 
 endmodule

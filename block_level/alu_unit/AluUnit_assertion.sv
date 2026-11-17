@@ -3,16 +3,16 @@
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  Bind this module into AluUnit in the testbench top:
-//      bind AluUnit AluUnit_assertion #(.WIDTH(32)) u_assert(.clk(1'b0), .*);
+//      bind AluUnit AluUnit_assertion #(.WIDTH(32), .CTRL_WIDTH(6)) u_assert(.clk(1'b0), .*);
 //  (The ALU is combinational so clk is only used for the $rose guards.)
 // ─────────────────────────────────────────────────────────────────────────────
-module AluUnit_assertion #(parameter WIDTH = 32) (
-    input  logic             clk,
-    input  logic [WIDTH-1:0] data_1,
-    input  logic [WIDTH-1:0] data_2,
-    input  logic [5:0]       alu_ctrl,
-    input  logic [WIDTH-1:0] alu_result,
-    input  logic             branch_taken
+module AluUnit_assertion #(parameter WIDTH = 32, parameter CTRL_WIDTH = 6) (
+    input  logic                  clk,
+    input  logic [WIDTH-1:0]      data_1,
+    input  logic [WIDTH-1:0]      data_2,
+    input  logic [CTRL_WIDTH-1:0] alu_ctrl,
+    input  logic [WIDTH-1:0]      alu_result,
+    input  logic                  branch_taken
 );
 
     // ─── ALU opcodes (must match header.vh) ──────────────────────────────────

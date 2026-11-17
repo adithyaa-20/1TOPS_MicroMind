@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Group :: $unit::InstructionDecoder_coverage::cg_decoder</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Group : $unit::InstructionDecoder_coverage::cg_decoder</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-west">
+<div>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Group : <a href="#"  onclick="showContent('$unit::InstructionDecoder_coverage::cg_decoder')">$unit::InstructionDecoder_coverage::cg_decoder</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td><b>SCORE</b></td><td>WEIGHT</td><td>GOAL</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>PRINT MISSING</td></tr><tr>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">100   </td>
+<td class="wht cl rt">1     </td>
+<td class="wht cl rt">64    </td>
+<td class="wht cl rt">64    </td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_coverage.sv')">/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder_coverage.sv</a><br clear=all>
+<br clear=all>
+</div>
+<hr>
+<br clear=all>
+<span class=repname>Summary for Group   $unit::InstructionDecoder_coverage::cg_decoder
+</span>
+<br clear=all>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td><a href="#var_tbl_$unit::InstructionDecoder_coverage::cg_decoder" >Variables</a></td>
+<td class="rt">52</td>
+<td class="rt">0</td>
+<td class="rt">52</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td><a href="#crs_tbl_$unit::InstructionDecoder_coverage::cg_decoder" >Crosses</a></td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="var_tbl_$unit::InstructionDecoder_coverage::cg_decoder">Variables for Group  $unit::InstructionDecoder_coverage::cg_decoder
+</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">VARIABLE</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_opcode"  onclick="checkLink(this)" target="detailFrame">cp_opcode</a></td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_illegal"  onclick="checkLink(this)" target="detailFrame">cp_illegal</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_rtype"  onclick="checkLink(this)" target="detailFrame">cp_fn3_rtype</a></td>
+<td class="rt">8</td>
+<td class="rt">0</td>
+<td class="rt">8</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn7_rtype"  onclick="checkLink(this)" target="detailFrame">cp_fn7_rtype</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_system"  onclick="checkLink(this)" target="detailFrame">cp_fn3_system</a></td>
+<td class="rt">8</td>
+<td class="rt">0</td>
+<td class="rt">8</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence"  onclick="checkLink(this)" target="detailFrame">cp_fn3_fence</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_privileged"  onclick="checkLink(this)" target="detailFrame">cp_privileged</a></td>
+<td class="rt">4</td>
+<td class="rt">0</td>
+<td class="rt">4</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_enable"  onclick="checkLink(this)" target="detailFrame">cp_csr_enable</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_imm_sel"  onclick="checkLink(this)" target="detailFrame">cp_csr_imm_sel</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_jalr_fn3"  onclick="checkLink(this)" target="detailFrame">cp_jalr_fn3</a></td>
+<td class="rt">8</td>
+<td class="rt">0</td>
+<td class="rt">8</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_imm_sign"  onclick="checkLink(this)" target="detailFrame">cp_imm_sign</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_zimm"  onclick="checkLink(this)" target="detailFrame">cp_zimm</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="crs_tbl_$unit::InstructionDecoder_coverage::cg_decoder">Crosses for Group  $unit::InstructionDecoder_coverage::cg_decoder
+</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cg_decoder_cc"  onclick="checkLink(this)" target="detailFrame">cg_decoder_cc</a></td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_opcode"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_opcode">Summary for Variable cp_opcode</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_opcode</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>others</td>
+<td class="rt">4814</td>
+<td>Excluded</td>
+</tr><tr class="wht">
+<td>system</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>fence</td>
+<td class="rt">441</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>jal</td>
+<td class="rt">367</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>auipc</td>
+<td class="rt">342</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>lui</td>
+<td class="rt">368</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>btype</td>
+<td class="rt">426</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>stype</td>
+<td class="rt">426</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>jalr</td>
+<td class="rt">259</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ltype</td>
+<td class="rt">435</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>itype</td>
+<td class="rt">534</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>rtype</td>
+<td class="rt">578</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_illegal"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_illegal">Summary for Variable cp_illegal</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_illegal</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>illegal</td>
+<td class="rt">4952</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>legal</td>
+<td class="rt">5453</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_rtype"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_rtype">Summary for Variable cp_fn3_rtype</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">8</td>
+<td class="rt">0</td>
+<td class="rt">8</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_fn3_rtype</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>fn3_vals_0</td>
+<td class="rt">277</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fn3_vals_1</td>
+<td class="rt">34</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fn3_vals_2</td>
+<td class="rt">37</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fn3_vals_3</td>
+<td class="rt">40</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fn3_vals_4</td>
+<td class="rt">33</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fn3_vals_5</td>
+<td class="rt">40</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fn3_vals_6</td>
+<td class="rt">39</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fn3_vals_7</td>
+<td class="rt">78</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn7_rtype"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn7_rtype">Summary for Variable cp_fn7_rtype</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_fn7_rtype</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>others</td>
+<td class="rt">284</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>alt</td>
+<td class="rt">23</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>normal</td>
+<td class="rt">271</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_system"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_system">Summary for Variable cp_fn3_system</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">8</td>
+<td class="rt">0</td>
+<td class="rt">8</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_fn3_system</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>illegal_fn3</td>
+<td class="rt">138</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>csrrci</td>
+<td class="rt">184</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>csrrsi</td>
+<td class="rt">142</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>csrrwi</td>
+<td class="rt">143</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>csrrc</td>
+<td class="rt">141</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>csrrs</td>
+<td class="rt">142</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>csrrw</td>
+<td class="rt">138</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>priv</td>
+<td class="rt">387</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence">Summary for Variable cp_fn3_fence</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_fn3_fence</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>others</td>
+<td class="rt">165</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>fence_i</td>
+<td class="rt">21</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fence</td>
+<td class="rt">255</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_privileged"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_privileged">Summary for Variable cp_privileged</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">4</td>
+<td class="rt">0</td>
+<td class="rt">4</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_privileged</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>mret</td>
+<td class="rt">15</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ebreak</td>
+<td class="rt">19</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ecall</td>
+<td class="rt">169</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>none</td>
+<td class="rt">10202</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_enable"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_enable">Summary for Variable cp_csr_enable</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_csr_enable</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>on</td>
+<td class="rt">890</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>off</td>
+<td class="rt">9515</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_imm_sel"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_imm_sel">Summary for Variable cp_csr_imm_sel</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_csr_imm_sel</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>imm_src</td>
+<td class="rt">469</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>reg_src</td>
+<td class="rt">421</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_jalr_fn3"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_jalr_fn3">Summary for Variable cp_jalr_fn3</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">8</td>
+<td class="rt">0</td>
+<td class="rt">8</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_jalr_fn3</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>illegal_f3_1</td>
+<td class="rt">19</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>illegal_f3_2</td>
+<td class="rt">18</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>illegal_f3_3</td>
+<td class="rt">19</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>illegal_f3_4</td>
+<td class="rt">18</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>illegal_f3_5</td>
+<td class="rt">23</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>illegal_f3_6</td>
+<td class="rt">18</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>illegal_f3_7</td>
+<td class="rt">63</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>legal_f3</td>
+<td class="rt">259</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_imm_sign"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_imm_sign">Summary for Variable cp_imm_sign</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_imm_sign</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>neg</td>
+<td class="rt">605</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>pos</td>
+<td class="rt">1842</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_zimm"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_zimm">Summary for Variable cp_zimm</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_zimm</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>nonzero</td>
+<td class="rt">342</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>zero</td>
+<td class="rt">127</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cg_decoder_cc"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cg_decoder_cc">Summary for Cross cg_decoder_cc</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_opcode cp_illegal<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">10</td>
+<td class="rt">0</td>
+<td class="rt">10</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for cg_decoder_cc</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">cp_opcode</td><td class="alfsrt">cp_illegal</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>fence</td>
+<td>legal</td>
+<td class="rt">441</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>jal</td>
+<td>legal</td>
+<td class="rt">367</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>auipc</td>
+<td>legal</td>
+<td class="rt">342</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>lui</td>
+<td>legal</td>
+<td class="rt">368</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>btype</td>
+<td>legal</td>
+<td class="rt">426</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>stype</td>
+<td>legal</td>
+<td class="rt">426</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>jalr</td>
+<td>legal</td>
+<td class="rt">259</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ltype</td>
+<td>legal</td>
+<td class="rt">435</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>itype</td>
+<td>legal</td>
+<td class="rt">534</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>rtype</td>
+<td>legal</td>
+<td class="rt">578</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cg_decoder_cc</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>unreachable</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_opcode">Variable : cp_opcode</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_illegal">Variable : cp_illegal</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_rtype">Variable : cp_fn3_rtype</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn7_rtype">Variable : cp_fn7_rtype</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_system">Variable : cp_fn3_system</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence">Variable : cp_fn3_fence</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_privileged">Variable : cp_privileged</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_enable">Variable : cp_csr_enable</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_csr_imm_sel">Variable : cp_csr_imm_sel</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_jalr_fn3">Variable : cp_jalr_fn3</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_imm_sign">Variable : cp_imm_sign</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_zimm">Variable : cp_zimm</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cg_decoder_cc">Cross : cg_decoder_cc</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

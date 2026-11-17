@@ -3,28 +3,36 @@
 
 // ============================================================
 // FILE    : HazardUnit_test.sv
-// PROJECT : RISC-V RV32IM 3-Stage Pipeline
 // BLOCK   : Hazard Unit
-// PURPOSE : UVM test classes for the HazardUnit.
-//           All tests extend hazard_base_test which creates the
-//           hazard_env and sets up the virtual interface.
-//
-//   hazard_base_test            (base, creates env)
-//     hazard_sanity_test        (TC-S01)
-//     hazard_directed_test      (TC-D01..TC-D15)
-//     hazard_random_test        (TC-R01..TC-R02)
-//     hazard_constrained_test   (TC-CR01..TC-CR05)
-//     hazard_corner_test        (TC-CC01..TC-CC07)
-//     hazard_error_test         (TC-E01..TC-E03)
-//     hazard_stress_test        (TC-ST01..TC-ST04)
-//     hazard_regression_test    (all TCs via hazard_regression_seq)
+// PURPOSE : UVM tests. All extend hazard_base_test.
+//   group tests  : sanity, directed, random, constrained, corner,
+//                  error, stress, bcov, regression
+//   single tests : 22 new tests (CSR hazard, load-use, control
+//                  priority, forwarding)
 // ============================================================
 
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
+`define HZ_START(SEQT, NAME) SEQT::type_id::create(NAME).start(env.agt.sqr);
+
+// one-sequence test class
+`define HZ_DEF_TEST(TNAME, SEQT) \
+class TNAME extends hazard_base_test; \
+    `uvm_component_utils(TNAME) \
+    function new(string name = `"TNAME`", uvm_component parent = null); \
+        super.new(name, parent); \
+    endfunction \
+    task run_phase(uvm_phase phase); \
+        SEQT s = SEQT::type_id::create("s"); \
+        phase.raise_objection(this); \
+        s.start(env.agt.sqr); \
+        phase.drop_objection(this); \
+    endtask \
+endclass : TNAME
+
 // ============================================================
-// HAZARD BASE TEST
+// BASE TEST
 // ============================================================
 class hazard_base_test extends uvm_test;
 
@@ -32,14 +40,13 @@ class hazard_base_test extends uvm_test;
 
     hazard_env env;
 
-    function new(string name = "hazard_base_test",
-                 uvm_component parent = null);
+    function new(string name = "hazard_base_test", uvm_component parent = null);
         super.new(name, parent);
     endfunction
 
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
-        uvm_top.set_timeout(5_000_000);
+        uvm_top.set_timeout(2_000_000_000);   // raised: tests now run far more items
         env = hazard_env::type_id::create("env", this);
     endfunction
 
@@ -50,8 +57,7 @@ class hazard_base_test extends uvm_test;
     endfunction
 
     virtual task run_phase(uvm_phase phase);
-        `uvm_fatal("HAZARD_BASE_TEST",
-            "run_phase() must be overridden in a concrete test")
+        `uvm_fatal("HAZARD_BASE_TEST", "run_phase() must be overridden in a concrete test")
     endtask
 
     function void report_phase(uvm_phase phase);
@@ -61,219 +67,158 @@ class hazard_base_test extends uvm_test;
         errs   = svr.get_severity_count(UVM_ERROR);
         fatals = svr.get_severity_count(UVM_FATAL);
         if (errs == 0 && fatals == 0)
-            `uvm_info("HAZARD_TEST", $sformatf(
-                "\n╔══════════════════════════════╗\
-                 \n║  TEST RESULT : PASSED        ║\
-                 \n║  Test : %-20s  ║\
-                 \n╚══════════════════════════════╝", get_full_name()), UVM_LOW)
+            `uvm_info("HAZARD_TEST", $sformatf("TEST RESULT : PASSED  (%s)", get_full_name()), UVM_LOW)
         else
             `uvm_info("HAZARD_TEST", $sformatf(
-                "\n╔══════════════════════════════╗\
-                 \n║  TEST RESULT : FAILED        ║\
-                 \n║  Errors : %-5d Fatals: %-5d ║\
-                 \n╚══════════════════════════════╝", errs, fatals), UVM_LOW)
+                "TEST RESULT : FAILED  Errors=%0d Fatals=%0d", errs, fatals), UVM_LOW)
     endfunction
 
 endclass : hazard_base_test
 
 // ============================================================
-// SANITY TEST — TC-S01
+// GROUP TESTS (list items 1-37)
 // ============================================================
-class hazard_sanity_test extends hazard_base_test;
-    `uvm_component_utils(hazard_sanity_test)
-    function new(string name="hazard_sanity_test", uvm_component parent=null);
-        super.new(name,parent);
-    endfunction
-    task run_phase(uvm_phase phase);
-        hazard_sanity_seq seq;
-        seq = hazard_sanity_seq::type_id::create("seq");
-        phase.raise_objection(this);
-        seq.start(env.agt.sqr);
-        phase.drop_objection(this);
-    endtask
-endclass : hazard_sanity_test
+`HZ_DEF_TEST(hazard_sanity_test,     hazard_sanity_seq)
+`HZ_DEF_TEST(hazard_regression_test, hazard_regression_seq)
 
-// ============================================================
-// DIRECTED TEST — TC-D01..TC-D15
-// ============================================================
 class hazard_directed_test extends hazard_base_test;
     `uvm_component_utils(hazard_directed_test)
-    function new(string name="hazard_directed_test", uvm_component parent=null);
-        super.new(name,parent);
+    function new(string name = "hazard_directed_test", uvm_component parent = null);
+        super.new(name, parent);
     endfunction
     task run_phase(uvm_phase phase);
         phase.raise_objection(this);
-        `uvm_info("DIR_TEST","Starting directed tests TC-D01..TC-D15",UVM_LOW)
-        hazard_tcd01_no_hazard_seq::type_id::create("td01").start(env.agt.sqr);
-        hazard_tcd02_trap_flush_seq::type_id::create("td02").start(env.agt.sqr);
-        hazard_tcd03_branch_flush_seq::type_id::create("td03").start(env.agt.sqr);
-        hazard_tcd04_mdbusy_seq::type_id::create("td04").start(env.agt.sqr);
-        hazard_tcd05_loaduse_rs1_seq::type_id::create("td05").start(env.agt.sqr);
-        hazard_tcd06_loaduse_rs2_seq::type_id::create("td06").start(env.agt.sqr);
-        hazard_tcd07_stalli_seq::type_id::create("td07").start(env.agt.sqr);
-        hazard_tcd08_stalld_seq::type_id::create("td08").start(env.agt.sqr);
-        hazard_tcd09_buffer_seq::type_id::create("td09").start(env.agt.sqr);
-        hazard_tcd10_fw1_seq::type_id::create("td10").start(env.agt.sqr);
-        hazard_tcd11_fw2_seq::type_id::create("td11").start(env.agt.sqr);
-        hazard_tcd12_fw_both_seq::type_id::create("td12").start(env.agt.sqr);
-        hazard_tcd13_x0_no_hazard_seq::type_id::create("td13").start(env.agt.sqr);
-        hazard_tcd14_x0_no_fwd_seq::type_id::create("td14").start(env.agt.sqr);
-        hazard_tcd15_no_fwd_load_seq::type_id::create("td15").start(env.agt.sqr);
-        `uvm_info("DIR_TEST","Directed DONE",UVM_LOW)
+        `HZ_START(hazard_tcd01_no_hazard_seq,"td01")      `HZ_START(hazard_tcd02_trap_flush_seq,"td02")
+        `HZ_START(hazard_tcd03_branch_flush_seq,"td03")   `HZ_START(hazard_tcd04_mdbusy_seq,"td04")
+        `HZ_START(hazard_tcd05_loaduse_rs1_seq,"td05")    `HZ_START(hazard_tcd06_loaduse_rs2_seq,"td06")
+        `HZ_START(hazard_tcd07_stalli_seq,"td07")         `HZ_START(hazard_tcd08_stalld_seq,"td08")
+        `HZ_START(hazard_tcd09_buffer_seq,"td09")         `HZ_START(hazard_tcd10_fw1_seq,"td10")
+        `HZ_START(hazard_tcd11_fw2_seq,"td11")            `HZ_START(hazard_tcd12_fw_both_seq,"td12")
+        `HZ_START(hazard_tcd13_x0_no_hazard_seq,"td13")   `HZ_START(hazard_tcd14_x0_no_fwd_seq,"td14")
+        `HZ_START(hazard_tcd15_no_fwd_load_seq,"td15")    `HZ_START(hazard_tcd16_mdreq_seq,"td16")
+        `HZ_START(hazard_tcd17_loaduse_stalld_seq,"td17") `HZ_START(hazard_tcd18_loaduse_stalld_drop_seq,"td18")
         phase.drop_objection(this);
     endtask
 endclass : hazard_directed_test
 
-// ============================================================
-// RANDOM TEST — TC-R01..TC-R02
-// ============================================================
 class hazard_random_test extends hazard_base_test;
     `uvm_component_utils(hazard_random_test)
-    function new(string name="hazard_random_test", uvm_component parent=null);
-        super.new(name,parent);
+    function new(string name = "hazard_random_test", uvm_component parent = null);
+        super.new(name, parent);
     endfunction
     task run_phase(uvm_phase phase);
         phase.raise_objection(this);
-        begin
-            hazard_tcr01_full_random_seq s;
-            s = hazard_tcr01_full_random_seq::type_id::create("tr01");
-            s.num_tx = 10000; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tcr02_pcsrc_sweep_seq s;
-            s = hazard_tcr02_pcsrc_sweep_seq::type_id::create("tr02");
-            s.num_tx = 1000; s.start(env.agt.sqr);
-        end
+        `HZ_START(hazard_tcr01_full_random_seq,"tr01")
+        `HZ_START(hazard_tcr02_pcsrc_sweep_seq,"tr02")
         phase.drop_objection(this);
     endtask
 endclass : hazard_random_test
 
-// ============================================================
-// CONSTRAINED RANDOM TEST — TC-CR01..TC-CR05
-// ============================================================
 class hazard_constrained_test extends hazard_base_test;
     `uvm_component_utils(hazard_constrained_test)
-    function new(string name="hazard_constrained_test", uvm_component parent=null);
-        super.new(name,parent);
+    function new(string name = "hazard_constrained_test", uvm_component parent = null);
+        super.new(name, parent);
     endfunction
     task run_phase(uvm_phase phase);
         phase.raise_objection(this);
-        begin
-            hazard_tccr01_weighted_flush_seq s;
-            s = hazard_tccr01_weighted_flush_seq::type_id::create("tcr01");
-            s.num_tx = 2000; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tccr02_loaduse_stress_seq s;
-            s = hazard_tccr02_loaduse_stress_seq::type_id::create("tcr02");
-            s.num_tx = 500; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tccr03_fwd_no_load_seq s;
-            s = hazard_tccr03_fwd_no_load_seq::type_id::create("tcr03");
-            s.num_tx = 500; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tccr04_sim_stalls_seq s;
-            s = hazard_tccr04_sim_stalls_seq::type_id::create("tcr04");
-            s.num_tx = 500; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tccr05_mdbusy_loaduse_seq s;
-            s = hazard_tccr05_mdbusy_loaduse_seq::type_id::create("tcr05");
-            s.num_tx = 200; s.start(env.agt.sqr);
-        end
+        `HZ_START(hazard_tccr01_weighted_flush_seq,"tcr01")
+        `HZ_START(hazard_tccr02_loaduse_stress_seq,"tcr02")
+        `HZ_START(hazard_tccr03_fwd_no_load_seq,"tcr03")
+        `HZ_START(hazard_tccr04_sim_stalls_seq,"tcr04")
+        `HZ_START(hazard_tccr05_mdbusy_loaduse_seq,"tcr05")
         phase.drop_objection(this);
     endtask
 endclass : hazard_constrained_test
 
-// ============================================================
-// CORNER CASE TEST — TC-CC01..TC-CC07
-// ============================================================
 class hazard_corner_test extends hazard_base_test;
     `uvm_component_utils(hazard_corner_test)
-    function new(string name="hazard_corner_test", uvm_component parent=null);
-        super.new(name,parent);
+    function new(string name = "hazard_corner_test", uvm_component parent = null);
+        super.new(name, parent);
     endfunction
     task run_phase(uvm_phase phase);
         phase.raise_objection(this);
-        hazard_tccc01_allzero_seq::type_id::create("tcc01").start(env.agt.sqr);
-        hazard_tccc02_allctrl_one_seq::type_id::create("tcc02").start(env.agt.sqr);
-        hazard_tccc03_rd_ie_max_seq::type_id::create("tcc03").start(env.agt.sqr);
-        hazard_tccc04_both_rs_match_seq::type_id::create("tcc04").start(env.agt.sqr);
-        hazard_tccc05_trap_mdbusy_seq::type_id::create("tcc05").start(env.agt.sqr);
-        hazard_tccc06_buf_stalld_seq::type_id::create("tcc06").start(env.agt.sqr);
-        hazard_tccc07_pcsrc_sweep_seq::type_id::create("tcc07").start(env.agt.sqr);
+        `HZ_START(hazard_tccc01_allzero_seq,"tcc01")      `HZ_START(hazard_tccc02_allctrl_one_seq,"tcc02")
+        `HZ_START(hazard_tccc03_rd_ie_max_seq,"tcc03")    `HZ_START(hazard_tccc04_both_rs_match_seq,"tcc04")
+        `HZ_START(hazard_tccc05_trap_mdbusy_seq,"tcc05")  `HZ_START(hazard_tccc06_buf_stalld_seq,"tcc06")
+        `HZ_START(hazard_tccc07_pcsrc_sweep_seq,"tcc07")
         phase.drop_objection(this);
     endtask
 endclass : hazard_corner_test
 
-// ============================================================
-// ERROR / ILLEGAL TEST — TC-E01..TC-E03
-// ============================================================
 class hazard_error_test extends hazard_base_test;
     `uvm_component_utils(hazard_error_test)
-    function new(string name="hazard_error_test", uvm_component parent=null);
-        super.new(name,parent);
+    function new(string name = "hazard_error_test", uvm_component parent = null);
+        super.new(name, parent);
     endfunction
     task run_phase(uvm_phase phase);
         phase.raise_objection(this);
-        hazard_tce01_undef_pcsrc_seq::type_id::create("te01").start(env.agt.sqr);
-        hazard_tce02_x_rd_ie_seq::type_id::create("te02").start(env.agt.sqr);
-        hazard_tce03_regwr0_no_fwd_seq::type_id::create("te03").start(env.agt.sqr);
+        `HZ_START(hazard_tce01_undef_pcsrc_seq,"te01")
+        `HZ_START(hazard_tce02_x_rd_ie_seq,"te02")
+        `HZ_START(hazard_tce03_regwr0_no_fwd_seq,"te03")
         phase.drop_objection(this);
     endtask
 endclass : hazard_error_test
 
-// ============================================================
-// STRESS TEST — TC-ST01..TC-ST04
-// ============================================================
 class hazard_stress_test extends hazard_base_test;
     `uvm_component_utils(hazard_stress_test)
-    function new(string name="hazard_stress_test", uvm_component parent=null);
-        super.new(name,parent);
+    function new(string name = "hazard_stress_test", uvm_component parent = null);
+        super.new(name, parent);
     endfunction
     task run_phase(uvm_phase phase);
         phase.raise_objection(this);
-        begin
-            hazard_tcst01_b2b_loaduse_seq s;
-            s = hazard_tcst01_b2b_loaduse_seq::type_id::create("tst01");
-            s.num_cycles = 500; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tcst02_rapid_flush_seq s;
-            s = hazard_tcst02_rapid_flush_seq::type_id::create("tst02");
-            s.num_cycles = 200; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tcst03_fwd_every_cycle_seq s;
-            s = hazard_tcst03_fwd_every_cycle_seq::type_id::create("tst03");
-            s.num_cycles = 300; s.start(env.agt.sqr);
-        end
-        begin
-            hazard_tcst04_max_random_seq s;
-            s = hazard_tcst04_max_random_seq::type_id::create("tst04");
-            s.num_tx = 100000; s.start(env.agt.sqr);
-        end
+        `HZ_START(hazard_tcst01_b2b_loaduse_seq,"tst01")
+        `HZ_START(hazard_tcst02_rapid_flush_seq,"tst02")
+        `HZ_START(hazard_tcst03_fwd_every_cycle_seq,"tst03")
+        `HZ_START(hazard_tcst04_max_random_seq,"tst04")
         phase.drop_objection(this);
     endtask
 endclass : hazard_stress_test
 
-// ============================================================
-// FULL REGRESSION TEST — runs hazard_regression_seq (all TCs)
-// ============================================================
-class hazard_regression_test extends hazard_base_test;
-    `uvm_component_utils(hazard_regression_test)
-    function new(string name="hazard_regression_test", uvm_component parent=null);
-        super.new(name,parent);
+class hazard_bcov_test extends hazard_base_test;
+    `uvm_component_utils(hazard_bcov_test)
+    function new(string name = "hazard_bcov_test", uvm_component parent = null);
+        super.new(name, parent);
     endfunction
     task run_phase(uvm_phase phase);
-        hazard_regression_seq seq;
-        seq = hazard_regression_seq::type_id::create("regr_seq");
         phase.raise_objection(this);
-        seq.start(env.agt.sqr);
+        `HZ_START(hazard_bcov01_priority_isolation_seq,"bcov01")
+        `HZ_START(hazard_bcov02_preemption_seq,"bcov02")
+        `HZ_START(hazard_bcov03_loaduse_subexpr_seq,"bcov03")
+        `HZ_START(hazard_bcov04_forwarding_subexpr_seq,"bcov04")
+        `HZ_START(hazard_bcov05_pcsrc_branch_seq,"bcov05")
+        `HZ_START(hazard_bcov06_shortcircuit_seq,"bcov06")
+        `HZ_START(hazard_bcov07_trap_pcsrc_cross_seq,"bcov07")
+        `HZ_START(hazard_bcov08_csr_raw_hazard_seq,"bcov08")
+        `HZ_START(hazard_bcov09_priority_swap_seq,"bcov09")
+        `HZ_START(hazard_bcov10_toggle_sweep_seq,"bcov10")
         phase.drop_objection(this);
     endtask
-endclass : hazard_regression_test
+endclass : hazard_bcov_test
+
+// ============================================================
+// NEW TESTS (list items 38-59)
+// ============================================================
+`HZ_DEF_TEST(hazard_csr_same_addr_raw_test,       hazard_csr_same_addr_raw_seq)
+`HZ_DEF_TEST(hazard_csr_same_addr_waw_test,       hazard_csr_same_addr_waw_seq)
+`HZ_DEF_TEST(hazard_csr_different_addr_test,      hazard_csr_different_addr_seq)
+`HZ_DEF_TEST(hazard_csr_ie_write_enable_test,     hazard_csr_ie_write_enable_seq)
+`HZ_DEF_TEST(hazard_csr_id_enable_test,           hazard_csr_id_enable_seq)
+`HZ_DEF_TEST(hazard_csr_raw_gpr_overlap_test,     hazard_csr_raw_gpr_overlap_seq)
+`HZ_DEF_TEST(hazard_csr_imm_gpr_hazard_test,      hazard_csr_imm_gpr_hazard_seq)
+`HZ_DEF_TEST(hazard_csr_release_after_commit_test, hazard_csr_release_after_commit_seq)
+`HZ_DEF_TEST(hazard_loaduse_stall_d_high_test,    hazard_loaduse_stall_d_high_seq)
+`HZ_DEF_TEST(hazard_loaduse_stall_d_low_test,     hazard_loaduse_stall_d_low_seq)
+`HZ_DEF_TEST(hazard_loaduse_rs1_rs2_test,         hazard_loaduse_rs1_rs2_seq)
+`HZ_DEF_TEST(hazard_loaduse_no_regwr_test,        hazard_loaduse_no_regwr_seq)
+`HZ_DEF_TEST(hazard_loaduse_no_mem_read_test,     hazard_loaduse_no_mem_read_seq)
+`HZ_DEF_TEST(hazard_branch_mdbusy_priority_test,  hazard_branch_mdbusy_priority_seq)
+`HZ_DEF_TEST(hazard_trap_loaduse_priority_test,   hazard_trap_loaduse_priority_seq)
+`HZ_DEF_TEST(hazard_pcsrc_flush_test,             hazard_pcsrc_flush_seq)
+`HZ_DEF_TEST(hazard_control_flush_outputs_test,   hazard_control_flush_outputs_seq)
+`HZ_DEF_TEST(hazard_fwd_md_busy_test,             hazard_fwd_md_busy_seq)
+`HZ_DEF_TEST(hazard_fwd_use_rs_disable_test,      hazard_fwd_use_rs_disable_seq)
+`HZ_DEF_TEST(hazard_fwd_mem_read_test,            hazard_fwd_mem_read_seq)
+`HZ_DEF_TEST(hazard_fwd_regwr_disable_test,       hazard_fwd_regwr_disable_seq)
+`HZ_DEF_TEST(hazard_fwd_x0_test,                  hazard_fwd_x0_seq)
 
 `endif // HAZARD_TEST_SV

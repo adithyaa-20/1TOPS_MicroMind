@@ -332,11 +332,21 @@ LsbClear_if.sv
 LsbClear_assertion.sv
 LsbClear_tb_top.sv
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdstub.tab
-40
+67
 which_declare=declare -f
-XDG_SESSION_ID=272
+XMODIFIERS=@im=ibus
+XDG_VTNR=4
+XDG_SESSION_TYPE=x11
+XDG_SESSION_ID=119
+XDG_SESSION_DESKTOP=gnome
+XDG_SEAT=seat0
 XDG_RUNTIME_DIR=/run/user/1048
-XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
+XDG_MENU_PREFIX=gnome-
+XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop
+XDG_CURRENT_DESKTOP=GNOME
+XAUTHORITY=/run/user/1048/gdm/Xauthority
+WINDOWPATH=4
+VTE_VERSION=5204
 VMR_MODE_FLAG=64
 VERDI_HOME=/mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1/
 VCS_UVM_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2
@@ -350,29 +360,46 @@ VCS_ARG_ADDED_FOR_TMP=1
 VCS_ARCH_OVERRIDE=linux
 VCS_ARCH=linux64
 UVM_HOME=/mnt/tools/uvm/uvm-1.2
+USERNAME=tops
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/3
-SSH_CONNECTION=127.0.0.1 59720 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 59720 22
+SSH_AUTH_SOCK=/run/user/1048/keyring/ssh
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
-SELINUX_USE_CURRENT_RANGE=
-SELINUX_ROLE_REQUESTED=
-SELINUX_LEVEL_REQUESTED=
+SESSION_MANAGER=local/unix:@/tmp/.ICE-unix/205828,unix/unix:/tmp/.ICE-unix/205828
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
+RISCV_OBJCOPY=/home/tops/riscv/bin/riscv32-unknown-elf-objcopy
+RISCV_GCC=/home/tops/riscv/bin/riscv32-unknown-elf-gcc
 RISCV=/home/tops/riscv
+QT_IM_MODULE=ibus
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
 LC_ALL=C
 HISTCONTROL=ignoredups
+GNOME_TERMINAL_SERVICE=:1.76
+GNOME_TERMINAL_SCREEN=/org/gnome/Terminal/screen/b79c7c90_e44b_47a9_969b_485c566a45cb
+GNOME_DESKTOP_SESSION_ID=this-is-deprecated
+GJS_DEBUG_TOPICS=JS ERROR;JS LOG
+GJS_DEBUG_OUTPUT=stderr
+GDM_LANG=en_US.UTF-8
+GDMSESSION=gnome
 GDK_BACKEND=x11
+DESKTOP_SESSION=gnome
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-EuuYrbp4Fi,guid=3078654c3161fc32acf9c9b06a6adf96
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1048/bus
+COLORTERM=truecolor
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
 162
@@ -386,7 +413,7 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1785390561 LsbClear_driver.sv
 1785391082 LsbClear_coverage.sv
 1785390539 LsbClear_seq_item.sv
-1781237329 header.vh
+1789463531 header.vh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/vcs_uvm_alt.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/reg/snps_uvm_reg_bank.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh
@@ -545,5 +572,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1785391262 /home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear.daidir
+1791948395 /home/tops/1TOPS_MicroMind/block_level/lsb_clear/simv_lsbclear.daidir
 -1 partitionlib

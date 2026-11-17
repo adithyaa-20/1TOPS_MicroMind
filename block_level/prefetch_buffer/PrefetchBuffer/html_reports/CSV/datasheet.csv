@@ -3,11 +3,11 @@ Pin,Direction,Range,Type,Reference Clock,Registered,Internally Synchronized,IO D
 Buffer_Empty_in,OUTPUT,,-,-,No,-,,,-
 Buffer_full,OUTPUT,,-,-,No,-,,,-
 PC_Current,INPUT,[31:0],-,-,Yes,-,,,-
-PC_out_in,OUTPUT,[31:0],-,-,Yes,-,,,-
+PC_out_in,OUTPUT,[31:0],-,-,No,-,,,wire, NOT reg
 clk,INPUT,,-,-,Yes,-,,,-
 fetch_valid,INPUT,,-,-,No,-,,,-
 flush_buffer,INPUT,,-,-,No,-,,,-
-inst_out_in,OUTPUT,[31:0],-,-,Yes,-,,,-
+inst_out_in,OUTPUT,[31:0],-,-,No,-,,,wire, NOT reg
 instr_fetch_out,INPUT,[31:0],-,-,Yes,-,,,-
 read_enable,INPUT,,-,-,No,-,,,-
 rst_n,INPUT,,-,-,Yes,-,,,-

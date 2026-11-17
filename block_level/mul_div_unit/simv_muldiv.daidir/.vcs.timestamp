@@ -617,7 +617,7 @@
 0 uvm_verdi_pli.svh
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/systemverilog/uvm_verdi_pli.svh
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_verdi_pli.svh
-50
+55
 +define+UVM_NO_DPI
 +define+UVM_VCS_RECORD
 +define+UVM_VERDI_VIF_RECORD
@@ -647,6 +647,8 @@
 -Mxllcflags=
 -P
 -cm
+-cm_dir
+-cm_hier
 -debug_access+all
 -debug_region+cell+encrypt
 -fsdb
@@ -657,6 +659,7 @@
 -o simv_muldiv
 -picarchive
 -sverilog
+-timescale=1ns/1ps
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/bin/vcs1
 compile.log
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
@@ -664,13 +667,15 @@ compile.log
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 uvm-1.2
 line+cond+fsm+tgl+branch+assert
+simv_muldiv.vdb
+coverage_exclude.cfg
 simv_muldiv
 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
 MulDivUnit.v
 MulDivUnit_tb_top.sv
-41
+51
 which_declare=declare -f
-XDG_SESSION_ID=308
+XDG_SESSION_ID=67
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -690,9 +695,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/3
-SSH_CONNECTION=10.11.17.62 50610 10.11.17.175 22
-SSH_CLIENT=10.11.17.62 50610 22
+SSH_TTY=/dev/pts/0
+SSH_CONNECTION=127.0.0.1 41736 127.0.0.1 22
+SSH_CLIENT=127.0.0.1 41736 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -701,6 +706,9 @@ SELINUX_ROLE_REQUESTED=
 SELINUX_LEVEL_REQUESTED=
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
+RISCV_OBJCOPY=/home/tops/riscv/bin/riscv32-unknown-elf-objcopy
+RISCV_GCC=/home/tops/riscv/bin/riscv32-unknown-elf-gcc
 RISCV=/home/tops/riscv
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
@@ -708,25 +716,33 @@ LC_ALL=C
 HISTCONTROL=ignoredups
 GDK_BACKEND=x11
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-Z6D5EHPLIX,guid=5f45d5833325c007afd3aed86a6c3a25
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-DYutl2dkhJ,guid=8edb374a0de4fc95b95535486afc55f0
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
-184
-1782531932 MulDivUnit_test.sv
-1782532660 MulDivUnit_coverage_fix_seq.sv
-1782531703 MulDivUnit_seq.sv
+186
+1794904154 MulDivUnit_test.sv
+1794904166 MulDivUnit_new_seq.sv
+1788075722 MulDivUnit_coverage_fix_seq.sv
+1788075237 MulDivUnit_seq.sv
 1782303100 MulDivUnit_env.sv
 1782303073 MulDivUnit_agent.sv
 1785493104 MulDivUnit_coverage.sv
-1785493070 MulDivUnit_scoreboard.sv
-1782472739 MulDivUnit_monitor.sv
-1782533038 MulDivUnit_driver.sv
+1794904183 MulDivUnit_scoreboard.sv
+1794904205 MulDivUnit_monitor.sv
+1794903574 MulDivUnit_driver.sv
 1782302933 MulDivUnit_sequencer.sv
-1782453467 MulDivUnit_seq_item.sv
-1785493085 MulDivUnit_assertions.sv
-1782444859 MulDivUnit_if.sv
-1782192945 header.vh
+1794903591 MulDivUnit_seq_item.sv
+1788164269 MulDivUnit_assertions.sv
+1787892933 MulDivUnit_if.sv
+1794913752 header.vh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_verdi_pli.svh
 1685268911 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/include/verdi_trans_recorder_dpi.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_verdi_reg_recording.sv
@@ -888,14 +904,15 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_global_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_version_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh
-1783504948 MulDivUnit_tb_top.sv
-1785492784 MulDivUnit.v
+1794903614 MulDivUnit_tb_top.sv
+1794922360 MulDivUnit.v
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
 1677384585 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/include/cm_vcsd.tab
 1685268911 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
+1794922365 coverage_exclude.cfg
 1677384340 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdp_lite.tab
 6
 1677387029 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/dpi/uvm_dpi.cc
@@ -904,5 +921,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1785493115 simv_muldiv.daidir
+1794922374 simv_muldiv.daidir
 -1 partitionlib

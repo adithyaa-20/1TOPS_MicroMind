@@ -2,7 +2,7 @@
 Module : \$unit::/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv 
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-  5.56 --     --     --     --     --       5.56 
+  0.00 --     --     --     --     --       0.00 
 
 Module self-instances :
 
@@ -13,10 +13,10 @@ SCORE LINE COND TOGGLE FSM BRANCH ASSERT NAME
 -------------------------------------------------------------------------------
 Assert Coverage for Module : \$unit::/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv 
                  Total Attempted Percent Succeeded/Matched Percent 
-Assertions       36    2         5.56    2                 5.56    
+Assertions       37    0         0.00    0                 0.00    
 Cover properties 0     0                 0                         
 Cover sequences  0     0                 0                         
-Total            36    2         5.56    2                 5.56    
+Total            37    0         0.00    0                 0.00    
 
 
 
@@ -28,6 +28,7 @@ Name                                                      Attempts Real Successe
 \axi_aw_before_w_seq::body .unnamed$$_0                   0        0              0        0          
 \axi_early_response_seq::body .unnamed$$_0                0        0              0        0          
 \axi_exokay_seq::body .unnamed$$_0                        0        0              0        0          
+\axi_ext_seq::body .unnamed$$_0.unnamed$$_1               0        0              0        0          
 \axi_min_latency_okay_seq::body .unnamed$$_0              0        0              0        0          
 \axi_never_ar_ready_seq::body .unnamed$$_0                0        0              0        0          
 \axi_never_w_ready_seq::body .unnamed$$_0                 0        0              0        0          
@@ -36,7 +37,7 @@ Name                                                      Attempts Real Successe
 \axi_ready_delay_seq::body .unnamed$$_0                   0        0              0        0          
 \axi_same_cycle_seq::body .unnamed$$_0                    0        0              0        0          
 \axi_w_before_aw_seq::body .unnamed$$_0                   0        0              0        0          
-\axi_weighted_resp_latency_seq::body .unnamed$$_0         403      403            0        0          
+\axi_weighted_resp_latency_seq::body .unnamed$$_0         0        0              0        0          
 \axi_write_error_seq::body .unnamed$$_0                   0        0              0        0          
 \back_to_back_ls_seq::body .unnamed$$_0.unnamed$$_1       0        0              0        0          
 \back_to_back_ls_seq::body .unnamed$$_0.unnamed$$_2       0        0              0        0          
@@ -57,7 +58,7 @@ Name                                                      Attempts Real Successe
 \simultaneous_rw_seq::body .unnamed$$_0                   0        0              0        0          
 \stress_mixed_seq::body .unnamed$$_0                      0        0              0        0          
 \stress_uniform_seq::body .unnamed$$_0                    0        0              0        0          
-\weighted_size_align_seq::body .unnamed$$_0               500      500            0        0          
+\weighted_size_align_seq::body .unnamed$$_0               0        0              0        0          
 \word_addr_offsets_seq::body .unnamed$$_0.unnamed$$_1     0        0              0        0          
 \word_load_seq::body .unnamed$$_0                         0        0              0        0          
 \word_store_seq::body .unnamed$$_0                        0        0              0        0          
@@ -67,7 +68,7 @@ Name                                                      Attempts Real Successe
 Module : DataBus_AXI4Lite
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.54  98.88  91.53 100.00  80.00  97.30 --     
+ 96.37  98.95  85.26 100.00 100.00  97.62 --     
 
 Source File(s) : 
 
@@ -76,7 +77,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                        
- 93.54  98.88  91.53 100.00  80.00  97.30 --     DataBus_AXI4Lite_tb_top.dut 
+ 96.37  98.95  85.26 100.00 100.00  97.62 --     DataBus_AXI4Lite_tb_top.dut 
 
 
 
@@ -84,386 +85,395 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : DataBus_AXI4Lite
 
              Line No.   Total   Covered  Percent
-TOTAL                       89       88    98.88
-ALWAYS            153       13       13   100.00
-ALWAYS            213        7        7   100.00
-ALWAYS            230       69       68    98.55
+TOTAL                       95       94    98.95
+INITIAL            94        1        1   100.00
+ALWAYS             98        3        3   100.00
+ALWAYS            130       13       13   100.00
+ALWAYS            172        7        7   100.00
+ALWAYS            186       67       67   100.00
+ALWAYS            383        4        3    75.00
 
-152                     begin
-153        1/1              case(mem_size)
-154                     
-155                             `MEM_SIZE_BYTE:
-156                             begin
-157        1/1                      case(alu_result[1:0])
-158        1/1                          2'b00:   wstrb_gen = `WSTRB_BYTE0;
-159        1/1                          2'b01:   wstrb_gen = `WSTRB_BYTE1;
-160        1/1                          2'b10:   wstrb_gen = `WSTRB_BYTE2;
-161        1/1                          default: wstrb_gen = `WSTRB_BYTE3;
-162                                 endcase
-163        1/1                      wdata_gen = {4{rd2[7:0]}};
-164                             end
-165                     
-166                             `MEM_SIZE_HALF:
-167                             begin
-168        1/1                      case(alu_result[1])
-169        1/1                          1'b0:    wstrb_gen = `WSTRB_HALF_LOW;
-170        1/1                          default: wstrb_gen = `WSTRB_HALF_HIGH;
-171                                 endcase
-172        1/1                      wdata_gen = {2{rd2[15:0]}};
-173                             end
-174                     
-175                             default: // word
-176                             begin
-177        1/1                      wstrb_gen = {(DATA_WIDTH/8){1'b1}};
-178        1/1                      wdata_gen = rd2;
-179                             end
-180                     
-181                         endcase
-182                     end
-183                     
-184                     //---------------------------------------------------------
-185                     // Load Data Extraction (combinational)
-186                     // Decoded directly against the latched funct3 (LB/LH/LW/LBU/LHU),
-187                     // following the RISC-V encoding one-to-one instead of recombining
-188                     // a separate size + unsigned pair.
-189                     //
-190                     // funct3   Instruction
-191                     // 000      LB
-192                     // 001      LH
-193                     // 010      LW
-194                     // 100      LBU
-195                     // 101      LHU
-196                     //
-197                     // NOTE: assumes DATA_WIDTH == 32, same as the WSTRB generation.
-198                     // The bit-select below assumes an aligned access (load_byte_addr
-199                     // is 00/10 for half, 00 for word), which holds today because
-200                     // misaligned accesses are trapped in FAULT before ever reaching
-201                     // the AXI bus. If misaligned loads are ever permitted in the
-202                     // future, this selection logic will need to handle byte_addr
-203                     // values of 01/11 for halfwords as well.
-204                     //---------------------------------------------------------
-205                     
-206                     wire [7:0]  load_byte_sel = axi_rdata[(load_byte_addr * 8) +: 8];
-207                     wire [15:0] load_half_sel = axi_rdata[(load_byte_addr[1] * 16) +: 16];
-208                     
-209                     reg [DATA_WIDTH-1:0] load_value_ext;
+93                      // Debug canary: shows which file version got compiled
+94         1/1          initial $display("CANARY_DATABUS_V8 file=%m compiled_at_%0t", $time);
+95                      
+96                      reg just_completed;
+97                      always @(posedge clk or negedge rst_n) begin
+98         1/1              if (!rst_n) begin
+99         1/1                  just_completed <= 1'b0;
+100                         end else begin
+101        1/1                  just_completed <= (state == READ_DATA  && axi_rvalid && axi_rready) ||
+102                                               (state == WRITE_RESP && axi_bvalid && axi_bready);
+103                         end
+104                     end
+105                     
+106                     assign stall_d = (state != IDLE) ||
+107                                      ((mem_r || mem_wr) && !just_completed);
+108                     
+109                     // ---------------- Write handshake look-ahead ----------------
+110                     // Lets the FSM move on when AW and W complete on the same edge
+111                     wire aw_done_now = aw_hs_done || (axi_awvalid && axi_awready);
+112                     wire w_done_now  = w_hs_done  || (axi_wvalid  && axi_wready);
+113                     
+114                     // ---------------- Misalignment check ----------------
+115                     // Word must be 4-byte aligned, half must be 2-byte aligned, byte is always ok.
+116                     // Checked before any AXI request, so a misaligned access never reaches the bus.
+117                     wire misaligned = (mem_size[1]        && (alu_result[1:0] != 2'b00)) ||
+118                                       ((mem_size == `MEM_SIZE_HALF) && alu_result[0]);
+119                     
+120                     assign misalign_load  = mem_r  && misaligned;
+121                     assign misalign_store = mem_wr && misaligned;
+122                     
+123                     // ---------------- Store byte lanes (WSTRB) and write data ----------------
+124                     // Assumes DATA_WIDTH = 32
+125                     reg [(DATA_WIDTH/8)-1:0] wstrb_gen;
+126                     reg [DATA_WIDTH-1:0]     wdata_gen;
+127                     
+128                     always @*
+129                     begin
+130        1/1              case(mem_size)
+131                     
+132                             `MEM_SIZE_BYTE:
+133                             begin
+134        1/1                      case(alu_result[1:0])
+135        1/1                          2'b00:   wstrb_gen = `WSTRB_BYTE0;
+136        1/1                          2'b01:   wstrb_gen = `WSTRB_BYTE1;
+137        1/1                          2'b10:   wstrb_gen = `WSTRB_BYTE2;
+138        1/1                          default: wstrb_gen = `WSTRB_BYTE3;
+139                                 endcase
+140        1/1                      wdata_gen = {4{rd2[7:0]}};      // repeat byte on all lanes
+141                             end
+142                     
+143                             `MEM_SIZE_HALF:
+144                             begin
+145        1/1                      case(alu_result[1])
+146        1/1                          1'b0:    wstrb_gen = `WSTRB_HALF_LOW;
+147        1/1                          default: wstrb_gen = `WSTRB_HALF_HIGH;
+148                                 endcase
+149        1/1                      wdata_gen = {2{rd2[15:0]}};     // repeat half on both lanes
+150                             end
+151                     
+152                             default: // word
+153                             begin
+154        1/1                      wstrb_gen = {(DATA_WIDTH/8){1'b1}};
+155        1/1                      wdata_gen = rd2;
+156                             end
+157                     
+158                         endcase
+159                     end
+160                     
+161                     // ---------------- Load data extraction ----------------
+162                     // funct3: 000 LB, 001 LH, 010 LW, 100 LBU, 101 LHU
+163                     // Assumes DATA_WIDTH = 32 and an aligned address
+164                     // (misaligned loads are stopped in FAULT and never get here).
+165                     wire [7:0]  load_byte_sel = axi_rdata[(load_byte_addr * 8) +: 8];
+166                     wire [15:0] load_half_sel = axi_rdata[(load_byte_addr[1] * 16) +: 16];
+167                     
+168                     reg [DATA_WIDTH-1:0] load_value_ext;
+169                     
+170                     always @*
+171                     begin
+172        1/1              case(load_funct3_r)
+173        1/1                  3'b000:  load_value_ext = {{24{load_byte_sel[7]}},  load_byte_sel};  // LB
+174        1/1                  3'b001:  load_value_ext = {{16{load_half_sel[15]}}, load_half_sel};  // LH
+175        1/1                  3'b010:  load_value_ext = axi_rdata;                                 // LW
+176        1/1                  3'b100:  load_value_ext = {24'b0, load_byte_sel};                    // LBU
+177        1/1                  3'b101:  load_value_ext = {16'b0, load_half_sel};                    // LHU
+178        1/1                  default: load_value_ext = axi_rdata;                                 // not expected
+179                         endcase
+180                     end
+181                     
+182                     // ---------------- Main FSM ----------------
+183                     always @(posedge clk or negedge rst_n)
+184                     begin
+185                     
+186        1/1              if(!rst_n)
+187                         begin
+188                     
+189        1/1                  state <= IDLE;
+190                     
+191                             // Read address channel
+192        1/1                  axi_araddr  <= {ADDR_WIDTH{1'b0}};
+193        1/1                  axi_arvalid <= 1'b0;
+194                     
+195                             // Write address channel
+196        1/1                  axi_awaddr  <= {ADDR_WIDTH{1'b0}};
+197        1/1                  axi_awvalid <= 1'b0;
+198                     
+199                             // Write data channel
+200        1/1                  axi_wdata   <= {DATA_WIDTH{1'b0}};
+201        1/1                  axi_wstrb   <= {(DATA_WIDTH/8){1'b0}};
+202        1/1                  axi_wvalid  <= 1'b0;
+203                     
+204                             // Handshake flags
+205        1/1                  aw_hs_done <= 1'b0;
+206        1/1                  w_hs_done  <= 1'b0;
+207                     
+208        1/1                  load_funct3_r  <= 3'b000;
+209        1/1                  load_byte_addr <= 2'b00;
 210                     
-211                     always @*
-212                     begin
-213        1/1              case(load_funct3_r)
-214        1/1                  3'b000:  load_value_ext = {{24{load_byte_sel[7]}},  load_byte_sel};  // LB
-215        1/1                  3'b001:  load_value_ext = {{16{load_half_sel[15]}}, load_half_sel};  // LH
-216        1/1                  3'b010:  load_value_ext = axi_rdata;                                 // LW
-217        1/1                  3'b100:  load_value_ext = {24'b0, load_byte_sel};                    // LBU
-218        1/1                  3'b101:  load_value_ext = {16'b0, load_half_sel};                    // LHU
-219        1/1                  default: load_value_ext = axi_rdata;                                 // unreachable for valid loads
-220                         endcase
-221                     end
-222                     
-223                     //---------------------------------------------------------
-224                     // Main FSM
-225                     //---------------------------------------------------------
+211        1/1                  load_data   <= {DATA_WIDTH{1'b0}};
+212        1/1                  load_fault  <= 1'b0;
+213        1/1                  store_fault <= 1'b0;
+214                     
+215                         end
+216                         else
+217                         begin
+218                     
+219                             // Faults are 1-cycle pulses: clear every cycle, set only on an AXI error.
+220                             // Misaligned accesses do not set these (misalign_load/store handle them),
+221                             // so only one trap is raised.
+222        1/1                  load_fault  <= 1'b0;
+223        1/1                  store_fault <= 1'b0;
+224                     
+225        1/1                  case(state)
 226                     
-227                     always @(posedge clk or negedge rst_n)
-228                     begin
-229                     
-230        1/1              if(!rst_n)
-231                         begin
-232                     
-233                             //--------------------------------------------------
-234                             // FSM
-235                             //--------------------------------------------------
-236                     
-237        1/1                  state <= IDLE;
+227                             // ---------------- IDLE ----------------
+228                             IDLE:
+229                             begin
+230                     
+231        1/1                      axi_arvalid <= 1'b0;
+232        1/1                      axi_awvalid <= 1'b0;
+233        1/1                      axi_wvalid  <= 1'b0;
+234                     
+235                                 // Read request
+236        1/1                      if(mem_r && !just_completed)
+237                                 begin
 238                     
-239                             //--------------------------------------------------
-240                             // Read Address Channel
-241                             //--------------------------------------------------
-242                     
-243        1/1                  axi_araddr  <= {ADDR_WIDTH{1'b0}};
-244        1/1                  axi_arvalid <= 1'b0;
-245                     
-246                             //--------------------------------------------------
-247                             // Write Address Channel
-248                             //--------------------------------------------------
-249                     
-250        1/1                  axi_awaddr  <= {ADDR_WIDTH{1'b0}};
-251        1/1                  axi_awvalid <= 1'b0;
-252                     
-253                             //--------------------------------------------------
-254                             // Write Data Channel
-255                             //--------------------------------------------------
+239        1/1                          if(misaligned)
+240                                     begin
+241        1/1                              load_data <= {DATA_WIDTH{1'b0}};
+242        1/1                              state     <= FAULT;
+243                                     end
+244                                     else
+245                                     begin
+246        1/1                              axi_araddr  <= alu_result;
+247        1/1                              axi_arvalid <= 1'b1;
+248                     
+249        1/1                              load_funct3_r  <= funct3;           // remember type for extraction
+250        1/1                              load_byte_addr <= alu_result[1:0];
+251                     
+252        1/1                              state <= READ_ADDR;
+253                                     end
+254                     
+255                                 end
 256                     
-257        1/1                  axi_wdata   <= {DATA_WIDTH{1'b0}};
-258        1/1                  axi_wstrb   <= {(DATA_WIDTH/8){1'b0}};
-259        1/1                  axi_wvalid  <= 1'b0;
+257                                 // Write request
+258        1/1                      else if(mem_wr && !just_completed)
+259                                 begin
 260                     
-261                             //--------------------------------------------------
-262                             // Handshake Flags
-263                             //--------------------------------------------------
-264                     
-265        1/1                  aw_hs_done <= 1'b0;
-266        1/1                  w_hs_done  <= 1'b0;
-267                     
-268        1/1                  load_funct3_r  <= 3'b000;
-269        1/1                  load_byte_addr <= 2'b00;
-270                     
-271        1/1                  load_data   <= {DATA_WIDTH{1'b0}};
-272        1/1                  load_fault  <= 1'b0;
-273        1/1                  store_fault <= 1'b0;
-274                     
-275                         end
-276                         else
-277                         begin
-278                     
-279                             //--------------------------------------------------
-280                             // Default: load_fault / store_fault are 1-cycle pulses.
-281                             // Clear them every cycle here; the branches below
-282                             // re-assert 1'b1 only on the cycle a fault actually
-283                             // occurs (misaligned dispatch in IDLE, or an error
-284                             // response in READ_DATA / WRITE_RESP). Nonblocking
-285                             // assignment ordering means any re-assertion below
-286                             // overrides this default for the current edge.
-287                             //--------------------------------------------------
-288                     
-289        1/1                  load_fault  <= 1'b0;
-290        1/1                  store_fault <= 1'b0;
-291                     
-292        1/1                  case(state)
+261        1/1                          if(misaligned)
+262                                     begin
+263        1/1                              state <= FAULT;
+264                                     end
+265                                     else
+266                                     begin
+267        1/1                              axi_awaddr  <= alu_result;
+268        1/1                              axi_awvalid <= 1'b1;
+269                     
+270        1/1                              axi_wdata   <= wdata_gen;
+271        1/1                              axi_wstrb   <= wstrb_gen;
+272        1/1                              axi_wvalid  <= 1'b1;
+273                     
+274        1/1                              aw_hs_done <= 1'b0;
+275        1/1                              w_hs_done  <= 1'b0;
+276                     
+277        1/1                              state <= WRITE_REQ;
+278                                     end
+279                     
+280                                 end
+                        MISSING_ELSE
+281                     
+282                             end
+283                     
+284                             // ---------------- READ_ADDR ----------------
+285                             READ_ADDR:
+286                             begin
+287        1/1                      if(axi_arvalid && axi_arready)
+288                                 begin
+289        1/1                          axi_arvalid <= 1'b0;
+290        1/1                          state       <= READ_DATA;
+291                                 end
+                        MISSING_ELSE
+292                             end
 293                     
-294                             //---------------------------------------------------------
-295                             // IDLE
-296                             //---------------------------------------------------------
-297                     
-298                             IDLE:
-299                             begin
-300                     
-301        1/1                      axi_arvalid <= 1'b0;
-302        1/1                      axi_awvalid <= 1'b0;
-303        1/1                      axi_wvalid  <= 1'b0;
-304                     
-305                                 //------------------------------------------------
-306                                 // READ REQUEST
-307                                 //------------------------------------------------
-308                     
-309        1/1                      if(mem_r)
-310                                 begin
+294                             // ---------------- READ_DATA ----------------
+295                             READ_DATA:
+296                             begin
+297        1/1                      if(axi_rvalid && axi_rready)
+298                                 begin
+299                     
+300        1/1                          if(axi_rresp == `AXI_RESP_OKAY)
+301                                     begin
+302        1/1                              load_data <= load_value_ext;        // good read
+303                                     end
+304                                     else
+305                                     begin
+306        1/1                              load_data  <= {DATA_WIDTH{1'b0}};   // read error
+307        1/1                              load_fault <= 1'b1;
+308                                     end
+309                     
+310        1/1                          state <= IDLE;
 311                     
-312        1/1                          if(misaligned)
-313                                     begin
-314        1/1                              load_fault <= 1'b1;
-315        1/1                              load_data  <= {DATA_WIDTH{1'b0}};
-316        1/1                              state      <= FAULT;
-317                                     end
-318                                     else
-319                                     begin
-320                     
-321        1/1                              axi_araddr  <= alu_result;
-322        1/1                              axi_arvalid <= 1'b1;
-323                     
-324                                         // Latch load context for extraction once data returns
-325        1/1                              load_funct3_r  <= funct3;
-326        1/1                              load_byte_addr <= alu_result[1:0];
-327                     
-328        1/1                              state <= READ_ADDR;
-329                     
-330                                     end
-331                     
-332                                 end
-333                     
-334                                 //------------------------------------------------
-335                                 // WRITE REQUEST
-336                                 //------------------------------------------------
-337                     
-338        1/1                      else if(mem_wr)
-339                                 begin
-340                     
-341        1/1                          if(misaligned)
-342                                     begin
-343        1/1                              store_fault <= 1'b1;
-344        1/1                              state       <= FAULT;
-345                                     end
-346                                     else
-347                                     begin
-348                     
-349        1/1                              axi_awaddr  <= alu_result;
-350        1/1                              axi_awvalid <= 1'b1;
-351                     
-352        1/1                              axi_wdata   <= wdata_gen;
-353        1/1                              axi_wstrb   <= wstrb_gen;
-354        1/1                              axi_wvalid  <= 1'b1;
-355                     
-356        1/1                              aw_hs_done <= 1'b0;
-357        1/1                              w_hs_done  <= 1'b0;
-358                     
-359        1/1                              state <= WRITE_REQ;
-360                     
-361                                     end
+312                                 end
+                        MISSING_ELSE
+313                             end
+314                     
+315                             // ---------------- WRITE_REQ ----------------
+316                             WRITE_REQ:
+317                             begin
+318                     
+319                                 // Address handshake
+320        1/1                      if(!aw_hs_done)
+321                                 begin
+322        1/1                          if(axi_awvalid && axi_awready)
+323                                     begin
+324        1/1                              axi_awvalid <= 1'b0;
+325        1/1                              aw_hs_done  <= 1'b1;
+326                                     end
+                        MISSING_ELSE
+327                                 end
+                        MISSING_ELSE
+328                     
+329                                 // Data handshake
+330        1/1                      if(!w_hs_done)
+331                                 begin
+332        1/1                          if(axi_wvalid && axi_wready)
+333                                     begin
+334        1/1                              axi_wvalid <= 1'b0;
+335        1/1                              w_hs_done  <= 1'b1;
+336                                     end
+                        MISSING_ELSE
+337                                 end
+                        MISSING_ELSE
+338                     
+339                                 // Both done, wait for response
+340        1/1                      if(aw_done_now && w_done_now)
+341                                 begin
+342        1/1                          state <= WRITE_RESP;
+343                                 end
+                        MISSING_ELSE
+344                     
+345                             end
+346                     
+347                             // ---------------- WRITE_RESP ----------------
+348                             WRITE_RESP:
+349                             begin
+350        1/1                      if(axi_bvalid && axi_bready)
+351                                 begin
+352                     
+353        1/1                          if(axi_bresp != `AXI_RESP_OKAY)
+354                                     begin
+355        1/1                              store_fault <= 1'b1;                // write error
+356                                     end
+                        MISSING_ELSE
+357                     
+358        1/1                          state <= IDLE;
+359                     
+360                                 end
+                        MISSING_ELSE
+361                             end
 362                     
-363                                 end
-                        MISSING_ELSE
-364                     
-365                             end
-366                     
-367                             //---------------------------------------------------------
-368                             // READ ADDRESS
-369                             //---------------------------------------------------------
-370                     
-371                             READ_ADDR:
-372                             begin
-373                     
-374        1/1                      if(axi_arvalid && axi_arready)
-375                                 begin
+363                             // ---------------- FAULT ----------------
+364                             // Misaligned access: hold one cycle (keeps stall_d consistent), no AXI traffic
+365                             FAULT:
+366                             begin
+367        1/1                      state <= IDLE;
+368                             end
+369                     
+370                             default:
+371                             begin
+372        1/1                      state <= IDLE;
+373                             end
+374                     
+375                             endcase
 376                     
-377        1/1                          axi_arvalid <= 1'b0;
+377                         end
 378                     
-379        1/1                          state <= READ_DATA;
+379                     end
 380                     
-381                                 end
+381                     // ---- TEMP DEBUG: print every data-bus read ----
+382                     always @(posedge clk) begin
+383        1/1              if (state==READ_DATA && axi_rvalid && axi_rready) begin
+384        1/1                  $display("[DRD] araddr=%h rdata=%h funct3=%b", axi_araddr, axi_rdata, load_funct3_r);
+385        1/1                  if ((^axi_rdata) === 1'bx)
+386        0/1     ==>              $display("[DRD] ^^^ X on read data above");
                         MISSING_ELSE
-382                     
-383                             end
-384                     
-385                             //---------------------------------------------------------
-386                             // READ DATA
-387                             //---------------------------------------------------------
-388                     
-389                             READ_DATA:
-390                             begin
-391                     
-392        1/1                      if(axi_rvalid && axi_rready)
-393                                 begin
-394                     
-395                                     //--------------------------------------------
-396                                     // Successful Read
-397                                     //--------------------------------------------
-398        1/1                          if(axi_rresp == `AXI_RESP_OKAY)
-399                                     begin
-400        1/1                              load_data  <= load_value_ext;
-401                                     end
-402                                     //--------------------------------------------
-403                                     // Read Error
-404                                     //--------------------------------------------
-405                                     else
-406                                     begin
-407        1/1                              load_data  <= {DATA_WIDTH{1'b0}};
-408        1/1                              load_fault <= 1'b1;
-409                                     end
-410                     
-411        1/1                          state <= IDLE;
-412                     
-413                                 end
+387                         end
                         MISSING_ELSE
-414                     
-415                             end
-416                     
-417                             //---------------------------------------------------------
-418                             // WRITE REQUEST
-419                             //---------------------------------------------------------
-420                     
-421                             WRITE_REQ:
-422                             begin
-423                     
-424                                 //------------------------------------------------
-425                                 // Address Handshake
-426                                 //------------------------------------------------
-427                     
-428        1/1                      if(!aw_hs_done)
-429                                 begin
-430        1/1                          if(axi_awvalid && axi_awready)
-431                                     begin
-432        1/1                              axi_awvalid <= 1'b0;
-433        1/1                              aw_hs_done  <= 1'b1;
-434                                     end
-                        MISSING_ELSE
-435                                 end
-                        MISSING_ELSE
-436                     
-437                                 //------------------------------------------------
-438                                 // Write Data Handshake
-439                                 //------------------------------------------------
-440        1/1                      if(!w_hs_done)
-441                                 begin
-442        1/1                          if(axi_wvalid && axi_wready)
-443                                     begin
-444        1/1                              axi_wvalid <= 1'b0;
-445        1/1                              w_hs_done  <= 1'b1;
-446                                     end
-                        MISSING_ELSE
-447                                 end
-                        MISSING_ELSE
-448                     
-449                                 //------------------------------------------------
-450                                 // Both Handshakes Completed
-451                                 //------------------------------------------------
-452        1/1                      if(aw_done_now && w_done_now)
-453                                 begin
-454        1/1                          state <= WRITE_RESP;
-455                                 end
-                        MISSING_ELSE
-456                     
-457                             end
-458                     
-459                             //---------------------------------------------------------
-460                             // WRITE RESPONSE
-461                             //---------------------------------------------------------
-462                     
-463                             WRITE_RESP:
-464                             begin
-465                     
-466        1/1                      if(axi_bvalid && axi_bready)
-467                                 begin
-468                     
-469                                     //--------------------------------------------
-470                                     // Successful Write
-471                                     //--------------------------------------------
-472        1/1                          if(axi_bresp == `AXI_RESP_OKAY)
-473                                     begin
-474                                         // store_fault already defaulted to 0 above
-475                                     end
-476                                     //--------------------------------------------
-477                                     // Write Error
-478                                     //--------------------------------------------
-479                                     else
-480                                     begin
-481        1/1                              store_fault <= 1'b1;
-482                                     end
-483                     
-484        1/1                          state <= IDLE;
-485                     
-486                                 end
-                        MISSING_ELSE
-487                     
-488                             end
-489                     
-490                             //---------------------------------------------------------
-491                             // FAULT (misaligned access — held for stall_d consistency,
-492                             // never touched the AXI bus)
-493                             //---------------------------------------------------------
-494                     
-495                             FAULT:
-496                             begin
-497        1/1                      state <= IDLE;
-498                             end
-499                     
-500                             //---------------------------------------------------------
-501                             // DEFAULT
-502                             //---------------------------------------------------------
-503                     
-504                             default:
-505                             begin
-506        0/1     ==>              state <= IDLE;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : DataBus_AXI4Lite
 
                Total   Covered  Percent
-Conditions         59       54    91.53
-Logical            59       54    91.53
+Conditions         95       81    85.26
+Logical            95       81    85.26
 Non-Logical         0        0
 Event               0        0
 
- LINE       374
+ LINE       101
+ EXPRESSION (((state == READ_DATA) && axi_rvalid && axi_rready) || ((state == WRITE_RESP) && axi_bvalid && axi_bready))
+             -------------------------1------------------------    -------------------------2-------------------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       101
+ SUB-EXPRESSION ((state == READ_DATA) && axi_rvalid && axi_rready)
+                 ----------1---------    -----2----    -----3----
+
+-1- -2- -3- Status
+ 0   1   1  Not Covered
+ 1   0   1  Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       101
+ SUB-EXPRESSION (state == READ_DATA)
+                ----------1---------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       101
+ SUB-EXPRESSION ((state == WRITE_RESP) && axi_bvalid && axi_bready)
+                 ----------1----------    -----2----    -----3----
+
+-1- -2- -3- Status
+ 0   1   1  Not Covered
+ 1   0   1  Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       101
+ SUB-EXPRESSION (state == WRITE_RESP)
+                ----------1----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       236
+ EXPRESSION (mem_r && ((!just_completed)))
+             --1--    ---------2---------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       258
+ EXPRESSION (mem_wr && ((!just_completed)))
+             ---1--    ---------2---------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       287
  EXPRESSION (axi_arvalid && axi_arready)
              -----1-----    -----2-----
 
@@ -472,7 +482,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       392
+ LINE       297
  EXPRESSION (axi_rvalid && axi_rready)
              -----1----    -----2----
 
@@ -481,7 +491,7 @@ Event               0        0
  1   0  Not Covered
  1   1  Covered
 
- LINE       398
+ LINE       300
  EXPRESSION (axi_rresp == 2'b0)
             ---------1---------
 
@@ -489,7 +499,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       430
+ LINE       322
  EXPRESSION (axi_awvalid && axi_awready)
              -----1-----    -----2-----
 
@@ -498,7 +508,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       442
+ LINE       332
  EXPRESSION (axi_wvalid && axi_wready)
              -----1----    -----2----
 
@@ -507,7 +517,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       452
+ LINE       340
  EXPRESSION (aw_done_now && w_done_now)
              -----1-----    -----2----
 
@@ -516,7 +526,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       466
+ LINE       350
  EXPRESSION (axi_bvalid && axi_bready)
              -----1----    -----2----
 
@@ -525,15 +535,33 @@ Event               0        0
  1   0  Not Covered
  1   1  Covered
 
- LINE       472
- EXPRESSION (axi_bresp == 2'b0)
+ LINE       353
+ EXPRESSION (axi_bresp != 2'b0)
             ---------1---------
 
 -1- Status
  0  Covered
  1  Covered
 
- LINE       110
+ LINE       383
+ EXPRESSION ((state == READ_DATA) && axi_rvalid && axi_rready)
+             ----------1---------    -----2----    -----3----
+
+-1- -2- -3- Status
+ 0   1   1  Not Covered
+ 1   0   1  Covered
+ 1   1   0  Not Covered
+ 1   1   1  Covered
+
+ LINE       383
+ SUB-EXPRESSION (state == READ_DATA)
+                ----------1---------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       81
  EXPRESSION (state == READ_DATA)
             ----------1---------
 
@@ -541,7 +569,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       112
+ LINE       82
  EXPRESSION (state == WRITE_RESP)
             ----------1----------
 
@@ -549,15 +577,42 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       118
- EXPRESSION (state != IDLE)
-            -------1-------
+ LINE       106
+ EXPRESSION ((state != IDLE) || ((mem_r || mem_wr) && ((!just_completed))))
+             -------1-------    ---------------------2--------------------
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       106
+ SUB-EXPRESSION (state != IDLE)
+                -------1-------
 
 -1- Status
  0  Covered
  1  Covered
 
- LINE       125
+ LINE       106
+ SUB-EXPRESSION ((mem_r || mem_wr) && ((!just_completed)))
+                 --------1--------    ---------2---------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Not Covered
+ 1   1  Covered
+
+ LINE       106
+ SUB-EXPRESSION (mem_r || mem_wr)
+                 --1--    ---2--
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+ LINE       111
  EXPRESSION (aw_hs_done || (axi_awvalid && axi_awready))
              -----1----    --------------2-------------
 
@@ -566,7 +621,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       125
+ LINE       111
  SUB-EXPRESSION (axi_awvalid && axi_awready)
                  -----1-----    -----2-----
 
@@ -575,7 +630,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       126
+ LINE       112
  EXPRESSION (w_hs_done || (axi_wvalid && axi_wready))
              ----1----    -------------2------------
 
@@ -584,7 +639,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       126
+ LINE       112
  SUB-EXPRESSION (axi_wvalid && axi_wready)
                  -----1----    -----2----
 
@@ -593,7 +648,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       136
+ LINE       117
  EXPRESSION ((mem_size[1] && (alu_result[1:0] != 2'b0)) || ((mem_size == 2'b1) && alu_result[0]))
              ---------------------1--------------------    ------------------2------------------
 
@@ -602,7 +657,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       136
+ LINE       117
  SUB-EXPRESSION (mem_size[1] && (alu_result[1:0] != 2'b0))
                  -----1-----    ------------2------------
 
@@ -611,7 +666,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       136
+ LINE       117
  SUB-EXPRESSION (alu_result[1:0] != 2'b0)
                 ------------1------------
 
@@ -619,7 +674,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       136
+ LINE       117
  SUB-EXPRESSION ((mem_size == 2'b1) && alu_result[0])
                  ---------1--------    ------2------
 
@@ -628,7 +683,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       136
+ LINE       117
  SUB-EXPRESSION (mem_size == 2'b1)
                 ---------1--------
 
@@ -636,7 +691,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       139
+ LINE       120
  EXPRESSION (mem_r && misaligned)
              --1--    -----2----
 
@@ -645,7 +700,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       140
+ LINE       121
  EXPRESSION (mem_wr && misaligned)
              ---1--    -----2----
 
@@ -657,10 +712,10 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : DataBus_AXI4Lite
                 Total Covered Percent 
-Totals          44    44      100.00  
-Total Bits      722   722     100.00  
-Total Bits 0->1 361   361     100.00  
-Total Bits 1->0 361   361     100.00  
+Totals          45    45      100.00  
+Total Bits      724   724     100.00  
+Total Bits 0->1 362   362     100.00  
+Total Bits 1->0 362   362     100.00  
 
                               
 Ports          30  30  100.00 
@@ -669,10 +724,10 @@ Port Bits 0->1 254 254 100.00
 Port Bits 1->0 254 254 100.00 
 
                                 
-Signals          14  14  100.00 
-Signal Bits      214 214 100.00 
-Signal Bits 0->1 107 107 100.00 
-Signal Bits 1->0 107 107 100.00 
+Signals          15  15  100.00 
+Signal Bits      216 216 100.00 
+Signal Bits 0->1 108 108 100.00 
+Signal Bits 1->0 108 108 100.00 
 
 Port Details
                  Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -715,6 +770,7 @@ aw_hs_done           Yes    Yes         Yes
 w_hs_done            Yes    Yes         Yes         
 load_funct3_r[2:0]   Yes    Yes         Yes         
 load_byte_addr[1:0]  Yes    Yes         Yes         
+just_completed       Yes    Yes         Yes         
 aw_done_now          Yes    Yes         Yes         
 w_done_now           Yes    Yes         Yes         
 misaligned           Yes    Yes         Yes         
@@ -730,75 +786,92 @@ FSM Coverage for Module : DataBus_AXI4Lite
 Summary for FSM :: state
             Total Covered Percent                         
 States      6     6       100.00  (Not included in score) 
-Transitions 10    8       80.00                           
+Transitions 10    10      100.00                          
 Sequences   0     0                                       
 
 State, Transition and Sequence Details for FSM :: state
 -------------------------------------------------------------------------------
 states     Line No. Covered 
-FAULT      316      Covered 
-IDLE       237      Covered 
-READ_ADDR  328      Covered 
-READ_DATA  379      Covered 
-WRITE_REQ  359      Covered 
-WRITE_RESP 454      Covered 
+FAULT      242      Covered 
+IDLE       189      Covered 
+READ_ADDR  252      Covered 
+READ_DATA  290      Covered 
+WRITE_REQ  277      Covered 
+WRITE_RESP 342      Covered 
 
-transitions           Line No. Covered     
-FAULT->IDLE           237      Covered     
-IDLE->FAULT           316      Covered     
-IDLE->READ_ADDR       328      Covered     
-IDLE->WRITE_REQ       359      Covered     
-READ_ADDR->IDLE       237      Not Covered 
-READ_ADDR->READ_DATA  379      Covered     
-READ_DATA->IDLE       237      Covered     
-WRITE_REQ->IDLE       237      Not Covered 
-WRITE_REQ->WRITE_RESP 454      Covered     
-WRITE_RESP->IDLE      237      Covered     
+transitions           Line No. Covered 
+FAULT->IDLE           189      Covered 
+IDLE->FAULT           242      Covered 
+IDLE->READ_ADDR       252      Covered 
+IDLE->WRITE_REQ       277      Covered 
+READ_ADDR->IDLE       189      Covered 
+READ_ADDR->READ_DATA  290      Covered 
+READ_DATA->IDLE       189      Covered 
+WRITE_REQ->IDLE       189      Covered 
+WRITE_REQ->WRITE_RESP 342      Covered 
+WRITE_RESP->IDLE      189      Covered 
 
 
 -------------------------------------------------------------------------------
 Branch Coverage for Module : DataBus_AXI4Lite
          Line No. Total Covered Percent 
-Branches          37    36      97.30   
-CASE     153      7     7       100.00  
-CASE     213      6     6       100.00  
-IF       230      24    23      95.83   
+Branches          42    41      97.62   
+IF       98       2     2       100.00  
+CASE     130      7     7       100.00  
+CASE     172      6     6       100.00  
+IF       186      24    24      100.00  
+IF       383      3     2       66.67   
 
 
-153            case(mem_size)
+98             if (!rst_n) begin
                -1-  
-154        
-155                `MEM_SIZE_BYTE:
-156                begin
-157                    case(alu_result[1:0])
+99                 just_completed <= 1'b0;
+                   ==>
+100            end else begin
+101                just_completed <= (state == READ_DATA  && axi_rvalid && axi_rready) ||
+                   ==>
+
+Branches:
+
+-1- Status  
+1   Covered 
+0   Covered 
+
+
+130            case(mem_size)
+               -1-  
+131        
+132                `MEM_SIZE_BYTE:
+133                begin
+134                    case(alu_result[1:0])
                        -2-  
-158                        2'b00:   wstrb_gen = `WSTRB_BYTE0;
+135                        2'b00:   wstrb_gen = `WSTRB_BYTE0;
                            ==>
-159                        2'b01:   wstrb_gen = `WSTRB_BYTE1;
+136                        2'b01:   wstrb_gen = `WSTRB_BYTE1;
                            ==>
-160                        2'b10:   wstrb_gen = `WSTRB_BYTE2;
+137                        2'b10:   wstrb_gen = `WSTRB_BYTE2;
                            ==>
-161                        default: wstrb_gen = `WSTRB_BYTE3;
+138                        default: wstrb_gen = `WSTRB_BYTE3;
                            ==>
-162                    endcase
-163                    wdata_gen = {4{rd2[7:0]}};
-164                end
-165        
-166                `MEM_SIZE_HALF:
-167                begin
-168                    case(alu_result[1])
+139                    endcase
+140                    wdata_gen = {4{rd2[7:0]}};      // repeat byte on all lanes
+141                end
+142        
+143                `MEM_SIZE_HALF:
+144                begin
+145                    case(alu_result[1])
                        -3-  
-169                        1'b0:    wstrb_gen = `WSTRB_HALF_LOW;
+146                        1'b0:    wstrb_gen = `WSTRB_HALF_LOW;
                            ==>
-170                        default: wstrb_gen = `WSTRB_HALF_HIGH;
+147                        default: wstrb_gen = `WSTRB_HALF_HIGH;
                            ==>
-171                    endcase
-172                    wdata_gen = {2{rd2[15:0]}};
-173                end
-174        
-175                default: // word
-176                begin
-177                    wstrb_gen = {(DATA_WIDTH/8){1'b1}};
+148                    endcase
+149                    wdata_gen = {2{rd2[15:0]}};     // repeat half on both lanes
+150                end
+151        
+152                default: // word
+153                begin
+154                    wstrb_gen = {(DATA_WIDTH/8){1'b1}};
                        ==>
 
 Branches:
@@ -813,19 +886,19 @@ Branches:
 default -       -       Covered 
 
 
-213            case(load_funct3_r)
+172            case(load_funct3_r)
                -1-  
-214                3'b000:  load_value_ext = {{24{load_byte_sel[7]}},  load_byte_sel};  // LB
+173                3'b000:  load_value_ext = {{24{load_byte_sel[7]}},  load_byte_sel};  // LB
                    ==>
-215                3'b001:  load_value_ext = {{16{load_half_sel[15]}}, load_half_sel};  // LH
+174                3'b001:  load_value_ext = {{16{load_half_sel[15]}}, load_half_sel};  // LH
                    ==>
-216                3'b010:  load_value_ext = axi_rdata;                                 // LW
+175                3'b010:  load_value_ext = axi_rdata;                                 // LW
                    ==>
-217                3'b100:  load_value_ext = {24'b0, load_byte_sel};                    // LBU
+176                3'b100:  load_value_ext = {24'b0, load_byte_sel};                    // LBU
                    ==>
-218                3'b101:  load_value_ext = {16'b0, load_half_sel};                    // LHU
+177                3'b101:  load_value_ext = {16'b0, load_half_sel};                    // LHU
                    ==>
-219                default: load_value_ext = axi_rdata;                                 // unreachable for valid loads
+178                default: load_value_ext = axi_rdata;                                 // not expected
                    ==>
 
 Branches:
@@ -839,360 +912,292 @@ Branches:
 default Covered 
 
 
-230            if(!rst_n)
+186            if(!rst_n)
                -1-  
-231            begin
-232        
-233                //--------------------------------------------------
-234                // FSM
-235                //--------------------------------------------------
-236        
-237                state <= IDLE;
+187            begin
+188        
+189                state <= IDLE;
                    ==>
-238        
-239                //--------------------------------------------------
-240                // Read Address Channel
-241                //--------------------------------------------------
-242        
-243                axi_araddr  <= {ADDR_WIDTH{1'b0}};
-244                axi_arvalid <= 1'b0;
-245        
-246                //--------------------------------------------------
-247                // Write Address Channel
-248                //--------------------------------------------------
-249        
-250                axi_awaddr  <= {ADDR_WIDTH{1'b0}};
-251                axi_awvalid <= 1'b0;
-252        
-253                //--------------------------------------------------
-254                // Write Data Channel
-255                //--------------------------------------------------
-256        
-257                axi_wdata   <= {DATA_WIDTH{1'b0}};
-258                axi_wstrb   <= {(DATA_WIDTH/8){1'b0}};
-259                axi_wvalid  <= 1'b0;
-260        
-261                //--------------------------------------------------
-262                // Handshake Flags
-263                //--------------------------------------------------
-264        
-265                aw_hs_done <= 1'b0;
-266                w_hs_done  <= 1'b0;
-267        
-268                load_funct3_r  <= 3'b000;
-269                load_byte_addr <= 2'b00;
-270        
-271                load_data   <= {DATA_WIDTH{1'b0}};
-272                load_fault  <= 1'b0;
-273                store_fault <= 1'b0;
-274        
-275            end
-276            else
-277            begin
-278        
-279                //--------------------------------------------------
-280                // Default: load_fault / store_fault are 1-cycle pulses.
-281                // Clear them every cycle here; the branches below
-282                // re-assert 1'b1 only on the cycle a fault actually
-283                // occurs (misaligned dispatch in IDLE, or an error
-284                // response in READ_DATA / WRITE_RESP). Nonblocking
-285                // assignment ordering means any re-assertion below
-286                // overrides this default for the current edge.
-287                //--------------------------------------------------
-288        
-289                load_fault  <= 1'b0;
-290                store_fault <= 1'b0;
-291        
-292                case(state)
+190        
+191                // Read address channel
+192                axi_araddr  <= {ADDR_WIDTH{1'b0}};
+193                axi_arvalid <= 1'b0;
+194        
+195                // Write address channel
+196                axi_awaddr  <= {ADDR_WIDTH{1'b0}};
+197                axi_awvalid <= 1'b0;
+198        
+199                // Write data channel
+200                axi_wdata   <= {DATA_WIDTH{1'b0}};
+201                axi_wstrb   <= {(DATA_WIDTH/8){1'b0}};
+202                axi_wvalid  <= 1'b0;
+203        
+204                // Handshake flags
+205                aw_hs_done <= 1'b0;
+206                w_hs_done  <= 1'b0;
+207        
+208                load_funct3_r  <= 3'b000;
+209                load_byte_addr <= 2'b00;
+210        
+211                load_data   <= {DATA_WIDTH{1'b0}};
+212                load_fault  <= 1'b0;
+213                store_fault <= 1'b0;
+214        
+215            end
+216            else
+217            begin
+218        
+219                // Faults are 1-cycle pulses: clear every cycle, set only on an AXI error.
+220                // Misaligned accesses do not set these (misalign_load/store handle them),
+221                // so only one trap is raised.
+222                load_fault  <= 1'b0;
+223                store_fault <= 1'b0;
+224        
+225                case(state)
                    -2-  
-293        
-294                //---------------------------------------------------------
-295                // IDLE
-296                //---------------------------------------------------------
-297        
-298                IDLE:
-299                begin
-300        
-301                    axi_arvalid <= 1'b0;
-302                    axi_awvalid <= 1'b0;
-303                    axi_wvalid  <= 1'b0;
-304        
-305                    //------------------------------------------------
-306                    // READ REQUEST
-307                    //------------------------------------------------
-308        
-309                    if(mem_r)
+226        
+227                // ---------------- IDLE ----------------
+228                IDLE:
+229                begin
+230        
+231                    axi_arvalid <= 1'b0;
+232                    axi_awvalid <= 1'b0;
+233                    axi_wvalid  <= 1'b0;
+234        
+235                    // Read request
+236                    if(mem_r && !just_completed)
                        -3-  
-310                    begin
-311        
-312                        if(misaligned)
+237                    begin
+238        
+239                        if(misaligned)
                            -4-  
-313                        begin
-314                            load_fault <= 1'b1;
+240                        begin
+241                            load_data <= {DATA_WIDTH{1'b0}};
                                ==>
-315                            load_data  <= {DATA_WIDTH{1'b0}};
-316                            state      <= FAULT;
-317                        end
-318                        else
-319                        begin
-320        
-321                            axi_araddr  <= alu_result;
+242                            state     <= FAULT;
+243                        end
+244                        else
+245                        begin
+246                            axi_araddr  <= alu_result;
                                ==>
-322                            axi_arvalid <= 1'b1;
-323        
-324                            // Latch load context for extraction once data returns
-325                            load_funct3_r  <= funct3;
-326                            load_byte_addr <= alu_result[1:0];
-327        
-328                            state <= READ_ADDR;
-329        
-330                        end
-331        
-332                    end
-333        
-334                    //------------------------------------------------
-335                    // WRITE REQUEST
-336                    //------------------------------------------------
-337        
-338                    else if(mem_wr)
+247                            axi_arvalid <= 1'b1;
+248        
+249                            load_funct3_r  <= funct3;           // remember type for extraction
+250                            load_byte_addr <= alu_result[1:0];
+251        
+252                            state <= READ_ADDR;
+253                        end
+254        
+255                    end
+256        
+257                    // Write request
+258                    else if(mem_wr && !just_completed)
                             -5-  
-339                    begin
-340        
-341                        if(misaligned)
+259                    begin
+260        
+261                        if(misaligned)
                            -6-  
-342                        begin
-343                            store_fault <= 1'b1;
+262                        begin
+263                            state <= FAULT;
                                ==>
-344                            state       <= FAULT;
-345                        end
-346                        else
-347                        begin
-348        
-349                            axi_awaddr  <= alu_result;
+264                        end
+265                        else
+266                        begin
+267                            axi_awaddr  <= alu_result;
                                ==>
-350                            axi_awvalid <= 1'b1;
-351        
-352                            axi_wdata   <= wdata_gen;
-353                            axi_wstrb   <= wstrb_gen;
-354                            axi_wvalid  <= 1'b1;
-355        
-356                            aw_hs_done <= 1'b0;
-357                            w_hs_done  <= 1'b0;
-358        
-359                            state <= WRITE_REQ;
-360        
-361                        end
-362        
-363                    end
+268                            axi_awvalid <= 1'b1;
+269        
+270                            axi_wdata   <= wdata_gen;
+271                            axi_wstrb   <= wstrb_gen;
+272                            axi_wvalid  <= 1'b1;
+273        
+274                            aw_hs_done <= 1'b0;
+275                            w_hs_done  <= 1'b0;
+276        
+277                            state <= WRITE_REQ;
+278                        end
+279        
+280                    end
                        MISSING_ELSE
                        ==>
-364        
-365                end
-366        
-367                //---------------------------------------------------------
-368                // READ ADDRESS
-369                //---------------------------------------------------------
-370        
-371                READ_ADDR:
-372                begin
-373        
-374                    if(axi_arvalid && axi_arready)
+281        
+282                end
+283        
+284                // ---------------- READ_ADDR ----------------
+285                READ_ADDR:
+286                begin
+287                    if(axi_arvalid && axi_arready)
                        -7-  
-375                    begin
-376        
-377                        axi_arvalid <= 1'b0;
+288                    begin
+289                        axi_arvalid <= 1'b0;
                            ==>
-378        
-379                        state <= READ_DATA;
-380        
-381                    end
+290                        state       <= READ_DATA;
+291                    end
                        MISSING_ELSE
                        ==>
-382        
-383                end
-384        
-385                //---------------------------------------------------------
-386                // READ DATA
-387                //---------------------------------------------------------
-388        
-389                READ_DATA:
-390                begin
-391        
-392                    if(axi_rvalid && axi_rready)
+292                end
+293        
+294                // ---------------- READ_DATA ----------------
+295                READ_DATA:
+296                begin
+297                    if(axi_rvalid && axi_rready)
                        -8-  
-393                    begin
-394        
-395                        //--------------------------------------------
-396                        // Successful Read
-397                        //--------------------------------------------
-398                        if(axi_rresp == `AXI_RESP_OKAY)
+298                    begin
+299        
+300                        if(axi_rresp == `AXI_RESP_OKAY)
                            -9-  
-399                        begin
-400                            load_data  <= load_value_ext;
+301                        begin
+302                            load_data <= load_value_ext;        // good read
                                ==>
-401                        end
-402                        //--------------------------------------------
-403                        // Read Error
-404                        //--------------------------------------------
-405                        else
-406                        begin
-407                            load_data  <= {DATA_WIDTH{1'b0}};
+303                        end
+304                        else
+305                        begin
+306                            load_data  <= {DATA_WIDTH{1'b0}};   // read error
                                ==>
-408                            load_fault <= 1'b1;
-409                        end
-410        
-411                        state <= IDLE;
-412        
-413                    end
+307                            load_fault <= 1'b1;
+308                        end
+309        
+310                        state <= IDLE;
+311        
+312                    end
                        MISSING_ELSE
                        ==>
-414        
-415                end
-416        
-417                //---------------------------------------------------------
-418                // WRITE REQUEST
-419                //---------------------------------------------------------
-420        
-421                WRITE_REQ:
-422                begin
-423        
-424                    //------------------------------------------------
-425                    // Address Handshake
-426                    //------------------------------------------------
-427        
-428                    if(!aw_hs_done)
+313                end
+314        
+315                // ---------------- WRITE_REQ ----------------
+316                WRITE_REQ:
+317                begin
+318        
+319                    // Address handshake
+320                    if(!aw_hs_done)
                        -10-  
-429                    begin
-430                        if(axi_awvalid && axi_awready)
+321                    begin
+322                        if(axi_awvalid && axi_awready)
                            -11-  
-431                        begin
-432                            axi_awvalid <= 1'b0;
+323                        begin
+324                            axi_awvalid <= 1'b0;
                                ==>
-433                            aw_hs_done  <= 1'b1;
-434                        end
+325                            aw_hs_done  <= 1'b1;
+326                        end
                            MISSING_ELSE
                            ==>
-435                    end
+327                    end
                        MISSING_ELSE
                        ==>
-436        
-437                    //------------------------------------------------
-438                    // Write Data Handshake
-439                    //------------------------------------------------
-440                    if(!w_hs_done)
+328        
+329                    // Data handshake
+330                    if(!w_hs_done)
                        -12-  
-441                    begin
-442                        if(axi_wvalid && axi_wready)
+331                    begin
+332                        if(axi_wvalid && axi_wready)
                            -13-  
-443                        begin
-444                            axi_wvalid <= 1'b0;
+333                        begin
+334                            axi_wvalid <= 1'b0;
                                ==>
-445                            w_hs_done  <= 1'b1;
-446                        end
+335                            w_hs_done  <= 1'b1;
+336                        end
                            MISSING_ELSE
                            ==>
-447                    end
+337                    end
                        MISSING_ELSE
                        ==>
-448        
-449                    //------------------------------------------------
-450                    // Both Handshakes Completed
-451                    //------------------------------------------------
-452                    if(aw_done_now && w_done_now)
+338        
+339                    // Both done, wait for response
+340                    if(aw_done_now && w_done_now)
                        -14-  
-453                    begin
-454                        state <= WRITE_RESP;
+341                    begin
+342                        state <= WRITE_RESP;
                            ==>
-455                    end
+343                    end
                        MISSING_ELSE
                        ==>
-456        
-457                end
-458        
-459                //---------------------------------------------------------
-460                // WRITE RESPONSE
-461                //---------------------------------------------------------
-462        
-463                WRITE_RESP:
-464                begin
-465        
-466                    if(axi_bvalid && axi_bready)
+344        
+345                end
+346        
+347                // ---------------- WRITE_RESP ----------------
+348                WRITE_RESP:
+349                begin
+350                    if(axi_bvalid && axi_bready)
                        -15-  
-467                    begin
-468        
-469                        //--------------------------------------------
-470                        // Successful Write
-471                        //--------------------------------------------
-472                        if(axi_bresp == `AXI_RESP_OKAY)
+351                    begin
+352        
+353                        if(axi_bresp != `AXI_RESP_OKAY)
                            -16-  
-                           ==>
-473                        begin
-474                            // store_fault already defaulted to 0 above
-475                        end
-476                        //--------------------------------------------
-477                        // Write Error
-478                        //--------------------------------------------
-479                        else
-480                        begin
-481                            store_fault <= 1'b1;
+354                        begin
+355                            store_fault <= 1'b1;                // write error
                                ==>
-482                        end
-483        
-484                        state <= IDLE;
-485        
-486                    end
+356                        end
+                           MISSING_ELSE
+                           ==>
+357        
+358                        state <= IDLE;
+359        
+360                    end
                        MISSING_ELSE
                        ==>
-487        
-488                end
-489        
-490                //---------------------------------------------------------
-491                // FAULT (misaligned access — held for stall_d consistency,
-492                // never touched the AXI bus)
-493                //---------------------------------------------------------
-494        
-495                FAULT:
-496                begin
-497                    state <= IDLE;
+361                end
+362        
+363                // ---------------- FAULT ----------------
+364                // Misaligned access: hold one cycle (keeps stall_d consistent), no AXI traffic
+365                FAULT:
+366                begin
+367                    state <= IDLE;
                        ==>
-498                end
-499        
-500                //---------------------------------------------------------
-501                // DEFAULT
-502                //---------------------------------------------------------
-503        
-504                default:
-505                begin
-506                    state <= IDLE;
+368                end
+369        
+370                default:
+371                begin
+372                    state <= IDLE;
                        ==>
 
 Branches:
 
--1- -2-         -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- Status      
-1   -           -   -   -   -   -   -   -   -    -    -    -    -    -    -    Covered     
-0   IDLE        1   1   -   -   -   -   -   -    -    -    -    -    -    -    Covered     
-0   IDLE        1   0   -   -   -   -   -   -    -    -    -    -    -    -    Covered     
-0   IDLE        0   -   1   1   -   -   -   -    -    -    -    -    -    -    Covered     
-0   IDLE        0   -   1   0   -   -   -   -    -    -    -    -    -    -    Covered     
-0   IDLE        0   -   0   -   -   -   -   -    -    -    -    -    -    -    Covered     
-0   READ_ADDR   -   -   -   -   1   -   -   -    -    -    -    -    -    -    Covered     
-0   READ_ADDR   -   -   -   -   0   -   -   -    -    -    -    -    -    -    Covered     
-0   READ_DATA   -   -   -   -   -   1   1   -    -    -    -    -    -    -    Covered     
-0   READ_DATA   -   -   -   -   -   1   0   -    -    -    -    -    -    -    Covered     
-0   READ_DATA   -   -   -   -   -   0   -   -    -    -    -    -    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   1    1    -    -    -    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   1    0    -    -    -    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   0    -    -    -    -    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   -    -    1    1    -    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   -    -    1    0    -    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   -    -    0    -    -    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   -    -    -    -    1    -    -    Covered     
-0   WRITE_REQ   -   -   -   -   -   -   -   -    -    -    -    0    -    -    Covered     
-0   WRITE_RESP  -   -   -   -   -   -   -   -    -    -    -    -    1    1    Covered     
-0   WRITE_RESP  -   -   -   -   -   -   -   -    -    -    -    -    1    0    Covered     
-0   WRITE_RESP  -   -   -   -   -   -   -   -    -    -    -    -    0    -    Covered     
-0   FAULT       -   -   -   -   -   -   -   -    -    -    -    -    -    -    Covered     
-0   default     -   -   -   -   -   -   -   -    -    -    -    -    -    -    Not Covered 
+-1- -2-         -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- Status  
+1   -           -   -   -   -   -   -   -   -    -    -    -    -    -    -    Covered 
+0   IDLE        1   1   -   -   -   -   -   -    -    -    -    -    -    -    Covered 
+0   IDLE        1   0   -   -   -   -   -   -    -    -    -    -    -    -    Covered 
+0   IDLE        0   -   1   1   -   -   -   -    -    -    -    -    -    -    Covered 
+0   IDLE        0   -   1   0   -   -   -   -    -    -    -    -    -    -    Covered 
+0   IDLE        0   -   0   -   -   -   -   -    -    -    -    -    -    -    Covered 
+0   READ_ADDR   -   -   -   -   1   -   -   -    -    -    -    -    -    -    Covered 
+0   READ_ADDR   -   -   -   -   0   -   -   -    -    -    -    -    -    -    Covered 
+0   READ_DATA   -   -   -   -   -   1   1   -    -    -    -    -    -    -    Covered 
+0   READ_DATA   -   -   -   -   -   1   0   -    -    -    -    -    -    -    Covered 
+0   READ_DATA   -   -   -   -   -   0   -   -    -    -    -    -    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   1    1    -    -    -    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   1    0    -    -    -    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   0    -    -    -    -    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   -    -    1    1    -    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   -    -    1    0    -    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   -    -    0    -    -    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   -    -    -    -    1    -    -    Covered 
+0   WRITE_REQ   -   -   -   -   -   -   -   -    -    -    -    0    -    -    Covered 
+0   WRITE_RESP  -   -   -   -   -   -   -   -    -    -    -    -    1    1    Covered 
+0   WRITE_RESP  -   -   -   -   -   -   -   -    -    -    -    -    1    0    Covered 
+0   WRITE_RESP  -   -   -   -   -   -   -   -    -    -    -    -    0    -    Covered 
+0   FAULT       -   -   -   -   -   -   -   -    -    -    -    -    -    -    Covered 
+0   default     -   -   -   -   -   -   -   -    -    -    -    -    -    -    Covered 
+
+
+383            if (state==READ_DATA && axi_rvalid && axi_rready) begin
+               -1-  
+384                $display("[DRD] araddr=%h rdata=%h funct3=%b", axi_araddr, axi_rdata, load_funct3_r);
+385                if ((^axi_rdata) === 1'bx)
+                   -2-  
+386                    $display("[DRD] ^^^ X on read data above");
+                       ==>
+                       MISSING_ELSE
+                       ==>
+387            end
+               MISSING_ELSE
+               ==>
+
+Branches:
+
+-1- -2- Status      
+1   1   Not Covered 
+1   0   Covered     
+0   -   Covered     
 
 
 -------------------------------------------------------------------------------
@@ -1203,19 +1208,19 @@ Module Instance : DataBus_AXI4Lite_tb_top.dut
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.54  98.88  91.53 100.00  80.00  97.30 --     
+ 96.37  98.95  85.26 100.00 100.00  97.62 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 93.54  98.88  91.53 100.00  80.00  97.30 --     
+ 96.37  98.95  85.26 100.00 100.00  97.62 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
- 93.54  98.88  91.53 100.00  80.00  97.30 --     DataBus_AXI4Lite 
+ 96.37  98.95  85.26 100.00 100.00  97.62 --     DataBus_AXI4Lite 
 
 
 Parent : 
@@ -1258,8 +1263,8 @@ TOTAL                       14       14   100.00
 INITIAL            31        1        1   100.00
 ALWAYS             32        2        2   100.00
 INITIAL            35        5        5   100.00
-INITIAL           137        4        4   100.00
-INITIAL           148        2        2   100.00
+INITIAL           138        4        4   100.00
+INITIAL           149        2        2   100.00
 
 30                      
 31         1/1              initial clk = 1'b0;
@@ -1279,109 +1284,110 @@ INITIAL           148        2        2   100.00
 44                      
 45                          // whitebox FSM probe for the coverage collector
 46                          assign vif.fsm_state = dut.state;
-47                      
-48                          //-----------------------------------------------------------
-49                          // DUT
-50                          //-----------------------------------------------------------
-51                          DataBus_AXI4Lite #(
-52                              .ADDR_WIDTH  (ADDR_WIDTH),
-53                              .DATA_WIDTH  (DATA_WIDTH),
-54                              .STATE_WIDTH (STATE_WIDTH)
-55                          ) dut (
-56                              .clk            (clk),
-57                              .rst_n          (rst_n),
-58                      
-59                              .mem_r          (vif.mem_r),
-60                              .mem_wr         (vif.mem_wr),
-61                              .funct3         (vif.funct3),
-62                              .alu_result     (vif.alu_result),
-63                              .rd2            (vif.rd2),
-64                      
-65                              .load_data      (vif.load_data),
-66                              .stall_d        (vif.stall_d),
-67                              .load_fault     (vif.load_fault),
-68                              .store_fault    (vif.store_fault),
-69                              .misalign_load  (vif.misalign_load),
-70                              .misalign_store (vif.misalign_store),
-71                      
-72                              .axi_araddr     (vif.axi_araddr),
-73                              .axi_arvalid    (vif.axi_arvalid),
-74                              .axi_arready    (vif.axi_arready),
-75                      
-76                              .axi_rdata      (vif.axi_rdata),
-77                              .axi_rresp      (vif.axi_rresp),
-78                              .axi_rvalid     (vif.axi_rvalid),
-79                              .axi_rready     (vif.axi_rready),
-80                      
-81                              .axi_awaddr     (vif.axi_awaddr),
-82                              .axi_awvalid    (vif.axi_awvalid),
-83                              .axi_awready    (vif.axi_awready),
-84                      
-85                              .axi_wdata      (vif.axi_wdata),
-86                              .axi_wstrb      (vif.axi_wstrb),
-87                              .axi_wvalid     (vif.axi_wvalid),
-88                              .axi_wready     (vif.axi_wready),
-89                      
-90                              .axi_bresp      (vif.axi_bresp),
-91                              .axi_bvalid     (vif.axi_bvalid),
-92                              .axi_bready     (vif.axi_bready)
-93                          );
-94                      
-95                          //-----------------------------------------------------------
-96                          // Assertions (parallel checker, same signals as DUT)
-97                          //-----------------------------------------------------------
-98                          DataBus_AXI4Lite_assertion #(
-99                              .ADDR_WIDTH  (ADDR_WIDTH),
-100                             .DATA_WIDTH  (DATA_WIDTH),
-101                             .STATE_WIDTH (STATE_WIDTH)
-102                         ) assertions (
-103                             .clk             (clk),
-104                             .rst_n           (rst_n),
-105                             .mem_r           (vif.mem_r),
-106                             .mem_wr          (vif.mem_wr),
-107                             .funct3          (vif.funct3),
-108                             .alu_result      (vif.alu_result),
-109                             .stall_d         (vif.stall_d),
-110                             .load_fault      (vif.load_fault),
-111                             .store_fault     (vif.store_fault),
-112                             .misalign_load   (vif.misalign_load),
-113                             .misalign_store  (vif.misalign_store),
-114                             .axi_araddr      (vif.axi_araddr),
-115                             .axi_arvalid     (vif.axi_arvalid),
-116                             .axi_arready     (vif.axi_arready),
-117                             .axi_rvalid      (vif.axi_rvalid),
-118                             .axi_rready      (vif.axi_rready),
-119                             .axi_rresp       (vif.axi_rresp),
-120                             .axi_awaddr      (vif.axi_awaddr),
-121                             .axi_awvalid     (vif.axi_awvalid),
-122                             .axi_awready     (vif.axi_awready),
-123                             .axi_wdata       (vif.axi_wdata),
-124                             .axi_wstrb       (vif.axi_wstrb),
-125                             .axi_wvalid      (vif.axi_wvalid),
-126                             .axi_wready      (vif.axi_wready),
-127                             .axi_bvalid      (vif.axi_bvalid),
-128                             .axi_bready      (vif.axi_bready),
-129                             .axi_bresp       (vif.axi_bresp),
-130                             .fsm_state       (vif.fsm_state)
-131                         );
-132                     
-133                         //-----------------------------------------------------------
-134                         // UVM config_db handoff + run_test
-135                         //-----------------------------------------------------------
-136                         initial begin
-137        1/1                  uvm_config_db#(virtual DataBus_AXI4Lite_if.REQ_DRV)::set(null, "uvm_test_top.env.req_agt.*", "vif", vif);
-138        1/1                  uvm_config_db#(virtual DataBus_AXI4Lite_if.AXI_DRV)::set(null, "uvm_test_top.env.axi_agt.*", "vif", vif);
-139        1/1                  uvm_config_db#(virtual DataBus_AXI4Lite_if.MON)::set(null, "uvm_test_top.env.*", "vif", vif);
-140                     
-141        1/1                  run_test();
-142                         end
-143                     
-144                         //-----------------------------------------------------------
-145                         // Waveform dump
-146                         //-----------------------------------------------------------
-147                         initial begin
-148        1/1                  $fsdbDumpfile("databus.fsdb");
-149        1/1                  $fsdbDumpvars(0, DataBus_AXI4Lite_tb_top);
+47                          assign vif.just_completed = dut.just_completed;
+48                      
+49                          //-----------------------------------------------------------
+50                          // DUT
+51                          //-----------------------------------------------------------
+52                          DataBus_AXI4Lite #(
+53                              .ADDR_WIDTH  (ADDR_WIDTH),
+54                              .DATA_WIDTH  (DATA_WIDTH),
+55                              .STATE_WIDTH (STATE_WIDTH)
+56                          ) dut (
+57                              .clk            (clk),
+58                              .rst_n          (rst_n),
+59                      
+60                              .mem_r          (vif.mem_r),
+61                              .mem_wr         (vif.mem_wr),
+62                              .funct3         (vif.funct3),
+63                              .alu_result     (vif.alu_result),
+64                              .rd2            (vif.rd2),
+65                      
+66                              .load_data      (vif.load_data),
+67                              .stall_d        (vif.stall_d),
+68                              .load_fault     (vif.load_fault),
+69                              .store_fault    (vif.store_fault),
+70                              .misalign_load  (vif.misalign_load),
+71                              .misalign_store (vif.misalign_store),
+72                      
+73                              .axi_araddr     (vif.axi_araddr),
+74                              .axi_arvalid    (vif.axi_arvalid),
+75                              .axi_arready    (vif.axi_arready),
+76                      
+77                              .axi_rdata      (vif.axi_rdata),
+78                              .axi_rresp      (vif.axi_rresp),
+79                              .axi_rvalid     (vif.axi_rvalid),
+80                              .axi_rready     (vif.axi_rready),
+81                      
+82                              .axi_awaddr     (vif.axi_awaddr),
+83                              .axi_awvalid    (vif.axi_awvalid),
+84                              .axi_awready    (vif.axi_awready),
+85                      
+86                              .axi_wdata      (vif.axi_wdata),
+87                              .axi_wstrb      (vif.axi_wstrb),
+88                              .axi_wvalid     (vif.axi_wvalid),
+89                              .axi_wready     (vif.axi_wready),
+90                      
+91                              .axi_bresp      (vif.axi_bresp),
+92                              .axi_bvalid     (vif.axi_bvalid),
+93                              .axi_bready     (vif.axi_bready)
+94                          );
+95                      
+96                          //-----------------------------------------------------------
+97                          // Assertions (parallel checker, same signals as DUT)
+98                          //-----------------------------------------------------------
+99                          DataBus_AXI4Lite_assertion #(
+100                             .ADDR_WIDTH  (ADDR_WIDTH),
+101                             .DATA_WIDTH  (DATA_WIDTH),
+102                             .STATE_WIDTH (STATE_WIDTH)
+103                         ) assertions (
+104                             .clk             (clk),
+105                             .rst_n           (rst_n),
+106                             .mem_r           (vif.mem_r),
+107                             .mem_wr          (vif.mem_wr),
+108                             .funct3          (vif.funct3),
+109                             .alu_result      (vif.alu_result),
+110                             .stall_d         (vif.stall_d),
+111                             .load_fault      (vif.load_fault),
+112                             .store_fault     (vif.store_fault),
+113                             .misalign_load   (vif.misalign_load),
+114                             .misalign_store  (vif.misalign_store),
+115                             .axi_araddr      (vif.axi_araddr),
+116                             .axi_arvalid     (vif.axi_arvalid),
+117                             .axi_arready     (vif.axi_arready),
+118                             .axi_rvalid      (vif.axi_rvalid),
+119                             .axi_rready      (vif.axi_rready),
+120                             .axi_rresp       (vif.axi_rresp),
+121                             .axi_awaddr      (vif.axi_awaddr),
+122                             .axi_awvalid     (vif.axi_awvalid),
+123                             .axi_awready     (vif.axi_awready),
+124                             .axi_wdata       (vif.axi_wdata),
+125                             .axi_wstrb       (vif.axi_wstrb),
+126                             .axi_wvalid      (vif.axi_wvalid),
+127                             .axi_wready      (vif.axi_wready),
+128                             .axi_bvalid      (vif.axi_bvalid),
+129                             .axi_bready      (vif.axi_bready),
+130                             .axi_bresp       (vif.axi_bresp),
+131                             .fsm_state       (vif.fsm_state)
+132                         );
+133                     
+134                         //-----------------------------------------------------------
+135                         // UVM config_db handoff + run_test
+136                         //-----------------------------------------------------------
+137                         initial begin
+138        1/1                  uvm_config_db#(virtual DataBus_AXI4Lite_if.REQ_DRV)::set(null, "uvm_test_top.env.req_agt.*", "vif", vif);
+139        1/1                  uvm_config_db#(virtual DataBus_AXI4Lite_if.AXI_DRV)::set(null, "uvm_test_top.env.axi_agt.*", "vif", vif);
+140        1/1                  uvm_config_db#(virtual DataBus_AXI4Lite_if.MON)::set(null, "uvm_test_top.env.*", "vif", vif);
+141                     
+142        1/1                  run_test();
+143                         end
+144                     
+145                         //-----------------------------------------------------------
+146                         // Waveform dump
+147                         //-----------------------------------------------------------
+148                         initial begin
+149        1/1                  $fsdbDumpfile("databus.fsdb");
+150        1/1                  $fsdbDumpvars(0, DataBus_AXI4Lite_tb_top);
 
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : DataBus_AXI4Lite_tb_top
@@ -1417,7 +1423,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 94.90  99.03  93.06 100.00  80.00  97.30 100.00 
+ 97.29  99.08  87.04 100.00 100.00  97.62 100.00 
 
 
 Module : 
@@ -1436,7 +1442,7 @@ Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
 100.00 --     100.00 100.00 --     --     100.00 assertions 
- 93.54  98.88  91.53 100.00  80.00  97.30 --     dut        
+ 96.37  98.95  85.26 100.00 100.00  97.62 --     dut        
 100.00 --     --     100.00 --     --     --     vif        
 
 
@@ -1463,10 +1469,10 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : DataBus_AXI4Lite_if
                 Total Covered Percent 
-Totals          31    31      100.00  
-Total Bits      514   514     100.00  
-Total Bits 0->1 257   257     100.00  
-Total Bits 1->0 257   257     100.00  
+Totals          32    32      100.00  
+Total Bits      516   516     100.00  
+Total Bits 0->1 258   258     100.00  
+Total Bits 1->0 258   258     100.00  
 
                           
 Ports          2 2 100.00 
@@ -1475,10 +1481,10 @@ Port Bits 0->1 2 2 100.00
 Port Bits 1->0 2 2 100.00 
 
                                 
-Signals          29  29  100.00 
-Signal Bits      510 510 100.00 
-Signal Bits 0->1 255 255 100.00 
-Signal Bits 1->0 255 255 100.00 
+Signals          30  30  100.00 
+Signal Bits      512 512 100.00 
+Signal Bits 0->1 256 256 100.00 
+Signal Bits 1->0 256 256 100.00 
 
 Port Details
       Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -1516,6 +1522,7 @@ axi_bresp[1:0]   Yes    Yes         Yes
 axi_bvalid       Yes    Yes         Yes         
 axi_bready       Yes    Yes         Yes         
 fsm_state[2:0]   Yes    Yes         Yes         
+just_completed   Yes    Yes         Yes         
 
 
 -------------------------------------------------------------------------------
@@ -1696,18 +1703,18 @@ Total            12    12        100.00  12                100.00
 Assertion Details
 
 Name                                 Attempts Real Successes Failures Incomplete 
-a_arvalid_stable                     470843   211081         0        7          
-a_awvalid_stable                     470843   14715          0        9          
-a_load_fault_only_in_fault_or_read   470843   1494           0        0          
-a_no_arvalid_on_misaligned_read      470843   1331           0        0          
-a_no_awvalid_on_misaligned_write     470843   1115           0        0          
-a_no_illegal_state                   470843   470685         0        0          
-a_no_new_req_while_busy              470843   457798         0        0          
-a_reset_to_idle                      470843   187            0        0          
-a_stall_d_matches_busy               470843   457798         0        0          
-a_store_fault_only_in_fault_or_wresp 470843   1298           0        0          
-a_wdata_stable                       470843   214642         0        10         
-a_wvalid_stable                      470843   214642         0        10         
+a_arvalid_stable                     506881   215769         0        7          
+a_awvalid_stable                     506881   22036          0        9          
+a_load_fault_only_in_fault_or_read   506881   299            0        0          
+a_no_arvalid_on_misaligned_read      506881   1396           0        0          
+a_no_awvalid_on_misaligned_write     506881   1181           0        0          
+a_no_illegal_state                   506881   506615         1        0          
+a_no_new_req_while_busy              506881   493313         0        0          
+a_reset_to_idle                      506881   305            0        0          
+a_stall_d_matches_busy               506881   484629         0        0          
+a_store_fault_only_in_fault_or_wresp 506881   297            0        0          
+a_wdata_stable                       506881   222106         0        10         
+a_wvalid_stable                      506881   222106         0        10         
 
 
 -------------------------------------------------------------------------------

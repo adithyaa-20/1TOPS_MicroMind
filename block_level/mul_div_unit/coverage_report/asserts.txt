@@ -3,34 +3,34 @@ Assertions
 
 Assertions by Category
            ASSERT PROPERTIES SEQUENCES
-Total          10          5         0
-Category 0     10          5         0
+Total          15          6         0
+Category 0     15          6         0
 
 -------------------------------------------------------------------------------
 
 Assertions by Severity
            ASSERT PROPERTIES SEQUENCES
-Total          10          5         0
-Severity 0     10          5         0
+Total          15          6         0
+Severity 0     15          6         0
 
 -------------------------------------------------------------------------------
 
 Summary for Assertions
                  NUMBER PERCENT
-Total Number         10  100.00
-Uncovered             2   20.00
-Success               8   80.00
+Total Number         15  100.00
+Uncovered             2   13.33
+Success              13   86.67
 Failure               0    0.00
-Incomplete            0    0.00
-Without Attempts      2   20.00
+Incomplete            1    6.67
+Without Attempts      2   13.33
 
 -------------------------------------------------------------------------------
 
 Summary for Cover Properties
              NUMBER PERCENT
-Total Number      5  100.00
-Uncovered         1   20.00
-Matches           4   80.00
+Total Number      6  100.00
+Uncovered         1   16.67
+Matches           5   83.33
 
 -------------------------------------------------------------------------------
 
@@ -42,15 +42,24 @@ uvm_pkg.\uvm_reg_map::do_read .unnamed$$_0.unnamed$$_1         0        0       
 uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0        0              0        0          0
 
 Assertions Success:
-                        ASSERTIONS                        CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-MulDivUnit_tb_top.dut.u_assert.A01_normal_busy_duration          0        0    82451           2120        0          0
-MulDivUnit_tb_top.dut.u_assert.A02_special_one_cycle_busy        0        0    82451           1516        0          0
-MulDivUnit_tb_top.dut.u_assert.A03_mutual_exclusion              0        0    82451          82437        0          0
-MulDivUnit_tb_top.dut.u_assert.A04_result_stability              0        0    82451           3634        0          0
-MulDivUnit_tb_top.dut.u_assert.A05_no_restart_during_busy        0        0    82451          71485        0          0
-MulDivUnit_tb_top.dut.u_assert.A06_rst_clears_state              0        0    82451             14        0          0
-MulDivUnit_tb_top.dut.u_assert.A07_no_x_md_result                0        0    82451          82437        0          0
-MulDivUnit_tb_top.dut.u_assert.A08_no_x_md_busy                  0        0    82451          82437        0          0
+                         ASSERTIONS                          CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+MulDivUnit_tb_top.dut.u_assert.A01_normal_busy_duration             0        0   489525          12431        0          0
+MulDivUnit_tb_top.dut.u_assert.A02_special_one_cycle_busy           0        0   489525           8379        0          0
+MulDivUnit_tb_top.dut.u_assert.A03_mutual_exclusion                 0        0   489525         489267        0          0
+MulDivUnit_tb_top.dut.u_assert.A04_result_stability                 0        0   489525          20794        0          0
+MulDivUnit_tb_top.dut.u_assert.A05_no_restart_during_busy           0        0   489525         419796        0          0
+MulDivUnit_tb_top.dut.u_assert.A06_rst_clears_state                 0        0   489525            258        0          0
+MulDivUnit_tb_top.dut.u_assert.A07_no_x_md_result                   0        0   489525         489267        0          0
+MulDivUnit_tb_top.dut.u_assert.A08_no_x_md_busy                     0        0   489525         489267        0          0
+MulDivUnit_tb_top.dut.u_assert.A09_md_req_combinational             0        0   489525         489267        0          0
+MulDivUnit_tb_top.dut.u_assert.A10_no_reload_while_ctrl_held        0        0   489525            318        0          0
+MulDivUnit_tb_top.dut.u_assert.A11_rst_clears_op_issued             0        0   489525            258        0          0
+MulDivUnit_tb_top.dut.u_assert.A12_op_issued_clears_on_idle         0        0   489525         460676        0         44
+MulDivUnit_tb_top.dut.u_assert.A13_op_issued_holds                  0        0   489525           7475        0          0
+
+Assertions Incomplete:
+                         ASSERTIONS                         CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+MulDivUnit_tb_top.dut.u_assert.A12_op_issued_clears_on_idle        0        0   489525         460676        0         44
 
 Assertions Without Attempts:
                        ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
@@ -63,13 +72,14 @@ Detail Report for Cover Properties
 
 Cover Properties Uncovered:
              COVER PROPERTIES             CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
-MulDivUnit_tb_top.dut.u_assert.C_rst_busy        0        0    82451       0          0
+MulDivUnit_tb_top.dut.u_assert.C_rst_busy        0        0   489525       0          0
 
 Cover Properties Matches:
-              COVER PROPERTIES              CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
-MulDivUnit_tb_top.dut.u_assert.C_busy_fell         0        0    82451    3636          0
-MulDivUnit_tb_top.dut.u_assert.C_busy_high         0        0    82451   71494          0
-MulDivUnit_tb_top.dut.u_assert.C_normal_op         0        0    82451    2129          0
-MulDivUnit_tb_top.dut.u_assert.C_special_op        0        0    82451    1516          0
+                      COVER PROPERTIES                       CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
+MulDivUnit_tb_top.dut.u_assert.C_busy_fell                          0        0   489525   20810          0
+MulDivUnit_tb_top.dut.u_assert.C_busy_high                          0        0   489525  419888          0
+MulDivUnit_tb_top.dut.u_assert.C_ctrl_held_across_completion        0        0   489525     318          0
+MulDivUnit_tb_top.dut.u_assert.C_normal_op                          0        0   489525   12832          0
+MulDivUnit_tb_top.dut.u_assert.C_special_op                         0        0   489525    8854          0
 
 

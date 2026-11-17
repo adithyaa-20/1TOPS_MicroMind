@@ -1,7 +1,7 @@
 ##spyglass_version: SpyGlass_vU-2023.03-SP2
-##date: Fri Apr 17 09:46:23 2026
+##date: Fri Aug 28 08:51:56 2026
 ##user: tops
-##cwd: /home/tops/verification/block_level/hazard-unit
+##cwd: /home/tops/1TOPS_MicroMind/block_level/hazard-unit
 ##lang: verilog+vhdl
 ##args: -mSpyGlass::Compatibility::v2_7_3 -mSpyGlass::Compatibility::v2_7_3 -mSpyGlass::Compatibility::v2_7_3 -lib WORK ./HazardUnit/HazardUnit/WORK -wdir './HazardUnit/HazardUnit/lint/lint_rtl' -top 'HazardUnit' -nl -dbdir './HazardUnit/HazardUnit/.SG_SaveRestoreDB' -mixed -policy='openmore,starc,starc2005,erc,simulation,lint,latch,spyglass,morelint,timing' -batch -rules='badimplicitSM1,badimplicitSM2,badimplicitSM4,BlockHeader,bothedges,STARC05-2.1.6.5,STARC05-2.3.1.2c,W421,W442a,W442b,W442c,W442f,sim_race02,W110a,W416,CheckDelayTimescale-ML,PragmaComments-ML,STARC05-2.10.2.3,STARC05-2.11.3.1,STARC05-2.3.1.5b,W215,W216,W289,W292,W293,W317,W352,W398,W422,W424,W426,W467,W480,W481a,W481b,W496a,W496b,W71,NoAssignX-ML,NoXInCase-ML,ParamWidthMismatch-ML,ReportPortInfo-ML,STARC05-2.1.3.1,STARC05-2.1.5.3,STARC05-2.2.3.3,STARC05-2.3.1.6,W110,W116,W122,W123,W19,W218,W240,W263,W337,W362,W486,W499,W502,W505,W66,InferLatch,RegInputOutput-ML,STARC05-2.3.4.1v,STARC05-2.5.1.7,STARC05-2.5.1.9,STARC05-2.10.3.2a,W336,W414,W450L,UndrivenInTerm-ML,BufClock,checkPinConnectedToSupply,CombLoop,FlopClockConstant,FlopEConst,FlopSRConst,LatchFeedback,STARC05-1.2.1.2,STARC05-1.3.1.3,STARC05-1.4.3.4,STARC05-2.1.4.5,STARC05-2.4.1.5,STARC05-2.5.1.2,W392,W415,STARC05-2.10.1.4a,STARC05-2.10.1.4b,W156,STARC05-2.3.3.1,W415a,W287b,W224,W287a,W528,mixedsenselist,W339a' --goal_info 'lint/lint_rtl@' -projectwdir './HazardUnit' -templatedir '/mnt/tools/SynopsysTools/Spyglass/spyglass/U-2023.03-SP2/SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff' --template_info 'lint/lint_rtl' -overloadrules 'STARC05-2.1.6.5+severity=Warning,STARC05-2.3.1.2c+severity=Error,W421+severity=Error,sim_race02+severity=Warning,W416+severity=Error,PragmaComments-ML+severity=Data,STARC05-2.10.2.3+severity=Warning,STARC05-2.11.3.1+severity=Warning,STARC05-2.3.1.5b+severity=Error,W289+severity=Error,W293+severity=Error,W352+severity=Error,W398+severity=Error,W422+severity=Error,W71+severity=Error,ParamWidthMismatch-ML+severity=Warning,ReportPortInfo-ML+severity=Data,STARC05-2.1.3.1+severity=Warning,STARC05-2.1.5.3+severity=Warning,STARC05-2.2.3.3+severity=Warning,STARC05-2.3.1.6+severity=Warning,W110+severity=Error,W122+severity=Error,W123+severity=Error,W19+severity=Error,W218+severity=Error,W505+severity=Error,W66+severity=Error,InferLatch+severity=Error,RegInputOutput-ML+severity=Data,STARC05-2.3.4.1v+severity=Warning,STARC05-2.5.1.7+severity=Warning,STARC05-2.5.1.9+severity=Warning,W336+severity=Error,W414+severity=Error,W450L+severity=Warning,UndrivenInTerm-ML+severity=Error,BufClock+severity=Warning,checkPinConnectedToSupply+severity=Error,CombLoop+msgLabel=CombLoop+severity=Error,FlopClockConstant+msgLabel=FlopClockConstant+severity=Error,LatchFeedback+severity=Error,STARC05-1.2.1.2+severity=Error,STARC05-1.3.1.3+severity=Warning,STARC05-1.4.3.4+severity=Warning,STARC05-2.1.4.5+severity=Warning,STARC05-2.4.1.5+severity=Error,W415+msgLabel=W415+severity=Error' -enable_save_restore -enable_fast_traversal -enable_save_restore_builtin 'true' -assume_driver_load=yes -checkInHierarchy=yes -checkRTLCInst=yes -checkalldimension=yes -checkconstassign=yes -checkfullbus=yes -checkfullrecord=yes -chkTopModule=yes -enableE2Q=yes -ignoreModuleInstance=yes -new_flow_width=yes -nocheckoverflow=yes -report_inferred_cell=yes -reportundrivenout=no -strict=W342,W343 -treat_latch_as_combinational=yes -64bit 
 ##verbosity level: 2
@@ -1573,19 +1573,17 @@
 ##file_label: multidim_array_data -file ./HazardUnit/HazardUnit/lint/lint_rtl/spyglass_reports/lint/SignalUsageReport.rpt -policy lint -external
 ##file_label: multidim_array_data -file ./HazardUnit/HazardUnit/lint/lint_rtl/spyglass_reports/lint/SignalUsageReport.rpt -policy lint -external
 ##file_label: morelint_ReportPortInfo -file ./HazardUnit/HazardUnit/lint/lint_rtl/spyglass_reports/morelint/ReportPortInfo -policy morelint -external
-WRN_26@@WRN_26@@Warning@@header.vh@@139@@1@@1000@@Redefinition of macro ( PC_TARGET ). Previously macro was defined at line ( 58 ) in file ( header.vh ) with a value ( 3'b001 )
-##sde_property: violation -ruleLang 1 
 ##file_label: SPG_ELAB_SUMMARY_FILE -file ./HazardUnit/HazardUnit/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt -policy SpyGlass -external
 ElabSummary@@ElabSummary@@Info@@./HazardUnit/HazardUnit/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt@@0@@1@@2@@Please refer file './HazardUnit/HazardUnit/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt' for elab summary report
 ##sde_property: msg_label DEFAULT
 ##sde_property: msg_id DEFAULT
 ##files_verilog: HazardUnit.v
-##sde_property: file HazardUnit.v -id 1 -include header.vh -inactiveList slc 33 33 1 slc 43 43 1 slc 50 50 1 slc 56 56 1 slc 67 67 1 slc 73 73 1 slc 80 80 1 slc 85 85 1
-##sde_property: file header.vh -id 3 -inactiveList slc 4 6 1 slc 12 14 1 slc 19 21 1 slc 31 33 1 slc 42 44 1 slc 53 55 1 slc 63 65 1 slc 78 80 1 slc 91 93 1 slc 100 102 1 slc 107 109 1 slc 117 119 1 slc 122 124 1 slc 134 136 1
-#span HazardUnit HazardUnit.v 3 98 header.vh 4 136
+##sde_property: file HazardUnit.v -id 1 -include header.vh -inactiveList slc 42 42 1 slc 50 50 1 slc 57 57 1 slc 63 63 1 slc 72 72 1 slc 78 78 1 slc 84 84 1 slc 88 88 1 slc 91 91 1 slc 96 96 1
+##sde_property: file header.vh -id 3 -inactiveList slc 7 9 1 slc 24 26 1 slc 32 34 1 slc 45 47 1 slc 57 59 1 slc 69 71 1 slc 74 74 1 slc 86 86 1 slc 97 97 1 slc 104 104 1 slc 109 109 1 slc 117 117 1 slc 120 120 1 slc 130 132 1 slc 140 142 1 slc 148 150 1 slc 162 164 1 slc 171 173 1 slc 180 182 1 slc 193 195 1 slc 200 202 1 slc 204 206 1 slc 208 210 1 slc 212 214 1 slc 216 218 1 slc 222 224 1 slc 231 233 1 slc 241 243 1 slc 245 245 1 slc 251 251 1 slc 255 255 1 slc 259 261 1
+#span HazardUnit HazardUnit.v 2 115 header.vh 7 261
 #rtl_idmap HazardUnit 1 -lang 1
 #greybox HazardUnit 15
-DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@HazardUnit.v@@3@@1@@2@@Module HazardUnit is a top level design unit
+DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@HazardUnit.v@@2@@1@@2@@Module HazardUnit is a top level design unit
 ##sde_property: violation -duId 1 
 #rtl_top_modules HazardUnit
 ##file_label: SPG_CHECKSUM_RPT_FILE -file ./HazardUnit/HazardUnit/lint/lint_rtl/spyglass_reports/SpyGlass/checksum.rpt -policy SpyGlass -external
@@ -1595,127 +1593,151 @@ ReportPortInfo-ML@@@@Data@@./HazardUnit/HazardUnit/lint/lint_rtl/spyglass_report
 #top_modules HazardUnit
 #bbox_modules
 #precompiled_dulist
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@34@@1@@10@@Port 'stall_i' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@91@@1@@10@@Port 'stall_i' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.4
 ##sde_property: container S.4 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@36@@1@@10@@Port 'stall_d' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@92@@1@@10@@Port 'stall_d' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.5
 ##sde_property: container S.5 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@60@@1@@10@@Port 'reg_wr' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@67@@1@@10@@Port 'reg_wr' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.6
 ##sde_property: container S.6 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@60@@1@@10@@Port 'mem_r' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@67@@1@@10@@Port 'mem_r' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.7
 ##sde_property: container S.7 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@36@@1@@10@@Port 'buffer_empty' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@91@@1@@10@@Port 'buffer_empty' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.8
 ##sde_property: container S.8 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@86@@1@@10@@Port 'use_rs1' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@64@@1@@10@@Port 'use_rs1' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.9
 ##sde_property: container S.9 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@91@@1@@10@@Port 'use_rs2' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@65@@1@@10@@Port 'use_rs2' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.10
 ##sde_property: container S.10 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@34@@1@@10@@Port 'md_busy' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@92@@1@@10@@Port 'md_busy' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.11
 ##sde_property: container S.11 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@44@@1@@10@@Port 'trap_flush' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@51@@1@@10@@Port 'branch_taken' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.12
 ##sde_property: container S.12 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@34@@1@@10@@Port 'pc_freeze' is not registered [Hierarchy: 'HazardUnit']@@0
-##continue: S.14
-##sde_property: container S.14 -rtlpath 1 -nonprob
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@51@@1@@10@@Port 'trap_flush' is not registered [Hierarchy: 'HazardUnit']@@0
+##continue: S.13
+##sde_property: container S.13 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@35@@1@@10@@Port 'if_id_flush' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@36@@1@@10@@Port 'csr_enable' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.15
 ##sde_property: container S.15 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@36@@1@@10@@Port 'if_id_stall' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@36@@1@@10@@Port 'csr_imm_sel' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.16
 ##sde_property: container S.16 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@37@@1@@10@@Port 'id_ie_flush' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@92@@1@@10@@Port 'pc_freeze' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.17
 ##sde_property: container S.17 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@38@@1@@10@@Port 'id_ie_stall' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@44@@1@@10@@Port 'if_id_flush' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.18
 ##sde_property: container S.18 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@39@@1@@10@@Port 'flush_buffer' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@90@@1@@10@@Port 'if_id_stall' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.19
 ##sde_property: container S.19 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@40@@1@@10@@Port 'fw_1' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@46@@1@@10@@Port 'id_ie_flush' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.20
 ##sde_property: container S.20 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@41@@1@@10@@Port 'fw_2' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@91@@1@@10@@Port 'id_ie_stall' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.21
 ##sde_property: container S.21 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@44@@1@@10@@Port 'pc_src[2:0]' is not registered [Hierarchy: 'HazardUnit']@@0
-##continue: S.13
-##sde_property: container S.13 -rtlpath 1 
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@49@@1@@10@@Port 'flush_i' is not registered [Hierarchy: 'HazardUnit']@@0
+##continue: S.22
+##sde_property: container S.22 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@48@@1@@10@@Port 'flush_buffer' is not registered [Hierarchy: 'HazardUnit']@@0
+##continue: S.23
+##sde_property: container S.23 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@98@@1@@10@@Port 'fw_1' is not registered [Hierarchy: 'HazardUnit']@@0
+##continue: S.24
+##sde_property: container S.24 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@99@@1@@10@@Port 'fw_2' is not registered [Hierarchy: 'HazardUnit']@@0
+##continue: S.25
+##sde_property: container S.25 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@51@@1@@10@@Port 'pc_src[2:0]' is not registered [Hierarchy: 'HazardUnit']@@0
+##continue: S.14
+##sde_property: container S.14 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 pc_src -mergeRange1 2:0 -completeRange1 2:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@86@@1@@10@@Port 'rd_ie[4:0]' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@64@@1@@10@@Port 'rd_ie[4:0]' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.3
 ##sde_property: container S.3 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 rd_ie -mergeRange1 4:0 -completeRange1 4:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@91@@1@@10@@Port 'inst_24_20[4:0]' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@65@@1@@10@@Port 'inst_24_20[4:0]' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.2
 ##sde_property: container S.2 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 inst_24_20 -mergeRange1 4:0 -completeRange1 4:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@HazardUnit.v@@86@@1@@10@@Port 'inst_19_15[4:0]' is not registered [Hierarchy: 'HazardUnit']@@0
+RegInputOutput-ML@@@@Data@@HazardUnit.v@@64@@1@@10@@Port 'inst_19_15[4:0]' is not registered [Hierarchy: 'HazardUnit']@@0
 ##continue: S.1
 ##sde_property: container S.1 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 inst_19_15 -mergeRange1 4:0 -completeRange1 4:0  
@@ -1723,13 +1745,13 @@ RegInputOutput-ML@@@@Data@@HazardUnit.v@@86@@1@@10@@Port 'inst_19_15[4:0]' is no
 ##sde_property: msg_id RegInputOutput-ML
 ##warning_total_suppressed_count:         0
 ##error_total_suppressed_count:         0
-##warning_total_reported_count:         3
+##warning_total_reported_count:         2
 ##error_total_reported_count:         0
 ##total_warning_waived_viol_count:         0
 ##total_error_waived_viol_count:         0
-##totalGeneratedCount:         3
+##totalGeneratedCount:         2
 ##totalWaivedViolationCount:         0
-##totalReportCount:         3
-##totalDataSeverityCount:        22
+##totalReportCount:         2
+##totalDataSeverityCount:        26
 ##totalSuppressedCount:         0
 ##Active_Rules  BlockHeader BufClock CheckDelayTimescale-ML CombLoop FlopClockConstant FlopEConst LatchFeedback NoAssignX-ML NoXInCase-ML ParamWidthMismatch-ML STARC05-1.2.1.2 STARC05-1.3.1.3 STARC05-2.1.3.1 STARC05-2.1.4.5 STARC05-2.1.5.3 STARC05-2.1.6.5 STARC05-2.10.1.4a STARC05-2.10.1.4b STARC05-2.10.2.3 STARC05-2.10.3.2a STARC05-2.11.3.1 STARC05-2.2.3.3 STARC05-2.3.1.2c STARC05-2.3.1.5b STARC05-2.3.1.6 STARC05-2.3.3.1 STARC05-2.3.4.1v STARC05-2.4.1.5 STARC05-2.5.1.2 STARC05-2.5.1.7 STARC05-2.5.1.9 UndrivenInTerm-ML W110 W110a W116 W122 W123 W156 W19 W215 W216 W218 W224 W240 W263 W287a W287b W289 W292 W293 W317 W336 W337 W339a W352 W362 W392 W398 W414 W415 W415a W416 W421 W422 W424 W426 W442a W442b W442c W442f W450L W467 W480 W481a W481b W486 W496a W496b W499 W502 W505 W528 W66 W71 badimplicitSM1 badimplicitSM2 badimplicitSM4 bothedges mixedsenselist sim_race02

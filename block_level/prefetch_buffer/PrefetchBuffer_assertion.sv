@@ -4,6 +4,12 @@
 // This module is `bind`-ed into PrefetchBuffer so it has direct
 // hierarchical visibility of internal signals (wr_ptr, rd_ptr, count,
 // fifo_write, fifo_read) without needing them as ports.
+//
+// FWFT NOTE: inst_out_in/PC_out_in are now COMBINATIONAL reads of
+// inst_fifo[rd_ptr]/pc_fifo[rd_ptr]. They are only meaningful when
+// Buffer_Empty_in==0 - under reset/flush/empty they may hold stale
+// data, which is correct FWFT behavior, not a bug. A01/A02/A13/A16
+// therefore no longer check inst_out_in/PC_out_in directly.
 //------------------------------------------------------------------------
 `define uvm_error_from_sva(ID, MSG) \
     $error("[%s] %s @ time %0t", ID, MSG, $time);
@@ -27,25 +33,19 @@ module PrefetchBuffer_assertion (
     input        fifo_read
 );
 
-    // A01 - Immediate: all state cleared asynchronously on rst_n=0
-    // Fixed: clock on the SAME event list as the DUT's own reset logic
-    // (posedge clk or negedge rst_n) so both react to the identical
-    // trigger, eliminating cross-event ordering races at power-up and
-    // during mid-run async resets (e.g. TC13).
+    // A01 - Immediate: pointers/count/flags cleared asynchronously on rst_n=0
     property p_a01_async_reset;
         @(posedge clk or negedge rst_n) (!rst_n && $time > 0) |-> ##0
             (wr_ptr == 2'b00 && rd_ptr == 2'b00 && count == 3'b000 &&
-             inst_out_in == 32'h0 && PC_out_in == 32'h0 &&
              Buffer_Empty_in == 1'b1 && Buffer_full == 1'b0);
     endproperty
     A01_async_reset: assert property (p_a01_async_reset)
         else `uvm_error_from_sva("A01", "Async reset did not clear state immediately")
 
-    // A02 - Immediate: flush clears state one cycle after posedge clk
+    // A02 - Immediate: flush clears pointers/count one cycle after posedge clk
     property p_a02_sync_flush;
         @(posedge clk) disable iff (!rst_n)
-        flush_buffer |=> (wr_ptr == 2'b00 && rd_ptr == 2'b00 && count == 3'b000 &&
-                           inst_out_in == 32'h0 && PC_out_in == 32'h0);
+        flush_buffer |=> (wr_ptr == 2'b00 && rd_ptr == 2'b00 && count == 3'b000);
     endproperty
     A02_sync_flush: assert property (p_a02_sync_flush)
         else `uvm_error_from_sva("A02", "Sync flush did not clear state")
@@ -91,10 +91,6 @@ module PrefetchBuffer_assertion (
         else `uvm_error_from_sva("A07", "Read occurred while Buffer_Empty_in")
 
     // A08 - Immediate: simultaneous RW preserves count (unless flush intervenes)
-    // Fixed: disable iff on flush_buffer proved unreliable across the |=>
-    // window (VCS evaluates disable iff at antecedent time, not
-    // continuously), so the consequent itself now explicitly tolerates
-    // a flush having occurred by the check point.
     property p_a08_sim_rw_count;
         @(posedge clk) disable iff (!rst_n)
         (fifo_write && fifo_read && !flush_buffer) |=>
@@ -121,20 +117,19 @@ module PrefetchBuffer_assertion (
     A10_read_dec: assert property (p_a10_read_dec)
         else `uvm_error_from_sva("A10", "count did not decrement by 1 on read-only")
 
-    // A13 - Concurrent: no X/Z on any output
+    // A13 - Concurrent: no X/Z on flag outputs
     property p_a13_no_xz;
         @(posedge clk) disable iff (!rst_n)
-        (!$isunknown(Buffer_full) && !$isunknown(Buffer_Empty_in) &&
-         !$isunknown(inst_out_in) && !$isunknown(PC_out_in));
+        (!$isunknown(Buffer_full) && !$isunknown(Buffer_Empty_in));
     endproperty
     A13_no_xz: assert property (p_a13_no_xz)
         else `uvm_error_from_sva("A13", "X/Z detected on an output")
 
-    // A14 - Immediate: output registers hold on idle (no read, no flush/reset)
+    // A14 - Immediate: output registers hold on idle, only when non-empty
     property p_a14_hold_on_idle;
         @(posedge clk) disable iff (!rst_n)
-        (!fifo_read && !flush_buffer) |=> (inst_out_in == $past(inst_out_in) &&
-                                            PC_out_in   == $past(PC_out_in));
+        (!fifo_read && !flush_buffer && !Buffer_Empty_in) |=>
+            (inst_out_in == $past(inst_out_in) && PC_out_in == $past(PC_out_in));
     endproperty
     A14_hold_on_idle: assert property (p_a14_hold_on_idle)
         else `uvm_error_from_sva("A14", "Output registers changed while idle")
@@ -150,17 +145,11 @@ module PrefetchBuffer_assertion (
     // A16 - Immediate: flush priority over read
     property p_a16_flush_over_read;
         @(posedge clk) disable iff (!rst_n)
-        (flush_buffer && read_enable) |=> (rd_ptr == 2'b00 && inst_out_in == 32'h0 &&
-                                            PC_out_in == 32'h0);
+        (flush_buffer && read_enable) |=> (rd_ptr == 2'b00);
     endproperty
     A16_flush_over_read: assert property (p_a16_flush_over_read)
         else `uvm_error_from_sva("A16", "Flush did not take priority over read")
 
-    // NOTE on A11/A12 (FIFO ordering / PC pairing integrity) and A02's exact
-    // timing: these are data-integrity properties best checked against the
-    // scoreboard's shadow queue (see PrefetchBuffer_scoreboard.sv), which
-    // performs a bit-exact, order-exact comparison every cycle. They are
-    // listed here for traceability to the assertion plan; UVM_ERROR from the
-    // scoreboard fulfills A11/A12 closure.
+    // NOTE on A11/A12: verified via scoreboard shadow queue comparison.
 
 endmodule : PrefetchBuffer_assertion

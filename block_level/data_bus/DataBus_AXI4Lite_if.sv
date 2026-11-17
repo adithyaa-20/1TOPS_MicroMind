@@ -47,6 +47,8 @@ interface DataBus_AXI4Lite_if(input logic clk, input logic rst_n);
     logic         axi_bready;
     // ---------------- Whitebox FSM probe (coverage only) -------
     logic [2:0]   fsm_state;
+    // ---------------- Whitebox just_completed probe (monitor use) ----
+    logic         just_completed;
 
     clocking cb @(posedge clk);
         default input #1step output #1step;
@@ -63,6 +65,7 @@ interface DataBus_AXI4Lite_if(input logic clk, input logic rst_n);
         input  axi_wdata, axi_wstrb, axi_wvalid;
         input  axi_rready, axi_bready;
         input  fsm_state;
+        input  just_completed;
     endclocking
 
     // Monitor-only clocking block: read-only view of every signal
@@ -79,6 +82,7 @@ interface DataBus_AXI4Lite_if(input logic clk, input logic rst_n);
         input axi_wdata, axi_wstrb, axi_wvalid;
         input axi_rready, axi_bready;
         input fsm_state;
+        input just_completed;
     endclocking
 
     modport REQ_DRV (clocking cb, input clk, input rst_n);

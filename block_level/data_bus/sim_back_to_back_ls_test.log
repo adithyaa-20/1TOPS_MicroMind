@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/data_bus/./simv_databus -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name back_to_back_ls_test_v1 +UVM_TESTNAME=back_to_back_ls_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_back_to_back_ls_test.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug  7 15:06 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Nov 15 14:37 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -24,6 +24,7 @@ UVM-1.2.Synopsys
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
+CANARY_DATABUS_V8 file=DataBus_AXI4Lite_tb_top.dut compiled_at_0
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
 UVM_INFO @ 0: reporter [RNTST] Running test back_to_back_ls_test...
 *Verdi* Loading libsscore_vcs202303.so
@@ -91,6 +92,7 @@ uvm_test_top               back_to_back_ls_test      -     @352
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 65: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=103fe5d8 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=103fe5d8 rdata=57f937a0 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 105: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=105 item_id=1269 load_data=57f937a0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 105: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=105 item_id=1269 load_data=57f937a0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 105: uvm_test_top.env.sb [SB_DEBUG] POP addr=103fe5d8 r_txn=1 w_txn=0 qsize_after=0
@@ -99,6 +101,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 165: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 165: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=165 item_id=1295 load_data=57f937a0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 165: uvm_test_top.env.sb [SB_DEBUG] POP addr=9291e7ac r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 175: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=7a03aaac funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=7a03aaac rdata=2f2ae29a funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 215: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=215 item_id=1320 load_data=2f2ae29a
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 215: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=215 item_id=1320 load_data=2f2ae29a
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 215: uvm_test_top.env.sb [SB_DEBUG] POP addr=7a03aaac r_txn=1 w_txn=0 qsize_after=0
@@ -107,6 +110,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 275: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 275: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=275 item_id=1344 load_data=2f2ae29a
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 275: uvm_test_top.env.sb [SB_DEBUG] POP addr=b69f10b8 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 285: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=66b7f4e4 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=66b7f4e4 rdata=e97ca658 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 325: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=325 item_id=1368 load_data=e97ca658
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 325: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=325 item_id=1368 load_data=e97ca658
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 325: uvm_test_top.env.sb [SB_DEBUG] POP addr=66b7f4e4 r_txn=1 w_txn=0 qsize_after=0
@@ -115,6 +119,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 385: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 385: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=385 item_id=1392 load_data=e97ca658
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 385: uvm_test_top.env.sb [SB_DEBUG] POP addr=76d5fca0 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 395: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=7a8de67c funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=7a8de67c rdata=38e751db funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 435: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=435 item_id=1416 load_data=38e751db
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 435: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=435 item_id=1416 load_data=38e751db
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 435: uvm_test_top.env.sb [SB_DEBUG] POP addr=7a8de67c r_txn=1 w_txn=0 qsize_after=0
@@ -123,6 +128,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 495: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 495: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=495 item_id=1440 load_data=38e751db
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 495: uvm_test_top.env.sb [SB_DEBUG] POP addr=c980cd60 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 505: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=6b47a1fc funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=6b47a1fc rdata=7c47131c funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 545: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=545 item_id=1464 load_data=7c47131c
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 545: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=545 item_id=1464 load_data=7c47131c
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 545: uvm_test_top.env.sb [SB_DEBUG] POP addr=6b47a1fc r_txn=1 w_txn=0 qsize_after=0
@@ -131,6 +137,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 605: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 605: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=605 item_id=1488 load_data=7c47131c
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 605: uvm_test_top.env.sb [SB_DEBUG] POP addr=eb3791c r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 615: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=d52d4578 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=d52d4578 rdata=b43e4da0 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 655: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=655 item_id=1512 load_data=b43e4da0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 655: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=655 item_id=1512 load_data=b43e4da0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 655: uvm_test_top.env.sb [SB_DEBUG] POP addr=d52d4578 r_txn=1 w_txn=0 qsize_after=0
@@ -139,6 +146,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 715: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 715: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=715 item_id=1536 load_data=b43e4da0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 715: uvm_test_top.env.sb [SB_DEBUG] POP addr=1dfd8398 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 725: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=999bd70 funct3=110 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=0999bd70 rdata=07b88134 funct3=110
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 765: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=765 item_id=1560 load_data=7b88134
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 765: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=765 item_id=1560 load_data=7b88134
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 765: uvm_test_top.env.sb [SB_DEBUG] POP addr=999bd70 r_txn=1 w_txn=0 qsize_after=0
@@ -147,6 +155,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 825: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 825: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=825 item_id=1584 load_data=7b88134
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 825: uvm_test_top.env.sb [SB_DEBUG] POP addr=d4fab4ac r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 835: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=752f5134 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=752f5134 rdata=ddde0af0 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 875: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=875 item_id=1608 load_data=ddde0af0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 875: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=875 item_id=1608 load_data=ddde0af0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 875: uvm_test_top.env.sb [SB_DEBUG] POP addr=752f5134 r_txn=1 w_txn=0 qsize_after=0
@@ -155,6 +164,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 935: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 935: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=935 item_id=1632 load_data=ddde0af0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 935: uvm_test_top.env.sb [SB_DEBUG] POP addr=62517d44 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 945: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=5aff8ad4 funct3=110 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=5aff8ad4 rdata=6fb45cdc funct3=110
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 985: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=985 item_id=1656 load_data=6fb45cdc
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 985: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=985 item_id=1656 load_data=6fb45cdc
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 985: uvm_test_top.env.sb [SB_DEBUG] POP addr=5aff8ad4 r_txn=1 w_txn=0 qsize_after=0
@@ -163,6 +173,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1045: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1045: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1045 item_id=1680 load_data=6fb45cdc
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1045: uvm_test_top.env.sb [SB_DEBUG] POP addr=64ac0920 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1055: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=ffbfc210 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=ffbfc210 rdata=86d1ff8d funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1095: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1095 item_id=1704 load_data=86d1ff8d
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1095: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1095 item_id=1704 load_data=86d1ff8d
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1095: uvm_test_top.env.sb [SB_DEBUG] POP addr=ffbfc210 r_txn=1 w_txn=0 qsize_after=0
@@ -171,6 +182,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1155: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1155: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1155 item_id=1728 load_data=86d1ff8d
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1155: uvm_test_top.env.sb [SB_DEBUG] POP addr=a893b078 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1165: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=52bb5768 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=52bb5768 rdata=42efd20b funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1205: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1205 item_id=1752 load_data=42efd20b
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1205: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1205 item_id=1752 load_data=42efd20b
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1205: uvm_test_top.env.sb [SB_DEBUG] POP addr=52bb5768 r_txn=1 w_txn=0 qsize_after=0
@@ -179,6 +191,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1265: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1265: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1265 item_id=1776 load_data=42efd20b
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1265: uvm_test_top.env.sb [SB_DEBUG] POP addr=3016dfcc r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1275: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=d0b431d4 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=d0b431d4 rdata=d551c6f4 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1315: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1315 item_id=1800 load_data=d551c6f4
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1315: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1315 item_id=1800 load_data=d551c6f4
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1315: uvm_test_top.env.sb [SB_DEBUG] POP addr=d0b431d4 r_txn=1 w_txn=0 qsize_after=0
@@ -187,6 +200,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1375: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1375: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1375 item_id=1824 load_data=d551c6f4
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1375: uvm_test_top.env.sb [SB_DEBUG] POP addr=a1b5cf2c r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1385: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=aa268ac0 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=aa268ac0 rdata=07be2988 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1425: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1425 item_id=1848 load_data=7be2988
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1425: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1425 item_id=1848 load_data=7be2988
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1425: uvm_test_top.env.sb [SB_DEBUG] POP addr=aa268ac0 r_txn=1 w_txn=0 qsize_after=0
@@ -195,6 +209,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1485: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1485: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1485 item_id=1872 load_data=7be2988
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1485: uvm_test_top.env.sb [SB_DEBUG] POP addr=715c7248 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1495: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=17f260fc funct3=110 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=17f260fc rdata=1d41f928 funct3=110
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1535: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1535 item_id=1896 load_data=1d41f928
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1535: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1535 item_id=1896 load_data=1d41f928
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1535: uvm_test_top.env.sb [SB_DEBUG] POP addr=17f260fc r_txn=1 w_txn=0 qsize_after=0
@@ -203,6 +218,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1595: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1595: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1595 item_id=1920 load_data=1d41f928
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1595: uvm_test_top.env.sb [SB_DEBUG] POP addr=3e076d64 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1605: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=ba2ae7c0 funct3=110 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=ba2ae7c0 rdata=5fcf06ec funct3=110
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1645: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1645 item_id=1944 load_data=5fcf06ec
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1645: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1645 item_id=1944 load_data=5fcf06ec
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1645: uvm_test_top.env.sb [SB_DEBUG] POP addr=ba2ae7c0 r_txn=1 w_txn=0 qsize_after=0
@@ -211,6 +227,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1705: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1705: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1705 item_id=1968 load_data=5fcf06ec
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1705: uvm_test_top.env.sb [SB_DEBUG] POP addr=b5a40668 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1715: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=bebcc588 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=bebcc588 rdata=d8dcd8e4 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1755: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1755 item_id=1992 load_data=d8dcd8e4
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1755: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1755 item_id=1992 load_data=d8dcd8e4
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1755: uvm_test_top.env.sb [SB_DEBUG] POP addr=bebcc588 r_txn=1 w_txn=0 qsize_after=0
@@ -219,6 +236,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1815: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1815: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1815 item_id=2016 load_data=d8dcd8e4
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1815: uvm_test_top.env.sb [SB_DEBUG] POP addr=3cf36d84 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1825: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=8b40910 funct3=110 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=08b40910 rdata=a1270ad6 funct3=110
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1865: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1865 item_id=2040 load_data=a1270ad6
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1865: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1865 item_id=2040 load_data=a1270ad6
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1865: uvm_test_top.env.sb [SB_DEBUG] POP addr=8b40910 r_txn=1 w_txn=0 qsize_after=0
@@ -227,6 +245,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1925: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1925: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1925 item_id=2064 load_data=a1270ad6
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1925: uvm_test_top.env.sb [SB_DEBUG] POP addr=d6e4a29c r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 1935: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=2b1bb2c0 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=2b1bb2c0 rdata=34429e3f funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 1975: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=1975 item_id=2088 load_data=34429e3f
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 1975: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=1975 item_id=2088 load_data=34429e3f
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 1975: uvm_test_top.env.sb [SB_DEBUG] POP addr=2b1bb2c0 r_txn=1 w_txn=0 qsize_after=0
@@ -235,6 +254,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 2035: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 2035: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=2035 item_id=2112 load_data=34429e3f
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 2035: uvm_test_top.env.sb [SB_DEBUG] POP addr=8f0a672c r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 2045: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=a7687678 funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=a7687678 rdata=94a3eec3 funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 2085: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=2085 item_id=2136 load_data=94a3eec3
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 2085: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=2085 item_id=2136 load_data=94a3eec3
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 2085: uvm_test_top.env.sb [SB_DEBUG] POP addr=a7687678 r_txn=1 w_txn=0 qsize_after=0
@@ -243,6 +263,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 2145: uvm_test_top.env.req_agt.mon [D
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 2145: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=2145 item_id=2160 load_data=94a3eec3
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 2145: uvm_test_top.env.sb [SB_DEBUG] POP addr=e33c621c r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 2155: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=e3d7330c funct3=10 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=e3d7330c rdata=82c0e21f funct3=010
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 2195: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=2195 item_id=2184 load_data=82c0e21f
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 2195: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=2195 item_id=2184 load_data=82c0e21f
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 2195: uvm_test_top.env.sb [SB_DEBUG] POP addr=e3d7330c r_txn=1 w_txn=0 qsize_after=0
@@ -290,5 +311,5 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 2305
-CPU Time:      0.180 seconds;       Data structure size:   0.7Mb
-Fri Aug  7 15:06:58 2026
+CPU Time:      0.190 seconds;       Data structure size:   0.7Mb
+Sun Nov 15 14:37:49 2026

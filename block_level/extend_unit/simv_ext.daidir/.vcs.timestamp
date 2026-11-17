@@ -735,9 +735,9 @@ simv_ext
 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
 ../common_riscv.sv/riscv_pkg.sv
 extend_unit_tb_top.sv
-40
+50
 which_declare=declare -f
-XDG_SESSION_ID=22
+XDG_SESSION_ID=15
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -757,9 +757,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/3
-SSH_CONNECTION=127.0.0.1 52172 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 52172 22
+SSH_TTY=/dev/pts/1
+SSH_CONNECTION=127.0.0.1 53160 127.0.0.1 22
+SSH_CLIENT=127.0.0.1 53160 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -768,6 +768,9 @@ SELINUX_ROLE_REQUESTED=
 SELINUX_LEVEL_REQUESTED=
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
+RISCV_OBJCOPY=/home/tops/riscv/bin/riscv32-unknown-elf-objcopy
+RISCV_GCC=/home/tops/riscv/bin/riscv32-unknown-elf-gcc
 RISCV=/home/tops/riscv
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
@@ -776,23 +779,30 @@ HISTCONTROL=ignoredups
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1048/bus
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
 197
 1773901874 extend_unit_assertions.sv
-1781237328 extend_unit_test.sv
+1793950766 extend_unit_test.sv
 1773824516 extend_unit_env.sv
 1773824475 extend_unit_agent.sv
 1783570975 extend_unit_coverage.sv
-1773902520 extend_unit_scoreboard.sv
+1793949976 extend_unit_scoreboard.sv
 1773824216 extend_unit_monitor.sv
 1773823788 extend_unit_driver.sv
-1776404716 extend_unit_sequences.sv
+1793950766 extend_unit_sequences.sv
 1774431406 extend_unit_sequencer.sv
 1774332937 extend_unit_seq_item.sv
 1773898067 extend_unit_if.sv
-1774428370 header.vh
-1783915786 extend_unit.v
+1789463531 header.vh
+1787198732 extend_unit.v
 1773815408 ../common_riscv.sv/riscv_base_assertions.sv
 1773815408 ../common_riscv.sv/riscv_base_test.sv
 1773815408 ../common_riscv.sv/riscv_base_env.sv
@@ -983,5 +993,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1784864328 simv_ext.daidir
+1793950776 simv_ext.daidir
 -1 partitionlib

@@ -52,8 +52,11 @@ module ResultMux_tb_top;
     );
 
     // ── UVM kickoff ───────────────────────────────────────────
+    // +UVM_TESTNAME=<test> selects a test; with no plusarg the original
+    // combined ResultMux_test runs, exactly as before.
     initial begin
         uvm_config_db #(virtual ResultMux_if)::set(null, "uvm_test_top.*", "vif", dut_if);
-        run_test("ResultMux_test");
+        if ($test$plusargs("UVM_TESTNAME")) run_test();
+        else                                run_test("ResultMux_test");
     end
 endmodule

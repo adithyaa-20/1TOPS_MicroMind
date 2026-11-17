@@ -17,6 +17,7 @@
 `define OPCODE_JAL         7'b1101111
 `define OPCODE_JALR        7'b1100111
 `define OPCODE_SYSTEM      7'b1110011
+`define OPCODE_FENCE       7'b0001111
 
 `define OPCODE_DEFAULT     7'b0000000
 
@@ -172,9 +173,9 @@
 // MUL_DIV_BITS
 // ============================================================
 
-`define ZERO_32      		     32'h00000000
-`define ONE_32       		     32'h00000001
-`define NEG_ONE_32   		     32'hFFFFFFFF
+`define ZERO_32                      32'h00000000
+`define ONE_32                       32'h00000001
+`define NEG_ONE_32                   32'hFFFFFFFF
 `define INT_MIN_32                   32'h80000000
 
 // ============================================================
@@ -190,12 +191,18 @@
 `define ADDR_MTVAL     12'h343
 `define ADDR_MIP       12'h344
 
-// ============================================================ 
-// MSTATUS BIT INDICES 
+// -- NEW: Zicsr performance counters (RV32 low/high pairs) --
+`define ADDR_MCYCLE     12'hB00
+`define ADDR_MCYCLEH    12'hB80
+`define ADDR_MINSTRET   12'hB02
+`define ADDR_MINSTRETH  12'hB82
+
+// ============================================================
+// MSTATUS BIT INDICES
 //=============================================================
 
-`define MSTATUS_MIE_BIT   3     
-`define MSTATUS_MPIE_BIT  7     
+`define MSTATUS_MIE_BIT   3
+`define MSTATUS_MPIE_BIT  7
 
 // ============================================================
 // MIP BIT INDICES
@@ -217,7 +224,7 @@
 // MTVEC LAYOUT
 // ============================================================
 
-`define MTVEC_MODE_BIT   0      
+`define MTVEC_MODE_BIT   0
 
 //============================================================
 // Memory Access Size (funct3[1:0])

@@ -21,6 +21,8 @@ module IdIeRegister_assertions #(
     input wire [OP_CODE_W-1:0]    op_code_id,
     input wire [DATA_W-1:0]       rd_1_id,
     input wire [RD_W-1:0]         rd_id,
+    input wire                    fw_1_id,   // <-- new
+    input wire                    fw_2_id,   // <-- new
 
     input wire [OP_CODE_W-1:0]    op_code_ie,
     input wire [FN_3_W-1:0]       fn_3_ie,
@@ -35,7 +37,10 @@ module IdIeRegister_assertions #(
     input wire [RD_W-1:0]         rd_ie,
     input wire [DATA_W-1:0]       pc_out_ie,
     input wire [DATA_W-1:0]       imm_ex_ie,
-    input wire [DATA_W-1:0]       pc_next_ie
+    input wire [DATA_W-1:0]       pc_next_ie,
+    input wire                    fw_1_ie,   // <-- new
+    input wire                    fw_2_ie,   // <-- new
+    input wire                    reg_wr_commit   // <-- new
 );
 
     // Reset asynchronously (negedge rst_n) clears every output; sample one
@@ -46,7 +51,8 @@ module IdIeRegister_assertions #(
                            mem_wr_ie == 1'b0 && mem_r_ie == 1'b0 && alu_ctrl_ie == '0 &&
                            alu_src_ie == 1'b0 && reg_wr_ie == 1'b0 && rd_1_ie == '0 &&
                            rd_2_ie == '0 && rd_ie == '0 && pc_out_ie == '0 &&
-                           imm_ex_ie == '0 && pc_next_ie == '0);
+                           imm_ex_ie == '0 && pc_next_ie == '0 &&
+                           fw_1_ie == 1'b0 && fw_2_ie == 1'b0);
     endproperty
     a_reset_clears: assert property (p_reset_clears)
         else `uvm_error("ASSERT_FAIL", "Outputs not cleared following reset assertion")
@@ -59,7 +65,8 @@ module IdIeRegister_assertions #(
                           mem_wr_ie == 1'b0 && mem_r_ie == 1'b0 && alu_ctrl_ie == '0 &&
                           alu_src_ie == 1'b0 && reg_wr_ie == 1'b0 && rd_1_ie == '0 &&
                           rd_2_ie == '0 && rd_ie == '0 && pc_out_ie == '0 &&
-                          imm_ex_ie == '0 && pc_next_ie == '0);
+                          imm_ex_ie == '0 && pc_next_ie == '0 &&
+                          fw_1_ie == 1'b0 && fw_2_ie == 1'b0);
     endproperty
     a_flush_inserts_bubble: assert property (p_flush_inserts_bubble)
         else `uvm_error("ASSERT_FAIL", "Flush did not insert a bubble on the following cycle")
@@ -80,7 +87,9 @@ module IdIeRegister_assertions #(
                                             rd_ie         == $past(rd_ie)         &&
                                             pc_out_ie     == $past(pc_out_ie)     &&
                                             imm_ex_ie     == $past(imm_ex_ie)     &&
-                                            pc_next_ie    == $past(pc_next_ie));
+                                            pc_next_ie    == $past(pc_next_ie)    &&
+                                            fw_1_ie       == $past(fw_1_ie)       &&
+                                            fw_2_ie       == $past(fw_2_ie));
     endproperty
     a_stall_holds: assert property (p_stall_holds)
         else `uvm_error("ASSERT_FAIL", "Stall did not hold EX-stage outputs steady")
@@ -102,12 +111,37 @@ module IdIeRegister_assertions #(
     a_passthrough_rd: assert property (p_passthrough_rd)
         else `uvm_error("ASSERT_FAIL", "rd_id did not pass through to rd_ie")
 
+    property p_passthrough_fw1;
+        @(posedge clk) disable iff (!rst_n)
+        (!id_ie_flush && !id_ie_stall) |=> (fw_1_ie == $past(fw_1_id));
+    endproperty
+    a_passthrough_fw1: assert property (p_passthrough_fw1)
+        else `uvm_error("ASSERT_FAIL", "fw_1_id did not pass through to fw_1_ie")
+
+    property p_passthrough_fw2;
+        @(posedge clk) disable iff (!rst_n)
+        (!id_ie_flush && !id_ie_stall) |=> (fw_2_ie == $past(fw_2_id));
+    endproperty
+    a_passthrough_fw2: assert property (p_passthrough_fw2)
+        else `uvm_error("ASSERT_FAIL", "fw_2_id did not pass through to fw_2_ie")
+
+    // reg_wr_commit is purely combinational off reg_wr_ie & ~id_ie_stall,
+    // so this is a same-cycle check (no |=>), unlike the registered
+    // properties above.
+    property p_reg_wr_commit_formula;
+        @(posedge clk) disable iff (!rst_n)
+        reg_wr_commit == (reg_wr_ie & ~id_ie_stall);
+    endproperty
+    a_reg_wr_commit_formula: assert property (p_reg_wr_commit_formula)
+        else `uvm_error("ASSERT_FAIL", "reg_wr_commit != reg_wr_ie & ~id_ie_stall")
+
     // No X on outputs once out of reset.
     property p_no_x_outputs;
         @(posedge clk) disable iff (!rst_n)
         !$isunknown({op_code_ie, fn_3_ie, result_src_ie, mem_wr_ie, mem_r_ie,
                      alu_ctrl_ie, alu_src_ie, reg_wr_ie, rd_1_ie, rd_2_ie,
-                     rd_ie, pc_out_ie, imm_ex_ie, pc_next_ie});
+                     rd_ie, pc_out_ie, imm_ex_ie, pc_next_ie,
+                     fw_1_ie, fw_2_ie, reg_wr_commit});
     endproperty
     a_no_x_outputs: assert property (p_no_x_outputs)
         else `uvm_error("ASSERT_FAIL", "X/Z detected on EX-stage outputs while out of reset")

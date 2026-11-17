@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/data_bus/./simv_databus -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name exokay_resp_v1 +UVM_TESTNAME=exokay_resp_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_exokay.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug  7 15:07 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Nov 15 14:38 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -24,6 +24,7 @@ UVM-1.2.Synopsys
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
+CANARY_DATABUS_V8 file=DataBus_AXI4Lite_tb_top.dut compiled_at_0
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
 UVM_INFO @ 0: reporter [RNTST] Running test exokay_resp_test...
 *Verdi* Loading libsscore_vcs202303.so
@@ -95,6 +96,7 @@ UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 145: uvm_test_top.env.req_agt.mon [DB
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 145: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=145 item_id=1260 load_data=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 145: uvm_test_top.env.sb [SB_DEBUG] POP addr=103fe5d8 r_txn=0 w_txn=1 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 155: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=9291e7ae funct3=1 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=9291e7ae rdata=57f937a0 funct3=001
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 225: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=225 item_id=1284 load_data=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 225: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=225 item_id=1284 load_data=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 225: uvm_test_top.env.sb [SB_DEBUG] POP addr=9291e7ae r_txn=1 w_txn=0 qsize_after=0
@@ -139,5 +141,5 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 235
-CPU Time:      0.170 seconds;       Data structure size:   0.7Mb
-Fri Aug  7 15:07:26 2026
+CPU Time:      0.190 seconds;       Data structure size:   0.7Mb
+Sun Nov 15 14:38:05 2026

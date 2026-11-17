@@ -55,7 +55,7 @@ User Defined Bins for cp_rst
 Bins
 
 NAME   COUNT AT LEAST STATUS 
-rst_hi 38687 1               
+rst_hi 38702 1               
 rst_lo 9341  1               
 
 
@@ -74,7 +74,7 @@ User Defined Bins for cp_flush
 Bins
 
 NAME      COUNT AT LEAST STATUS 
-flush_off 33933 1               
+flush_off 33948 1               
 flush_on  14095 1               
 
 
@@ -93,8 +93,8 @@ User Defined Bins for cp_stall
 Bins
 
 NAME      COUNT AT LEAST STATUS 
-stall_off 33488 1               
-stall_on  14540 1               
+stall_off 33498 1               
+stall_on  14545 1               
 
 
 -------------------------------------------------------------------------------
@@ -113,14 +113,14 @@ Automatically Generated Cross Bins for cx_all
 Bins
 
 cp_rst cp_flush  cp_stall  COUNT AT LEAST STATUS 
-rst_hi flush_off stall_on  8432  1               
-rst_hi flush_off stall_off 18988 1               
-rst_hi flush_on  stall_on  2636  1               
-rst_hi flush_on  stall_off 8631  1               
-rst_lo flush_off stall_on  2354  1               
-rst_lo flush_off stall_off 4159  1               
-rst_lo flush_on  stall_on  1118  1               
-rst_lo flush_on  stall_off 1710  1               
+rst_hi flush_off stall_on  8438  1               
+rst_hi flush_off stall_off 18997 1               
+rst_hi flush_on  stall_on  2633  1               
+rst_hi flush_on  stall_off 8634  1               
+rst_lo flush_off stall_on  2358  1               
+rst_lo flush_off stall_off 4155  1               
+rst_lo flush_on  stall_on  1116  1               
+rst_lo flush_on  stall_off 1712  1               
 
 
 Group : $unit::IfIdRegister_coverage::cg_op_modes
@@ -179,8 +179,8 @@ User Defined Bins for cp_mode
 Bins
 
 NAME        COUNT AT LEAST STATUS 
-normal_mode 18988 1               
-stall_mode  8432  1               
+normal_mode 18997 1               
+stall_mode  8438  1               
 flush_mode  11267 1               
 reset_mode  9341  1               
 
@@ -200,8 +200,8 @@ User Defined Bins for cp_buf
 Bins
 
 NAME         COUNT AT LEAST STATUS 
-buf_empty    19474 1               
-buf_has_data 23886 1               
+buf_empty    19478 1               
+buf_has_data 23897 1               
 
 
 -------------------------------------------------------------------------------
@@ -220,14 +220,14 @@ Automatically Generated Cross Bins for cx_mode_buf
 Bins
 
 cp_mode     cp_buf       COUNT AT LEAST STATUS 
-normal_mode buf_has_data 10731 1               
-normal_mode buf_empty    8257  1               
-stall_mode  buf_has_data 4426  1               
+normal_mode buf_has_data 10735 1               
+normal_mode buf_empty    8262  1               
+stall_mode  buf_has_data 4432  1               
 stall_mode  buf_empty    4006  1               
 flush_mode  buf_has_data 6409  1               
 flush_mode  buf_empty    4858  1               
-reset_mode  buf_has_data 2320  1               
-reset_mode  buf_empty    2353  1               
+reset_mode  buf_has_data 2321  1               
+reset_mode  buf_empty    2352  1               
 
 
 Group : $unit::IfIdRegister_coverage::cg_pc_fields
@@ -292,7 +292,7 @@ other 36951 Excluded
 Covered bins
 
 NAME    COUNT AT LEAST STATUS 
-typical 10619 1               
+typical 10634 1               
 max_pc  168   1               
 zero    290   1               
 
@@ -318,7 +318,7 @@ other 37047 Excluded
 Covered bins
 
 NAME    COUNT AT LEAST STATUS 
-typical 10485 1               
+typical 10500 1               
 max_pc  329   1               
 zero    167   1               
 
@@ -340,7 +340,7 @@ Bins
 
 cp_pc_out cp_pc_next COUNT AT LEAST STATUS 
 typical   zero       40    1               
-typical   typical    10396 1               
+typical   typical    10411 1               
 typical   max_pc     120   1               
 max_pc    zero       40    1               
 max_pc    typical    40    1               
@@ -406,8 +406,8 @@ User Defined Bins for cp_be
 Bins
 
 NAME     COUNT AT LEAST STATUS 
-empty    19474 1               
-has_data 23886 1               
+empty    19478 1               
+has_data 23897 1               
 
 
 -------------------------------------------------------------------------------
@@ -425,8 +425,8 @@ User Defined Bins for cp_mode
 Bins
 
 NAME   COUNT AT LEAST STATUS 
-normal 18988 1               
-stall  8432  1               
+normal 18997 1               
+stall  8438  1               
 flush  11267 1               
 reset  9341  1               
 
@@ -449,12 +449,12 @@ Bins
 cp_be    cp_mode COUNT AT LEAST STATUS 
 empty    flush   4858  1               
 empty    stall   4006  1               
-empty    reset   2353  1               
-empty    normal  8257  1               
+empty    reset   2352  1               
+empty    normal  8262  1               
 has_data flush   6409  1               
-has_data stall   4426  1               
-has_data reset   2320  1               
-has_data normal  10731 1               
+has_data stall   4432  1               
+has_data reset   2321  1               
+has_data normal  10735 1               
 
 
 Group : $unit::IfIdRegister_coverage::cg_reset_sequence
@@ -513,8 +513,8 @@ User Defined Bins for cp_prev
 Bins
 
 NAME       COUNT AT LEAST STATUS 
-was_normal 18987 1               
-was_stall  8432  1               
+was_normal 18996 1               
+was_stall  8438  1               
 was_flush  11267 1               
 was_reset  9342  1               
 
@@ -534,8 +534,8 @@ User Defined Bins for cp_curr
 Bins
 
 NAME      COUNT AT LEAST STATUS 
-to_normal 18988 1               
-to_stall  8432  1               
+to_normal 18997 1               
+to_stall  8438  1               
 to_flush  11267 1               
 to_reset  9341  1               
 
@@ -556,21 +556,21 @@ Automatically Generated Cross Bins for cx_transition
 Bins
 
 cp_prev    cp_curr   COUNT AT LEAST STATUS 
-was_normal to_flush  3590  1               
+was_normal to_flush  3588  1               
 was_normal to_stall  2902  1               
-was_normal to_reset  2077  1               
-was_normal to_normal 10418 1               
-was_stall  to_flush  1814  1               
-was_stall  to_stall  3162  1               
+was_normal to_reset  2075  1               
+was_normal to_normal 10431 1               
+was_stall  to_flush  1816  1               
+was_stall  to_stall  3164  1               
 was_stall  to_normal 2279  1               
-was_stall  to_reset  1177  1               
-was_flush  to_stall  1191  1               
+was_stall  to_reset  1179  1               
+was_flush  to_stall  1193  1               
 was_flush  to_reset  1414  1               
-was_flush  to_normal 4213  1               
+was_flush  to_normal 4211  1               
 was_flush  to_flush  4449  1               
 was_reset  to_flush  1414  1               
-was_reset  to_stall  1177  1               
-was_reset  to_normal 2078  1               
+was_reset  to_stall  1179  1               
+was_reset  to_normal 2076  1               
 was_reset  to_reset  4673  1               
 
 
@@ -630,7 +630,7 @@ User Defined Bins for cp_opc
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-other 25389 Excluded 
+other 25392 Excluded 
 
 
 Covered bins
@@ -640,11 +640,11 @@ system  226   1
 auipc   206   1               
 lui     206   1               
 jalr    174   1               
-jal     232   1               
+jal     233   1               
 branch  191   1               
 store   199   1               
 load    654   1               
-i_arith 1895  1               
+i_arith 1900  1               
 r_type  883   1               
 
 
@@ -664,7 +664,7 @@ Bins
 
 NAME   COUNT AT LEAST STATUS 
 flush  11267 1               
-normal 18988 1               
+normal 18997 1               
 
 
 -------------------------------------------------------------------------------
@@ -692,7 +692,7 @@ lui     normal  115   1
 jalr    flush   69    1               
 jalr    normal  105   1               
 jal     flush   120   1               
-jal     normal  112   1               
+jal     normal  113   1               
 branch  flush   87    1               
 branch  normal  104   1               
 store   flush   84    1               
@@ -700,7 +700,7 @@ store   normal  115   1
 load    flush   294   1               
 load    normal  360   1               
 i_arith flush   82    1               
-i_arith normal  1813  1               
+i_arith normal  1818  1               
 r_type  flush   79    1               
 r_type  normal  804   1               
 
@@ -752,41 +752,41 @@ User Defined Bins for cp_rs1
 Bins
 
 NAME       COUNT AT LEAST STATUS 
-all_val_00 13785 1               
-all_val_01 386   1               
-all_val_02 353   1               
-all_val_03 332   1               
-all_val_04 349   1               
-all_val_05 348   1               
-all_val_06 357   1               
-all_val_07 350   1               
-all_val_08 391   1               
-all_val_09 335   1               
-all_val_0a 512   1               
-all_val_0b 330   1               
-all_val_0c 311   1               
-all_val_0d 379   1               
-all_val_0e 360   1               
-all_val_0f 336   1               
-all_val_10 355   1               
-all_val_11 382   1               
-all_val_12 316   1               
-all_val_13 326   1               
-all_val_14 856   1               
-all_val_15 597   1               
-all_val_16 683   1               
-all_val_17 330   1               
-all_val_18 860   1               
-all_val_19 294   1               
-all_val_1a 584   1               
-all_val_1b 365   1               
-all_val_1c 698   1               
-all_val_1d 378   1               
-all_val_1e 744   1               
-all_val_1f 438   1               
-hi         8206  1               
-lo         5429  1               
-x0         13785 1               
+all_val_00 20178 1               
+all_val_01 193   1               
+all_val_02 181   1               
+all_val_03 181   1               
+all_val_04 178   1               
+all_val_05 178   1               
+all_val_06 189   1               
+all_val_07 169   1               
+all_val_08 216   1               
+all_val_09 163   1               
+all_val_0a 334   1               
+all_val_0b 179   1               
+all_val_0c 159   1               
+all_val_0d 195   1               
+all_val_0e 171   1               
+all_val_0f 167   1               
+all_val_10 171   1               
+all_val_11 194   1               
+all_val_12 173   1               
+all_val_13 156   1               
+all_val_14 681   1               
+all_val_15 424   1               
+all_val_16 182   1               
+all_val_17 159   1               
+all_val_18 661   1               
+all_val_19 145   1               
+all_val_1a 146   1               
+all_val_1b 201   1               
+all_val_1c 542   1               
+all_val_1d 194   1               
+all_val_1e 145   1               
+all_val_1f 230   1               
+hi         4404  1               
+lo         2853  1               
+x0         20178 1               
 
 
 Group : $unit::IfIdRegister_coverage::cg_rs2_field
@@ -836,41 +836,41 @@ User Defined Bins for cp_rs2
 Bins
 
 NAME       COUNT AT LEAST STATUS 
-all_val_00 13668 1               
-all_val_01 358   1               
-all_val_02 332   1               
-all_val_03 380   1               
-all_val_04 341   1               
-all_val_05 307   1               
-all_val_06 324   1               
-all_val_07 334   1               
-all_val_08 360   1               
-all_val_09 345   1               
-all_val_0a 1126  1               
-all_val_0b 337   1               
-all_val_0c 865   1               
-all_val_0d 317   1               
-all_val_0e 743   1               
-all_val_0f 584   1               
-all_val_10 380   1               
-all_val_11 334   1               
-all_val_12 287   1               
-all_val_13 344   1               
-all_val_14 338   1               
-all_val_15 509   1               
-all_val_16 362   1               
-all_val_17 351   1               
-all_val_18 339   1               
-all_val_19 325   1               
-all_val_1a 344   1               
-all_val_1b 704   1               
-all_val_1c 330   1               
-all_val_1d 614   1               
-all_val_1e 315   1               
-all_val_1f 823   1               
-hi         6699  1               
-lo         7053  1               
-x0         13668 1               
+all_val_00 20057 1               
+all_val_01 188   1               
+all_val_02 150   1               
+all_val_03 219   1               
+all_val_04 178   1               
+all_val_05 169   1               
+all_val_06 177   1               
+all_val_07 161   1               
+all_val_08 177   1               
+all_val_09 163   1               
+all_val_0a 952   1               
+all_val_0b 162   1               
+all_val_0c 661   1               
+all_val_0d 155   1               
+all_val_0e 583   1               
+all_val_0f 383   1               
+all_val_10 175   1               
+all_val_11 155   1               
+all_val_12 145   1               
+all_val_13 205   1               
+all_val_14 161   1               
+all_val_15 324   1               
+all_val_16 173   1               
+all_val_17 181   1               
+all_val_18 165   1               
+all_val_19 165   1               
+all_val_1a 178   1               
+all_val_1b 189   1               
+all_val_1c 176   1               
+all_val_1d 183   1               
+all_val_1e 154   1               
+all_val_1f 171   1               
+hi         2900  1               
+lo         4478  1               
+x0         20057 1               
 
 
 Group : $unit::IfIdRegister_coverage::cg_stall_sequence
@@ -955,8 +955,8 @@ other 0     Excluded
 Covered bins
 
 NAME              COUNT AT LEAST STATUS 
-post_stall_flush  1665  1               
-post_stall_normal 3151  1               
+post_stall_flush  1666  1               
+post_stall_normal 3150  1               
 
 
 -------------------------------------------------------------------------------
@@ -975,8 +975,8 @@ Automatically Generated Cross Bins for cx_stall
 Bins
 
 cp_stall_dur cp_post_stall     COUNT AT LEAST STATUS 
-long_stall   post_stall_flush  362   1               
-long_stall   post_stall_normal 972   1               
+long_stall   post_stall_flush  363   1               
+long_stall   post_stall_normal 971   1               
 short_stall  post_stall_flush  310   1               
 short_stall  post_stall_normal 659   1               
 single_stall post_stall_flush  993   1               
@@ -1059,13 +1059,13 @@ User Defined Bins for cp_post
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-other 1191  Excluded 
+other 1193  Excluded 
 
 
 Covered bins
 
 NAME              COUNT AT LEAST STATUS 
-post_flush_normal 4213  1               
+post_flush_normal 4211  1               
 
 
 -------------------------------------------------------------------------------
@@ -1085,7 +1085,7 @@ Bins
 
 cp_dur    cp_post           COUNT AT LEAST STATUS 
 sustained post_flush_normal 474   1               
-burst     post_flush_normal 1124  1               
+burst     post_flush_normal 1122  1               
 single    post_flush_normal 2615  1               
 
 

@@ -13,10 +13,7 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
     int unsigned latency_fail_count;
     int unsigned reset_skip_count;
 
-    // NORMAL_BUSY_CYCLES = 33: the 32-iteration path now also routes
-    // its completion through shortcut_pending, adding one extra
-    // "settle" cycle after the last iteration before md_busy drops
-    // (identical release mechanism to the 1-cycle shortcut pulse).
+    // NORMAL_BUSY_CYCLES = 33: 32 iterations + 1 shortcut_pending settle cycle
     localparam int unsigned NORMAL_BUSY_CYCLES  = 33;
     localparam int unsigned SPECIAL_BUSY_CYCLES = 1;
 
@@ -93,12 +90,7 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
         endcase
     endfunction
 
-    // ----------------------------------------------------------------
-    // Matches all DUT shortcuts in MulDivUnit.sv. SPECIAL_BUSY_CYCLES
-    // reflects the current RTL, where every shortcut asserts md_busy
-    // for exactly one cycle (the load cycle latches md_result, and
-    // md_busy is dropped one cycle later).
-    // ----------------------------------------------------------------
+    // Matches all DUT shortcuts in MulDivUnit.v
     function automatic int unsigned expected_busy_cycles(
         input logic [5:0]  alu_ctrl,
         input logic [31:0] rd_1,
@@ -108,26 +100,21 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
         abs_rd1 = rd_1[31] ? (~rd_1 + 1'b1) : rd_1;
         abs_rd2 = rd_2[31] ? (~rd_2 + 1'b1) : rd_2;
 
-        // ── MULTIPLICATION SHORTCUTS ──────────────────────────────
         if (alu_ctrl == `ALU_MUL  || alu_ctrl == `ALU_MULH ||
             alu_ctrl == `ALU_MULU || alu_ctrl == `ALU_MULSU) begin
 
-            // zero operand: anything x 0 = 0
             if (rd_1 == 32'h0 || rd_2 == 32'h0)
                 return SPECIAL_BUSY_CYCLES;
 
-            // MUL: identity (x1) and negation (x-1)
             if (alu_ctrl == `ALU_MUL &&
                 (rd_1 == 32'h1         || rd_2 == 32'h1         ||
                  rd_1 == 32'hFFFFFFFF  || rd_2 == 32'hFFFFFFFF))
                 return SPECIAL_BUSY_CYCLES;
 
-            // MULH: rd_1 or rd_2 == -1
             if (alu_ctrl == `ALU_MULH &&
                 (rd_1 == 32'hFFFFFFFF || rd_2 == 32'hFFFFFFFF))
                 return SPECIAL_BUSY_CYCLES;
 
-            // MULH/MULU/MULSU: one operand == 1
             if ((alu_ctrl == `ALU_MULH  ||
                  alu_ctrl == `ALU_MULU  ||
                  alu_ctrl == `ALU_MULSU) &&
@@ -135,37 +122,29 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
                 return SPECIAL_BUSY_CYCLES;
         end
 
-        // ── DIVISION SHORTCUTS ────────────────────────────────────
         if (alu_ctrl == `ALU_DIV  || alu_ctrl == `ALU_DIVU ||
             alu_ctrl == `ALU_REM  || alu_ctrl == `ALU_REMU) begin
 
-            // divide-by-zero
             if (rd_2 == 32'h0)
                 return SPECIAL_BUSY_CYCLES;
 
-            // INT_MIN / -1
             if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
                  rd_1 == 32'h80000000 && rd_2 == 32'hFFFFFFFF)
                 return SPECIAL_BUSY_CYCLES;
 
-            // zero dividend
             if (rd_1 == 32'h0)
                 return SPECIAL_BUSY_CYCLES;
 
-            // divisor == 1
             if (rd_2 == 32'h1)
                 return SPECIAL_BUSY_CYCLES;
 
-            // equal operands
             if (rd_1 == rd_2)
                 return SPECIAL_BUSY_CYCLES;
 
-            // unsigned: rd_1 < rd_2
             if ((alu_ctrl == `ALU_DIVU || alu_ctrl == `ALU_REMU) &&
                 (rd_1 < rd_2))
                 return SPECIAL_BUSY_CYCLES;
 
-            // signed: |rd_1| < |rd_2|
             if ((alu_ctrl == `ALU_DIV || alu_ctrl == `ALU_REM) &&
                 (abs_rd1 < abs_rd2))
                 return SPECIAL_BUSY_CYCLES;
@@ -179,14 +158,25 @@ class MulDivUnit_scoreboard extends uvm_scoreboard;
         int unsigned exp_busy;
         bit          result_ok, latency_ok;
 
-        // Skip reset items — rst_n=0 means reset pulse, not an operation
+        // Skip reset items
         if (item.rst_n == 1'b0) begin
             reset_skip_count++;
             return;
         end
 
-        // Skip non-MD opcodes (idle/invalid ops)
+        // Skip non-MD opcodes
         if (!is_md_op(item.alu_ctrl)) return;
+
+        // NEW: skip ops the monitor flagged as cut short by a reset
+        // (covers a reset inside a shortcut's single busy cycle, where
+        // busy_cycle_count would be 0).
+        if (item.rst_aborted) begin
+            `uvm_info("SCOREBOARD",
+                $sformatf("SKIP: reset-aborted op | %s", item.convert2string()),
+                UVM_MEDIUM)
+            reset_skip_count++;
+            return;
+        end
 
         // Skip transactions that were reset mid-operation
         exp_busy = expected_busy_cycles(item.alu_ctrl, item.rd_1, item.rd_2);

@@ -71,6 +71,8 @@ class IdIeRegister_scoreboard extends uvm_scoreboard;
         shadow_out.pc_out_ie     = '0;
         shadow_out.imm_ex_ie     = '0;
         shadow_out.pc_next_ie    = '0;
+        shadow_out.fw_1_ie       = 1'b0;   // <-- new
+        shadow_out.fw_2_ie       = 1'b0;   // <-- new
     endfunction
 
     function void advance_shadow(IdIeRegister_seq_item item);
@@ -92,48 +94,57 @@ class IdIeRegister_scoreboard extends uvm_scoreboard;
             shadow_out.pc_out_ie     = item.pc_out_id;
             shadow_out.imm_ex_ie     = item.imm_ex_id;
             shadow_out.pc_next_ie    = item.pc_next_id;
+            shadow_out.fw_1_ie       = item.fw_1_id;   // <-- new
+            shadow_out.fw_2_ie       = item.fw_2_id;   // <-- new
         end
         // else: stall -> hold, shadow_out left unchanged
     endfunction
 
-    function void sb_check(IdIeRegister_seq_item item);
-        bit mismatch = 0;
-        string msg = "";
+function void sb_check(IdIeRegister_seq_item item);
+    bit mismatch = 0;
+    string msg = "";
+    bit expected_reg_wr_commit;   // <-- new
 
-        num_checked++;
+    num_checked++;
 
-        `CHECK_FIELD(op_code_ie)
-        `CHECK_FIELD(fn_3_ie)
-        `CHECK_FIELD(result_src_ie)
-        `CHECK_FIELD(mem_wr_ie)
-        `CHECK_FIELD(mem_r_ie)
-        `CHECK_FIELD(alu_ctrl_ie)
-        `CHECK_FIELD(alu_src_ie)
-        `CHECK_FIELD(reg_wr_ie)
-        `CHECK_FIELD(rd_1_ie)
-        `CHECK_FIELD(rd_2_ie)
-        `CHECK_FIELD(rd_ie)
-        `CHECK_FIELD(pc_out_ie)
-        `CHECK_FIELD(imm_ex_ie)
-        `CHECK_FIELD(pc_next_ie)
+    `CHECK_FIELD(op_code_ie)
+    `CHECK_FIELD(fn_3_ie)
+    `CHECK_FIELD(result_src_ie)
+    `CHECK_FIELD(mem_wr_ie)
+    `CHECK_FIELD(mem_r_ie)
+    `CHECK_FIELD(alu_ctrl_ie)
+    `CHECK_FIELD(alu_src_ie)
+    `CHECK_FIELD(reg_wr_ie)
+    `CHECK_FIELD(rd_1_ie)
+    `CHECK_FIELD(rd_2_ie)
+    `CHECK_FIELD(rd_ie)
+    `CHECK_FIELD(pc_out_ie)
+    `CHECK_FIELD(imm_ex_ie)
+    `CHECK_FIELD(pc_next_ie)
+    `CHECK_FIELD(fw_1_ie)   // <-- new
+    `CHECK_FIELD(fw_2_ie)   // <-- new
 
-        if (mismatch) begin
-            num_mismatches++;
-            `uvm_error("SB_MISMATCH", msg)
-        end
-        else begin
-            `uvm_info("SB_MATCH", $sformatf("Match on cycle %0t: op_code_ie=0x%0h rd_ie=%0d",
-                      $time, item.op_code_ie, item.rd_ie), UVM_HIGH)
-        end
-    endfunction
+    // reg_wr_commit is combinational off THIS cycle's reg_wr_ie and THIS
+    // cycle's id_ie_stall — not part of the registered shadow advance.
+    // Use shadow_out.reg_wr_ie (already validated above) rather than
+    // item.reg_wr_ie, so a bug that ties reg_wr_commit to the wrong signal
+    // doesn't get masked by comparing the DUT against itself.
+    expected_reg_wr_commit = shadow_out.reg_wr_ie & ~item.id_ie_stall;
+    if (item.reg_wr_commit !== expected_reg_wr_commit) begin
+        mismatch = 1;
+        msg = {msg, $sformatf(" reg_wr_commit: exp=0x%0h act=0x%0h |",
+                    expected_reg_wr_commit, item.reg_wr_commit)};
+    end
 
-    function void report_phase(uvm_phase phase);
-        super.report_phase(phase);
-        `uvm_info("SB_SUMMARY", $sformatf("Checked=%0d  Mismatches=%0d",
-                  num_checked, num_mismatches), UVM_LOW)
-        if (num_mismatches != 0)
-            `uvm_error("SB_SUMMARY", $sformatf("%0d scoreboard mismatch(es) detected", num_mismatches))
-    endfunction
+    if (mismatch) begin
+        num_mismatches++;
+        `uvm_error("SB_MISMATCH", msg)
+    end
+    else begin
+        `uvm_info("SB_MATCH", $sformatf("Match on cycle %0t: op_code_ie=0x%0h rd_ie=%0d",
+                  $time, item.op_code_ie, item.rd_ie), UVM_HIGH)
+    end
+endfunction
 
 endclass
 

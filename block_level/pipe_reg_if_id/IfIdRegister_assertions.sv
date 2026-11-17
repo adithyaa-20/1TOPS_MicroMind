@@ -18,9 +18,13 @@ module IfIdRegister_assertions (
     input  logic [4:0]  instr_24_20
 );
 
-
+    // NOTE: RESET and FLUSH now converge to the SAME cleared state:
+    //   instr_out == 32'h00000013 (canonical RISC-V NOP), pc_out=0,
+    //   pc_next=0, buffer_empty=1. Both causes share one macro again
+    // (previously split into IFID_CLEARED_STATE / IFID_FLUSH_CLEARED_STATE
+    //  when reset still zeroed instr_out and flush injected the NOP).
     `define IFID_CLEARED_STATE \
-        (instr_out == 32'h0 && pc_out == 32'h0 && \
+        (instr_out == 32'h00000013 && pc_out == 32'h0 && \
          pc_next   == 32'h0 && buffer_empty == 1'b1)
 
     // ─── A-01 : Async reset clears all outputs ─────────────────
@@ -40,37 +44,89 @@ module IfIdRegister_assertions (
         else `uvm_error("ASSERT","A-02: Sync flush did not clear outputs")
     COV_A02: cover property (p_a02_sync_flush);
 
-    // ─── A-03 : Normal capture — instr_out latency ─────────────
+    // ─── A-03 : Normal capture — instr_out latency (buffer NOT empty) ──
+    // Only holds when buffer_empty_in is LOW; when it's HIGH the RTL
+    // forces a NOP instead of passing instr_out_in through (see A-03b).
     property p_a03_instr_normal;
         @(posedge clk) disable iff (!rst_n)
-        (!if_id_flush_mux && !if_id_stall)
+        (!if_id_flush_mux && !if_id_stall && !buffer_empty_in)
         |=> (instr_out == $past(instr_out_in));
     endproperty
     A_03: assert property (p_a03_instr_normal)
         else `uvm_error("ASSERT","A-03: instr_out mismatch (normal capture)")
     COV_A03: cover property (p_a03_instr_normal);
 
-    // ─── A-04 : Normal capture — pc_out latency ────────────────
+    // ─── A-03b : buffer_empty_in forces NOP even outside flush ─────────
+    // Prefetch buffer has no valid data: RTL must substitute a NOP
+    // bubble rather than latch whatever garbage sits on instr_out_in.
+    // This is the exact condition that produced the illegal-instruction
+    // trap livelock before the buffer_empty gate was added.
+    property p_a03b_instr_forced_nop;
+        @(posedge clk) disable iff (!rst_n)
+        (!if_id_flush_mux && !if_id_stall && buffer_empty_in)
+        |=> (instr_out == 32'h00000013);
+    endproperty
+    A_03b: assert property (p_a03b_instr_forced_nop)
+        else `uvm_error("ASSERT","A-03b: instr_out not forced to NOP when buffer_empty_in asserted")
+    COV_A03b: cover property (p_a03b_instr_forced_nop);
+
+    // ─── A-04 : Normal capture — pc_out latency (buffer HAS data) ──────
+    // Only holds when buffer_empty_in is LOW that cycle. On a bubble
+    // (buffer_empty_in HIGH) the NEW RTL holds pc_out instead of
+    // advancing it — see A-04b.
     property p_a04_pcout_normal;
         @(posedge clk) disable iff (!rst_n)
-        (!if_id_flush_mux && !if_id_stall)
+        (!if_id_flush_mux && !if_id_stall && !buffer_empty_in)
         |=> (pc_out == $past(pc_out_in));
     endproperty
     A_04: assert property (p_a04_pcout_normal)
         else `uvm_error("ASSERT","A-04: pc_out mismatch (normal capture)")
     COV_A04: cover property (p_a04_pcout_normal);
 
-    // ─── A-05 : Normal capture — pc_next latency ───────────────
+    // ─── A-04b : Bubble — pc_out HOLDS (does not advance) ──────────────
+    // RTL CHANGE (this revision): when buffer_empty_in is asserted and
+    // neither flush nor stall is active, only instr_out (->NOP) and
+    // buffer_empty (->1) update; pc_out is NOT assigned that branch and
+    // therefore retains its previous registered value. The old RTL used
+    // to advance pc_out to pc_out_in even on a bubble — that behavior is
+    // now a violation.
+    property p_a04b_pcout_bubble_hold;
+        @(posedge clk) disable iff (!rst_n)
+        (!if_id_flush_mux && !if_id_stall && buffer_empty_in)
+        |=> (pc_out == $past(pc_out));
+    endproperty
+    A_04b: assert property (p_a04b_pcout_bubble_hold)
+        else `uvm_error("ASSERT","A-04b: pc_out advanced during bubble (buffer_empty_in) — should hold")
+    COV_A04b: cover property (p_a04b_pcout_bubble_hold);
+
+    // ─── A-05 : Normal capture — pc_next latency (buffer HAS data) ─────
+    // RTL note: pc_next <= pc_next_in is dead code in this revision — a
+    // second NBA assign to pc_next (pc_out_in+4) in the same branch
+    // overwrites it. pc_next_in is effectively unused.
     property p_a05_pcnext_normal;
         @(posedge clk) disable iff (!rst_n)
-        (!if_id_flush_mux && !if_id_stall)
-        |=> (pc_next == $past(pc_next_in));
+        (!if_id_flush_mux && !if_id_stall && !buffer_empty_in)
+        |=> (pc_next == ($past(pc_out_in) + 32'd4));
     endproperty
     A_05: assert property (p_a05_pcnext_normal)
-        else `uvm_error("ASSERT","A-05: pc_next mismatch (normal capture)")
+        else `uvm_error("ASSERT","A-05: pc_next != pc_out_in+4 (normal capture)")
     COV_A05: cover property (p_a05_pcnext_normal);
 
+    // ─── A-05b : Bubble — pc_next HOLDS (does not advance) ─────────────
+    // Same RTL change as A-04b, applied to pc_next.
+    property p_a05b_pcnext_bubble_hold;
+        @(posedge clk) disable iff (!rst_n)
+        (!if_id_flush_mux && !if_id_stall && buffer_empty_in)
+        |=> (pc_next == $past(pc_next));
+    endproperty
+    A_05b: assert property (p_a05b_pcnext_bubble_hold)
+        else `uvm_error("ASSERT","A-05b: pc_next advanced during bubble (buffer_empty_in) — should hold")
+    COV_A05b: cover property (p_a05b_pcnext_bubble_hold);
+
     // ─── A-06 : Normal capture — buffer_empty latency ──────────
+    // Unchanged: buffer_empty <= buffer_empty_in fires on BOTH
+    // branches of the normal-capture path in the new RTL, same as
+    // the old RTL, so this property still holds unmodified.
     property p_a06_bufempty_normal;
         @(posedge clk) disable iff (!rst_n)
         (!if_id_flush_mux && !if_id_stall)
@@ -120,13 +176,13 @@ module IfIdRegister_assertions (
         else `uvm_error("ASSERT","A-10: buffer_empty changed during stall!")
     COV_A10: cover property (p_a10_bufempty_stall);
 
-    // ─── A-11 : Flush clears instr_out ─────────────────────────
+    // ─── A-11 : Flush drives injected NOP on instr_out ─────────
     property p_a11_flush_no_instr;
         @(posedge clk) disable iff (!rst_n)
-        if_id_flush_mux |=> (instr_out == 32'h0);
+        if_id_flush_mux |=> (instr_out == 32'h00000013);
     endproperty
     A_11: assert property (p_a11_flush_no_instr)
-        else `uvm_error("ASSERT","A-11: instr_out non-zero after flush!")
+        else `uvm_error("ASSERT","A-11: instr_out did not show injected NOP after flush!")
     COV_A11: cover property (p_a11_flush_no_instr);
 
     // ─── A-12 : Flush sets buffer_empty = 1 ────────────────────
@@ -157,6 +213,8 @@ module IfIdRegister_assertions (
     COV_A14: cover property (p_a14_flush_no_pc_next);
 
     // ─── A-15 : Reset priority over flush ──────────────────────
+    // Unchanged in intent: reset dominates flush. Both now drive
+    // the same NOP value on instr_out, so the shared macro applies.
     property p_a15_rst_over_flush;
         @(posedge clk)
         (!rst_n && if_id_flush_mux)
@@ -185,7 +243,6 @@ module IfIdRegister_assertions (
     COV_A17: cover property (p_a17_comb_rs2);
 
     // ─── A-18 : No X/Z on registered outputs ───────────────────
-    // Rewritten as properties to avoid uncoverable always-block branches
     property p_a18_no_xz_instr_out;
         @(posedge clk) disable iff (!rst_n)
         (^instr_out !== 1'bx);
@@ -236,6 +293,9 @@ module IfIdRegister_assertions (
     COV_A19b: cover property (p_a19_no_xz_instr_24_20);
 
     // ─── A-20 : Reset and flush produce identical cleared state ─
+    // Collapsed back from the temporary A-20a/A-20b split:
+    // now that reset also injects the NOP, the "same_clear"
+    // property is true again.
     property p_a20_same_clear;
         @(posedge clk)
         (if_id_flush_mux || !rst_n)

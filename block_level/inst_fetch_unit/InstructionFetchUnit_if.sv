@@ -45,6 +45,7 @@ interface InstructionFetchUnit_if #(
     // (TC_DIR_10 / TC_ILL_02) - tb_top owns a watcher process that forces
     // dut.state = 2'b11 for one cycle whenever illegal_state_req pulses.
     logic illegal_state_req;
+    logic pc_freeze;
     // ---------------- DUT internal FSM state (coverage visibility) ----------------
     // Driven by tb_top from dut.state, mirroring how the illegal-state-force
     // watcher already reaches into the DUT hierarchically. Needed because
@@ -58,6 +59,7 @@ interface InstructionFetchUnit_if #(
     clocking drv_cb @(posedge clk);
         default input #1step output #1step;
         output pc_current, flush_i;
+	output pc_freeze;
         output axi_arready, axi_rdata, axi_rresp, axi_rvalid;
         output illegal_state_req;
         input  axi_araddr, axi_arvalid;

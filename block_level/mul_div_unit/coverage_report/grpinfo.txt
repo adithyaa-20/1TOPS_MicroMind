@@ -1,54 +1,3 @@
-Group : $unit::MulDivUnit_coverage::cg_reset
-
-===============================================================================
-Group : $unit::MulDivUnit_coverage::cg_reset
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/mul_div_unit/MulDivUnit_coverage.sv
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   $unit::MulDivUnit_coverage::cg_reset
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 2        0         2       100.00  
-
-
-Variables for Group  $unit::MulDivUnit_coverage::cg_reset
-
-
-VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_reset 2        0         2       100.00  100  1      1        0                    
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_reset
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_reset
-
-
-Bins
-
-NAME         COUNT AT LEAST 
-normal_op    3645  1        
-rst_asserted 13    1        
-
-
 Group : $unit::MulDivUnit_coverage::cg_muldiv
 
 ===============================================================================
@@ -114,14 +63,14 @@ invalid 0     Illegal
 Covered bins
 
 NAME  COUNT AT LEAST 
-remu  462   1        
-rem   454   1        
-divu  449   1        
-div   478   1        
-mulu  474   1        
-mulsu 452   1        
-mulh  450   1        
-mul   426   1        
+remu  2647  1        
+rem   2584  1        
+divu  2653  1        
+div   2733  1        
+mulu  2702  1        
+mulsu 2574  1        
+mulh  2569  1        
+mul   2463  1        
 
 
 -------------------------------------------------------------------------------
@@ -139,10 +88,10 @@ User Defined Bins for cp_sign
 Bins
 
 NAME COUNT AT LEAST 
-nn   761   1        
-np   954   1        
-pn   872   1        
-pp   1058  1        
+nn   4546  1        
+np   5362  1        
+pn   4964  1        
+pp   6053  1        
 
 
 -------------------------------------------------------------------------------
@@ -160,17 +109,17 @@ User Defined Bins for cp_rd1_extreme
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-other 2817  Excluded 
+other 16325 Excluded 
 
 
 Covered bins
 
 NAME     COUNT AT LEAST 
-all_ones 175   1        
-min_neg  176   1        
-max_pos  175   1        
-one      154   1        
-zero     148   1        
+all_ones 929   1        
+min_neg  1004  1        
+max_pos  940   1        
+one      824   1        
+zero     903   1        
 
 
 -------------------------------------------------------------------------------
@@ -188,17 +137,17 @@ User Defined Bins for cp_rd2_extreme
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-other 2734  Excluded 
+other 15872 Excluded 
 
 
 Covered bins
 
 NAME     COUNT AT LEAST 
-all_ones 174   1        
-min_neg  160   1        
-max_pos  156   1        
-one      154   1        
-zero     267   1        
+all_ones 980   1        
+min_neg  875   1        
+max_pos  879   1        
+one      858   1        
+zero     1461  1        
 
 
 -------------------------------------------------------------------------------
@@ -216,14 +165,14 @@ User Defined Bins for cp_busy_duration
 Excluded/Illegal bins
 
 NAME  COUNT STATUS   
-other 9     Excluded 
+other 105   Excluded 
 
 
 Covered bins
 
 NAME            COUNT AT LEAST 
-full_33         2120  1        
-shortcut_1cycle 1516  1        
+full_33         12431 1        
+shortcut_1cycle 8389  1        
 
 
 -------------------------------------------------------------------------------
@@ -242,37 +191,88 @@ Automatically Generated Cross Bins for cx_op_sign
 Bins
 
 cp_op cp_sign COUNT AT LEAST 
-remu  nn      87    1        
-remu  pn      96    1        
-remu  pp      155   1        
-remu  np      124   1        
-rem   pn      91    1        
-rem   nn      87    1        
-rem   pp      143   1        
-rem   np      133   1        
-divu  nn      95    1        
-divu  pn      103   1        
-divu  pp      137   1        
-divu  np      114   1        
-div   pn      114   1        
-div   nn      95    1        
-div   np      132   1        
-div   pp      137   1        
-mulu  pn      138   1        
-mulu  np      123   1        
-mulu  pp      118   1        
-mulu  nn      95    1        
-mulsu np      117   1        
-mulsu pp      130   1        
-mulsu pn      105   1        
-mulsu nn      100   1        
-mulh  pn      120   1        
-mulh  nn      102   1        
-mulh  np      110   1        
-mulh  pp      118   1        
-mul   pn      105   1        
-mul   np      101   1        
-mul   nn      100   1        
-mul   pp      120   1        
+remu  nn      580   1        
+remu  np      692   1        
+remu  pn      551   1        
+remu  pp      824   1        
+rem   nn      518   1        
+rem   np      703   1        
+rem   pn      582   1        
+rem   pp      781   1        
+divu  nn      547   1        
+divu  np      729   1        
+divu  pn      586   1        
+divu  pp      791   1        
+div   nn      549   1        
+div   np      717   1        
+div   pn      656   1        
+div   pp      811   1        
+mulu  nn      616   1        
+mulu  np      650   1        
+mulu  pn      750   1        
+mulu  pp      686   1        
+mulsu nn      605   1        
+mulsu np      625   1        
+mulsu pn      617   1        
+mulsu pp      727   1        
+mulh  nn      588   1        
+mulh  np      658   1        
+mulh  pn      626   1        
+mulh  pp      697   1        
+mul   nn      543   1        
+mul   np      588   1        
+mul   pn      596   1        
+mul   pp      736   1        
+
+
+Group : $unit::MulDivUnit_coverage::cg_reset
+
+===============================================================================
+Group : $unit::MulDivUnit_coverage::cg_reset
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/mul_div_unit/MulDivUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::MulDivUnit_coverage::cg_reset
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 2        0         2       100.00  
+
+
+Variables for Group  $unit::MulDivUnit_coverage::cg_reset
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_reset 2        0         2       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_reset
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_reset
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+normal_op    20925 1        
+rst_asserted 214   1        
 
 

@@ -20,9 +20,10 @@ class AluUnit_driver extends uvm_driver #(AluUnit_seq_item);
         AluUnit_seq_item item;
 
         // Initialise outputs
-        vif.driver_cb.data_1   <= '0;
-        vif.driver_cb.data_2   <= '0;
-        vif.driver_cb.alu_ctrl <= '0;
+        vif.driver_cb.data_1    <= '0;
+        vif.driver_cb.data_2    <= '0;
+        vif.driver_cb.alu_ctrl  <= '0;
+        vif.driver_cb.txn_valid <= 1'b0;
 
         forever begin
             seq_item_port.get_next_item(item);
@@ -31,13 +32,16 @@ class AluUnit_driver extends uvm_driver #(AluUnit_seq_item);
         end
     endtask
 
+    // ALU is combinational: drive on one edge, outputs are stable by the
+    // next edge, which is where the monitor samples (txn_valid == 1).
     task drive_item(AluUnit_seq_item item);
-        // ALU is combinational – drive and wait one cycle for outputs to settle
         @(vif.driver_cb);
-        vif.driver_cb.data_1   <= item.data_1;
-        vif.driver_cb.data_2   <= item.data_2;
-        vif.driver_cb.alu_ctrl <= item.alu_ctrl;
-        @(vif.driver_cb); // outputs stable after this edge
+        vif.driver_cb.data_1    <= item.data_1;
+        vif.driver_cb.data_2    <= item.data_2;
+        vif.driver_cb.alu_ctrl  <= item.alu_ctrl;
+        vif.driver_cb.txn_valid <= 1'b1;
+        @(vif.driver_cb);                       // monitor samples at this edge
+        vif.driver_cb.txn_valid <= 1'b0;
         `uvm_info("DRV",
             $sformatf("Drove: ctrl=%0d d1=0x%08h d2=0x%08h",
                       item.alu_ctrl, item.data_1, item.data_2),

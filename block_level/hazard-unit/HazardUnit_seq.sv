@@ -3,2018 +3,942 @@
 
 // ============================================================
 // FILE    : HazardUnit_seq.sv
-// PROJECT : RISC-V RV32IM 3-Stage Pipeline
 // BLOCK   : Hazard Unit
-// PURPOSE : Complete stimulus library — every sequence mapped
-//           1-to-1 with Verification Plan v1.0 test cases.
+// PURPOSE : Complete stimulus library. Every sequence sends >= 20
+//           items (default). Priority in RTL:
+//   flush > md_busy|md_req > load_use > csr_addr > csr_raw
+//         > stall_d > stall_i > buffer_empty
 //
-// ── SANITY ──────────────────────────────────────────────────
-//   hazard_sanity_seq              TC-S01
-//
-// ── DIRECTED (TC-D01..TC-D15) ───────────────────────────────
-//   hazard_tcd01_no_hazard_seq     TC-D01  Default no-hazard
-//   hazard_tcd02_trap_flush_seq    TC-D02  Trap flush
-//   hazard_tcd03_branch_flush_seq  TC-D03  Branch flush
-//   hazard_tcd04_mdbusy_seq        TC-D04  md_busy stall
-//   hazard_tcd05_loaduse_rs1_seq   TC-D05  Load-use RS1
-//   hazard_tcd06_loaduse_rs2_seq   TC-D06  Load-use RS2
-//   hazard_tcd07_stalli_seq        TC-D07  stall_i
-//   hazard_tcd08_stalld_seq        TC-D08  stall_d
-//   hazard_tcd09_buffer_seq        TC-D09  buffer_empty
-//   hazard_tcd10_fw1_seq           TC-D10  RS1 forward
-//   hazard_tcd11_fw2_seq           TC-D11  RS2 forward
-//   hazard_tcd12_fw_both_seq       TC-D12  Both forward
-//   hazard_tcd13_x0_no_hazard_seq  TC-D13  x0 no hazard
-//   hazard_tcd14_x0_no_fwd_seq     TC-D14  x0 no forward
-//   hazard_tcd15_no_fwd_load_seq   TC-D15  No forward on load
-//
-// ── RANDOM (TC-R01..TC-R02) ─────────────────────────────────
-//   hazard_tcr01_full_random_seq   TC-R01  Full random toggle
-//   hazard_tcr02_pcsrc_sweep_seq   TC-R02  Random pc_src sweep
-//
-// ── CONSTRAINED RANDOM (TC-CR01..TC-CR05) ───────────────────
-//   hazard_tccr01_weighted_flush_seq  TC-CR01
-//   hazard_tccr02_loaduse_stress_seq  TC-CR02
-//   hazard_tccr03_fwd_no_load_seq     TC-CR03
-//   hazard_tccr04_sim_stalls_seq      TC-CR04
-//   hazard_tccr05_mdbusy_loaduse_seq  TC-CR05
-//
-// ── CORNER CASES (TC-CC01..TC-CC07) ─────────────────────────
-//   hazard_tccc01_allzero_seq         TC-CC01
-//   hazard_tccc02_allctrl_one_seq     TC-CC02
-//   hazard_tccc03_rd_ie_max_seq       TC-CC03
-//   hazard_tccc04_both_rs_match_seq   TC-CC04
-//   hazard_tccc05_trap_mdbusy_seq     TC-CC05
-//   hazard_tccc06_buf_stalld_seq      TC-CC06
-//   hazard_tccc07_pcsrc_sweep_seq     TC-CC07
-//
-// ── ERROR / ILLEGAL (TC-E01..TC-E03) ────────────────────────
-//   hazard_tce01_undef_pcsrc_seq      TC-E01
-//   hazard_tce02_x_rd_ie_seq          TC-E02
-//   hazard_tce03_regwr0_no_fwd_seq    TC-E03
-//
-// ── STRESS (TC-ST01..TC-ST04) ───────────────────────────────
-//   hazard_tcst01_b2b_loaduse_seq     TC-ST01
-//   hazard_tcst02_rapid_flush_seq     TC-ST02
-//   hazard_tcst03_fwd_every_cycle_seq TC-ST03
-//   hazard_tcst04_max_random_seq      TC-ST04
-//
-// ── REGRESSION ──────────────────────────────────────────────
-//   hazard_regression_seq             All TCs in plan order
+//   1       sanity
+//   2-16    directed  (+ td16-18 md_req / load-use stall_d split)
+//   17-18   random
+//   19-23   constrained random
+//   24-30   corner
+//   31-33   error
+//   34-37   stress
+//   38-45   CSR hazard
+//   46-50   load-use
+//   51-54   control priority
+//   55-59   forwarding
+//   BCov-01..10 branch coverage closure
+//   regression
 // ============================================================
 
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
+// ---------------- helper macros ----------------
+`define HZ_NF  trap_flush == 0; branch_taken == 0; pc_src == `PC_NEXT_IN;
+`define HZ_NM  md_busy == 0; md_req == 0;
+`define HZ_NS  stall_i == 0; stall_d == 0; buffer_empty == 0;
+`define HZ_QUIET_CTRL `HZ_NF `HZ_NM `HZ_NS
+`define HZ_NO_CSR csr_enable == 0; csr_enable_ie == 0; csr_imm_sel == 0;
+
+// send N items; soft idle defaults stay on
+`define HZ_SEND(LBL, N, CONS) \
+    repeat (N) begin \
+        tx = hazard_seq_item::type_id::create("tx"); \
+        start_item(tx); \
+        if (!tx.randomize() with CONS) `uvm_fatal(LBL, "randomize failed") \
+        tx.trans_id = tx_id_counter++; tx.trans_type = LBL; \
+        finish_item(tx); \
+    end
+
+// same, but idle defaults + pc_src legality OFF (full random space)
+`define HZ_SEND_FULL(LBL, N, CONS) \
+    repeat (N) begin \
+        tx = hazard_seq_item::type_id::create("tx"); \
+        start_item(tx); \
+        tx.c_idle_defaults.constraint_mode(0); \
+        tx.c_pc_src_valid.constraint_mode(0); \
+        if (!tx.randomize() with CONS) `uvm_fatal(LBL, "randomize failed") \
+        tx.trans_id = tx_id_counter++; tx.trans_type = LBL; \
+        finish_item(tx); \
+    end
+
+// sequence class boilerplate; NTX = default transaction count
+`define HZ_SEQ(NAME, NTX, BODY) \
+class NAME extends hazard_base_seq; \
+    `uvm_object_utils(NAME) \
+    function new(string name = `"NAME`"); super.new(name); num_tx = NTX; endfunction \
+    task body(); \
+        hazard_seq_item tx; \
+        BODY \
+    endtask \
+endclass : NAME
+
 // ============================================================
-// ══ BASE SEQUENCE ════════════════════════════════════════════
+// BASE SEQUENCE
 // ============================================================
 class hazard_base_seq extends uvm_sequence #(hazard_seq_item);
     `uvm_object_utils(hazard_base_seq)
     static int unsigned tx_id_counter = 0;
-
-    function new(string name = "hazard_base_seq");
-        super.new(name);
-    endfunction
-
-    // Helper: create + randomize + drive one item
-    task send_item(hazard_seq_item tx, string label);
-        start_item(tx);
-        tx.trans_id   = tx_id_counter++;
-        tx.trans_type = label;
-        finish_item(tx);
-    endtask
-
+    int unsigned num_tx = 20;
+    function new(string name = "hazard_base_seq"); super.new(name); endfunction
 endclass : hazard_base_seq
 
 // ============================================================
-// ══ SANITY ═══════════════════════════════════════════════════
+// 1  SANITY
 // ============================================================
-
-// ------------------------------------------------------------
-// TC-S01 — DUT Alive Check
-// Drive all inputs to 0. Single clock cycle.
-// Expected: All 8 outputs = 0. No X/Z.
-// ------------------------------------------------------------
-class hazard_sanity_seq extends hazard_base_seq;
-
-    `uvm_object_utils(hazard_sanity_seq)
-    function new(string name = "hazard_sanity_seq"); super.new(name); endfunction
-
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            inst_19_15 == 5'b0; inst_24_20 == 5'b0; rd_ie == 5'b0;
-            stall_i == 0; stall_d == 0; reg_wr == 0; mem_r == 0;
-            buffer_empty == 0; use_rs1 == 0; use_rs2 == 0;
-            md_busy == 0; trap_flush == 0; pc_src == `PC_NEXT_IN;
-        }) `uvm_fatal("TS01","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TS01_SANITY";
-        finish_item(tx);
-        `uvm_info("TS01","Sanity done", UVM_LOW)
-    endtask
-
-endclass : hazard_sanity_seq
+`HZ_SEQ(hazard_sanity_seq, 20,
+    `HZ_SEND("TS01_SANITY", num_tx, {
+        inst_19_15 == 0; inst_24_20 == 0; rd_ie == 0;
+        reg_wr == 0; mem_r == 0; use_rs1 == 0; use_rs2 == 0;
+        `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
 // ============================================================
-// ══ DIRECTED TEST CASES ══════════════════════════════════════
+// 2-16  DIRECTED  (+ TD16..TD18)
 // ============================================================
+`HZ_SEQ(hazard_tcd01_no_hazard_seq, 20,
+    `HZ_SEND("TD01_NO_HAZARD", num_tx, {
+        reg_wr == 0; mem_r == 0; use_rs1 == 0; use_rs2 == 0;
+        `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D01: Default No-Hazard
-class hazard_tcd01_no_hazard_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd01_no_hazard_seq)
-    function new(string name = "hazard_tcd01_no_hazard_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            inst_19_15 == 5'd1; inst_24_20 == 5'd2; rd_ie == 5'd5;
-            stall_i == 0; stall_d == 0; reg_wr == 0; mem_r == 0;
-            buffer_empty == 0; use_rs1 == 0; use_rs2 == 0;
-            md_busy == 0; trap_flush == 0; pc_src == `PC_NEXT_IN;
-        }) `uvm_fatal("TD01","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD01_NO_HAZARD";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd02_trap_flush_seq, 20,
+    `HZ_SEND("TD02_TRAP_FLUSH", num_tx, {
+        trap_flush == 1; branch_taken == 0; pc_src == `PC_NEXT_IN;
+        `HZ_NM `HZ_NS `HZ_NO_CSR })
+)
 
-// TC-D02: Trap Flush
-class hazard_tcd02_trap_flush_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd02_trap_flush_seq)
-    function new(string name = "hazard_tcd02_trap_flush_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            trap_flush == 1; pc_src == `PC_NEXT_IN;
-            md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD02","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD02_TRAP_FLUSH";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd03_branch_flush_seq, 20,
+    `HZ_SEND("TD03_BRANCH_FLUSH", num_tx, {
+        trap_flush == 0; branch_taken == 1; pc_src == `PC_NEXT_IN;
+        `HZ_NM `HZ_NS `HZ_NO_CSR })
+)
 
-// TC-D03: Branch Flush — pc_src = PC_BRANCH
-class hazard_tcd03_branch_flush_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd03_branch_flush_seq)
-    function new(string name = "hazard_tcd03_branch_flush_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            trap_flush == 0;  branch_taken == 1; pc_src == `PC_NEXT_IN;
-            md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD03","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD03_BRANCH_FLUSH";
-        finish_item(tx);
-    endtask
-endclass
+// md_busy stall; md_req random so "busy" and "busy+req" both occur
+`HZ_SEQ(hazard_tcd04_mdbusy_seq, 20,
+    `HZ_SEND("TD04_MDBUSY", num_tx, {
+        md_busy == 1; md_req inside {0,1};
+        `HZ_NF `HZ_NS `HZ_NO_CSR })
+)
 
-// TC-D04: md_busy Stall
-class hazard_tcd04_mdbusy_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd04_mdbusy_seq)
-    function new(string name = "hazard_tcd04_mdbusy_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            md_busy == 1; trap_flush == 0; pc_src == `PC_NEXT_IN;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD04","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD04_MDBUSY";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd05_loaduse_rs1_seq, 20,
+    `HZ_SEND("TD05_LOADUSE_RS1", num_tx, {
+        use_rs1 == 1; use_rs2 == 0; rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie;
+        mem_r == 1; reg_wr == 1; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D05: Load-Use RS1
-class hazard_tcd05_loaduse_rs1_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd05_loaduse_rs1_seq)
-    function new(string name = "hazard_tcd05_loaduse_rs1_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            use_rs1 == 1; inst_19_15 == 5'd5; rd_ie == 5'd5;
-            mem_r == 1; reg_wr == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            use_rs2 == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD05","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD05_LOADUSE_RS1";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd06_loaduse_rs2_seq, 20,
+    `HZ_SEND("TD06_LOADUSE_RS2", num_tx, {
+        use_rs2 == 1; use_rs1 == 0; rd_ie inside {[5'd1:5'd31]}; inst_24_20 == rd_ie;
+        mem_r == 1; reg_wr == 1; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D06: Load-Use RS2
-class hazard_tcd06_loaduse_rs2_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd06_loaduse_rs2_seq)
-    function new(string name = "hazard_tcd06_loaduse_rs2_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            use_rs2 == 1; inst_24_20 == 5'd3; rd_ie == 5'd3;
-            mem_r == 1; reg_wr == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            use_rs1 == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD06","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD06_LOADUSE_RS2";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd07_stalli_seq, 20,
+    `HZ_SEND("TD07_STALL_I", num_tx, {
+        `HZ_NF `HZ_NM stall_i == 1; stall_d == 0; buffer_empty == 0;
+        mem_r == 0; reg_wr == 0; `HZ_NO_CSR })
+)
 
-// TC-D07: stall_i
-class hazard_tcd07_stalli_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd07_stalli_seq)
-    function new(string name = "hazard_tcd07_stalli_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            stall_i == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            mem_r == 0; reg_wr == 0;
-            stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD07","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD07_STALL_I";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd08_stalld_seq, 20,
+    `HZ_SEND("TD08_STALL_D", num_tx, {
+        `HZ_NF `HZ_NM stall_d == 1; stall_i == 0; buffer_empty == 0;
+        mem_r == 0; reg_wr == 0; `HZ_NO_CSR })
+)
 
-// TC-D08: stall_d
-class hazard_tcd08_stalld_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd08_stalld_seq)
-    function new(string name = "hazard_tcd08_stalld_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            stall_d == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            mem_r == 0; reg_wr == 0;
-            stall_i == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD08","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD08_STALL_D";
-        finish_item(tx);
-    endtask
-endclass
+// buffer_empty alone: if_id_stall and id_ie_stall assert, pc_freeze stays 0
+`HZ_SEQ(hazard_tcd09_buffer_seq, 20,
+    `HZ_SEND("TD09_BUFFER_EMPTY", num_tx, {
+        `HZ_NF `HZ_NM stall_i == 0; stall_d == 0; buffer_empty == 1;
+        mem_r == 0; reg_wr == 0; `HZ_NO_CSR })
+)
 
-// TC-D09: buffer_empty — only if_id_stall should assert
-class hazard_tcd09_buffer_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd09_buffer_seq)
-    function new(string name = "hazard_tcd09_buffer_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            buffer_empty == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            mem_r == 0; reg_wr == 0;
-            stall_i == 0; stall_d == 0;
-        }) `uvm_fatal("TD09","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD09_BUFFER_EMPTY";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd10_fw1_seq, 20,
+    `HZ_SEND("TD10_FW1", num_tx, {
+        use_rs1 == 1; rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie;
+        reg_wr == 1; mem_r == 0; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D10: RS1 Forwarding
-class hazard_tcd10_fw1_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd10_fw1_seq)
-    function new(string name = "hazard_tcd10_fw1_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            use_rs1 == 1; inst_19_15 == 5'd7; rd_ie == 5'd7;
-            reg_wr == 1; mem_r == 0;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD10","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD10_FW1";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd11_fw2_seq, 20,
+    `HZ_SEND("TD11_FW2", num_tx, {
+        use_rs2 == 1; rd_ie inside {[5'd1:5'd31]}; inst_24_20 == rd_ie;
+        reg_wr == 1; mem_r == 0; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D11: RS2 Forwarding
-class hazard_tcd11_fw2_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd11_fw2_seq)
-    function new(string name = "hazard_tcd11_fw2_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            use_rs2 == 1; inst_24_20 == 5'd9; rd_ie == 5'd9;
-            reg_wr == 1; mem_r == 0;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD11","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD11_FW2";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd12_fw_both_seq, 20,
+    `HZ_SEND("TD12_FW_BOTH", num_tx, {
+        use_rs1 == 1; use_rs2 == 1; rd_ie inside {[5'd1:5'd31]};
+        inst_19_15 == rd_ie; inst_24_20 == rd_ie;
+        reg_wr == 1; mem_r == 0; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D12: Both RS Forward
-class hazard_tcd12_fw_both_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd12_fw_both_seq)
-    function new(string name = "hazard_tcd12_fw_both_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            use_rs1 == 1; use_rs2 == 1;
-            inst_19_15 == 5'd4; inst_24_20 == 5'd4; rd_ie == 5'd4;
-            reg_wr == 1; mem_r == 0;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD12","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD12_FW_BOTH";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd13_x0_no_hazard_seq, 20,
+    `HZ_SEND("TD13_X0_NO_HAZARD", num_tx, {
+        rd_ie == 0; use_rs1 == 1; inst_19_15 == 0; mem_r == 1; reg_wr == 1;
+        `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D13: x0 No Hazard — rd_ie=0 guard prevents load-use
-class hazard_tcd13_x0_no_hazard_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd13_x0_no_hazard_seq)
-    function new(string name = "hazard_tcd13_x0_no_hazard_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            rd_ie == 5'd0; use_rs1 == 1; inst_19_15 == 5'd0;
-            mem_r == 1; reg_wr == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD13","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD13_X0_NO_HAZARD";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd14_x0_no_fwd_seq, 20,
+    `HZ_SEND("TD14_X0_NO_FWD", num_tx, {
+        rd_ie == 0; use_rs1 == 1; inst_19_15 == 0; reg_wr == 1; mem_r == 0;
+        `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D14: x0 No Forward
-class hazard_tcd14_x0_no_fwd_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd14_x0_no_fwd_seq)
-    function new(string name = "hazard_tcd14_x0_no_fwd_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            rd_ie == 5'd0; use_rs1 == 1; inst_19_15 == 5'd0;
-            reg_wr == 1; mem_r == 0;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD14","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD14_X0_NO_FWD";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tcd15_no_fwd_load_seq, 20,
+    `HZ_SEND("TD15_NO_FWD_ON_LOAD", num_tx, {
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-D15: No Forward on Load — load in ID/IE suppresses forwarding
-class hazard_tcd15_no_fwd_load_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tcd15_no_fwd_load_seq)
-    function new(string name = "hazard_tcd15_no_fwd_load_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            mem_r == 1; reg_wr == 1; rd_ie == 5'd5;
-            use_rs1 == 1; inst_19_15 == 5'd5;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TD15","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TD15_NO_FWD_ON_LOAD";
-        finish_item(tx);
-    endtask
-endclass
+// md_req asserted, md_busy not yet (early-request cycle)
+`HZ_SEQ(hazard_tcd16_mdreq_seq, 20,
+    `HZ_SEND("TD16_MDREQ_ONLY", num_tx, {
+        md_req == 1; md_busy == 0; `HZ_NF `HZ_NS mem_r == 0; reg_wr == 0; `HZ_NO_CSR })
+)
+
+// load-use with stall_d held: id_ie_stall must assert
+`HZ_SEQ(hazard_tcd17_loaduse_stalld_seq, 20,
+    `HZ_SEND("TD17_LOADUSE_STALLD_HELD", num_tx, {
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 == 0; stall_d == 1;
+        `HZ_NF `HZ_NM stall_i == 0; buffer_empty == 0; `HZ_NO_CSR })
+)
+
+// load-use with stall_d dropped: retire into bubble (id_ie_stall=0, id_ie_flush=1)
+`HZ_SEQ(hazard_tcd18_loaduse_stalld_drop_seq, 20,
+    `HZ_SEND("TD18_LOADUSE_STALLD_DROP", num_tx, {
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 == 0; stall_d == 0;
+        `HZ_NF `HZ_NM stall_i == 0; buffer_empty == 0; `HZ_NO_CSR })
+)
 
 // ============================================================
-// ══ RANDOM TEST CASES ════════════════════════════════════════
+// 17-18  RANDOM (everything random incl. md_req / CSR inputs)
 // ============================================================
+`HZ_SEQ(hazard_tcr01_full_random_seq, 10000,
+    `HZ_SEND_FULL("TR01_FULL_RAND", num_tx, { })
+)
 
-// TC-R01: Full Random Toggle — 10000 cycles, all inputs random
-class hazard_tcr01_full_random_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tcr01_full_random_seq)
-    function new(string name = "hazard_tcr01_full_random_seq");
-        super.new(name); num_tx = 10000;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            // Disable pc_src constraint to allow all 8 values
-            tx.c_pc_src_valid.constraint_mode(0);
-            if (!tx.randomize())
-                `uvm_fatal("TR01","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TR01_FULL_RAND";
-            finish_item(tx);
-        end
-        `uvm_info("TR01", $sformatf("Full random done — %0d cycles", num_tx), UVM_LOW)
-    endtask
-endclass
-
-// TC-R02: Random pc_src Sweep — pc_src over all 8 values; other inputs random
-class hazard_tcr02_pcsrc_sweep_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tcr02_pcsrc_sweep_seq)
-    function new(string name = "hazard_tcr02_pcsrc_sweep_seq");
-        super.new(name); num_tx = 1000;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            tx.c_pc_src_valid.constraint_mode(0);
-            if (!tx.randomize() with { trap_flush == 0; })
-                `uvm_fatal("TR02","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TR02_PCSRC_SWEEP";
-            finish_item(tx);
-        end
-        `uvm_info("TR02", $sformatf("pc_src sweep done — %0d cycles", num_tx), UVM_LOW)
-    endtask
-endclass
+`HZ_SEQ(hazard_tcr02_pcsrc_sweep_seq, 1000,
+    `HZ_SEND_FULL("TR02_PCSRC_SWEEP", num_tx, { trap_flush == 0; })
+)
 
 // ============================================================
-// ══ CONSTRAINED RANDOM TEST CASES ════════════════════════════
+// 19-23  CONSTRAINED RANDOM
 // ============================================================
+`HZ_SEQ(hazard_tccr01_weighted_flush_seq, 2000,
+    int flush_target = num_tx * 30 / 100;
+    for (int i = 0; i < num_tx; i++) begin
+        if (i < flush_target)
+            `HZ_SEND_FULL("TCR01_WEIGHTED_FLUSH", 1, { trap_flush == 1; })
+        else
+            `HZ_SEND_FULL("TCR01_WEIGHTED_FLUSH", 1, {
+                pc_src inside {3'b000, 3'b001, 3'b010, 3'b100}; })
+    end
+)
 
-// TC-CR01: Weighted Flush Scenario — trap_flush 30%, pc_src non-zero 50%
-class hazard_tccr01_weighted_flush_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tccr01_weighted_flush_seq)
-    function new(string name = "hazard_tccr01_weighted_flush_seq");
-        super.new(name); num_tx = 2000;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        int flush_count = 0;
-        int no_flush_count = 0;
-        int flush_target = num_tx * 30 / 100;
+`HZ_SEQ(hazard_tccr02_loaduse_stress_seq, 500,
+    `HZ_SEND("TCR02_LOADUSE_STRESS", num_tx, {
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            tx.c_pc_src_valid.constraint_mode(0);
+`HZ_SEQ(hazard_tccr03_fwd_no_load_seq, 500,
+    `HZ_SEND("TCR03_FWD_NO_LOAD", num_tx, {
+        mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-            if (flush_count < flush_target) begin
-                if (!tx.randomize() with {
-                    trap_flush == 1;
-                }) `uvm_fatal("TCR01","flush randomize failed")
-                flush_count++;
-            end else begin
-                if (!tx.randomize() with {
-                    trap_flush inside {0,1};
-                    pc_src inside {3'b000, 3'b001, 3'b010, 3'b100};
-                }) `uvm_fatal("TCR01","no-flush randomize failed")
-                no_flush_count++;
-            end
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TCR01_WEIGHTED_FLUSH";
-            finish_item(tx);
-        end
-        `uvm_info("TCR01", $sformatf("Weighted flush done: flush=%0d no_flush=%0d",
-            flush_count, no_flush_count), UVM_LOW)
-    endtask
-endclass
+// stall_i + stall_d together for 40%: stall_d must win
+`HZ_SEQ(hazard_tccr04_sim_stalls_seq, 500,
+    int both_target = num_tx * 40 / 100;
+    for (int i = 0; i < num_tx; i++) begin
+        if (i < both_target)
+            `HZ_SEND("TCR04_SIM_STALLS", 1, {
+                stall_i == 1; stall_d == 1; `HZ_NF `HZ_NM
+                mem_r == 0; reg_wr == 0; buffer_empty == 0; `HZ_NO_CSR })
+        else
+            `HZ_SEND("TCR04_SIM_STALLS", 1, {
+                `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; `HZ_NO_CSR })
+    end
+)
 
-// TC-CR02: Load-Use Stress — force load-use condition reliably
-class hazard_tccr02_loaduse_stress_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tccr02_loaduse_stress_seq)
-    function new(string name = "hazard_tccr02_loaduse_stress_seq");
-        super.new(name); num_tx = 500;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1 : 5'd31]};
-                use_rs1 == 1;
-                inst_19_15 == rd_ie;  // force RS1 match
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("TCR02","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TCR02_LOADUSE_STRESS";
-            finish_item(tx);
-        end
-        `uvm_info("TCR02", $sformatf("Load-use stress done — %0d tx", num_tx), UVM_LOW)
-    endtask
-endclass
-
-// TC-CR03: Forwarding with No Load — fw_1/fw_2 assert, no hazard
-class hazard_tccr03_fwd_no_load_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tccr03_fwd_no_load_seq)
-    function new(string name = "hazard_tccr03_fwd_no_load_seq");
-        super.new(name); num_tx = 500;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1 : 5'd31]};
-                use_rs1 == 1;
-                inst_19_15 == rd_ie;
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("TCR03","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TCR03_FWD_NO_LOAD";
-            finish_item(tx);
-        end
-        `uvm_info("TCR03", $sformatf("Fwd no-load done — %0d tx", num_tx), UVM_LOW)
-    endtask
-endclass
-
-// TC-CR04: Simultaneous Stalls — stall_i and stall_d both-asserted 40%
-class hazard_tccr04_sim_stalls_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tccr04_sim_stalls_seq)
-    function new(string name = "hazard_tccr04_sim_stalls_seq");
-        super.new(name); num_tx = 500;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        int both_count = 0;
-        int both_target = num_tx * 40 / 100;
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (both_count < both_target) begin
-                if (!tx.randomize() with {
-                    stall_i == 1; stall_d == 1;
-                    trap_flush == 0; pc_src == `PC_NEXT_IN;
-                    md_busy == 0; mem_r == 0; reg_wr == 0; buffer_empty == 0;
-                }) `uvm_fatal("TCR04","both-stall randomize failed")
-                both_count++;
-            end else begin
-                if (!tx.randomize() with {
-                    trap_flush == 0; pc_src == `PC_NEXT_IN;
-                    md_busy == 0; mem_r == 0; reg_wr == 0;
-                }) `uvm_fatal("TCR04","random randomize failed")
-            end
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TCR04_SIM_STALLS";
-            finish_item(tx);
-        end
-        `uvm_info("TCR04", $sformatf("Sim stalls done: both=%0d", both_count), UVM_LOW)
-    endtask
-endclass
-
-// TC-CR05: md_busy + Load-Use Overlap — md_busy must win
-class hazard_tccr05_mdbusy_loaduse_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tccr05_mdbusy_loaduse_seq)
-    function new(string name = "hazard_tccr05_mdbusy_loaduse_seq");
-        super.new(name); num_tx = 200;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                // Both md_busy AND load-use condition true simultaneously
-                md_busy == 1;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1 : 5'd31]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("TCR05","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TCR05_MDBUSY_LOADUSE";
-            finish_item(tx);
-        end
-        `uvm_info("TCR05", $sformatf("md_busy+load-use done — %0d tx", num_tx), UVM_LOW)
-    endtask
-endclass
+// md_busy or md_req together with a load-use: MD must win
+`HZ_SEQ(hazard_tccr05_mdbusy_loaduse_seq, 200,
+    `HZ_SEND("TCR05_MD_LOADUSE", num_tx, {
+        md_busy inside {0,1}; md_req inside {0,1}; (md_busy || md_req);
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_NF `HZ_NS `HZ_NO_CSR })
+)
 
 // ============================================================
-// ══ CORNER CASE TEST CASES ═══════════════════════════════════
+// 24-30  CORNER
 // ============================================================
+`HZ_SEQ(hazard_tccc01_allzero_seq, 20,
+    `HZ_SEND("TCC01_ALL_ZERO", num_tx, {
+        inst_19_15 == 0; inst_24_20 == 0; rd_ie == 0; reg_wr == 0; mem_r == 0;
+        use_rs1 == 0; use_rs2 == 0; csr_addr_id == 0; csr_addr_ie == 0;
+        `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-CC01: All Inputs Zero
-class hazard_tccc01_allzero_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tccc01_allzero_seq)
-    function new(string name = "hazard_tccc01_allzero_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            inst_19_15 == 0; inst_24_20 == 0; rd_ie == 0;
-            stall_i == 0; stall_d == 0; reg_wr == 0; mem_r == 0;
-            buffer_empty == 0; use_rs1 == 0; use_rs2 == 0;
-            md_busy == 0; trap_flush == 0; pc_src == 3'b0;
-        }) `uvm_fatal("CC01","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TCC01_ALL_ZERO";
-        finish_item(tx);
-    endtask
-endclass
+// every control input asserted: flush must win
+`HZ_SEQ(hazard_tccc02_allctrl_one_seq, 20,
+    `HZ_SEND("TCC02_ALL_CTRL_ONE", num_tx, {
+        trap_flush == 1; branch_taken == 1; pc_src == `PC_NEXT_IN;
+        md_busy == 1; md_req == 1; stall_i == 1; stall_d == 1; buffer_empty == 1;
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie;
+        csr_enable == 1; csr_enable_ie == 1; csr_addr_id == csr_addr_ie; csr_imm_sel == 0; })
+)
 
-// TC-CC02: All Control Inputs One — flush must win
-class hazard_tccc02_allctrl_one_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tccc02_allctrl_one_seq)
-    function new(string name = "hazard_tccc02_allctrl_one_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            trap_flush == 1; md_busy == 1;
-            stall_i == 1; stall_d == 1; buffer_empty == 1;
-            mem_r == 1; reg_wr == 1;
-            rd_ie inside {[5'd1:5'd31]};
-            use_rs1 == 1; inst_19_15 == rd_ie;
-            branch_taken == 1; pc_src == `PC_NEXT_IN;
-        }) `uvm_fatal("CC02","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TCC02_ALL_CTRL_ONE";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tccc03_rd_ie_max_seq, 20,
+    `HZ_SEND("TCC03_RD_IE_MAX_LOADUSE", num_tx, {
+        rd_ie == 5'b11111; use_rs1 == 1; inst_19_15 == 5'b11111;
+        mem_r == 1; reg_wr == 1; `HZ_QUIET_CTRL `HZ_NO_CSR })
+    `HZ_SEND("TCC03_RD_IE_MAX_FWD", num_tx, {
+        rd_ie == 5'b11111; use_rs1 == 1; inst_19_15 == 5'b11111;
+        mem_r == 0; reg_wr == 1; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-CC03: rd_ie = 5'b11111 (max)
-class hazard_tccc03_rd_ie_max_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tccc03_rd_ie_max_seq)
-    function new(string name = "hazard_tccc03_rd_ie_max_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx;
-        // Load-use with max rd_ie
-        tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            rd_ie == 5'b11111;
-            use_rs1 == 1; inst_19_15 == 5'b11111;
-            mem_r == 1; reg_wr == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("CC03","Load-use max randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TCC03_RD_IE_MAX_LOADUSE";
-        finish_item(tx);
+`HZ_SEQ(hazard_tccc04_both_rs_match_seq, 20,
+    `HZ_SEND("TCC04_BOTH_RS_MATCH", num_tx, {
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; inst_24_20 == rd_ie;
+        use_rs1 == 1; use_rs2 == 1; reg_wr == 1; mem_r == 0;
+        `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-        // Forwarding with max rd_ie
-        tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            rd_ie == 5'b11111;
-            use_rs1 == 1; inst_19_15 == 5'b11111;
-            reg_wr == 1; mem_r == 0;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("CC03","Fwd max randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TCC03_RD_IE_MAX_FWD";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tccc05_trap_mdbusy_seq, 20,
+    `HZ_SEND("TCC05_TRAP_MDBUSY", num_tx, {
+        trap_flush == 1; md_busy == 1; md_req inside {0,1}; branch_taken == 0;
+        pc_src == `PC_NEXT_IN; `HZ_NS `HZ_NO_CSR })
+)
 
-// TC-CC04: Both RS match rd_ie simultaneously
-class hazard_tccc04_both_rs_match_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tccc04_both_rs_match_seq)
-    function new(string name = "hazard_tccc04_both_rs_match_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            rd_ie inside {[5'd1:5'd31]};
-            inst_19_15 == rd_ie; inst_24_20 == rd_ie;
-            use_rs1 == 1; use_rs2 == 1;
-            reg_wr == 1; mem_r == 0;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("CC04","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TCC04_BOTH_RS_MATCH";
-        finish_item(tx);
-    endtask
-endclass
+// buffer_empty + stall_d: stall_d wins
+`HZ_SEQ(hazard_tccc06_buf_stalld_seq, 20,
+    `HZ_SEND("TCC06_BUF_STALLD", num_tx, {
+        buffer_empty == 1; stall_d == 1; stall_i == 0; mem_r == 0; reg_wr == 0;
+        `HZ_NF `HZ_NM `HZ_NO_CSR })
+)
 
-// TC-CC05: Trap + md_busy same cycle — flush wins
-class hazard_tccc05_trap_mdbusy_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tccc05_trap_mdbusy_seq)
-    function new(string name = "hazard_tccc05_trap_mdbusy_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            trap_flush == 1; md_busy == 1;
-            pc_src == `PC_NEXT_IN;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("CC05","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TCC05_TRAP_MDBUSY";
-        finish_item(tx);
-    endtask
-endclass
-
-// TC-CC06: buffer_empty + stall_d — stall_d wins
-class hazard_tccc06_buf_stalld_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tccc06_buf_stalld_seq)
-    function new(string name = "hazard_tccc06_buf_stalld_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            buffer_empty == 1; stall_d == 1;
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            mem_r == 0; reg_wr == 0; stall_i == 0;
-        }) `uvm_fatal("CC06","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TCC06_BUF_STALLD";
-        finish_item(tx);
-    endtask
-endclass
-
-// TC-CC07: branch_taken + pc_src sweep — flush trigger and forwarding gate
-class hazard_tccc07_pcsrc_sweep_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tccc07_pcsrc_sweep_seq)
-    function new(string name = "hazard_tccc07_pcsrc_sweep_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx;
-
-        // branch_taken=1 triggers flush regardless of pc_src
-        tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            trap_flush == 0; branch_taken == 1;
-            md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("CC07","branch_taken randomize failed")
-        tx.trans_id = tx_id_counter++;
-        tx.trans_type = "TCC07_BRANCH_TAKEN";
-        finish_item(tx);
-
-        // pc_src sweep over all 8 values with branch_taken=0 — forwarding gate only
-        for (int pcs = 0; pcs <= 7; pcs++) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            tx.c_pc_src_valid.constraint_mode(0);
-            if (!tx.randomize() with {
-                trap_flush == 0; branch_taken == 0;
-                pc_src == pcs[2:0];
-                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("CC07","Randomize failed")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = $sformatf("TCC07_PCSRC_%0d", pcs);
-            finish_item(tx);
-        end
-        `uvm_info("TCC07","branch_taken + pc_src sweep done", UVM_LOW)
-    endtask
-endclass
+`HZ_SEQ(hazard_tccc07_pcsrc_sweep_seq, 24,
+    `HZ_SEND("TCC07_BRANCH_TAKEN", num_tx, {
+        trap_flush == 0; branch_taken == 1; `HZ_NM `HZ_NS `HZ_NO_CSR })
+    for (int pcs = 0; pcs < num_tx; pcs++)
+        `HZ_SEND_FULL("TCC07_PCSRC_SWEEP", 1, {
+            trap_flush == 0; branch_taken == 0; pc_src == pcs[2:0];
+            `HZ_NM `HZ_NS `HZ_NO_CSR })
+)
 
 // ============================================================
-// ══ ERROR / ILLEGAL INPUT CASES ══════════════════════════════
+// 31-33  ERROR / ILLEGAL
 // ============================================================
+// pc_src 0..7 (4..7 are NOT flush sources in the RTL)
+`HZ_SEQ(hazard_tce01_undef_pcsrc_seq, 24,
+    for (int pcs = 0; pcs < num_tx; pcs++)
+        `HZ_SEND_FULL("TE01_PCSRC_SWEEP", 1, {
+            trap_flush == 0; branch_taken == 0; pc_src == pcs[2:0];
+            `HZ_NM `HZ_NS mem_r == 0; reg_wr == 0; `HZ_NO_CSR })
+)
 
-// TC-E01: Undefined pc_src (all 8 values) — now only affects forwarding gate
-class hazard_tce01_undef_pcsrc_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tce01_undef_pcsrc_seq)
-    function new(string name = "hazard_tce01_undef_pcsrc_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx;
-        // Sweep all 8 pc_src values, branch_taken held at 0 so we isolate
-        // the forwarding-gate effect of pc_src (flush no longer depends on it)
-        for (int pcs = 0; pcs <= 7; pcs++) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            tx.c_pc_src_valid.constraint_mode(0);
-            if (!tx.randomize() with {
-                trap_flush == 0; branch_taken == 0;
-                pc_src == pcs[2:0];
-                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-                mem_r == 0; reg_wr == 0;
-            }) `uvm_fatal("TE01","Randomize failed")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = $sformatf("TE01_PCSRC_%0d", pcs);
-            finish_item(tx);
-        end
-        `uvm_info("TE01","Undefined pc_src sweep done (forwarding gate only)", UVM_LOW)
-    endtask
-endclass
+`HZ_SEQ(hazard_tce02_x_rd_ie_seq, 40,
+    `HZ_SEND("TE02_RD_IE_SWEEP", num_tx, { `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-E02: Conflicting — use match but reg_wr=0 blocks forward and hazard
-class hazard_tce02_x_rd_ie_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tce02_x_rd_ie_seq)
-    function new(string name = "hazard_tce02_x_rd_ie_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx;
-        // Various rd_ie values with random reg addresses
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
-                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("TE02","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TE02_RD_IE_SWEEP";
-            finish_item(tx);
-        end
-        `uvm_info("TE02","rd_ie sweep done", UVM_LOW)
-    endtask
-endclass
-
-// TC-E03: reg_wr=0 blocks both hazard and forwarding
-class hazard_tce03_regwr0_no_fwd_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_tce03_regwr0_no_fwd_seq)
-    function new(string name = "hazard_tce03_regwr0_no_fwd_seq"); super.new(name); endfunction
-    task body();
-        hazard_seq_item tx = hazard_seq_item::type_id::create("tx");
-        start_item(tx);
-        if (!tx.randomize() with {
-            use_rs1 == 1; rd_ie inside {[5'd1:5'd31]};
-            inst_19_15 == rd_ie;
-            reg_wr == 0; mem_r == 0;    // reg_wr=0 blocks both paths
-            trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-            stall_i == 0; stall_d == 0; buffer_empty == 0;
-        }) `uvm_fatal("TE03","Randomize failed")
-        tx.trans_id = tx_id_counter++; tx.trans_type = "TE03_REGWR0_NO_FWD";
-        finish_item(tx);
-    endtask
-endclass
+`HZ_SEQ(hazard_tce03_regwr0_no_fwd_seq, 20,
+    `HZ_SEND("TE03_REGWR0_NO_FWD", num_tx, {
+        use_rs1 == 1; rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie;
+        reg_wr == 0; mem_r == 0; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
 // ============================================================
-// ══ STRESS / BACK-TO-BACK SCENARIOS ══════════════════════════
+// 34-37  STRESS
 // ============================================================
+`HZ_SEQ(hazard_tcst01_b2b_loaduse_seq, 500,
+    for (int i = 0; i < num_tx; i++) begin
+        if (i % 2 == 0)
+            `HZ_SEND("TST01_B2B_LOADUSE", 1, {
+                mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+                use_rs1 == 1; inst_19_15 == rd_ie; `HZ_QUIET_CTRL `HZ_NO_CSR })
+        else
+            `HZ_SEND("TST01_B2B_LOADUSE", 1, {
+                mem_r == 0; reg_wr == 0; `HZ_QUIET_CTRL `HZ_NO_CSR })
+    end
+)
 
-// TC-ST01: Back-to-Back Load-Use — 500 cycles
-class hazard_tcst01_b2b_loaduse_seq extends hazard_base_seq;
-    int unsigned num_cycles;
-    `uvm_object_utils(hazard_tcst01_b2b_loaduse_seq)
-    function new(string name = "hazard_tcst01_b2b_loaduse_seq");
-        super.new(name); num_cycles = 500;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        for (int i = 0; i < num_cycles; i++) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            // Alternate between load-use condition and normal
-            if (i % 2 == 0) begin
-                if (!tx.randomize() with {
-                    mem_r == 1; reg_wr == 1;
-                    rd_ie inside {[5'd1:5'd15]};
-                    use_rs1 == 1; inst_19_15 == rd_ie;
-                    trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                    stall_i == 0; stall_d == 0; buffer_empty == 0;
-                }) `uvm_fatal("TST01","load-use randomize failed")
-            end else begin
-                if (!tx.randomize() with {
-                    mem_r == 0; reg_wr == 0;
-                    trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                    stall_i == 0; stall_d == 0; buffer_empty == 0;
-                }) `uvm_fatal("TST01","normal randomize failed")
-            end
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TST01_B2B_LOADUSE";
-            finish_item(tx);
-        end
-        `uvm_info("TST01", $sformatf("B2B load-use done — %0d cycles", num_cycles), UVM_LOW)
-    endtask
-endclass
+`HZ_SEQ(hazard_tcst02_rapid_flush_seq, 200,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("TST02_RAPID_FLUSH", 1, {
+            trap_flush == (i % 2); branch_taken == 0; pc_src == `PC_NEXT_IN;
+            `HZ_NM `HZ_NS `HZ_NO_CSR })
+)
 
-// TC-ST02: Rapid Flush/Resume — toggle trap_flush 200 cycles
-class hazard_tcst02_rapid_flush_seq extends hazard_base_seq;
-    int unsigned num_cycles;
-    `uvm_object_utils(hazard_tcst02_rapid_flush_seq)
-    function new(string name = "hazard_tcst02_rapid_flush_seq");
-        super.new(name); num_cycles = 200;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        for (int i = 0; i < num_cycles; i++) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == (i % 2);
-                pc_src == `PC_NEXT_IN;
-                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("TST02","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TST02_RAPID_FLUSH";
-            finish_item(tx);
-        end
-        `uvm_info("TST02", $sformatf("Rapid flush done — %0d cycles", num_cycles), UVM_LOW)
-    endtask
-endclass
+`HZ_SEQ(hazard_tcst03_fwd_every_cycle_seq, 300,
+    `HZ_SEND("TST03_FWD_EVERY", num_tx, {
+        reg_wr == 1; mem_r == 0; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
 
-// TC-ST03: Forwarding Every Cycle — 300 cycles
-class hazard_tcst03_fwd_every_cycle_seq extends hazard_base_seq;
-    int unsigned num_cycles;
-    `uvm_object_utils(hazard_tcst03_fwd_every_cycle_seq)
-    function new(string name = "hazard_tcst03_fwd_every_cycle_seq");
-        super.new(name); num_cycles = 300;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        repeat (num_cycles) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                reg_wr == 1; mem_r == 0;
-                rd_ie inside {[5'd1:5'd31]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("TST03","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TST03_FWD_EVERY";
-            finish_item(tx);
-        end
-        `uvm_info("TST03", $sformatf("Fwd every cycle done — %0d cycles", num_cycles), UVM_LOW)
-    endtask
-endclass
-
-// TC-ST04: Max Duration Random — 100,000 cycles
-class hazard_tcst04_max_random_seq extends hazard_base_seq;
-    int unsigned num_tx;
-    `uvm_object_utils(hazard_tcst04_max_random_seq)
-    function new(string name = "hazard_tcst04_max_random_seq");
-        super.new(name); num_tx = 100000;
-    endfunction
-    task body();
-        hazard_seq_item tx;
-        repeat (num_tx) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            tx.c_pc_src_valid.constraint_mode(0);
-            if (!tx.randomize())
-                `uvm_fatal("TST04","Randomize failed")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "TST04_MAX_RAND";
-            finish_item(tx);
-        end
-        `uvm_info("TST04", $sformatf("Max random done — %0d tx", num_tx), UVM_LOW)
-    endtask
-endclass
+`HZ_SEQ(hazard_tcst04_max_random_seq, 100000,
+    `HZ_SEND_FULL("TST04_MAX_RAND", num_tx, { })
+)
 
 // ============================================================
-// ══ REGRESSION SEQUENCE ══════════════════════════════════════
-// Runs ALL test cases from the verification plan in order.
+// 38-45  CSR HAZARD  (csr_addr_hazard level)
 // ============================================================
+// 38: same CSR address, ID reads while IE writes -> stall (GPR path disabled)
+`HZ_SEQ(hazard_csr_same_addr_raw_seq, 40,
+    `HZ_SEND("CSR_SAME_ADDR_RAW", num_tx, {
+        csr_enable == 1; csr_enable_ie == 1; csr_addr_id == csr_addr_ie;
+        csr_imm_sel inside {0,1}; reg_wr == 0; mem_r == 0; use_rs1 == 0; use_rs2 == 0;
+        `HZ_QUIET_CTRL })
+)
+
+// 39: write-after-write (csrrwi x0,...): imm source, rd=x0, same address
+`HZ_SEQ(hazard_csr_same_addr_waw_seq, 40,
+    `HZ_SEND("CSR_SAME_ADDR_WAW", num_tx, {
+        csr_enable == 1; csr_enable_ie == 1; csr_addr_id == csr_addr_ie;
+        csr_imm_sel == 1; rd_ie == 0; reg_wr inside {0,1}; mem_r == 0;
+        use_rs1 == 0; use_rs2 == 0; `HZ_QUIET_CTRL })
+)
+
+// 40: both CSR ops, different addresses -> no address hazard
+`HZ_SEQ(hazard_csr_different_addr_seq, 40,
+    `HZ_SEND("CSR_DIFF_ADDR", num_tx, {
+        csr_enable == 1; csr_enable_ie == 1; csr_addr_id != csr_addr_ie;
+        csr_imm_sel == 1; reg_wr == 0; mem_r == 0; use_rs1 == 0; use_rs2 == 0;
+        `HZ_QUIET_CTRL })
+)
+
+// 41: IE instruction is / is not a CSR writer (alternates), same address
+`HZ_SEQ(hazard_csr_ie_write_enable_seq, 40,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("CSR_IE_WRITE_EN", 1, {
+            csr_enable == 1; csr_enable_ie == (i % 2); csr_addr_id == csr_addr_ie;
+            csr_imm_sel == 1; reg_wr == 0; mem_r == 0; use_rs1 == 0; use_rs2 == 0;
+            `HZ_QUIET_CTRL })
+)
+
+// 42: ID instruction is / is not a CSR op (alternates), IE is a CSR writer, same address
+`HZ_SEQ(hazard_csr_id_enable_seq, 40,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("CSR_ID_EN", 1, {
+            csr_enable == (i % 2); csr_enable_ie == 1; csr_addr_id == csr_addr_ie;
+            csr_imm_sel == 1; reg_wr == 0; mem_r == 0; use_rs1 == 0; use_rs2 == 0;
+            `HZ_QUIET_CTRL })
+)
+
+// 43: GPR csr_raw alone (even i), csr_raw + address hazard together (odd i)
+`HZ_SEQ(hazard_csr_raw_gpr_overlap_seq, 40,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("CSR_RAW_GPR_OVERLAP", 1, {
+            csr_enable == 1; csr_imm_sel == 0; reg_wr == 1; mem_r == 0;
+            rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; use_rs1 == 0; use_rs2 == 0;
+            csr_enable_ie == (i % 2);
+            ((i % 2) == 1) -> (csr_addr_id == csr_addr_ie);
+            `HZ_QUIET_CTRL })
+)
+
+// 44: zimm source with rs1==rd_ie: GPR hazard must NOT fire
+`HZ_SEQ(hazard_csr_imm_gpr_hazard_seq, 40,
+    `HZ_SEND("CSR_IMM_GPR", num_tx, {
+        csr_enable == 1; csr_imm_sel == 1; reg_wr == 1; mem_r == 0;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; use_rs1 == 0; use_rs2 == 0;
+        csr_enable_ie == 0; `HZ_QUIET_CTRL })
+)
+
+// 45: hazard -> IE drained (same addr, ie=0) -> different addr, 3-cycle pattern
+`HZ_SEQ(hazard_csr_release_after_commit_seq, 60,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("CSR_RELEASE", 1, {
+            csr_enable == 1; csr_imm_sel == 1; reg_wr == 0; mem_r == 0;
+            use_rs1 == 0; use_rs2 == 0;
+            ((i % 3) == 0) -> (csr_enable_ie == 1 && csr_addr_id == csr_addr_ie);
+            ((i % 3) == 1) -> (csr_enable_ie == 0 && csr_addr_id == csr_addr_ie);
+            ((i % 3) == 2) -> (csr_enable_ie == 1 && csr_addr_id != csr_addr_ie);
+            `HZ_QUIET_CTRL })
+)
 
 // ============================================================
-// ══ BRANCH COVERAGE CLOSURE SEQUENCES ════════════════════════
-//
-// These sequences target the exact RTL branch arms that are
-// missed by the existing test suite and are responsible for
-// the gap between 80% and ≥95% branch coverage.
-//
-// The HazardUnit always@(*) has this branch structure:
-//
-//  [B1-T/B1-F]  if (trap_flush || pc_src != PC_NEXT_IN)
-//  [B2-T/B2-F]  else if (md_busy)
-//  [B3-T/B3-F]  else if (load-use)
-//               load-use sub-expression:
-//  [B4-T/B4-F]    (use_rs1 && inst_19_15==rd_ie) — RS1 arm
-//  [B5-T/B5-F]    (use_rs2 && inst_24_20==rd_ie) — RS2 arm
-//  [B6-T/B6-F]  else if (stall_i)
-//  [B7-T/B7-F]  else if (stall_d)
-//  [B8-T/B8-F]  else if (buffer_empty)
-//  [B9-T/B9-F]  if (fw_1 condition)  [independent]
-//  [B10-T/B10-F] if (fw_2 condition) [independent]
-//
-// Typically missing after basic regression:
-//   • stall_i NOT taken when higher-priority fires (covered implicitly
-//     but the else-arm of B6 when md_busy or load_use fires may miss)
-//   • load-use RS1-only arm vs RS2-only arm vs both
-//   • buffer_empty NOT taken (else arm)
-//   • fw_2 taken with no forwarding on RS1 (fw_2 alone)
-//   • All lower-priority branches when a higher one preempts them
+// 46-50  LOAD-USE
 // ============================================================
-
-// ------------------------------------------------------------
-// BCov-01 — Exhaust every priority level in isolation
-//           One transaction per level, all others forced off.
-//           Covers B1-T through B8-T plus B1-F through B8-F.
-// ------------------------------------------------------------
-class hazard_bcov01_priority_isolation_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_bcov01_priority_isolation_seq)
-    function new(string name = "hazard_bcov01_priority_isolation_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        hazard_seq_item tx;
-
-        // --- B1-T: flush fires, everything else 0 ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 1; pc_src == `PC_NEXT_IN;
-                md_busy == 0; stall_i == 0; stall_d == 0;
-                buffer_empty == 0; mem_r == 0; reg_wr == 0;
-                use_rs1 == 0; use_rs2 == 0;
-            }) `uvm_fatal("BCOV01","B1-T fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B1T";
-            finish_item(tx);
-        end
-
-        // --- B1-F / B2-T: no flush, md_busy fires ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
-                md_busy == 1;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-                mem_r == 0; reg_wr == 0;
-            }) `uvm_fatal("BCOV01","B2-T fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B2T";
-            finish_item(tx);
-        end
-
-        // --- B2-F / B3-T (RS1 only): no flush, no md_busy, RS1 load-use ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                use_rs2 == 0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV01","B3-T RS1 fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B3T_RS1";
-            finish_item(tx);
-        end
-
-        // --- B3-T (RS2 only): no flush, no md_busy, RS2 load-use only ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd16:5'd31]};
-                use_rs2 == 1; inst_24_20 == rd_ie;
-                use_rs1 == 0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV01","B3-T RS2 fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B3T_RS2";
-            finish_item(tx);
-        end
-
-        // --- B3-T (both RS1+RS2): load-use via both source regs ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; use_rs2 == 1;
-                inst_19_15 == rd_ie; inst_24_20 == rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV01","B3-T both fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B3T_BOTH";
-            finish_item(tx);
-        end
-
-        // --- B3-F / B4-T: no flush, no md_busy, no load-use → stall_i ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;      // no load-use possible
-                use_rs1 == 0; use_rs2 == 0;
-                stall_i == 1;
-                stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV01","B4-T fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B4T_STALLI";
-            finish_item(tx);
-        end
-
-        // --- B4-F / B5-T: no flush, no md_busy, no load-use, no stall_i → stall_d ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;
-                use_rs1 == 0; use_rs2 == 0;
-                stall_i == 0; stall_d == 1;
-                buffer_empty == 0;
-            }) `uvm_fatal("BCOV01","B5-T fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B5T_STALLD";
-            finish_item(tx);
-        end
-
-        // --- B5-F / B6-T: only buffer_empty active ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;
-                use_rs1 == 0; use_rs2 == 0;
-                stall_i == 0; stall_d == 0;
-                buffer_empty == 1;
-            }) `uvm_fatal("BCOV01","B6-T fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B6T_BUF";
-            finish_item(tx);
-        end
-
-        // --- B6-F: all priority levels false — pure idle ---
-        repeat (5) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;
-                use_rs1 == 0; use_rs2 == 0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV01","B6-F idle fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV01_B6F_IDLE";
-            finish_item(tx);
-        end
-
-        `uvm_info("BCOV01","Priority isolation done", UVM_LOW)
-    endtask
-endclass
-
-// ------------------------------------------------------------
-// BCov-02 — Higher-priority preempts each lower level
-//           Ensures the "not-taken" arm of B2-B6 is exercised
-//           when a higher-priority condition fires in the same
-//           cycle — these are the branches VCS marks "not hit".
-// ------------------------------------------------------------
-class hazard_bcov02_preemption_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_bcov02_preemption_seq)
-    function new(string name = "hazard_bcov02_preemption_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        hazard_seq_item tx;
-
-        // flush preempts md_busy (md_busy B2 else-arm when flush fires)
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 1; md_busy == 1;
-                pc_src == `PC_NEXT_IN;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-                mem_r == 0; reg_wr == 0;
-            }) `uvm_fatal("BCOV02","flush+mdbusy fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_FLUSH_PREEMPTS_MD";
-            finish_item(tx);
-        end
-
-        // flush preempts load-use
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 1;
-                pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","flush+loaduse fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_FLUSH_PREEMPTS_LU";
-            finish_item(tx);
-        end
-
-        // flush preempts stall_i
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 1; stall_i == 1;
-                pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;
-                stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","flush+stalli fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_FLUSH_PREEMPTS_SI";
-            finish_item(tx);
-        end
-
-        // flush preempts stall_d
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 1; stall_d == 1;
-                pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;
-                stall_i == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","flush+stalld fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_FLUSH_PREEMPTS_SD";
-            finish_item(tx);
-        end
-
-        // flush preempts buffer_empty
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 1; buffer_empty == 1;
-                pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;
-                stall_i == 0; stall_d == 0;
-            }) `uvm_fatal("BCOV02","flush+bufempty fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_FLUSH_PREEMPTS_BUF";
-            finish_item(tx);
-        end
-
-        // md_busy preempts load-use (md_busy is higher priority)
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
-                md_busy == 1;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","mdbusy+loaduse fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_MD_PREEMPTS_LU";
-            finish_item(tx);
-        end
-
-        // md_busy preempts stall_i
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
-                md_busy == 1; stall_i == 1;
-                mem_r == 0; reg_wr == 0;
-                stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","mdbusy+stalli fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_MD_PREEMPTS_SI";
-            finish_item(tx);
-        end
-
-        // md_busy preempts stall_d
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
-                md_busy == 1; stall_d == 1;
-                mem_r == 0; reg_wr == 0;
-                stall_i == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","mdbusy+stalld fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_MD_PREEMPTS_SD";
-            finish_item(tx);
-        end
-
-        // md_busy preempts buffer_empty
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN;
-                md_busy == 1; buffer_empty == 1;
-                mem_r == 0; reg_wr == 0;
-                stall_i == 0; stall_d == 0;
-            }) `uvm_fatal("BCOV02","mdbusy+bufempty fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_MD_PREEMPTS_BUF";
-            finish_item(tx);
-        end
-
-        // load-use preempts stall_i
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                stall_i == 1;
-                stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","loaduse+stalli fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_LU_PREEMPTS_SI";
-            finish_item(tx);
-        end
-
-        // load-use preempts stall_d
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                stall_i == 0; stall_d == 1;
-                buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","loaduse+stalld fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_LU_PREEMPTS_SD";
-            finish_item(tx);
-        end
-
-        // load-use preempts buffer_empty
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 1;
-            }) `uvm_fatal("BCOV02","loaduse+bufempty fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_LU_PREEMPTS_BUF";
-            finish_item(tx);
-        end
-
-        // stall_i preempts stall_d
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
-                stall_i == 1; stall_d == 1;
-                buffer_empty == 0;
-            }) `uvm_fatal("BCOV02","stalli+stalld fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_SI_PREEMPTS_SD";
-            finish_item(tx);
-        end
-
-        // stall_i preempts buffer_empty
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
-                stall_i == 1; stall_d == 0; buffer_empty == 1;
-            }) `uvm_fatal("BCOV02","stalli+bufempty fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_SI_PREEMPTS_BUF";
-            finish_item(tx);
-        end
-
-        // stall_d preempts buffer_empty
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
-                stall_i == 0; stall_d == 1; buffer_empty == 1;
-            }) `uvm_fatal("BCOV02","stalld+bufempty fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV02_SD_PREEMPTS_BUF";
-            finish_item(tx);
-        end
-
-        `uvm_info("BCOV02","Preemption sequence done", UVM_LOW)
-    endtask
-endclass
-
-// ------------------------------------------------------------
-// BCov-03 — Load-use sub-expression arms
-//           The || inside the load-use condition has two arms:
-//           (use_rs1 && inst_19_15==rd_ie) and
-//           (use_rs2 && inst_24_20==rd_ie)
-//           VCS tracks each side of || as a branch point.
-//           Force each arm independently and both together.
-// ------------------------------------------------------------
-class hazard_bcov03_loaduse_subexpr_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_bcov03_loaduse_subexpr_seq)
-    function new(string name = "hazard_bcov03_loaduse_subexpr_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        hazard_seq_item tx;
-
-        // RS1 arm true, RS2 arm explicitly false (address mismatch)
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                use_rs2 == 1; inst_24_20 != rd_ie; // RS2 explicitly NOT matching
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV03","RS1-only fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV03_LU_RS1_ONLY";
-            finish_item(tx);
-        end
-
-        // RS2 arm true, RS1 arm explicitly false (address mismatch)
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd16:5'd31]};
-                use_rs2 == 1; inst_24_20 == rd_ie;
-                use_rs1 == 1; inst_19_15 != rd_ie; // RS1 explicitly NOT matching
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV03","RS2-only fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV03_LU_RS2_ONLY";
-            finish_item(tx);
-        end
-
-        // Both arms true (both sources match rd_ie)
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; use_rs2 == 1;
-                inst_19_15 == rd_ie; inst_24_20 == rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV03","both RS fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV03_LU_BOTH_RS";
-            finish_item(tx);
-        end
-
-        // Neither arm true (use_rs1=1 but addresses don't match — no hazard)
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 != rd_ie;
-                use_rs2 == 1; inst_24_20 != rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV03","no-match fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV03_LU_NO_MATCH";
-            finish_item(tx);
-        end
-
-        // use_rs1=0 and use_rs2=0 — rs guard prevents hazard
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 0; use_rs2 == 0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV03","use=0 fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV03_LU_USE_ZERO";
-            finish_item(tx);
-        end
-
-        // rd_ie==0 guard: address match but rd_ie=0 blocks hazard
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie == 5'd0;
-                use_rs1 == 1; inst_19_15 == 5'd0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV03","rd_ie=0 fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV03_LU_X0_GUARD";
-            finish_item(tx);
-        end
-
-        `uvm_info("BCOV03","Load-use sub-expression done", UVM_LOW)
-    endtask
-endclass
-
-// ------------------------------------------------------------
-// BCov-04 — Forwarding sub-expression arms
-//           The forwarding if-conditions also have || and &&
-//           sub-branches. Target each independently.
-// ------------------------------------------------------------
-class hazard_bcov04_forwarding_subexpr_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_bcov04_forwarding_subexpr_seq)
-    function new(string name = "hazard_bcov04_forwarding_subexpr_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        hazard_seq_item tx;
-
-        // fw_1 fires, fw_2 does NOT (RS2 address mismatch)
-        repeat (30) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                use_rs2 == 1; inst_24_20 != rd_ie; // fw_2 NOT firing
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV04","fw1-only fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV04_FW1_ONLY";
-            finish_item(tx);
-        end
-
-        // fw_2 fires, fw_1 does NOT (RS1 address mismatch)
-        repeat (30) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd16:5'd31]};
-                use_rs2 == 1; inst_24_20 == rd_ie;
-                use_rs1 == 1; inst_19_15 != rd_ie; // fw_1 NOT firing
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV04","fw2-only fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV04_FW2_ONLY";
-            finish_item(tx);
-        end
-
-        // Neither fw fires: use_rs1=1, use_rs2=1 but addresses don't match
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 != rd_ie;
-                use_rs2 == 1; inst_24_20 != rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV04","no-fw fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV04_FW_NEITHER";
-            finish_item(tx);
-        end
-
-        // fw blocked because mem_r=1 (load in ID/IE blocks forwarding)
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;   // mem_r=1 blocks fw
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                use_rs2 == 1; inst_24_20 == rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV04","fw-blocked fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV04_FW_BLOCKED_MEM";
-            finish_item(tx);
-        end
-
-        // fw blocked because rd_ie==0
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie == 5'd0;
-                use_rs1 == 1; inst_19_15 == 5'd0;
-                use_rs2 == 1; inst_24_20 == 5'd0;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV04","fw-x0 fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV04_FW_BLOCKED_X0";
-            finish_item(tx);
-        end
-
-        // fw fires concurrently with flush (forwarding is independent)
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 1;  // flush fires
-                pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1; inst_19_15 == rd_ie;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV04","fw+flush fail")
-            tx.trans_id = tx_id_counter++; tx.trans_type = "BCOV04_FW_WITH_FLUSH";
-            finish_item(tx);
-        end
-
-        `uvm_info("BCOV04","Forwarding sub-expression done", UVM_LOW)
-    endtask
-endclass
-
-// ------------------------------------------------------------
-// BCov-05 — branch_taken and pc_src branch arms
-//           branch_taken now drives the flush condition;
-//           pc_src only drives the forwarding gate.
-//           Cover both independently.
-// ------------------------------------------------------------
-class hazard_bcov05_pcsrc_branch_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_bcov05_pcsrc_branch_seq)
-    function new(string name = "hazard_bcov05_pcsrc_branch_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        hazard_seq_item tx;
-
-        // branch_taken=1 × 20 reps — taken arm of the flush OR
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; branch_taken == 1;
-                md_busy == 0; stall_i == 0; stall_d == 0;
-                buffer_empty == 0; mem_r == 0; reg_wr == 0;
-            }) `uvm_fatal("BCOV05","branch_taken=1 fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV05_BRANCH_TAKEN_1";
-            finish_item(tx);
-        end
-
-        // branch_taken=0 × 20 reps — not-taken arm of the flush OR
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; branch_taken == 0;
-                md_busy == 0; stall_i == 0; stall_d == 0;
-                buffer_empty == 0; mem_r == 0; reg_wr == 0;
-            }) `uvm_fatal("BCOV05","branch_taken=0 fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV05_BRANCH_TAKEN_0";
-            finish_item(tx);
-        end
-
-        // pc_src sweep for forwarding-gate coverage (all 8 values)
-        for (int pcs = 0; pcs <= 7; pcs++) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            tx.c_pc_src_valid.constraint_mode(0);
-            if (!tx.randomize() with {
-                trap_flush == 0; branch_taken == 0;
-                pc_src == pcs[2:0];
-                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV05","pcsrc fwd-gate fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = $sformatf("BCOV05_PCSRC_FWDGATE_%0b", pcs[2:0]);
-            finish_item(tx);
-        end
-
-        `uvm_info("BCOV05","branch_taken + pc_src forwarding-gate sweep done", UVM_LOW)
-    endtask
-endclass
-
-// ------------------------------------------------------------
-// BCov-06 — Short-circuit sub-expression closure
-//
-// VCS records each side of || and each factor of && as its own
-// branch arc.  The missing arcs are:
-//
-//  Load-use  || :
-//    L1: left==false (use_rs1=0 OR addr mismatch) AND right==true
-//    L2: left==true  — already covered by BCov03
-//    L3: both false  — already covered
-//
-//  fw_1 && chain:
-//    F1a: addr match && use_rs1==0  → && false because use_rs1 fails
-//    F1b: use_rs1==1 && addr mismatch → && false because addr fails
-//
-//  fw_2 && chain:
-//    F2a: addr match && use_rs2==0  → && false because use_rs2 fails
-//    F2b: use_rs2==1 && addr mismatch → && false because addr fails
-// ------------------------------------------------------------
-class hazard_bcov06_shortcircuit_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_bcov06_shortcircuit_seq)
-    function new(string name = "hazard_bcov06_shortcircuit_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        hazard_seq_item tx;
-
-        // ── Load-use || right-arm only ─────────────────────────────
-        // use_rs1=0 (left arm false), use_rs2=1 + match (right arm true)
-        // Forces VCS to evaluate the right operand of ||
-        repeat (30) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd31]};
-                use_rs1 == 0;                  // left || arm is false
-                use_rs2 == 1;
-                inst_24_20 == rd_ie;           // right || arm is true
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","LU right-arm fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_LU_RIGHT_ARM";
-            finish_item(tx);
-        end
-
-        // use_rs1=1 + addr mismatch (left && fails), use_rs2=1 + match
-        repeat (30) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                use_rs1 == 1;
-                inst_19_15 != rd_ie;           // left && addr factor false
-                use_rs2 == 1;
-                inst_24_20 == rd_ie;           // right || arm true
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","LU rs1-miss rs2-hit fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_LU_RS1MISS_RS2HIT";
-            finish_item(tx);
-        end
-
-        // ── fw_1 && individual factors ─────────────────────────────
-        // addr matches but use_rs1=0 → first && factor that fails
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd31]};
-                inst_19_15 == rd_ie;           // addr match
-                use_rs1 == 0;                  // but use_rs1 false → fw_1 blocked
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","fw1-nomatch-use fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_FW1_ADDR_MATCH_USE0";
-            finish_item(tx);
-        end
-
-        // use_rs1=1 but addr mismatch → addr factor fails in fw_1 &&
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                inst_19_15 != rd_ie;           // addr mismatch → fw_1 off
-                use_rs1 == 1;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","fw1-use1-addrmiss fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_FW1_USE1_ADDRMISS";
-            finish_item(tx);
-        end
-
-        // reg_wr=0 with address match and use_rs1=1 → reg_wr factor fails
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;       // reg_wr false → fw_1 off
-                rd_ie inside {[5'd1:5'd31]};
-                inst_19_15 == rd_ie;
-                use_rs1 == 1;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","fw1-regwr0 fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_FW1_REGWR0";
-            finish_item(tx);
-        end
-
-        // ── fw_2 && individual factors ─────────────────────────────
-        // addr matches but use_rs2=0 → fw_2 blocked at use_rs2 factor
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd31]};
-                inst_24_20 == rd_ie;           // addr match
-                use_rs2 == 0;                  // use_rs2 false → fw_2 off
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","fw2-addrmatch-use0 fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_FW2_ADDR_MATCH_USE0";
-            finish_item(tx);
-        end
-
-        // use_rs2=1 but addr mismatch → addr factor fails in fw_2 &&
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 1;
-                rd_ie inside {[5'd1:5'd31]};
-                inst_24_20 != rd_ie;           // addr mismatch → fw_2 off
-                use_rs2 == 1;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","fw2-use1-addrmiss fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_FW2_USE1_ADDRMISS";
-            finish_item(tx);
-        end
-
-        // reg_wr=0 with address match and use_rs2=1 → reg_wr factor fails
-        repeat (10) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 0; reg_wr == 0;
-                rd_ie inside {[5'd1:5'd31]};
-                inst_24_20 == rd_ie;
-                use_rs2 == 1;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","fw2-regwr0 fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_FW2_REGWR0";
-            finish_item(tx);
-        end
-
-        // ── mem_r=1 blocks forwarding — !mem_r factor false ───────
-        // Both fw_1 and fw_2 conditions include !mem_r.
-        // Force mem_r=1 with addr match + use — so the !mem_r factor
-        // itself is the one that kills forwarding.
-        repeat (20) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            if (!tx.randomize() with {
-                trap_flush == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
-                mem_r == 1;                    // !mem_r = false → fw off
-                reg_wr == 1;
-                rd_ie inside {[5'd1:5'd15]};
-                inst_19_15 == rd_ie; use_rs1 == 1;
-                inst_24_20 == rd_ie; use_rs2 == 1;
-                stall_i == 0; stall_d == 0; buffer_empty == 0;
-            }) `uvm_fatal("BCOV06","fw-memr-block fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = "BCOV06_FW_MEM_R_BLOCK";
-            finish_item(tx);
-        end
-
-        `uvm_info("BCOV06",
-            "Short-circuit sub-expression closure done", UVM_LOW)
-    endtask
-endclass
-
-// TC-D16 / BCov-07 — trap_flush asserted while pc_src sweeps all values
-// Closes cg_pc_src_trap cross bins (pc_branch/pc_jump/pc_trap/pc_other × flush)
-class hazard_bcov07_trap_pcsrc_cross_seq extends hazard_base_seq;
-    `uvm_object_utils(hazard_bcov07_trap_pcsrc_cross_seq)
-    function new(string name = "hazard_bcov07_trap_pcsrc_cross_seq");
-        super.new(name);
-    endfunction
-
-    task body();
-        hazard_seq_item tx;
-        for (int pcs = 0; pcs <= 7; pcs++) begin
-            tx = hazard_seq_item::type_id::create("tx");
-            start_item(tx);
-            tx.c_pc_src_valid.constraint_mode(0);   // allow all 8 pc_src values
-            if (!tx.randomize() with {
-                trap_flush == 1;
-                pc_src == pcs[2:0];
-                branch_taken == 0;
-                md_busy == 0; stall_i == 0; stall_d == 0; buffer_empty == 0;
-                mem_r == 0; reg_wr == 0;
-            }) `uvm_fatal("BCOV07","trap+pcsrc cross fail")
-            tx.trans_id = tx_id_counter++;
-            tx.trans_type = $sformatf("BCOV07_TRAP_PCSRC_%0d", pcs);
-            finish_item(tx);
-        end
-        `uvm_info("BCOV07","trap_flush x pc_src cross closure done", UVM_LOW)
-    endtask
-endclass
+`HZ_SEQ(hazard_loaduse_stall_d_high_seq, 40,
+    `HZ_SEND("LU_STALLD_HIGH", num_tx, {
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 inside {0,1};
+        stall_d == 1; stall_i inside {0,1}; buffer_empty inside {0,1};
+        `HZ_NF `HZ_NM `HZ_NO_CSR })
+)
+
+`HZ_SEQ(hazard_loaduse_stall_d_low_seq, 40,
+    `HZ_SEND("LU_STALLD_LOW", num_tx, {
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 inside {0,1};
+        stall_d == 0; stall_i inside {0,1}; buffer_empty inside {0,1};
+        `HZ_NF `HZ_NM `HZ_NO_CSR })
+)
+
+// rs1-only / rs2-only / both, stall_d random
+`HZ_SEQ(hazard_loaduse_rs1_rs2_seq, 45,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("LU_RS1_RS2", 1, {
+            mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+            ((i % 3) == 0) -> (use_rs1 == 1 && inst_19_15 == rd_ie && use_rs2 == 0);
+            ((i % 3) == 1) -> (use_rs2 == 1 && inst_24_20 == rd_ie && use_rs1 == 0);
+            ((i % 3) == 2) -> (use_rs1 == 1 && use_rs2 == 1 && inst_19_15 == rd_ie && inst_24_20 == rd_ie);
+            stall_d inside {0,1}; stall_i == 0; buffer_empty == 0;
+            `HZ_NF `HZ_NM `HZ_NO_CSR })
+)
+
+// match but reg_wr=0 -> no load-use
+`HZ_SEQ(hazard_loaduse_no_regwr_seq, 40,
+    `HZ_SEND("LU_NO_REGWR", num_tx, {
+        mem_r == 1; reg_wr == 0; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; stall_d == 0;
+        stall_i == 0; buffer_empty == 0; `HZ_NF `HZ_NM `HZ_NO_CSR })
+)
+
+// match but mem_r=0 -> forwarding, no load-use
+`HZ_SEQ(hazard_loaduse_no_mem_read_seq, 40,
+    `HZ_SEND("LU_NO_MEMR", num_tx, {
+        mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
+
+// ============================================================
+// 51-54  CONTROL PRIORITY
+// ============================================================
+// branch + md_busy/md_req: flush wins
+`HZ_SEQ(hazard_branch_mdbusy_priority_seq, 40,
+    `HZ_SEND("PRIO_BRANCH_MD", num_tx, {
+        branch_taken == 1; trap_flush == 0; pc_src == `PC_NEXT_IN;
+        md_busy inside {0,1}; md_req inside {0,1}; (md_busy || md_req);
+        stall_i inside {0,1}; stall_d inside {0,1}; buffer_empty inside {0,1}; `HZ_NO_CSR })
+)
+
+// trap + load-use: flush wins
+`HZ_SEQ(hazard_trap_loaduse_priority_seq, 40,
+    `HZ_SEND("PRIO_TRAP_LU", num_tx, {
+        trap_flush == 1; branch_taken == 0; pc_src == `PC_NEXT_IN;
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 1; inst_19_15 == rd_ie;
+        `HZ_NM stall_d inside {0,1}; stall_i == 0; buffer_empty == 0; `HZ_NO_CSR })
+)
+
+// pc_src 0..7 with trap/branch off: only TARGET(1)/JALR(2)/MRET(3) flush; 4..7 do not
+`HZ_SEQ(hazard_pcsrc_flush_seq, 48,
+    for (int pcs = 0; pcs < num_tx; pcs++)
+        `HZ_SEND_FULL("PCSRC_FLUSH", 1, {
+            trap_flush == 0; branch_taken == 0; pc_src == pcs[2:0];
+            `HZ_NM `HZ_NS `HZ_NO_CSR })
+)
+
+// each flush cause (trap / branch / pc_src / all three) over a fully random background
+`HZ_SEQ(hazard_control_flush_outputs_seq, 80,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND_FULL("CTRL_FLUSH_OUT", 1, {
+            ((i % 4) == 0) -> (trap_flush == 1);
+            ((i % 4) == 1) -> (branch_taken == 1);
+            ((i % 4) == 2) -> (pc_src inside {`PC_TARGET, `JALR_PC, `MRET_PC});
+            ((i % 4) == 3) -> (trap_flush == 1 && branch_taken == 1 && pc_src == `MRET_PC); })
+)
+
+// ============================================================
+// 55-59  FORWARDING
+// ============================================================
+// md_busy gates forwarding: even i fw fires, odd i fw off
+`HZ_SEQ(hazard_fwd_md_busy_seq, 40,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("FWD_MD_BUSY", 1, {
+            md_busy == (i % 2); md_req == 0;
+            reg_wr == 1; mem_r == 0; rd_ie inside {[5'd1:5'd31]};
+            use_rs1 == 1; use_rs2 == 1; inst_19_15 == rd_ie; inst_24_20 == rd_ie;
+            `HZ_NF `HZ_NS `HZ_NO_CSR })
+)
+
+// all four use_rs1/use_rs2 combinations
+`HZ_SEQ(hazard_fwd_use_rs_disable_seq, 40,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("FWD_USE_RS", 1, {
+            use_rs1 == (i % 2); use_rs2 == ((i / 2) % 2);
+            reg_wr == 1; mem_r == 0; rd_ie inside {[5'd1:5'd31]};
+            inst_19_15 == rd_ie; inst_24_20 == rd_ie; `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
+
+// mem_r alternates: 1 -> load-use hazard, no forward ; 0 -> forward
+`HZ_SEQ(hazard_fwd_mem_read_seq, 40,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("FWD_MEM_READ", 1, {
+            mem_r == (i % 2); reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+            use_rs1 == 1; use_rs2 == 1; inst_19_15 == rd_ie; inst_24_20 == rd_ie;
+            `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
+
+`HZ_SEQ(hazard_fwd_regwr_disable_seq, 40,
+    for (int i = 0; i < num_tx; i++)
+        `HZ_SEND("FWD_REGWR", 1, {
+            reg_wr == (i % 2); mem_r == 0; rd_ie inside {[5'd1:5'd31]};
+            use_rs1 == 1; use_rs2 == 1; inst_19_15 == rd_ie; inst_24_20 == rd_ie;
+            `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
+
+// rd_ie == x0: never forwards, even with matching sources
+`HZ_SEQ(hazard_fwd_x0_seq, 40,
+    `HZ_SEND("FWD_X0", num_tx, {
+        rd_ie == 0; inst_19_15 == 0; inst_24_20 == 0;
+        use_rs1 inside {0,1}; use_rs2 inside {0,1};
+        reg_wr inside {0,1}; mem_r inside {0,1};
+        `HZ_QUIET_CTRL `HZ_NO_CSR })
+)
+
+// ============================================================
+// BCov-01 — every priority level in isolation
+// ============================================================
+`HZ_SEQ(hazard_bcov01_priority_isolation_seq, 20,
+    `HZ_SEND("BCOV01_B1T_FLUSH", num_tx, {
+        trap_flush == 1; branch_taken == 0; pc_src == `PC_NEXT_IN; `HZ_NM `HZ_NS
+        mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; })
+    `HZ_SEND("BCOV01_B2T_MD", num_tx, {
+        `HZ_NF md_busy == 1; md_req == 0; `HZ_NS mem_r == 0; reg_wr == 0; })
+    `HZ_SEND("BCOV01_B3T_RS1", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 == 0; `HZ_NS })
+    `HZ_SEND("BCOV01_B3T_RS2", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd16:5'd31]};
+        use_rs2 == 1; inst_24_20 == rd_ie; use_rs1 == 0; `HZ_NS })
+    `HZ_SEND("BCOV01_B3T_BOTH", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; use_rs2 == 1; inst_19_15 == rd_ie; inst_24_20 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV01_STALLD", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
+        csr_enable == 0; stall_d == 1; stall_i == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV01_STALLI", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
+        csr_enable == 0; stall_d == 0; stall_i == 1; buffer_empty == 0; })
+    `HZ_SEND("BCOV01_BUF", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
+        csr_enable == 0; stall_i == 0; stall_d == 0; buffer_empty == 1; })
+    `HZ_SEND("BCOV01_IDLE", num_tx, {
+        `HZ_QUIET_CTRL mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0; })
+)
+
+// ============================================================
+// BCov-02 — higher priority preempts each lower level
+// ============================================================
+`HZ_SEQ(hazard_bcov02_preemption_seq, 20,
+    `HZ_SEND("BCOV02_FLUSH_PREEMPTS_MD", num_tx, {
+        trap_flush == 1; md_busy == 1; branch_taken == 0; pc_src == `PC_NEXT_IN;
+        `HZ_NS mem_r == 0; reg_wr == 0; })
+    `HZ_SEND("BCOV02_FLUSH_PREEMPTS_LU", num_tx, {
+        trap_flush == 1; branch_taken == 0; pc_src == `PC_NEXT_IN; md_busy == 0;
+        mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV02_FLUSH_PREEMPTS_SI", num_tx, {
+        trap_flush == 1; stall_i == 1; branch_taken == 0; pc_src == `PC_NEXT_IN;
+        md_busy == 0; mem_r == 0; reg_wr == 0; stall_d == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV02_FLUSH_PREEMPTS_SD", num_tx, {
+        trap_flush == 1; stall_d == 1; branch_taken == 0; pc_src == `PC_NEXT_IN;
+        md_busy == 0; mem_r == 0; reg_wr == 0; stall_i == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV02_FLUSH_PREEMPTS_BUF", num_tx, {
+        trap_flush == 1; buffer_empty == 1; branch_taken == 0; pc_src == `PC_NEXT_IN;
+        md_busy == 0; mem_r == 0; reg_wr == 0; stall_i == 0; stall_d == 0; })
+    `HZ_SEND("BCOV02_MD_PREEMPTS_LU", num_tx, {
+        `HZ_NF md_busy == 1; mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV02_MD_PREEMPTS_SI", num_tx, {
+        `HZ_NF md_busy == 1; stall_i == 1; mem_r == 0; reg_wr == 0;
+        stall_d == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV02_MD_PREEMPTS_SD", num_tx, {
+        `HZ_NF md_busy == 1; stall_d == 1; mem_r == 0; reg_wr == 0;
+        stall_i == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV02_MD_PREEMPTS_BUF", num_tx, {
+        `HZ_NF md_busy == 1; buffer_empty == 1; mem_r == 0; reg_wr == 0;
+        stall_i == 0; stall_d == 0; })
+    `HZ_SEND("BCOV02_LU_PREEMPTS_SI", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; stall_i == 1; stall_d == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV02_LU_PREEMPTS_SD", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; stall_i == 0; stall_d == 1; buffer_empty == 0; })
+    `HZ_SEND("BCOV02_LU_PREEMPTS_BUF", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; stall_i == 0; stall_d == 0; buffer_empty == 1; })
+    `HZ_SEND("BCOV02_SD_PREEMPTS_SI", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+        stall_d == 1; stall_i == 1; buffer_empty == 0; })
+    `HZ_SEND("BCOV02_SD_PREEMPTS_BUF", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+        stall_d == 1; stall_i == 0; buffer_empty == 1; })
+    `HZ_SEND("BCOV02_SI_PREEMPTS_BUF", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+        stall_d == 0; stall_i == 1; buffer_empty == 1; })
+)
+
+// ============================================================
+// BCov-03 — load-use sub-expression arms
+// ============================================================
+`HZ_SEQ(hazard_bcov03_loaduse_subexpr_seq, 20,
+    `HZ_SEND("BCOV03_LU_RS1_ONLY", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 == 1; inst_24_20 != rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV03_LU_RS2_ONLY", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd16:5'd31]};
+        use_rs2 == 1; inst_24_20 == rd_ie; use_rs1 == 1; inst_19_15 != rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV03_LU_BOTH_RS", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; use_rs2 == 1; inst_19_15 == rd_ie; inst_24_20 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV03_LU_NO_MATCH", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 != rd_ie; use_rs2 == 1; inst_24_20 != rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV03_LU_USE_ZERO", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 0; use_rs2 == 0; `HZ_NS })
+    `HZ_SEND("BCOV03_LU_X0_GUARD", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie == 5'd0;
+        use_rs1 == 1; inst_19_15 == 5'd0; `HZ_NS })
+)
+
+// ============================================================
+// BCov-04 — forwarding sub-expression arms
+// ============================================================
+`HZ_SEQ(hazard_bcov04_forwarding_subexpr_seq, 30,
+    `HZ_SEND("BCOV04_FW1_ONLY", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 == 1; inst_24_20 != rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV04_FW2_ONLY", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd16:5'd31]};
+        use_rs2 == 1; inst_24_20 == rd_ie; use_rs1 == 1; inst_19_15 != rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV04_FW_NEITHER", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 != rd_ie; use_rs2 == 1; inst_24_20 != rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV04_FW_BLOCKED_MEM", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; use_rs2 == 1; inst_24_20 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV04_FW_BLOCKED_X0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie == 5'd0;
+        use_rs1 == 1; inst_19_15 == 5'd0; use_rs2 == 1; inst_24_20 == 5'd0; `HZ_NS })
+    `HZ_SEND("BCOV04_FW_WITH_FLUSH", num_tx, {
+        trap_flush == 1; branch_taken == 0; pc_src == `PC_NEXT_IN; `HZ_NM
+        mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 == rd_ie; `HZ_NS })
+)
+
+// ============================================================
+// BCov-05 — branch_taken and pc_src arms
+// ============================================================
+`HZ_SEQ(hazard_bcov05_pcsrc_branch_seq, 20,
+    `HZ_SEND("BCOV05_BRANCH_TAKEN_1", num_tx, {
+        trap_flush == 0; branch_taken == 1; `HZ_NM `HZ_NS mem_r == 0; reg_wr == 0; })
+    `HZ_SEND("BCOV05_BRANCH_TAKEN_0", num_tx, {
+        trap_flush == 0; branch_taken == 0; `HZ_NM `HZ_NS mem_r == 0; reg_wr == 0; })
+    for (int pcs = 0; pcs < num_tx; pcs++)
+        `HZ_SEND_FULL("BCOV05_PCSRC_FWDGATE", 1, {
+            trap_flush == 0; branch_taken == 0; pc_src == pcs[2:0]; `HZ_NM `HZ_NS `HZ_NO_CSR })
+)
+
+// ============================================================
+// BCov-06 — short-circuit sub-expression closure
+// ============================================================
+`HZ_SEQ(hazard_bcov06_shortcircuit_seq, 30,
+    `HZ_SEND("BCOV06_LU_RIGHT_ARM", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs1 == 0; use_rs2 == 1; inst_24_20 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV06_LU_RS1MISS_RS2HIT", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        use_rs1 == 1; inst_19_15 != rd_ie; use_rs2 == 1; inst_24_20 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV06_FW1_ADDR_MATCH_USE0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        inst_19_15 == rd_ie; use_rs1 == 0; `HZ_NS })
+    `HZ_SEND("BCOV06_FW1_USE1_ADDRMISS", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        inst_19_15 != rd_ie; use_rs1 == 1; `HZ_NS })
+    `HZ_SEND("BCOV06_FW1_REGWR0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; rd_ie inside {[5'd1:5'd31]};
+        inst_19_15 == rd_ie; use_rs1 == 1; `HZ_NS })
+    `HZ_SEND("BCOV06_FW2_ADDR_MATCH_USE0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        inst_24_20 == rd_ie; use_rs2 == 0; `HZ_NS })
+    `HZ_SEND("BCOV06_FW2_USE1_ADDRMISS", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        inst_24_20 != rd_ie; use_rs2 == 1; `HZ_NS })
+    `HZ_SEND("BCOV06_FW2_REGWR0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; rd_ie inside {[5'd1:5'd31]};
+        inst_24_20 == rd_ie; use_rs2 == 1; `HZ_NS })
+    `HZ_SEND("BCOV06_FW_MEM_R_BLOCK", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd15]};
+        inst_19_15 == rd_ie; use_rs1 == 1; inst_24_20 == rd_ie; use_rs2 == 1; `HZ_NS })
+)
+
+// ============================================================
+// BCov-07 — trap_flush x pc_src cross
+// ============================================================
+`HZ_SEQ(hazard_bcov07_trap_pcsrc_cross_seq, 24,
+    for (int pcs = 0; pcs < num_tx; pcs++)
+        `HZ_SEND_FULL("BCOV07_TRAP_PCSRC", 1, {
+            trap_flush == 1; pc_src == pcs[2:0]; branch_taken == 0;
+            `HZ_NM `HZ_NS mem_r == 0; reg_wr == 0; `HZ_NO_CSR })
+)
+
+// ============================================================
+// BCov-08 — CSR read-after-write (GPR) hazard closure
+// ============================================================
+`HZ_SEQ(hazard_bcov08_csr_raw_hazard_seq, 20,
+    `HZ_SEND("BCOV08_CSR_RAW_ISOLATED", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; use_rs1 == 0; use_rs2 == 0; `HZ_NS
+        csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; })
+    `HZ_SEND("BCOV08_CSR_RAW_FALSE", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; `HZ_NS
+        csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 != rd_ie; })
+    `HZ_SEND("BCOV08_FLUSH_PREEMPTS_CSR", num_tx, {
+        trap_flush == 1; branch_taken == 0; pc_src == `PC_NEXT_IN; `HZ_NM mem_r == 0; `HZ_NS
+        csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; })
+    `HZ_SEND("BCOV08_MD_PREEMPTS_CSR", num_tx, {
+        `HZ_NF md_busy == 1; mem_r == 0; `HZ_NS
+        csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; })
+    `HZ_SEND("BCOV08_LU_PREEMPTS_CSR", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 1; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        use_rs2 == 1; inst_24_20 == rd_ie;
+        csr_enable == 1; csr_imm_sel == 0; inst_19_15 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV08_CSR_PREEMPTS_SD", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie;
+        stall_d == 1; stall_i == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV08_CSR_PREEMPTS_SI", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie;
+        stall_i == 1; stall_d == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV08_CSR_PREEMPTS_BUF", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie;
+        stall_i == 0; stall_d == 0; buffer_empty == 1; })
+    `HZ_SEND("BCOV08_CSR_EN_0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; csr_enable == 0; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV08_CSR_IMM_1", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; csr_enable == 1; csr_imm_sel == 1; reg_wr == 1;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; `HZ_NS })
+    `HZ_SEND("BCOV08_CSR_RD_X0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; csr_enable == 1; csr_imm_sel == 0; reg_wr == 1;
+        rd_ie == 5'd0; inst_19_15 == 5'd0; `HZ_NS })
+    `HZ_SEND("BCOV08_CSR_REGWR_0", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; csr_enable == 1; csr_imm_sel == 0; reg_wr == 0;
+        rd_ie inside {[5'd1:5'd31]}; inst_19_15 == rd_ie; `HZ_NS })
+)
+
+// ============================================================
+// BCov-09 — stall_d / stall_i priority-swap closure
+// ============================================================
+`HZ_SEQ(hazard_bcov09_priority_swap_seq, 25,
+    `HZ_SEND("BCOV09_STALLD_ONLY", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+        stall_d == 1; stall_i == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV09_STALLI_ONLY", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+        stall_d == 0; stall_i == 1; buffer_empty == 0; })
+    `HZ_SEND("BCOV09_STALLD_PREEMPTS_STALLI", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+        stall_d == 1; stall_i == 1; buffer_empty == 0; })
+    `HZ_SEND("BCOV09_CSR_PREEMPTS_STALLD", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 1; rd_ie inside {[5'd1:5'd31]};
+        csr_enable == 1; csr_imm_sel == 0; inst_19_15 == rd_ie;
+        stall_d == 1; stall_i == 0; buffer_empty == 0; })
+    `HZ_SEND("BCOV09_BUFFER_CATCHALL", num_tx, {
+        `HZ_NF `HZ_NM mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+        stall_d == 0; stall_i == 0; buffer_empty == 1; })
+)
+
+// ============================================================
+// BCov-10 — bit-independent toggle sweep (rs1/rs2/rd/pc_src/csr addrs)
+// ============================================================
+`HZ_SEQ(hazard_bcov10_toggle_sweep_seq, 24,
+    for (int b = 0; b < 5; b++)
+        for (int v = 0; v < 2; v++)
+            `HZ_SEND("BCOV10_I1915", 1, {
+                `HZ_QUIET_CTRL mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+                inst_19_15[b] == v[0:0]; })
+    for (int b = 0; b < 5; b++)
+        for (int v = 0; v < 2; v++)
+            `HZ_SEND("BCOV10_I2420", 1, {
+                `HZ_QUIET_CTRL mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+                inst_24_20[b] == v[0:0]; })
+    for (int b = 0; b < 5; b++)
+        for (int v = 0; v < 2; v++)
+            `HZ_SEND("BCOV10_RDIE", 1, {
+                `HZ_QUIET_CTRL mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0; csr_enable == 0;
+                rd_ie[b] == v[0:0]; })
+    for (int b = 0; b < 12; b++)
+        for (int v = 0; v < 2; v++)
+            `HZ_SEND("BCOV10_CSR_ADDR_ID", 1, {
+                `HZ_QUIET_CTRL mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
+                csr_addr_id[b] == v[0:0]; })
+    for (int b = 0; b < 12; b++)
+        for (int v = 0; v < 2; v++)
+            `HZ_SEND("BCOV10_CSR_ADDR_IE", 1, {
+                `HZ_QUIET_CTRL mem_r == 0; reg_wr == 0; use_rs1 == 0; use_rs2 == 0;
+                csr_addr_ie[b] == v[0:0]; })
+    for (int pcs = 0; pcs < num_tx; pcs++)
+        `HZ_SEND_FULL("BCOV10_PCSRC", 1, {
+            trap_flush == 0; branch_taken == 0; pc_src == pcs[2:0]; `HZ_NM `HZ_NS `HZ_NO_CSR })
+)
+
+// ============================================================
+// REGRESSION
+// ============================================================
+`define HZ_RUN(T)    begin T s = T::type_id::create(`"T`"); s.start(m_sequencer); end
+`define HZ_RUNN(T,N) begin T s = T::type_id::create(`"T`"); s.num_tx = N; s.start(m_sequencer); end
 
 class hazard_regression_seq extends hazard_base_seq;
-
     `uvm_object_utils(hazard_regression_seq)
     function new(string name = "hazard_regression_seq"); super.new(name); endfunction
 
-    `define RUN_SEQ(SEQ_T, NAME) \
-        begin \
-            SEQ_T s; \
-            s = SEQ_T::type_id::create(NAME); \
-            s.start(m_sequencer); \
-        end
-
     task body();
+        `HZ_RUN(hazard_sanity_seq)
+        `HZ_RUN(hazard_tcd01_no_hazard_seq)    `HZ_RUN(hazard_tcd02_trap_flush_seq)
+        `HZ_RUN(hazard_tcd03_branch_flush_seq) `HZ_RUN(hazard_tcd04_mdbusy_seq)
+        `HZ_RUN(hazard_tcd05_loaduse_rs1_seq)  `HZ_RUN(hazard_tcd06_loaduse_rs2_seq)
+        `HZ_RUN(hazard_tcd07_stalli_seq)       `HZ_RUN(hazard_tcd08_stalld_seq)
+        `HZ_RUN(hazard_tcd09_buffer_seq)       `HZ_RUN(hazard_tcd10_fw1_seq)
+        `HZ_RUN(hazard_tcd11_fw2_seq)          `HZ_RUN(hazard_tcd12_fw_both_seq)
+        `HZ_RUN(hazard_tcd13_x0_no_hazard_seq) `HZ_RUN(hazard_tcd14_x0_no_fwd_seq)
+        `HZ_RUN(hazard_tcd15_no_fwd_load_seq)  `HZ_RUN(hazard_tcd16_mdreq_seq)
+        `HZ_RUN(hazard_tcd17_loaduse_stalld_seq) `HZ_RUN(hazard_tcd18_loaduse_stalld_drop_seq)
 
-        `uvm_info("HAZARD_REGR","═══ SANITY ═══", UVM_LOW)
-        `RUN_SEQ(hazard_sanity_seq, "sanity")
+        `HZ_RUNN(hazard_tcr01_full_random_seq, 5000)
+        `HZ_RUNN(hazard_tcr02_pcsrc_sweep_seq, 500)
+        `HZ_RUNN(hazard_tccr01_weighted_flush_seq, 500)
+        `HZ_RUNN(hazard_tccr02_loaduse_stress_seq, 200)
+        `HZ_RUNN(hazard_tccr03_fwd_no_load_seq, 200)
+        `HZ_RUNN(hazard_tccr04_sim_stalls_seq, 200)
+        `HZ_RUNN(hazard_tccr05_mdbusy_loaduse_seq, 100)
 
-        `uvm_info("HAZARD_REGR","═══ DIRECTED ═══", UVM_LOW)
-        `RUN_SEQ(hazard_tcd01_no_hazard_seq,    "td01")
-        `RUN_SEQ(hazard_tcd02_trap_flush_seq,   "td02")
-        `RUN_SEQ(hazard_tcd03_branch_flush_seq, "td03")
-        `RUN_SEQ(hazard_tcd04_mdbusy_seq,       "td04")
-        `RUN_SEQ(hazard_tcd05_loaduse_rs1_seq,  "td05")
-        `RUN_SEQ(hazard_tcd06_loaduse_rs2_seq,  "td06")
-        `RUN_SEQ(hazard_tcd07_stalli_seq,       "td07")
-        `RUN_SEQ(hazard_tcd08_stalld_seq,       "td08")
-        `RUN_SEQ(hazard_tcd09_buffer_seq,       "td09")
-        `RUN_SEQ(hazard_tcd10_fw1_seq,          "td10")
-        `RUN_SEQ(hazard_tcd11_fw2_seq,          "td11")
-        `RUN_SEQ(hazard_tcd12_fw_both_seq,      "td12")
-        `RUN_SEQ(hazard_tcd13_x0_no_hazard_seq, "td13")
-        `RUN_SEQ(hazard_tcd14_x0_no_fwd_seq,    "td14")
-        `RUN_SEQ(hazard_tcd15_no_fwd_load_seq,  "td15")
-        `uvm_info("HAZARD_REGR","Directed DONE", UVM_LOW)
+        `HZ_RUN(hazard_tccc01_allzero_seq)     `HZ_RUN(hazard_tccc02_allctrl_one_seq)
+        `HZ_RUN(hazard_tccc03_rd_ie_max_seq)   `HZ_RUN(hazard_tccc04_both_rs_match_seq)
+        `HZ_RUN(hazard_tccc05_trap_mdbusy_seq) `HZ_RUN(hazard_tccc06_buf_stalld_seq)
+        `HZ_RUN(hazard_tccc07_pcsrc_sweep_seq)
+        `HZ_RUN(hazard_tce01_undef_pcsrc_seq)  `HZ_RUN(hazard_tce02_x_rd_ie_seq)
+        `HZ_RUN(hazard_tce03_regwr0_no_fwd_seq)
 
-        `uvm_info("HAZARD_REGR","═══ RANDOM ═══", UVM_LOW)
-        begin
-            hazard_tcr01_full_random_seq s;
-            s = hazard_tcr01_full_random_seq::type_id::create("tr01");
-            s.num_tx = 5000; s.start(m_sequencer);
-        end
-        begin
-            hazard_tcr02_pcsrc_sweep_seq s;
-            s = hazard_tcr02_pcsrc_sweep_seq::type_id::create("tr02");
-            s.num_tx = 500; s.start(m_sequencer);
-        end
-        `uvm_info("HAZARD_REGR","Random DONE", UVM_LOW)
+        `HZ_RUN(hazard_csr_same_addr_raw_seq)    `HZ_RUN(hazard_csr_same_addr_waw_seq)
+        `HZ_RUN(hazard_csr_different_addr_seq)   `HZ_RUN(hazard_csr_ie_write_enable_seq)
+        `HZ_RUN(hazard_csr_id_enable_seq)        `HZ_RUN(hazard_csr_raw_gpr_overlap_seq)
+        `HZ_RUN(hazard_csr_imm_gpr_hazard_seq)   `HZ_RUN(hazard_csr_release_after_commit_seq)
+        `HZ_RUN(hazard_loaduse_stall_d_high_seq) `HZ_RUN(hazard_loaduse_stall_d_low_seq)
+        `HZ_RUN(hazard_loaduse_rs1_rs2_seq)      `HZ_RUN(hazard_loaduse_no_regwr_seq)
+        `HZ_RUN(hazard_loaduse_no_mem_read_seq)
+        `HZ_RUN(hazard_branch_mdbusy_priority_seq) `HZ_RUN(hazard_trap_loaduse_priority_seq)
+        `HZ_RUN(hazard_pcsrc_flush_seq)          `HZ_RUN(hazard_control_flush_outputs_seq)
+        `HZ_RUN(hazard_fwd_md_busy_seq)          `HZ_RUN(hazard_fwd_use_rs_disable_seq)
+        `HZ_RUN(hazard_fwd_mem_read_seq)         `HZ_RUN(hazard_fwd_regwr_disable_seq)
+        `HZ_RUN(hazard_fwd_x0_seq)
 
-        `uvm_info("HAZARD_REGR","═══ CONSTRAINED RANDOM ═══", UVM_LOW)
-        begin
-            hazard_tccr01_weighted_flush_seq s;
-            s = hazard_tccr01_weighted_flush_seq::type_id::create("tcr01");
-            s.num_tx = 500; s.start(m_sequencer);
-        end
-        begin
-            hazard_tccr02_loaduse_stress_seq s;
-            s = hazard_tccr02_loaduse_stress_seq::type_id::create("tcr02");
-            s.num_tx = 200; s.start(m_sequencer);
-        end
-        begin
-            hazard_tccr03_fwd_no_load_seq s;
-            s = hazard_tccr03_fwd_no_load_seq::type_id::create("tcr03");
-            s.num_tx = 200; s.start(m_sequencer);
-        end
-        begin
-            hazard_tccr04_sim_stalls_seq s;
-            s = hazard_tccr04_sim_stalls_seq::type_id::create("tcr04");
-            s.num_tx = 200; s.start(m_sequencer);
-        end
-        begin
-            hazard_tccr05_mdbusy_loaduse_seq s;
-            s = hazard_tccr05_mdbusy_loaduse_seq::type_id::create("tcr05");
-            s.num_tx = 100; s.start(m_sequencer);
-        end
-        `uvm_info("HAZARD_REGR","Constrained Random DONE", UVM_LOW)
+        `HZ_RUN(hazard_bcov01_priority_isolation_seq) `HZ_RUN(hazard_bcov02_preemption_seq)
+        `HZ_RUN(hazard_bcov03_loaduse_subexpr_seq)    `HZ_RUN(hazard_bcov04_forwarding_subexpr_seq)
+        `HZ_RUN(hazard_bcov05_pcsrc_branch_seq)       `HZ_RUN(hazard_bcov06_shortcircuit_seq)
+        `HZ_RUN(hazard_bcov07_trap_pcsrc_cross_seq)   `HZ_RUN(hazard_bcov08_csr_raw_hazard_seq)
+        `HZ_RUN(hazard_bcov09_priority_swap_seq)      `HZ_RUN(hazard_bcov10_toggle_sweep_seq)
 
-        `uvm_info("HAZARD_REGR","═══ CORNER CASES ═══", UVM_LOW)
-        `RUN_SEQ(hazard_tccc01_allzero_seq,       "tcc01")
-        `RUN_SEQ(hazard_tccc02_allctrl_one_seq,   "tcc02")
-        `RUN_SEQ(hazard_tccc03_rd_ie_max_seq,     "tcc03")
-        `RUN_SEQ(hazard_tccc04_both_rs_match_seq, "tcc04")
-        `RUN_SEQ(hazard_tccc05_trap_mdbusy_seq,   "tcc05")
-        `RUN_SEQ(hazard_tccc06_buf_stalld_seq,    "tcc06")
-        `RUN_SEQ(hazard_tccc07_pcsrc_sweep_seq,   "tcc07")
-        `uvm_info("HAZARD_REGR","Corner Cases DONE", UVM_LOW)
-
-        `uvm_info("HAZARD_REGR","═══ ERROR / ILLEGAL ═══", UVM_LOW)
-        `RUN_SEQ(hazard_tce01_undef_pcsrc_seq,   "te01")
-        `RUN_SEQ(hazard_tce02_x_rd_ie_seq,       "te02")
-        `RUN_SEQ(hazard_tce03_regwr0_no_fwd_seq, "te03")
-        `uvm_info("HAZARD_REGR","Error/Illegal DONE", UVM_LOW)
-
-        `uvm_info("HAZARD_REGR","═══ BRANCH COVERAGE CLOSURE ═══", UVM_LOW)
-        `RUN_SEQ(hazard_bcov01_priority_isolation_seq, "bcov01")
-        `RUN_SEQ(hazard_bcov02_preemption_seq,         "bcov02")
-        `RUN_SEQ(hazard_bcov03_loaduse_subexpr_seq,    "bcov03")
-        `RUN_SEQ(hazard_bcov04_forwarding_subexpr_seq, "bcov04")
-	`RUN_SEQ(hazard_bcov05_pcsrc_branch_seq,       "bcov05")
-	`RUN_SEQ(hazard_bcov06_shortcircuit_seq,       "bcov06")
-	`RUN_SEQ(hazard_bcov07_trap_pcsrc_cross_seq,   "bcov07")
-	`uvm_info("HAZARD_REGR","Branch Coverage Closure DONE", UVM_LOW)
-
-        `uvm_info("HAZARD_REGR","═══ STRESS ═══", UVM_LOW)
-        begin
-            hazard_tcst01_b2b_loaduse_seq s;
-            s = hazard_tcst01_b2b_loaduse_seq::type_id::create("tst01");
-            s.num_cycles = 200; s.start(m_sequencer);
-        end
-        begin
-            hazard_tcst02_rapid_flush_seq s;
-            s = hazard_tcst02_rapid_flush_seq::type_id::create("tst02");
-            s.num_cycles = 100; s.start(m_sequencer);
-        end
-        begin
-            hazard_tcst03_fwd_every_cycle_seq s;
-            s = hazard_tcst03_fwd_every_cycle_seq::type_id::create("tst03");
-            s.num_cycles = 100; s.start(m_sequencer);
-        end
-        begin
-            hazard_tcst04_max_random_seq s;
-            s = hazard_tcst04_max_random_seq::type_id::create("tst04");
-            s.num_tx = 1000; s.start(m_sequencer);
-        end
-        `uvm_info("HAZARD_REGR","Stress DONE", UVM_LOW)
-
-        `uvm_info("HAZARD_REGR",
-            "═══════════════════════════════════\n  REGRESSION COMPLETE\n═══════════════════════════════════",
-            UVM_LOW)
+        `HZ_RUNN(hazard_tcst01_b2b_loaduse_seq, 200)
+        `HZ_RUNN(hazard_tcst02_rapid_flush_seq, 100)
+        `HZ_RUNN(hazard_tcst03_fwd_every_cycle_seq, 100)
+        `HZ_RUNN(hazard_tcst04_max_random_seq, 1000)
+        `uvm_info("HAZARD_REGR", "REGRESSION COMPLETE", UVM_LOW)
     endtask
-
-    `undef RUN_SEQ
-
 endclass : hazard_regression_seq
 
 `endif // HAZARD_SEQ_SV

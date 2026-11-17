@@ -1,8 +1,8 @@
 // =============================================================================
 // CsrUnit_monitor.sv
-// csr_monitor — passive, samples all DUT ports each posedge clk and
-// broadcasts a unified csr_mon_txn to the scoreboard and coverage
-// collector via two analysis ports (Section 3.1 / 3.3).
+// csr_monitor -- passive, samples all DUT ports each posedge clk and
+// broadcasts a unified csr_mon_txn to the scoreboard and coverage collector.
+// RTL-sync change: also captures csr_imm_sel, zimm and instret_commit.
 // =============================================================================
 
 class csr_monitor extends uvm_monitor;
@@ -39,6 +39,9 @@ class csr_monitor extends uvm_monitor;
             txn.csr_addr        = vif.mon_cb.csr_addr;
             txn.funct3          = vif.mon_cb.funct3;
             txn.mret            = vif.mon_cb.mret;
+            txn.csr_imm_sel     = vif.mon_cb.csr_imm_sel;
+            txn.zimm            = vif.mon_cb.zimm;
+            txn.instret_commit  = vif.mon_cb.instret_commit;
             txn.csr_wdata_in    = vif.mon_cb.csr_imm_sel ?
                                       {27'b0, vif.mon_cb.zimm} : vif.mon_cb.rd_1;
             txn.exception_taken = vif.mon_cb.exception_taken;

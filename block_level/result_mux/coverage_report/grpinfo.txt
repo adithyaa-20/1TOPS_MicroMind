@@ -20,7 +20,8 @@ Summary for Group   ResultMux_tb_top::ResultMux_coverage::ResultMux_cg
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 24       0         24      100.00  
+Variables 89       0         89      100.00  
+Crosses   22       0         22      100.00  
 
 
 Variables for Group  ResultMux_tb_top::ResultMux_coverage::ResultMux_cg
@@ -28,7 +29,8 @@ Variables for Group  ResultMux_tb_top::ResultMux_coverage::ResultMux_cg
 
 VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
 cp_result_src 8        0         8       100.00  100  1      1        0                    
-cp_result_out 2        0         2       100.00  100  1      1        0                    
+cp_result_out 3        0         3       100.00  100  1      1        0                    
+cp_src_trans  64       0         64      100.00  100  1      1        0                    
 cp_alu_result 2        0         2       100.00  100  1      1        0                    
 cp_rd_mem     2        0         2       100.00  100  1      1        0                    
 cp_pc_next    2        0         2       100.00  100  1      1        0                    
@@ -36,6 +38,13 @@ cp_pc_target  2        0         2       100.00  100  1      1        0
 cp_imm_ex     2        0         2       100.00  100  1      1        0                    
 cp_md_result  2        0         2       100.00  100  1      1        0                    
 cp_csr_rdata  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  ResultMux_tb_top::ResultMux_coverage::ResultMux_cg
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_src_result 22       0         22      100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -69,23 +78,99 @@ Summary for Variable cp_result_out
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
+User Defined Bins 3        0         3       100.00  
 
 
 User Defined Bins for cp_result_out
 
 
-Excluded/Illegal bins
-
-NAME   COUNT STATUS   
-others 269   Excluded 
-
-
-Covered bins
+Bins
 
 NAME     COUNT AT LEAST 
+others   269   1        
 all_ones 7     1        
 zero     50    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_src_trans
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 64       0         64      100.00  
+
+
+User Defined Bins for cp_src_trans
+
+
+Bins
+
+NAME       COUNT AT LEAST 
+trans:0->0 5     1        
+trans:0->1 7     1        
+trans:0->2 6     1        
+trans:0->3 4     1        
+trans:0->4 3     1        
+trans:0->5 6     1        
+trans:0->6 8     1        
+trans:0->7 8     1        
+trans:1->0 4     1        
+trans:1->1 7     1        
+trans:1->2 9     1        
+trans:1->3 5     1        
+trans:1->4 4     1        
+trans:1->5 4     1        
+trans:1->6 5     1        
+trans:1->7 5     1        
+trans:2->0 8     1        
+trans:2->1 4     1        
+trans:2->2 2     1        
+trans:2->3 8     1        
+trans:2->4 6     1        
+trans:2->5 7     1        
+trans:2->6 2     1        
+trans:2->7 2     1        
+trans:3->0 8     1        
+trans:3->1 7     1        
+trans:3->2 6     1        
+trans:3->3 3     1        
+trans:3->4 5     1        
+trans:3->5 5     1        
+trans:3->6 3     1        
+trans:3->7 1     1        
+trans:4->0 7     1        
+trans:4->1 1     1        
+trans:4->2 8     1        
+trans:4->3 5     1        
+trans:4->4 6     1        
+trans:4->5 4     1        
+trans:4->6 3     1        
+trans:4->7 3     1        
+trans:5->0 5     1        
+trans:5->1 8     1        
+trans:5->2 4     1        
+trans:5->3 4     1        
+trans:5->4 3     1        
+trans:5->5 3     1        
+trans:5->6 5     1        
+trans:5->7 5     1        
+trans:6->0 7     1        
+trans:6->1 4     1        
+trans:6->2 1     1        
+trans:6->3 6     1        
+trans:6->4 5     1        
+trans:6->5 6     1        
+trans:6->6 7     1        
+trans:6->7 6     1        
+trans:7->0 2     1        
+trans:7->1 5     1        
+trans:7->2 3     1        
+trans:7->3 3     1        
+trans:7->4 5     1        
+trans:7->5 2     1        
+trans:7->6 9     1        
+trans:7->7 13    1        
 
 
 -------------------------------------------------------------------------------
@@ -261,5 +346,56 @@ Covered bins
 NAME     COUNT AT LEAST 
 all_ones 1     1        
 zero     1     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_src_result
+
+
+Samples crossed: cp_result_src cp_result_out
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              22       0         22      100.00          
+Automatically Generated Cross Bins 22       0         22      100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for cx_src_result
+
+
+Bins
+
+cp_result_src cp_result_out COUNT AT LEAST 
+DEFAULT       zero          43    1        
+CSR           others        40    1        
+CSR           zero          1     1        
+CSR           all_ones      1     1        
+MD            others        35    1        
+MD            zero          1     1        
+MD            all_ones      1     1        
+IMM_EX        others        35    1        
+IMM_EX        zero          1     1        
+IMM_EX        all_ones      1     1        
+TARGET        others        36    1        
+TARGET        zero          1     1        
+TARGET        all_ones      1     1        
+NEXT_ADDR     others        37    1        
+NEXT_ADDR     zero          1     1        
+NEXT_ADDR     all_ones      1     1        
+MEM           others        41    1        
+MEM           zero          1     1        
+MEM           all_ones      1     1        
+ALU           others        45    1        
+ALU           zero          1     1        
+ALU           all_ones      1     1        
+
+
+User Defined Cross Bins for cx_src_result
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+def_nonzero 0     Excluded 
 
 

@@ -79,13 +79,19 @@ $(document).ready(function () {
 </span>
 <br clear=all>
 <br clear=all>
-<table align=left>
+<table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
 <td><a href="#var_tbl_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg" >Variables</a></td>
-<td class="rt">24</td>
+<td class="rt">89</td>
 <td class="rt">0</td>
-<td class="rt">24</td>
+<td class="rt">89</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td><a href="#crs_tbl_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg" >Crosses</a></td>
+<td class="rt">22</td>
+<td class="rt">0</td>
+<td class="rt">22</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -107,9 +113,20 @@ $(document).ready(function () {
 <td></td>
 </tr><tr class="s10">
 <td><a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_result_out"  onclick="checkLink(this)" target="detailFrame">cp_result_out</a></td>
-<td class="rt">2</td>
+<td class="rt">3</td>
 <td class="rt">0</td>
-<td class="rt">2</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_src_trans"  onclick="checkLink(this)" target="detailFrame">cp_src_trans</a></td>
+<td class="rt">64</td>
+<td class="rt">0</td>
+<td class="rt">64</td>
 <td class="rt">100.00</td>
 <td class="rt">100</td>
 <td class="rt">1</td>
@@ -194,6 +211,24 @@ $(document).ready(function () {
 <td class="rt">0</td>
 <td></td>
 </tr></table><br clear=all>
+<br clear=all>
+<span class="repname" id="crs_tbl_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg">Crosses for Group  ResultMux_tb_top::ResultMux_coverage::ResultMux_cg
+</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s10">
+<td><a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cx_src_result"  onclick="checkLink(this)" target="detailFrame">cx_src_result</a></td>
+<td class="rt">22</td>
+<td class="rt">0</td>
+<td class="rt">22</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr></table><br clear=all>
 </div>
 </div>
 <div class="ui-layout-center">
@@ -262,36 +297,309 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
 <td>User Defined Bins</td>
-<td class="rt">2</td>
+<td class="rt">3</td>
 <td class="rt">0</td>
-<td class="rt">2</td>
+<td class="rt">3</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
 <span class=repname>User Defined Bins for cp_result_out</span>
 <br clear=all>
 <br clear=all>
-<span class=repname>Excluded/Illegal bins</span>
-<br clear=all>
-<table align=left>
-<tr class="sortablehead">
-<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
-<td>others</td>
-<td class="rt">269</td>
-<td>Excluded</td>
-</tr></table><br clear=all>
-<br clear=all>
-<span class=repname>Covered bins</span>
+<span class=repname>Bins</span>
 <br clear=all>
 <table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>others</td>
+<td class="rt">269</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
 <td>all_ones</td>
 <td class="rt">7</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>zero</td>
 <td class="rt">50</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_src_trans"></a><span class="repname" id="inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_src_trans">Summary for Variable cp_src_trans</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">64</td>
+<td class="rt">0</td>
+<td class="rt">64</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_src_trans</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td nowrap>trans:0->0</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:0->1</td>
+<td class="rt">7</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:0->2</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:0->3</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:0->4</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:0->5</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:0->6</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:0->7</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->0</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->1</td>
+<td class="rt">7</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->2</td>
+<td class="rt">9</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->3</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->4</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->5</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->6</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:1->7</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->0</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->1</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->2</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->3</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->4</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->5</td>
+<td class="rt">7</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->6</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:2->7</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->0</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->1</td>
+<td class="rt">7</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->2</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->3</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->4</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->5</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->6</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:3->7</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->0</td>
+<td class="rt">7</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->1</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->2</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->3</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->4</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->5</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->6</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:4->7</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->0</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->1</td>
+<td class="rt">8</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->2</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->3</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->4</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->5</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->6</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:5->7</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->0</td>
+<td class="rt">7</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->1</td>
+<td class="rt">4</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->2</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->3</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->4</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->5</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->6</td>
+<td class="rt">7</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:6->7</td>
+<td class="rt">6</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->0</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->1</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->2</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->3</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->4</td>
+<td class="rt">5</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->5</td>
+<td class="rt">2</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->6</td>
+<td class="rt">9</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td nowrap>trans:7->7</td>
+<td class="rt">13</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -581,6 +889,168 @@ $(document).ready(function () {
 <td class="rt">1</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cx_src_result"></a><span class="repname" id="inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cx_src_result">Summary for Cross cx_src_result</span>
+<br clear=all>
+<br clear=all>
+Samples crossed: cp_result_src cp_result_out<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
+<td>TOTAL</td>
+<td class="rt">22</td>
+<td class="rt">0</td>
+<td class="rt">22</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="s10">
+<td>Automatically Generated Cross Bins</td>
+<td class="rt">22</td>
+<td class="rt">0</td>
+<td class="rt">22</td>
+<td class="rt">100.00</td>
+<td></td>
+</tr><tr class="wht">
+<td>User Defined Cross Bins</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Automatically Generated Cross Bins for cx_src_result</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">cp_result_src</td><td class="alfsrt">cp_result_out</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>DEFAULT</td>
+<td>zero</td>
+<td class="rt">43</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>CSR</td>
+<td>others</td>
+<td class="rt">40</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>CSR</td>
+<td>zero</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>CSR</td>
+<td>all_ones</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>MD</td>
+<td>others</td>
+<td class="rt">35</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>MD</td>
+<td>zero</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>MD</td>
+<td>all_ones</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>IMM_EX</td>
+<td>others</td>
+<td class="rt">35</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>IMM_EX</td>
+<td>zero</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>IMM_EX</td>
+<td>all_ones</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>TARGET</td>
+<td>others</td>
+<td class="rt">36</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>TARGET</td>
+<td>zero</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>TARGET</td>
+<td>all_ones</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>NEXT_ADDR</td>
+<td>others</td>
+<td class="rt">37</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>NEXT_ADDR</td>
+<td>zero</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>NEXT_ADDR</td>
+<td>all_ones</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>MEM</td>
+<td>others</td>
+<td class="rt">41</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>MEM</td>
+<td>zero</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>MEM</td>
+<td>all_ones</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ALU</td>
+<td>others</td>
+<td class="rt">45</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ALU</td>
+<td>zero</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>ALU</td>
+<td>all_ones</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Cross Bins for cx_src_result</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>def_nonzero</td>
+<td class="rt">0</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
 </div>
 </div>
 <div class="ui-layout-center-inner-north">
@@ -590,6 +1060,8 @@ $(document).ready(function () {
       <a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_result_src">Variable : cp_result_src</a>    </li>
     <li>
       <a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_result_out">Variable : cp_result_out</a>    </li>
+    <li>
+      <a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_src_trans">Variable : cp_src_trans</a>    </li>
     <li>
       <a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_alu_result">Variable : cp_alu_result</a>    </li>
     <li>
@@ -604,6 +1076,8 @@ $(document).ready(function () {
       <a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_md_result">Variable : cp_md_result</a>    </li>
     <li>
       <a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cp_csr_rdata">Variable : cp_csr_rdata</a>    </li>
+    <li>
+      <a href="#inst_tag_ResultMux_tb_top::ResultMux_coverage::ResultMux_cg.cx_src_result">Cross : cx_src_result</a>    </li>
   </ul>
 </div>
 </div>

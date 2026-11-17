@@ -35,6 +35,7 @@ class TrapHandler_seq_item extends uvm_sequence_item;
     // ---------- Response fields ----------
     logic                  trap_flush;
     logic                  trap_taken;
+    logic                  ie_trap;            // NEW
     logic                  exception_taken;
     logic [3:0]            exception_code;
     logic                  interrupt_taken;
@@ -43,14 +44,14 @@ class TrapHandler_seq_item extends uvm_sequence_item;
     logic [DATA_WIDTH-1:0] mtval_data;
 
     // ---------- Toggle-unlock mode ----------
-    // When set to 1 by a toggle-walk sequence, c_pc_aligned is
-    // soft-disabled so post-randomize bit assignments can override
-    // the [1:0] fields without a constraint conflict.
+    // 1 = PC alignment / jalr alignment / mie_bits legal-value
+    // constraints are released (wide random mie_bits, unaligned PCs).
     bit toggle_mode = 0;
 
     // ---------- Constraints ----------
 
-    // Ensure at most ONE exception/interrupt source is active at a time
+    // At most ONE exception/interrupt source active (priority sequences
+    // switch this off with constraint_mode(0))
     constraint c_one_hot_exception {
         $onehot0({illegal_inst, misalign_load, misalign_store,
                   load_fault, store_fault, instruction_access_fault,
@@ -58,8 +59,6 @@ class TrapHandler_seq_item extends uvm_sequence_item;
                   irq_external, irq_timer, irq_software});
     }
 
-    // PC values word-aligned (LSBs = 0) — disabled in toggle_mode so
-    // the pc-toggle walker can drive every bit including [1:0]
     constraint c_pc_aligned {
         if (!toggle_mode) {
             if_id_pc_out[1:0] == 2'b00;
@@ -68,7 +67,6 @@ class TrapHandler_seq_item extends uvm_sequence_item;
         }
     }
 
-    // jalr_pc misaligned when instruction_address_misalign is set
     constraint c_jalr_misalign {
         if (instruction_address_misalign)
             jalr_pc[1:0] != 2'b00;
@@ -76,19 +74,19 @@ class TrapHandler_seq_item extends uvm_sequence_item;
             jalr_pc[1:0] == 2'b00;
     }
 
-    // bad_address: non-zero when a memory fault is active
     constraint c_bad_addr {
         if (misalign_load || misalign_store || load_fault || store_fault)
             bad_address != 0;
     }
 
-    // mie_bits takes one of the four legal values
+    // mie_bits: legal single values, pairwise / triple combinations, MIE, 0
     constraint c_mie_bits {
-	    if (!toggle_mode)
-                 mie_bits inside {`MIE, `MEIE, `MTIE, `MSIE, 32'd0};
+        if (!toggle_mode)
+            mie_bits inside {`MIE, `MEIE, `MTIE, `MSIE, 32'd0,
+                             (`MEIE | `MTIE), (`MEIE | `MSIE), (`MTIE | `MSIE),
+                             (`MEIE | `MTIE | `MSIE)};
     }
 
-    // global_mie usually enabled for interrupt testing
     constraint c_global_mie {
         global_mie dist {1 := 70, 0 := 30};
     }
@@ -126,6 +124,7 @@ class TrapHandler_seq_item extends uvm_sequence_item;
         mie_bits                     = rhs_.mie_bits;
         trap_flush                   = rhs_.trap_flush;
         trap_taken                   = rhs_.trap_taken;
+        ie_trap                      = rhs_.ie_trap;
         exception_taken              = rhs_.exception_taken;
         exception_code               = rhs_.exception_code;
         interrupt_taken              = rhs_.interrupt_taken;
@@ -139,30 +138,30 @@ class TrapHandler_seq_item extends uvm_sequence_item;
     function bit do_compare(uvm_object rhs, uvm_comparer comparer);
         TrapHandler_seq_item rhs_;
         if (!$cast(rhs_, rhs)) return 0;
-        return (super.do_compare(rhs, comparer)       &&
-                trap_flush      == rhs_.trap_flush     &&
-                trap_taken      == rhs_.trap_taken     &&
+        return (super.do_compare(rhs, comparer)         &&
+                trap_flush      == rhs_.trap_flush      &&
+                trap_taken      == rhs_.trap_taken      &&
+                ie_trap         == rhs_.ie_trap         &&
                 exception_taken == rhs_.exception_taken &&
-                exception_code  == rhs_.exception_code &&
+                exception_code  == rhs_.exception_code  &&
                 interrupt_taken == rhs_.interrupt_taken &&
-                interrupt_code  == rhs_.interrupt_code &&
-                pc_location     == rhs_.pc_location    &&
+                interrupt_code  == rhs_.interrupt_code  &&
+                pc_location     == rhs_.pc_location     &&
                 mtval_data      == rhs_.mtval_data);
     endfunction
 
     // ---------- convert2string ----------
     function string convert2string();
-        return $sformatf(
-            "| irq_ext=%0b irq_tmr=%0b irq_sw=%0b | global_mie=%0b mie_bits=%08h | \
-ill=%0b iaf=%0b iam=%0b ecall=%0b ebreak=%0b | \
-ml=%0b ms=%0b lf=%0b sf=%0b | \
-=> trap_taken=%0b trap_flush=%0b exc=%0b exc_code=%0d int=%0b int_code=%0d pc_loc=%08h mtval=%08h",
-            irq_external, irq_timer, irq_software,
-            global_mie, mie_bits,
-            illegal_inst, instruction_access_fault, instruction_address_misalign, ecall, ebreak,
-            misalign_load, misalign_store, load_fault, store_fault,
-            trap_taken, trap_flush, exception_taken, exception_code,
-            interrupt_taken, interrupt_code, pc_location, mtval_data);
+        string s;
+        s = $sformatf("| ext=%0b tmr=%0b sw=%0b gmie=%0b mie=%08h | ill=%0b iaf=%0b iam=%0b ecall=%0b ebrk=%0b | ml=%0b ms=%0b lf=%0b sf=%0b | ifid=%08h idex=%08h cur=%08h jalr=%08h inst=%08h bad=%08h",
+                      irq_external, irq_timer, irq_software, global_mie, mie_bits,
+                      illegal_inst, instruction_access_fault, instruction_address_misalign, ecall, ebreak,
+                      misalign_load, misalign_store, load_fault, store_fault,
+                      if_id_pc_out, id_ex_pc_out, current_pc, jalr_pc, inst_out, bad_address);
+        s = {s, $sformatf(" => trap=%0b flush=%0b ie_trap=%0b exc=%0b exc_code=%0d int=%0b int_code=%0d pc_loc=%08h mtval=%08h",
+                      trap_taken, trap_flush, ie_trap, exception_taken, exception_code,
+                      interrupt_taken, interrupt_code, pc_location, mtval_data)};
+        return s;
     endfunction
 
 endclass : TrapHandler_seq_item

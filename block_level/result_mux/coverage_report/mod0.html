@@ -129,12 +129,12 @@ $(document).ready(function () {
 <table align=left>
 <tr class="sortablehead">
 <td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td>ASSERT</td><td class="alfsrt">NAME</td></tr><tr>
-<td class="s10 cl rt">100.00</td>
-<td class="s10 cl rt">100.00</td>
+<td class="s6 cl rt"> 67.86</td>
+<td class="s8 cl rt"> 85.71</td>
 <td class="wht cl rt"></td>
 <td class="wht cl rt"></td>
 <td class="wht cl rt"></td>
-<td class="wht cl rt"></td>
+<td class="s5 cl rt"> 50.00</td>
 <td class="wht cl rt"></td>
 <td><a href="mod3.html#inst_tag_3" >ResultMux_tb_top</a></td>
 </tr></table><br clear=all>
@@ -160,19 +160,19 @@ Line Coverage for Module : <a href="mod0.html" >ResultMux</a><br clear=all>
 <col span="4" width="82">
 <tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
 <tr class="s10"><td class="lf">TOTAL</td><td></td><td>9</td><td>9</td><td>100.00</td></tr>
-<tr class="s10"><td class="lf">ALWAYS</td><td>17</td><td>9</td><td>9</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>18</td><td>9</td><td>9</td><td>100.00</td></tr>
 </table>
 <pre class="code"><br clear=all>
-16                      always @(*) begin
-17         1/1              case (result_src_ie)
-18         1/1                  `RESULT_ALU      : result = alu_result;
-19         1/1                  `RESULT_MEM      : result = rd_mem;
-20         1/1                  `RESULT_NEXT_ADDR: result = pc_next;
-21         1/1                  `RESULT_TARGET   : result = pc_target;
-22         1/1                  `RESULT_IMM_EX   : result = imm_ex;
-23         1/1                  `RESULT_MD       : result = md_result;
-24         1/1                  `RESULT_CSR      : result = csr_rdata;
-25         1/1                  default          : result = {WIDTH{1'b0}};
+17                      always @(*) begin
+18         1/1              case (result_src_ie)
+19         1/1                  `RESULT_ALU      : result = alu_result;
+20         1/1                  `RESULT_MEM      : result = rd_mem;
+21         1/1                  `RESULT_NEXT_ADDR: result = pc_next;
+22         1/1                  `RESULT_TARGET   : result = pc_target;
+23         1/1                  `RESULT_IMM_EX   : result = imm_ex;
+24         1/1                  `RESULT_MD       : result = md_result;
+25         1/1                  `RESULT_CSR      : result = csr_rdata;
+26         1/1                  default          : result = {WIDTH{1'b0}};
 </pre>
 <hr>
 <a name="Toggle"></a>
@@ -294,29 +294,29 @@ Branch Coverage for Module : <a href="mod0.html" >ResultMux</a><br clear=all>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td>CASE</td>
-<td class="rt">17</td>
+<td class="rt">18</td>
 <td class="rt">8</td>
 <td class="rt">8</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <pre class="code"><br clear=all>
-17             case (result_src_ie)
+18             case (result_src_ie)
                <font color = "green">-1-</font>  
-18                 `RESULT_ALU      : result = alu_result;
+19                 `RESULT_ALU      : result = alu_result;
            <font color = "green">        ==></font>
-19                 `RESULT_MEM      : result = rd_mem;
+20                 `RESULT_MEM      : result = rd_mem;
            <font color = "green">        ==></font>
-20                 `RESULT_NEXT_ADDR: result = pc_next;
+21                 `RESULT_NEXT_ADDR: result = pc_next;
            <font color = "green">        ==></font>
-21                 `RESULT_TARGET   : result = pc_target;
+22                 `RESULT_TARGET   : result = pc_target;
            <font color = "green">        ==></font>
-22                 `RESULT_IMM_EX   : result = imm_ex;
+23                 `RESULT_IMM_EX   : result = imm_ex;
            <font color = "green">        ==></font>
-23                 `RESULT_MD       : result = md_result;
+24                 `RESULT_MD       : result = md_result;
            <font color = "green">        ==></font>
-24                 `RESULT_CSR      : result = csr_rdata;
+25                 `RESULT_CSR      : result = csr_rdata;
            <font color = "green">        ==></font>
-25                 default          : result = {WIDTH{1'b0}};
+26                 default          : result = {WIDTH{1'b0}};
            <font color = "green">        ==></font>
 </pre>
 <br clear=all>

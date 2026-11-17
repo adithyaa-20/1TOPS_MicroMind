@@ -1,0 +1,181 @@
+Command: /home/tops/1TOPS_MicroMind/block_level/control_unit/./simv_ext -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name cu_corner_test +UVM_TESTNAME=cu_corner_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES +MAX_CYCLES=5000000 -l logs/sim_cu_corner_test.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Nov 17 18:36 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO ControlUnit_tb_top.sv(129) @ 0: reporter [TB_TOP] 
+╔══════════════════════════════════════╗             
+║  RISC-V Control Unit UVM Testbench   ║             
+║  Block Level Verification Start      ║             
+╚══════════════════════════════════════╝
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test cu_corner_test...
+UVM_INFO ControlUnit_test.sv(62) @ 0: uvm_test_top [SEED] Initial random seed = 1
+UVM_INFO ControlUnit_test.sv(68) @ 0: uvm_test_top [CU_TEST] UVM Component Topology:
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               cu_corner_test          -     @346 
+  env                      cu_env                  -     @359 
+    agt                    cu_agent                -     @371 
+      drv                  cu_driver               -     @546 
+        rsp_port           uvm_analysis_port       -     @565 
+        seq_item_port      uvm_seq_item_pull_port  -     @555 
+      mon                  cu_monitor              -     @575 
+        ap_port            uvm_analysis_port       -     @585 
+      sqr                  cu_sequencer            -     @409 
+        rsp_export         uvm_analysis_export     -     @418 
+        seq_item_export    uvm_seq_item_pull_imp   -     @536 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    cov                    cu_coverage             -     @389 
+      analysis_imp         uvm_analysis_imp        -     @398 
+    sbd                    cu_scoreboard           -     @380 
+      ap_imp               uvm_analysis_imp        -     @601 
+--------------------------------------------------------------
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO ControlUnit_seq.sv(1158) @ 265: uvm_test_top.env.agt.sqr@@tc403 [TC403] Decoded opcode sweep done
+UVM_INFO ControlUnit_seq.sv(1251) @ 385: uvm_test_top.env.agt.sqr@@tc406 [TC406] Store use_rs2 done
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 385: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ControlUnit_test.sv(92) @ 385: uvm_test_top [ISA_MAX] Starting base + M-ext + CSR max pass
+UVM_INFO ControlUnit_seq_ext.sv(337) @ 354625: uvm_test_top.env.agt.sqr@@isa_max [ISA_MAX] Base + M-ext + CSR max pass done
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 354665: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ../common_riscv.sv/riscv_base_driver.sv(108) @ 354665: uvm_test_top.env.agt.drv [BASE_DRV] Driver uvm_test_top.env.agt.drv sent 17731 transactions
+UVM_INFO ../common_riscv.sv/riscv_base_monitor.sv(108) @ 354665: uvm_test_top.env.agt.mon [BASE_MON] Monitor uvm_test_top.env.agt.mon sampled 35466 transactions
+UVM_INFO ControlUnit_coverage.sv(444) @ 354665: uvm_test_top.env.cov [COV_REPORT] 
+╔══════════════════════════════════════════════╗             
+║  CONTROL UNIT COVERAGE REPORT                ║             
+╠══════════════════════════════════════════════╣             
+║  Samples taken   : 35466                      ║             
+║  Overall Cov     : 90.42%                    ║             
+╠══════════════════════════════════════════════╣             
+║  CG-01 op_code       : 100.00%                ║             
+║  CG-02 R-fn3×fn7     : 100.00%                ║             
+║  CG-03 I-fn3         : 100.00%                ║             
+║  CG-04 Load width    : 100.00%                ║             
+║  CG-05 Store width   : 100.00%                ║             
+║  CG-06 Branch cond   : 100.00%                ║             
+║  CG-07 M-ext ops     : 100.00%                ║             
+║  CG-08 Ctrl signals  : 100.00%                ║             
+║  CG-09 Illegal opc   : 0.00%                ║             
+║  CG-10 JALR fn_3     : 100.00%                ║             
+║  CG-11 SYSTEM fn_3   : 100.00%                ║             
+║  CG-12 opc x fn_3    : 97.92%                ║             
+║  CG-13 R/I/SYS f3xf7 : 100.00%                ║             
+║  CG-14 full range    : 55.08%                ║             
+║  CG-15 output values : 100.00%                ║             
+║  CG-16 ISA class x f3: 93.75%                ║             
+╚══════════════════════════════════════════════╝
+UVM_INFO ControlUnit_scoreboard.sv(509) @ 354665: uvm_test_top.env.sbd [SBD_REPORT] 
+╔══════════════════════════════════════════════╗             
+║  CONTROL UNIT SCOREBOARD REPORT : PASSED     ║             
+╠══════════════════════════════════════════════╣             
+║  Total Transactions : 35466                  ║             
+║  PASS               : 35466                  ║             
+║  FAIL               : 0                      ║             
+║  SKIPPED            : 0                      ║             
+╠══════════════════════════════════════════════╣             
+║  Per-signal fail counts:                     ║             
+║    alu_ctrl   : 0                             ║             
+║    result_src : 0                             ║             
+║    mem_wr     : 0                             ║             
+║    mem_r      : 0                             ║             
+║    reg_wr     : 0                             ║             
+║    alu_src    : 0                             ║             
+║    use_rs1    : 0                             ║             
+║    use_rs2    : 0                             ║             
+║    imm_src    : 0                             ║             
+║    op_code_id : 0                             ║             
+║    fn_3_id    : 0                             ║             
+╠══════════════════════════════════════════════╣             
+║  Assertion failures : 0                      ║             
+╚══════════════════════════════════════════════╝
+UVM_INFO ControlUnit_test.sv(118) @ 354665: uvm_test_top [CU_TEST] 
+╔══════════════════════════════╗                 
+║  TEST RESULT : PASSED        ║                 
+║  Test : cu_corner_test        ║                 
+╚══════════════════════════════╝
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 354665: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 354665: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   20
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[BASE_DRV]     1
+[BASE_MON]     1
+[COV_REPORT]     1
+[CU_TEST]     2
+[ISA_MAX]     2
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[SBD_REPORT]     1
+[SEED]     1
+[TB_TOP]     1
+[TC403]     1
+[TC406]     1
+[TEST_DONE]     2
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time               354665
+"ControlUnit_assertion.sv", 289: cu_tb_top.dut.u_cu_assert.C01_STORE_SEEN, 35466 attempts, 2478 match
+"ControlUnit_assertion.sv", 290: cu_tb_top.dut.u_cu_assert.C02_BRANCH_SEEN, 35466 attempts, 2420 match
+"ControlUnit_assertion.sv", 291: cu_tb_top.dut.u_cu_assert.C03_MEM_MUT_SAFE, 35466 attempts, 30546 match
+"ControlUnit_assertion.sv", 292: cu_tb_top.dut.u_cu_assert.C04_MEXT_SEEN, 35466 attempts, 4730 match
+"ControlUnit_assertion.sv", 293: cu_tb_top.dut.u_cu_assert.C05_JAL_SEEN, 35466 attempts, 2454 match
+"ControlUnit_assertion.sv", 294: cu_tb_top.dut.u_cu_assert.C06_JALR_FN3_0_SEEN, 35466 attempts, 312 match
+"ControlUnit_assertion.sv", 295: cu_tb_top.dut.u_cu_assert.C07_LUI_SEEN, 35466 attempts, 2490 match
+"ControlUnit_assertion.sv", 296: cu_tb_top.dut.u_cu_assert.C08_AUIPC_SEEN, 35466 attempts, 2440 match
+"ControlUnit_assertion.sv", 297: cu_tb_top.dut.u_cu_assert.C09_ILLEGAL_SEEN, 35466 attempts, 6289 match
+"ControlUnit_assertion.sv", 298: cu_tb_top.dut.u_cu_assert.C10_USE_RS2_SET, 35466 attempts, 12027 match
+"ControlUnit_assertion.sv", 299: cu_tb_top.dut.u_cu_assert.C11_FENCE_SEEN, 35466 attempts, 2412 match
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 354665
+CPU Time:      0.890 seconds;       Data structure size:   0.7Mb
+Tue Nov 17 18:36:16 2026

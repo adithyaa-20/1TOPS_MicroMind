@@ -2661,6 +2661,11 @@ void  rmaPropagate0_f_simv_ext_daidir (UB  * pcode, scalar  val, U  I616, scalar
 void  rmaPropagate0_r_simv_ext_daidir (UB  * pcode);
 void  rmaPropagate0_t0_simv_ext_daidir (UB  * pcode, UB  val);
 void  rmaPropagate0_wn_simv_ext_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate5_p_simv_ext_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate5_simv_ext_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate5_f_simv_ext_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
+void  rmaPropagate5_r_simv_ext_daidir (UB  * pcode);
+void  rmaPropagate5_wn_simv_ext_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate6_p_simv_ext_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate6_simv_ext_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate6_f_simv_ext_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
@@ -2691,18 +2696,13 @@ void  rmaPropagate11_simv_ext_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate11_f_simv_ext_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
 void  rmaPropagate11_r_simv_ext_daidir (UB  * pcode);
 void  rmaPropagate11_wn_simv_ext_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate12_p_simv_ext_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate12_simv_ext_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate12_f_simv_ext_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
-void  rmaPropagate12_r_simv_ext_daidir (UB  * pcode);
-void  rmaPropagate12_wn_simv_ext_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate13_simv_ext_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate14_p_simv_ext_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate14_simv_ext_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate15_p_simv_ext_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate15_simv_ext_daidir (UB  * pcode, scalar  val);
-void  rmaPropagate15_f_simv_ext_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
-void  rmaPropagate15_r_simv_ext_daidir (UB  * pcode);
-void  rmaPropagate15_wn_simv_ext_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate14_f_simv_ext_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
+void  rmaPropagate14_r_simv_ext_daidir (UB  * pcode);
+void  rmaPropagate14_wn_simv_ext_daidir (UB  * pcode, scalar  val);
 void  schedNewEvent (struct dummyq_struct * I1403, EBLK  * I1398, U  I624);
 #ifdef __cplusplus
 }

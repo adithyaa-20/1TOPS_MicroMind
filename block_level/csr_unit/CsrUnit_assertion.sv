@@ -2,9 +2,22 @@
 
 // =============================================================================
 // CsrUnit_assertion.sv
-// Implements assertions A01-A16 from Section 6 of the CsrUnit verification
-// plan. Bound to the DUT so it has direct visibility of internal regs
-// (mstatus_reg, mepc_reg, ... are referenced through the bound scope).
+// Assertions A01-A25, bound to CsrUnit.
+//
+// RTL-sync changes:
+//   A07 / A10 : vectored mode no longer exists.  They now check the REAL
+//               behaviour: every exception / interrupt targets the mtvec base.
+//   A09b      : mtvec[0] (MODE) is always 0.
+//   A11       : reset also clears mcycle / minstret.
+//   A13       : counter addresses are now implemented (no longer "unimpl").
+//   A17 (new) : mstatus read always returns MPP = 2'b11.
+//   A18 (new) : only MIE/MPIE are ever stored in mstatus_reg.
+//   A20 (new) : mcycle increments by 1 every cycle (unless written).
+//   A21 (new) : minstret increments by instret_commit (unless written).
+//   A22 (new) : accepted CSRRW to mcycle lands in the low word.
+//   A24 (new) : accepted CSRRW to minstret lands in the low word.
+//   A23 (new) : mret_pc == mepc always.
+//   A25 (new) : trap_pc == mtvec base always (direct mode only).
 // =============================================================================
 
 module CsrUnit_assertion (
@@ -13,6 +26,7 @@ module CsrUnit_assertion (
 
     input wire        csr_enable,
     input wire [11:0] csr_addr,
+    input wire [2:0]  funct3,
     input wire        mret,
 
     input wire        exception_taken,
@@ -28,6 +42,8 @@ module CsrUnit_assertion (
     input wire        mip_msip_reg,
     input wire        mip_mtip_reg,
     input wire        mip_meip_reg,
+    input wire [63:0] mcycle_reg,
+    input wire [63:0] minstret_reg,
 
     input wire [31:0] mie_bits,
     input wire        global_mie,
@@ -35,21 +51,21 @@ module CsrUnit_assertion (
     input wire [31:0] mret_pc,
     input wire [31:0] trap_pc,
 
-    // needed so A10 can reconstruct the same offset the DUT applies
     input wire [3:0]  exception_code,
     input wire [3:0]  interrupt_code,
 
-    // Rev 2: STEP 0 mux (rd_1/zimm/csr_imm_sel -> internal csr_wdata_in),
-    // needed for A19
+    // STEP 0 mux
     input wire [31:0] rd_1,
     input wire [4:0]  zimm,
     input wire        csr_imm_sel,
     input wire [31:0] csr_wdata_in,
 
-    // needed by the corrected (non-vacuous) A08
     input wire        irq_software,
     input wire        irq_timer,
-    input wire        irq_external
+    input wire        irq_external,
+
+    // NEW: retire pulse
+    input wire        instret_commit
 );
 
     wire trap_entry_active = exception_taken | interrupt_taken;
@@ -90,67 +106,47 @@ module CsrUnit_assertion (
     ) else $error("A05 FAILED: MPIE not set to 1 after mret");
 
     // A06: MIE restored from MPIE on mret
-    // NOTE: previously wrapped a TB-side prev_mpie mirror register (itself
-    // already one cycle behind mstatus_reg[MPIE_BIT]) in ANOTHER $past(),
-    // effectively checking against a value TWO cycles stale instead of
-    // one. That only showed up as spurious failures during back-to-back
-    // trap/mret activity (e.g. TC44 stress_trap_mret_chain), where the
-    // extra cycle of lag becomes visible. Fixed to match A02's pattern:
-    // reference $past(mstatus_reg[...]) directly, single delay.
     A06_mie_restore_on_mret: assert property (
         @(posedge clk) disable iff (!rst_n)
         (mret && !trap_entry_active) |=> (mstatus_reg[`MSTATUS_MIE_BIT] == $past(mstatus_reg[`MSTATUS_MPIE_BIT]))
     ) else $error("A06 FAILED: MIE not restored from MPIE on mret");
 
-    // A07: exception in vectored mode still uses base address
-    A07_exception_vectored_base: assert property (
+    // A07 (updated): exceptions always target the mtvec base (direct mode only)
+    A07_exception_direct_base: assert property (
         @(posedge clk) disable iff (!rst_n)
-        (mtvec_reg[`MTVEC_MODE_BIT] && exception_taken) |->
-            (trap_pc == {mtvec_reg[31:2], 2'b00})
-    ) else $error("A07 FAILED: exception ignored vectored-mode base address rule");
+        exception_taken |-> (trap_pc == {mtvec_reg[31:2], 2'b00})
+    ) else $error("A07 FAILED: exception trap_pc != mtvec base");
 
-    // A08: mip write-protection
-    // NOTE: the previous version was `(mip_msip_reg == $past(mip_msip_reg)
-    // || 1'b1)` -- the `|| 1'b1` makes the whole consequent unconditionally
-    // TRUE, so this assertion could never fail no matter what the DUT did
-    // (a vacuous check, contributing to the ASSERT coverage gap). Fixed to
-    // an actual invariant: mip_* bits must ALWAYS equal the raw IRQ lines
-    // from the previous cycle -- every cycle, not just when a CSR write to
-    // MIP is attempted -- which is the real proof that software writes
-    // (to MIP or anywhere else) have zero effect on these hardware-driven
-    // bits.
+    // A08: mip bits always equal the raw IRQ lines of the previous cycle
     A08_mip_write_protect: assert property (
         @(posedge clk) disable iff (!rst_n)
         1'b1 |=> (mip_msip_reg == $past(irq_software) &&
                   mip_mtip_reg == $past(irq_timer)    &&
                   mip_meip_reg == $past(irq_external))
-    ) else $error("A08 FAILED: mip bit(s) diverged from hardware-driven IRQ lines (software write leaked through)");
+    ) else $error("A08 FAILED: mip bit(s) diverged from hardware-driven IRQ lines");
 
     // A09: mtvec[1] always zero
     A09_mtvec_bit1_zero: assert property (
         @(posedge clk) disable iff (!rst_n) (mtvec_reg[1] == 1'b0)
     ) else $error("A09 FAILED: mtvec[1] is non-zero");
 
-    // A10: vectored trap_pc offset computation
-    // NOTE: previously compared trap_pc against just the base address
-    // ({mtvec_reg[31:2],2'b00}), but the DUT correctly adds the
-    // cause-code offset (cause_code << 2) for vectored interrupts. The
-    // assertion only happened to pass when interrupt_code==0 and failed
-    // on every other cause code -- i.e. almost always, since interrupt
-    // codes are randomized across TC27/33/45/46 etc. Fixed to check the
-    // full expected value, offset included, matching the DUT's actual
-    // (correct) trap_handler_base + (trap_cause_code << 2) computation.
-    A10_trap_pc_vectored: assert property (
-        @(posedge clk) disable iff (!rst_n)
-        (mtvec_reg[`MTVEC_MODE_BIT] && interrupt_taken) |->
-            (trap_pc == (({mtvec_reg[31:2], 2'b00}) + ({28'b0, interrupt_code} << 2)))
-    ) else $error("A10 FAILED: vectored trap_pc base+offset incorrect");
+    // A09b (new): mtvec[0] (MODE) hardwired to 0 -> vectored mode can never stick
+    A09b_mtvec_mode_direct: assert property (
+        @(posedge clk) disable iff (!rst_n) (mtvec_reg[`MTVEC_MODE_BIT] == 1'b0)
+    ) else $error("A09b FAILED: mtvec.MODE is non-zero (vectored mode must be disabled)");
 
-    // A11: reset clears mepc/mcause/mtval/mstatus/mie
+    // A10 (updated): interrupts ALSO target the mtvec base (no cause offset)
+    A10_trap_pc_interrupt_direct: assert property (
+        @(posedge clk) disable iff (!rst_n)
+        interrupt_taken |-> (trap_pc == {mtvec_reg[31:2], 2'b00})
+    ) else $error("A10 FAILED: interrupt trap_pc != mtvec base (vectored offset leaked in)");
+
+    // A11 (updated): reset clears mepc/mcause/mtval/mstatus and the counters
     A11_reset_clears_regs: assert property (
         @(posedge clk) (!rst_n) |=> (mepc_reg == 32'h0 && mcause_reg == 32'h0 &&
-                                      mtval_reg == 32'h0 && mstatus_reg == 32'h0)
-    ) else $error("A11 FAILED: reset did not clear mepc/mcause/mtval/mstatus");
+                                      mtval_reg == 32'h0 && mstatus_reg == 32'h0 &&
+                                      mcycle_reg == 64'h0 && minstret_reg == 64'h0)
+    ) else $error("A11 FAILED: reset did not clear mepc/mcause/mtval/mstatus/counters");
 
     // A12: mcause interrupt bit encoding
     A12_mcause_interrupt_bit: assert property (
@@ -158,11 +154,12 @@ module CsrUnit_assertion (
         trap_entry_active |=> (mcause_reg[31] == $past(interrupt_taken))
     ) else $error("A12 FAILED: mcause[31] does not match interrupt_taken");
 
-    // A13: unimplemented CSR address reads zero
+    // A13 (updated): truly unimplemented CSR addresses read zero
     A13_unimpl_csr_reads_zero: assert property (
         @(posedge clk) disable iff (!rst_n)
         !(csr_addr inside {`ADDR_MSTATUS, `ADDR_MIE, `ADDR_MTVEC, `ADDR_MSCRATCH,
-                            `ADDR_MEPC, `ADDR_MCAUSE, `ADDR_MTVAL, `ADDR_MIP})
+                            `ADDR_MEPC, `ADDR_MCAUSE, `ADDR_MTVAL, `ADDR_MIP,
+                            `ADDR_MCYCLE, `ADDR_MCYCLEH, `ADDR_MINSTRET, `ADDR_MINSTRETH})
         |-> (csr_rdata == 32'h0)
     ) else $error("A13 FAILED: unimplemented CSR address did not read zero");
 
@@ -181,34 +178,24 @@ module CsrUnit_assertion (
     ) else $error("A15 FAILED: mepc not word-aligned after software write");
 
     // A16: MPIE save on trap = old MIE
-    // NOTE: same double-delay bug as A06 (see note above) -- fixed the
-    // same way, referencing $past(mstatus_reg[MIE_BIT]) directly instead
-    // of a TB-side prev_mie mirror wrapped in another $past().
     A16_mpie_save_on_trap: assert property (
         @(posedge clk) disable iff (!rst_n)
         trap_entry_active |=> (mstatus_reg[`MSTATUS_MPIE_BIT] == $past(mstatus_reg[`MSTATUS_MIE_BIT]))
     ) else $error("A16 FAILED: MPIE did not capture previous MIE on trap entry");
 
-    // A19 (Rev 2, new): STEP 0 mux invariant.
-    //   csr_imm_sel=0 -> csr_wdata_in must equal rd_1 exactly (F23)
-    //   csr_imm_sel=1 -> csr_wdata_in must equal zero-extended zimm,
-    //                    with zero influence from rd_1 (F24)
-    // This directly covers plan section 9.2 fail conditions #2-#4
-    // (zero-extension violated / rd_1 leakage / zimm leakage).
-    //
-    // NOTE: originally an `always_comb` immediate check. csr_wdata_in is
-    // a SEPARATE continuous assignment derived from csr_imm_sel/rd_1/
-    // zimm (not updated atomically with them), so an always_comb block
-    // referencing all four signals can re-trigger and sample on an
-    // intermediate delta-cycle -- after rd_1/zimm/csr_imm_sel have
-    // updated via the driver's non-blocking assignment but before
-    // csr_wdata_in's own continuous assignment has recomputed to match.
-    // This produced false failures on nearly every cycle of TC49 (which
-    // drives a new mux selection every negedge with no settle() gap).
-    // Every other assertion in this file avoids this by being a CLOCKED
-    // concurrent assertion, which waits for full delta-cycle settling
-    // before sampling; A19 now does the same instead of being the one
-    // exception.
+    // A17 (new): mstatus.MPP reads back as 2'b11 regardless of writes
+    A17_mstatus_mpp_forced: assert property (
+        @(posedge clk) disable iff (!rst_n)
+        (csr_addr == `ADDR_MSTATUS) |-> (csr_rdata[12:11] == 2'b11)
+    ) else $error("A17 FAILED: mstatus read does not show MPP == 2'b11");
+
+    // A18 (new): only MIE (bit3) / MPIE (bit7) are ever stored in mstatus_reg
+    A18_mstatus_only_mie_mpie: assert property (
+        @(posedge clk) disable iff (!rst_n)
+        ((mstatus_reg & ~32'h0000_0088) == 32'h0)
+    ) else $error("A18 FAILED: mstatus_reg holds bits other than MIE/MPIE");
+
+    // A19 (Rev 2): STEP 0 mux invariants
     A19_mux_imm_sel0_rd1_passthrough: assert property (
         @(posedge clk) disable iff (!rst_n)
         (csr_imm_sel == 1'b0) |-> (csr_wdata_in == rd_1)
@@ -217,6 +204,46 @@ module CsrUnit_assertion (
     A19_mux_imm_sel1_zimm_zeroext: assert property (
         @(posedge clk) disable iff (!rst_n)
         (csr_imm_sel == 1'b1) |-> (csr_wdata_in == {27'b0, zimm})
-    ) else $error("A19 FAILED: csr_imm_sel=1 but csr_wdata_in != zero-extended zimm (upper bits or rd_1 leakage)");
+    ) else $error("A19 FAILED: csr_imm_sel=1 but csr_wdata_in != zero-extended zimm");
+
+    // A20 (new): mcycle counts every cycle unless a CSR access targets it
+    A20_mcycle_increments: assert property (
+        @(posedge clk) disable iff (!rst_n)
+        !(csr_enable && (csr_addr == `ADDR_MCYCLE || csr_addr == `ADDR_MCYCLEH))
+        |=> (mcycle_reg == $past(mcycle_reg) + 64'd1)
+    ) else $error("A20 FAILED: mcycle did not increment by 1");
+
+    // A21 (new): minstret advances by instret_commit unless a CSR access targets it
+    A21_minstret_increments: assert property (
+        @(posedge clk) disable iff (!rst_n)
+        !(csr_enable && (csr_addr == `ADDR_MINSTRET || csr_addr == `ADDR_MINSTRETH))
+        |=> (minstret_reg == $past(minstret_reg) + {63'b0, $past(instret_commit)})
+    ) else $error("A21 FAILED: minstret did not follow instret_commit");
+
+    // A22 (new): accepted CSRRW to mcycle lands in the low word
+    A22_mcycle_write_lands: assert property (
+        @(posedge clk) disable iff (!rst_n)
+        (csr_enable && !trap_entry_active && !mret &&
+         csr_addr == `ADDR_MCYCLE && funct3[1:0] == `CSR_OP_WRITE)
+        |=> (mcycle_reg[31:0] == $past(csr_wdata_in))
+    ) else $error("A22 FAILED: CSRRW to mcycle did not land");
+
+    // A24 (new): accepted CSRRW to minstret lands in the low word
+    A24_minstret_write_lands: assert property (
+        @(posedge clk) disable iff (!rst_n)
+        (csr_enable && !trap_entry_active && !mret &&
+         csr_addr == `ADDR_MINSTRET && funct3[1:0] == `CSR_OP_WRITE)
+        |=> (minstret_reg[31:0] == $past(csr_wdata_in))
+    ) else $error("A24 FAILED: CSRRW to minstret did not land");
+
+    // A23 (new): mret_pc is always mepc
+    A23_mret_pc_is_mepc: assert property (
+        @(posedge clk) disable iff (!rst_n) (mret_pc == mepc_reg)
+    ) else $error("A23 FAILED: mret_pc != mepc");
+
+    // A25 (new): trap_pc is always the mtvec base (direct mode only)
+    A25_trap_pc_always_base: assert property (
+        @(posedge clk) disable iff (!rst_n) (trap_pc == {mtvec_reg[31:2], 2'b00})
+    ) else $error("A25 FAILED: trap_pc != mtvec base");
 
 endmodule : CsrUnit_assertion

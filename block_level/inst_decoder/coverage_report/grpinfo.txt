@@ -20,19 +20,20 @@ Summary for Group   $unit::InstructionDecoder_coverage::cg_decoder
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 49       0         49      100.00  
-Crosses   9        0         9       100.00  
+Variables 52       0         52      100.00  
+Crosses   10       0         10      100.00  
 
 
 Variables for Group  $unit::InstructionDecoder_coverage::cg_decoder
 
 
 VARIABLE       EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_opcode      9        0         9       100.00  100  1      1        0                    
+cp_opcode      10       0         10      100.00  100  1      1        0                    
 cp_illegal     2        0         2       100.00  100  1      1        0                    
 cp_fn3_rtype   8        0         8       100.00  100  1      1        0                    
 cp_fn7_rtype   2        0         2       100.00  100  1      1        0                    
 cp_fn3_system  8        0         8       100.00  100  1      1        0                    
+cp_fn3_fence   2        0         2       100.00  100  1      1        0                    
 cp_privileged  4        0         4       100.00  100  1      1        0                    
 cp_csr_enable  2        0         2       100.00  100  1      1        0                    
 cp_csr_imm_sel 2        0         2       100.00  100  1      1        0                    
@@ -45,7 +46,7 @@ Crosses for Group  $unit::InstructionDecoder_coverage::cg_decoder
 
 
 CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cg_decoder_cc 9        0         9       100.00  100  1      1        0                     
+cg_decoder_cc 10       0         10      100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -54,7 +55,7 @@ Summary for Variable cp_opcode
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 9        0         9       100.00  
+User Defined Bins 10       0         10      100.00  
 
 
 User Defined Bins for cp_opcode
@@ -63,21 +64,22 @@ User Defined Bins for cp_opcode
 Excluded/Illegal bins
 
 NAME   COUNT STATUS   
-others 148   Excluded 
+others 96    Excluded 
 system 0     Excluded 
 
 
 Covered bins
 
 NAME  COUNT AT LEAST 
-jal   27    1        
-auipc 20    1        
+fence 29    1        
+jal   26    1        
+auipc 16    1        
 lui   25    1        
-btype 22    1        
-stype 18    1        
+btype 21    1        
+stype 15    1        
 jalr  9     1        
-ltype 27    1        
-itype 21    1        
+ltype 23    1        
+itype 17    1        
 rtype 32    1        
 
 
@@ -96,8 +98,8 @@ User Defined Bins for cp_illegal
 Bins
 
 NAME    COUNT AT LEAST 
-illegal 109   1        
-legal   240   1        
+illegal 100   1        
+legal   252   1        
 
 
 -------------------------------------------------------------------------------
@@ -119,9 +121,9 @@ fn3_vals_0 6     1
 fn3_vals_1 1     1        
 fn3_vals_2 4     1        
 fn3_vals_3 6     1        
-fn3_vals_4 1     1        
+fn3_vals_4 2     1        
 fn3_vals_5 5     1        
-fn3_vals_6 7     1        
+fn3_vals_6 6     1        
 fn3_vals_7 2     1        
 
 
@@ -165,7 +167,7 @@ User Defined Bins for cp_fn3_system
 Bins
 
 NAME        COUNT AT LEAST 
-illegal_fn3 5     1        
+illegal_fn3 4     1        
 csrrci      3     1        
 csrrsi      4     1        
 csrrwi      7     1        
@@ -173,6 +175,31 @@ csrrc       7     1
 csrrs       6     1        
 csrrw       2     1        
 priv        10    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fn3_fence
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_fn3_fence
+
+
+Excluded/Illegal bins
+
+NAME   COUNT STATUS   
+others 23    Excluded 
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+fence_i 3     1        
+fence   3     1        
 
 
 -------------------------------------------------------------------------------
@@ -193,7 +220,7 @@ NAME   COUNT AT LEAST
 mret   1     1        
 ebreak 1     1        
 ecall  1     1        
-none   346   1        
+none   349   1        
 
 
 -------------------------------------------------------------------------------
@@ -212,7 +239,7 @@ Bins
 
 NAME COUNT AT LEAST 
 on   29    1        
-off  320   1        
+off  323   1        
 
 
 -------------------------------------------------------------------------------
@@ -274,8 +301,8 @@ User Defined Bins for cp_imm_sign
 Bins
 
 NAME COUNT AT LEAST 
-neg  61    1        
-pos  63    1        
+neg  55    1        
+pos  56    1        
 
 
 -------------------------------------------------------------------------------
@@ -304,8 +331,8 @@ Summary for Cross cg_decoder_cc
 
 Samples crossed: cp_opcode cp_illegal
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-TOTAL                              9        0         9       100.00          
-Automatically Generated Cross Bins 9        0         9       100.00          
+TOTAL                              10       0         10      100.00          
+Automatically Generated Cross Bins 10       0         10      100.00          
 User Defined Cross Bins            0        0         0                       
 
 
@@ -315,14 +342,15 @@ Automatically Generated Cross Bins for cg_decoder_cc
 Bins
 
 cp_opcode cp_illegal COUNT AT LEAST 
-jal       legal      27    1        
-auipc     legal      20    1        
+fence     legal      29    1        
+jal       legal      26    1        
+auipc     legal      16    1        
 lui       legal      25    1        
-btype     legal      22    1        
-stype     legal      18    1        
+btype     legal      21    1        
+stype     legal      15    1        
 jalr      legal      9     1        
-ltype     legal      27    1        
-itype     legal      21    1        
+ltype     legal      23    1        
+itype     legal      17    1        
 rtype     legal      32    1        
 
 

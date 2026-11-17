@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Tests</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.colResizable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    }  });
+  $("table").colResizable({    liveDrag:true,
+    fixed:false,
+    draggingClass:"dragging"
+  });
+});
+</script>
+</head>
+<body><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Tests</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-center">
+<b>Total Coverage Summary</b>&nbsp;<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td nowrap width=65>SCORE</td><td nowrap width=65>LINE</td><td nowrap width=65>COND</td><td nowrap width=65>TOGGLE</td><td nowrap width=65>FSM</td><td nowrap width=65>BRANCH</td><td nowrap width=65>ASSERT</td><td nowrap width=65>GROUP</td></tr><tr>
+<td class="s9 cl rt"> 98.45</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s9 cl rt"> 90.73</td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+Total tests in report: 81<hr>
+<b>Data from the following tests was used to generate this report</b><br clear=all>
+<table align=left>
+<tr>
+<td>simv_ext/test_tc01_sanity_reset</td>
+</tr><tr>
+<td>simv_ext/test_tc02_mstatus_write</td>
+</tr><tr>
+<td>simv_ext/test_tc03_mie_set</td>
+</tr><tr>
+<td>simv_ext/test_tc04_mie_clear</td>
+</tr><tr>
+<td>simv_ext/test_tc05_mtvec_direct</td>
+</tr><tr>
+<td>simv_ext/test_tc06_mtvec_vectored</td>
+</tr><tr>
+<td>simv_ext/test_tc07_mtvec_reserved_block</td>
+</tr><tr>
+<td>simv_ext/test_tc08_mepc_alignment</td>
+</tr><tr>
+<td>simv_ext/test_tc09_mscratch_rw</td>
+</tr><tr>
+<td>simv_ext/test_tc10_mip_readonly</td>
+</tr><tr>
+<td>simv_ext/test_tc11_trapentry_exception</td>
+</tr><tr>
+<td>simv_ext/test_tc12_trapentry_interrupt</td>
+</tr><tr>
+<td>simv_ext/test_tc13_mret</td>
+</tr><tr>
+<td>simv_ext/test_tc14_trappc_direct</td>
+</tr><tr>
+<td>simv_ext/test_tc15_trappc_vectored_irq</td>
+</tr><tr>
+<td>simv_ext/test_tc16_trappc_vectored_exception</td>
+</tr><tr>
+<td>simv_ext/test_tc17_csr_op_noop</td>
+</tr><tr>
+<td>simv_ext/test_tc18_irq_lines_mip</td>
+</tr><tr>
+<td>simv_ext/test_tc19_priority_trap_over_write</td>
+</tr><tr>
+<td>simv_ext/test_tc20_priority_mret_over_write</td>
+</tr><tr>
+<td>simv_ext/test_tc21_priority_trap_over_mret</td>
+</tr><tr>
+<td>simv_ext/test_tc22_random_unconstrained</td>
+</tr><tr>
+<td>simv_ext/test_tc23_random_unconstrained_50k</td>
+</tr><tr>
+<td>simv_ext/test_tc24_crand_round_robin</td>
+</tr><tr>
+<td>simv_ext/test_tc25_crand_trap_heavy</td>
+</tr><tr>
+<td>simv_ext/test_tc26_crand_irq_pattern</td>
+</tr><tr>
+<td>simv_ext/test_tc27_crand_mtvec_mode_toggle</td>
+</tr><tr>
+<td>simv_ext/test_tc28_crand_priority_storm</td>
+</tr><tr>
+<td>simv_ext/test_tc29_crand_mie_gate</td>
+</tr><tr>
+<td>simv_ext/test_tc30_corner_reset_mid_trap</td>
+</tr><tr>
+<td>simv_ext/test_tc31_corner_allcsr_allones</td>
+</tr><tr>
+<td>simv_ext/test_tc32_corner_mtvec_maxbase</td>
+</tr><tr>
+<td>simv_ext/test_tc33_corner_mtvec_vectored_maxcause</td>
+</tr><tr>
+<td>simv_ext/test_tc34_corner_mcause_interrupt_bit</td>
+</tr><tr>
+<td>simv_ext/test_tc35_corner_mepc_zero_pc</td>
+</tr><tr>
+<td>simv_ext/test_tc36_corner_consecutive_traps</td>
+</tr><tr>
+<td>simv_ext/test_tc37_corner_mret_without_prior_trap</td>
+</tr><tr>
+<td>simv_ext/test_tc38_corner_unimplemented_csr</td>
+</tr><tr>
+<td>simv_ext/test_tc39_illegal_simult_excp_interrupt</td>
+</tr><tr>
+<td>simv_ext/test_tc40_illegal_funct3_default</td>
+</tr><tr>
+<td>simv_ext/test_tc41_illegal_mip_write_attempt</td>
+</tr><tr>
+<td>simv_ext/test_tc42_illegal_alloutputs_noxz</td>
+</tr><tr>
+<td>simv_ext/test_tc43_stress_rapid_csr_cycle</td>
+</tr><tr>
+<td>simv_ext/test_tc44_stress_trap_mret_chain</td>
+</tr><tr>
+<td>simv_ext/test_tc45_stress_irq_flapping</td>
+</tr><tr>
+<td>simv_ext/test_tc46_stress_max_duration</td>
+</tr><tr>
+<td>simv_ext/test_tc47_toggle_unused_addr_bits</td>
+</tr><tr>
+<td>simv_ext/test_tc48_noop_cross_closure</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc17_imm0_write_rd1</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc18_imm1_write_zimm_max</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc19_imm1_zero_zimm</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc20_imm1_set_zimm</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc21_imm1_clear_zimm</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc22_imm0_vs_imm1_same_result</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc23_imm1_all_zimm_values</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc24_toggle_between_ops</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc29_crand_all_zimm</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc35_corner_maxzimm_allones_rd1</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc36_corner_maxrd1_zerozimm</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc37_corner_toggle_at_reset</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc38_corner_imm1_during_trap</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc44_illegal_upper_rd1_ignored</td>
+</tr><tr>
+<td>simv_ext/test_mux_tc49_stress_toggle_fullspeed</td>
+</tr><tr>
+<td>simv_ext/test_tc50_cnt_reset_values</td>
+</tr><tr>
+<td>simv_ext/test_tc51_mcycle_free_run</td>
+</tr><tr>
+<td>simv_ext/test_tc52_minstret_commit</td>
+</tr><tr>
+<td>simv_ext/test_tc53_mcycle_write</td>
+</tr><tr>
+<td>simv_ext/test_tc54_minstret_write</td>
+</tr><tr>
+<td>simv_ext/test_tc55_cnt_rollover</td>
+</tr><tr>
+<td>simv_ext/test_tc56_cnt_write_priority</td>
+</tr><tr>
+<td>simv_ext/test_tc57_cnt_set_clear</td>
+</tr><tr>
+<td>simv_ext/test_tc58_cnt_trap_reset</td>
+</tr><tr>
+<td>simv_ext/test_tc59_mstatus_mpp_warl</td>
+</tr><tr>
+<td>simv_ext/test_tc60_mtvec_direct_only</td>
+</tr><tr>
+<td>simv_ext/test_tc61_mixed_random_5k</td>
+</tr><tr>
+<td>simv_ext/test_tc62_cnt_random_10k</td>
+</tr><tr>
+<td>simv_ext/csr_regression_test</td>
+</tr><tr>
+<td>simv_ext/csr_mux_regression_test</td>
+</tr><tr>
+<td>simv_ext/csr_cnt_regression_test</td>
+</tr><tr>
+<td>simv_ext/csr_regression_test_rev2</td>
+</tr><tr>
+<td>simv_ext/csr_regression_test_rev3</td>
+</tr></table></div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

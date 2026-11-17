@@ -29,6 +29,7 @@ class InstructionFetchUnit_driver extends uvm_driver #(InstructionFetchUnit_seq_
     // Idle defaults
     vif.drv_cb.pc_current         <= '0;
     vif.drv_cb.flush_i            <= 1'b0;
+    vif.drv_cb.pc_freeze          <= 1'b0;
     vif.drv_cb.axi_arready        <= 1'b0;
     vif.drv_cb.axi_rvalid         <= 1'b0;
     vif.drv_cb.axi_rresp          <= 2'b00;

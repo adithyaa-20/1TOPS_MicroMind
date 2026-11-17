@@ -155,6 +155,56 @@ class IdIeRegister_rd_pc_boundary_seq extends uvm_sequence #(IdIeRegister_seq_it
 endclass
 
 //==========================================================================
+// fw_1/fw_2 directed sequence: sweeps all four fw_1_id/fw_2_id combinations
+// under each of normal/flush/stall/flush+stall, to close cx_flush_fw
+// deterministically instead of waiting on the random dist to hit every
+// corner (flush=1 is only ~1/11 of traffic by default, so a fw_1=1,fw_2=0
+// bin under flush could take a while to land by chance alone).
+//==========================================================================
+class IdIeRegister_fw_seq extends uvm_sequence #(IdIeRegister_seq_item);
+
+    `uvm_object_utils(IdIeRegister_fw_seq)
+
+    function new(string name = "IdIeRegister_fw_seq");
+        super.new(name);
+    endfunction
+
+    task body();
+        bit fw_vals[2]    = '{1'b0, 1'b1};
+        bit flush_vals[2] = '{1'b0, 1'b1};
+        bit stall_vals[2] = '{1'b0, 1'b1};
+
+        foreach (flush_vals[f]) begin
+            foreach (stall_vals[s]) begin
+                foreach (fw_vals[i]) begin
+                    foreach (fw_vals[j]) begin
+                        IdIeRegister_seq_item req = IdIeRegister_seq_item::type_id::create("req");
+                        start_item(req);
+                        if (!req.randomize() with {
+                                id_ie_flush == flush_vals[f];
+                                id_ie_stall == stall_vals[s];
+                                fw_1_id     == fw_vals[i];
+                                fw_2_id     == fw_vals[j];
+                            })
+                            `uvm_error("RANDFAIL", "IdIeRegister_fw_seq randomize() failed")
+                        finish_item(req);
+                    end
+                end
+            end
+        end
+    endtask
+
+endclass
+
+//==========================================================================
+// fw_1/fw_2 directed sequence: sweeps all four fw_1_id/fw_2_id combinations
+// under each of normal/flush/stall/flush+stall, to close cx_flush_fw
+// deterministically instead of waiting on the random dist to hit every
+// corner (flush=1 is only ~1/11 of traffic by default, so a fw_1=1,fw_2=0
+// bin under flush could take a while to land by chance alone).
+//==========================================================================
+
+//==========================================================================
 // Regression mix: reset recovery -> random traffic -> flush -> stall ->
 // flush+stall -> boundary sweep -> random tail. Used by the top-level
 // regression test.
@@ -173,6 +223,7 @@ class IdIeRegister_regression_seq extends uvm_sequence #(IdIeRegister_seq_item);
         IdIeRegister_stall_seq         stall_seq;
         IdIeRegister_flush_stall_seq   flush_stall_seq;
         IdIeRegister_rd_pc_boundary_seq boundary_seq;
+        IdIeRegister_fw_seq            fw_seq;   // <-- new
 
         rand_seq = IdIeRegister_random_seq::type_id::create("rand_seq");
         rand_seq.num_items = 100;
@@ -189,6 +240,9 @@ class IdIeRegister_regression_seq extends uvm_sequence #(IdIeRegister_seq_item);
 
         boundary_seq = IdIeRegister_rd_pc_boundary_seq::type_id::create("boundary_seq");
         boundary_seq.start(m_sequencer);
+
+        fw_seq = IdIeRegister_fw_seq::type_id::create("fw_seq");   // <-- new
+        fw_seq.start(m_sequencer);                                  // <-- new
 
         rand_seq = IdIeRegister_random_seq::type_id::create("rand_seq_tail");
         rand_seq.num_items = 100;

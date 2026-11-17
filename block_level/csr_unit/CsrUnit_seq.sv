@@ -2,11 +2,29 @@
 
 // =============================================================================
 // CsrUnit_seq.sv
-// Per-agent item sequences + virtual sequences implementing the test plan
-// (Section 5, TC01-TC46). Virtual sequences drive all three sequencers
-// (and rst_n directly through the virtual interface) to reproduce the
-// exact stimulus described in the plan.
+// Agent-level sequences + virtual sequences (updated for the new CsrUnit RTL).
+//
+// KEY CHANGES
+//  * Every test now drives >= 16 transactions (txn_count is tracked in the
+//    base class and reported / checked in post_body()).
+//  * Vectored mode is disabled in the RTL: mtvec tests still *request* the
+//    vectored / reserved encodings (that is the stimulus), the scoreboard +
+//    assertions expect them to be forced to direct mode.
+//  * Counter CSRs (mcycle/mcycleh/minstret/minstreth) are part of every CSR
+//    sweep, and new counter tests TC50-TC62 were added.
+//  * Trap / mret are now driven as ONE-CYCLE PULSES (do_trap_pulse /
+//    do_mret_pulse).  A bare do_trap()/do_mret() keeps its value on the bus
+//    until the next item, which made the old TC44 trap->mret chain ineffective
+//    (trap stayed asserted and always out-prioritised mret).
+//  * apply_reset() first drives a clean (idle) stimulus so state left by the
+//    previous vseq in the regression cannot leak into the next one.
 // =============================================================================
+
+`define VSEQ_BOILER(NAME) \
+    `uvm_object_utils(NAME) \
+    function new(string name = `"NAME`"); \
+        super.new(name); \
+    endfunction
 
 // -----------------------------------------------------------------------
 // Agent-level base sequences
@@ -28,10 +46,7 @@ endclass
 
 
 // -----------------------------------------------------------------------
-// Virtual sequence base — holds handles to all 3 sequencers and the vif
-// (needed to drive rst_n directly and to check TC-specific settle time).
-// Provides reusable helper tasks so each TC-specific sequence stays thin
-// and traceable back to the test-plan row it implements.
+// Virtual sequence base
 // -----------------------------------------------------------------------
 class csr_vseq_base extends uvm_sequence;
     `uvm_object_utils(csr_vseq_base)
@@ -39,61 +54,127 @@ class csr_vseq_base extends uvm_sequence;
     csr_decode_sequencer p_decode;
     csr_trap_sequencer   p_trap;
     csr_irq_sequencer    p_irq;
-    virtual CsrUnit_if    vif;
+    virtual CsrUnit_if   vif;
+
+    // ---- transaction accounting ----------------------------------------
+    int unsigned txn_count  = 0;
+    int unsigned min_txns   = 16;
+    bit          check_txns = 1;      // container vseqs clear this
+
+    // ---- address tables ------------------------------------------------
+    bit [11:0] csr_list [12] = '{`ADDR_MSTATUS, `ADDR_MIE, `ADDR_MTVEC, `ADDR_MSCRATCH,
+                                 `ADDR_MEPC, `ADDR_MCAUSE, `ADDR_MTVAL, `ADDR_MIP,
+                                 `ADDR_MCYCLE, `ADDR_MCYCLEH, `ADDR_MINSTRET, `ADDR_MINSTRETH};
+    bit [11:0] ctr_list [4]  = '{`ADDR_MCYCLE, `ADDR_MCYCLEH, `ADDR_MINSTRET, `ADDR_MINSTRETH};
 
     function new(string name = "csr_vseq_base");
         super.new(name);
     endfunction
 
-    // ---- helpers -------------------------------------------------------
-
-    task apply_reset(int unsigned cycles = 5);
-    // Synchronize BOTH edges of rst_n to negedge clk (matching drv_cb's
-    // timing) and use non-blocking assignment so this never lands in the
-    // same timestep as mon_cb's #1step posedge sample. The old code
-    // asserted rst_n immediately -- unsynchronized to any clock edge --
-    // with a blocking assignment, which could race with mon_cb's sample
-    // when apply_reset() was called right after a prior sub-vseq's
-    // settle() ended on a posedge (exactly the TC01->TC02-style
-    // sub-vseq boundaries where act=0x00000000 mismatches showed up).
-    	@(negedge vif.clk);
-    	vif.rst_n <= 1'b0;
-    	repeat (cycles) @(negedge vif.clk);
-    	vif.rst_n <= 1'b1;
-    	@(negedge vif.clk);
+    virtual task post_body();
+        if (check_txns) begin
+            if (txn_count < min_txns)
+                `uvm_warning("TXN_COUNT", $sformatf("%s drove only %0d transactions (< %0d)",
+                                                    get_type_name(), txn_count, min_txns))
+            else
+                `uvm_info("TXN_COUNT", $sformatf("%s drove %0d transactions",
+                                                 get_type_name(), txn_count), UVM_LOW)
+        end
     endtask
 
+    // ---- small random helpers ------------------------------------------
+    function bit [3:0] rand_exc_code();
+        bit [3:0] c [9] = '{4'd0, 4'd1, 4'd2, 4'd3, 4'd4, 4'd5, 4'd6, 4'd7, 4'd11};
+        return c[$urandom_range(0, 8)];
+    endfunction
 
+    function bit [3:0] rand_irq_code();
+        bit [3:0] c [3] = '{4'd3, 4'd7, 4'd11};
+        return c[$urandom_range(0, 2)];
+    endfunction
 
+    // random 12-bit address that is NOT one of the 12 implemented CSRs
+    function bit [11:0] rand_unimpl_addr();
+        bit [11:0] a;
+        bit        hit;
+        do begin
+            a   = $urandom;
+            hit = 0;
+            foreach (csr_list[i]) if (csr_list[i] == a) hit = 1;
+        end while (hit);
+        return a;
+    endfunction
 
+    // ---- reset / idle ---------------------------------------------------
+    // Drive one idle cycle on all 3 agents so stale stimulus is gone.
+    task clean_inputs();
+        csr_decode_seq_item d_it;
+        csr_trap_seq_item   t_it;
+        csr_irq_seq_item    i_it;
+        d_it = csr_decode_seq_item::type_id::create("d_it");
+        t_it = csr_trap_seq_item::type_id::create("t_it");
+        i_it = csr_irq_seq_item::type_id::create("i_it");
+        start_item(d_it, -1, p_decode);
+        void'(d_it.randomize() with { csr_enable == 0; mret == 0; instret_commit == 0; });
+        start_item(t_it, -1, p_trap);
+        void'(t_it.randomize() with { exception_taken == 0; interrupt_taken == 0; });
+        start_item(i_it, -1, p_irq);
+        void'(i_it.randomize() with { irq_software == 0; irq_timer == 0; irq_external == 0; });
+        finish_item(d_it, -1);
+        finish_item(t_it, -1);
+        finish_item(i_it, -1);
+    endtask
 
-    // NOTE: csr_imm_sel and zimm are now `rand` fields on
-    // csr_decode_seq_item (with a `soft` default of 0), so any randomize()
-    // call that doesn't explicitly constrain them will fall back to 0/0.
-    // The three helpers below (do_write, do_write_and_mret,
-    // do_write_and_trap) are used by the original 46 TCs, none of which
-    // care about the imm/zimm mux. Rather than rely on the soft default
-    // holding, we pin csr_imm_sel == 0 explicitly here so their behavior
-    // stays correct and self-contained even if the soft default in the
-    // seq_item ever changes.
-    task do_write(bit [11:0] addr, bit [1:0] op, bit [31:0] wdata);
+    // clean=1 : idle the bus first (default, start of every test)
+    // clean=0 : keep whatever is on the bus (reset-while-active scenarios)
+    task apply_reset(int unsigned cycles = 5, bit clean = 1);
+        if (clean) clean_inputs();
+        @(negedge vif.clk);
+        vif.rst_n <= 1'b0;
+        repeat (cycles) @(negedge vif.clk);
+        vif.rst_n <= 1'b1;
+        @(negedge vif.clk);
+        txn_count++;
+    endtask
+
+    // ---- decode-agent helpers ------------------------------------------
+    // ic < 0 : leave instret_commit to its soft default distribution
+    task do_write(bit [11:0] addr, bit [1:0] op, bit [31:0] wdata, int ic = -1);
         csr_decode_seq_item it;
         it = csr_decode_seq_item::type_id::create("it");
         start_item(it, -1, p_decode);
         if (!it.randomize() with {
             csr_addr == addr; funct3[1:0] == op; csr_enable == 1; mret == 0;
-            csr_imm_sel == 1'b0; rd_1 == wdata; })
+            csr_imm_sel == 1'b0; rd_1 == wdata;
+            (ic >= 0) -> (instret_commit == ic[0]); })
             `uvm_error("VSEQ", "randomize failed in do_write")
         finish_item(it, -1);
+        txn_count++;
     endtask
 
-    task do_noop();
+    // CSR read only (csr_enable = 0): csr_rdata shows the addressed CSR and
+    // the previous write (if any) is de-asserted.
+    task do_read(bit [11:0] addr, int ic = -1);
         csr_decode_seq_item it;
         it = csr_decode_seq_item::type_id::create("it");
         start_item(it, -1, p_decode);
-        if (!it.randomize() with { csr_enable == 0; mret == 0; })
+        if (!it.randomize() with {
+            csr_addr == addr; csr_enable == 0; mret == 0;
+            (ic >= 0) -> (instret_commit == ic[0]); })
+            `uvm_error("VSEQ", "randomize failed in do_read")
+        finish_item(it, -1);
+        txn_count++;
+    endtask
+
+    task do_noop(int ic = -1);
+        csr_decode_seq_item it;
+        it = csr_decode_seq_item::type_id::create("it");
+        start_item(it, -1, p_decode);
+        if (!it.randomize() with { csr_enable == 0; mret == 0;
+                                   (ic >= 0) -> (instret_commit == ic[0]); })
             `uvm_error("VSEQ", "randomize failed in do_noop")
         finish_item(it, -1);
+        txn_count++;
     endtask
 
     task do_mret();
@@ -103,6 +184,13 @@ class csr_vseq_base extends uvm_sequence;
         if (!it.randomize() with { mret == 1; csr_enable == 0; })
             `uvm_error("VSEQ", "randomize failed in do_mret")
         finish_item(it, -1);
+        txn_count++;
+    endtask
+
+    // one-cycle mret
+    task do_mret_pulse();
+        do_mret();
+        do_noop();
     endtask
 
     task do_write_and_mret(bit [11:0] addr, bit [1:0] op, bit [31:0] wdata);
@@ -114,8 +202,10 @@ class csr_vseq_base extends uvm_sequence;
             mret == 1; csr_imm_sel == 1'b0; rd_1 == wdata; })
             `uvm_error("VSEQ", "randomize failed in do_write_and_mret")
         finish_item(it, -1);
+        txn_count++;
     endtask
 
+    // ---- trap-agent helpers --------------------------------------------
     task do_trap(bit exc, bit [3:0] exc_code, bit intr, bit [3:0] intr_code,
                  bit [31:0] pc, bit [31:0] mtval);
         csr_trap_seq_item it;
@@ -127,26 +217,64 @@ class csr_vseq_base extends uvm_sequence;
             pc_location == pc; mtval_data == mtval; })
             `uvm_error("VSEQ", "randomize failed in do_trap")
         finish_item(it, -1);
+        txn_count++;
     endtask
 
-    task do_write_and_trap(bit [11:0] addr, bit [1:0] op, bit [31:0] wdata,
-                            bit exc, bit [3:0] exc_code, bit [31:0] pc, bit [31:0] mtval);
+    // decode noop + trap cleared in the SAME cycle
+    task do_idle();
         csr_decode_seq_item d_it;
         csr_trap_seq_item   t_it;
         d_it = csr_decode_seq_item::type_id::create("d_it");
         t_it = csr_trap_seq_item::type_id::create("t_it");
         start_item(d_it, -1, p_decode);
-        void'(d_it.randomize() with {
-            csr_addr == addr; funct3[1:0] == op; csr_enable == 1;
-            mret == 0; csr_imm_sel == 1'b0; rd_1 == wdata; });
+        void'(d_it.randomize() with { csr_enable == 0; mret == 0; });
         start_item(t_it, -1, p_trap);
-        void'(t_it.randomize() with {
-            exception_taken == exc; exception_code == exc_code;
-            interrupt_taken == 0; pc_location == pc; mtval_data == mtval; });
+        void'(t_it.randomize() with { exception_taken == 0; interrupt_taken == 0; });
         finish_item(d_it, -1);
         finish_item(t_it, -1);
+        txn_count++;
     endtask
 
+    // one-cycle trap
+    task do_trap_pulse(bit exc, bit [3:0] exc_code, bit intr, bit [3:0] intr_code,
+                       bit [31:0] pc, bit [31:0] mtval);
+        do_trap(exc, exc_code, intr, intr_code, pc, mtval);
+        do_idle();
+    endtask
+
+    // ---- general decode + trap in one cycle ----------------------------
+    task do_decode_trap(bit [11:0] a_, bit [1:0] op_, bit [31:0] wd_, bit en_, bit mr_,
+                        bit isel_, bit [4:0] zv_,
+                        bit exc_, bit [3:0] ec_, bit intr_, bit [3:0] ic_,
+                        bit [31:0] pc_, bit [31:0] mt_);
+        csr_decode_seq_item d_it;
+        csr_trap_seq_item   t_it;
+        d_it = csr_decode_seq_item::type_id::create("d_it");
+        t_it = csr_trap_seq_item::type_id::create("t_it");
+        start_item(d_it, -1, p_decode);
+        if (!d_it.randomize() with {
+            csr_addr == a_; funct3[1:0] == op_; csr_enable == en_; mret == mr_;
+            csr_imm_sel == isel_; rd_1 == wd_; zimm == zv_; })
+            `uvm_error("VSEQ", "randomize failed in do_decode_trap (decode)")
+        start_item(t_it, -1, p_trap);
+        if (!t_it.randomize() with {
+            exception_taken == exc_; exception_code == ec_;
+            interrupt_taken == intr_; interrupt_code == ic_;
+            pc_location == pc_; mtval_data == mt_; })
+            `uvm_error("VSEQ", "randomize failed in do_decode_trap (trap)")
+        finish_item(d_it, -1);
+        finish_item(t_it, -1);
+        txn_count++;
+    endtask
+
+    // CSR write + exception in the same cycle (trap must win)
+    task do_write_and_trap(bit [11:0] addr, bit [1:0] op, bit [31:0] wdata,
+                           bit exc, bit [3:0] exc_code, bit [31:0] pc, bit [31:0] mtval);
+        do_decode_trap(addr, op, wdata, 1'b1, 1'b0, 1'b0, 5'h0,
+                       exc, exc_code, 1'b0, 4'h0, pc, mtval);
+    endtask
+
+    // ---- irq-agent helper ----------------------------------------------
     task do_irq(bit sw, bit tmr, bit ext);
         csr_irq_seq_item it;
         it = csr_irq_seq_item::type_id::create("it");
@@ -155,6 +283,38 @@ class csr_vseq_base extends uvm_sequence;
             irq_software == sw; irq_timer == tmr; irq_external == ext; })
             `uvm_error("VSEQ", "randomize failed in do_irq")
         finish_item(it, -1);
+        txn_count++;
+    endtask
+
+    // fully random decode + trap + irq item, one cycle
+    task drive_random_triple();
+        csr_decode_seq_item d_it;
+        csr_trap_seq_item   t_it;
+        csr_irq_seq_item    i_it;
+        d_it = csr_decode_seq_item::type_id::create("d_it");
+        t_it = csr_trap_seq_item::type_id::create("t_it");
+        i_it = csr_irq_seq_item::type_id::create("i_it");
+        start_item(d_it, -1, p_decode); void'(d_it.randomize());
+        start_item(t_it, -1, p_trap);   void'(t_it.randomize());
+        start_item(i_it, -1, p_irq);    void'(i_it.randomize());
+        finish_item(d_it, -1);
+        finish_item(t_it, -1);
+        finish_item(i_it, -1);
+        txn_count++;
+    endtask
+
+    // write a sweep of interesting values into a low/high counter pair and
+    // read both halves back after every write
+    task counter_write_sweep(bit [11:0] lo_addr, bit [11:0] hi_addr, int unsigned n);
+        bit [31:0] vals [8] = '{32'h0, 32'h5, 32'hFFFF_FFF0, 32'hFFFF_FFFF,
+                                32'h8000_0000, 32'h7FFF_FFFF, 32'h1, 32'hA5A5_A5A5};
+        for (int i = 0; i < n; i++) begin
+            bit [31:0] v = (i < 8) ? vals[i] : $urandom;
+            do_write((i % 2) ? hi_addr : lo_addr, `CSR_OP_WRITE, v);
+            do_read(lo_addr);
+            do_read(hi_addr);
+            do_read(lo_addr);
+        end
     endtask
 
     task settle(int unsigned cycles = 1);
@@ -168,12 +328,12 @@ endclass : csr_vseq_base
 // 5.1 Sanity
 // =========================================================================
 class vseq_tc01_sanity_reset extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc01_sanity_reset)
-    function new(string name = "vseq_tc01_sanity_reset"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc01_sanity_reset)
     task body();
         apply_reset(5);
-        do_noop();
+        foreach (csr_list[i]) do_read(csr_list[i]);   // every CSR at reset value (12)
         do_irq(0, 0, 0);
+        repeat (6) do_noop();
         settle(2);
     endtask
 endclass
@@ -183,229 +343,298 @@ endclass
 // 5.2 Directed test cases (TC02-TC21)
 // =========================================================================
 class vseq_tc02_mstatus_write extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc02_mstatus_write)
-    function new(string name = "vseq_tc02_mstatus_write"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc02_mstatus_write)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h88);
+        for (int i = 0; i < 16; i++) begin
+            // first 8: only MIE/MPIE masks; last 8: arbitrary data/ops
+            // (MPP & other bits must never stick -> reads show MPP=11 only)
+            bit [31:0] v  = (i == 0) ? 32'h88 : (i < 8) ? ($urandom & 32'h88) : $urandom;
+            bit [1:0]  op = (i < 8) ? `CSR_OP_WRITE : $urandom_range(1, 3);
+            do_write(`ADDR_MSTATUS, op, v);
+            do_read(`ADDR_MSTATUS);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc03_mie_set extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc03_mie_set)
-    function new(string name = "vseq_tc03_mie_set"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc03_mie_set)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MIE, `CSR_OP_WRITE, 32'h080);
-        settle(1);
-        do_write(`ADDR_MIE, `CSR_OP_SET, 32'h800);
+        do_write(`ADDR_MIE, `CSR_OP_WRITE, 32'h080); do_read(`ADDR_MIE);
+        do_write(`ADDR_MIE, `CSR_OP_SET,   32'h800); do_read(`ADDR_MIE);
+        repeat (8) begin
+            do_write(`ADDR_MIE, `CSR_OP_SET, 32'h1 << $urandom_range(0, 31));
+            do_read(`ADDR_MIE);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc04_mie_clear extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc04_mie_clear)
-    function new(string name = "vseq_tc04_mie_clear"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc04_mie_clear)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MIE, `CSR_OP_WRITE, 32'hFFF);
-        settle(1);
-        do_write(`ADDR_MIE, `CSR_OP_CLEAR, 32'h888);
+        do_write(`ADDR_MIE, `CSR_OP_WRITE, 32'hFFF); do_read(`ADDR_MIE);
+        do_write(`ADDR_MIE, `CSR_OP_CLEAR, 32'h888); do_read(`ADDR_MIE);
+        do_write(`ADDR_MIE, `CSR_OP_WRITE, 32'hFFFF_FFFF); do_read(`ADDR_MIE);
+        repeat (8) begin
+            do_write(`ADDR_MIE, `CSR_OP_CLEAR, 32'h1 << $urandom_range(0, 31));
+            do_read(`ADDR_MIE);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc05_mtvec_direct extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc05_mtvec_direct)
-    function new(string name = "vseq_tc05_mtvec_direct"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc05_mtvec_direct)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00001000);
+        for (int i = 0; i < 16; i++) begin
+            bit [31:0] v = (i == 0) ? 32'h0000_1000 : ($urandom & 32'hFFFF_FFFC);
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, v);
+            do_read(`ADDR_MTVEC);
+        end
         settle(2);
     endtask
 endclass
 
+// vectored-mode REQUESTS: RTL forces MODE to 0 (direct) -> read-back bit0 = 0
 class vseq_tc06_mtvec_vectored extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc06_mtvec_vectored)
-    function new(string name = "vseq_tc06_mtvec_vectored"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc06_mtvec_vectored)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00001001);
+        for (int i = 0; i < 8; i++) begin
+            bit [31:0] base = (i == 0) ? 32'h0000_1000 : ($urandom & 32'hFFFF_FFFC);
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, base | 32'h1); do_read(`ADDR_MTVEC);
+            do_write(`ADDR_MTVEC, `CSR_OP_SET,   32'h1);        do_read(`ADDR_MTVEC);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc07_mtvec_reserved_block extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc07_mtvec_reserved_block)
-    function new(string name = "vseq_tc07_mtvec_reserved_block"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc07_mtvec_reserved_block)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00001002);
-        settle(1);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00001003);
+        for (int i = 0; i < 8; i++) begin
+            bit [31:0] base = (i == 0) ? 32'h0000_1000 : ($urandom & 32'hFFFF_FFFC);
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, base | 32'h2); do_read(`ADDR_MTVEC);
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, base | 32'h3); do_read(`ADDR_MTVEC);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc08_mepc_alignment extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc08_mepc_alignment)
-    function new(string name = "vseq_tc08_mepc_alignment"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc08_mepc_alignment)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MEPC, `CSR_OP_WRITE, 32'hDEADBEEF);
+        for (int i = 0; i < 16; i++) begin
+            bit [31:0] v  = (i == 0) ? 32'hDEAD_BEEF : $urandom;
+            bit [1:0]  op = (i < 8) ? `CSR_OP_WRITE : $urandom_range(1, 3);
+            do_write(`ADDR_MEPC, op, v);
+            do_read(`ADDR_MEPC);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc09_mscratch_rw extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc09_mscratch_rw)
-    function new(string name = "vseq_tc09_mscratch_rw"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc09_mscratch_rw)
     task body();
+        bit [31:0] pat [6] = '{32'hCAFE_BABE, 32'h0, 32'hFFFF_FFFF,
+                               32'hAAAA_AAAA, 32'h5555_5555, 32'h1};
         apply_reset(3);
-        do_write(`ADDR_MSCRATCH, `CSR_OP_WRITE, 32'hCAFEBABE);
+        for (int i = 0; i < 16; i++) begin
+            bit [31:0] v  = (i < 6) ? pat[i] : $urandom;
+            bit [1:0]  op = (i < 8) ? `CSR_OP_WRITE : $urandom_range(1, 3);
+            do_write(`ADDR_MSCRATCH, op, v);
+            do_read(`ADDR_MSCRATCH);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc10_mip_readonly extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc10_mip_readonly)
-    function new(string name = "vseq_tc10_mip_readonly"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc10_mip_readonly)
     task body();
         apply_reset(3);
-        do_irq(1, 0, 1);
-        do_write(`ADDR_MIP, `CSR_OP_WRITE, 32'hFFFFFFFF);
+        for (int i = 0; i < 16; i++) begin
+            do_irq($urandom_range(0, 1), $urandom_range(0, 1), $urandom_range(0, 1));
+            do_write(`ADDR_MIP, `CSR_OP_WRITE, (i == 0) ? 32'hFFFF_FFFF : $urandom);
+            do_read(`ADDR_MIP);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc11_trapentry_exception extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc11_trapentry_exception)
-    function new(string name = "vseq_tc11_trapentry_exception"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc11_trapentry_exception)
     task body();
         apply_reset(3);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h1000, 32'h0);
+        for (int i = 0; i < 8; i++) begin
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, i[0] ? 32'h08 : 32'h88);  // MIE=1
+            do_read(`ADDR_MSTATUS);
+            do_trap_pulse(1, (i == 0) ? `ECALL : rand_exc_code(), 0, 4'h0,
+                          (i == 0) ? 32'h1000 : $urandom, $urandom);
+            do_read(`ADDR_MEPC);
+            do_read(`ADDR_MCAUSE);
+            do_read(`ADDR_MTVAL);
+            do_read(`ADDR_MSTATUS);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc12_trapentry_interrupt extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc12_trapentry_interrupt)
-    function new(string name = "vseq_tc12_trapentry_interrupt"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc12_trapentry_interrupt)
     task body();
         apply_reset(3);
-        do_trap(0, 4'h0, 1, `TIMER_INTERRUPT, 32'h2000, 32'h0);
+        for (int i = 0; i < 8; i++) begin
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, i[0] ? 32'h08 : 32'h88);
+            do_read(`ADDR_MSTATUS);
+            do_trap_pulse(0, 4'h0, 1, (i == 0) ? `TIMER_INTERRUPT : rand_irq_code(),
+                          (i == 0) ? 32'h2000 : $urandom, $urandom);
+            do_read(`ADDR_MEPC);
+            do_read(`ADDR_MCAUSE);
+            do_read(`ADDR_MTVAL);
+            do_read(`ADDR_MSTATUS);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc13_mret extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc13_mret)
-    function new(string name = "vseq_tc13_mret"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc13_mret)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MEPC, `CSR_OP_WRITE, 32'h4000);
-        settle(1);
-        do_mret();
+        for (int i = 0; i < 6; i++) begin
+            do_write(`ADDR_MEPC, `CSR_OP_WRITE, (i == 0) ? 32'h4000 : $urandom);
+            do_read(`ADDR_MEPC);
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, i[0] ? 32'h80 : 32'h08);  // MPIE=1 / MIE=1
+            do_read(`ADDR_MSTATUS);
+            do_mret_pulse();
+            do_read(`ADDR_MSTATUS);
+            do_read(`ADDR_MEPC);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc14_trappc_direct extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc14_trappc_direct)
-    function new(string name = "vseq_tc14_trappc_direct"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc14_trappc_direct)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00008000);
-        settle(1);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h100, 32'h0);
+        for (int i = 0; i < 8; i++) begin
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE,
+                     (i == 0) ? 32'h0000_8000 : ($urandom & 32'hFFFF_FFFC));
+            do_read(`ADDR_MTVEC);
+            do_trap_pulse(1, rand_exc_code(), 0, 4'h0, (i == 0) ? 32'h100 : $urandom, 32'h0);
+            do_trap_pulse(0, 4'h0, 1, rand_irq_code(), $urandom, 32'h0);
+        end
         settle(2);
     endtask
 endclass
 
+// vectored REQUEST + interrupts of every cause: trap_pc must stay at the base
 class vseq_tc15_trappc_vectored_irq extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc15_trappc_vectored_irq)
-    function new(string name = "vseq_tc15_trappc_vectored_irq"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc15_trappc_vectored_irq)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00008001);
-        settle(1);
-        do_trap(0, 4'h0, 1, `TIMER_INTERRUPT, 32'h100, 32'h0);
+        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h0000_8001);
+        do_read(`ADDR_MTVEC);
+        for (int c = 0; c < 16; c++)
+            do_trap_pulse(0, 4'h0, 1, c[3:0], 32'h100 + c, 32'h0);
         settle(2);
     endtask
 endclass
 
 class vseq_tc16_trappc_vectored_exception extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc16_trappc_vectored_exception)
-    function new(string name = "vseq_tc16_trappc_vectored_exception"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc16_trappc_vectored_exception)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00008001);
-        settle(1);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h100, 32'h0);
+        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h0000_8001);
+        do_read(`ADDR_MTVEC);
+        for (int c = 0; c < 16; c++)
+            do_trap_pulse(1, c[3:0], 0, 4'h0, 32'h100 + c, 32'h0);
         settle(2);
     endtask
 endclass
 
 class vseq_tc17_csr_op_noop extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc17_csr_op_noop)
-    function new(string name = "vseq_tc17_csr_op_noop"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc17_csr_op_noop)
     task body();
         apply_reset(3);
-        repeat (10) do_noop();
+        repeat (20) do_noop();
+        // funct3[1:0]==00 with csr_enable=1 : default case of the op mux
+        foreach (csr_list[i]) do_write(csr_list[i], 2'b00, $urandom);
+        do_noop();
         settle(2);
     endtask
 endclass
 
 class vseq_tc18_irq_lines_mip extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc18_irq_lines_mip)
-    function new(string name = "vseq_tc18_irq_lines_mip"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc18_irq_lines_mip)
     task body();
         apply_reset(3);
-        do_irq(1, 0, 0); settle(1);
-        do_irq(0, 1, 0); settle(1);
-        do_irq(0, 0, 1); settle(2);
+        for (int i = 0; i < 16; i++) begin     // all 8 combos, twice
+            do_irq(i[0], i[1], i[2]);
+            do_read(`ADDR_MIP);
+        end
+        settle(2);
     endtask
 endclass
 
 class vseq_tc19_priority_trap_over_write extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc19_priority_trap_over_write)
-    function new(string name = "vseq_tc19_priority_trap_over_write"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc19_priority_trap_over_write)
     task body();
         apply_reset(3);
-        do_write_and_trap(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'hFFFFFFFF,
-                           1, `ILLEGAL_INSTRUCTION, 32'h3000, 32'h0);
+        for (int i = 0; i < 16; i++) begin
+            bit [11:0] a = csr_list[i % 12];
+            do_write_and_trap(a, (i == 0) ? `CSR_OP_WRITE : $urandom_range(1, 3),
+                              (i == 0) ? 32'hFFFF_FFFF : $urandom,
+                              1, (i == 0) ? `ILLEGAL_INSTRUCTION : rand_exc_code(),
+                              (i == 0) ? 32'h3000 : $urandom, 32'h0);
+            do_idle();
+            do_read(a);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc20_priority_mret_over_write extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc20_priority_mret_over_write)
-    function new(string name = "vseq_tc20_priority_mret_over_write"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc20_priority_mret_over_write)
     task body();
         apply_reset(3);
-        do_write_and_mret(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'hFFFFFFFF);
+        for (int i = 0; i < 16; i++) begin
+            bit [11:0] a = csr_list[i % 12];
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, $urandom & 32'h88);
+            do_read(`ADDR_MSTATUS);
+            do_write_and_mret(a, `CSR_OP_WRITE, (i == 0) ? 32'hFFFF_FFFF : $urandom);
+            do_read(a);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc21_priority_trap_over_mret extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc21_priority_trap_over_mret)
-    function new(string name = "vseq_tc21_priority_trap_over_mret"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc21_priority_trap_over_mret)
     task body();
-        csr_decode_seq_item d_it;
-        csr_trap_seq_item   t_it;
         apply_reset(3);
-        d_it = csr_decode_seq_item::type_id::create("d_it");
-        t_it = csr_trap_seq_item::type_id::create("t_it");
-        start_item(d_it, -1, p_decode);
-        void'(d_it.randomize() with { mret == 1; csr_enable == 0; });
-        start_item(t_it, -1, p_trap);
-        void'(t_it.randomize() with {
-            exception_taken == 1; exception_code == `ILLEGAL_INSTRUCTION;
-            interrupt_taken == 0; pc_location == 32'h5000; mtval_data == 32'h0; });
-        finish_item(d_it, -1);
-        finish_item(t_it, -1);
+        for (int i = 0; i < 8; i++) begin
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, $urandom & 32'h88);
+            do_read(`ADDR_MSTATUS);
+            // mret + trap in the same cycle: trap must win
+            do_decode_trap(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h0, 1'b0, 1'b1, 1'b0, 5'h0,
+                           ~i[0], (i == 0) ? `ILLEGAL_INSTRUCTION : rand_exc_code(),
+                           i[0], rand_irq_code(),
+                           (i == 0) ? 32'h5000 : $urandom, 32'h0);
+            do_idle();
+            do_read(`ADDR_MSTATUS);
+            do_read(`ADDR_MEPC);
+        end
         settle(2);
     endtask
 endclass
@@ -419,21 +648,8 @@ class vseq_tc22_random_unconstrained extends csr_vseq_base;
     int unsigned num_txns = 5000;
     function new(string name = "vseq_tc22_random_unconstrained"); super.new(name); endfunction
     task body();
-        csr_decode_seq_item d_it;
-        csr_trap_seq_item   t_it;
-        csr_irq_seq_item    i_it;
         apply_reset(3);
-        repeat (num_txns) begin
-            d_it = csr_decode_seq_item::type_id::create("d_it");
-            t_it = csr_trap_seq_item::type_id::create("t_it");
-            i_it = csr_irq_seq_item::type_id::create("i_it");
-            start_item(d_it, -1, p_decode); void'(d_it.randomize());
-            start_item(t_it, -1, p_trap);   void'(t_it.randomize());
-            start_item(i_it, -1, p_irq);    void'(i_it.randomize());
-            finish_item(d_it, -1);
-            finish_item(t_it, -1);
-            finish_item(i_it, -1);
-        end
+        repeat (num_txns) drive_random_triple();
     endtask
 endclass
 
@@ -449,44 +665,42 @@ endclass
 // =========================================================================
 // 5.4 Constrained random test cases
 // =========================================================================
+// True round-robin over all 12 CSRs (incl. the 4 counters), random op mix
 class vseq_tc24_crand_round_robin extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc24_crand_round_robin)
-    function new(string name = "vseq_tc24_crand_round_robin"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc24_crand_round_robin)
     task body();
-        bit [11:0] addrs[8] = '{12'h300, 12'h304, 12'h305, 12'h340,
-                                 12'h341, 12'h342, 12'h343, 12'h344};
         apply_reset(3);
-        repeat (2000) begin
+        for (int i = 0; i < 2400; i++) begin
             csr_decode_seq_item it = csr_decode_seq_item::type_id::create("it");
-            bit [11:0] pick_addr = addrs[$urandom_range(0,7)];
+            bit [11:0] pick_addr = csr_list[i % 12];
             start_item(it, -1, p_decode);
-            void'(it.randomize() with {
+            if (!it.randomize() with {
                 csr_addr == pick_addr;
                 csr_enable == 1; mret == 0;
                 funct3[1:0] dist { 2'b01 := 50, 2'b10 := 25, 2'b11 := 25 };
-            });
+            }) `uvm_error("VSEQ", "randomize failed in tc24")
             finish_item(it, -1);
+            txn_count++;
         end
     endtask
 endclass
 
 class vseq_tc25_crand_trap_heavy extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc25_crand_trap_heavy)
-    function new(string name = "vseq_tc25_crand_trap_heavy"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc25_crand_trap_heavy)
     task body();
         apply_reset(3);
         repeat (2000) begin
             csr_trap_seq_item it = csr_trap_seq_item::type_id::create("it");
             start_item(it, -1, p_trap);
-            void'(it.randomize()); // uses c_trap_heavy default 40/40/20
+            void'(it.randomize()); // c_trap_heavy default 40/40/20
             finish_item(it, -1);
+            txn_count++;
         end
     endtask
 endclass
 
 class vseq_tc26_crand_irq_pattern extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc26_crand_irq_pattern)
-    function new(string name = "vseq_tc26_crand_irq_pattern"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc26_crand_irq_pattern)
     task body();
         apply_reset(3);
         repeat (2000) begin
@@ -494,32 +708,31 @@ class vseq_tc26_crand_irq_pattern extends csr_vseq_base;
             start_item(it, -1, p_irq);
             void'(it.randomize());
             finish_item(it, -1);
-            do_noop();
+            txn_count++;
+            do_read(`ADDR_MIP);
         end
     endtask
 endclass
 
+// All four mtvec MODE encodings requested at random; RTL must force direct
 class vseq_tc27_crand_mtvec_mode_toggle extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc27_crand_mtvec_mode_toggle)
-    function new(string name = "vseq_tc27_crand_mtvec_mode_toggle"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc27_crand_mtvec_mode_toggle)
     task body();
         apply_reset(3);
         repeat (500) begin
-            bit mode = $urandom_range(0,1);
-            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, {28'h1000, 2'b00, mode, 1'b0} & 32'hFFFFFFFD | mode);
-            settle(1);
-            if ($urandom_range(0,1))
-                do_trap(0, 4'h0, 1, $urandom_range(0,15), 32'h100, 32'h0);
+            bit [1:0] mode = $urandom_range(0, 3);
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, {30'h0000_0400, mode});
+            do_read(`ADDR_MTVEC);
+            if ($urandom_range(0, 1))
+                do_trap_pulse(0, 4'h0, 1, $urandom_range(0, 15), 32'h100, 32'h0);
             else
-                do_trap(1, $urandom_range(0,15), 0, 4'h0, 32'h100, 32'h0);
-            settle(1);
+                do_trap_pulse(1, $urandom_range(0, 15), 0, 4'h0, 32'h100, 32'h0);
         end
     endtask
 endclass
 
 class vseq_tc28_crand_priority_storm extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc28_crand_priority_storm)
-    function new(string name = "vseq_tc28_crand_priority_storm"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc28_crand_priority_storm)
     task body();
         csr_decode_seq_item d_it;
         csr_trap_seq_item   t_it;
@@ -531,19 +744,19 @@ class vseq_tc28_crand_priority_storm extends csr_vseq_base;
             start_item(t_it, -1, p_trap);   void'(t_it.randomize());
             finish_item(d_it, -1);
             finish_item(t_it, -1);
-            if ($urandom_range(0, 9) == 0) apply_reset(1);
+            txn_count++;
+            if ($urandom_range(0, 9) == 0) apply_reset(1, 0);   // reset while storm is active
         end
     endtask
 endclass
 
 class vseq_tc29_crand_mie_gate extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc29_crand_mie_gate)
-    function new(string name = "vseq_tc29_crand_mie_gate"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc29_crand_mie_gate)
     task body();
         apply_reset(3);
         repeat (1000) begin
             do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, {$urandom} & 32'h88);
-            settle(1);
+            do_read(`ADDR_MSTATUS);
         end
     endtask
 endclass
@@ -553,104 +766,143 @@ endclass
 // 5.5 Corner case test cases
 // =========================================================================
 class vseq_tc30_corner_reset_mid_trap extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc30_corner_reset_mid_trap)
-    function new(string name = "vseq_tc30_corner_reset_mid_trap"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc30_corner_reset_mid_trap)
     task body();
-        apply_reset(3);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h1000, 32'h0);
-        apply_reset(3);
+        for (int i = 0; i < 4; i++) begin
+            apply_reset(3);
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h8); do_read(`ADDR_MSTATUS);
+            do_trap(1, rand_exc_code(), 0, 4'h0, $urandom, $urandom); // held
+            apply_reset(1 + i, 0);                                     // reset with trap asserted
+            do_idle();
+            do_read(`ADDR_MEPC);
+            do_read(`ADDR_MCAUSE);
+            do_read(`ADDR_MSTATUS);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc31_corner_allcsr_allones extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc31_corner_allcsr_allones)
-    function new(string name = "vseq_tc31_corner_allcsr_allones"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc31_corner_allcsr_allones)
     task body();
-        bit [11:0] addrs[7] = '{12'h300, 12'h304, 12'h305, 12'h340,
-                                 12'h341, 12'h342, 12'h343};
         apply_reset(3);
-        foreach (addrs[i]) begin
-            do_write(addrs[i], `CSR_OP_WRITE, 32'hFFFFFFFF);
-            settle(1);
+        foreach (csr_list[i]) begin
+            do_write(csr_list[i], `CSR_OP_WRITE, 32'hFFFF_FFFF); do_read(csr_list[i]);
+        end
+        foreach (csr_list[i]) begin
+            do_write(csr_list[i], `CSR_OP_CLEAR, 32'hFFFF_FFFF); do_read(csr_list[i]);
+        end
+        foreach (csr_list[i]) begin
+            do_write(csr_list[i], `CSR_OP_SET,   32'hFFFF_FFFF); do_read(csr_list[i]);
         end
         settle(2);
     endtask
 endclass
 
 class vseq_tc32_corner_mtvec_maxbase extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc32_corner_mtvec_maxbase)
-    function new(string name = "vseq_tc32_corner_mtvec_maxbase"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc32_corner_mtvec_maxbase)
     task body();
+        bit [31:0] v [4] = '{32'hFFFF_FFFC, 32'hFFFF_FFFD, 32'hFFFF_FFFE, 32'hFFFF_FFFF};
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'hFFFFFFFC);
-        settle(1);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h100, 32'h0);
+        foreach (v[i]) begin
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, v[i]);
+            do_read(`ADDR_MTVEC);
+            do_trap_pulse(1, `ECALL, 0, 4'h0, 32'h100, 32'h0);
+            do_trap_pulse(0, 4'h0, 1, `TIMER_INTERRUPT, 32'h100, 32'h0);
+        end
         settle(2);
     endtask
 endclass
 
+// vectored REQUEST + max interrupt cause: direct-mode target expected
 class vseq_tc33_corner_mtvec_vectored_maxcause extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc33_corner_mtvec_vectored_maxcause)
-    function new(string name = "vseq_tc33_corner_mtvec_vectored_maxcause"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc33_corner_mtvec_vectored_maxcause)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h00008001);
-        settle(1);
-        do_trap(0, 4'h0, 1, 4'hF, 32'h100, 32'h0);
+        do_write(`ADDR_MTVEC, `CSR_OP_WRITE, 32'h0000_8001);
+        do_read(`ADDR_MTVEC);
+        for (int c = 15; c >= 0; c--) begin
+            do_trap_pulse(0, 4'h0, 1, c[3:0], 32'h100 + c, 32'h0);
+            do_read(`ADDR_MCAUSE);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc34_corner_mcause_interrupt_bit extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc34_corner_mcause_interrupt_bit)
-    function new(string name = "vseq_tc34_corner_mcause_interrupt_bit"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc34_corner_mcause_interrupt_bit)
     task body();
         apply_reset(3);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h100, 32'h0);
-        settle(1);
-        do_trap(0, 4'h0, 1, `TIMER_INTERRUPT, 32'h200, 32'h0);
+        for (int i = 0; i < 16; i++) begin
+            if (i[0]) do_trap_pulse(0, 4'h0, 1, rand_irq_code(), $urandom, 32'h0);
+            else      do_trap_pulse(1, rand_exc_code(), 0, 4'h0, $urandom, 32'h0);
+            do_read(`ADDR_MCAUSE);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc35_corner_mepc_zero_pc extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc35_corner_mepc_zero_pc)
-    function new(string name = "vseq_tc35_corner_mepc_zero_pc"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc35_corner_mepc_zero_pc)
     task body();
+        bit [31:0] pcs [8] = '{32'h0, 32'h0, 32'h1, 32'h2, 32'h3, 32'h4,
+                               32'hFFFF_FFFF, 32'hFFFF_FFFC};
         apply_reset(3);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h0, 32'h0);
+        foreach (pcs[i]) begin
+            do_trap_pulse(1, `ECALL, 0, 4'h0, pcs[i], 32'h0);
+            do_read(`ADDR_MEPC);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc36_corner_consecutive_traps extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc36_corner_consecutive_traps)
-    function new(string name = "vseq_tc36_corner_consecutive_traps"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc36_corner_consecutive_traps)
     task body();
         apply_reset(3);
-        do_trap(1, `ECALL, 0, 4'h0, 32'h1000, 32'h0);
-        do_trap(1, `EBREAK, 0, 4'h0, 32'h2000, 32'h4);
+        do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h8); do_read(`ADDR_MSTATUS);
+        for (int i = 0; i < 16; i++) begin           // back-to-back, no gap
+            if (i % 3 == 2)
+                do_trap(0, 4'h0, 1, rand_irq_code(), $urandom, $urandom);
+            else
+                do_trap(1, (i % 2) ? `EBREAK : `ECALL,
+                        0, 4'h0, (i == 0) ? 32'h1000 : (i == 1) ? 32'h2000 : $urandom,
+                        (i == 1) ? 32'h4 : $urandom);
+        end
+        do_idle();
+        do_read(`ADDR_MEPC); do_read(`ADDR_MCAUSE); do_read(`ADDR_MTVAL); do_read(`ADDR_MSTATUS);
         settle(2);
     endtask
 endclass
 
 class vseq_tc37_corner_mret_without_prior_trap extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc37_corner_mret_without_prior_trap)
-    function new(string name = "vseq_tc37_corner_mret_without_prior_trap"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc37_corner_mret_without_prior_trap)
     task body();
-        apply_reset(3);
-        do_mret();
+        for (int i = 0; i < 8; i++) begin
+            apply_reset(2);                       // fresh state each time: no prior trap
+            if (i[0]) begin
+                do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h08);
+                do_read(`ADDR_MSTATUS);
+            end
+            do_mret_pulse();
+            do_read(`ADDR_MSTATUS);
+            do_read(`ADDR_MEPC);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc38_corner_unimplemented_csr extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc38_corner_unimplemented_csr)
-    function new(string name = "vseq_tc38_corner_unimplemented_csr"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc38_corner_unimplemented_csr)
     task body();
         apply_reset(3);
-        do_write(12'h001, `CSR_OP_WRITE, 32'hDEADBEEF);
+        for (int i = 0; i < 16; i++) begin
+            bit [11:0] a = (i == 0) ? 12'h001 : rand_unimpl_addr();
+            do_write(a, (i == 0) ? `CSR_OP_WRITE : $urandom_range(1, 3),
+                     (i == 0) ? 32'hDEAD_BEEF : $urandom);
+            do_read(a);                          // must read 0, nothing else disturbed
+        end
+        do_read(`ADDR_MSCRATCH);
         settle(2);
     endtask
 endclass
@@ -660,47 +912,51 @@ endclass
 // 5.6 Error / illegal input cases
 // =========================================================================
 class vseq_tc39_illegal_simult_excp_interrupt extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc39_illegal_simult_excp_interrupt)
-    function new(string name = "vseq_tc39_illegal_simult_excp_interrupt"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc39_illegal_simult_excp_interrupt)
     task body();
-        csr_trap_seq_item it;
         apply_reset(3);
-        it = csr_trap_seq_item::type_id::create("it");
-        start_item(it, -1, p_trap);
-        void'(it.randomize() with {
-            exception_taken == 1; interrupt_taken == 1;
-            exception_code == `ILLEGAL_INSTRUCTION;
-            interrupt_code == `TIMER_INTERRUPT;
-            pc_location == 32'h1000; mtval_data == 32'h0; });
-        finish_item(it, -1);
+        for (int i = 0; i < 16; i++) begin
+            do_trap(1, (i == 0) ? `ILLEGAL_INSTRUCTION : rand_exc_code(),
+                    1, (i == 0) ? `TIMER_INTERRUPT : rand_irq_code(),
+                    (i == 0) ? 32'h1000 : $urandom, 32'h0);
+            do_idle();
+            do_read(`ADDR_MCAUSE);                // interrupt bit wins
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc40_illegal_funct3_default extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc40_illegal_funct3_default)
-    function new(string name = "vseq_tc40_illegal_funct3_default"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc40_illegal_funct3_default)
     task body();
         apply_reset(3);
-        do_write(`ADDR_MSCRATCH, 2'b00, 32'hAAAAAAAA);
+        do_write(`ADDR_MSCRATCH, `CSR_OP_WRITE, 32'h1234_5678); do_read(`ADDR_MSCRATCH);
+        repeat (2) begin
+            foreach (csr_list[i]) begin
+                do_write(csr_list[i], 2'b00, 32'hAAAA_AAAA);
+                do_read(csr_list[i]);
+            end
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc41_illegal_mip_write_attempt extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc41_illegal_mip_write_attempt)
-    function new(string name = "vseq_tc41_illegal_mip_write_attempt"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc41_illegal_mip_write_attempt)
     task body();
         apply_reset(3);
-        do_irq(1, 1, 0);
-        do_write(`ADDR_MIP, `CSR_OP_SET, 32'hFFFFFFFF);
+        for (int i = 0; i < 16; i++) begin
+            do_irq($urandom_range(0, 1), $urandom_range(0, 1), $urandom_range(0, 1));
+            do_write(`ADDR_MIP, (i % 3) + 1,
+                     (i == 0) ? 32'hFFFF_FFFF : (i == 1) ? 32'h0 : $urandom);
+            do_read(`ADDR_MIP);
+        end
         settle(2);
     endtask
 endclass
 
 class vseq_tc42_illegal_alloutputs_noxz extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc42_illegal_alloutputs_noxz)
-    function new(string name = "vseq_tc42_illegal_alloutputs_noxz"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc42_illegal_alloutputs_noxz)
     task body();
         csr_decode_seq_item d_it;
         csr_irq_seq_item    i_it;
@@ -712,6 +968,7 @@ class vseq_tc42_illegal_alloutputs_noxz extends csr_vseq_base;
             start_item(i_it, -1, p_irq);    void'(i_it.randomize());
             finish_item(d_it, -1);
             finish_item(i_it, -1);
+            txn_count++;
         end
     endtask
 endclass
@@ -721,42 +978,38 @@ endclass
 // 5.7 Stress / back-to-back scenarios
 // =========================================================================
 class vseq_tc43_stress_rapid_csr_cycle extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc43_stress_rapid_csr_cycle)
-    function new(string name = "vseq_tc43_stress_rapid_csr_cycle"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc43_stress_rapid_csr_cycle)
     task body();
-        bit [11:0] addrs[8] = '{12'h300, 12'h304, 12'h305, 12'h340,
-                                 12'h341, 12'h342, 12'h343, 12'h344};
-        bit [1:0]  ops[3]   = '{`CSR_OP_WRITE, `CSR_OP_SET, `CSR_OP_CLEAR};
+        bit [1:0] ops[3] = '{`CSR_OP_WRITE, `CSR_OP_SET, `CSR_OP_CLEAR};
         apply_reset(3);
         repeat (10000) begin
-            int idx = $urandom_range(0,7);
-            int oidx = $urandom_range(0,2);
-            do_write(addrs[idx], ops[oidx], $urandom);
+            int idx  = $urandom_range(0, 11);
+            int oidx = $urandom_range(0, 2);
+            do_write(csr_list[idx], ops[oidx], $urandom);
         end
     endtask
 endclass
 
+// FIX: trap is now a one-cycle pulse, so the following mret is effective
 class vseq_tc44_stress_trap_mret_chain extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc44_stress_trap_mret_chain)
-    function new(string name = "vseq_tc44_stress_trap_mret_chain"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc44_stress_trap_mret_chain)
     task body();
         apply_reset(3);
         repeat (1000) begin
-            do_trap(1, `ECALL, 0, 4'h0, $urandom, 32'h0);
-            settle(1);
-            do_mret();
-            settle(1);
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h8);           // MIE = 1
+            do_trap_pulse(1, `ECALL, 0, 4'h0, $urandom, 32'h0);      // trap entry
+            do_mret_pulse();                                         // restore MIE
         end
     endtask
 endclass
 
 class vseq_tc45_stress_irq_flapping extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc45_stress_irq_flapping)
-    function new(string name = "vseq_tc45_stress_irq_flapping"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc45_stress_irq_flapping)
     task body();
         apply_reset(3);
         repeat (5000) begin
-            do_irq($urandom_range(0,1), $urandom_range(0,1), $urandom_range(0,1));
+            do_irq($urandom_range(0, 1), $urandom_range(0, 1), $urandom_range(0, 1));
+            do_read(`ADDR_MIP);
         end
     endtask
 endclass
@@ -766,135 +1019,53 @@ class vseq_tc46_stress_max_duration extends csr_vseq_base;
     int unsigned num_cycles = 500000;
     function new(string name = "vseq_tc46_stress_max_duration"); super.new(name); endfunction
     task body();
-        csr_decode_seq_item d_it;
-        csr_trap_seq_item   t_it;
-        csr_irq_seq_item    i_it;
         apply_reset(3);
-        repeat (num_cycles) begin
-            d_it = csr_decode_seq_item::type_id::create("d_it");
-            t_it = csr_trap_seq_item::type_id::create("t_it");
-            i_it = csr_irq_seq_item::type_id::create("i_it");
-            start_item(d_it, -1, p_decode); void'(d_it.randomize());
-            start_item(t_it, -1, p_trap);   void'(t_it.randomize());
-            start_item(i_it, -1, p_irq);    void'(i_it.randomize());
-            finish_item(d_it, -1);
-            finish_item(t_it, -1);
-            finish_item(i_it, -1);
-        end
+        repeat (num_cycles) drive_random_triple();
     endtask
 endclass
 
-// =========================================================================
-// TC47: toggle-coverage closure for unused csr_addr bit ranges
-// -------------------------------------------------------------------------
-// csr_addr[7], csr_addr[5:3], and csr_addr[11:10] never toggled in the
-// regression because every architected/tested address (0x300, 0x304,
-// 0x305, 0x340-0x344, plus TC38's 0x001) happens to hold 0 in exactly
-// those bit positions. These addresses are all unimplemented (fall to
-// the DUT's `default: ;` no-op case and A13's csr_rdata==0 check), so
-// hitting them is safe and behaves identically to TC38 -- this just
-// walks a few more unimplemented addresses chosen specifically to set
-// each gap bit high, then returns to ADDR_MSTATUS (all-zero in those
-// positions) to force the 1->0 transition too.
-// =========================================================================
+// TC47: toggle-coverage closure for unused csr_addr bit ranges (unimplemented
+// addresses -> DUT default no-op case), back to MSTATUS after each for 1->0.
 class vseq_tc47_toggle_unused_addr_bits extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc47_toggle_unused_addr_bits)
-    function new(string name = "vseq_tc47_toggle_unused_addr_bits"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_tc47_toggle_unused_addr_bits)
     task body();
+        bit [11:0] gaps [12] = '{12'h080, 12'h038, 12'hC00, 12'h008, 12'h010, 12'h020,
+                                 12'h400, 12'h800, 12'h0FF, 12'hFFF, 12'h7FF, 12'hF00};
         apply_reset(3);
-
-        // csr_addr[7] = 1 (0->1), then back to 0 via ADDR_MSTATUS (1->0)
-        do_write(12'h080, `CSR_OP_WRITE, 32'h0);
-        settle(1);
-        do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h0);
-        settle(1);
-
-        // csr_addr[5:3] = 111 (0->1), then back to 0
-        do_write(12'h038, `CSR_OP_WRITE, 32'h0);
-        settle(1);
-        do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h0);
-        settle(1);
-
-        // csr_addr[11:10] = 11 (0->1), then back to 0
-        do_write(12'hC00, `CSR_OP_WRITE, 32'h0);
-        settle(1);
-        do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h0);
-        settle(2);
-    endtask
-endclass
-
-// =========================================================================
-// TC48: closes remaining cx_addr_op / cx_mie_op cross gaps
-// -------------------------------------------------------------------------
-// TC40 already proved funct3[1:0]==2'b00 ("noop" encoding) is legal and
-// reachable via do_write()'s explicit op argument, but only exercised it
-// against ADDR_MSCRATCH -- leaving cx_addr_op's other 7 {addr}x{noop}
-// bins uncovered. Separately, cx_mie_op never sampled {mie_on, noop}
-// because no noop-encoded access happened while global_mie was asserted
-// (TC29 is the only place global_mie is turned on, via mstatus mask
-// 0x88, and it never issues a funct3==00 access afterward).
-//
-// This vseq closes both gaps in one pass: enable global_mie the same way
-// TC29 does, then sweep the funct3==00 write across all 8 CSR addresses
-// (same addr set/ordering as TC43), which simultaneously supplies the
-// missing {mip,mtval,mcause,mepc,mtvec,mie,mstatus} x noop bins for
-// cx_addr_op and the missing mie_on x auto[0] bin for cx_mie_op.
-// =========================================================================
-class vseq_tc48_noop_cross_closure extends csr_vseq_base;
-    `uvm_object_utils(vseq_tc48_noop_cross_closure)
-    function new(string name = "vseq_tc48_noop_cross_closure"); super.new(name); endfunction
-    task body();
-        bit [11:0] addrs[8] = '{12'h300, 12'h304, 12'h305, 12'h340,
-                                 12'h341, 12'h342, 12'h343, 12'h344};
-        apply_reset(3);
-
-        // Explicitly clear any stale trap/mret state left driven from an
-        // earlier vseq in the regression (trap_driver/decode_driver are
-        // independent free-running drivers -- their last-driven values
-        // persist across vseq boundaries). STEP 4's priority is
-        // reset > trap entry > mret > CSR write, so a stuck
-        // exception_taken/interrupt_taken would silently block every CSR
-        // write below, including the MIE-enabling write, without ever
-        // producing an error -- the write just never lands.
-        do_trap(0, 4'h0, 0, 4'h0, 32'h0, 32'h0);
-        settle(1);
-        do_mret();
-        settle(1);
-
-        // turn global_mie on (bit 3 of mstatus, per header.vh MSTATUS_MIE_BIT)
-        do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h88);
-        settle(1);
-
-        // sweep funct3[1:0]==00 ("noop" op encoding) across all 8 addresses
-        // while global_mie stays asserted
-        foreach (addrs[i]) begin
-            do_write(addrs[i], 2'b00, 32'hAAAAAAAA);
-            settle(1);
+        foreach (gaps[i]) begin
+            do_write(gaps[i], `CSR_OP_WRITE, 32'h0);
+            do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h0);
         end
         settle(2);
     endtask
 endclass
 
+// TC48: closes cx_addr_op / cx_mie_op noop-encoding gaps over all 12 CSRs
+class vseq_tc48_noop_cross_closure extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc48_noop_cross_closure)
+    task body();
+        apply_reset(3);                       // also cleans stale trap/mret state
+        do_write(`ADDR_MSTATUS, `CSR_OP_WRITE, 32'h88);   // global_mie on
+        do_read(`ADDR_MSTATUS);
+        foreach (csr_list[i]) begin
+            do_write(csr_list[i], 2'b00, 32'hAAAA_AAAA);
+            do_read(csr_list[i]);
+        end
+        settle(2);
+    endtask
+endclass
+
+
 // =========================================================================
-// 5.8 Full regression — runs every TC01-TC46 vseq back to back in one test
-// -------------------------------------------------------------------------
-// Lets a single +UVM_TESTNAME=csr_regression_test invocation exercise the
-// entire plan sequentially, so run.sh can stay a simple one-shot
-// compile -> simulate -> coverage-report script instead of looping over
-// 46 separate UVM_TESTNAME invocations from bash.
-//
-// NOTE: TC23 (50k txns) and TC46 (500k cycles) are the long poles here —
-// packaging everything into one test doesn't make it faster, it just
-// changes how it's invoked.
+// 5.8 Full regression (TC01-TC46)
 // =========================================================================
 class vseq_csr_regression extends csr_vseq_base;
     `uvm_object_utils(vseq_csr_regression)
-
     function new(string name = "vseq_csr_regression");
         super.new(name);
+        check_txns = 0;
     endfunction
 
-    // helper: wire up sequencer/vif handles on a sub-vseq and run it
     task run_sub(csr_vseq_base v);
         v.p_decode = p_decode;
         v.p_trap   = p_trap;
@@ -955,47 +1126,14 @@ endclass : vseq_csr_regression
 
 
 // =========================================================================
-// REV 2 ADDITIONS -- STEP 0 mux (rd_1 / zimm / csr_imm_sel) coverage
-// -------------------------------------------------------------------------
-// The RTL didn't change (rd_1/zimm/csr_imm_sel were already inputs and the
-// mux was already internal), but the Rev 2 verif plan adds dedicated mux
-// stimulus (plan section 5.2/5.5/5.6/5.7/5.8, TC17-24/29/35-38/44/49).
-// These vseqs are new, appended after the original 46 rather than
-// renumbered to match the doc's TC IDs 1:1 -- the doc's exact numbering
-// isn't load-bearing, what matters is that F23/F24, A19, and CG8 all get
-// genuinely exercised. Each vseq's header comment cites which doc TC(s)
-// it covers.
-//
-// ROOT-CAUSE FIX (this rev): csr_imm_sel and zimm on csr_decode_seq_item
-// were plain `bit` fields, not `rand`. Every do_write_mux() call below
-// constrains them via randomize() with{...}, but a non-rand field is
-// treated by the solver as a fixed constant equal to its current value
-// (0). So "csr_imm_sel == 1" reduced to the unsatisfiable "0 == 1",
-// randomize() failed on essentially every mux-directed call, and because
-// a failed randomize() leaves the item at its prior (default) values,
-// csr_enable also silently stayed 0 -- i.e. none of these "writes" ever
-// actually drove a write. That is the dominant source of the ~5000 VSEQ
-// errors (TC49's 5000-iteration loop alone accounts for most of them),
-// with the 598 SB errors as a knock-on effect of decode items that never
-// fired.
-//
-// Fix applied in the seq_item (csr_decode_seq_item, not shown in this
-// file): csr_imm_sel and zimm are now declared `rand`, with a `soft`
-// default of 0 so sequences that never mention them (the original 46
-// TCs' do_write/do_write_and_mret/do_write_and_trap helpers) keep
-// behaving exactly as before. Those three helpers now also pin
-// csr_imm_sel == 0 explicitly in their own with{} blocks (see
-// csr_vseq_base above) so their correctness doesn't quietly depend on
-// the soft default holding.
+// REV 2 -- STEP 0 mux (rd_1 / zimm / csr_imm_sel)
 // =========================================================================
-
-// ---- helper: drive one decode item with explicit mux fields ------------
 class csr_vseq_mux_base extends csr_vseq_base;
     `uvm_object_utils(csr_vseq_mux_base)
     function new(string name = "csr_vseq_mux_base"); super.new(name); endfunction
 
     task do_write_mux(bit [11:0] addr, bit [1:0] op, bit imm_sel,
-                       bit [31:0] rd1_val, bit [4:0] zimm_val);
+                      bit [31:0] rd1_val, bit [4:0] zimm_val);
         csr_decode_seq_item it;
         it = csr_decode_seq_item::type_id::create("it");
         start_item(it, -1, p_decode);
@@ -1004,230 +1142,242 @@ class csr_vseq_mux_base extends csr_vseq_base;
             csr_imm_sel == imm_sel; rd_1 == rd1_val; zimm == zimm_val; })
             `uvm_error("VSEQ", "randomize failed in do_write_mux")
         finish_item(it, -1);
+        txn_count++;
     endtask
 endclass : csr_vseq_mux_base
 
-
-// TC17: csr_imm_sel=0, WRITE via rd_1 -- full 32-bit passthrough (F23)
+// TC17: imm_sel=0 -> full 32-bit rd_1 passthrough; random zimm must be ignored
 class vseq_mux_tc17_imm0_write_rd1 extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc17_imm0_write_rd1)
-    function new(string name = "vseq_mux_tc17_imm0_write_rd1"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_mux_tc17_imm0_write_rd1)
     task body();
         apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'hDEAD_BEEF, 5'h00);
-        settle(2);
-    endtask
-endclass
-
-// TC18: csr_imm_sel=1, WRITE via zimm=max -- rd_1 must be fully ignored (F24)
-class vseq_mux_tc18_imm1_write_zimm_max extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc18_imm1_write_zimm_max)
-    function new(string name = "vseq_mux_tc18_imm1_write_zimm_max"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'hFFFF_FFFF, 5'h1F);
-        settle(2);
-    endtask
-endclass
-
-// TC19: csr_imm_sel=1, zimm=0 -- all 32 bits must read back zero
-class vseq_mux_tc19_imm1_zero_zimm extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc19_imm1_zero_zimm)
-    function new(string name = "vseq_mux_tc19_imm1_zero_zimm"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'hFFFF_FFFF, 5'h00);
-        settle(2);
-    endtask
-endclass
-
-// TC20: csr_imm_sel=1, SET via zimm -- upper 27 bits of the mask are 0,
-// so only the lower 5 bits of mscratch should change
-class vseq_mux_tc20_imm1_set_zimm extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc20_imm1_set_zimm)
-    function new(string name = "vseq_mux_tc20_imm1_set_zimm"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'hFFFF_FF00, 5'h00);
-        settle(1);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_SET, 1'b1, 32'h0, 5'h0F);
-        settle(2);
-    endtask
-endclass
-
-// TC21: csr_imm_sel=1, CLEAR via zimm -- upper 27 bits of the mask are 0,
-// so upper mscratch bits must remain untouched (stay all-ones)
-class vseq_mux_tc21_imm1_clear_zimm extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc21_imm1_clear_zimm)
-    function new(string name = "vseq_mux_tc21_imm1_clear_zimm"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'hFFFF_FFFF, 5'h00);
-        settle(1);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_CLEAR, 1'b1, 32'h0, 5'h15);
-        settle(2);
-    endtask
-endclass
-
-// TC22: same 32-bit value via both paths should produce identical results
-class vseq_mux_tc22_imm0_vs_imm1_same_result extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc22_imm0_vs_imm1_same_result)
-    function new(string name = "vseq_mux_tc22_imm0_vs_imm1_same_result"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'h0000_001F, 5'h00);
-        settle(1);
-        do_write_mux(`ADDR_MCAUSE, `CSR_OP_WRITE, 1'b1, 32'h0, 5'h1F);
-        settle(2);
-    endtask
-endclass
-
-// TC23: csr_imm_sel=1, sweep zimm through all 32 values (CG8 closure)
-class vseq_mux_tc23_imm1_all_zimm_values extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc23_imm1_all_zimm_values)
-    function new(string name = "vseq_mux_tc23_imm1_all_zimm_values"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        for (int z = 0; z < 32; z++) begin
-            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'hFFFF_FFFF, z[4:0]);
-            settle(1);
+        for (int i = 0; i < 16; i++) begin
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0,
+                         (i == 0) ? 32'hDEAD_BEEF : $urandom,
+                         (i == 0) ? 5'h00 : $urandom_range(0, 31));
+            do_read(`ADDR_MSCRATCH);
         end
         settle(2);
     endtask
 endclass
 
-// TC24: alternate csr_imm_sel every cycle -- no bleed-through either way
-class vseq_mux_tc24_toggle_between_ops extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc24_toggle_between_ops)
-    function new(string name = "vseq_mux_tc24_toggle_between_ops"); super.new(name); endfunction
+// TC18: imm_sel=1, zimm max -> rd_1 ignored; rotates over all 12 CSRs
+class vseq_mux_tc18_imm1_write_zimm_max extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc18_imm1_write_zimm_max)
     task body();
         apply_reset(3);
         for (int i = 0; i < 16; i++) begin
+            bit [11:0] a = (i < 8) ? `ADDR_MSCRATCH : csr_list[i % 12];
+            do_write_mux(a, `CSR_OP_WRITE, 1'b1,
+                         (i == 0) ? 32'hFFFF_FFFF : $urandom, 5'h1F);
+            do_read(a);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC19: imm_sel=1, zimm=0 -> all 32 bits zero
+class vseq_mux_tc19_imm1_zero_zimm extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc19_imm1_zero_zimm)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 8; i++) begin
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'hFFFF_FFFF, 5'h00); // non-zero base
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1,
+                         (i == 0) ? 32'hFFFF_FFFF : $urandom, 5'h00);
+            do_read(`ADDR_MSCRATCH);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC20: SET via zimm -> only low 5 bits may change
+class vseq_mux_tc20_imm1_set_zimm extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc20_imm1_set_zimm)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 8; i++) begin
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0,
+                         (i == 0) ? 32'hFFFF_FF00 : ($urandom & 32'hFFFF_FFE0), 5'h00);
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_SET, 1'b1, $urandom,
+                         (i == 0) ? 5'h0F : $urandom_range(0, 31));
+            do_read(`ADDR_MSCRATCH);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC21: CLEAR via zimm -> upper 27 bits untouched
+class vseq_mux_tc21_imm1_clear_zimm extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc21_imm1_clear_zimm)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 8; i++) begin
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0,
+                         (i == 0) ? 32'hFFFF_FFFF : $urandom, 5'h00);
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_CLEAR, 1'b1, $urandom,
+                         (i == 0) ? 5'h15 : $urandom_range(0, 31));
+            do_read(`ADDR_MSCRATCH);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC22: same 5-bit value via both paths -> identical results
+class vseq_mux_tc22_imm0_vs_imm1_same_result extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc22_imm0_vs_imm1_same_result)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 8; i++) begin
+            bit [4:0] z = (i == 0) ? 5'h1F : $urandom_range(0, 31);
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, {27'b0, z}, 5'h00);
+            do_read(`ADDR_MSCRATCH);
+            do_write_mux(`ADDR_MCAUSE, `CSR_OP_WRITE, 1'b1, 32'h0, z);
+            do_read(`ADDR_MCAUSE);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC23: all 32 zimm values
+class vseq_mux_tc23_imm1_all_zimm_values extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc23_imm1_all_zimm_values)
+    task body();
+        apply_reset(3);
+        for (int z = 0; z < 32; z++) begin
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'hFFFF_FFFF, z[4:0]);
+            do_read(`ADDR_MSCRATCH);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC24: alternate csr_imm_sel every cycle
+class vseq_mux_tc24_toggle_between_ops extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc24_toggle_between_ops)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 32; i++) begin
             bit sel = i[0];
-            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, sel,
+            do_write_mux((i % 4 < 2) ? `ADDR_MSCRATCH : `ADDR_MTVAL,
+                         $urandom_range(1, 3), sel,
                          $urandom | 32'h1, $urandom_range(1, 31));
         end
         settle(2);
     endtask
 endclass
 
-// TC29: csr_imm_sel forced 1, zimm swept 0-31, rd_1 randomised each time
-// (rd_1 must have zero effect) -- constrained-random CG8 closure
+// TC29: imm_sel=1, zimm swept twice, random rd_1 / op
 class vseq_mux_tc29_crand_all_zimm extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc29_crand_all_zimm)
-    function new(string name = "vseq_mux_tc29_crand_all_zimm"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_mux_tc29_crand_all_zimm)
     task body();
         apply_reset(3);
-        for (int z = 0; z < 32; z++) begin
-            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, $urandom, z[4:0]);
-            settle(1);
-        end
+        for (int p = 0; p < 2; p++)
+            for (int z = 0; z < 32; z++)
+                do_write_mux(`ADDR_MSCRATCH, $urandom_range(1, 3), 1'b1, $urandom, z[4:0]);
+        settle(2);
     endtask
 endclass
 
-// TC35: csr_imm_sel=1, zimm=max, rd_1=all-ones -- rd_1 must be fully
-// masked out (upper 27 bits stay 0 despite rd_1 being all-ones)
+// TC35: zimm max + rd_1 all-ones -> upper 27 bits stay 0
 class vseq_mux_tc35_corner_maxzimm_allones_rd1 extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc35_corner_maxzimm_allones_rd1)
-    function new(string name = "vseq_mux_tc35_corner_maxzimm_allones_rd1"); super.new(name); endfunction
+    `VSEQ_BOILER(vseq_mux_tc35_corner_maxzimm_allones_rd1)
     task body();
         apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'hFFFF_FFFF, 5'h1F);
-        settle(2);
-    endtask
-endclass
-
-// TC36: csr_imm_sel=0, rd_1=all-ones, zimm=0 -- zimm must have NO effect
-class vseq_mux_tc36_corner_maxrd1_zerozimm extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc36_corner_maxrd1_zerozimm)
-    function new(string name = "vseq_mux_tc36_corner_maxrd1_zerozimm"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'hFFFF_FFFF, 5'h00);
-        settle(2);
-    endtask
-endclass
-
-// TC37: toggle csr_imm_sel rapidly, then reset -- reset must zero
-// everything regardless of whatever the mux was selecting
-class vseq_mux_tc37_corner_toggle_at_reset extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc37_corner_toggle_at_reset)
-    function new(string name = "vseq_mux_tc37_corner_toggle_at_reset"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'hAAAA_AAAA, 5'h00);
-        settle(1);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'h0, 5'h1F);
-        apply_reset(3);
-        settle(2);
-    endtask
-endclass
-
-// TC38: csr_imm_sel=1 simultaneous with a trap -- trap must win regardless
-// of the mux; mux output is irrelevant that cycle
-class vseq_mux_tc38_corner_imm1_during_trap extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc38_corner_imm1_during_trap)
-    function new(string name = "vseq_mux_tc38_corner_imm1_during_trap"); super.new(name); endfunction
-    task body();
-        csr_decode_seq_item d_it;
-        csr_trap_seq_item   t_it;
-        apply_reset(3);
-        d_it = csr_decode_seq_item::type_id::create("d_it");
-        t_it = csr_trap_seq_item::type_id::create("t_it");
-        start_item(d_it, -1, p_decode);
-        void'(d_it.randomize() with {
-            csr_addr == `ADDR_MSCRATCH; csr_enable == 1; mret == 0;
-            csr_imm_sel == 1; zimm == 5'h1F; });
-        start_item(t_it, -1, p_trap);
-        void'(t_it.randomize() with {
-            exception_taken == 1; exception_code == `ILLEGAL_INSTRUCTION;
-            interrupt_taken == 0; pc_location == 32'h6000; mtval_data == 32'h0; });
-        finish_item(d_it, -1);
-        finish_item(t_it, -1);
-        settle(2);
-    endtask
-endclass
-
-// TC44: csr_imm_sel=1, rd_1's upper 27 bits deliberately differ from
-// zimm's zero-extension -- confirms rd_1 has zero influence when
-// csr_imm_sel selects zimm
-class vseq_mux_tc44_illegal_upper_rd1_ignored extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc44_illegal_upper_rd1_ignored)
-    function new(string name = "vseq_mux_tc44_illegal_upper_rd1_ignored"); super.new(name); endfunction
-    task body();
-        apply_reset(3);
-        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'hFFFF_FFFE, 5'h01);
-        settle(2);
-    endtask
-endclass
-
-// TC49: alternate csr_imm_sel every cycle at speed, rd_1/zimm/addr all
-// random, 5000 cycles -- stress closure for CG8 + A19
-class vseq_mux_tc49_stress_toggle_fullspeed extends csr_vseq_mux_base;
-    `uvm_object_utils(vseq_mux_tc49_stress_toggle_fullspeed)
-    function new(string name = "vseq_mux_tc49_stress_toggle_fullspeed"); super.new(name); endfunction
-    task body();
-        bit [11:0] addrs[8] = '{12'h300, 12'h304, 12'h305, 12'h340,
-                                 12'h341, 12'h342, 12'h343, 12'h344};
-        apply_reset(3);
-        for (int i = 0; i < 5000; i++) begin
-            do_write_mux(addrs[$urandom_range(0,7)], $urandom_range(1,3),
-                         i[0], $urandom, $urandom_range(0,31));
+        for (int i = 0; i < 10; i++) begin
+            bit [11:0] a = (i < 5) ? `ADDR_MSCRATCH : `ADDR_MTVAL;
+            do_write_mux(a, (i % 3) + 1, 1'b1, 32'hFFFF_FFFF, 5'h1F);
+            do_read(a);
         end
+        settle(2);
     endtask
 endclass
 
+// TC36: rd_1 all-ones + zimm=0 on rd_1 path -> zimm has no effect
+class vseq_mux_tc36_corner_maxrd1_zerozimm extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc36_corner_maxrd1_zerozimm)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 10; i++) begin
+            bit [11:0] a = (i < 5) ? `ADDR_MSCRATCH : `ADDR_MTVAL;
+            do_write_mux(a, (i % 3) + 1, 1'b0, 32'hFFFF_FFFF, 5'h00);
+            do_read(a);
+        end
+        settle(2);
+    endtask
+endclass
 
-// -------------------------------------------------------------------------
-// Mux-focused regression vseq: runs all the above in order. Kept separate
-// from vseq_csr_regression (rather than folded in) so the mux suite can be
-// run on its own via csr_mux_regression_test if desired.
-// -------------------------------------------------------------------------
+// TC37: toggle csr_imm_sel while reset is being applied
+class vseq_mux_tc37_corner_toggle_at_reset extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc37_corner_toggle_at_reset)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 4; i++) begin
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b0, 32'hAAAA_AAAA, 5'h00);
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1, 32'h0, 5'h1F);
+            fork
+                apply_reset(3, 0);
+                begin
+                    repeat (6)
+                        do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, $urandom_range(0, 1),
+                                     $urandom, $urandom_range(0, 31));
+                end
+            join
+            do_read(`ADDR_MSCRATCH);
+            do_read(`ADDR_MSTATUS);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC38: csr_imm_sel=1 with simultaneous trap -> trap wins
+class vseq_mux_tc38_corner_imm1_during_trap extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc38_corner_imm1_during_trap)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 8; i++) begin
+            do_decode_trap(`ADDR_MSCRATCH, `CSR_OP_WRITE, $urandom, 1'b1, 1'b0, 1'b1, 5'h1F,
+                           ~i[0], (i == 0) ? `ILLEGAL_INSTRUCTION : rand_exc_code(),
+                           i[0], rand_irq_code(),
+                           (i == 0) ? 32'h6000 : $urandom, 32'h0);
+            do_idle();
+            do_read(`ADDR_MSCRATCH);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC44: rd_1 upper bits differ from zero-extended zimm -> must be ignored
+class vseq_mux_tc44_illegal_upper_rd1_ignored extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc44_illegal_upper_rd1_ignored)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 16; i++) begin
+            do_write_mux(`ADDR_MSCRATCH, `CSR_OP_WRITE, 1'b1,
+                         (i == 0) ? 32'hFFFF_FFFE : ($urandom | 32'h8000_0000),
+                         (i == 0) ? 5'h01 : $urandom_range(0, 31));
+            do_read(`ADDR_MSCRATCH);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC49: full-speed imm_sel toggling, 5000 cycles, all 12 CSRs
+class vseq_mux_tc49_stress_toggle_fullspeed extends csr_vseq_mux_base;
+    `VSEQ_BOILER(vseq_mux_tc49_stress_toggle_fullspeed)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 5000; i++)
+            do_write_mux(csr_list[$urandom_range(0, 11)], $urandom_range(1, 3),
+                         i[0], $urandom, $urandom_range(0, 31));
+    endtask
+endclass
+
 class vseq_csr_mux_regression extends csr_vseq_base;
     `uvm_object_utils(vseq_csr_mux_regression)
-
     function new(string name = "vseq_csr_mux_regression");
         super.new(name);
+        check_txns = 0;
     endfunction
 
     task run_sub(csr_vseq_base v);
@@ -1259,15 +1409,262 @@ endclass : vseq_csr_mux_regression
 
 
 // =========================================================================
-// UPDATED vseq_csr_regression_rev2 -- replace the existing class in
-// CsrUnit_seq.sv with this version so TC47 runs as part of the full
-// rev2 regression alongside the original 46 TCs and the mux suite.
+// REV 3 -- NEW tests for the updated RTL (counters, mstatus MPP, direct-only
+// mtvec) + long multi-thousand-transaction mixed random tests
 // =========================================================================
+
+// TC50: counter reset values / early count after reset
+class vseq_tc50_cnt_reset_values extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc50_cnt_reset_values)
+    task body();
+        apply_reset(4);
+        repeat (5) foreach (ctr_list[j]) do_read(ctr_list[j]);    // 20 reads
+        repeat (4) do_noop();
+        settle(2);
+    endtask
+endclass
+
+// TC51: mcycle free-running, consecutive reads of low and high word
+class vseq_tc51_mcycle_free_run extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc51_mcycle_free_run)
+    task body();
+        apply_reset(3);
+        repeat (20) do_read(`ADDR_MCYCLE);
+        repeat (10) do_read(`ADDR_MCYCLEH);
+        repeat (10) do_noop();
+        settle(2);
+    endtask
+endclass
+
+// TC52: minstret follows instret_commit (retire / bubble patterns)
+class vseq_tc52_minstret_commit extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc52_minstret_commit)
+    task body();
+        apply_reset(3);
+        repeat (24) do_read(`ADDR_MINSTRET, $urandom_range(0, 1));
+        repeat (8)  do_read(`ADDR_MINSTRET, 1);     // back-to-back retire
+        repeat (8)  do_read(`ADDR_MINSTRET, 0);     // stall: must hold
+        do_read(`ADDR_MINSTRETH, 1);
+        settle(2);
+    endtask
+endclass
+
+// TC53: software writes to mcycle / mcycleh
+class vseq_tc53_mcycle_write extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc53_mcycle_write)
+    task body();
+        apply_reset(3);
+        counter_write_sweep(`ADDR_MCYCLE, `ADDR_MCYCLEH, 12);     // 48 txns
+        settle(2);
+    endtask
+endclass
+
+// TC54: software writes to minstret / minstreth
+class vseq_tc54_minstret_write extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc54_minstret_write)
+    task body();
+        apply_reset(3);
+        counter_write_sweep(`ADDR_MINSTRET, `ADDR_MINSTRETH, 12); // 48 txns
+        settle(2);
+    endtask
+endclass
+
+// TC55: low-word rollover carries into the high word
+class vseq_tc55_cnt_rollover extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc55_cnt_rollover)
+    task body();
+        apply_reset(3);
+        do_write(`ADDR_MCYCLE, `CSR_OP_WRITE, 32'hFFFF_FFF8);
+        repeat (12) begin do_read(`ADDR_MCYCLE); do_read(`ADDR_MCYCLEH); end
+        do_write(`ADDR_MINSTRET, `CSR_OP_WRITE, 32'hFFFF_FFF8, 1);
+        repeat (12) begin do_read(`ADDR_MINSTRET, 1); do_read(`ADDR_MINSTRETH, 1); end
+        settle(2);
+    endtask
+endclass
+
+// TC56: counter CSR write blocked by trap / mret priority
+class vseq_tc56_cnt_write_priority extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc56_cnt_write_priority)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 8; i++) begin
+            bit [11:0] a = ctr_list[i % 4];
+            if (i < 4) do_write_and_trap(a, `CSR_OP_WRITE, 32'h0000_1000, 1,
+                                         rand_exc_code(), $urandom, 32'h0);
+            else       do_write_and_mret(a, `CSR_OP_WRITE, 32'h0000_2000);
+            do_idle();
+            do_read(a);
+            do_read(a);
+        end
+        do_write(`ADDR_MCYCLE, `CSR_OP_WRITE, 32'h1000);   // un-blocked write for contrast
+        do_read(`ADDR_MCYCLE);
+        settle(2);
+    endtask
+endclass
+
+// TC57: SET / CLEAR operations on all counters
+class vseq_tc57_cnt_set_clear extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc57_cnt_set_clear)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 12; i++) begin
+            bit [11:0] a = ctr_list[i % 4];
+            do_write(a, `CSR_OP_WRITE, $urandom);                        do_read(a);
+            do_write(a, `CSR_OP_SET,   32'h1 << $urandom_range(0, 31));  do_read(a);
+            do_write(a, `CSR_OP_CLEAR, $urandom);                        do_read(a);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC58: counters keep counting through traps; reset clears them
+class vseq_tc58_cnt_trap_reset extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc58_cnt_trap_reset)
+    task body();
+        apply_reset(3);
+        repeat (4) begin
+            repeat (3) begin
+                do_trap_pulse(1, rand_exc_code(), 0, 4'h0, $urandom, $urandom);
+                do_read(`ADDR_MCYCLE);
+                do_read(`ADDR_MINSTRET);
+            end
+            apply_reset(2, 0);
+            do_read(`ADDR_MCYCLE);
+            do_read(`ADDR_MINSTRET);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC59: mstatus WARL -- MPP reads 2'b11, nothing but MIE/MPIE is stored
+class vseq_tc59_mstatus_mpp_warl extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc59_mstatus_mpp_warl)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 16; i++) begin
+            do_write(`ADDR_MSTATUS, (i % 3) + 1,
+                     (i == 0) ? 32'hFFFF_FFFF : (i == 1) ? 32'h0 : $urandom);
+            do_read(`ADDR_MSTATUS);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC60: mtvec is direct-only for every low-bit pattern, every trap kind
+class vseq_tc60_mtvec_direct_only extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc60_mtvec_direct_only)
+    task body();
+        apply_reset(3);
+        for (int i = 0; i < 16; i++) begin
+            bit [31:0] v = $urandom;
+            do_write(`ADDR_MTVEC, `CSR_OP_WRITE, {v[31:2], i[1:0]});
+            do_read(`ADDR_MTVEC);
+            do_trap_pulse(1, rand_exc_code(), 0, 4'h0, $urandom, $urandom);
+            do_trap_pulse(0, 4'h0, 1, rand_irq_code(), $urandom, $urandom);
+        end
+        settle(2);
+    endtask
+endclass
+
+// TC61: 5000-cycle weighted mix of write/read/trap/mret/irq/noop
+class vseq_tc61_mixed_random_5k extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc61_mixed_random_5k)
+    task body();
+        apply_reset(3);
+        repeat (5000) begin
+            int sel = $urandom_range(0, 99);
+            if      (sel < 40) do_write(csr_list[$urandom_range(0, 11)], $urandom_range(1, 3), $urandom);
+            else if (sel < 60) do_read(csr_list[$urandom_range(0, 11)]);
+            else if (sel < 72) do_trap_pulse(1, rand_exc_code(), 0, 4'h0, $urandom, $urandom);
+            else if (sel < 82) do_trap_pulse(0, 4'h0, 1, rand_irq_code(), $urandom, $urandom);
+            else if (sel < 90) do_mret_pulse();
+            else if (sel < 97) do_irq($urandom_range(0, 1), $urandom_range(0, 1), $urandom_range(0, 1));
+            else               do_noop();
+        end
+    endtask
+endclass
+
+// TC62: 10000 cycles focused on counters + mstatus; traps/mret kept sparse so
+// counter writes actually land
+class vseq_tc62_cnt_random_10k extends csr_vseq_base;
+    `VSEQ_BOILER(vseq_tc62_cnt_random_10k)
+    task body();
+        csr_decode_seq_item d_it;
+        csr_trap_seq_item   t_it;
+        csr_irq_seq_item    i_it;
+        apply_reset(3);
+        repeat (10000) begin
+            d_it = csr_decode_seq_item::type_id::create("d_it");
+            t_it = csr_trap_seq_item::type_id::create("t_it");
+            i_it = csr_irq_seq_item::type_id::create("i_it");
+            start_item(d_it, -1, p_decode);
+            void'(d_it.randomize() with {
+                csr_addr inside {`ADDR_MCYCLE, `ADDR_MCYCLEH, `ADDR_MINSTRET,
+                                 `ADDR_MINSTRETH, `ADDR_MSTATUS};
+                csr_enable dist { 1'b1 := 70, 1'b0 := 30 };
+                mret       dist { 1'b0 := 90, 1'b1 := 10 };
+                funct3[1:0] dist { 2'b00 := 5, 2'b01 := 45, 2'b10 := 25, 2'b11 := 25 };
+            });
+            start_item(t_it, -1, p_trap);
+            void'(t_it.randomize() with {
+                {exception_taken, interrupt_taken} dist { 2'b00 := 85, 2'b10 := 10, 2'b01 := 5 };
+            });
+            start_item(i_it, -1, p_irq);
+            void'(i_it.randomize());
+            finish_item(d_it, -1);
+            finish_item(t_it, -1);
+            finish_item(i_it, -1);
+            txn_count++;
+        end
+    endtask
+endclass
+
+// -------------------------------------------------------------------------
+// Counter / new-RTL-feature regression
+// -------------------------------------------------------------------------
+class vseq_csr_cnt_regression extends csr_vseq_base;
+    `uvm_object_utils(vseq_csr_cnt_regression)
+    function new(string name = "vseq_csr_cnt_regression");
+        super.new(name);
+        check_txns = 0;
+    endfunction
+
+    task run_sub(csr_vseq_base v);
+        v.p_decode = p_decode;
+        v.p_trap   = p_trap;
+        v.p_irq    = p_irq;
+        v.vif      = vif;
+        v.start(null);
+    endtask
+
+    task body();
+        run_sub(vseq_tc47_toggle_unused_addr_bits::type_id::create("c47"));
+        run_sub(vseq_tc48_noop_cross_closure::type_id::create("c48"));
+        run_sub(vseq_tc50_cnt_reset_values::type_id::create("c50"));
+        run_sub(vseq_tc51_mcycle_free_run::type_id::create("c51"));
+        run_sub(vseq_tc52_minstret_commit::type_id::create("c52"));
+        run_sub(vseq_tc53_mcycle_write::type_id::create("c53"));
+        run_sub(vseq_tc54_minstret_write::type_id::create("c54"));
+        run_sub(vseq_tc55_cnt_rollover::type_id::create("c55"));
+        run_sub(vseq_tc56_cnt_write_priority::type_id::create("c56"));
+        run_sub(vseq_tc57_cnt_set_clear::type_id::create("c57"));
+        run_sub(vseq_tc58_cnt_trap_reset::type_id::create("c58"));
+        run_sub(vseq_tc59_mstatus_mpp_warl::type_id::create("c59"));
+        run_sub(vseq_tc60_mtvec_direct_only::type_id::create("c60"));
+        run_sub(vseq_tc61_mixed_random_5k::type_id::create("c61"));
+        run_sub(vseq_tc62_cnt_random_10k::type_id::create("c62"));
+    endtask
+endclass : vseq_csr_cnt_regression
+
+
+// -------------------------------------------------------------------------
+// Rev 2 regression (original 46 + mux + TC47/48)
+// -------------------------------------------------------------------------
 class vseq_csr_regression_rev2 extends csr_vseq_base;
     `uvm_object_utils(vseq_csr_regression_rev2)
-
     function new(string name = "vseq_csr_regression_rev2");
         super.new(name);
+        check_txns = 0;
     endfunction
 
     task run_sub(csr_vseq_base v);
@@ -1293,3 +1690,35 @@ class vseq_csr_regression_rev2 extends csr_vseq_base;
         run_sub(noop48);
     endtask
 endclass : vseq_csr_regression_rev2
+
+
+// -------------------------------------------------------------------------
+// Rev 3 regression: everything (46 + mux + 47/48 + counter suite)
+// -------------------------------------------------------------------------
+class vseq_csr_regression_rev3 extends csr_vseq_base;
+    `uvm_object_utils(vseq_csr_regression_rev3)
+    function new(string name = "vseq_csr_regression_rev3");
+        super.new(name);
+        check_txns = 0;
+    endfunction
+
+    task run_sub(csr_vseq_base v);
+        v.p_decode = p_decode;
+        v.p_trap   = p_trap;
+        v.p_irq    = p_irq;
+        v.vif      = vif;
+        v.start(null);
+    endtask
+
+    task body();
+        vseq_csr_regression      orig;
+        vseq_csr_mux_regression  mux;
+        vseq_csr_cnt_regression  cnt;
+        orig = vseq_csr_regression::type_id::create("orig");
+        mux  = vseq_csr_mux_regression::type_id::create("mux");
+        cnt  = vseq_csr_cnt_regression::type_id::create("cnt");
+        run_sub(orig);
+        run_sub(mux);
+        run_sub(cnt);
+    endtask
+endclass : vseq_csr_regression_rev3

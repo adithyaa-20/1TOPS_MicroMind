@@ -3,34 +3,34 @@ Assertions
 
 Assertions by Category
            ASSERT PROPERTIES SEQUENCES
-Total          17         14         0
-Category 0     17         14         0
+Total          20         23         0
+Category 0     20         23         0
 
 -------------------------------------------------------------------------------
 
 Assertions by Severity
            ASSERT PROPERTIES SEQUENCES
-Total          17         14         0
-Severity 0     17         14         0
+Total          20         23         0
+Severity 0     20         23         0
 
 -------------------------------------------------------------------------------
 
 Summary for Assertions
                  NUMBER PERCENT
-Total Number         17  100.00
-Uncovered             2   11.76
-Success              15   88.24
+Total Number         20  100.00
+Uncovered             2   10.00
+Success              18   90.00
 Failure               0    0.00
 Incomplete            0    0.00
-Without Attempts      2   11.76
+Without Attempts      2   10.00
 
 -------------------------------------------------------------------------------
 
 Summary for Cover Properties
              NUMBER PERCENT
-Total Number     14  100.00
+Total Number     23  100.00
 Uncovered         0    0.00
-Matches          14  100.00
+Matches          23  100.00
 
 -------------------------------------------------------------------------------
 
@@ -43,21 +43,24 @@ uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0       
 
 Assertions Success:
                          ASSERTIONS                         CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-hazard_tb_top.dut.u_hazard_assert.A01_FLUSH_IF_ID_FLUSH            0        0    17645          12703        0          0
-hazard_tb_top.dut.u_hazard_assert.A02_FLUSH_ID_IE_FLUSH            0        0    17645          12703        0          0
-hazard_tb_top.dut.u_hazard_assert.A03_FLUSH_BUFFER                 0        0    17645          12703        0          0
-hazard_tb_top.dut.u_hazard_assert.A04_FLUSH_NO_STALL_FREEZE        0        0    17645          12703        0          0
-hazard_tb_top.dut.u_hazard_assert.A05_MDBUSY_STALL                 0        0    17645           1738        0          0
-hazard_tb_top.dut.u_hazard_assert.A06_MDBUSY_ID_IE_STALL           0        0    17645           1738        0          0
-hazard_tb_top.dut.u_hazard_assert.A07_LOADUSE_ALL_THREE            0        0    17645            516        0          0
-hazard_tb_top.dut.u_hazard_assert.A08_STALLD_ID_IE_STALL           0        0    17645            470        0          0
-hazard_tb_top.dut.u_hazard_assert.A09_BUFFER_NO_FREEZE             0        0    17645            206        0          0
-hazard_tb_top.dut.u_hazard_assert.A10_X0_NO_FORWARD                0        0    17645            531        0          0
-hazard_tb_top.dut.u_hazard_assert.A11_X0_NO_HAZARD                 0        0    17645             89        0          0
-hazard_tb_top.dut.u_hazard_assert.A12_LOAD_NO_FORWARD              0        0    17645           4766        0          0
-hazard_tb_top.dut.u_hazard_assert.A13_DEFAULT_ALL_ZERO             0        0    17645            661        0          0
-hazard_tb_top.dut.u_hazard_assert.A14_FW1_PRECONDITIONS            0        0    17645            730        0          0
-hazard_tb_top.dut.u_hazard_assert.A15_FW2_PRECONDITIONS            0        0    17645            106        0          0
+hazard_tb_top.dut.u_hazard_assert.A01_FLUSH_IF_ID_FLUSH            0        0   260455         204877        0          0
+hazard_tb_top.dut.u_hazard_assert.A02_FLUSH_ID_IE_FLUSH            0        0   260455         204877        0          0
+hazard_tb_top.dut.u_hazard_assert.A03_FLUSH_BUFFER                 0        0   260455         204877        0          0
+hazard_tb_top.dut.u_hazard_assert.A04_FLUSH_NO_STALL_FREEZE        0        0   260455         204877        0          0
+hazard_tb_top.dut.u_hazard_assert.A05_MDBUSY_STALL                 0        0   260455          29707        0          0
+hazard_tb_top.dut.u_hazard_assert.A06_MDBUSY_ID_IE_STALL           0        0   260455          29707        0          0
+hazard_tb_top.dut.u_hazard_assert.A07B_LOADUSE_STALLD_HOLD         0        0   260455            427        0          0
+hazard_tb_top.dut.u_hazard_assert.A07_LOADUSE_ALL_THREE            0        0   260455           4068        0          0
+hazard_tb_top.dut.u_hazard_assert.A08_STALLD_ID_IE_STALL           0        0   260455           5890        0          0
+hazard_tb_top.dut.u_hazard_assert.A09_BUFFER_NO_FREEZE             0        0   260455           1526        0          0
+hazard_tb_top.dut.u_hazard_assert.A10_X0_NO_FORWARD                0        0   260455           8643        0          0
+hazard_tb_top.dut.u_hazard_assert.A11_X0_NO_HAZARD                 0        0   260455           1524        0          0
+hazard_tb_top.dut.u_hazard_assert.A12_LOAD_NO_FORWARD              0        0   260455          66128        0          0
+hazard_tb_top.dut.u_hazard_assert.A13_DEFAULT_ALL_ZERO             0        0   260455           6213        0          0
+hazard_tb_top.dut.u_hazard_assert.A14_FW1_PRECONDITIONS            0        0   260455           3967        0          0
+hazard_tb_top.dut.u_hazard_assert.A15_FW2_PRECONDITIONS            0        0   260455           1176        0          0
+hazard_tb_top.dut.u_hazard_assert.A16_CSR_RAW_HAZARD               0        0   260455            617        0          0
+hazard_tb_top.dut.u_hazard_assert.A17_CSR_ADDR_HAZARD              0        0   260455            961        0          0
 
 Assertions Without Attempts:
                        ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
@@ -69,20 +72,29 @@ uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0       
 Detail Report for Cover Properties
 
 Cover Properties Matches:
-                  COVER PROPERTIES                  CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
-hazard_tb_top.dut.u_hazard_assert.C01_FLUSH_SEEN           0        0    17645   12703          0
-hazard_tb_top.dut.u_hazard_assert.C02_TRAP_SEEN            0        0    17645    7003          0
-hazard_tb_top.dut.u_hazard_assert.C03_PCSRC_SEEN           0        0    17645   12259          0
-hazard_tb_top.dut.u_hazard_assert.C04_MDBUSY_SEEN          0        0    17645    1738          0
-hazard_tb_top.dut.u_hazard_assert.C05_LOADUSE_SEEN         0        0    17645     516          0
-hazard_tb_top.dut.u_hazard_assert.C06_STALLI_SEEN          0        0    17645     982          0
-hazard_tb_top.dut.u_hazard_assert.C07_STALLD_SEEN          0        0    17645     470          0
-hazard_tb_top.dut.u_hazard_assert.C08_BUFFER_SEEN          0        0    17645     206          0
-hazard_tb_top.dut.u_hazard_assert.C09_FW1_SEEN             0        0    17645     730          0
-hazard_tb_top.dut.u_hazard_assert.C10_FW2_SEEN             0        0    17645     106          0
-hazard_tb_top.dut.u_hazard_assert.C11_X0_SEEN              0        0    17645     531          0
-hazard_tb_top.dut.u_hazard_assert.C12_LOAD_NO_FWD          0        0    17645    4766          0
-hazard_tb_top.dut.u_hazard_assert.C13_IDLE_SEEN            0        0    17645     661          0
-hazard_tb_top.dut.u_hazard_assert.C14_A06_VIOLATION        0        0    17645    1738          0
+                      COVER PROPERTIES                       CATEGORY SEVERITY ATTEMPTS MATCHES INCOMPLETE
+hazard_tb_top.dut.u_hazard_assert.C01_FLUSH_SEEN                    0        0   260455  204877          0
+hazard_tb_top.dut.u_hazard_assert.C02_TRAP_SEEN                     0        0   260455  121574          0
+hazard_tb_top.dut.u_hazard_assert.C03_PCSRC_SEEN                    0        0   260455  210773          0
+hazard_tb_top.dut.u_hazard_assert.C04_MDBUSY_SEEN                   0        0   260455   20188          0
+hazard_tb_top.dut.u_hazard_assert.C05_LOADUSE_SEEN                  0        0   260455    4495          0
+hazard_tb_top.dut.u_hazard_assert.C06_STALLI_SEEN                   0        0   260455    2770          0
+hazard_tb_top.dut.u_hazard_assert.C07_STALLD_SEEN                   0        0   260455    5890          0
+hazard_tb_top.dut.u_hazard_assert.C08_BUFFER_SEEN                   0        0   260455    1526          0
+hazard_tb_top.dut.u_hazard_assert.C09_FW1_SEEN                      0        0   260455    3967          0
+hazard_tb_top.dut.u_hazard_assert.C10_FW2_SEEN                      0        0   260455    1176          0
+hazard_tb_top.dut.u_hazard_assert.C11_X0_SEEN                       0        0   260455    8643          0
+hazard_tb_top.dut.u_hazard_assert.C12_LOAD_NO_FWD                   0        0   260455   66128          0
+hazard_tb_top.dut.u_hazard_assert.C13_IDLE_SEEN                     0        0   260455    6213          0
+hazard_tb_top.dut.u_hazard_assert.C14_MD_STALL_OK                   0        0   260455   20188          0
+hazard_tb_top.dut.u_hazard_assert.C15_CSR_RAW_SEEN                  0        0   260455     617          0
+hazard_tb_top.dut.u_hazard_assert.C16_CSR_IMM_NO_HAZARD             0        0   260455    1145          0
+hazard_tb_top.dut.u_hazard_assert.C17_STALLD_PREEMPTS_STALLI        0        0   260455    3066          0
+hazard_tb_top.dut.u_hazard_assert.C18_CSR_ADDR_SEEN                 0        0   260455     961          0
+hazard_tb_top.dut.u_hazard_assert.C19_CSR_DIFF_ADDR                 0        0   260455   53000          0
+hazard_tb_top.dut.u_hazard_assert.C20_CSR_ADDR_AND_RAW              0        0   260455      79          0
+hazard_tb_top.dut.u_hazard_assert.C21_MDREQ_ONLY                    0        0   260455    9519          0
+hazard_tb_top.dut.u_hazard_assert.C22_LU_STALLD_HIGH                0        0   260455     427          0
+hazard_tb_top.dut.u_hazard_assert.C23_LU_STALLD_LOW                 0        0   260455    4068          0
 
 

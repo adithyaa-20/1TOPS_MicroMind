@@ -2713,6 +2713,11 @@ void  rmaPropagate12_r_simv_ide_daidir (UB  * pcode);
 void  rmaPropagate12_wn_simv_ide_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate13_simv_ide_daidir (UB  * pcode, scalar  val);
 void  rmaPropagate14_simv_ide_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate15_p_simv_ide_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate15_simv_ide_daidir (UB  * pcode, scalar  val);
+void  rmaPropagate15_f_simv_ide_daidir (UB  * pcode, scalar  val, U  I616, scalar  * I1418, U  did);
+void  rmaPropagate15_r_simv_ide_daidir (UB  * pcode);
+void  rmaPropagate15_wn_simv_ide_daidir (UB  * pcode, scalar  val);
 void  schedNewEvent (struct dummyq_struct * I1403, EBLK  * I1398, U  I624);
 #ifdef __cplusplus
 }

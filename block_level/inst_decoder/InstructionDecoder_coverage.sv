@@ -21,6 +21,7 @@ class InstructionDecoder_coverage extends uvm_subscriber #(InstructionDecoder_se
             bins lui    = {`OPCODE_LUI};
             bins auipc  = {`OPCODE_AUIPC};
             bins jal    = {`OPCODE_JAL};
+            bins fence  = {`OPCODE_FENCE};
             ignore_bins system = {`OPCODE_SYSTEM};
             bins others = default;
         }
@@ -54,6 +55,18 @@ class InstructionDecoder_coverage extends uvm_subscriber #(InstructionDecoder_se
             bins csrrsi  = {`FUNCT3_6};
             bins csrrci  = {`FUNCT3_7};
             bins illegal_fn3 = {3'd4};
+        }
+
+        // FENCE (fn3=000) vs FENCE.I (fn3=001) sub-encoding. Gated on
+        // the decoded op_code (not the raw opcode field): unlike
+        // JALR/SYSTEM, OPCODE_FENCE has no illegal sub-path in this
+        // RTL, so op_code always takes the FENCE value whenever the
+        // raw opcode is FENCE - gating on either is equivalent here,
+        // but op_code is used for consistency with cp_fn3_rtype above.
+        cp_fn3_fence: coverpoint item.fn_3 iff (item.op_code == `OPCODE_FENCE) {
+            bins fence    = {3'b000};
+            bins fence_i  = {3'b001};
+            bins others   = default;
         }
 
         cp_privileged: coverpoint {item.ecall, item.ebreak, item.mret} {
@@ -93,11 +106,12 @@ class InstructionDecoder_coverage extends uvm_subscriber #(InstructionDecoder_se
             bins nonzero = {[1:31]};
         }
 
-        // Only JALR, SYSTEM, and the unrecognized-opcode ("others")
-        // bucket have any legality branching in this decoder. Every
-        // other opcode is unconditionally legal, and "others" is
+        // JALR, SYSTEM, and the unrecognized-opcode ("others") bucket
+        // are the only cases with legality branching in this decoder.
+        // Every other opcode - including FENCE, which is unconditionally
+        // legal in this RTL - is unconditionally legal, and "others" is
         // unconditionally illegal, so those cross cells can never be
-        // hit — excluded rather than left as permanent coverage holes.
+        // hit - excluded rather than left as permanent coverage holes.
         cross cp_opcode, cp_illegal {
             ignore_bins unreachable =
                 binsof(cp_opcode.rtype)  && binsof(cp_illegal.illegal) ||
@@ -108,6 +122,7 @@ class InstructionDecoder_coverage extends uvm_subscriber #(InstructionDecoder_se
                 binsof(cp_opcode.lui)    && binsof(cp_illegal.illegal) ||
                 binsof(cp_opcode.auipc)  && binsof(cp_illegal.illegal) ||
                 binsof(cp_opcode.jal)    && binsof(cp_illegal.illegal) ||
+                binsof(cp_opcode.fence)  && binsof(cp_illegal.illegal) ||
                 binsof(cp_opcode.jalr)   && binsof(cp_illegal.illegal) ||
                 binsof(cp_opcode.system) && binsof(cp_illegal.illegal) ||
                 binsof(cp_opcode.others) && binsof(cp_illegal.legal);

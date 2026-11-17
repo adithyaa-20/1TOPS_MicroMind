@@ -3,7 +3,7 @@ Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 -timescale=1ns/1ps +incdir+../c
 IdIeRegister_tb_top.sv -debug_access+all -cm line+cond+fsm+tgl+branch+assert -cm_hier \
 coverage_exclude.cfg +define+UVM_NO_DPI -o simv_ide -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Wed Jul 22 09:13:52 2026
+         Version U-2023.03_Full64 -- Sat Aug 29 15:29:44 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -442,7 +442,7 @@ Warning-[VCM-HFUFR] Hier Config: regions not found
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 
 Warning-[INTFDV] VCD dumping of interface/program/package
-IdIeRegister_tb_top.sv, 142
+IdIeRegister_tb_top.sv, 152
   Selective VCD dumping of interface 'IdIeRegister_if' is not supported.  
   Selective VCD dumping for interfaces, packages and programs is not 
   supported.
@@ -452,33 +452,21 @@ IdIeRegister_tb_top.sv, 142
 Starting vcs inline pass...
 11 modules and 0 UDP read.
 recompiling package vcs_paramclassrepository
-recompiling package _vcs_DPI_package
-recompiling package uvm_pkg
-recompiling package _vcs_msglog
-recompiling module uvm_custom_install_recording
 recompiling module uvm_custom_install_verdi_recording
-recompiling package riscv_pkg
-recompiling module IdIeRegister
 recompiling module IdIeRegister_if
-recompiling module IdIeRegister_assertions
-recompiling module IdIeRegister_tb_top
-All of 11 modules done
+3 of 11 modules done
+	However, due to incremental compilation, only 3 modules need to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
-g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
--c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/dpi/uvm_dpi.cc
-g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/mnt/tools/Synopsys/vcs/vcs/U-2023.03/include \
--c /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp \
-
 if [ -x ../simv_ide ]; then chmod a-x ../simv_ide; fi
 g++  -o ../simv_ide      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_ide.daidir -Wl,-rpath=./simv_ide.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_193343_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
-rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
--lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a -luclinative \
-/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
+_1886438_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
+-lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
+-luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
 -lvcsucli    -Wl,-no-whole-archive       ./../simv_ide.daidir/vc_hdrs.o  _vcs_pli_stub_.o \
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_ide up to date
-CPU time: 4.931 seconds to compile + .138 seconds to elab + .392 seconds to link
+CPU time: 3.763 seconds to compile + .139 seconds to elab + .204 seconds to link

@@ -83,15 +83,15 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
 <td><a href="#var_tbl_$unit::InstructionDecoder_coverage::cg_decoder" >Variables</a></td>
-<td class="rt">49</td>
+<td class="rt">52</td>
 <td class="rt">0</td>
-<td class="rt">49</td>
+<td class="rt">52</td>
 <td class="rt">100.00</td>
 </tr><tr class="s10">
 <td><a href="#crs_tbl_$unit::InstructionDecoder_coverage::cg_decoder" >Crosses</a></td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">0</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -102,9 +102,9 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">VARIABLE</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>AUTO BIN MAX</td><td>COMMENT</td></tr><tr class="s10">
 <td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_opcode"  onclick="checkLink(this)" target="detailFrame">cp_opcode</a></td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">0</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">100.00</td>
 <td class="rt">100</td>
 <td class="rt">1</td>
@@ -149,6 +149,17 @@ $(document).ready(function () {
 <td class="rt">8</td>
 <td class="rt">0</td>
 <td class="rt">8</td>
+<td class="rt">100.00</td>
+<td class="rt">100</td>
+<td class="rt">1</td>
+<td class="rt">1</td>
+<td class="rt">0</td>
+<td></td>
+</tr><tr class="s10">
+<td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence"  onclick="checkLink(this)" target="detailFrame">cp_fn3_fence</a></td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
 <td class="rt">100.00</td>
 <td class="rt">100</td>
 <td class="rt">1</td>
@@ -230,9 +241,9 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">CROSS</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>GOAL</td><td>WEIGHT</td><td>AT LEAST</td><td>PRINT MISSING</td><td>COMMENT</td></tr><tr class="s10">
 <td><a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cg_decoder_cc"  onclick="checkLink(this)" target="detailFrame">cg_decoder_cc</a></td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">0</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">100.00</td>
 <td class="rt">100</td>
 <td class="rt">1</td>
@@ -253,9 +264,9 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
 <td>User Defined Bins</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">0</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">100.00</td>
 </tr></table><br clear=all>
 <br clear=all>
@@ -268,7 +279,7 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
 <td>others</td>
-<td class="rt">148</td>
+<td class="rt">96</td>
 <td>Excluded</td>
 </tr><tr class="wht">
 <td>system</td>
@@ -281,12 +292,16 @@ $(document).ready(function () {
 <table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>fence</td>
+<td class="rt">29</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
 <td>jal</td>
-<td class="rt">27</td>
+<td class="rt">26</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>auipc</td>
-<td class="rt">20</td>
+<td class="rt">16</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>lui</td>
@@ -294,11 +309,11 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>btype</td>
-<td class="rt">22</td>
+<td class="rt">21</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>stype</td>
-<td class="rt">18</td>
+<td class="rt">15</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>jalr</td>
@@ -306,11 +321,11 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>ltype</td>
-<td class="rt">27</td>
+<td class="rt">23</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>itype</td>
-<td class="rt">21</td>
+<td class="rt">17</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>rtype</td>
@@ -341,11 +356,11 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>illegal</td>
-<td class="rt">109</td>
+<td class="rt">100</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>legal</td>
-<td class="rt">240</td>
+<td class="rt">252</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -388,7 +403,7 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>fn3_vals_4</td>
-<td class="rt">1</td>
+<td class="rt">2</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>fn3_vals_5</td>
@@ -396,7 +411,7 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>fn3_vals_6</td>
-<td class="rt">7</td>
+<td class="rt">6</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>fn3_vals_7</td>
@@ -468,7 +483,7 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>illegal_fn3</td>
-<td class="rt">5</td>
+<td class="rt">4</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>csrrci</td>
@@ -497,6 +512,47 @@ $(document).ready(function () {
 </tr><tr class="s10">
 <td>priv</td>
 <td class="rt">10</td>
+<td class="rt">1</td>
+</tr></table><br clear=all>
+<hr>
+<br clear=all>
+<a name="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence"></a><span class="repname" id="inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence">Summary for Variable cp_fn3_fence</span>
+<br clear=all>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td></tr><tr class="s10">
+<td>User Defined Bins</td>
+<td class="rt">2</td>
+<td class="rt">0</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>User Defined Bins for cp_fn3_fence</span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Excluded/Illegal bins</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td class="alfsrt">STATUS</td></tr><tr class="wht">
+<td>others</td>
+<td class="rt">23</td>
+<td>Excluded</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Covered bins</span>
+<br clear=all>
+<table align=left class="sortable">
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>fence_i</td>
+<td class="rt">3</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
+<td>fence</td>
+<td class="rt">3</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -535,7 +591,7 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>none</td>
-<td class="rt">346</td>
+<td class="rt">349</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -566,7 +622,7 @@ $(document).ready(function () {
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>off</td>
-<td class="rt">320</td>
+<td class="rt">323</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -679,11 +735,11 @@ $(document).ready(function () {
 <tr class="sortablehead">
 <td class="alfsrt">NAME</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
 <td>neg</td>
-<td class="rt">61</td>
+<td class="rt">55</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>pos</td>
-<td class="rt">63</td>
+<td class="rt">56</td>
 <td class="rt">1</td>
 </tr></table><br clear=all>
 <hr>
@@ -727,16 +783,16 @@ Samples crossed: cp_opcode cp_illegal<br clear=all>
 <tr class="sortablehead">
 <td class="alfsrt">CATEGORY</td><td>EXPECTED</td><td>UNCOVERED</td><td>COVERED</td><td>PERCENT</td><td>MISSING</td></tr><tr class="s10">
 <td>TOTAL</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">0</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">100.00</td>
 <td></td>
 </tr><tr class="s10">
 <td>Automatically Generated Cross Bins</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">0</td>
-<td class="rt">9</td>
+<td class="rt">10</td>
 <td class="rt">100.00</td>
 <td></td>
 </tr><tr class="wht">
@@ -756,14 +812,19 @@ Samples crossed: cp_opcode cp_illegal<br clear=all>
 <table align=left class="sortable">
 <tr class="sortablehead">
 <td class="alfsrt">cp_opcode</td><td class="alfsrt">cp_illegal</td><td>COUNT</td><td>AT LEAST</td></tr><tr class="s10">
+<td>fence</td>
+<td>legal</td>
+<td class="rt">29</td>
+<td class="rt">1</td>
+</tr><tr class="s10">
 <td>jal</td>
 <td>legal</td>
-<td class="rt">27</td>
+<td class="rt">26</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>auipc</td>
 <td>legal</td>
-<td class="rt">20</td>
+<td class="rt">16</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>lui</td>
@@ -773,12 +834,12 @@ Samples crossed: cp_opcode cp_illegal<br clear=all>
 </tr><tr class="s10">
 <td>btype</td>
 <td>legal</td>
-<td class="rt">22</td>
+<td class="rt">21</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>stype</td>
 <td>legal</td>
-<td class="rt">18</td>
+<td class="rt">15</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>jalr</td>
@@ -788,12 +849,12 @@ Samples crossed: cp_opcode cp_illegal<br clear=all>
 </tr><tr class="s10">
 <td>ltype</td>
 <td>legal</td>
-<td class="rt">27</td>
+<td class="rt">23</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>itype</td>
 <td>legal</td>
-<td class="rt">21</td>
+<td class="rt">17</td>
 <td class="rt">1</td>
 </tr><tr class="s10">
 <td>rtype</td>
@@ -829,6 +890,8 @@ Samples crossed: cp_opcode cp_illegal<br clear=all>
       <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn7_rtype">Variable : cp_fn7_rtype</a>    </li>
     <li>
       <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_system">Variable : cp_fn3_system</a>    </li>
+    <li>
+      <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_fn3_fence">Variable : cp_fn3_fence</a>    </li>
     <li>
       <a href="#inst_tag_$unit::InstructionDecoder_coverage::cg_decoder.cp_privileged">Variable : cp_privileged</a>    </li>
     <li>

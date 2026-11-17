@@ -43,6 +43,8 @@ class IdIeRegister_monitor extends uvm_monitor;
         item.pc_out_id     = vif.mon_cb.pc_out_id;
         item.imm_ex_id     = vif.mon_cb.imm_ex_id;
         item.pc_next_id    = vif.mon_cb.pc_next_id;
+        item.fw_1_id       = vif.mon_cb.fw_1_id;   // <-- new
+        item.fw_2_id       = vif.mon_cb.fw_2_id;   // <-- new
         item.id_ie_flush   = vif.mon_cb.id_ie_flush;
         item.id_ie_stall   = vif.mon_cb.id_ie_stall;
 
@@ -60,6 +62,9 @@ class IdIeRegister_monitor extends uvm_monitor;
         item.pc_out_ie     = vif.mon_cb.pc_out_ie;
         item.imm_ex_ie     = vif.mon_cb.imm_ex_ie;
         item.pc_next_ie    = vif.mon_cb.pc_next_ie;
+        item.fw_1_ie       = vif.mon_cb.fw_1_ie;   // <-- added: was missing, caused SB_MISMATCH
+        item.fw_2_ie       = vif.mon_cb.fw_2_ie;   // <-- added: was missing, caused SB_MISMATCH
+	item.reg_wr_commit = vif.mon_cb.reg_wr_commit;
 
         item.rst_n_sampled = vif.rst_n;
 

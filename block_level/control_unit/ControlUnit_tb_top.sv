@@ -9,6 +9,7 @@ import riscv_pkg::*;
 `include "ControlUnit_seq_item.sv"
 `include "ControlUnit_sequencer.sv"
 `include "ControlUnit_seq.sv"
+`include "ControlUnit_seq_ext.sv"
 `include "ControlUnit_driver.sv"
 `include "ControlUnit_monitor.sv"
 `include "ControlUnit_scoreboard.sv"
@@ -102,13 +103,20 @@ module cu_tb_top;
 
     // ─────────────────────────────────────────────────────────
     // SIMULATION WATCHDOG
+    // Default budget is `MAX_SIM_CYCLES. The exhaustive tests drive
+    // 131,072 vectors (several clocks each), so the run script passes
+    // +MAX_CYCLES=<n> to raise the limit per test. Hitting the watchdog
+    // is a UVM_FATAL -> the test is reported FAILED (never PASS).
     // ─────────────────────────────────────────────────────────
     // VCS coverage off
+    longint unsigned max_cycles;
     initial begin
-        #(`MAX_SIM_CYCLES * `CLK_PERIOD);
+        max_cycles = `MAX_SIM_CYCLES;
+        void'($value$plusargs("MAX_CYCLES=%d", max_cycles));
+        #(max_cycles * `CLK_PERIOD);
         `uvm_fatal("WATCHDOG",
-            $sformatf("Simulation exceeded %0d cycles — ABORT",
-                      `MAX_SIM_CYCLES))
+            $sformatf("Simulation exceeded %0d cycles — ABORT (raise with +MAX_CYCLES=<n>)",
+                      max_cycles))
         $finish;
     end
     // VCS coverage on

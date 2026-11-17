@@ -331,9 +331,9 @@ ResultMux_if.sv
 ResultMux_assertion.sv
 ResultMux_tb_top.sv
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdstub.tab
-39
+50
 which_declare=declare -f
-XDG_SESSION_ID=122
+XDG_SESSION_ID=87
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -352,9 +352,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/0
-SSH_CONNECTION=10.11.17.17 55474 10.11.17.175 22
-SSH_CLIENT=10.11.17.17 55474 22
+SSH_TTY=/dev/pts/2
+SSH_CONNECTION=127.0.0.1 45582 127.0.0.1 22
+SSH_CLIENT=127.0.0.1 45582 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -363,28 +363,39 @@ SELINUX_ROLE_REQUESTED=
 SELINUX_LEVEL_REQUESTED=
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
+RISCV_OBJCOPY=/home/tops/riscv/bin/riscv32-unknown-elf-objcopy
+RISCV_GCC=/home/tops/riscv/bin/riscv32-unknown-elf-gcc
+RISCV=/home/tops/riscv
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
 LC_ALL=C
 HISTCONTROL=ignoredups
 GDK_BACKEND=x11
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-Br1UmZWio2,guid=b8fff7ab3d7c5abd13d8be0c6a2b7bd7
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-7UooJJBkA8,guid=12c0aa5d3500446097db95e56ae44622
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
 162
-1781161011 ResultMux_test.sv
-1781161360 ResultMux_seq.sv
-1781160996 ResultMux_env.sv
-1781160950 ResultMux_agent.sv
-1781161354 ResultMux_scoreboard.sv
-1781161978 ResultMux_coverage.sv
-1781160882 ResultMux_monitor.sv
-1781160853 ResultMux_driver.sv
-1781160967 ResultMux_sequencer.sv
-1781160814 ResultMux_seq_item.sv
-1781160315 header.vh
+1793345111 ResultMux_test.sv
+1793345091 ResultMux_seq.sv
+1781237330 ResultMux_env.sv
+1781237330 ResultMux_agent.sv
+1781237330 ResultMux_scoreboard.sv
+1793345129 ResultMux_coverage.sv
+1781237330 ResultMux_monitor.sv
+1781237330 ResultMux_driver.sv
+1781237330 ResultMux_sequencer.sv
+1781237330 ResultMux_seq_item.sv
+1789463531 header.vh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/vcs_uvm_alt.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/reg/snps_uvm_reg_bank.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/reg/sequences/uvm_reg_mem_hdl_paths_seq.svh
@@ -529,10 +540,10 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_global_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_version_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh
-1781161924 ResultMux_tb_top.sv
-1781161954 ResultMux_assertion.sv
-1781160832 ResultMux_if.sv
-1781160499 ResultMux.v
+1793345151 ResultMux_tb_top.sv
+1781237330 ResultMux_assertion.sv
+1781237330 ResultMux_if.sv
+1786948547 ResultMux.v
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_pkg.sv
 1677384585 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/include/cm_vcsd.tab
 1677384340 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdstub.tab
@@ -543,5 +554,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1781236149 simv_resultmux.daidir
+1793345160 simv_resultmux.daidir
 -1 partitionlib

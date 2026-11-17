@@ -37,7 +37,7 @@ Name                                            Attempts Real Successes Failures
 Module : TrapHandler_assertion
 ===============================================================================
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 99.92 --     --      99.84 --     100.00 
+ 97.04 --     100.00  91.12 --     100.00 
 
 Source File(s) : 
 
@@ -46,23 +46,266 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                            
- 99.92 --     --      99.84 --     100.00 TrapHandler_tb_top.dut.u_assert 
+ 97.04 --     100.00  91.12 --     100.00 TrapHandler_tb_top.dut.u_assert 
 
 
 
 -------------------------------------------------------------------------------
+Cond Coverage for Module : TrapHandler_assertion
+
+               Total   Covered  Percent
+Conditions         99       99   100.00
+Logical            99       99   100.00
+Non-Logical         0        0
+Event               0        0
+
+ LINE       44
+ EXPRESSION (irq_external && global_mie && ((|(mie_bits & 32'h00000800))))
+             ------1-----    -----2----    ---------------3--------------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       45
+ EXPRESSION (irq_timer && global_mie && ((|(mie_bits & 32'h00000080))))
+             ----1----    -----2----    ---------------3--------------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       46
+ EXPRESSION (irq_software && global_mie && ((|(mie_bits & 32'h00000008))))
+             ------1-----    -----2----    ---------------3--------------
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       47
+ EXPRESSION (ext_en | tmr_en | sw_en)
+             ---1--   ---2--   --3--
+
+-1- -2- -3- Status
+ 0   0   0  Covered
+ 0   0   1  Covered
+ 0   1   0  Covered
+ 1   0   0  Covered
+
+ LINE       50
+ EXPRESSION (((!ext_en)) && tmr_en)
+             -----1-----    ---2--
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       51
+ EXPRESSION (((!ext_en)) && ((!tmr_en)) && sw_en)
+             -----1-----    -----2-----    --3--
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       52
+ EXPRESSION (((!any_irq)) && instruction_access_fault)
+             ------1-----    ------------2-----------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       53
+ EXPRESSION (((!any_irq)) && ((!instruction_access_fault)) && illegal_inst)
+             ------1-----    --------------2--------------    ------3-----
+
+-1- -2- -3- Status
+ 0   1   1  Covered
+ 1   0   1  Covered
+ 1   1   0  Covered
+ 1   1   1  Covered
+
+ LINE       54
+ EXPRESSION (((!any_irq)) && ((!instruction_access_fault)) && ((!illegal_inst)) && misalign_load)
+             ------1-----    --------------2--------------    --------3--------    ------4------
+
+-1- -2- -3- -4- Status
+ 0   1   1   1  Covered
+ 1   0   1   1  Covered
+ 1   1   0   1  Covered
+ 1   1   1   0  Covered
+ 1   1   1   1  Covered
+
+ LINE       55
+ EXPRESSION (((!any_irq)) && ((!instruction_access_fault)) && ((!illegal_inst)) && ((!misalign_load)) && misalign_store)
+             ------1-----    --------------2--------------    --------3--------    ---------4--------    -------5------
+
+-1- -2- -3- -4- -5- Status
+ 0   1   1   1   1  Covered
+ 1   0   1   1   1  Covered
+ 1   1   0   1   1  Covered
+ 1   1   1   0   1  Covered
+ 1   1   1   1   0  Covered
+ 1   1   1   1   1  Covered
+
+ LINE       57
+ EXPRESSION (((!any_irq)) && ((!instruction_access_fault)) && ((!illegal_inst)) && ((!misalign_load)) && ((!misalign_store)) && load_fault)
+             ------1-----    --------------2--------------    --------3--------    ---------4--------    ---------5---------    -----6----
+
+-1- -2- -3- -4- -5- -6- Status
+ 0   1   1   1   1   1  Covered
+ 1   0   1   1   1   1  Covered
+ 1   1   0   1   1   1  Covered
+ 1   1   1   0   1   1  Covered
+ 1   1   1   1   0   1  Covered
+ 1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1  Covered
+
+ LINE       59
+ EXPRESSION (((!any_irq)) && ((!instruction_access_fault)) && ((!illegal_inst)) && ((!misalign_load)) && ((!misalign_store)) && ((!load_fault)) && store_fault)
+             ------1-----    --------------2--------------    --------3--------    ---------4--------    ---------5---------    -------6-------    -----7-----
+
+-1- -2- -3- -4- -5- -6- -7- Status
+ 0   1   1   1   1   1   1  Covered
+ 1   0   1   1   1   1   1  Covered
+ 1   1   0   1   1   1   1  Covered
+ 1   1   1   0   1   1   1  Covered
+ 1   1   1   1   0   1   1  Covered
+ 1   1   1   1   1   0   1  Covered
+ 1   1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1   1  Covered
+
+ LINE       61
+ EXPRESSION 
+ Number  Term
+      1  ((!any_irq)) && 
+      2  ((!instruction_access_fault)) && 
+      3  ((!illegal_inst)) && 
+      4  ((!misalign_load)) && 
+      5  ((!misalign_store)) && 
+      6  ((!load_fault)) && 
+      7  ((!store_fault)) && 
+      8  instruction_address_misalign)
+
+-1- -2- -3- -4- -5- -6- -7- -8- Status
+ 0   1   1   1   1   1   1   1  Covered
+ 1   0   1   1   1   1   1   1  Covered
+ 1   1   0   1   1   1   1   1  Covered
+ 1   1   1   0   1   1   1   1  Covered
+ 1   1   1   1   0   1   1   1  Covered
+ 1   1   1   1   1   0   1   1  Covered
+ 1   1   1   1   1   1   0   1  Covered
+ 1   1   1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1   1   1  Covered
+
+ LINE       63
+ EXPRESSION 
+ Number  Term
+      1  ((!any_irq)) && 
+      2  ((!instruction_access_fault)) && 
+      3  ((!illegal_inst)) && 
+      4  ((!misalign_load)) && 
+      5  ((!misalign_store)) && 
+      6  ((!load_fault)) && 
+      7  ((!store_fault)) && 
+      8  ((!instruction_address_misalign)) && 
+      9  ecall)
+
+-1- -2- -3- -4- -5- -6- -7- -8- -9- Status
+ 0   1   1   1   1   1   1   1   1  Covered
+ 1   0   1   1   1   1   1   1   1  Covered
+ 1   1   0   1   1   1   1   1   1  Covered
+ 1   1   1   0   1   1   1   1   1  Covered
+ 1   1   1   1   0   1   1   1   1  Covered
+ 1   1   1   1   1   0   1   1   1  Covered
+ 1   1   1   1   1   1   0   1   1  Covered
+ 1   1   1   1   1   1   1   0   1  Covered
+ 1   1   1   1   1   1   1   1   0  Covered
+ 1   1   1   1   1   1   1   1   1  Covered
+
+ LINE       66
+ EXPRESSION 
+ Number  Term
+      1  ((!any_irq)) && 
+      2  ((!instruction_access_fault)) && 
+      3  ((!illegal_inst)) && 
+      4  ((!misalign_load)) && 
+      5  ((!misalign_store)) && 
+      6  ((!load_fault)) && 
+      7  ((!store_fault)) && 
+      8  ((!instruction_address_misalign)) && 
+      9  ((!ecall)) && 
+     10  ebreak)
+
+-1- -2- -3- -4- -5- -6- -7- -8- -9- -10- Status
+ 0   1   1   1   1   1   1   1   1    1  Covered
+ 1   0   1   1   1   1   1   1   1    1  Covered
+ 1   1   0   1   1   1   1   1   1    1  Covered
+ 1   1   1   0   1   1   1   1   1    1  Covered
+ 1   1   1   1   0   1   1   1   1    1  Covered
+ 1   1   1   1   1   0   1   1   1    1  Covered
+ 1   1   1   1   1   1   0   1   1    1  Covered
+ 1   1   1   1   1   1   1   0   1    1  Covered
+ 1   1   1   1   1   1   1   1   0    1  Covered
+ 1   1   1   1   1   1   1   1   1    0  Covered
+ 1   1   1   1   1   1   1   1   1    1  Covered
+
+ LINE       70
+ EXPRESSION (instruction_access_fault | illegal_inst | misalign_load | misalign_store | load_fault | store_fault | instruction_address_misalign | ecall | ebreak)
+             ------------1-----------   ------2-----   ------3------   -------4------   -----5----   -----6-----   --------------7-------------   --8--   ---9--
+
+-1- -2- -3- -4- -5- -6- -7- -8- -9- Status
+ 0   0   0   0   0   0   0   0   0  Covered
+ 0   0   0   0   0   0   0   0   1  Covered
+ 0   0   0   0   0   0   0   1   0  Covered
+ 0   0   0   0   0   0   1   0   0  Covered
+ 0   0   0   0   0   1   0   0   0  Covered
+ 0   0   0   0   1   0   0   0   0  Covered
+ 0   0   0   1   0   0   0   0   0  Covered
+ 0   0   1   0   0   0   0   0   0  Covered
+ 0   1   0   0   0   0   0   0   0  Covered
+ 1   0   0   0   0   0   0   0   0  Covered
+
+ LINE       72
+ EXPRESSION (any_irq | any_exc)
+             ---1---   ---2---
+
+-1- -2- Status
+ 0   0  Covered
+ 0   1  Covered
+ 1   0  Covered
+
+-------------------------------------------------------------------------------
 Toggle Coverage for Module : TrapHandler_assertion
                 Total Covered Percent 
-Totals          30    29      96.67   
-Total Bits      630   629     99.84   
-Total Bits 0->1 315   315     100.00  
-Total Bits 1->0 315   314     99.68   
+Totals          50    48      96.00   
+Total Bits      732   667     91.12   
+Total Bits 0->1 366   334     91.26   
+Total Bits 1->0 366   333     90.98   
 
                               
-Ports          30  29  96.67  
-Port Bits      630 629 99.84  
-Port Bits 0->1 315 315 100.00 
-Port Bits 1->0 315 314 99.68  
+Ports          31  30  96.77  
+Port Bits      632 631 99.84  
+Port Bits 0->1 316 316 100.00 
+Port Bits 1->0 316 315 99.68  
+
+                               
+Signals          19  18 94.74  
+Signal Bits      100 36 36.00  
+Signal Bits 0->1 50  18 36.00  
+Signal Bits 1->0 50  18 36.00  
 
 Port Details
                              Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -90,6 +333,7 @@ instruction_address_misalign Yes    Yes         Yes         INPUT
 mie_bits[31:0]               Yes    Yes         Yes         INPUT     
 trap_flush                   Yes    Yes         Yes         INPUT     
 trap_taken                   Yes    Yes         Yes         INPUT     
+ie_trap                      Yes    Yes         Yes         INPUT     
 exception_taken              Yes    Yes         Yes         INPUT     
 exception_code[3:0]          Yes    Yes         Yes         INPUT     
 interrupt_taken              Yes    Yes         Yes         INPUT     
@@ -97,14 +341,36 @@ interrupt_code[3:0]          Yes    Yes         Yes         INPUT
 pc_location[31:0]            Yes    Yes         Yes         INPUT     
 mtval_data[31:0]             Yes    Yes         Yes         INPUT     
 
+Signal Details
+           Toggle Toggle 1->0 Toggle 0->1 
+ext_en     Yes    Yes         Yes         
+tmr_en     Yes    Yes         Yes         
+sw_en      Yes    Yes         Yes         
+any_irq    Yes    Yes         Yes         
+sel_ext    Yes    Yes         Yes         
+sel_tmr    Yes    Yes         Yes         
+sel_sw     Yes    Yes         Yes         
+sel_iaf    Yes    Yes         Yes         
+sel_ill    Yes    Yes         Yes         
+sel_ml     Yes    Yes         Yes         
+sel_ms     Yes    Yes         Yes         
+sel_lf     Yes    Yes         Yes         
+sel_sf     Yes    Yes         Yes         
+sel_iam    Yes    Yes         Yes         
+sel_ec     Yes    Yes         Yes         
+sel_eb     Yes    Yes         Yes         
+any_exc    Yes    Yes         Yes         
+any_src    Yes    Yes         Yes         
+ZERO[31:0] No     No          No          
+
 
 -------------------------------------------------------------------------------
 Assert Coverage for Module : TrapHandler_assertion
                  Total Attempted Percent Succeeded/Matched Percent 
-Assertions       16    16        100.00  16                100.00  
+Assertions       18    18        100.00  18                100.00  
 Cover properties 0     0                 0                         
 Cover sequences  0     0                 0                         
-Total            16    16        100.00  16                100.00  
+Total            18    18        100.00  18                100.00  
 
 
 
@@ -113,22 +379,24 @@ Total            16    16        100.00  16                100.00
 Assertion Details
 
 Name                   Attempts Real Successes Failures Incomplete 
-A_EBREAK_CODE          1682     69             0        0          
-A_ECALL_CODE           1682     60             0        0          
-A_EXC_INT_MUTEX        1682     1681           0        0          
-A_EXT_IRQ_CODE         1682     52             0        0          
-A_IAM_MTVAL            1682     256            0        0          
-A_ILLEGAL_MTVAL        1682     182            0        0          
-A_LOAD_FAULT_MTVAL     1682     50             0        0          
-A_MASKED_WHEN_MIE_OFF  1682     465            0        0          
-A_MISALIGN_LOAD_MTVAL  1682     182            0        0          
-A_MISALIGN_STORE_MTVAL 1682     70             0        0          
-A_NO_SOURCE_NO_TRAP    1682     466            0        0          
-A_PC_LOCATION          1682     1215           0        0          
-A_STORE_FAULT_MTVAL    1682     52             0        0          
-A_SW_IRQ_CODE          1682     30             0        0          
-A_TMR_IRQ_CODE         1682     26             0        0          
-A_TRAP_FLUSH_EQ_TAKEN  1682     1681           0        0          
+A_EBREAK               110546   3974           0        0          
+A_ECALL                110546   6746           0        0          
+A_EXC_INT_MUTEX        110546   110510         0        0          
+A_EXT_IRQ              110546   8592           0        0          
+A_IAF                  110546   16546          0        0          
+A_IAM                  110546   13872          0        0          
+A_IE_TRAP_IMPLIES_TRAP 110546   49174          0        0          
+A_ILLEGAL              110546   28112          0        0          
+A_LOAD_FAULT           110546   2910           0        0          
+A_MASKED_WHEN_MIE_OFF  110546   32764          0        0          
+A_MISALIGN_LOAD        110546   5870           0        0          
+A_MISALIGN_STORE       110546   4012           0        0          
+A_NO_TRAP_DEFAULTS     110546   5958           0        0          
+A_STORE_FAULT          110546   2224           0        0          
+A_SW_IRQ               110546   5146           0        0          
+A_TMR_IRQ              110546   6548           0        0          
+A_TRAP_FLUSH_EQ_TAKEN  110546   110510         0        0          
+A_TRAP_IFF_SOURCE      110546   110510         0        0          
 
 
 -------------------------------------------------------------------------------
@@ -139,19 +407,19 @@ Module Instance : TrapHandler_tb_top.dut.u_assert
 Instance :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 99.92 --     --      99.84 --     100.00 
+ 97.04 --     100.00  91.12 --     100.00 
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 99.92 --     --      99.84 --     100.00 
+ 97.04 --     100.00  91.12 --     100.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME                  
- 99.92 --     --      99.84 --     100.00 TrapHandler_assertion 
+ 97.04 --     100.00  91.12 --     100.00 TrapHandler_assertion 
 
 
 Parent : 
@@ -190,197 +458,224 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 Line Coverage for Module : TrapHandler
 
              Line No.   Total   Covered  Percent
-TOTAL                      104      104   100.00
-ALWAYS             41      104      104   100.00
+TOTAL                      113      113   100.00
+ALWAYS             42      113      113   100.00
 
-40                      
-41         1/1              trap_taken      = 1'b0;
-42         1/1              trap_flush      = 1'b0;
-43         1/1              exception_taken = 1'b0;
-44         1/1              exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
-45         1/1              interrupt_taken = 1'b0;
-46         1/1              interrupt_code  = 4'd0;
-47         1/1              pc_location     = {DATA_WIDTH{1'b0}};
-48         1/1              mtval_data      = {DATA_WIDTH{1'b0}};
-49                      
-50                          // External Interrupt //
+41                      
+42         1/1              trap_taken      = 1'b0;
+43         1/1              trap_flush      = 1'b0;
+44         1/1              ie_trap         = 1'b0;
+45         1/1              exception_taken = 1'b0;
+46         1/1              exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
+47         1/1              interrupt_taken = 1'b0;
+48         1/1              interrupt_code  = 4'd0;
+49         1/1              pc_location     = {DATA_WIDTH{1'b0}};
+50         1/1              mtval_data      = {DATA_WIDTH{1'b0}};
 51                      
-52         1/1              if (irq_external == 1'b1 && global_mie == 1'b1 &&
-53                             (mie_bits == `MIE || mie_bits == `MEIE))
-54                          begin
-55         1/1                  trap_taken      = 1'b1;
-56         1/1                  trap_flush      = 1'b1;
-57         1/1                  exception_taken = 1'b0;
-58         1/1                  interrupt_taken = 1'b1;
-59         1/1                  interrupt_code  = `EXTERNAL_INTERRUPT;
-60         1/1                  pc_location     = id_ex_pc_out;
-61         1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
-62                          end
-63                      
-64                          // Timer Interrupt //
-65                      
-66         1/1              else if (irq_timer == 1'b1 && global_mie == 1'b1 &&
-67                                  (mie_bits == `MIE || mie_bits == `MTIE))
-68                          begin
-69         1/1                  trap_taken      = 1'b1;
-70         1/1                  trap_flush      = 1'b1;
-71         1/1                  exception_taken = 1'b0;
-72         1/1                  interrupt_taken = 1'b1;
-73         1/1                  interrupt_code  = `TIMER_INTERRUPT;
-74         1/1                  pc_location     = id_ex_pc_out;
-75         1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
-76                          end
-77                      
-78                          // Software Interrupt //
-79                      
-80         1/1              else if (irq_software == 1'b1 && global_mie == 1'b1 &&
-81                                  (mie_bits == `MIE || mie_bits == `MSIE))
-82                          begin
-83         1/1                  trap_taken      = 1'b1;
-84         1/1                  trap_flush      = 1'b1;
-85         1/1                  exception_taken = 1'b0;
-86         1/1                  interrupt_taken = 1'b1;
-87         1/1                  interrupt_code  = `SOFTWARE_INTERRUPT;
-88         1/1                  pc_location     = id_ex_pc_out;
-89         1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
-90                          end
-91                      
-92                          // Instruction Access Fault ----> Occurs when pc tries to fetch an invalid address
-93                      
-94         1/1              else if (instruction_access_fault == 1'b1)
-95                          begin
-96         1/1                  trap_taken      = 1'b1;
-97         1/1                  trap_flush      = 1'b1;
-98         1/1                  exception_taken = 1'b1;
-99         1/1                  exception_code  = `INSTRUCTION_ACCESS_FAULT;
-100        1/1                  interrupt_taken = 1'b0;
-101        1/1                  pc_location     = id_ex_pc_out;
-102        1/1                  mtval_data      = current_pc;
-103                         end
-104                     
-105                         // Illegal Instruction ----> Occurs when the current instruction is incorrect //
-106                         // (eg : incorrect opcode)
-107                     
-108        1/1              else if (illegal_inst == 1'b1)
-109                         begin
-110        1/1                  trap_taken      = 1'b1;
-111        1/1                  trap_flush      = 1'b1;
-112        1/1                  exception_taken = 1'b1;
-113        1/1                  exception_code  = `ILLEGAL_INSTRUCTION;
-114        1/1                  interrupt_taken = 1'b0;
-115        1/1                  pc_location     = id_ex_pc_out;
-116        1/1                  mtval_data      = inst_out;
-117                         end
-118                     
-119                         // Misalign Load ----> Occurs when the data address need to load is not properly aligned //
-120                         // (eg: for load word -> the address is div by 4)
-121                     
-122        1/1              else if (misalign_load == 1'b1)
-123                         begin
-124        1/1                  trap_taken      = 1'b1;
-125        1/1                  trap_flush      = 1'b1;
-126        1/1                  exception_taken = 1'b1;
-127        1/1                  exception_code  = `LOAD_MISALIGNED;
-128        1/1                  interrupt_taken = 1'b0;
-129        1/1                  pc_location     = id_ex_pc_out;
-130        1/1                  mtval_data      = bad_address;
-131                         end
-132                     
-133                         // Misalign Store ----> Occurs when the data address need to store is not properly aligned //
-134                         // (eg: for store word instruction -> the address is div by 4)
-135                     
-136        1/1              else if (misalign_store == 1'b1)
-137                         begin
-138        1/1                  trap_taken      = 1'b1;
-139        1/1                  trap_flush      = 1'b1;
-140        1/1                  exception_taken = 1'b1;
-141        1/1                  exception_code  = `STORE_MISALIGNED;
-142        1/1                  interrupt_taken = 1'b0;
-143        1/1                  pc_location     = id_ex_pc_out;
-144        1/1                  mtval_data      = bad_address;
-145                         end
-146                     
-147                         // Load Fault ----> Occurs when the data is tries to load from a non-reserved memory loaction //
-148                         // (eg: if i need to load a data from a address 1012, where the this address is reserved for boot -> cause load_fault )
-149                     
-150        1/1              else if (load_fault == 1'b1)
-151                         begin
-152        1/1                  trap_taken      = 1'b1;
-153        1/1                  trap_flush      = 1'b1;
-154        1/1                  exception_taken = 1'b1;
-155        1/1                  exception_code  = `LOAD_FAULT;
-156        1/1                  interrupt_taken = 1'b0;
-157        1/1                  pc_location     = id_ex_pc_out;
-158        1/1                  mtval_data      = bad_address;
-159                         end
-160                     
-161                         // Store Fault ----> Occurs when the data is tries to store to a non-reserved memory loaction //
-162                         // (eg: if i need to store a data to a address 1008, where the this address is reserved for instruction memory -> cause store_fault )
-163                     
-164        1/1              else if (store_fault == 1'b1)
-165                         begin
-166        1/1                  trap_taken      = 1'b1;
-167        1/1                  trap_flush      = 1'b1;
-168        1/1                  exception_taken = 1'b1;
-169        1/1                  exception_code  = `STORE_FAULT;
-170        1/1                  interrupt_taken = 1'b0;
-171        1/1                  pc_location     = id_ex_pc_out;
-172        1/1                  mtval_data      = bad_address;
-173                         end
-174                     
-175                         // Instruction Address Misalign ----> Occurs when the pc tries to jump to a misaligned address //
-176                         // (eg: jalr target address = 1003 which is not divisible by 4)
-177                     
-178        1/1              else if (instruction_address_misalign == 1'b1)
-179                         begin
-180        1/1                  trap_taken      = 1'b1;
-181        1/1                  trap_flush      = 1'b1;
-182        1/1                  exception_taken = 1'b1;
-183        1/1                  exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
-184        1/1                  interrupt_taken = 1'b0;
-185        1/1                  pc_location     = id_ex_pc_out;
-186        1/1                  mtval_data      = jalr_pc;
-187                         end
-188                     
-189                         // Ecall ----> if the current instruction is ecall //
-190                     
-191        1/1              else if (ecall == 1'b1)
-192                         begin
-193        1/1                  trap_taken      = 1'b1;
-194        1/1                  trap_flush      = 1'b1;
-195        1/1                  exception_taken = 1'b1;
-196        1/1                  exception_code  = `ECALL;
-197        1/1                  interrupt_taken = 1'b0;
-198        1/1                  pc_location     = id_ex_pc_out;
-199        1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
-200                         end
-201                     
-202                         // Ebreak ----> if the current instruction is ebreak //
-203                     
-204        1/1              else if (ebreak == 1'b1)
-205                         begin
-206        1/1                  trap_taken      = 1'b1;
-207        1/1                  trap_flush      = 1'b1;
-208        1/1                  exception_taken = 1'b1;
-209        1/1                  exception_code  = `EBREAK;
-210        1/1                  interrupt_taken = 1'b0;
-211        1/1                  pc_location     = id_ex_pc_out;
-212        1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
+52                          // External Interrupt //
+53                      
+54         1/1              if (irq_external == 1'b1 && global_mie == 1'b1 &&
+55                             (mie_bits & `MEIE))
+56                          begin
+57         1/1                  trap_taken      = 1'b1;
+58         1/1                  trap_flush      = 1'b1;
+59         1/1                  exception_taken = 1'b0;
+60         1/1                  interrupt_taken = 1'b1;
+61         1/1                  interrupt_code  = `EXTERNAL_INTERRUPT;
+62         1/1                  pc_location     = id_ex_pc_out;
+63         1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+64         1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
+65                          end
+66                      
+67                          // Timer Interrupt //
+68                      
+69         1/1              else if (irq_timer == 1'b1 && global_mie == 1'b1 &&
+70                                  (mie_bits & `MTIE))
+71                          begin
+72         1/1                  trap_taken      = 1'b1;
+73         1/1                  trap_flush      = 1'b1;
+74         1/1                  exception_taken = 1'b0;
+75         1/1                  interrupt_taken = 1'b1;
+76         1/1                  interrupt_code  = `TIMER_INTERRUPT;
+77         1/1                  pc_location     = id_ex_pc_out;
+78         1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+79         1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
+80                          end
+81                      
+82                          // Software Interrupt //
+83                      
+84         1/1              else if (irq_software == 1'b1 && global_mie == 1'b1 &&
+85                                  (mie_bits & `MSIE))
+86                          begin
+87         1/1                  trap_taken      = 1'b1;
+88         1/1                  trap_flush      = 1'b1;
+89         1/1                  exception_taken = 1'b0;
+90         1/1                  interrupt_taken = 1'b1;
+91         1/1                  interrupt_code  = `SOFTWARE_INTERRUPT;
+92         1/1                  pc_location     = id_ex_pc_out;
+93         1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+94         1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
+95                          end
+96                      
+97                          // Instruction Access Fault ----> Occurs when pc tries to fetch an invalid address
+98                          //
+99                          // NOTE: this fault is detected combinationally in the FETCH stage (see
+100                         // FetchStage.sv / InstructionFetchUnit.v), NOT the EX stage like every
+101                         // other exception below. It is fed into this module the same cycle it
+102                         // occurs, with no pipeline register carrying it forward. That means the
+103                         // instruction that actually faulted is the one currently sitting in
+104                         // Fetch -- i.e. `current_pc` -- NOT whatever unrelated instruction
+105                         // happens to be in EX right now (`id_ex_pc_out`). Both pc_location
+106                         // (-> mepc) and mtval_data must therefore use current_pc so mepc and
+107                         // mtval both point at the faulting instruction instead of mepc
+108                         // pointing at a different, unrelated one.
+109                     
+110        1/1              else if (instruction_access_fault == 1'b1)
+111                         begin
+112        1/1                  trap_taken      = 1'b1;
+113        1/1                  trap_flush      = 1'b1;
+114        1/1                  exception_taken = 1'b1;
+115        1/1                  exception_code  = `INSTRUCTION_ACCESS_FAULT;
+116        1/1                  interrupt_taken = 1'b0;
+117        1/1                  pc_location     = current_pc;
+118        1/1                  mtval_data      = current_pc;
+119                         end
+120                     
+121                         // Illegal Instruction ----> Occurs when the current instruction is incorrect //
+122                         // (eg : incorrect opcode)
+123                         //
+124                         // FIX: illegal_inst is detected in the ID stage, so the faulting
+125                         // instruction's address is if_id_pc_out (the instruction in ID),
+126                         // not id_ex_pc_out (the previous instruction, now in IE).
+127                         // mtval_data = inst_out was already the ID-stage instruction.
+128                     
+129        1/1              else if (illegal_inst == 1'b1)
+130                         begin
+131        1/1                  trap_taken      = 1'b1;
+132        1/1                  trap_flush      = 1'b1;
+133        1/1                  exception_taken = 1'b1;
+134        1/1                  exception_code  = `ILLEGAL_INSTRUCTION;
+135        1/1                  interrupt_taken = 1'b0;
+136        1/1                  pc_location     = if_id_pc_out;
+137        1/1                  mtval_data      = inst_out;
+138                         end
+139                     
+140                         // Misalign Load ----> Occurs when the data address need to load is not properly aligned //
+141                         // (eg: for load word -> the address is div by 4)
+142                     
+143        1/1              else if (misalign_load == 1'b1)
+144                         begin
+145        1/1                  trap_taken      = 1'b1;
+146        1/1                  trap_flush      = 1'b1;
+147        1/1                  exception_taken = 1'b1;
+148        1/1                  exception_code  = `LOAD_MISALIGNED;
+149        1/1                  interrupt_taken = 1'b0;
+150        1/1                  pc_location     = id_ex_pc_out;
+151        1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+152        1/1                  mtval_data      = bad_address;
+153                         end
+154                     
+155                         // Misalign Store ----> Occurs when the data address need to store is not properly aligned //
+156                         // (eg: for store word instruction -> the address is div by 4)
+157                     
+158        1/1              else if (misalign_store == 1'b1)
+159                         begin
+160        1/1                  trap_taken      = 1'b1;
+161        1/1                  trap_flush      = 1'b1;
+162        1/1                  exception_taken = 1'b1;
+163        1/1                  exception_code  = `STORE_MISALIGNED;
+164        1/1                  interrupt_taken = 1'b0;
+165        1/1                  pc_location     = id_ex_pc_out;
+166        1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+167        1/1                  mtval_data      = bad_address;
+168                         end
+169                     
+170                         // Load Fault ----> Occurs when the data is tries to load from a non-reserved memory loaction //
+171                         // (eg: if i need to load a data from a address 1012, where the this address is reserved for boot -> cause load_fault )
+172                     
+173        1/1              else if (load_fault == 1'b1)
+174                         begin
+175        1/1                  trap_taken      = 1'b1;
+176        1/1                  trap_flush      = 1'b1;
+177        1/1                  exception_taken = 1'b1;
+178        1/1                  exception_code  = `LOAD_FAULT;
+179        1/1                  interrupt_taken = 1'b0;
+180        1/1                  pc_location     = id_ex_pc_out;
+181        1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+182        1/1                  mtval_data      = bad_address;
+183                         end
+184                     
+185                         // Store Fault ----> Occurs when the data is tries to store to a non-reserved memory loaction //
+186                         // (eg: if i need to store a data to a address 1008, where the this address is reserved for instruction memory -> cause store_fault )
+187                     
+188        1/1              else if (store_fault == 1'b1)
+189                         begin
+190        1/1                  trap_taken      = 1'b1;
+191        1/1                  trap_flush      = 1'b1;
+192        1/1                  exception_taken = 1'b1;
+193        1/1                  exception_code  = `STORE_FAULT;
+194        1/1                  interrupt_taken = 1'b0;
+195        1/1                  pc_location     = id_ex_pc_out;
+196        1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+197        1/1                  mtval_data      = bad_address;
+198                         end
+199                     
+200                         // Instruction Address Misalign ----> Occurs when the pc tries to jump to a misaligned address //
+201                         // (eg: jalr target address = 1003 which is not divisible by 4)
+202                     
+203        1/1              else if (instruction_address_misalign == 1'b1)
+204                         begin
+205        1/1                  trap_taken      = 1'b1;
+206        1/1                  trap_flush      = 1'b1;
+207        1/1                  exception_taken = 1'b1;
+208        1/1                  exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
+209        1/1                  interrupt_taken = 1'b0;
+210        1/1                  pc_location     = id_ex_pc_out;
+211        1/1                  ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+212        1/1                  mtval_data      = jalr_pc;
 213                         end
+214                     
+215                         // Ecall ----> if the current instruction is ecall //
+216                         // FIX: ecall is detected in ID, so mepc = address of the ecall = if_id_pc_out.
+217                     
+218        1/1              else if (ecall == 1'b1)
+219                         begin
+220        1/1                  trap_taken      = 1'b1;
+221        1/1                  trap_flush      = 1'b1;
+222        1/1                  exception_taken = 1'b1;
+223        1/1                  exception_code  = `ECALL;
+224        1/1                  interrupt_taken = 1'b0;
+225        1/1                  pc_location     = if_id_pc_out;
+226        1/1                  mtval_data      = {DATA_WIDTH{1'b0}};
+227                         end
+228                     
+229                         // Ebreak ----> if the current instruction is ebreak //
+230                         // FIX: ebreak is detected in ID, so mepc = address of the ebreak = if_id_pc_out.
+231                     
+232        1/1              else if (ebreak == 1'b1)
+233                         begin
+234        1/1                  trap_taken      = 1'b1;
+235        1/1                  trap_flush      = 1'b1;
+236        1/1                  exception_taken = 1'b1;
+237        1/1                  exception_code  = `EBREAK;
+238        1/1                  interrupt_taken = 1'b0;
+239        1/1                  pc_location     = if_id_pc_out;
+240        1/1                  mtval_data      = if_id_pc_out;   // FIX: Spike sets mtval = PC of the ebreak (ecall stays 0)
+241                         end
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : TrapHandler
 
                Total   Covered  Percent
-Conditions         63       63   100.00
-Logical            63       63   100.00
+Conditions         42       42   100.00
+Logical            42       42   100.00
 Non-Logical         0        0
 Event               0        0
 
- LINE       52
- EXPRESSION ((irq_external == 1'b1) && (global_mie == 1'b1) && ((mie_bits == 32'h00000888) || (mie_bits == 32'h00000800)))
-             -----------1----------    ----------2---------    -----------------------------3----------------------------
+ LINE       54
+ EXPRESSION ((irq_external == 1'b1) && (global_mie == 1'b1) && ((mie_bits & 32'h00000800)))
+             -----------1----------    ----------2---------    -------------3-------------
 
 -1- -2- -3- Status
  0   1   1  Covered
@@ -388,7 +683,7 @@ Event               0        0
  1   1   0  Covered
  1   1   1  Covered
 
- LINE       52
+ LINE       54
  SUB-EXPRESSION (irq_external == 1'b1)
                 -----------1----------
 
@@ -396,7 +691,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       52
+ LINE       54
  SUB-EXPRESSION (global_mie == 1'b1)
                 ----------1---------
 
@@ -404,34 +699,9 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       52
- SUB-EXPRESSION ((mie_bits == 32'h00000888) || (mie_bits == 32'h00000800))
-                 -------------1------------    -------------2------------
-
--1- -2- Status
- 0   0  Covered
- 0   1  Covered
- 1   0  Covered
-
- LINE       52
- SUB-EXPRESSION (mie_bits == 32'h00000888)
-                -------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       52
- SUB-EXPRESSION (mie_bits == 32'h00000800)
-                -------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       66
- EXPRESSION ((irq_timer == 1'b1) && (global_mie == 1'b1) && ((mie_bits == 32'h00000888) || (mie_bits == 32'h00000080)))
-             ---------1---------    ----------2---------    -----------------------------3----------------------------
+ LINE       69
+ EXPRESSION ((irq_timer == 1'b1) && (global_mie == 1'b1) && ((mie_bits & 32'h00000080)))
+             ---------1---------    ----------2---------    -------------3-------------
 
 -1- -2- -3- Status
  0   1   1  Covered
@@ -439,7 +709,7 @@ Event               0        0
  1   1   0  Covered
  1   1   1  Covered
 
- LINE       66
+ LINE       69
  SUB-EXPRESSION (irq_timer == 1'b1)
                 ---------1---------
 
@@ -447,7 +717,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       66
+ LINE       69
  SUB-EXPRESSION (global_mie == 1'b1)
                 ----------1---------
 
@@ -455,34 +725,9 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       66
- SUB-EXPRESSION ((mie_bits == 32'h00000888) || (mie_bits == 32'h00000080))
-                 -------------1------------    -------------2------------
-
--1- -2- Status
- 0   0  Covered
- 0   1  Covered
- 1   0  Covered
-
- LINE       66
- SUB-EXPRESSION (mie_bits == 32'h00000888)
-                -------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       66
- SUB-EXPRESSION (mie_bits == 32'h00000080)
-                -------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       80
- EXPRESSION ((irq_software == 1'b1) && (global_mie == 1'b1) && ((mie_bits == 32'h00000888) || (mie_bits == 32'h00000008)))
-             -----------1----------    ----------2---------    -----------------------------3----------------------------
+ LINE       84
+ EXPRESSION ((irq_software == 1'b1) && (global_mie == 1'b1) && ((mie_bits & 32'h00000008)))
+             -----------1----------    ----------2---------    -------------3-------------
 
 -1- -2- -3- Status
  0   1   1  Covered
@@ -490,7 +735,7 @@ Event               0        0
  1   1   0  Covered
  1   1   1  Covered
 
- LINE       80
+ LINE       84
  SUB-EXPRESSION (irq_software == 1'b1)
                 -----------1----------
 
@@ -498,7 +743,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       80
+ LINE       84
  SUB-EXPRESSION (global_mie == 1'b1)
                 ----------1---------
 
@@ -506,32 +751,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       80
- SUB-EXPRESSION ((mie_bits == 32'h00000888) || (mie_bits == 32'h00000008))
-                 -------------1------------    -------------2------------
-
--1- -2- Status
- 0   0  Covered
- 0   1  Covered
- 1   0  Covered
-
- LINE       80
- SUB-EXPRESSION (mie_bits == 32'h00000888)
-                -------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       80
- SUB-EXPRESSION (mie_bits == 32'h00000008)
-                -------------1------------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       94
+ LINE       110
  EXPRESSION (instruction_access_fault == 1'b1)
             -----------------1----------------
 
@@ -539,7 +759,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       108
+ LINE       129
  EXPRESSION (illegal_inst == 1'b1)
             -----------1----------
 
@@ -547,7 +767,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       122
+ LINE       143
  EXPRESSION (misalign_load == 1'b1)
             -----------1-----------
 
@@ -555,7 +775,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       136
+ LINE       158
  EXPRESSION (misalign_store == 1'b1)
             ------------1-----------
 
@@ -563,7 +783,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       150
+ LINE       173
  EXPRESSION (load_fault == 1'b1)
             ----------1---------
 
@@ -571,7 +791,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       164
+ LINE       188
  EXPRESSION (store_fault == 1'b1)
             ----------1----------
 
@@ -579,7 +799,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       178
+ LINE       203
  EXPRESSION (instruction_address_misalign == 1'b1)
             -------------------1------------------
 
@@ -587,7 +807,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       191
+ LINE       218
  EXPRESSION (ecall == 1'b1)
             -------1-------
 
@@ -595,7 +815,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       204
+ LINE       232
  EXPRESSION (ebreak == 1'b1)
             --------1-------
 
@@ -606,16 +826,16 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : TrapHandler
                 Total Covered Percent 
-Totals          28    28      100.00  
-Total Bits      626   626     100.00  
-Total Bits 0->1 313   313     100.00  
-Total Bits 1->0 313   313     100.00  
+Totals          29    29      100.00  
+Total Bits      628   628     100.00  
+Total Bits 0->1 314   314     100.00  
+Total Bits 1->0 314   314     100.00  
 
                               
-Ports          28  28  100.00 
-Port Bits      626 626 100.00 
-Port Bits 0->1 313 313 100.00 
-Port Bits 1->0 313 313 100.00 
+Ports          29  29  100.00 
+Port Bits      628 628 100.00 
+Port Bits 0->1 314 314 100.00 
+Port Bits 1->0 314 314 100.00 
 
 Port Details
                              Toggle Toggle 1->0 Toggle 0->1 Direction 
@@ -641,6 +861,7 @@ instruction_address_misalign Yes    Yes         Yes         INPUT
 mie_bits[31:0]               Yes    Yes         Yes         INPUT     
 trap_flush                   Yes    Yes         Yes         OUTPUT    
 trap_taken                   Yes    Yes         Yes         OUTPUT    
+ie_trap                      Yes    Yes         Yes         OUTPUT    
 exception_taken              Yes    Yes         Yes         OUTPUT    
 exception_code[3:0]          Yes    Yes         Yes         OUTPUT    
 interrupt_taken              Yes    Yes         Yes         OUTPUT    
@@ -653,195 +874,221 @@ mtval_data[31:0]             Yes    Yes         Yes         OUTPUT
 Branch Coverage for Module : TrapHandler
          Line No. Total Covered Percent 
 Branches          13    13      100.00  
-IF       52       13    13      100.00  
+IF       54       13    13      100.00  
 
 
-52             if (irq_external == 1'b1 && global_mie == 1'b1 &&
+54             if (irq_external == 1'b1 && global_mie == 1'b1 &&
                -1-  
-53                (mie_bits == `MIE || mie_bits == `MEIE))
-54             begin
-55                 trap_taken      = 1'b1;
+55                (mie_bits & `MEIE))
+56             begin
+57                 trap_taken      = 1'b1;
                    ==>
-56                 trap_flush      = 1'b1;
-57                 exception_taken = 1'b0;
-58                 interrupt_taken = 1'b1;
-59                 interrupt_code  = `EXTERNAL_INTERRUPT;
-60                 pc_location     = id_ex_pc_out;
-61                 mtval_data      = {DATA_WIDTH{1'b0}};
-62             end
-63         
-64             // Timer Interrupt //
-65         
-66             else if (irq_timer == 1'b1 && global_mie == 1'b1 &&
+58                 trap_flush      = 1'b1;
+59                 exception_taken = 1'b0;
+60                 interrupt_taken = 1'b1;
+61                 interrupt_code  = `EXTERNAL_INTERRUPT;
+62                 pc_location     = id_ex_pc_out;
+63                 ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+64                 mtval_data      = {DATA_WIDTH{1'b0}};
+65             end
+66         
+67             // Timer Interrupt //
+68         
+69             else if (irq_timer == 1'b1 && global_mie == 1'b1 &&
                     -2-  
-67                     (mie_bits == `MIE || mie_bits == `MTIE))
-68             begin
-69                 trap_taken      = 1'b1;
+70                     (mie_bits & `MTIE))
+71             begin
+72                 trap_taken      = 1'b1;
                    ==>
-70                 trap_flush      = 1'b1;
-71                 exception_taken = 1'b0;
-72                 interrupt_taken = 1'b1;
-73                 interrupt_code  = `TIMER_INTERRUPT;
-74                 pc_location     = id_ex_pc_out;
-75                 mtval_data      = {DATA_WIDTH{1'b0}};
-76             end
-77         
-78             // Software Interrupt //
-79         
-80             else if (irq_software == 1'b1 && global_mie == 1'b1 &&
+73                 trap_flush      = 1'b1;
+74                 exception_taken = 1'b0;
+75                 interrupt_taken = 1'b1;
+76                 interrupt_code  = `TIMER_INTERRUPT;
+77                 pc_location     = id_ex_pc_out;
+78                 ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+79                 mtval_data      = {DATA_WIDTH{1'b0}};
+80             end
+81         
+82             // Software Interrupt //
+83         
+84             else if (irq_software == 1'b1 && global_mie == 1'b1 &&
                     -3-  
-81                     (mie_bits == `MIE || mie_bits == `MSIE))
-82             begin
-83                 trap_taken      = 1'b1;
+85                     (mie_bits & `MSIE))
+86             begin
+87                 trap_taken      = 1'b1;
                    ==>
-84                 trap_flush      = 1'b1;
-85                 exception_taken = 1'b0;
-86                 interrupt_taken = 1'b1;
-87                 interrupt_code  = `SOFTWARE_INTERRUPT;
-88                 pc_location     = id_ex_pc_out;
-89                 mtval_data      = {DATA_WIDTH{1'b0}};
-90             end
-91         
-92             // Instruction Access Fault ----> Occurs when pc tries to fetch an invalid address
-93         
-94             else if (instruction_access_fault == 1'b1)
+88                 trap_flush      = 1'b1;
+89                 exception_taken = 1'b0;
+90                 interrupt_taken = 1'b1;
+91                 interrupt_code  = `SOFTWARE_INTERRUPT;
+92                 pc_location     = id_ex_pc_out;
+93                 ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+94                 mtval_data      = {DATA_WIDTH{1'b0}};
+95             end
+96         
+97             // Instruction Access Fault ----> Occurs when pc tries to fetch an invalid address
+98             //
+99             // NOTE: this fault is detected combinationally in the FETCH stage (see
+100            // FetchStage.sv / InstructionFetchUnit.v), NOT the EX stage like every
+101            // other exception below. It is fed into this module the same cycle it
+102            // occurs, with no pipeline register carrying it forward. That means the
+103            // instruction that actually faulted is the one currently sitting in
+104            // Fetch -- i.e. `current_pc` -- NOT whatever unrelated instruction
+105            // happens to be in EX right now (`id_ex_pc_out`). Both pc_location
+106            // (-> mepc) and mtval_data must therefore use current_pc so mepc and
+107            // mtval both point at the faulting instruction instead of mepc
+108            // pointing at a different, unrelated one.
+109        
+110            else if (instruction_access_fault == 1'b1)
                     -4-  
-95             begin
-96                 trap_taken      = 1'b1;
+111            begin
+112                trap_taken      = 1'b1;
                    ==>
-97                 trap_flush      = 1'b1;
-98                 exception_taken = 1'b1;
-99                 exception_code  = `INSTRUCTION_ACCESS_FAULT;
-100                interrupt_taken = 1'b0;
-101                pc_location     = id_ex_pc_out;
-102                mtval_data      = current_pc;
-103            end
-104        
-105            // Illegal Instruction ----> Occurs when the current instruction is incorrect //
-106            // (eg : incorrect opcode)
-107        
-108            else if (illegal_inst == 1'b1)
+113                trap_flush      = 1'b1;
+114                exception_taken = 1'b1;
+115                exception_code  = `INSTRUCTION_ACCESS_FAULT;
+116                interrupt_taken = 1'b0;
+117                pc_location     = current_pc;
+118                mtval_data      = current_pc;
+119            end
+120        
+121            // Illegal Instruction ----> Occurs when the current instruction is incorrect //
+122            // (eg : incorrect opcode)
+123            //
+124            // FIX: illegal_inst is detected in the ID stage, so the faulting
+125            // instruction's address is if_id_pc_out (the instruction in ID),
+126            // not id_ex_pc_out (the previous instruction, now in IE).
+127            // mtval_data = inst_out was already the ID-stage instruction.
+128        
+129            else if (illegal_inst == 1'b1)
                     -5-  
-109            begin
-110                trap_taken      = 1'b1;
+130            begin
+131                trap_taken      = 1'b1;
                    ==>
-111                trap_flush      = 1'b1;
-112                exception_taken = 1'b1;
-113                exception_code  = `ILLEGAL_INSTRUCTION;
-114                interrupt_taken = 1'b0;
-115                pc_location     = id_ex_pc_out;
-116                mtval_data      = inst_out;
-117            end
-118        
-119            // Misalign Load ----> Occurs when the data address need to load is not properly aligned //
-120            // (eg: for load word -> the address is div by 4)
-121        
-122            else if (misalign_load == 1'b1)
+132                trap_flush      = 1'b1;
+133                exception_taken = 1'b1;
+134                exception_code  = `ILLEGAL_INSTRUCTION;
+135                interrupt_taken = 1'b0;
+136                pc_location     = if_id_pc_out;
+137                mtval_data      = inst_out;
+138            end
+139        
+140            // Misalign Load ----> Occurs when the data address need to load is not properly aligned //
+141            // (eg: for load word -> the address is div by 4)
+142        
+143            else if (misalign_load == 1'b1)
                     -6-  
-123            begin
-124                trap_taken      = 1'b1;
+144            begin
+145                trap_taken      = 1'b1;
                    ==>
-125                trap_flush      = 1'b1;
-126                exception_taken = 1'b1;
-127                exception_code  = `LOAD_MISALIGNED;
-128                interrupt_taken = 1'b0;
-129                pc_location     = id_ex_pc_out;
-130                mtval_data      = bad_address;
-131            end
-132        
-133            // Misalign Store ----> Occurs when the data address need to store is not properly aligned //
-134            // (eg: for store word instruction -> the address is div by 4)
-135        
-136            else if (misalign_store == 1'b1)
+146                trap_flush      = 1'b1;
+147                exception_taken = 1'b1;
+148                exception_code  = `LOAD_MISALIGNED;
+149                interrupt_taken = 1'b0;
+150                pc_location     = id_ex_pc_out;
+151                ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+152                mtval_data      = bad_address;
+153            end
+154        
+155            // Misalign Store ----> Occurs when the data address need to store is not properly aligned //
+156            // (eg: for store word instruction -> the address is div by 4)
+157        
+158            else if (misalign_store == 1'b1)
                     -7-  
-137            begin
-138                trap_taken      = 1'b1;
+159            begin
+160                trap_taken      = 1'b1;
                    ==>
-139                trap_flush      = 1'b1;
-140                exception_taken = 1'b1;
-141                exception_code  = `STORE_MISALIGNED;
-142                interrupt_taken = 1'b0;
-143                pc_location     = id_ex_pc_out;
-144                mtval_data      = bad_address;
-145            end
-146        
-147            // Load Fault ----> Occurs when the data is tries to load from a non-reserved memory loaction //
-148            // (eg: if i need to load a data from a address 1012, where the this address is reserved for boot -> cause load_fault )
-149        
-150            else if (load_fault == 1'b1)
+161                trap_flush      = 1'b1;
+162                exception_taken = 1'b1;
+163                exception_code  = `STORE_MISALIGNED;
+164                interrupt_taken = 1'b0;
+165                pc_location     = id_ex_pc_out;
+166                ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+167                mtval_data      = bad_address;
+168            end
+169        
+170            // Load Fault ----> Occurs when the data is tries to load from a non-reserved memory loaction //
+171            // (eg: if i need to load a data from a address 1012, where the this address is reserved for boot -> cause load_fault )
+172        
+173            else if (load_fault == 1'b1)
                     -8-  
-151            begin
-152                trap_taken      = 1'b1;
+174            begin
+175                trap_taken      = 1'b1;
                    ==>
-153                trap_flush      = 1'b1;
-154                exception_taken = 1'b1;
-155                exception_code  = `LOAD_FAULT;
-156                interrupt_taken = 1'b0;
-157                pc_location     = id_ex_pc_out;
-158                mtval_data      = bad_address;
-159            end
-160        
-161            // Store Fault ----> Occurs when the data is tries to store to a non-reserved memory loaction //
-162            // (eg: if i need to store a data to a address 1008, where the this address is reserved for instruction memory -> cause store_fault )
-163        
-164            else if (store_fault == 1'b1)
+176                trap_flush      = 1'b1;
+177                exception_taken = 1'b1;
+178                exception_code  = `LOAD_FAULT;
+179                interrupt_taken = 1'b0;
+180                pc_location     = id_ex_pc_out;
+181                ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+182                mtval_data      = bad_address;
+183            end
+184        
+185            // Store Fault ----> Occurs when the data is tries to store to a non-reserved memory loaction //
+186            // (eg: if i need to store a data to a address 1008, where the this address is reserved for instruction memory -> cause store_fault )
+187        
+188            else if (store_fault == 1'b1)
                     -9-  
-165            begin
-166                trap_taken      = 1'b1;
+189            begin
+190                trap_taken      = 1'b1;
                    ==>
-167                trap_flush      = 1'b1;
-168                exception_taken = 1'b1;
-169                exception_code  = `STORE_FAULT;
-170                interrupt_taken = 1'b0;
-171                pc_location     = id_ex_pc_out;
-172                mtval_data      = bad_address;
-173            end
-174        
-175            // Instruction Address Misalign ----> Occurs when the pc tries to jump to a misaligned address //
-176            // (eg: jalr target address = 1003 which is not divisible by 4)
-177        
-178            else if (instruction_address_misalign == 1'b1)
+191                trap_flush      = 1'b1;
+192                exception_taken = 1'b1;
+193                exception_code  = `STORE_FAULT;
+194                interrupt_taken = 1'b0;
+195                pc_location     = id_ex_pc_out;
+196                ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+197                mtval_data      = bad_address;
+198            end
+199        
+200            // Instruction Address Misalign ----> Occurs when the pc tries to jump to a misaligned address //
+201            // (eg: jalr target address = 1003 which is not divisible by 4)
+202        
+203            else if (instruction_address_misalign == 1'b1)
                     -10-  
-179            begin
-180                trap_taken      = 1'b1;
+204            begin
+205                trap_taken      = 1'b1;
                    ==>
-181                trap_flush      = 1'b1;
-182                exception_taken = 1'b1;
-183                exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
-184                interrupt_taken = 1'b0;
-185                pc_location     = id_ex_pc_out;
-186                mtval_data      = jalr_pc;
-187            end
-188        
-189            // Ecall ----> if the current instruction is ecall //
-190        
-191            else if (ecall == 1'b1)
-                    -11-  
-192            begin
-193                trap_taken      = 1'b1;
-                   ==>
-194                trap_flush      = 1'b1;
-195                exception_taken = 1'b1;
-196                exception_code  = `ECALL;
-197                interrupt_taken = 1'b0;
-198                pc_location     = id_ex_pc_out;
-199                mtval_data      = {DATA_WIDTH{1'b0}};
-200            end
-201        
-202            // Ebreak ----> if the current instruction is ebreak //
-203        
-204            else if (ebreak == 1'b1)
-                    -12-  
-205            begin
-206                trap_taken      = 1'b1;
-                   ==>
-207                trap_flush      = 1'b1;
-208                exception_taken = 1'b1;
-209                exception_code  = `EBREAK;
-210                interrupt_taken = 1'b0;
-211                pc_location     = id_ex_pc_out;
-212                mtval_data      = {DATA_WIDTH{1'b0}};
+206                trap_flush      = 1'b1;
+207                exception_taken = 1'b1;
+208                exception_code  = `INSTRUCTION_ADDRESS_MISALIGNED;
+209                interrupt_taken = 1'b0;
+210                pc_location     = id_ex_pc_out;
+211                ie_trap         = 1'b1;   // trap belongs to the instruction in IE: suppress its writeback
+212                mtval_data      = jalr_pc;
 213            end
+214        
+215            // Ecall ----> if the current instruction is ecall //
+216            // FIX: ecall is detected in ID, so mepc = address of the ecall = if_id_pc_out.
+217        
+218            else if (ecall == 1'b1)
+                    -11-  
+219            begin
+220                trap_taken      = 1'b1;
+                   ==>
+221                trap_flush      = 1'b1;
+222                exception_taken = 1'b1;
+223                exception_code  = `ECALL;
+224                interrupt_taken = 1'b0;
+225                pc_location     = if_id_pc_out;
+226                mtval_data      = {DATA_WIDTH{1'b0}};
+227            end
+228        
+229            // Ebreak ----> if the current instruction is ebreak //
+230            // FIX: ebreak is detected in ID, so mepc = address of the ebreak = if_id_pc_out.
+231        
+232            else if (ebreak == 1'b1)
+                    -12-  
+233            begin
+234                trap_taken      = 1'b1;
+                   ==>
+235                trap_flush      = 1'b1;
+236                exception_taken = 1'b1;
+237                exception_code  = `EBREAK;
+238                interrupt_taken = 1'b0;
+239                pc_location     = if_id_pc_out;
+240                mtval_data      = if_id_pc_out;   // FIX: Spike sets mtval = PC of the ebreak (ecall stays 0)
+241            end
                MISSING_ELSE
                ==>
 
@@ -877,7 +1124,7 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 99.98 100.00 100.00  99.92 100.00 100.00 
+ 99.04 100.00 100.00  95.22 100.00 100.00 
 
 
 Module : 
@@ -895,7 +1142,7 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME     
- 99.92 --     --      99.84 --     100.00 u_assert 
+ 97.04 --     100.00  91.12 --     100.00 u_assert 
 
 
 
@@ -932,7 +1179,7 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT 
- 99.98 100.00 100.00  99.92 100.00 100.00 
+ 99.04 100.00 100.00  95.22 100.00 100.00 
 
 
 Module : 
@@ -950,7 +1197,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME 
- 99.98 100.00 100.00  99.92 100.00 100.00 dut  
+ 99.04 100.00 100.00  95.22 100.00 100.00 dut  
 
 
 

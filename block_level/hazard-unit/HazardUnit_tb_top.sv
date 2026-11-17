@@ -3,7 +3,6 @@
 
 // ============================================================
 // FILE    : HazardUnit_tb_top.sv
-// PROJECT : RISC-V RV32IM 3-Stage Pipeline
 // BLOCK   : Hazard Unit
 // PURPOSE : Top-level testbench module.
 // ============================================================
@@ -27,9 +26,6 @@ import uvm_pkg::*;
 
 module hazard_tb_top;
 
-    // ─────────────────────────────────────────────────────────
-    // CLOCK GENERATION
-    // ─────────────────────────────────────────────────────────
     logic clk;
 
     // VCS coverage off
@@ -37,102 +33,90 @@ module hazard_tb_top;
     always #(`CLK_PERIOD / 2) clk = ~clk;
     // VCS coverage on
 
-    // ─────────────────────────────────────────────────────────
-    // INTERFACE INSTANTIATION
-    // ─────────────────────────────────────────────────────────
     hazard_if hazard_vif (.clk(clk));
 
-    // ─────────────────────────────────────────────────────────
-    // DUT INSTANTIATION
-    // ─────────────────────────────────────────────────────────
+    // ---------------- DUT ----------------
     HazardUnit dut (
-        // Inputs
-        .inst_19_15   (hazard_vif.inst_19_15),
-        .inst_24_20   (hazard_vif.inst_24_20),
-        .rd_ie        (hazard_vif.rd_ie),
-        .stall_i      (hazard_vif.stall_i),
-        .stall_d      (hazard_vif.stall_d),
-        .reg_wr       (hazard_vif.reg_wr),
-        .mem_r        (hazard_vif.mem_r),
-        .buffer_empty (hazard_vif.buffer_empty),
-        .use_rs1      (hazard_vif.use_rs1),
-        .use_rs2      (hazard_vif.use_rs2),
-        .md_busy      (hazard_vif.md_busy),
-        .trap_flush   (hazard_vif.trap_flush),
-        .pc_src       (hazard_vif.pc_src),
-	.branch_taken (hazard_vif.branch_taken),
-        // Outputs
-        .pc_freeze    (hazard_vif.pc_freeze),
-        .if_id_flush  (hazard_vif.if_id_flush),
-        .if_id_stall  (hazard_vif.if_id_stall),
-        .id_ie_flush  (hazard_vif.id_ie_flush),
-        .id_ie_stall  (hazard_vif.id_ie_stall),
-        .flush_buffer (hazard_vif.flush_buffer),
-        .fw_1         (hazard_vif.fw_1),
-        .fw_2         (hazard_vif.fw_2),
-	.flush_i      (hazard_vif.flush_i)
+        .inst_19_15    (hazard_vif.inst_19_15),
+        .inst_24_20    (hazard_vif.inst_24_20),
+        .rd_ie         (hazard_vif.rd_ie),
+        .stall_i       (hazard_vif.stall_i),
+        .stall_d       (hazard_vif.stall_d),
+        .reg_wr        (hazard_vif.reg_wr),
+        .mem_r         (hazard_vif.mem_r),
+        .buffer_empty  (hazard_vif.buffer_empty),
+        .use_rs1       (hazard_vif.use_rs1),
+        .use_rs2       (hazard_vif.use_rs2),
+        .md_busy       (hazard_vif.md_busy),
+        .md_req        (hazard_vif.md_req),
+        .branch_taken  (hazard_vif.branch_taken),
+        .trap_flush    (hazard_vif.trap_flush),
+        .pc_src        (hazard_vif.pc_src),
+        .csr_enable    (hazard_vif.csr_enable),
+        .csr_imm_sel   (hazard_vif.csr_imm_sel),
+        .csr_addr_id   (hazard_vif.csr_addr_id),     // NEW
+        .csr_addr_ie   (hazard_vif.csr_addr_ie),     // NEW
+        .csr_enable_ie (hazard_vif.csr_enable_ie),   // NEW
+        .pc_freeze     (hazard_vif.pc_freeze),
+        .if_id_flush   (hazard_vif.if_id_flush),
+        .if_id_stall   (hazard_vif.if_id_stall),
+        .id_ie_flush   (hazard_vif.id_ie_flush),
+        .id_ie_stall   (hazard_vif.id_ie_stall),
+        .flush_i       (hazard_vif.flush_i),
+        .flush_buffer  (hazard_vif.flush_buffer),
+        .fw_1          (hazard_vif.fw_1),
+        .fw_2          (hazard_vif.fw_2)
     );
 
-    // ─────────────────────────────────────────────────────────
-    // BIND SVA ASSERTION MODULE TO DUT
-    // ─────────────────────────────────────────────────────────
+    // ---------------- SVA BIND ----------------
     bind HazardUnit hazard_assertions u_hazard_assert (
-        .clk          (hazard_tb_top.clk),
-        .inst_19_15   (inst_19_15),
-        .inst_24_20   (inst_24_20),
-        .rd_ie        (rd_ie),
-        .stall_i      (stall_i),
-        .stall_d      (stall_d),
-        .reg_wr       (reg_wr),
-        .mem_r        (mem_r),
-        .buffer_empty (buffer_empty),
-        .use_rs1      (use_rs1),
-        .use_rs2      (use_rs2),
-        .md_busy      (md_busy),
-        .trap_flush   (trap_flush),
-        .pc_src       (pc_src),
-	.branch_taken (branch_taken),
-        .pc_freeze    (pc_freeze),
-        .if_id_flush  (if_id_flush),
-        .if_id_stall  (if_id_stall),
-        .id_ie_flush  (id_ie_flush),
-        .id_ie_stall  (id_ie_stall),
-        .flush_buffer (flush_buffer),
-        .fw_1         (fw_1),
-        .fw_2         (fw_2),
-	.flush_i      (flush_i)
+        .clk           (hazard_tb_top.clk),
+        .inst_19_15    (inst_19_15),
+        .inst_24_20    (inst_24_20),
+        .rd_ie         (rd_ie),
+        .stall_i       (stall_i),
+        .stall_d       (stall_d),
+        .reg_wr        (reg_wr),
+        .mem_r         (mem_r),
+        .buffer_empty  (buffer_empty),
+        .use_rs1       (use_rs1),
+        .use_rs2       (use_rs2),
+        .md_busy       (md_busy),
+        .md_req        (md_req),
+        .trap_flush    (trap_flush),
+        .pc_src        (pc_src),
+        .branch_taken  (branch_taken),
+        .csr_enable    (csr_enable),
+        .csr_imm_sel   (csr_imm_sel),
+        .csr_addr_id   (csr_addr_id),     // NEW
+        .csr_addr_ie   (csr_addr_ie),     // NEW
+        .csr_enable_ie (csr_enable_ie),   // NEW
+        .pc_freeze     (pc_freeze),
+        .if_id_flush   (if_id_flush),
+        .if_id_stall   (if_id_stall),
+        .id_ie_flush   (id_ie_flush),
+        .id_ie_stall   (id_ie_stall),
+        .flush_buffer  (flush_buffer),
+        .fw_1          (fw_1),
+        .fw_2          (fw_2),
+        .flush_i       (flush_i)
     );
 
-    // ─────────────────────────────────────────────────────────
-    // REGISTER VIRTUAL INTERFACE IN UVM CONFIG_DB
-    // ─────────────────────────────────────────────────────────
     // VCS coverage off
     initial begin
-        uvm_config_db #(virtual hazard_if)::set(
-            null,
-            "*",
-            "hazard_vif",
-            hazard_vif
-        );
+        uvm_config_db #(virtual hazard_if)::set(null, "*", "hazard_vif", hazard_vif);
     end
     // VCS coverage on
 
-    // ─────────────────────────────────────────────────────────
-    // SIMULATION WATCHDOG
-    // ─────────────────────────────────────────────────────────
     // VCS coverage off
     initial begin
         #(`MAX_SIM_CYCLES * `CLK_PERIOD);
         `uvm_fatal("WATCHDOG",
-            $sformatf("Simulation exceeded %0d cycles — ABORT",
-                      `MAX_SIM_CYCLES))
+            $sformatf("Simulation exceeded %0d cycles — ABORT", `MAX_SIM_CYCLES))
         $finish;
     end
     // VCS coverage on
 
-    // ─────────────────────────────────────────────────────────
-    // UVM TEST KICK-OFF
-    // ─────────────────────────────────────────────────────────
     // VCS coverage off
     initial begin
         `uvm_info("TB_TOP",

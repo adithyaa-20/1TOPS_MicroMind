@@ -108,6 +108,19 @@ endclass
 `IFID_TEST(IfIdRegister_tc119_test,  IfIdRegister_tc119_seq)
 `IFID_TEST(IfIdRegister_tc120_test,  IfIdRegister_tc120_seq)
 
+// ── Bubble PC-hold TC-121 .. TC-131 (TC-121 had no test class) ─
+`IFID_TEST(IfIdRegister_tc121_test,  IfIdRegister_tc121_seq)
+`IFID_TEST(IfIdRegister_tc122_test,  IfIdRegister_tc122_seq)
+`IFID_TEST(IfIdRegister_tc123_test,  IfIdRegister_tc123_seq)
+`IFID_TEST(IfIdRegister_tc124_test,  IfIdRegister_tc124_seq)
+`IFID_TEST(IfIdRegister_tc125_test,  IfIdRegister_tc125_seq)
+`IFID_TEST(IfIdRegister_tc126_test,  IfIdRegister_tc126_seq)
+`IFID_TEST(IfIdRegister_tc127_test,  IfIdRegister_tc127_seq)
+`IFID_TEST(IfIdRegister_tc128_test,  IfIdRegister_tc128_seq)
+`IFID_TEST(IfIdRegister_tc129_test,  IfIdRegister_tc129_seq)
+`IFID_TEST(IfIdRegister_tc130_test,  IfIdRegister_tc130_seq)
+`IFID_TEST(IfIdRegister_tc131_test,  IfIdRegister_tc131_seq)
+
 // ── Random TC-201..202 ────────────────────────────────────────
 `IFID_TEST(IfIdRegister_tc201_test,  IfIdRegister_tc201_seq)
 `IFID_TEST(IfIdRegister_tc202_test,  IfIdRegister_tc202_seq)
@@ -161,7 +174,7 @@ endclass
 `IFID_TEST(IfIdRegister_tc808_test,   IfIdRegister_tc808_seq)  // all 8 control combos x50
 `IFID_TEST(IfIdRegister_tc809_test,   IfIdRegister_tc809_seq)  // stall-hold walking-one
 `IFID_TEST(IfIdRegister_tc810_test,   IfIdRegister_tc810_seq)  // final catch-all sweep
- 
+
 //-----TC901---TC903-------------------------------------------
 `IFID_TEST(IfIdRegister_tc901_test, IfIdRegister_tc901_seq)
 `IFID_TEST(IfIdRegister_tc902_test, IfIdRegister_tc902_seq)
@@ -212,6 +225,7 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
         run_seq(IfIdRegister_tc118_seq::type_id::create("s118"));
         run_seq(IfIdRegister_tc119_seq::type_id::create("s119"));
         run_seq(IfIdRegister_tc120_seq::type_id::create("s120"));
+        run_seq(IfIdRegister_tc121_seq::type_id::create("s121"));   // bubble PC-hold (was missing)
 
         run_seq(IfIdRegister_tc201_seq::type_id::create("s201"));
         run_seq(IfIdRegister_tc202_seq::type_id::create("s202"));
@@ -281,62 +295,62 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
         run_seq(IfIdRegister_tc801_seq::type_id::create("s801a"));
         run_seq(IfIdRegister_tc801_seq::type_id::create("s801b"));
         run_seq(IfIdRegister_tc801_seq::type_id::create("s801c"));
- 
+
         // TC-802: MC/DC condition pairs — closes COND coverage
         run_seq(IfIdRegister_tc802_seq::type_id::create("s802a"));
         run_seq(IfIdRegister_tc802_seq::type_id::create("s802b"));
         run_seq(IfIdRegister_tc802_seq::type_id::create("s802c"));
         run_seq(IfIdRegister_tc802_seq::type_id::create("s802d"));
         run_seq(IfIdRegister_tc802_seq::type_id::create("s802e"));
- 
+
         // TC-803: all RTL line groups exercised — closes LINE coverage
         run_seq(IfIdRegister_tc803_seq::type_id::create("s803a"));
         run_seq(IfIdRegister_tc803_seq::type_id::create("s803b"));
         run_seq(IfIdRegister_tc803_seq::type_id::create("s803c"));
- 
+
         // TC-804: full branch walk in every ordering
         run_seq(IfIdRegister_tc804_seq::type_id::create("s804a"));
         run_seq(IfIdRegister_tc804_seq::type_id::create("s804b"));
         run_seq(IfIdRegister_tc804_seq::type_id::create("s804c"));
         run_seq(IfIdRegister_tc804_seq::type_id::create("s804d"));
- 
+
         // TC-805: buffer_empty_in in all modes
         run_seq(IfIdRegister_tc805_seq::type_id::create("s805a"));
         run_seq(IfIdRegister_tc805_seq::type_id::create("s805b"));
- 
+
         // TC-806: long stall → abrupt flush
         run_seq(IfIdRegister_tc806_seq::type_id::create("s806a"));
         run_seq(IfIdRegister_tc806_seq::type_id::create("s806b"));
         run_seq(IfIdRegister_tc806_seq::type_id::create("s806c"));
- 
+
         // TC-807: async reset line hits — many negedge rst_n events
         run_seq(IfIdRegister_tc807_seq::type_id::create("s807a"));
         run_seq(IfIdRegister_tc807_seq::type_id::create("s807b"));
         run_seq(IfIdRegister_tc807_seq::type_id::create("s807c"));
- 
+
         // TC-808: all 8 control signal combos x50 — closes COND
         run_seq(IfIdRegister_tc808_seq::type_id::create("s808a"));
         run_seq(IfIdRegister_tc808_seq::type_id::create("s808b"));
         run_seq(IfIdRegister_tc808_seq::type_id::create("s808c"));
- 
+
         // TC-809: stall-hold with walking-one patterns
         run_seq(IfIdRegister_tc809_seq::type_id::create("s809a"));
         run_seq(IfIdRegister_tc809_seq::type_id::create("s809b"));
- 
+
         // TC-810: final catch-all 5000-vector random sweep
         // Run last so random fills any residual gaps
         run_seq(IfIdRegister_tc810_seq::type_id::create("s810a"));
         run_seq(IfIdRegister_tc810_seq::type_id::create("s810b"));
         run_seq(IfIdRegister_tc810_seq::type_id::create("s810c"));
         //TC901-TC903---------------------------------------------
-	run_seq(IfIdRegister_tc901_seq::type_id::create("s901a"));
+        run_seq(IfIdRegister_tc901_seq::type_id::create("s901a"));
         run_seq(IfIdRegister_tc901_seq::type_id::create("s901b"));
         run_seq(IfIdRegister_tc902_seq::type_id::create("s902a"));
         run_seq(IfIdRegister_tc902_seq::type_id::create("s902b"));
         run_seq(IfIdRegister_tc903_seq::type_id::create("s903a"));
         run_seq(IfIdRegister_tc903_seq::type_id::create("s903b"));
 
-	// TC-1001..1005 final coverage closure
+        // TC-1001..1005 final coverage closure
         run_seq(IfIdRegister_tc1001_seq::type_id::create("s1001a"));
         run_seq(IfIdRegister_tc1001_seq::type_id::create("s1001b"));
         run_seq(IfIdRegister_tc1002_seq::type_id::create("s1002a"));
@@ -347,12 +361,12 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
         run_seq(IfIdRegister_tc1004_seq::type_id::create("s1004a"));
         run_seq(IfIdRegister_tc1004_seq::type_id::create("s1004b"));
         run_seq(IfIdRegister_tc1004_seq::type_id::create("s1004c"));
-	run_seq(IfIdRegister_tc1005_seq::type_id::create("s1005a"));
+        run_seq(IfIdRegister_tc1005_seq::type_id::create("s1005a"));
         run_seq(IfIdRegister_tc1005_seq::type_id::create("s1005b"));
         run_seq(IfIdRegister_tc1005_seq::type_id::create("s1005c"));
-	
-	
-	`uvm_info("IFID_TEST","===== REGRESSION COMPLETE =====",UVM_LOW)
+
+
+        `uvm_info("IFID_TEST","===== REGRESSION COMPLETE =====",UVM_LOW)
         phase.drop_objection(this, "Regression done");
         endtask
 
@@ -365,5 +379,49 @@ class IfIdRegister_regression_test extends IfIdRegister_base_test;
     endtask
 
 endclass : IfIdRegister_regression_test
+
+
+// ============================================================
+// EXTENDED TEST — all added sequences TC-121 .. TC-131 in order
+//   +UVM_TESTNAME=IfIdRegister_extended_test
+// ============================================================
+class IfIdRegister_extended_test extends IfIdRegister_base_test;
+
+    `uvm_component_utils(IfIdRegister_extended_test)
+
+    function new(string name = "IfIdRegister_extended_test",
+                 uvm_component parent = null);
+        super.new(name, parent);
+    endfunction
+
+    task run_phase(uvm_phase phase);
+        phase.raise_objection(this, "Extended");
+        `uvm_info("IFID_TEST","===== EXTENDED START =====",UVM_LOW)
+
+        run_seq(IfIdRegister_tc121_seq::type_id::create("s121"));
+        run_seq(IfIdRegister_tc122_seq::type_id::create("s122"));
+        run_seq(IfIdRegister_tc123_seq::type_id::create("s123"));
+        run_seq(IfIdRegister_tc124_seq::type_id::create("s124"));
+        run_seq(IfIdRegister_tc125_seq::type_id::create("s125"));
+        run_seq(IfIdRegister_tc126_seq::type_id::create("s126"));
+        run_seq(IfIdRegister_tc127_seq::type_id::create("s127"));
+        run_seq(IfIdRegister_tc128_seq::type_id::create("s128"));
+        run_seq(IfIdRegister_tc129_seq::type_id::create("s129"));
+        run_seq(IfIdRegister_tc130_seq::type_id::create("s130"));
+        run_seq(IfIdRegister_tc131_seq::type_id::create("s131"));
+
+        `uvm_info("IFID_TEST","===== EXTENDED COMPLETE =====",UVM_LOW)
+        phase.drop_objection(this, "Extended done");
+    endtask
+
+    task run_seq(uvm_sequence_base seq);
+        `uvm_info("IFID_TEST",
+            $sformatf("Starting: %s", seq.get_name()), UVM_LOW)
+        seq.start(env.agt.sqr);
+        `uvm_info("IFID_TEST",
+            $sformatf("Finished: %s", seq.get_name()), UVM_LOW)
+    endtask
+
+endclass : IfIdRegister_extended_test
 
 `endif // IFIDREGISTER_TEST_SV

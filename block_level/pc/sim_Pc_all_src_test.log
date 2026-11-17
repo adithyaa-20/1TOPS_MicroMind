@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/pc/./simv_pc -cm line+cond+tgl+branch+assert -cm_dir simv_pc.vdb -cm_hier coverage_exclude.cfg -cm_name Pc_all_src_test +UVM_TESTNAME=Pc_all_src_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_Pc_all_src_test.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 14 08:34 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Oct 30 10:14 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -59,8 +59,8 @@ uvm_test_top               Pc_all_src_test         -     @346
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 125000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO Pc_scoreboard.sv(97) @ 125000: uvm_test_top.env.scoreboard [SB_REPORT] Scoreboard: matches=23 mismatches=0
-UVM_INFO Pc_scoreboard.sv(101) @ 125000: uvm_test_top.env.scoreboard [SB_REPORT] SCOREBOARD PASSED: 0 mismatches
+UVM_INFO Pc_scoreboard.sv(94) @ 125000: uvm_test_top.env.scoreboard [SB_REPORT] Scoreboard: matches=23 mismatches=0
+UVM_INFO Pc_scoreboard.sv(98) @ 125000: uvm_test_top.env.scoreboard [SB_REPORT] SCOREBOARD PASSED: 0 mismatches
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 125000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
@@ -99,4 +99,4 @@ VCS Coverage Metrics: during simulation line, cond, branch, tgl was monitored
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 125000 ps
 CPU Time:      0.170 seconds;       Data structure size:   0.6Mb
-Tue Jul 14 08:34:41 2026
+Fri Oct 30 10:14:35 2026

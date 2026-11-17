@@ -35,6 +35,133 @@ Name                                                  Attempts Real Successes Fa
 
 
 ===============================================================================
+Module : ResultMux_tb_top
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 67.86  85.71 --     --     --      50.00 --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/result_mux/ResultMux_tb_top.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 67.86  85.71 --     --     --      50.00 --     ResultMux_tb_top 
+
+
+
+-------------------------------------------------------------------------------
+Line Coverage for Module : ResultMux_tb_top
+
+             Line No.   Total   Covered  Percent
+TOTAL                        7        6    85.71
+INITIAL            22        1        1   100.00
+ALWAYS             23        2        2   100.00
+INITIAL            58        4        3    75.00
+
+21                          logic clk;
+22         1/1              initial clk = 0;
+23         2/2              always #5 clk = ~clk; // 100 MHz
+24                      
+25                          // ── Interface & DUT ──────────────────────────────────────
+26                          ResultMux_if dut_if (.clk(clk));
+27                      
+28                          ResultMux #(.WIDTH(32)) dut (
+29                              .alu_result    (dut_if.alu_result),
+30                              .rd_mem        (dut_if.rd_mem),
+31                              .pc_next       (dut_if.pc_next),
+32                              .pc_target     (dut_if.pc_target),
+33                              .imm_ex        (dut_if.imm_ex),
+34                              .md_result     (dut_if.md_result),
+35                              .csr_rdata     (dut_if.csr_rdata),
+36                              .result_src_ie (dut_if.result_src_ie),
+37                              .result        (dut_if.result)
+38                          );
+39                      
+40                          // ── Assertion module instantiation ────────────────────────
+41                          ResultMux_assertion u_assert (
+42                              .clk           (clk),
+43                              .alu_result    (dut_if.alu_result),
+44                              .rd_mem        (dut_if.rd_mem),
+45                              .pc_next       (dut_if.pc_next),
+46                              .pc_target     (dut_if.pc_target),
+47                              .imm_ex        (dut_if.imm_ex),
+48                              .md_result     (dut_if.md_result),
+49                              .csr_rdata     (dut_if.csr_rdata),
+50                              .result_src_ie (dut_if.result_src_ie),
+51                              .result        (dut_if.result)
+52                          );
+53                      
+54                          // ── UVM kickoff ───────────────────────────────────────────
+55                          // +UVM_TESTNAME=<test> selects a test; with no plusarg the original
+56                          // combined ResultMux_test runs, exactly as before.
+57                          initial begin
+58         1/1                  uvm_config_db #(virtual ResultMux_if)::set(null, "uvm_test_top.*", "vif", dut_if);
+59         2/2                  if ($test$plusargs("UVM_TESTNAME")) run_test();
+60         0/1     ==>          else                                run_test("ResultMux_test");
+
+-------------------------------------------------------------------------------
+Branch Coverage for Module : ResultMux_tb_top
+         Line No. Total Covered Percent 
+Branches          2     1       50.00   
+IF       59       2     1       50.00   
+
+
+59                 if ($test$plusargs("UVM_TESTNAME")) run_test();
+                   -1-  
+                   ==>
+60                 else                                run_test("ResultMux_test");
+                   ==>
+
+Branches:
+
+-1- Status      
+1   Covered     
+0   Not Covered 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : ResultMux_tb_top
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 67.86  85.71 --     --     --      50.00 --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 95.94  93.75 --     100.00 --      90.00 100.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
+ 67.86  85.71 --     --     --      50.00 --     ResultMux_tb_top 
+
+
+Parent : 
+
+none
+----------------
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
+100.00 100.00 --     100.00 --     100.00 --     dut      
+100.00 --     --     100.00 --     --     --     dut_if   
+100.00 --     --     100.00 --     --     100.00 u_assert 
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
 Module : ResultMux
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
@@ -56,18 +183,18 @@ Line Coverage for Module : ResultMux
 
              Line No.   Total   Covered  Percent
 TOTAL                        9        9   100.00
-ALWAYS             17        9        9   100.00
+ALWAYS             18        9        9   100.00
 
-16                      always @(*) begin
-17         1/1              case (result_src_ie)
-18         1/1                  `RESULT_ALU      : result = alu_result;
-19         1/1                  `RESULT_MEM      : result = rd_mem;
-20         1/1                  `RESULT_NEXT_ADDR: result = pc_next;
-21         1/1                  `RESULT_TARGET   : result = pc_target;
-22         1/1                  `RESULT_IMM_EX   : result = imm_ex;
-23         1/1                  `RESULT_MD       : result = md_result;
-24         1/1                  `RESULT_CSR      : result = csr_rdata;
-25         1/1                  default          : result = {WIDTH{1'b0}};
+17                      always @(*) begin
+18         1/1              case (result_src_ie)
+19         1/1                  `RESULT_ALU      : result = alu_result;
+20         1/1                  `RESULT_MEM      : result = rd_mem;
+21         1/1                  `RESULT_NEXT_ADDR: result = pc_next;
+22         1/1                  `RESULT_TARGET   : result = pc_target;
+23         1/1                  `RESULT_IMM_EX   : result = imm_ex;
+24         1/1                  `RESULT_MD       : result = md_result;
+25         1/1                  `RESULT_CSR      : result = csr_rdata;
+26         1/1                  default          : result = {WIDTH{1'b0}};
 
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : ResultMux
@@ -100,26 +227,26 @@ result[31:0]       Yes    Yes         Yes         OUTPUT
 Branch Coverage for Module : ResultMux
          Line No. Total Covered Percent 
 Branches          8     8       100.00  
-CASE     17       8     8       100.00  
+CASE     18       8     8       100.00  
 
 
-17             case (result_src_ie)
+18             case (result_src_ie)
                -1-  
-18                 `RESULT_ALU      : result = alu_result;
+19                 `RESULT_ALU      : result = alu_result;
                    ==>
-19                 `RESULT_MEM      : result = rd_mem;
+20                 `RESULT_MEM      : result = rd_mem;
                    ==>
-20                 `RESULT_NEXT_ADDR: result = pc_next;
+21                 `RESULT_NEXT_ADDR: result = pc_next;
                    ==>
-21                 `RESULT_TARGET   : result = pc_target;
+22                 `RESULT_TARGET   : result = pc_target;
                    ==>
-22                 `RESULT_IMM_EX   : result = imm_ex;
+23                 `RESULT_IMM_EX   : result = imm_ex;
                    ==>
-23                 `RESULT_MD       : result = md_result;
+24                 `RESULT_MD       : result = md_result;
                    ==>
-24                 `RESULT_CSR      : result = csr_rdata;
+25                 `RESULT_CSR      : result = csr_rdata;
                    ==>
-25                 default          : result = {WIDTH{1'b0}};
+26                 default          : result = {WIDTH{1'b0}};
                    ==>
 
 Branches:
@@ -161,7 +288,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
-100.00 100.00 --     --     --     --     --     ResultMux_tb_top 
+ 67.86  85.71 --     --     --      50.00 --     ResultMux_tb_top 
 
 
 Subtrees :
@@ -284,7 +411,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
-100.00 100.00 --     --     --     --     --     ResultMux_tb_top 
+ 67.86  85.71 --     --     --      50.00 --     ResultMux_tb_top 
 
 
 Subtrees :
@@ -292,110 +419,6 @@ Subtrees :
 
 no children
 ----------------
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : ResultMux_tb_top
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 100.00 --     --     --     --     --     
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/result_mux/ResultMux_tb_top.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
-100.00 100.00 --     --     --     --     --     ResultMux_tb_top 
-
-
-
--------------------------------------------------------------------------------
-Line Coverage for Module : ResultMux_tb_top
-
-             Line No.   Total   Covered  Percent
-TOTAL                        5        5   100.00
-INITIAL            22        1        1   100.00
-ALWAYS             23        2        2   100.00
-INITIAL            56        2        2   100.00
-
-21                          logic clk;
-22         1/1              initial clk = 0;
-23         2/2              always #5 clk = ~clk; // 100 MHz
-24                      
-25                          // ── Interface & DUT ──────────────────────────────────────
-26                          ResultMux_if dut_if (.clk(clk));
-27                      
-28                          ResultMux #(.WIDTH(32)) dut (
-29                              .alu_result    (dut_if.alu_result),
-30                              .rd_mem        (dut_if.rd_mem),
-31                              .pc_next       (dut_if.pc_next),
-32                              .pc_target     (dut_if.pc_target),
-33                              .imm_ex        (dut_if.imm_ex),
-34                              .md_result     (dut_if.md_result),
-35                              .csr_rdata     (dut_if.csr_rdata),
-36                              .result_src_ie (dut_if.result_src_ie),
-37                              .result        (dut_if.result)
-38                          );
-39                      
-40                          // ── Assertion module instantiation ────────────────────────
-41                          ResultMux_assertion u_assert (
-42                              .clk           (clk),
-43                              .alu_result    (dut_if.alu_result),
-44                              .rd_mem        (dut_if.rd_mem),
-45                              .pc_next       (dut_if.pc_next),
-46                              .pc_target     (dut_if.pc_target),
-47                              .imm_ex        (dut_if.imm_ex),
-48                              .md_result     (dut_if.md_result),
-49                              .csr_rdata     (dut_if.csr_rdata),
-50                              .result_src_ie (dut_if.result_src_ie),
-51                              .result        (dut_if.result)
-52                          );
-53                      
-54                          // ── UVM kickoff ───────────────────────────────────────────
-55                          initial begin
-56         1/1                  uvm_config_db #(virtual ResultMux_if)::set(null, "uvm_test_top.*", "vif", dut_if);
-57         1/1                  run_test("ResultMux_test");
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : ResultMux_tb_top
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 100.00 --     --     --     --     --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 100.00 --     100.00 --     100.00 100.00 
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
-100.00 100.00 --     --     --     --     --     ResultMux_tb_top 
-
-
-Parent : 
-
-none
-----------------
-
-
-Subtrees :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME     
-100.00 100.00 --     100.00 --     100.00 --     dut      
-100.00 --     --     100.00 --     --     --     dut_if   
-100.00 --     --     100.00 --     --     100.00 u_assert 
-
 
 
 -------------------------------------------------------------------------------
@@ -462,7 +485,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME             
-100.00 100.00 --     --     --     --     --     ResultMux_tb_top 
+ 67.86  85.71 --     --     --      50.00 --     ResultMux_tb_top 
 
 
 Subtrees :

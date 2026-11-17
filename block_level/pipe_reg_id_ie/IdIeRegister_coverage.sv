@@ -12,6 +12,7 @@ class IdIeRegister_coverage extends uvm_subscriber #(IdIeRegister_seq_item);
 
         cp_flush: coverpoint item.id_ie_flush;
         cp_stall: coverpoint item.id_ie_stall;
+        cp_reg_wr_commit: coverpoint item.reg_wr_commit;   // <-- new
 
         cx_flush_stall: cross cp_flush, cp_stall;
         // NOTE: a reset x flush/stall cross was intentionally removed here.
@@ -21,6 +22,15 @@ class IdIeRegister_coverage extends uvm_subscriber #(IdIeRegister_seq_item);
         // construction, and the DUT's `if(!rst_n)` branch ignores flush/
         // stall regardless — that behavior is already exhaustively checked
         // by the a_reset_clears SVA property, not this covergroup.
+
+        // Confirms both cases the commit pulse exists to distinguish:
+        // stall=1,commit=0 (multi-cycle op parked here, not yet valid) and
+        // stall=0,commit=reg_wr_ie (the one release/pass-through cycle).
+        cx_stall_commit: cross cp_stall, cp_reg_wr_commit;   // <-- new
+
+        cp_fw_1: coverpoint item.fw_1_id;   // <-- new
+        cp_fw_2: coverpoint item.fw_2_id;   // <-- new
+        cx_flush_fw: cross cp_flush, cp_fw_1, cp_fw_2;   // <-- new
     endgroup
 
     covergroup cg_fields @(sample_ev);

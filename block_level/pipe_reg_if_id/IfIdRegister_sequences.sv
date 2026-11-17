@@ -10,8 +10,17 @@
 // RTL behaviour (three branches, priority order):
 //   1. !rst_n (async)   → buffer_empty=1, instr_out/pc_out/pc_next=0
 //   2. if_id_flush_mux  → same cleared state on posedge clk
-//   3. !if_id_stall     → capture all inputs on posedge clk
+//   3. !if_id_stall     → capture path (see bubble note below)
 //   (else stall)        → hold previous outputs unchanged
+//
+// RTL CHANGE (this revision, bubble PC-hold):
+//   Within the capture path (branch 3), when buffer_empty_in is
+//   asserted, only instr_out (-> NOP) and buffer_empty (-> 1) update.
+//   pc_out/pc_next are NOT assigned on that sub-branch and therefore
+//   HOLD their previous value. Only when buffer_empty_in is LOW do
+//   pc_out/pc_next advance to pc_out_in/pc_next_in. (Previously, both
+//   sub-branches advanced pc_out/pc_next; only instr_out differed.)
+//   See TC-121 below for a sequence specifically targeting this delta.
 //
 // Combinational outputs (always driven from instr_out):
 //   instr_19_15 = instr_out[19:15]   (rs1 field)
@@ -584,6 +593,53 @@ class IfIdRegister_tc120_seq extends IfIdRegister_base_seq;
             send_normal(32'h0000_0013, 32'h0040_0004, 32'h0040_0008, 1'b0);
     endtask
 endclass : IfIdRegister_tc120_seq
+
+
+// ============================================================
+// TC-121 — Bubble PC-hold: consecutive buffer_empty_in=1 cycles
+// with DIFFERENT pc_out_in/pc_next_in each cycle.
+// ──────────────────────────────────────────────────────────
+// RTL CHANGE TARGETED: previously a bubble (buffer_empty_in=1,
+// no flush/stall) still advanced pc_out/pc_next to pc_out_in/
+// pc_next_in while forcing instr_out to NOP. The new RTL removes
+// those two assignments from the bubble branch, so pc_out/pc_next
+// must HOLD their previous value across the bubble.
+//
+// Driving several consecutive bubbles with DISTINCT, deliberately
+// bogus pc_out_in/pc_next_in values (0x00401000, 0x00402000, ...)
+// makes any accidental advance immediately visible — a single
+// bubble cycle could pass by coincidence if the driven pc happened
+// to match the held value, so the run length and distinctness here
+// are deliberate, not just stress padding.
+// ============================================================
+class IfIdRegister_tc121_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc121_seq)
+    function new(string name = "IfIdRegister_tc121_seq");
+        super.new(name);
+    endfunction
+    task body();
+        // Establish a known pc_out/pc_next via a real (non-bubble) capture
+        send_normal(32'hABCD_EF01, 32'h0040_0040, 32'h0040_0044, 1'b0);
+
+        // 4 consecutive bubbles, each carrying a distinct, obviously-
+        // wrong pc so any advance is unmistakable in the log/waveform.
+        send_normal(32'h0000_0013, 32'h0040_1000, 32'h0040_1004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_2000, 32'h0040_2004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_3000, 32'h0040_3004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_4000, 32'h0040_4004, 1'b1);
+
+        // Bubble run ends — the next real instruction must resume
+        // advancing pc_out/pc_next normally.
+        send_normal(32'hDEAD_BEEF, 32'h0040_0050, 32'h0040_0054, 1'b0);
+
+        // Repeat the pattern starting from a different held PC, and
+        // mix in a single isolated bubble (not just a burst) to make
+        // sure single-cycle holds are also covered.
+        send_normal(32'hCAFE_F00D, 32'h0040_0060, 32'h0040_0064, 1'b0);
+        send_normal(32'h0000_0013, 32'h0040_5000, 32'h0040_5004, 1'b1);
+        send_normal(32'hBEEF_1234, 32'h0040_0070, 32'h0040_0074, 1'b0);
+    endtask
+endclass : IfIdRegister_tc121_seq
 
 
 // ============================================================
@@ -1417,7 +1473,7 @@ endclass : IfIdRegister_tc705_seq
 // Closes LINE, BRANCH, and CONDITION coverage to 100%
 // ═══════════════════════════════════════════════════════════
 // ============================================================
- 
+
 // ============================================================
 // TC-801 — BRANCH COVERAGE: flush=1 wins over stall=1
 // ──────────────────────────────────────────────────────────
@@ -1439,26 +1495,26 @@ class IfIdRegister_tc801_seq extends IfIdRegister_base_seq;
     task body();
         // Step 1: load a known non-zero value
         send_normal(32'hCAFE_F00D, 32'h0040_0010, 32'h0040_0014, 1'b0);
- 
+
         // Step 2: flush=1 AND stall=1 simultaneously — flush must win
         // Drive 20 cycles to give the coverage tool many samples
         repeat(20) begin
             send_flush_with_stall(32'hDEAD_1234, 32'h0040_0020, 32'h0040_0024, 1'b0);
             send_flush_with_stall(32'hBEEF_5678, 32'h0040_0030, 32'h0040_0034, 1'b1);
         end
- 
+
         // Step 3: after flush+stall, resume normal (tests B3T)
         send_normal(32'h0000_0033, 32'h0040_0040, 32'h0040_0044, 1'b0);
- 
+
         // Step 4: stall alone (tests B3F)
         send_stall(32'h1111_1111, 32'h0040_0050, 32'h0040_0054, 1'b0);
         send_stall(32'h2222_2222, 32'h0040_0060, 32'h0040_0064, 1'b1);
- 
+
         `uvm_info("IFID_SEQ","TC-801: flush-wins-over-stall branch done",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc801_seq
- 
- 
+
+
 // ============================================================
 // TC-802 — CONDITION COVERAGE: independent C1/C2/C3 toggling
 // ──────────────────────────────────────────────────────────
@@ -1490,19 +1546,19 @@ class IfIdRegister_tc802_seq extends IfIdRegister_base_seq;
             // ── C1 pair: rst_n toggles, flush=0, stall=0 ──────
             send_normal(32'h0000_0013, 32'h0040_0000, 32'h0040_0004, 1'b0); // C1=F
             send_reset(.flush_val(1'b0));                                     // C1=T
- 
+
             // ── C2 pair: flush toggles, rst_n=1, stall=0 ──────
             send_normal(32'hAAAA_0001, 32'h0040_0008, 32'h0040_000C, 1'b0); // C2=F
             send_flush(32'hBBBB_0002, 32'h0040_000C, 32'h0040_0010, 1'b0); // C2=T
- 
+
             // ── C3 pair: stall toggles, rst_n=1, flush=0 ──────
             send_normal(32'hCCCC_0003, 32'h0040_0010, 32'h0040_0014, 1'b0); // C3=T (capture)
             send_stall (32'hDDDD_0004, 32'h0040_0014, 32'h0040_0018, 1'b0); // C3=F (hold)
- 
+
             // ── C1=T with flush=1 (reset priority) ────────────
             send_flush(32'hEEEE_0005, 32'h0040_0018, 32'h0040_001C, 1'b0);
             send_reset(.flush_val(1'b1));  // rst_n=0, flush=1
- 
+
             // ── C1=T with stall=1 (reset priority) ────────────
             send_normal(32'hFFFF_0006, 32'h0040_001C, 32'h0040_0020, 1'b0);
             send_reset_with_stall(.flush_val(1'b0)); // rst_n=0, stall=1
@@ -1510,8 +1566,8 @@ class IfIdRegister_tc802_seq extends IfIdRegister_base_seq;
         `uvm_info("IFID_SEQ","TC-802: MC/DC condition pairs complete",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc802_seq
- 
- 
+
+
 // ============================================================
 // TC-803 — LINE COVERAGE: ensure every RTL statement is hit
 // ──────────────────────────────────────────────────────────
@@ -1523,15 +1579,21 @@ endclass : IfIdRegister_tc802_seq
 //   L7  : else if (if_id_flush_mux) begin          — flush branch
 //   L8-11:  same 4 assignments                     — flush body
 //   L12 : else if (!if_id_stall) begin             — normal cap branch
-//   L13-16: buffer_empty<=be_in; instr_out<=i_in;  — normal body
-//            pc_out<=pc_in; pc_next<=pcn_in
-//   L17 : end (implicit stall-hold — no assignments, else branch)
-//   L18 : assign instr_19_15 = instr_out[19:15]   — comb
-//   L19 : assign instr_24_20 = instr_out[24:20]   — comb
+//   L13 :   if (buffer_empty_in) begin              — bubble sub-branch
+//   L14-15:   buffer_empty<=1; instr_out<=NOP       — bubble body
+//              (pc_out/pc_next NOT assigned — hold)
+//   L16 :   end else begin                          — non-bubble sub-branch
+//   L17-20:   buffer_empty<=be_in; instr_out<=i_in;
+//              pc_out<=pc_in; pc_next<=pcn_in
+//   L21 : end (implicit stall-hold — no assignments, else branch)
+//   L22 : assign instr_19_15 = instr_out[19:15]   — comb
+//   L23 : assign instr_24_20 = instr_out[24:20]   — comb
 //
 // Uncovered lines are most likely L8-L11 (flush body with
-// specific data patterns) and L3-L6 (reset body after non-zero).
-// This sequence drives all four assignment groups with known
+// specific data patterns), L3-L6 (reset body after non-zero),
+// and L14-L15 vs L17-L20 (bubble vs non-bubble sub-branches of
+// the capture path, per the RTL change).
+// This sequence drives all assignment groups with known
 // non-zero data to guarantee every assignment line fires.
 // ============================================================
 class IfIdRegister_tc803_seq extends IfIdRegister_base_seq;
@@ -1540,28 +1602,32 @@ class IfIdRegister_tc803_seq extends IfIdRegister_base_seq;
         super.new(name);
     endfunction
     task body();
-        // ── L13-L16: Normal body with all-ones and all-zeros ──
-        send_normal(32'hFFFF_FFFF, 32'hFFFF_FFFC, 32'hFFFF_FFFF, 1'b1);
+        // ── L17-L20: Normal (non-bubble) body — all-ones/all-zeros ──
+        send_normal(32'hFFFF_FFFF, 32'hFFFF_FFFC, 32'hFFFF_FFFF, 1'b0);
         send_normal(32'h0000_0000, 32'h0000_0000, 32'h0000_0004, 1'b0);
- 
+
+        // ── L14-L15: Bubble body — instr_out<-NOP, pc holds ─────
+        send_normal(32'h1234_5678, 32'h0040_0010, 32'h0040_0014, 1'b1);
+        send_normal(32'h9ABC_DEF0, 32'h0040_0020, 32'h0040_0024, 1'b1);
+
         // ── L8-L11: Flush body — non-zero inputs, zero outputs ─
         // Flush with all-ones inputs: output MUST be all-zeros
         send_flush(32'hFFFF_FFFF, 32'hFFFF_FFFC, 32'hFFFF_FFFF, 1'b0);
         send_flush(32'hAAAA_AAAA, 32'h5555_5554, 32'h5555_5558, 1'b1);
         send_flush(32'h1234_5678, 32'h0040_0010, 32'h0040_0014, 1'b0);
- 
+
         // ── L3-L6: Reset body — non-zero state cleared ────────
         send_normal(32'hDEAD_BEEF, 32'h0040_0020, 32'h0040_0024, 1'b0);
         send_reset();   // clears all four registers (async)
         send_normal(32'hCAFE_BABE, 32'h0040_0030, 32'h0040_0034, 1'b0);
         send_reset(.flush_val(1'b1));  // reset + flush simultaneously
- 
-        // ── L17: Stall-hold — no assignment lines, else branch ─
+
+        // ── L21: Stall-hold — no assignment lines, else branch ─
         send_normal(32'hBEEF_CAFE, 32'h0040_0040, 32'h0040_0044, 1'b0);
         repeat(5) send_stall(32'hDEAD_1111, 32'h0040_0050, 32'h0040_0054, 1'b0);
         repeat(5) send_stall(32'hDEAD_2222, 32'h0040_0060, 32'h0040_0064, 1'b1);
- 
-        // ── L18-L19: Comb lines — cycle through all rs1/rs2 ───
+
+        // ── L22-L23: Comb lines — cycle through all rs1/rs2 ───
         // Walk every bit of rs1 [19:15] and rs2 [24:20] fields
         for (int i = 0; i < 32; i++) begin
                logic [31:0] instr;
@@ -1573,12 +1639,12 @@ class IfIdRegister_tc803_seq extends IfIdRegister_base_seq;
                send_normal(instr, 32'h0040_0000 + (i*4),
                32'h0040_0004 + (i*4), 1'b0);
          end
- 
+
         `uvm_info("IFID_SEQ","TC-803: all RTL line groups exercised",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc803_seq
- 
- 
+
+
 // ============================================================
 // TC-804 — BRANCH: reset→flush→stall→normal full walk
 // ──────────────────────────────────────────────────────────
@@ -1599,14 +1665,14 @@ class IfIdRegister_tc804_seq extends IfIdRegister_base_seq;
             send_normal(32'hA5A5_5A5A, 32'h0040_0010, 32'h0040_0014, 1'b0);
             send_reset(.flush_val(1'b0));
         end
- 
+
         // Sequence 2: NORMAL → FLUSH → NORMAL
         repeat(10) begin
             send_normal(32'h5A5A_A5A5, 32'h0040_0020, 32'h0040_0024, 1'b0);
             send_flush(32'hDEAD_BEEF, 32'h0040_0028, 32'h0040_002C, 1'b0);
             send_normal(32'h1234_5678, 32'h0040_0030, 32'h0040_0034, 1'b0);
         end
- 
+
         // Sequence 3: NORMAL → STALL(x3) → NORMAL
         repeat(10) begin
             send_normal(32'hF0F0_0F0F, 32'h0040_0040, 32'h0040_0044, 1'b0);
@@ -1615,7 +1681,7 @@ class IfIdRegister_tc804_seq extends IfIdRegister_base_seq;
             send_stall(32'hCCCC_0003, 32'h0040_0120, 32'h0040_0124, 1'b0);
             send_normal(32'h0F0F_F0F0, 32'h0040_0050, 32'h0040_0054, 1'b1);
         end
- 
+
         // Sequence 4: FLUSH+STALL (B2 with stall=1 asserted)
         repeat(10) begin
             send_normal(32'hCAFE_1234, 32'h0040_0060, 32'h0040_0064, 1'b0);
@@ -1623,19 +1689,19 @@ class IfIdRegister_tc804_seq extends IfIdRegister_base_seq;
             send_flush_with_stall(32'hDEAD_9ABC, 32'h0040_0080, 32'h0040_0084, 1'b1);
             send_normal(32'h0000_0033, 32'h0040_0090, 32'h0040_0094, 1'b0);
         end
- 
+
         // Sequence 5: RESET with flush=1 (both async reset lines)
         repeat(10) begin
             send_normal(32'h1111_2222, 32'h0040_00A0, 32'h0040_00A4, 1'b0);
             send_reset(.flush_val(1'b1));
             send_normal(32'h3333_4444, 32'h0040_00B0, 32'h0040_00B4, 1'b0);
         end
- 
+
         `uvm_info("IFID_SEQ","TC-804: full branch walk complete",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc804_seq
- 
- 
+
+
 // ============================================================
 // TC-805 — CONDITION: buffer_empty_in in every mode
 // ──────────────────────────────────────────────────────────
@@ -1671,8 +1737,8 @@ class IfIdRegister_tc805_seq extends IfIdRegister_base_seq;
         `uvm_info("IFID_SEQ","TC-805: buffer_empty_in in all modes done",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc805_seq
- 
- 
+
+
 // ============================================================
 // TC-806 — BRANCH: long stall burst then flush (B3F → B2 jump)
 // ──────────────────────────────────────────────────────────
@@ -1690,31 +1756,31 @@ class IfIdRegister_tc806_seq extends IfIdRegister_base_seq;
     task body();
         // Capture a non-zero instruction
         send_normal(32'hF00D_CAFE, 32'h0040_0010, 32'h0040_0014, 1'b0);
- 
+
         // Long stall: 8 cycles (hits CG-10 long_stall bin [5:$])
         repeat(8) send_stall(32'hDEAD_FFFF, 32'h0040_0100, 32'h0040_0104, 1'b0);
- 
+
         // Abrupt flush (B3F → B2 transition)
         send_flush(32'hBEEF_ABCD, 32'h0040_0020, 32'h0040_0024, 1'b0);
- 
+
         // Sustained flush: 7 cycles (hits CG-08 sustained bin [6:$])
         repeat(7) send_flush(32'hAAAA_1234, 32'h0040_0030, 32'h0040_0034, 1'b0);
- 
+
         // Normal resume
         send_normal(32'h0000_0013, 32'h0040_0040, 32'h0040_0044, 1'b0);
- 
+
         // Repeat with buffer_empty_in=1 variants
         send_normal(32'hCAFE_BABE, 32'h0040_0050, 32'h0040_0054, 1'b1);
         repeat(8) send_stall(32'h5555_FFFF, 32'h0040_0110, 32'h0040_0114, 1'b1);
         send_flush(32'hBEEF_9999, 32'h0040_0060, 32'h0040_0064, 1'b1);
         repeat(7) send_flush(32'h5A5A_8888, 32'h0040_0070, 32'h0040_0074, 1'b1);
         send_normal(32'h0000_0033, 32'h0040_0080, 32'h0040_0084, 1'b0);
- 
+
         `uvm_info("IFID_SEQ","TC-806: long-stall-to-flush branch done",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc806_seq
- 
- 
+
+
 // ============================================================
 // TC-807 — LINE: async reset fires on EVERY sensitivity event
 // ──────────────────────────────────────────────────────────
@@ -1743,8 +1809,8 @@ class IfIdRegister_tc807_seq extends IfIdRegister_base_seq;
         `uvm_info("IFID_SEQ","TC-807: async reset line coverage done",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc807_seq
- 
- 
+
+
 // ============================================================
 // TC-808 — CONDITION: all 8 {rst_n, flush, stall} combos
 // ──────────────────────────────────────────────────────────
@@ -1769,44 +1835,44 @@ class IfIdRegister_tc808_seq extends IfIdRegister_base_seq;
     endfunction
     task body();
         IfIdRegister_seq_item tx;
- 
+
         repeat(50) begin
             // ── Combo 1: rst=0, flush=0, stall=0 ─────────────
             send_reset(.flush_val(1'b0));
- 
+
             // ── Combo 2: rst=0, flush=0, stall=1 ─────────────
             send_reset_with_stall(.flush_val(1'b0));
- 
+
             // ── Combo 3: rst=0, flush=1, stall=0 ─────────────
             send_reset(.flush_val(1'b1));
- 
+
             // ── Combo 4: rst=0, flush=1, stall=1 ─────────────
             send_reset_with_stall(.flush_val(1'b1));
- 
+
             // ── Combo 5: rst=1, flush=0, stall=0 ─────────────
             send_normal(32'hAAAA_0001, 32'h0040_0000, 32'h0040_0004, 1'b0);
- 
+
             // ── Combo 6: rst=1, flush=0, stall=1 ─────────────
             send_stall(32'hBBBB_0002, 32'h0040_0008, 32'h0040_000C, 1'b0);
- 
+
             // ── Combo 7: rst=1, flush=1, stall=0 ─────────────
             send_flush(32'hCCCC_0003, 32'h0040_000C, 32'h0040_0010, 1'b0);
- 
+
             // ── Combo 8: rst=1, flush=1, stall=1 ─────────────
             send_flush_with_stall(32'hDDDD_0004, 32'h0040_0010, 32'h0040_0014, 1'b0);
- 
+
             // Interleave buffer_empty=1 variants
             send_normal(32'h0000_0013, 32'h0040_0020, 32'h0040_0024, 1'b1);
             send_stall(32'h0000_0013,  32'h0040_0028, 32'h0040_002C, 1'b1);
             send_flush(32'hEEEE_0005,  32'h0040_002C, 32'h0040_0030, 1'b1);
             send_flush_with_stall(32'hFFFF_0006, 32'h0040_0030, 32'h0040_0034, 1'b1);
         end
- 
+
         `uvm_info("IFID_SEQ","TC-808: all 8 control combos exercised x50",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc808_seq
- 
- 
+
+
 // ============================================================
 // TC-809 — BRANCH+LINE: stall-hold with non-trivial captured state
 // ──────────────────────────────────────────────────────────
@@ -1831,18 +1897,18 @@ class IfIdRegister_tc809_seq extends IfIdRegister_base_seq;
             send_stall(~instr, 32'h0040_0200, 32'h0040_0204, ~b[0]);
             send_stall(~instr, 32'h0040_0210, 32'h0040_0214,  b[0]);
         end
- 
+
         // Alternating pattern + long stall
         send_normal(32'hAAAA_AAAA, 32'h0040_0300, 32'h0040_0304, 1'b0);
         repeat(7) send_stall(32'h5555_5555, 32'h0040_0400, 32'h0040_0404, 1'b1);
         send_normal(32'h5555_5555, 32'h0040_0310, 32'h0040_0314, 1'b0);
         repeat(7) send_stall(32'hAAAA_AAAA, 32'h0040_0500, 32'h0040_0504, 1'b0);
- 
+
         `uvm_info("IFID_SEQ","TC-809: stall-hold branch coverage done",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc809_seq
- 
- 
+
+
 // ============================================================
 // TC-810 — FINAL SWEEP: rapid random mix of all modes
 // ──────────────────────────────────────────────────────────
@@ -1861,7 +1927,7 @@ class IfIdRegister_tc810_seq extends IfIdRegister_base_seq;
     task body();
         IfIdRegister_seq_item tx;
         int unsigned rc=0, fc=0, sc=0, nc=0, fsc=0;
- 
+
         repeat(num_txn) begin
             tx = IfIdRegister_seq_item::type_id::create("tx");
             start_item(tx);
@@ -1871,7 +1937,7 @@ class IfIdRegister_tc810_seq extends IfIdRegister_base_seq;
             tx.stall_off_c.constraint_mode(0);
             tx.flush_stall_mutex_c.constraint_mode(0);
             tx.pc_align_c.constraint_mode(0);
- 
+
             // Weighted distribution to hit every mode proportionally
             if (!tx.randomize() with {
                 rst_n_val       dist { 1'b0 := 15, 1'b1 := 85 };
@@ -1879,17 +1945,17 @@ class IfIdRegister_tc810_seq extends IfIdRegister_base_seq;
                 if_id_stall     dist { 1'b1 := 25, 1'b0 := 75 };
                 // No mutex on flush+stall — allow both simultaneously
             }) `uvm_fatal("IFID_SEQ","TC-810: randomize() failed")
- 
+
             // Classify op_mode following RTL priority order
             if      (!tx.rst_n_val)           begin tx.op_mode=IFID_RESET;  rc++;  end
             else if (tx.if_id_flush_mux)      begin tx.op_mode=IFID_FLUSH;  fc++;
                 if (tx.if_id_stall) fsc++; end  // flush+stall simultaneous
             else if (tx.if_id_stall)          begin tx.op_mode=IFID_STALL;  sc++;  end
             else                              begin tx.op_mode=IFID_NORMAL; nc++;  end
- 
+
             finish_item(tx);
         end
- 
+
         `uvm_info("IFID_SEQ",$sformatf(
             "TC-810: %0d txns | RST=%0d FLU=%0d (F+S=%0d) STL=%0d NRM=%0d",
             num_txn, rc, fc, fsc, sc, nc), UVM_LOW)
@@ -2225,5 +2291,305 @@ class IfIdRegister_tc1005_seq extends IfIdRegister_base_seq;
         `uvm_info("IFID_SEQ","TC-1005: cx_pc max_pc bins done",UVM_LOW)
     endtask
 endclass : IfIdRegister_tc1005_seq
+
+
+// ═══════════════════════════════════════════════════════════
+// ADDED SEQUENCES — TC-122 through TC-131
+// Gaps left by the existing library (TC-121 above already had
+// a sequence but no test class and no regression entry).
+// All use the existing send_* helpers.
+// ═══════════════════════════════════════════════════════════
+
+// ============================================================
+// TC-122 — Bubble immediately after RESET and after FLUSH
+// pc_out/pc_next are 0 after a clear; consecutive bubbles with
+// distinct bogus PCs must leave them at 0 (hold), not advance.
+// 14 items.
+// ============================================================
+class IfIdRegister_tc122_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc122_seq)
+    function new(string name = "IfIdRegister_tc122_seq");
+        super.new(name);
+    endfunction
+    task body();
+        // ── Bubbles after RESET ──────────────────────────────
+        send_normal(32'hABCD_EF01, 32'h0040_0040, 32'h0040_0044, 1'b0);
+        send_reset();
+        send_normal(32'h0000_0013, 32'h0040_1000, 32'h0040_1004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_2000, 32'h0040_2004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_3000, 32'h0040_3004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_4000, 32'h0040_4004, 1'b1);
+        send_normal(32'hDEAD_BEEF, 32'h0040_0050, 32'h0040_0054, 1'b0);
+
+        // ── Bubbles after FLUSH ──────────────────────────────
+        send_normal(32'hCAFE_F00D, 32'h0040_0060, 32'h0040_0064, 1'b0);
+        send_flush (32'hFFFF_FFFF, 32'hFFFF_FFFC, 32'hFFFF_FFFF, 1'b0);
+        send_normal(32'h0000_0013, 32'h0040_5000, 32'h0040_5004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_6000, 32'h0040_6004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_7000, 32'h0040_7004, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_8000, 32'h0040_8004, 1'b1);
+        send_normal(32'hBEEF_1234, 32'h0040_0070, 32'h0040_0074, 1'b0);
+        `uvm_info("IFID_SEQ","TC-122: bubble after reset/flush done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc122_seq
+
+
+// ============================================================
+// TC-123 — Long bubble run: 64 consecutive bubbles
+// PC must stay at the last valid value for the whole run, then
+// resume on the first valid capture. 66 items.
+// ============================================================
+class IfIdRegister_tc123_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc123_seq)
+    function new(string name = "IfIdRegister_tc123_seq");
+        super.new(name);
+    endfunction
+    task body();
+        send_normal(32'hABCD_EF01, 32'h0040_0040, 32'h0040_0044, 1'b0);
+        for (int i = 0; i < 64; i++)
+            send_normal(32'h0000_0013, 32'h0050_0000 + (i*16),
+                        32'h0050_0004 + (i*16), 1'b1);
+        send_normal(32'hDEAD_BEEF, 32'h0040_0050, 32'h0040_0054, 1'b0);
+        `uvm_info("IFID_SEQ","TC-123: 64-cycle bubble run done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc123_seq
+
+
+// ============================================================
+// TC-124 — Alternating valid / bubble, 32 pairs (64 items)
+// Every valid cycle moves the PC, every bubble must hold it.
+// ============================================================
+class IfIdRegister_tc124_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc124_seq)
+    function new(string name = "IfIdRegister_tc124_seq");
+        super.new(name);
+    endfunction
+    task body();
+        for (int i = 0; i < 32; i++) begin
+            send_normal(32'h1000_0000 + i, 32'h0060_0000 + (i*8),
+                        32'h0060_0004 + (i*8), 1'b0);
+            send_normal(32'h0000_0013, 32'h0070_0000 + (i*8),
+                        32'h0070_0004 + (i*8), 1'b1);
+        end
+        `uvm_info("IFID_SEQ","TC-124: alternating valid/bubble done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc124_seq
+
+
+// ============================================================
+// TC-125 — Stall adjacent to bubbles (13 items)
+// stall -> bubble, stall -> valid, bubble -> stall, bubble -> bubble
+// -> stall -> flush -> bubble -> valid. Stall must freeze
+// buffer_empty / instr_out / PC whatever buffer_empty_in says.
+// ============================================================
+class IfIdRegister_tc125_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc125_seq)
+    function new(string name = "IfIdRegister_tc125_seq");
+        super.new(name);
+    endfunction
+    task body();
+        send_normal(32'hABCD_0001, 32'h0040_0010, 32'h0040_0014, 1'b0);
+        send_stall (32'h1111_1111, 32'h0040_1100, 32'h0040_1104, 1'b1);
+        send_stall (32'h2222_2222, 32'h0040_1200, 32'h0040_1204, 1'b0);
+        send_normal(32'h0000_0013, 32'h0040_1300, 32'h0040_1304, 1'b1);  // bubble right after stall
+        send_stall (32'h3333_3333, 32'h0040_1400, 32'h0040_1404, 1'b1);  // stall right after bubble
+        send_normal(32'hABCD_0002, 32'h0040_0020, 32'h0040_0024, 1'b0);  // valid right after stall
+        send_stall (32'h4444_4444, 32'h0040_1500, 32'h0040_1504, 1'b0);
+        send_normal(32'h0000_0013, 32'h0040_1600, 32'h0040_1604, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_1700, 32'h0040_1704, 1'b1);
+        send_stall (32'h5555_5555, 32'h0040_1800, 32'h0040_1804, 1'b1);
+        send_flush (32'h6666_6666, 32'h0040_1900, 32'h0040_1904, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_1A00, 32'h0040_1A04, 1'b1);
+        send_normal(32'hABCD_0003, 32'h0040_0030, 32'h0040_0034, 1'b0);
+        `uvm_info("IFID_SEQ","TC-125: stall/bubble adjacency done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc125_seq
+
+
+// ============================================================
+// TC-126 — pc_next = pc_out_in + 4 adder: carry chains, wrap-around
+// and unaligned values, with pc_next_in driven to ~pc_out_in
+// (RTL ignores pc_next_in). buffer_empty_in = 0 throughout so
+// every value is actually captured; one trailing capture lets the
+// scoreboard check the last value. 17 items.
+// ============================================================
+class IfIdRegister_tc126_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc126_seq)
+    function new(string name = "IfIdRegister_tc126_seq");
+        super.new(name);
+    endfunction
+    task body();
+        logic [31:0] pcs [16] = '{
+            32'h0000_0000, 32'h0000_0FFC, 32'h0000_FFFC, 32'h000F_FFFC,
+            32'h00FF_FFFC, 32'h0FFF_FFFC, 32'h7FFF_FFFC, 32'h8000_0000,
+            32'hFFFF_FFF8, 32'hFFFF_FFFC, 32'hFFFF_FFFD, 32'hFFFF_FFFE,
+            32'hFFFF_FFFF, 32'h0000_0001, 32'h0000_0002, 32'h0000_0003
+        };
+        logic [31:0] instr;
+        for (int i = 0; i < 16; i++) begin
+            instr = 32'h0000_0013;
+            instr[11:7] = i[4:0];
+            send_normal(instr, pcs[i], ~pcs[i], 1'b0);
+        end
+        send_normal(32'h0000_0013, 32'h0040_0000, 32'h0040_0004, 1'b0);
+        `uvm_info("IFID_SEQ","TC-126: pc_next adder corners done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc126_seq
+
+
+// ============================================================
+// TC-127 — Walking-zero: instr_out_in (32) and pc_out_in bits 2..31 (30)
+// Complements the walking-one TC-118/TC-119. 62 items.
+// ============================================================
+class IfIdRegister_tc127_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc127_seq)
+    function new(string name = "IfIdRegister_tc127_seq");
+        super.new(name);
+    endfunction
+    task body();
+        for (int b = 0; b < 32; b++)
+            send_normal(~(32'h0000_0001 << b), 32'h0040_0000 + (b*4),
+                        32'h0040_0004 + (b*4), 1'b0);
+        for (int b = 2; b < 32; b++) begin
+            logic [31:0] pc = ~(32'h0000_0001 << b);
+            send_normal(32'h0000_0013, pc, pc + 4, 1'b0);
+        end
+        `uvm_info("IFID_SEQ","TC-127: walking-zero done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc127_seq
+
+
+// ============================================================
+// TC-128 — Stall immediately after RESET and after FLUSH (10 items)
+// Stall must hold the cleared state (NOP, pc=0, buffer_empty=1)
+// even with all-ones / alternating data on the inputs.
+// ============================================================
+class IfIdRegister_tc128_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc128_seq)
+    function new(string name = "IfIdRegister_tc128_seq");
+        super.new(name);
+    endfunction
+    task body();
+        send_normal(32'hCAFE_BABE, 32'h0040_0080, 32'h0040_0084, 1'b0);
+        send_reset();
+        send_stall (32'hFFFF_FFFF, 32'hFFFF_FFFC, 32'hFFFF_FFFF, 1'b0);
+        send_stall (32'hAAAA_AAAA, 32'h5555_5554, 32'h5555_5558, 1'b1);
+        send_normal(32'hDEAD_BEEF, 32'h0040_0090, 32'h0040_0094, 1'b0);
+        send_normal(32'hBEEF_CAFE, 32'h0040_00A0, 32'h0040_00A4, 1'b0);
+        send_flush (32'hFFFF_FFFF, 32'hFFFF_FFFC, 32'hFFFF_FFFF, 1'b0);
+        send_stall (32'h1234_5678, 32'h0040_00B0, 32'h0040_00B4, 1'b0);
+        send_stall (32'h8765_4321, 32'h0040_00C0, 32'h0040_00C4, 1'b1);
+        send_normal(32'h0000_0013, 32'h0040_00D0, 32'h0040_00D4, 1'b0);
+        `uvm_info("IFID_SEQ","TC-128: stall after reset/flush done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc128_seq
+
+
+// ============================================================
+// TC-129 — Mode-transition matrix: every ordered pair of
+// {RESET, FLUSH, STALL, VALID, BUBBLE, FLUSH+STALL} = 36 pairs,
+// each preceded by a valid capture so the registers hold
+// non-zero state. 36 x 3 = 108 items.
+// ============================================================
+class IfIdRegister_tc129_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc129_seq)
+    function new(string name = "IfIdRegister_tc129_seq");
+        super.new(name);
+    endfunction
+
+    // 0=RESET 1=FLUSH 2=STALL 3=VALID 4=BUBBLE 5=FLUSH+STALL
+    task do_step(int t, int n);
+        case (t)
+            0: send_reset();
+            1: send_flush(32'hF100_0000 + n, 32'h0040_0100 + (n*4),
+                          32'h0040_0104 + (n*4), 1'b0);
+            2: send_stall(32'hA100_0000 + n, 32'h0040_0200 + (n*4),
+                          32'h0040_0204 + (n*4), 1'b0);
+            3: send_normal(32'hB100_0000 + n, 32'h0040_0300 + (n*4),
+                           32'h0040_0304 + (n*4), 1'b0);
+            4: send_normal(32'h0000_0013, 32'h0040_0400 + (n*4),
+                           32'h0040_0404 + (n*4), 1'b1);
+            5: send_flush_with_stall(32'hE100_0000 + n, 32'h0040_0500 + (n*4),
+                                     32'h0040_0504 + (n*4), 1'b0);
+        endcase
+    endtask
+
+    task body();
+        int n = 0;
+        for (int a = 0; a < 6; a++)
+            for (int b = 0; b < 6; b++) begin
+                send_normal(32'hC0DE_0000 + n, 32'h0040_0000 + (n*4),
+                            32'h0040_0004 + (n*4), 1'b0);
+                do_step(a, n);
+                do_step(b, n);
+                n++;
+            end
+        `uvm_info("IFID_SEQ","TC-129: 36-pair mode transition matrix done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc129_seq
+
+
+// ============================================================
+// TC-130 — Very long stall: 100 consecutive stall cycles with
+// fully random data / buffer_empty_in, bracketed by valid
+// captures. 102 items.
+// ============================================================
+class IfIdRegister_tc130_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc130_seq)
+    function new(string name = "IfIdRegister_tc130_seq");
+        super.new(name);
+    endfunction
+    task body();
+        send_normal(32'hFEED_FACE, 32'h0040_0100, 32'h0040_0104, 1'b0);
+        repeat (100)
+            send_stall($urandom, $urandom, $urandom, $urandom_range(0,1));
+        send_normal(32'h0000_0013, 32'h0040_0110, 32'h0040_0114, 1'b0);
+        `uvm_info("IFID_SEQ","TC-130: 100-cycle stall done",UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc130_seq
+
+
+// ============================================================
+// TC-131 — Bubble-heavy random: 1000 items, ~80% bubbles,
+// ~10% stall, ~5% flush, ~2% reset (all constraints off, so
+// flush+stall and unaligned PCs also occur).
+// ============================================================
+class IfIdRegister_tc131_seq extends IfIdRegister_base_seq;
+    `uvm_object_utils(IfIdRegister_tc131_seq)
+    int unsigned num_txn = 1000;
+    function new(string name = "IfIdRegister_tc131_seq");
+        super.new(name);
+    endfunction
+    task body();
+        IfIdRegister_seq_item tx;
+        int unsigned rc=0, fc=0, sc=0, nc=0, bc=0;
+        repeat(num_txn) begin
+            tx = IfIdRegister_seq_item::type_id::create("tx");
+            start_item(tx);
+            tx.rst_n_default_c.constraint_mode(0);
+            tx.flush_off_c.constraint_mode(0);
+            tx.stall_off_c.constraint_mode(0);
+            tx.flush_stall_mutex_c.constraint_mode(0);
+            tx.pc_align_c.constraint_mode(0);
+            if (!tx.randomize() with {
+                rst_n_val       dist { 1'b0 := 2,  1'b1 := 98 };
+                if_id_flush_mux dist { 1'b1 := 5,  1'b0 := 95 };
+                if_id_stall     dist { 1'b1 := 10, 1'b0 := 90 };
+                buffer_empty_in dist { 1'b1 := 80, 1'b0 := 20 };
+            }) `uvm_fatal("IFID_SEQ","TC-131: randomize() failed")
+            if      (!tx.rst_n_val)       begin tx.op_mode=IFID_RESET;  rc++; end
+            else if (tx.if_id_flush_mux)  begin tx.op_mode=IFID_FLUSH;  fc++; end
+            else if (tx.if_id_stall)      begin tx.op_mode=IFID_STALL;  sc++; end
+            else begin
+                tx.op_mode=IFID_NORMAL; nc++;
+                if (tx.buffer_empty_in) bc++;
+            end
+            finish_item(tx);
+        end
+        `uvm_info("IFID_SEQ",$sformatf(
+            "TC-131: %0d txns | RST=%0d FLU=%0d STL=%0d NRM=%0d (bubbles=%0d)",
+            num_txn, rc, fc, sc, nc, bc), UVM_LOW)
+    endtask
+endclass : IfIdRegister_tc131_seq
 
 `endif // IFIDREGISTER_SEQUENCES_SV

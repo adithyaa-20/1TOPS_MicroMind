@@ -54,6 +54,7 @@ class TrapHandler_monitor extends uvm_monitor;
             // Capture outputs
             item.trap_flush      = vif.monitor_cb.trap_flush;
             item.trap_taken      = vif.monitor_cb.trap_taken;
+            item.ie_trap         = vif.monitor_cb.ie_trap;       // NEW
             item.exception_taken = vif.monitor_cb.exception_taken;
             item.exception_code  = vif.monitor_cb.exception_code;
             item.interrupt_taken = vif.monitor_cb.interrupt_taken;

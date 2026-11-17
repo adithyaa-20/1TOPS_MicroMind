@@ -1,6 +1,3 @@
-`ifndef MULDIVUNIT_IF_SV
-`define MULDIVUNIT_IF_SV
-
 interface MulDivUnit_if (input logic clk);
 
     logic        rst_n;       // active-LOW reset
@@ -9,8 +6,8 @@ interface MulDivUnit_if (input logic clk);
     logic [31:0] rd_2;
     logic [31:0] md_result;
     logic        md_busy;
+    logic        md_req;      // NEW: combinational "op wants to start"
 
-    // ADD THIS — drives rst_n LOW before first clock edge
     initial begin
         rst_n    = 1'b0;
         alu_ctrl = '0;
@@ -26,6 +23,7 @@ interface MulDivUnit_if (input logic clk);
         output rd_2;
         input  md_result;
         input  md_busy;
+        input  md_req;         // NEW
     endclocking
 
     clocking monitor_cb @(posedge clk);
@@ -36,11 +34,10 @@ interface MulDivUnit_if (input logic clk);
         input rd_2;
         input md_result;
         input md_busy;
+        input md_req;          // NEW
     endclocking
 
     modport DRIVER  (clocking driver_cb,  input clk);
     modport MONITOR (clocking monitor_cb, input clk);
 
 endinterface
-
-`endif

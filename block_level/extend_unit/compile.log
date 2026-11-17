@@ -2,7 +2,7 @@ Command: vcs -sverilog -full64 -ntb_opts uvm-1.2 +incdir+../common_riscv.sv +inc
 ../common_riscv.sv/riscv_pkg.sv extend_unit_tb_top.sv -debug_access+all -cm line+cond+fsm+tgl+branch+assert \
 -cm_hier cov.cfg +define+UVM_NO_DPI -o simv_ext -l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Fri Jul 24 09:08:40 2026
+         Version U-2023.03_Full64 -- Fri Nov  6 13:09:27 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -400,7 +400,15 @@ Parsing included file 'extend_unit.v'.
 Parsing included file 'header.vh'.
 
 Warning-[TMR] Text macro redefined
-header.vh, 59
+header.vh, 5
+  Text macro (PC_SRC_WIDTH) is redefined. The last definition will override 
+  previous ones.
+  Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 272.
+  Previous value: 1
+
+
+Warning-[TMR] Text macro redefined
+header.vh, 76
   Text macro (ALU_ADD) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 245.
@@ -408,7 +416,7 @@ header.vh, 59
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 60
+header.vh, 77
   Text macro (ALU_SUB) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 246.
@@ -416,7 +424,7 @@ header.vh, 60
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 61
+header.vh, 78
   Text macro (ALU_XOR) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 249.
@@ -424,7 +432,7 @@ header.vh, 61
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 62
+header.vh, 79
   Text macro (ALU_OR) is redefined. The last definition will override previous
   ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 248.
@@ -432,7 +440,7 @@ header.vh, 62
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 63
+header.vh, 80
   Text macro (ALU_AND) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 247.
@@ -440,7 +448,7 @@ header.vh, 63
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 64
+header.vh, 81
   Text macro (ALU_SLL) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 250.
@@ -448,7 +456,7 @@ header.vh, 64
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 65
+header.vh, 82
   Text macro (ALU_SRL) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 251.
@@ -456,7 +464,7 @@ header.vh, 65
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 66
+header.vh, 83
   Text macro (ALU_SRA) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 252.
@@ -464,7 +472,7 @@ header.vh, 66
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 67
+header.vh, 84
   Text macro (ALU_SLT) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 253.
@@ -472,7 +480,7 @@ header.vh, 67
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 68
+header.vh, 85
   Text macro (ALU_SLTU) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 254.
@@ -480,7 +488,7 @@ header.vh, 68
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 105
+header.vh, 122
   Text macro (ALU_MUL) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 256.
@@ -488,7 +496,7 @@ header.vh, 105
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 106
+header.vh, 123
   Text macro (ALU_DIV) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 257.
@@ -496,7 +504,7 @@ header.vh, 106
 
 
 Warning-[TMR] Text macro redefined
-header.vh, 107
+header.vh, 124
   Text macro (ALU_REM) is redefined. The last definition will override 
   previous ones.
   Location of previous definition: ../common_riscv.sv/riscv_defines.sv, 258.
@@ -640,14 +648,20 @@ $unit, "extend_unit_seq_item::display"
 VCS Coverage Metrics Release U-2023.03_Full64 Copyright (c) 1991-2023 by Synopsys Inc.
 Starting vcs inline pass...
 11 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling package uvm_pkg
+recompiling module uvm_custom_install_recording
 recompiling module uvm_custom_install_verdi_recording
-	However, due to incremental compilation, only 1 module needs to be compiled. 
+recompiling package riscv_pkg
+recompiling module extend_unit_tb_top
+6 of 11 modules done
+	However, due to incremental compilation, only 6 modules need to be compiled. 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x ../simv_ext ]; then chmod a-x ../simv_ext; fi
 g++  -o ../simv_ext      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_ext.daidir -Wl,-rpath=./simv_ext.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
 -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
-_39824_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+_553490_archive_1.so _prev_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
 rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
 -lvfs    -lvcsnew -lsimprofile -lreader_common /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libBA.a \
 -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o   -Wl,-whole-archive \
@@ -655,4 +669,4 @@ rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnps
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv_ext up to date
-CPU time: 3.212 seconds to compile + .140 seconds to elab + .208 seconds to link
+CPU time: 5.030 seconds to compile + .132 seconds to elab + .207 seconds to link

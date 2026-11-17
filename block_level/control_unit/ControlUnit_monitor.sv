@@ -102,6 +102,15 @@ class cu_monitor extends riscv_base_monitor #(cu_seq_item);
             `OPCODE_JALR:   return "JALR";
             `OPCODE_LUI:    return "LUI";
             `OPCODE_AUIPC:  return "AUIPC";
+            `OPCODE_FENCE:  return "FENCE";
+            `OPCODE_SYSTEM: begin
+                case (f3)
+                    3'b000:                  return "SYSTEM";      // ecall/ebreak/mret
+                    3'b001, 3'b010, 3'b011,
+                    3'b101, 3'b110, 3'b111:  return "CSR";
+                    default:                 return "SYSTEM_RSVD"; // fn_3 = 4
+                endcase
+            end
             default:        return "ILLEGAL";
         endcase
     endfunction

@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/alu_unit/./simv_alu -cm line+cond+tgl+branch+assert -cm_dir simv_alu.vdb -cm_hier coverage_exclude.cfg -cm_name alu_regression_v1 +UVM_TESTNAME=AluUnit_full_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 30 11:15 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Oct 30 12:04 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -33,11 +33,11 @@ Warning-[MON-RTOPTIGN] Runtime option ignored.
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
 UVM_INFO @ 0: reporter [RNTST] Running test AluUnit_full_test...
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 11475000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO AluUnit_coverage.sv(65) @ 11475000: uvm_test_top.env.coverage [COV] Functional Coverage = 100.00%
-UVM_INFO AluUnit_scoreboard.sv(110) @ 11475000: uvm_test_top.env.scoreboard [SCB] === Scoreboard Summary: PASS=573  FAIL=0 ===
-UVM_INFO AluUnit_scoreboard.sv(116) @ 11475000: uvm_test_top.env.scoreboard [SCB] All transactions PASSED.
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 11475000: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 509595000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO AluUnit_coverage.sv(102) @ 509595000: uvm_test_top.env.coverage [COV] Functional Coverage = 100.00%
+UVM_INFO AluUnit_scoreboard.sv(110) @ 509595000: uvm_test_top.env.scoreboard [SCB] === Scoreboard Summary: PASS=25475  FAIL=0 ===
+UVM_INFO AluUnit_scoreboard.sv(116) @ 509595000: uvm_test_top.env.scoreboard [SCB] All transactions PASSED.
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 509595000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -48,7 +48,7 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 11475000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 509595000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
@@ -67,12 +67,12 @@ UVM_FATAL :    0
 [UVM/REPORT/CATCHER]     1
 
 $finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time             11475000
+$finish at simulation time            509595000
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 11475000 ps
-CPU Time:      0.220 seconds;       Data structure size:   0.6Mb
-Thu Jul 30 11:15:47 2026
+Time: 509595000 ps
+CPU Time:      1.120 seconds;       Data structure size:   0.6Mb
+Fri Oct 30 12:04:35 2026

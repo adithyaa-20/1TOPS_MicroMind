@@ -2,8 +2,17 @@
 
 // =============================================================================
 // CsrUnit_coverage.sv
-// csr_coverage — functional coverage collector (Section 7.2, CG1-CG7).
-// Subscribed to the monitor's cov_ap analysis port.
+// Functional coverage (CG1-CG10).
+//
+// RTL-sync changes:
+//   * CG1/CG2 and CG8: counter addresses (mcycle/h, minstret/h) added.
+//   * CG8: uses csr_imm_sel / zimm straight from the monitor txn (no more
+//     inference heuristic).
+//   * CG9  (new): counter address x access type (read / accepted write /
+//                 blocked write) and x instret_commit.
+//   * CG10 (new): mtvec MODE-bit request observed on a software write
+//                 (direct / vectored-request / reserved) -- proves the
+//                 "forced direct" behaviour was actually stimulated.
 // =============================================================================
 
 class csr_coverage extends uvm_subscriber #(csr_mon_txn);
@@ -11,21 +20,24 @@ class csr_coverage extends uvm_subscriber #(csr_mon_txn);
 
     csr_mon_txn txn;
 
-    // trap-type classification used by CG5/CG6
     typedef enum {NONE, EXCEPTION, INTERRUPT} trap_type_e;
     trap_type_e trap_type;
 
     covergroup cg_csr_addr_op with function sample(csr_mon_txn t);
-        // CG1: 8 valid addresses + illegal bin
+        // CG1: 12 valid addresses + illegal bins
         cp_csr_addr : coverpoint t.csr_addr {
-            bins mstatus  = {12'h300};
-            bins mie      = {12'h304};
-            bins mtvec    = {12'h305};
-            bins mscratch = {12'h340};
-            bins mepc     = {12'h341};
-            bins mcause   = {12'h342};
-            bins mtval    = {12'h343};
-            bins mip      = {12'h344};
+            bins mstatus   = {12'h300};
+            bins mie       = {12'h304};
+            bins mtvec     = {12'h305};
+            bins mscratch  = {12'h340};
+            bins mepc      = {12'h341};
+            bins mcause    = {12'h342};
+            bins mtval     = {12'h343};
+            bins mip       = {12'h344};
+            bins mcycle    = {12'hB00};
+            bins mcycleh   = {12'hB80};
+            bins minstret  = {12'hB02};
+            bins minstreth = {12'hB82};
             bins illegal[] = default;
         }
         // CG2: op bins
@@ -35,12 +47,10 @@ class csr_coverage extends uvm_subscriber #(csr_mon_txn);
             bins set   = {2'b10};
             bins clear = {2'b11};
         }
-        // CG1 x CG2 cross — 36 valid (addr,op) combinations
         cx_addr_op : cross cp_csr_addr, cp_csr_op;
     endgroup
 
     covergroup cg_mie_gate with function sample(csr_mon_txn t);
-        // CG3
         cp_global_mie : coverpoint t.global_mie {
             bins mie_on  = {1};
             bins mie_off = {0};
@@ -50,14 +60,12 @@ class csr_coverage extends uvm_subscriber #(csr_mon_txn);
     endgroup
 
     covergroup cg_irq_combo with function sample(csr_mon_txn t);
-        // CG4: all 8 combinations of {irq_ext, irq_timer, irq_sw}
         cp_irq_combo : coverpoint {t.irq_external, t.irq_timer, t.irq_software} {
             bins combo[] = {[0:7]};
         }
     endgroup
 
     covergroup cg_mtvec_trap with function sample(csr_mon_txn t);
-        // CG5 / CG6
         cp_mtvec_mode : coverpoint t.csr_addr == `ADDR_MTVEC {
             bins touched = {1};
         }
@@ -73,29 +81,7 @@ class csr_coverage extends uvm_subscriber #(csr_mon_txn);
     endgroup
 
     covergroup cg_priority with function sample(csr_mon_txn t);
-        // CG7: priority conflict scenarios
-        //
-        // NOTE: {trap, mret, csr_enable} is a 3-bit coverpoint with 8
-        // possible values. Two things to get right here:
-        //
-        //  1) 3'b000 (idle: no trap, no mret, no write) is a completely
-        //     normal cycle -- it must have its own legal bin, not fall
-        //     into a catch-all illegal default.
-        //
-        //  2) 3'b111 (trap + mret + csr_enable ALL asserted at once) is
-        //     also reachable and legal: csr_decode_seq_item's `mret` and
-        //     `csr_enable` fields are independent rand bits with no
-        //     mutual-exclusion constraint, so unconstrained-random tests
-        //     (TC22/TC23/TC28/TC42/TC46) can and do generate this
-        //     combination. The DUT's priority chain (trap > mret >
-        //     csr_enable) resolves it deterministically every time, so
-        //     this is a valid, useful corner to exercise -- not an
-        //     illegal/error condition. Flagging it as illegal_bins
-        //     aborts the whole regression the first time random
-        //     stimulus legitimately produces it.
-        //
-        // All 8 combinations therefore get ordinary bins; there is no
-        // illegal_bins here.
+        // CG7: all 8 {trap, mret, csr_enable} combinations are legal
         cp_priority : coverpoint {(t.exception_taken | t.interrupt_taken), t.mret, t.csr_enable} {
             bins idle             = {3'b000};
             bins trap_only        = {3'b100};
@@ -108,30 +94,13 @@ class csr_coverage extends uvm_subscriber #(csr_mon_txn);
         }
     endgroup
 
-    // CG8 (Rev 2, new): STEP 0 mux coverage -- csr_imm_sel path selection
-    // crossed with all 32 zimm values and with the CSR op, per plan
-    // section 5.5/9.1#4/#6 ("CG8 is new -- all 32 zimm values via all ops
-    // and CSRs"). csr_mon_txn doesn't carry csr_imm_sel/zimm directly
-    // (the monitor already resolves them into csr_wdata_in), so this
-    // covergroup infers csr_imm_sel from whether csr_wdata_in's upper 27
-    // bits are all zero -- an approximation that is exact for every
-    // scripted mux TC above (TC17-24/29/35-38/44/49 never coincidentally
-    // produce an all-zero-upper-bits rd_1 value on the csr_imm_sel=0
-    // path). For fully unconstrained random traffic this heuristic can
-    // undercount csr_imm_sel=0 samples that happen to have zero upper
-    // bits; if bit-exact CG8 accounting against fully random rd_1 values
-    // is required, the cleanest fix is adding csr_imm_sel and zimm as
-    // fields on csr_mon_txn itself (monitor already reads both off the
-    // interface) rather than reconstructing them here.
-    bit [4:0] zimm_inferred;
-    bit       imm_sel_inferred;
-
+    // CG8: STEP 0 mux (csr_imm_sel x zimm x op x addr)
     covergroup cg_mux_step0 with function sample(csr_mon_txn t);
-        cp_imm_sel : coverpoint imm_sel_inferred {
+        cp_imm_sel : coverpoint t.csr_imm_sel {
             bins imm_sel_0 = {0}; // rd_1 path
             bins imm_sel_1 = {1}; // zimm path
         }
-        cp_zimm_value : coverpoint zimm_inferred iff (imm_sel_inferred) {
+        cp_zimm_value : coverpoint t.zimm iff (t.csr_imm_sel) {
             bins val[32] = {[0:31]};
         }
         cp_csr_op_g8 : coverpoint t.funct3[1:0] {
@@ -141,29 +110,68 @@ class csr_coverage extends uvm_subscriber #(csr_mon_txn);
         }
         cx_zimm_op : cross cp_zimm_value, cp_csr_op_g8;
         cp_csr_addr_dup : coverpoint t.csr_addr {
-            bins mstatus  = {12'h300};
-            bins mie      = {12'h304};
-            bins mtvec    = {12'h305};
-            bins mscratch = {12'h340};
-            bins mepc     = {12'h341};
-            bins mcause   = {12'h342};
-            bins mtval    = {12'h343};
-            bins mip      = {12'h344};
-            bins other[]  = default;
+            bins mstatus   = {12'h300};
+            bins mie       = {12'h304};
+            bins mtvec     = {12'h305};
+            bins mscratch  = {12'h340};
+            bins mepc      = {12'h341};
+            bins mcause    = {12'h342};
+            bins mtval     = {12'h343};
+            bins mip       = {12'h344};
+            bins mcycle    = {12'hB00};
+            bins mcycleh   = {12'hB80};
+            bins minstret  = {12'hB02};
+            bins minstreth = {12'hB82};
+            bins other[]   = default;
         }
         cx_immsel_addr : cross cp_imm_sel, cp_csr_addr_dup {
             option.weight = 1;
         }
     endgroup
 
+    // CG9 (new): performance counters
+    covergroup cg_counters with function sample(csr_mon_txn t);
+        cp_ctr_addr : coverpoint t.csr_addr {
+            bins mcycle    = {12'hB00};
+            bins mcycleh   = {12'hB80};
+            bins minstret  = {12'hB02};
+            bins minstreth = {12'hB82};
+        }
+        // {csr_enable, blocked-by-trap/mret}
+        cp_ctr_access : coverpoint {t.csr_enable, (t.exception_taken | t.interrupt_taken | t.mret)} {
+            bins read          = {2'b00, 2'b01};
+            bins write_accept  = {2'b10};
+            bins write_blocked = {2'b11};
+        }
+        cp_retire : coverpoint t.instret_commit {
+            bins stall  = {0};
+            bins retire = {1};
+        }
+        cx_ctr_access : cross cp_ctr_addr, cp_ctr_access;
+        cx_ctr_retire : cross cp_ctr_addr, cp_retire;
+    endgroup
+
+    // CG10 (new): mtvec MODE request on an accepted software write
+    covergroup cg_mtvec_mode_req with function sample(csr_mon_txn t);
+        cp_mode_req : coverpoint t.csr_wdata_in[1:0]
+            iff (t.csr_enable && t.csr_addr == `ADDR_MTVEC &&
+                 !(t.exception_taken | t.interrupt_taken | t.mret)) {
+            bins direct        = {2'b00};
+            bins vectored_req  = {2'b01};
+            bins reserved_req  = {[2'b10:2'b11]};
+        }
+    endgroup
+
     function new(string name, uvm_component parent);
         super.new(name, parent);
-        cg_csr_addr_op = new();
-        cg_mie_gate    = new();
-        cg_irq_combo   = new();
-        cg_mtvec_trap  = new();
-        cg_priority    = new();
-        cg_mux_step0   = new();
+        cg_csr_addr_op   = new();
+        cg_mie_gate      = new();
+        cg_irq_combo     = new();
+        cg_mtvec_trap    = new();
+        cg_priority      = new();
+        cg_mux_step0     = new();
+        cg_counters      = new();
+        cg_mtvec_mode_req = new();
     endfunction
 
     function void write(csr_mon_txn t);
@@ -171,24 +179,23 @@ class csr_coverage extends uvm_subscriber #(csr_mon_txn);
         trap_type = t.interrupt_taken ? INTERRUPT :
                     (t.exception_taken ? EXCEPTION : NONE);
 
-        // infer csr_imm_sel / zimm from csr_wdata_in (see cg_mux_step0 note)
-        imm_sel_inferred = (t.csr_wdata_in[31:5] == 27'b0);
-        zimm_inferred    = t.csr_wdata_in[4:0];
-
         cg_csr_addr_op.sample(t);
         cg_mie_gate.sample(t);
         cg_irq_combo.sample(t);
         cg_mtvec_trap.sample(t);
         cg_priority.sample(t);
         cg_mux_step0.sample(t);
+        cg_counters.sample(t);
+        cg_mtvec_mode_req.sample(t);
     endfunction
 
     function void report_phase(uvm_phase phase);
         `uvm_info("COV", $sformatf(
-            "CG1/CG2=%0.1f%% CG3=%0.1f%% CG4=%0.1f%% CG5/CG6=%0.1f%% CG7=%0.1f%% CG8=%0.1f%%",
+            "CG1/CG2=%0.1f%% CG3=%0.1f%% CG4=%0.1f%% CG5/CG6=%0.1f%% CG7=%0.1f%% CG8=%0.1f%% CG9=%0.1f%% CG10=%0.1f%%",
             cg_csr_addr_op.get_coverage(), cg_mie_gate.get_coverage(),
             cg_irq_combo.get_coverage(), cg_mtvec_trap.get_coverage(),
-            cg_priority.get_coverage(), cg_mux_step0.get_coverage()), UVM_LOW)
+            cg_priority.get_coverage(), cg_mux_step0.get_coverage(),
+            cg_counters.get_coverage(), cg_mtvec_mode_req.get_coverage()), UVM_LOW)
     endfunction
 
 endclass : csr_coverage

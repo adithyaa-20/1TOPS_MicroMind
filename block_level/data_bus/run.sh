@@ -97,6 +97,12 @@ if [ $? -ne 0 ]; then echo "ERROR: fsm_reset_read_test failed"; exit 1; fi
     +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_fsm_reset_write.log
 if [ $? -ne 0 ]; then echo "ERROR: fsm_reset_write_test failed"; exit 1; fi
 
+# ── Step 2e2: Illegal-state force/recovery test (BRANCH closure) ────
+./simv_databus -no_save -cm line+cond+fsm+tgl+branch+assert \
+    -cm_name illegal_state_recovery_v1 +UVM_TESTNAME=illegal_state_recovery_test \
+    +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_illegal_state_recovery.log
+if [ $? -ne 0 ]; then echo "ERROR: illegal_state_recovery_test failed"; exit 1; fi
+
 # ── Step 2f: Hang/watchdog tests (expected to end via watchdog, not exit-code gated) ──
 for T in ar_never_acked_test w_never_acked_test
 do
@@ -114,6 +120,20 @@ do
         -cm_name ${T}_v1 +UVM_TESTNAME=${T} \
         +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_${T}.log
     if [ $? -ne 0 ]; then echo "ERROR: ${T} failed"; exit 1; fi
+done
+
+# ── Step 2h: Added functionality tests ───────────────────────
+for T in op_pair_matrix_test reserved_funct3_test addr_walking_test \
+         store_data_pattern_test error_all_sizes_test latency_extremes_test \
+         load_extract_matrix_test idle_quiet_test error_stress_test \
+         reset_read_data_test reset_write_resp_test reset_fault_test \
+         databus_extended_test
+do
+    ./simv_databus -no_save -cm line+cond+fsm+tgl+branch+assert \
+        -cm_name ${T}_v1 +UVM_TESTNAME=${T} \
+        +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_${T}.log
+    if [ $? -ne 0 ]; then echo "ERROR: ${T} failed"; exit 1; fi
+    grep -E "UVM_ERROR :|UVM_FATAL :" sim_${T}.log
 done
 
 # ── Step 3: Coverage Report ───────────────────────────────────

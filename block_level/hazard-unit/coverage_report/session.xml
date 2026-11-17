@@ -1,8 +1,8 @@
-<session version="1.1" release="U-2023.03" timestp="2026-07-21 08:53:20 GMT">
+<session version="1.1" release="U-2023.03" timestp="2026-11-17 11:44:19 GMT">
   <info>
-    <attr name="datetime" value="Tue Jul 21 14:23:24 2026
+    <attr name="datetime" value="Tue Nov 17 17:14:21 2026
 "/>
-    <attr name="command" value="urg -dir simv_ext.vdb -report coverage_report -format text"/>
+    <attr name="command" value="urg -dir simv_hazard.vdb -report coverage_report -format both -metric line+cond+tgl+branch+assert+group"/>
     <attr name="top_instance" value="uvm_custom_install_recording,uvm_custom_install_verdi_recording,hazard_tb_top"/>
   </info>
   <hvp>
@@ -10,7 +10,6 @@
       <metdef name="Line" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Cond" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Toggle" type="ratio" aggregator="average" builtin="1" />
-      <metdef name="FSM" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Branch" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Assert" type="ratio" aggregator="average" builtin="1" />
       <metdef name="Group" type="percent" aggregator="average" builtin="1" />
@@ -18,59 +17,65 @@
   </hvp>
   <old_coverage>
   <scope type="top" name="top">
-    <metric name="Line" value="63/485" />
-    <metric name="Cond" value="125/225" />
-    <metric name="Toggle" value="246/258" />
-    <metric name="Branch" value="24/223" />
-    <metric name="Assert" value="29/29" />
+    <metric name="Line" value="49/49" />
+    <metric name="Cond" value="167/167" />
+    <metric name="Toggle" value="290/290" />
+    <metric name="Branch" value="14/14" />
+    <metric name="Assert" value="41/41" />
     <metric name="Group" value="100%" />
   </scope>
   <scope type="instance" name="top">
   </scope>
   <scope type="group" name="top">
-    <scope type="group" name="$unit::hazard_coverage::cg_pc_src_trap">
-      <metric name="Group" value="100%" />
-    </scope>
-    <scope type="group" name="$unit::hazard_coverage::cg_trap_flush">
-      <metric name="Group" value="100%" />
-    </scope>
-    <scope type="group" name="$unit::hazard_coverage::cg_mdbusy_loaduse">
-      <metric name="Group" value="100%" />
-    </scope>
-    <scope type="group" name="$unit::hazard_coverage::cg_mem_regwr_x0">
-      <metric name="Group" value="100%" />
-    </scope>
-    <scope type="group" name="$unit::hazard_coverage::cg_use_rs_match">
+    <scope type="group" name="$unit::hazard_coverage::cg_loaduse_stalld">
       <metric name="Group" value="100%" />
     </scope>
     <scope type="group" name="$unit::hazard_coverage::cg_rd_ie_range">
       <metric name="Group" value="100%" />
     </scope>
+    <scope type="group" name="$unit::hazard_coverage::cg_use_rs_match">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="$unit::hazard_coverage::cg_pc_src_trap">
+      <metric name="Group" value="100%" />
+    </scope>
     <scope type="group" name="$unit::hazard_coverage::cg_stalls">
       <metric name="Group" value="100%" />
     </scope>
-    <scope type="group" name="$unit::hazard_coverage::cg_buffer_stalld">
+    <scope type="group" name="$unit::hazard_coverage::cg_mem_regwr_x0">
       <metric name="Group" value="100%" />
     </scope>
-    <scope type="group" name="$unit::hazard_coverage::cg_priority_chain">
+    <scope type="group" name="$unit::hazard_coverage::cg_trap_flush">
       <metric name="Group" value="100%" />
     </scope>
     <scope type="group" name="$unit::hazard_coverage::cg_forwarding">
       <metric name="Group" value="100%" />
     </scope>
+    <scope type="group" name="$unit::hazard_coverage::cg_mdbusy_loaduse">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="$unit::hazard_coverage::cg_priority_chain">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="$unit::hazard_coverage::cg_buffer_stalld">
+      <metric name="Group" value="100%" />
+    </scope>
+    <scope type="group" name="$unit::hazard_coverage::cg_csr_addr">
+      <metric name="Group" value="100%" />
+    </scope>
   </scope>
   <scope type="assert" name="Statistics">
     <scorelist type="total" name="Design Hierarchy Assert">
-      <score name="Assert" value="29/29" />
+      <score name="Assert" value="41/41" />
       <score name="Score" value="100.00" />
     </scorelist>
     <scorelist type="total" name="Module List Assert">
-      <score name="Assert" value="29/31" />
-      <score name="Score" value="93.55" />
+      <score name="Assert" value="41/43" />
+      <score name="Score" value="95.35" />
     </scorelist>
     <scorelist type="total" name="Assertion">
-      <score name="Assert" value="29/31" />
-      <score name="Score" value="93.55" />
+      <score name="Assert" value="41/43" />
+      <score name="Score" value="95.35" />
     </scorelist>
   </scope>
   </old_coverage>

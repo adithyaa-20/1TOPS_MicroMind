@@ -9,6 +9,18 @@ TESTS=(
     Pc_buffer_full_test
     Pc_illegal_src_test
     Pc_random_test
+    Pc_freeze_all_src_test
+    Pc_buffer_full_all_src_test
+    Pc_freeze_and_full_test
+    Pc_src_pair_test
+    Pc_reset_priority_test
+    Pc_wrap_test
+    Pc_target_pattern_test
+    Pc_freeze_release_test
+    Pc_sequential_run_test
+    Pc_illegal_src_freeze_test
+    Pc_stress_test
+    Pc_extended_test
 )
 
 printf '+tree Pc_tb_top.dut_inst\n' > coverage_exclude.cfg

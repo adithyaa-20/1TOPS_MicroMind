@@ -13,20 +13,24 @@ module RegisterFile_tb_top;
     localparam ADDR_W = 5;
 
     logic clk;
-    logic rst_n;
+    logic por_n;      // power-on reset
+    wire  rst_n;      // = power-on reset AND test-controlled reset
 
     // clock generation
     initial clk = 0;
     always #5 clk = ~clk;
 
-    // reset generation
+    // power-on reset generation
     initial begin
-        rst_n = 0;
+        por_n = 0;
         repeat (5) @(posedge clk);
-        rst_n = 1;
+        por_n = 1;
     end
 
     RegisterFile_if #(WIDTH, ADDR_W) rf_if (.clk(clk), .rst_n(rst_n));
+
+    // tests can pull rf_if.rst_ctrl low to apply a mid-run reset
+    assign rst_n = por_n & rf_if.rst_ctrl;
 
     RegisterFile #(
         .WIDTH  (WIDTH),

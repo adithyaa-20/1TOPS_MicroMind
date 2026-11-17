@@ -44,6 +44,7 @@ module DataBus_AXI4Lite_tb_top;
 
     // whitebox FSM probe for the coverage collector
     assign vif.fsm_state = dut.state;
+    assign vif.just_completed = dut.just_completed;
 
     //-----------------------------------------------------------
     // DUT

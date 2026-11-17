@@ -54,8 +54,8 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 Line Coverage for Module : InstructionDecoder
 
              Line No.   Total   Covered  Percent
-TOTAL                       86       86   100.00
-ALWAYS             38       86       86   100.00
+TOTAL                       90       90   100.00
+ALWAYS             38       90       90   100.00
 
 37                          //----------------------------------------------------------
 38         1/1              op_code      = `OPCODE_DEFAULT;
@@ -212,8 +212,8 @@ ALWAYS             38       86       86   100.00
 189                         // SYSTEM
 190                         //----------------------------------------------------------
 191        1/1              else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
-192                     
-193        1/1          	fn_3 = inst_out[14:12];
+192        1/1          	op_code = inst_out[6:0];  
+193        1/1                  fn_3 = inst_out[14:12];
 194        1/1                  rd   = inst_out[11:7];
 195                     
 196        1/1                  if(fn_3 == `FUNCT3_0) begin
@@ -232,7 +232,7 @@ ALWAYS             38       86       86   100.00
 208                                     fn_3==`FUNCT3_2 ||
 209                                     fn_3==`FUNCT3_3) begin
 210                     
-211                                 
+211                     
 212        1/1                      rs_1        = inst_out[19:15];
 213        1/1                      csr_enable  = 1'b1;
 214        1/1                      csr_imm_sel = 1'b0;
@@ -255,17 +255,26 @@ ALWAYS             38       86       86   100.00
 231                         end
 232                     
 233                         //----------------------------------------------------------
-234                         // Illegal Instruction
+234                         // FENCE
 235                         //----------------------------------------------------------
-236                         else begin
-237        1/1                  illegal_inst = 1'b1;
+236        1/1              else if (inst_out[6:0] == `OPCODE_FENCE) begin
+237                     
+238        1/1                  op_code = inst_out[6:0];
+239        1/1                  fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
+240                         end
+241                     
+242                         //----------------------------------------------------------
+243                         // Illegal Instruction
+244                         //----------------------------------------------------------
+245                         else begin
+246        1/1                  illegal_inst = 1'b1;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : InstructionDecoder
 
                Total   Covered  Percent
-Conditions         50       50   100.00
-Logical            50       50   100.00
+Conditions         52       52   100.00
+Logical            52       52   100.00
 Non-Logical         0        0
 Event               0        0
 
@@ -457,6 +466,14 @@ Event               0        0
  0  Covered
  1  Covered
 
+ LINE       236
+ EXPRESSION (inst_out[6:0] == 7'b0001111)
+            --------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : InstructionDecoder
                 Total Covered Percent 
@@ -493,8 +510,8 @@ mret           Yes    Yes         Yes         OUTPUT
 -------------------------------------------------------------------------------
 Branch Coverage for Module : InstructionDecoder
          Line No. Total Covered Percent 
-Branches          18    18      100.00  
-IF       59       18    18      100.00  
+Branches          19    19      100.00  
+IF       59       19    19      100.00  
 
 
 59             if (inst_out[6:0] == `OPCODE_RTYPE) begin
@@ -651,8 +668,8 @@ IF       59       18    18      100.00
 190            //----------------------------------------------------------
 191            else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
                     -11-  
-192        
-193        	fn_3 = inst_out[14:12];
+192        	op_code = inst_out[6:0];  
+193                fn_3 = inst_out[14:12];
 194                rd   = inst_out[11:7];
 195        
 196                if(fn_3 == `FUNCT3_0) begin
@@ -680,7 +697,7 @@ IF       59       18    18      100.00
 208                        fn_3==`FUNCT3_2 ||
 209                        fn_3==`FUNCT3_3) begin
 210        
-211                    
+211        
 212                    rs_1        = inst_out[19:15];
                        ==>
 213                    csr_enable  = 1'b1;
@@ -707,33 +724,45 @@ IF       59       18    18      100.00
 231            end
 232        
 233            //----------------------------------------------------------
-234            // Illegal Instruction
+234            // FENCE
 235            //----------------------------------------------------------
-236            else begin
-237                illegal_inst = 1'b1;
+236            else if (inst_out[6:0] == `OPCODE_FENCE) begin
+                    -18-  
+237        
+238                op_code = inst_out[6:0];
+                   ==>
+239                fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
+240            end
+241        
+242            //----------------------------------------------------------
+243            // Illegal Instruction
+244            //----------------------------------------------------------
+245            else begin
+246                illegal_inst = 1'b1;
                    ==>
 
 Branches:
 
--1- -2- -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- Status  
-1   -   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   1   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   1   1   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   1   0   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   1   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   1   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   1   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   1   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   1    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    1    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    0    1    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    0    0    1    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    0    0    0    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    1    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    1    Covered 
-0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    0    Covered 
-0   0   0   0   -   0   0   0   0   0    0    -    -    -    -    -    -    Covered 
+-1- -2- -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- -18- Status  
+1   -   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered 
+0   1   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered 
+0   0   1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered 
+0   0   0   1   1   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered 
+0   0   0   1   0   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   1   -   -   -   -    -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   1   -   -   -    -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   1   -   -    -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   1   -    -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   1    -    -    -    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    1    -    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    0    1    -    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    0    0    1    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    1    0    0    0    -    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    1    -    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    1    -    Covered 
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    0    -    Covered 
+0   0   0   0   -   0   0   0   0   0    0    -    -    -    -    -    -    1    Covered 
+0   0   0   0   -   0   0   0   0   0    0    -    -    -    -    -    -    0    Covered 
 
 
 -------------------------------------------------------------------------------
@@ -794,10 +823,10 @@ SCORE  LINE   COND   TOGGLE BRANCH ASSERT NAME
 -------------------------------------------------------------------------------
 Assert Coverage for Module : InstructionDecoder_assertion
                  Total Attempted Percent Succeeded/Matched Percent 
-Assertions       9     9         100.00  9                 100.00  
+Assertions       10    10        100.00  10                100.00  
 Cover properties 0     0                 0                         
 Cover sequences  0     0                 0                         
-Total            9     9         100.00  9                 100.00  
+Total            10    10        100.00  10                100.00  
 
 
 
@@ -806,15 +835,16 @@ Total            9     9         100.00  9                 100.00
 Assertion Details
 
 Name                      Attempts Real Successes Failures Incomplete 
-a_csr_imm_variant         350      14             0        0          
-a_csr_reg_variant         350      15             0        0          
-a_ebreak_onehot           350      1              0        0          
-a_ecall_onehot            350      1              0        0          
-a_illegal_no_side_effects 350      110            0        0          
-a_illegal_opcode          350      73             0        0          
-a_jalr_illegal_fn3        350      32             0        0          
-a_mret_onehot             350      1              0        0          
-a_rtype_fields            350      32             0        0          
+a_csr_imm_variant         353      14             0        0          
+a_csr_reg_variant         353      15             0        0          
+a_ebreak_onehot           353      1              0        0          
+a_ecall_onehot            353      1              0        0          
+a_fence_fields            353      29             0        0          
+a_illegal_no_side_effects 353      101            0        0          
+a_illegal_opcode          353      65             0        0          
+a_jalr_illegal_fn3        353      32             0        0          
+a_mret_onehot             353      1              0        0          
+a_rtype_fields            353      32             0        0          
 
 
 -------------------------------------------------------------------------------

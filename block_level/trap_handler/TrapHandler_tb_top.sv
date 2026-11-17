@@ -26,13 +26,14 @@ module TrapHandler_tb_top;
     logic clk;
     initial clk = 0;
     always #5 clk = ~clk;   // 100 MHz
-    
+
     // ---- Reset ----
     logic rst_n;
     initial begin
-    	rst_n = 1'b0;
-    	#12 rst_n = 1'b1;   // deassert after first posedge (5ns) has passed safely
+        rst_n = 1'b0;
+        #12 rst_n = 1'b1;
     end
+
     // ---- Interface ----
     TrapHandler_if #(.DATA_WIDTH(32)) dut_if (.clk(clk));
 
@@ -60,6 +61,7 @@ module TrapHandler_tb_top;
         .mie_bits                     (dut_if.mie_bits),
         .trap_flush                   (dut_if.trap_flush),
         .trap_taken                   (dut_if.trap_taken),
+        .ie_trap                      (dut_if.ie_trap),            // NEW
         .exception_taken              (dut_if.exception_taken),
         .exception_code               (dut_if.exception_code),
         .interrupt_taken              (dut_if.interrupt_taken),
@@ -68,11 +70,10 @@ module TrapHandler_tb_top;
         .mtval_data                   (dut_if.mtval_data)
     );
 
-    // ---- Bind assertions — pass TB clk so SVA clock fires ----
-    // FIX: was 1'b0 (dead clock) — now connected to real TB clk
+    // ---- Bind assertions ----
     bind TrapHandler TrapHandler_assertion #(.DATA_WIDTH(32)) u_assert (
         .clk                          (TrapHandler_tb_top.clk),
-	.rst_n                        (TrapHandler_tb_top.rst_n),
+        .rst_n                        (TrapHandler_tb_top.rst_n),
         .illegal_inst                 (illegal_inst),
         .misalign_load                (misalign_load),
         .misalign_store               (misalign_store),
@@ -95,6 +96,7 @@ module TrapHandler_tb_top;
         .mie_bits                     (mie_bits),
         .trap_flush                   (trap_flush),
         .trap_taken                   (trap_taken),
+        .ie_trap                      (ie_trap),                   // NEW
         .exception_taken              (exception_taken),
         .exception_code               (exception_code),
         .interrupt_taken              (interrupt_taken),
@@ -110,9 +112,11 @@ module TrapHandler_tb_top;
     end
 
     // ---- Timeout watchdog ----
+    // 25k random txns + directed ≈ 30k txns x 2 clk x 10 ns ≈ 0.6 ms,
+    // so the old 500 us limit would fire. 20 ms leaves ample margin.
     initial begin
-        #500_000;
-        `uvm_fatal("TIMEOUT", "Simulation exceeded 500us — hung?")
+        #20_000_000;
+        `uvm_fatal("TIMEOUT", "Simulation exceeded 20ms — hung?")
     end
 
 endmodule : TrapHandler_tb_top

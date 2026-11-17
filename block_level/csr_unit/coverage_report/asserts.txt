@@ -3,26 +3,26 @@ Assertions
 
 Assertions by Category
            ASSERT PROPERTIES SEQUENCES
-Total          20          0         0
-Category 0     20          0         0
+Total          29          0         0
+Category 0     29          0         0
 
 -------------------------------------------------------------------------------
 
 Assertions by Severity
            ASSERT PROPERTIES SEQUENCES
-Total          20          0         0
-Severity 0     20          0         0
+Total          29          0         0
+Severity 0     29          0         0
 
 -------------------------------------------------------------------------------
 
 Summary for Assertions
                  NUMBER PERCENT
-Total Number         20  100.00
-Uncovered             2   10.00
-Success              18   90.00
+Total Number         29  100.00
+Uncovered             2    6.90
+Success              27   93.10
 Failure               0    0.00
-Incomplete            1    5.00
-Without Attempts      2   10.00
+Incomplete           10   34.48
+Without Attempts      2    6.90
 
 -------------------------------------------------------------------------------
 
@@ -35,28 +35,46 @@ uvm_pkg.\uvm_reg_map::do_write .unnamed$$_0.unnamed$$_1        0        0       
 
 Assertions Success:
                            ASSERTIONS                           CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-CsrUnit_tb_top.dut.u_assertion.A01_trap_over_write                     0        0  1143932         467232        0          0
-CsrUnit_tb_top.dut.u_assertion.A02_mret_over_write                     0        0  1143932          56079        0          0
-CsrUnit_tb_top.dut.u_assertion.A03_mepc_on_exception                   0        0  1143932         466694        0          0
-CsrUnit_tb_top.dut.u_assertion.A04_mie_clear_on_trap                   0        0  1143932         919182        0          0
-CsrUnit_tb_top.dut.u_assertion.A05_mpie_set_on_mret                    0        0  1143932         112004        0          0
-CsrUnit_tb_top.dut.u_assertion.A06_mie_restore_on_mret                 0        0  1143932         112004        0          0
-CsrUnit_tb_top.dut.u_assertion.A07_exception_vectored_base             0        0  1143932         221163        0          0
-CsrUnit_tb_top.dut.u_assertion.A08_mip_write_protect                   0        0  1143932        1143131        0          1
-CsrUnit_tb_top.dut.u_assertion.A09_mtvec_bit1_zero                     0        0  1143932        1143465        0          0
-CsrUnit_tb_top.dut.u_assertion.A10_trap_pc_vectored                    0        0  1143932         221132        0          0
-CsrUnit_tb_top.dut.u_assertion.A11_reset_clears_regs                   0        0  1143932            467        0          0
-CsrUnit_tb_top.dut.u_assertion.A12_mcause_interrupt_bit                0        0  1143932         919182        0          0
-CsrUnit_tb_top.dut.u_assertion.A13_unimpl_csr_reads_zero               0        0  1143932              9        0          0
-CsrUnit_tb_top.dut.u_assertion.A14_no_xz_outputs                       0        0  1143932        1143465        0          0
-CsrUnit_tb_top.dut.u_assertion.A15_mepc_alignment                      0        0  1143932           6987        0          0
-CsrUnit_tb_top.dut.u_assertion.A16_mpie_save_on_trap                   0        0  1143932         919182        0          0
-CsrUnit_tb_top.dut.u_assertion.A19_mux_imm_sel0_rd1_passthrough        0        0  1143932        1140855        0          0
-CsrUnit_tb_top.dut.u_assertion.A19_mux_imm_sel1_zimm_zeroext           0        0  1143932           2609        0          0
+CsrUnit_tb_top.dut.u_assertion.A01_trap_over_write                     0        0  4711921        1795755        0          2
+CsrUnit_tb_top.dut.u_assertion.A02_mret_over_write                     0        0  4711921         228469        0          1
+CsrUnit_tb_top.dut.u_assertion.A03_mepc_on_exception                   0        0  4711921        1810502        0          0
+CsrUnit_tb_top.dut.u_assertion.A04_mie_clear_on_trap                   0        0  4711921        3607121        0          4
+CsrUnit_tb_top.dut.u_assertion.A05_mpie_set_on_mret                    0        0  4711921         459506        0          1
+CsrUnit_tb_top.dut.u_assertion.A06_mie_restore_on_mret                 0        0  4711921         459506        0          1
+CsrUnit_tb_top.dut.u_assertion.A07_exception_direct_base               0        0  4711921        1810978        0          0
+CsrUnit_tb_top.dut.u_assertion.A08_mip_write_protect                   0        0  4711921        4708024        0         81
+CsrUnit_tb_top.dut.u_assertion.A09_mtvec_bit1_zero                     0        0  4711921        4709537        0          0
+CsrUnit_tb_top.dut.u_assertion.A09b_mtvec_mode_direct                  0        0  4711921        4709537        0          0
+CsrUnit_tb_top.dut.u_assertion.A10_trap_pc_interrupt_direct            0        0  4711921        1797198        0          0
+CsrUnit_tb_top.dut.u_assertion.A11_reset_clears_regs                   0        0  4711921           2384        0          0
+CsrUnit_tb_top.dut.u_assertion.A12_mcause_interrupt_bit                0        0  4711921        3607121        0          4
+CsrUnit_tb_top.dut.u_assertion.A13_unimpl_csr_reads_zero               0        0  4711921            176        0          0
+CsrUnit_tb_top.dut.u_assertion.A14_no_xz_outputs                       0        0  4711921        4709537        0          0
+CsrUnit_tb_top.dut.u_assertion.A15_mepc_alignment                      0        0  4711921          25121        0          0
+CsrUnit_tb_top.dut.u_assertion.A16_mpie_save_on_trap                   0        0  4711921        3607121        0          4
+CsrUnit_tb_top.dut.u_assertion.A17_mstatus_mpp_forced                  0        0  4711921         412365        0          0
+CsrUnit_tb_top.dut.u_assertion.A18_mstatus_only_mie_mpie               0        0  4711921        4709537        0          0
+CsrUnit_tb_top.dut.u_assertion.A19_mux_imm_sel0_rd1_passthrough        0        0  4711921        4698677        0          0
+CsrUnit_tb_top.dut.u_assertion.A19_mux_imm_sel1_zimm_zeroext           0        0  4711921          10860        0          0
+CsrUnit_tb_top.dut.u_assertion.A20_mcycle_increments                   0        0  4711921        4307776        0         81
+CsrUnit_tb_top.dut.u_assertion.A21_minstret_increments                 0        0  4711921        4306204        0         78
+CsrUnit_tb_top.dut.u_assertion.A22_mcycle_write_lands                  0        0  4711921          15451        0          0
+CsrUnit_tb_top.dut.u_assertion.A23_mret_pc_is_mepc                     0        0  4711921        4709537        0          0
+CsrUnit_tb_top.dut.u_assertion.A24_minstret_write_lands                0        0  4711921          15729        0          0
+CsrUnit_tb_top.dut.u_assertion.A25_trap_pc_always_base                 0        0  4711921        4709537        0          0
 
 Assertions Incomplete:
-                     ASSERTIONS                      CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
-CsrUnit_tb_top.dut.u_assertion.A08_mip_write_protect        0        0  1143932        1143131        0          1
+                       ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE
+CsrUnit_tb_top.dut.u_assertion.A01_trap_over_write             0        0  4711921        1795755        0          2
+CsrUnit_tb_top.dut.u_assertion.A02_mret_over_write             0        0  4711921         228469        0          1
+CsrUnit_tb_top.dut.u_assertion.A04_mie_clear_on_trap           0        0  4711921        3607121        0          4
+CsrUnit_tb_top.dut.u_assertion.A05_mpie_set_on_mret            0        0  4711921         459506        0          1
+CsrUnit_tb_top.dut.u_assertion.A06_mie_restore_on_mret         0        0  4711921         459506        0          1
+CsrUnit_tb_top.dut.u_assertion.A08_mip_write_protect           0        0  4711921        4708024        0         81
+CsrUnit_tb_top.dut.u_assertion.A12_mcause_interrupt_bit        0        0  4711921        3607121        0          4
+CsrUnit_tb_top.dut.u_assertion.A16_mpie_save_on_trap           0        0  4711921        3607121        0          4
+CsrUnit_tb_top.dut.u_assertion.A20_mcycle_increments           0        0  4711921        4307776        0         81
+CsrUnit_tb_top.dut.u_assertion.A21_minstret_increments         0        0  4711921        4306204        0         78
 
 Assertions Without Attempts:
                        ASSERTIONS                       CATEGORY SEVERITY ATTEMPTS REAL SUCCESSES FAILURES INCOMPLETE

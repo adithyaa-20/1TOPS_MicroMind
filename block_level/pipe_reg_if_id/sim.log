@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/pipe_reg_if_id/./simv_IfId -cm line+cond+fsm+tgl+branch+assert -cm_hier coverage_filter.cfg -cm_dir simv_IfId.vdb -cm_name IfId_regression_v1 +UVM_TESTNAME=IfIdRegister_regression_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 22 09:59 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Oct 28 12:33 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -59,314 +59,316 @@ uvm_test_top               IfIdRegister_regression_test  -     @344
 --------------------------------------------------------------------
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO IfIdRegister_test.sv(191) @ 0: uvm_test_top [IFID_TEST] ===== REGRESSION START =====
-UVM_INFO IfIdRegister_test.sv(360) @ 0: uvm_test_top [IFID_TEST] Starting: s001
+UVM_INFO IfIdRegister_test.sv(204) @ 0: uvm_test_top [IFID_TEST] ===== REGRESSION START =====
+UVM_INFO IfIdRegister_test.sv(374) @ 0: uvm_test_top [IFID_TEST] Starting: s001
 UVM_INFO IfIdRegister_driver.sv(53) @ 55: uvm_test_top.env.agt.drv [IFID_DRV] Init complete — rst_n deasserted
-UVM_INFO IfIdRegister_test.sv(363) @ 216: uvm_test_top [IFID_TEST] Finished: s001
-UVM_INFO IfIdRegister_test.sv(360) @ 216: uvm_test_top [IFID_TEST] Starting: s101
-UVM_INFO IfIdRegister_test.sv(363) @ 266: uvm_test_top [IFID_TEST] Finished: s101
-UVM_INFO IfIdRegister_test.sv(360) @ 266: uvm_test_top [IFID_TEST] Starting: s102
-UVM_INFO IfIdRegister_test.sv(363) @ 306: uvm_test_top [IFID_TEST] Finished: s102
-UVM_INFO IfIdRegister_test.sv(360) @ 306: uvm_test_top [IFID_TEST] Starting: s103
-UVM_INFO IfIdRegister_test.sv(363) @ 316: uvm_test_top [IFID_TEST] Finished: s103
-UVM_INFO IfIdRegister_test.sv(360) @ 316: uvm_test_top [IFID_TEST] Starting: s104
-UVM_INFO IfIdRegister_test.sv(363) @ 326: uvm_test_top [IFID_TEST] Finished: s104
-UVM_INFO IfIdRegister_test.sv(360) @ 326: uvm_test_top [IFID_TEST] Starting: s105
-UVM_INFO IfIdRegister_test.sv(363) @ 346: uvm_test_top [IFID_TEST] Finished: s105
-UVM_INFO IfIdRegister_test.sv(360) @ 346: uvm_test_top [IFID_TEST] Starting: s106
-UVM_INFO IfIdRegister_test.sv(363) @ 356: uvm_test_top [IFID_TEST] Finished: s106
-UVM_INFO IfIdRegister_test.sv(360) @ 356: uvm_test_top [IFID_TEST] Starting: s107
-UVM_INFO IfIdRegister_test.sv(363) @ 366: uvm_test_top [IFID_TEST] Finished: s107
-UVM_INFO IfIdRegister_test.sv(360) @ 366: uvm_test_top [IFID_TEST] Starting: s108
-UVM_INFO IfIdRegister_test.sv(363) @ 376: uvm_test_top [IFID_TEST] Finished: s108
-UVM_INFO IfIdRegister_test.sv(360) @ 376: uvm_test_top [IFID_TEST] Starting: s109
-UVM_INFO IfIdRegister_test.sv(363) @ 386: uvm_test_top [IFID_TEST] Finished: s109
-UVM_INFO IfIdRegister_test.sv(360) @ 386: uvm_test_top [IFID_TEST] Starting: s110
-UVM_INFO IfIdRegister_test.sv(363) @ 406: uvm_test_top [IFID_TEST] Finished: s110
-UVM_INFO IfIdRegister_test.sv(360) @ 406: uvm_test_top [IFID_TEST] Starting: s111
-UVM_INFO IfIdRegister_test.sv(363) @ 726: uvm_test_top [IFID_TEST] Finished: s111
-UVM_INFO IfIdRegister_test.sv(360) @ 726: uvm_test_top [IFID_TEST] Starting: s112
-UVM_INFO IfIdRegister_test.sv(363) @ 1046: uvm_test_top [IFID_TEST] Finished: s112
-UVM_INFO IfIdRegister_test.sv(360) @ 1046: uvm_test_top [IFID_TEST] Starting: s113
-UVM_INFO IfIdRegister_test.sv(363) @ 1076: uvm_test_top [IFID_TEST] Finished: s113
-UVM_INFO IfIdRegister_test.sv(360) @ 1076: uvm_test_top [IFID_TEST] Starting: s114
-UVM_INFO IfIdRegister_test.sv(363) @ 1106: uvm_test_top [IFID_TEST] Finished: s114
-UVM_INFO IfIdRegister_test.sv(360) @ 1106: uvm_test_top [IFID_TEST] Starting: s115
-UVM_INFO IfIdRegister_test.sv(363) @ 1146: uvm_test_top [IFID_TEST] Finished: s115
-UVM_INFO IfIdRegister_test.sv(360) @ 1146: uvm_test_top [IFID_TEST] Starting: s116
-UVM_INFO IfIdRegister_test.sv(363) @ 1206: uvm_test_top [IFID_TEST] Finished: s116
-UVM_INFO IfIdRegister_test.sv(360) @ 1206: uvm_test_top [IFID_TEST] Starting: s117
-UVM_INFO IfIdRegister_test.sv(363) @ 1236: uvm_test_top [IFID_TEST] Finished: s117
-UVM_INFO IfIdRegister_test.sv(360) @ 1236: uvm_test_top [IFID_TEST] Starting: s118
-UVM_INFO IfIdRegister_test.sv(363) @ 1556: uvm_test_top [IFID_TEST] Finished: s118
-UVM_INFO IfIdRegister_test.sv(360) @ 1556: uvm_test_top [IFID_TEST] Starting: s119
-UVM_INFO IfIdRegister_test.sv(363) @ 1856: uvm_test_top [IFID_TEST] Finished: s119
-UVM_INFO IfIdRegister_test.sv(360) @ 1856: uvm_test_top [IFID_TEST] Starting: s120
-UVM_INFO IfIdRegister_test.sv(363) @ 1896: uvm_test_top [IFID_TEST] Finished: s120
-UVM_INFO IfIdRegister_test.sv(360) @ 1896: uvm_test_top [IFID_TEST] Starting: s201
-UVM_INFO IfIdRegister_sequences.sv(617) @ 6896: uvm_test_top.env.agt.sqr@@s201 [IFID_SEQ] TC-201: 500 random NORMAL txns sent
-UVM_INFO IfIdRegister_test.sv(363) @ 6896: uvm_test_top [IFID_TEST] Finished: s201
-UVM_INFO IfIdRegister_test.sv(360) @ 6896: uvm_test_top [IFID_TEST] Starting: s202
-UVM_INFO IfIdRegister_sequences.sv(653) @ 11896: uvm_test_top.env.agt.sqr@@s202 [IFID_SEQ] TC-202: 500 txns, 49 flushes (~9.8%)
-UVM_INFO IfIdRegister_test.sv(363) @ 11896: uvm_test_top [IFID_TEST] Finished: s202
-UVM_INFO IfIdRegister_test.sv(360) @ 11896: uvm_test_top [IFID_TEST] Starting: s301
-UVM_INFO IfIdRegister_test.sv(363) @ 11986: uvm_test_top [IFID_TEST] Finished: s301
-UVM_INFO IfIdRegister_test.sv(360) @ 11986: uvm_test_top [IFID_TEST] Starting: s302
-UVM_INFO IfIdRegister_sequences.sv(737) @ 12036: uvm_test_top.env.agt.sqr@@s302 [IFID_SEQ] TC-302: burst=4
-UVM_INFO IfIdRegister_test.sv(363) @ 12036: uvm_test_top [IFID_TEST] Finished: s302
-UVM_INFO IfIdRegister_test.sv(360) @ 12036: uvm_test_top [IFID_TEST] Starting: s303
-UVM_INFO IfIdRegister_sequences.sv(774) @ 42676: uvm_test_top.env.agt.sqr@@s303 [IFID_SEQ] TC-303: RST=532 FLU=311 NRM=1157
-UVM_INFO IfIdRegister_test.sv(363) @ 42676: uvm_test_top [IFID_TEST] Finished: s303
-UVM_INFO IfIdRegister_test.sv(360) @ 42676: uvm_test_top [IFID_TEST] Starting: s304
-UVM_INFO IfIdRegister_test.sv(363) @ 43316: uvm_test_top [IFID_TEST] Finished: s304
-UVM_INFO IfIdRegister_test.sv(360) @ 43316: uvm_test_top [IFID_TEST] Starting: s305
-UVM_INFO IfIdRegister_sequences.sv(829) @ 45316: uvm_test_top.env.agt.sqr@@s305 [IFID_SEQ] TC-305: 200 txns, 23 stalls
-UVM_INFO IfIdRegister_test.sv(363) @ 45316: uvm_test_top [IFID_TEST] Finished: s305
-UVM_INFO IfIdRegister_test.sv(360) @ 45316: uvm_test_top [IFID_TEST] Starting: s401
-UVM_INFO IfIdRegister_test.sv(363) @ 45326: uvm_test_top [IFID_TEST] Finished: s401
-UVM_INFO IfIdRegister_test.sv(360) @ 45326: uvm_test_top [IFID_TEST] Starting: s402
-UVM_INFO IfIdRegister_test.sv(363) @ 45336: uvm_test_top [IFID_TEST] Finished: s402
-UVM_INFO IfIdRegister_test.sv(360) @ 45336: uvm_test_top [IFID_TEST] Starting: s403
-UVM_INFO IfIdRegister_test.sv(363) @ 45386: uvm_test_top [IFID_TEST] Finished: s403
-UVM_INFO IfIdRegister_test.sv(360) @ 45386: uvm_test_top [IFID_TEST] Starting: s404
-UVM_INFO IfIdRegister_test.sv(363) @ 45416: uvm_test_top [IFID_TEST] Finished: s404
-UVM_INFO IfIdRegister_test.sv(360) @ 45416: uvm_test_top [IFID_TEST] Starting: s405
-UVM_INFO IfIdRegister_test.sv(363) @ 45466: uvm_test_top [IFID_TEST] Finished: s405
-UVM_INFO IfIdRegister_test.sv(360) @ 45466: uvm_test_top [IFID_TEST] Starting: s406
-UVM_INFO IfIdRegister_test.sv(363) @ 45476: uvm_test_top [IFID_TEST] Finished: s406
-UVM_INFO IfIdRegister_test.sv(360) @ 45476: uvm_test_top [IFID_TEST] Starting: s407
-UVM_INFO IfIdRegister_test.sv(363) @ 45486: uvm_test_top [IFID_TEST] Finished: s407
-UVM_INFO IfIdRegister_test.sv(360) @ 45486: uvm_test_top [IFID_TEST] Starting: s408
-UVM_INFO IfIdRegister_test.sv(363) @ 45526: uvm_test_top [IFID_TEST] Finished: s408
-UVM_INFO IfIdRegister_test.sv(360) @ 45526: uvm_test_top [IFID_TEST] Starting: s404b_1
-UVM_INFO IfIdRegister_test.sv(363) @ 45876: uvm_test_top [IFID_TEST] Finished: s404b_1
-UVM_INFO IfIdRegister_test.sv(360) @ 45876: uvm_test_top [IFID_TEST] Starting: s404b_2
-UVM_INFO IfIdRegister_test.sv(363) @ 46226: uvm_test_top [IFID_TEST] Finished: s404b_2
-UVM_INFO IfIdRegister_test.sv(360) @ 46226: uvm_test_top [IFID_TEST] Starting: s404b_3
-UVM_INFO IfIdRegister_test.sv(363) @ 46576: uvm_test_top [IFID_TEST] Finished: s404b_3
-UVM_INFO IfIdRegister_test.sv(360) @ 46576: uvm_test_top [IFID_TEST] Starting: s404b_4
-UVM_INFO IfIdRegister_test.sv(363) @ 46926: uvm_test_top [IFID_TEST] Finished: s404b_4
-UVM_INFO IfIdRegister_test.sv(360) @ 46926: uvm_test_top [IFID_TEST] Starting: s404b_5
-UVM_INFO IfIdRegister_test.sv(363) @ 47276: uvm_test_top [IFID_TEST] Finished: s404b_5
-UVM_INFO IfIdRegister_test.sv(360) @ 47276: uvm_test_top [IFID_TEST] Starting: s501
-UVM_INFO IfIdRegister_test.sv(363) @ 47376: uvm_test_top [IFID_TEST] Finished: s501
-UVM_INFO IfIdRegister_test.sv(360) @ 47376: uvm_test_top [IFID_TEST] Starting: s502
-UVM_INFO IfIdRegister_sequences.sv(1043) @ 47576: uvm_test_top.env.agt.sqr@@s502 [IFID_SEQ] TC-502: 20 permanent flush cycles
-UVM_INFO IfIdRegister_test.sv(363) @ 47576: uvm_test_top [IFID_TEST] Finished: s502
-UVM_INFO IfIdRegister_test.sv(360) @ 47576: uvm_test_top [IFID_TEST] Starting: s503
-UVM_INFO IfIdRegister_test.sv(363) @ 47796: uvm_test_top [IFID_TEST] Finished: s503
-UVM_INFO IfIdRegister_test.sv(360) @ 47796: uvm_test_top [IFID_TEST] Starting: s504
-UVM_INFO IfIdRegister_sequences.sv(1098) @ 48596: uvm_test_top.env.agt.sqr@@s504 [IFID_SEQ] TC-504: 20 bounce cycles done
-UVM_INFO IfIdRegister_test.sv(363) @ 48596: uvm_test_top [IFID_TEST] Finished: s504
-UVM_INFO IfIdRegister_test.sv(360) @ 48596: uvm_test_top [IFID_TEST] Starting: s601
-UVM_INFO IfIdRegister_sequences.sv(1132) @ 50596: uvm_test_top.env.agt.sqr@@s601 [IFID_SEQ] TC-601: 200 back-to-back txns
-UVM_INFO IfIdRegister_test.sv(363) @ 50596: uvm_test_top [IFID_TEST] Finished: s601
-UVM_INFO IfIdRegister_test.sv(360) @ 50596: uvm_test_top [IFID_TEST] Starting: s602
-UVM_INFO IfIdRegister_sequences.sv(1183) @ 60596: uvm_test_top.env.agt.sqr@@s602 [IFID_SEQ] TC-602: 500 pairs sent
-UVM_INFO IfIdRegister_test.sv(363) @ 60596: uvm_test_top [IFID_TEST] Finished: s602
-UVM_INFO IfIdRegister_test.sv(360) @ 60596: uvm_test_top [IFID_TEST] Starting: s603
-UVM_INFO IfIdRegister_sequences.sv(1207) @ 62596: uvm_test_top.env.agt.sqr@@s603 [IFID_SEQ] TC-603: 200 toggle cycles
-UVM_INFO IfIdRegister_test.sv(363) @ 62596: uvm_test_top [IFID_TEST] Finished: s603
-UVM_INFO IfIdRegister_test.sv(360) @ 62596: uvm_test_top [IFID_TEST] Starting: s701a
-UVM_INFO IfIdRegister_test.sv(363) @ 62996: uvm_test_top [IFID_TEST] Finished: s701a
-UVM_INFO IfIdRegister_test.sv(360) @ 62996: uvm_test_top [IFID_TEST] Starting: s701b
-UVM_INFO IfIdRegister_test.sv(363) @ 63396: uvm_test_top [IFID_TEST] Finished: s701b
-UVM_INFO IfIdRegister_test.sv(360) @ 63396: uvm_test_top [IFID_TEST] Starting: s701c
-UVM_INFO IfIdRegister_test.sv(363) @ 63796: uvm_test_top [IFID_TEST] Finished: s701c
-UVM_INFO IfIdRegister_test.sv(360) @ 63796: uvm_test_top [IFID_TEST] Starting: s702a
-UVM_INFO IfIdRegister_test.sv(363) @ 63916: uvm_test_top [IFID_TEST] Finished: s702a
-UVM_INFO IfIdRegister_test.sv(360) @ 63916: uvm_test_top [IFID_TEST] Starting: s702b
-UVM_INFO IfIdRegister_test.sv(363) @ 64036: uvm_test_top [IFID_TEST] Finished: s702b
-UVM_INFO IfIdRegister_test.sv(360) @ 64036: uvm_test_top [IFID_TEST] Starting: s702c
-UVM_INFO IfIdRegister_test.sv(363) @ 64156: uvm_test_top [IFID_TEST] Finished: s702c
-UVM_INFO IfIdRegister_test.sv(360) @ 64156: uvm_test_top [IFID_TEST] Starting: s703a
-UVM_INFO IfIdRegister_test.sv(363) @ 64246: uvm_test_top [IFID_TEST] Finished: s703a
-UVM_INFO IfIdRegister_test.sv(360) @ 64246: uvm_test_top [IFID_TEST] Starting: s703b
-UVM_INFO IfIdRegister_test.sv(363) @ 64336: uvm_test_top [IFID_TEST] Finished: s703b
-UVM_INFO IfIdRegister_test.sv(360) @ 64336: uvm_test_top [IFID_TEST] Starting: s704a
-UVM_INFO IfIdRegister_test.sv(363) @ 64696: uvm_test_top [IFID_TEST] Finished: s704a
-UVM_INFO IfIdRegister_test.sv(360) @ 64696: uvm_test_top [IFID_TEST] Starting: s704b
-UVM_INFO IfIdRegister_test.sv(363) @ 65056: uvm_test_top [IFID_TEST] Finished: s704b
-UVM_INFO IfIdRegister_test.sv(360) @ 65056: uvm_test_top [IFID_TEST] Starting: s704c
-UVM_INFO IfIdRegister_test.sv(363) @ 65416: uvm_test_top [IFID_TEST] Finished: s704c
-UVM_INFO IfIdRegister_test.sv(360) @ 65416: uvm_test_top [IFID_TEST] Starting: s705a
-UVM_INFO IfIdRegister_sequences.sv(1412) @ 67386: uvm_test_top.env.agt.sqr@@s705a [IFID_SEQ] TC-705: condition matrix complete
-UVM_INFO IfIdRegister_test.sv(363) @ 67386: uvm_test_top [IFID_TEST] Finished: s705a
-UVM_INFO IfIdRegister_test.sv(360) @ 67386: uvm_test_top [IFID_TEST] Starting: s705b
-UVM_INFO IfIdRegister_sequences.sv(1412) @ 69356: uvm_test_top.env.agt.sqr@@s705b [IFID_SEQ] TC-705: condition matrix complete
-UVM_INFO IfIdRegister_test.sv(363) @ 69356: uvm_test_top [IFID_TEST] Finished: s705b
-UVM_INFO IfIdRegister_test.sv(360) @ 69356: uvm_test_top [IFID_TEST] Starting: s705c
-UVM_INFO IfIdRegister_sequences.sv(1412) @ 71326: uvm_test_top.env.agt.sqr@@s705c [IFID_SEQ] TC-705: condition matrix complete
-UVM_INFO IfIdRegister_test.sv(363) @ 71326: uvm_test_top [IFID_TEST] Finished: s705c
-UVM_INFO IfIdRegister_test.sv(360) @ 71326: uvm_test_top [IFID_TEST] Starting: s705d
-UVM_INFO IfIdRegister_sequences.sv(1412) @ 73296: uvm_test_top.env.agt.sqr@@s705d [IFID_SEQ] TC-705: condition matrix complete
-UVM_INFO IfIdRegister_test.sv(363) @ 73296: uvm_test_top [IFID_TEST] Finished: s705d
-UVM_INFO IfIdRegister_test.sv(360) @ 73296: uvm_test_top [IFID_TEST] Starting: s705e
-UVM_INFO IfIdRegister_sequences.sv(1412) @ 75266: uvm_test_top.env.agt.sqr@@s705e [IFID_SEQ] TC-705: condition matrix complete
-UVM_INFO IfIdRegister_test.sv(363) @ 75266: uvm_test_top [IFID_TEST] Finished: s705e
-UVM_INFO IfIdRegister_test.sv(360) @ 75266: uvm_test_top [IFID_TEST] Starting: s504b
-UVM_INFO IfIdRegister_sequences.sv(1098) @ 76066: uvm_test_top.env.agt.sqr@@s504b [IFID_SEQ] TC-504: 20 bounce cycles done
-UVM_INFO IfIdRegister_test.sv(363) @ 76066: uvm_test_top [IFID_TEST] Finished: s504b
-UVM_INFO IfIdRegister_test.sv(360) @ 76066: uvm_test_top [IFID_TEST] Starting: s504c
-UVM_INFO IfIdRegister_sequences.sv(1098) @ 76866: uvm_test_top.env.agt.sqr@@s504c [IFID_SEQ] TC-504: 20 bounce cycles done
-UVM_INFO IfIdRegister_test.sv(363) @ 76866: uvm_test_top [IFID_TEST] Finished: s504c
-UVM_INFO IfIdRegister_test.sv(360) @ 76866: uvm_test_top [IFID_TEST] Starting: s504d
-UVM_INFO IfIdRegister_sequences.sv(1098) @ 77666: uvm_test_top.env.agt.sqr@@s504d [IFID_SEQ] TC-504: 20 bounce cycles done
-UVM_INFO IfIdRegister_test.sv(363) @ 77666: uvm_test_top [IFID_TEST] Finished: s504d
-UVM_INFO IfIdRegister_test.sv(360) @ 77666: uvm_test_top [IFID_TEST] Starting: s801a
-UVM_INFO IfIdRegister_sequences.sv(1457) @ 78106: uvm_test_top.env.agt.sqr@@s801a [IFID_SEQ] TC-801: flush-wins-over-stall branch done
-UVM_INFO IfIdRegister_test.sv(363) @ 78106: uvm_test_top [IFID_TEST] Finished: s801a
-UVM_INFO IfIdRegister_test.sv(360) @ 78106: uvm_test_top [IFID_TEST] Starting: s801b
-UVM_INFO IfIdRegister_sequences.sv(1457) @ 78546: uvm_test_top.env.agt.sqr@@s801b [IFID_SEQ] TC-801: flush-wins-over-stall branch done
-UVM_INFO IfIdRegister_test.sv(363) @ 78546: uvm_test_top [IFID_TEST] Finished: s801b
-UVM_INFO IfIdRegister_test.sv(360) @ 78546: uvm_test_top [IFID_TEST] Starting: s801c
-UVM_INFO IfIdRegister_sequences.sv(1457) @ 78986: uvm_test_top.env.agt.sqr@@s801c [IFID_SEQ] TC-801: flush-wins-over-stall branch done
-UVM_INFO IfIdRegister_test.sv(363) @ 78986: uvm_test_top [IFID_TEST] Finished: s801c
-UVM_INFO IfIdRegister_test.sv(360) @ 78986: uvm_test_top [IFID_TEST] Starting: s802a
-UVM_INFO IfIdRegister_sequences.sv(1510) @ 83786: uvm_test_top.env.agt.sqr@@s802a [IFID_SEQ] TC-802: MC/DC condition pairs complete
-UVM_INFO IfIdRegister_test.sv(363) @ 83786: uvm_test_top [IFID_TEST] Finished: s802a
-UVM_INFO IfIdRegister_test.sv(360) @ 83786: uvm_test_top [IFID_TEST] Starting: s802b
-UVM_INFO IfIdRegister_sequences.sv(1510) @ 88586: uvm_test_top.env.agt.sqr@@s802b [IFID_SEQ] TC-802: MC/DC condition pairs complete
-UVM_INFO IfIdRegister_test.sv(363) @ 88586: uvm_test_top [IFID_TEST] Finished: s802b
-UVM_INFO IfIdRegister_test.sv(360) @ 88586: uvm_test_top [IFID_TEST] Starting: s802c
-UVM_INFO IfIdRegister_sequences.sv(1510) @ 93386: uvm_test_top.env.agt.sqr@@s802c [IFID_SEQ] TC-802: MC/DC condition pairs complete
-UVM_INFO IfIdRegister_test.sv(363) @ 93386: uvm_test_top [IFID_TEST] Finished: s802c
-UVM_INFO IfIdRegister_test.sv(360) @ 93386: uvm_test_top [IFID_TEST] Starting: s802d
-UVM_INFO IfIdRegister_sequences.sv(1510) @ 98186: uvm_test_top.env.agt.sqr@@s802d [IFID_SEQ] TC-802: MC/DC condition pairs complete
-UVM_INFO IfIdRegister_test.sv(363) @ 98186: uvm_test_top [IFID_TEST] Finished: s802d
-UVM_INFO IfIdRegister_test.sv(360) @ 98186: uvm_test_top [IFID_TEST] Starting: s802e
-UVM_INFO IfIdRegister_sequences.sv(1510) @ 102986: uvm_test_top.env.agt.sqr@@s802e [IFID_SEQ] TC-802: MC/DC condition pairs complete
-UVM_INFO IfIdRegister_test.sv(363) @ 102986: uvm_test_top [IFID_TEST] Finished: s802e
-UVM_INFO IfIdRegister_test.sv(360) @ 102986: uvm_test_top [IFID_TEST] Starting: s803a
-UVM_INFO IfIdRegister_sequences.sv(1577) @ 103546: uvm_test_top.env.agt.sqr@@s803a [IFID_SEQ] TC-803: all RTL line groups exercised
-UVM_INFO IfIdRegister_test.sv(363) @ 103546: uvm_test_top [IFID_TEST] Finished: s803a
-UVM_INFO IfIdRegister_test.sv(360) @ 103546: uvm_test_top [IFID_TEST] Starting: s803b
-UVM_INFO IfIdRegister_sequences.sv(1577) @ 104106: uvm_test_top.env.agt.sqr@@s803b [IFID_SEQ] TC-803: all RTL line groups exercised
-UVM_INFO IfIdRegister_test.sv(363) @ 104106: uvm_test_top [IFID_TEST] Finished: s803b
-UVM_INFO IfIdRegister_test.sv(360) @ 104106: uvm_test_top [IFID_TEST] Starting: s803c
-UVM_INFO IfIdRegister_sequences.sv(1577) @ 104666: uvm_test_top.env.agt.sqr@@s803c [IFID_SEQ] TC-803: all RTL line groups exercised
-UVM_INFO IfIdRegister_test.sv(363) @ 104666: uvm_test_top [IFID_TEST] Finished: s803c
-UVM_INFO IfIdRegister_test.sv(360) @ 104666: uvm_test_top [IFID_TEST] Starting: s804a
-UVM_INFO IfIdRegister_sequences.sv(1634) @ 106766: uvm_test_top.env.agt.sqr@@s804a [IFID_SEQ] TC-804: full branch walk complete
-UVM_INFO IfIdRegister_test.sv(363) @ 106766: uvm_test_top [IFID_TEST] Finished: s804a
-UVM_INFO IfIdRegister_test.sv(360) @ 106766: uvm_test_top [IFID_TEST] Starting: s804b
-UVM_INFO IfIdRegister_sequences.sv(1634) @ 108866: uvm_test_top.env.agt.sqr@@s804b [IFID_SEQ] TC-804: full branch walk complete
-UVM_INFO IfIdRegister_test.sv(363) @ 108866: uvm_test_top [IFID_TEST] Finished: s804b
-UVM_INFO IfIdRegister_test.sv(360) @ 108866: uvm_test_top [IFID_TEST] Starting: s804c
-UVM_INFO IfIdRegister_sequences.sv(1634) @ 110966: uvm_test_top.env.agt.sqr@@s804c [IFID_SEQ] TC-804: full branch walk complete
-UVM_INFO IfIdRegister_test.sv(363) @ 110966: uvm_test_top [IFID_TEST] Finished: s804c
-UVM_INFO IfIdRegister_test.sv(360) @ 110966: uvm_test_top [IFID_TEST] Starting: s804d
-UVM_INFO IfIdRegister_sequences.sv(1634) @ 113066: uvm_test_top.env.agt.sqr@@s804d [IFID_SEQ] TC-804: full branch walk complete
-UVM_INFO IfIdRegister_test.sv(363) @ 113066: uvm_test_top [IFID_TEST] Finished: s804d
-UVM_INFO IfIdRegister_test.sv(360) @ 113066: uvm_test_top [IFID_TEST] Starting: s805a
-UVM_INFO IfIdRegister_sequences.sv(1671) @ 115266: uvm_test_top.env.agt.sqr@@s805a [IFID_SEQ] TC-805: buffer_empty_in in all modes done
-UVM_INFO IfIdRegister_test.sv(363) @ 115266: uvm_test_top [IFID_TEST] Finished: s805a
-UVM_INFO IfIdRegister_test.sv(360) @ 115266: uvm_test_top [IFID_TEST] Starting: s805b
-UVM_INFO IfIdRegister_sequences.sv(1671) @ 117466: uvm_test_top.env.agt.sqr@@s805b [IFID_SEQ] TC-805: buffer_empty_in in all modes done
-UVM_INFO IfIdRegister_test.sv(363) @ 117466: uvm_test_top [IFID_TEST] Finished: s805b
-UVM_INFO IfIdRegister_test.sv(360) @ 117466: uvm_test_top [IFID_TEST] Starting: s806a
-UVM_INFO IfIdRegister_sequences.sv(1713) @ 117826: uvm_test_top.env.agt.sqr@@s806a [IFID_SEQ] TC-806: long-stall-to-flush branch done
-UVM_INFO IfIdRegister_test.sv(363) @ 117826: uvm_test_top [IFID_TEST] Finished: s806a
-UVM_INFO IfIdRegister_test.sv(360) @ 117826: uvm_test_top [IFID_TEST] Starting: s806b
-UVM_INFO IfIdRegister_sequences.sv(1713) @ 118186: uvm_test_top.env.agt.sqr@@s806b [IFID_SEQ] TC-806: long-stall-to-flush branch done
-UVM_INFO IfIdRegister_test.sv(363) @ 118186: uvm_test_top [IFID_TEST] Finished: s806b
-UVM_INFO IfIdRegister_test.sv(360) @ 118186: uvm_test_top [IFID_TEST] Starting: s806c
-UVM_INFO IfIdRegister_sequences.sv(1713) @ 118546: uvm_test_top.env.agt.sqr@@s806c [IFID_SEQ] TC-806: long-stall-to-flush branch done
-UVM_INFO IfIdRegister_test.sv(363) @ 118546: uvm_test_top [IFID_TEST] Finished: s806c
-UVM_INFO IfIdRegister_test.sv(360) @ 118546: uvm_test_top [IFID_TEST] Starting: s807a
-UVM_INFO IfIdRegister_sequences.sv(1743) @ 121296: uvm_test_top.env.agt.sqr@@s807a [IFID_SEQ] TC-807: async reset line coverage done
-UVM_INFO IfIdRegister_test.sv(363) @ 121296: uvm_test_top [IFID_TEST] Finished: s807a
-UVM_INFO IfIdRegister_test.sv(360) @ 121296: uvm_test_top [IFID_TEST] Starting: s807b
-UVM_INFO IfIdRegister_sequences.sv(1743) @ 124046: uvm_test_top.env.agt.sqr@@s807b [IFID_SEQ] TC-807: async reset line coverage done
-UVM_INFO IfIdRegister_test.sv(363) @ 124046: uvm_test_top [IFID_TEST] Finished: s807b
-UVM_INFO IfIdRegister_test.sv(360) @ 124046: uvm_test_top [IFID_TEST] Starting: s807c
-UVM_INFO IfIdRegister_sequences.sv(1743) @ 126796: uvm_test_top.env.agt.sqr@@s807c [IFID_SEQ] TC-807: async reset line coverage done
-UVM_INFO IfIdRegister_test.sv(363) @ 126796: uvm_test_top [IFID_TEST] Finished: s807c
-UVM_INFO IfIdRegister_test.sv(360) @ 126796: uvm_test_top [IFID_TEST] Starting: s808a
-UVM_INFO IfIdRegister_sequences.sv(1805) @ 136796: uvm_test_top.env.agt.sqr@@s808a [IFID_SEQ] TC-808: all 8 control combos exercised x50
-UVM_INFO IfIdRegister_test.sv(363) @ 136796: uvm_test_top [IFID_TEST] Finished: s808a
-UVM_INFO IfIdRegister_test.sv(360) @ 136796: uvm_test_top [IFID_TEST] Starting: s808b
-UVM_INFO IfIdRegister_sequences.sv(1805) @ 146796: uvm_test_top.env.agt.sqr@@s808b [IFID_SEQ] TC-808: all 8 control combos exercised x50
-UVM_INFO IfIdRegister_test.sv(363) @ 146796: uvm_test_top [IFID_TEST] Finished: s808b
-UVM_INFO IfIdRegister_test.sv(360) @ 146796: uvm_test_top [IFID_TEST] Starting: s808c
-UVM_INFO IfIdRegister_sequences.sv(1805) @ 156796: uvm_test_top.env.agt.sqr@@s808c [IFID_SEQ] TC-808: all 8 control combos exercised x50
-UVM_INFO IfIdRegister_test.sv(363) @ 156796: uvm_test_top [IFID_TEST] Finished: s808c
-UVM_INFO IfIdRegister_test.sv(360) @ 156796: uvm_test_top [IFID_TEST] Starting: s809a
-UVM_INFO IfIdRegister_sequences.sv(1841) @ 157916: uvm_test_top.env.agt.sqr@@s809a [IFID_SEQ] TC-809: stall-hold branch coverage done
-UVM_INFO IfIdRegister_test.sv(363) @ 157916: uvm_test_top [IFID_TEST] Finished: s809a
-UVM_INFO IfIdRegister_test.sv(360) @ 157916: uvm_test_top [IFID_TEST] Starting: s809b
-UVM_INFO IfIdRegister_sequences.sv(1841) @ 159036: uvm_test_top.env.agt.sqr@@s809b [IFID_SEQ] TC-809: stall-hold branch coverage done
-UVM_INFO IfIdRegister_test.sv(363) @ 159036: uvm_test_top [IFID_TEST] Finished: s809b
-UVM_INFO IfIdRegister_test.sv(360) @ 159036: uvm_test_top [IFID_TEST] Starting: s810a
-UVM_INFO IfIdRegister_sequences.sv(1893) @ 224556: uvm_test_top.env.agt.sqr@@s810a [IFID_SEQ] TC-810: 5000 txns | RST=776 FLU=1008 (F+S=285) STL=835 NRM=2381
-UVM_INFO IfIdRegister_test.sv(363) @ 224556: uvm_test_top [IFID_TEST] Finished: s810a
-UVM_INFO IfIdRegister_test.sv(360) @ 224556: uvm_test_top [IFID_TEST] Starting: s810b
-UVM_INFO IfIdRegister_sequences.sv(1893) @ 289116: uvm_test_top.env.agt.sqr@@s810b [IFID_SEQ] TC-810: 5000 txns | RST=728 FLU=1074 (F+S=260) STL=798 NRM=2400
-UVM_INFO IfIdRegister_test.sv(363) @ 289116: uvm_test_top [IFID_TEST] Finished: s810b
-UVM_INFO IfIdRegister_test.sv(360) @ 289116: uvm_test_top [IFID_TEST] Starting: s810c
-UVM_INFO IfIdRegister_sequences.sv(1893) @ 354596: uvm_test_top.env.agt.sqr@@s810c [IFID_SEQ] TC-810: 5000 txns | RST=774 FLU=1070 (F+S=274) STL=832 NRM=2324
-UVM_INFO IfIdRegister_test.sv(363) @ 354596: uvm_test_top [IFID_TEST] Finished: s810c
-UVM_INFO IfIdRegister_test.sv(360) @ 354596: uvm_test_top [IFID_TEST] Starting: s901a
-UVM_INFO IfIdRegister_sequences.sv(1931) @ 360396: uvm_test_top.env.agt.sqr@@s901a [IFID_SEQ] TC-901: cx_flush post_flush_normal done
-UVM_INFO IfIdRegister_test.sv(363) @ 360396: uvm_test_top [IFID_TEST] Finished: s901a
-UVM_INFO IfIdRegister_test.sv(360) @ 360396: uvm_test_top [IFID_TEST] Starting: s901b
-UVM_INFO IfIdRegister_sequences.sv(1931) @ 366196: uvm_test_top.env.agt.sqr@@s901b [IFID_SEQ] TC-901: cx_flush post_flush_normal done
-UVM_INFO IfIdRegister_test.sv(363) @ 366196: uvm_test_top [IFID_TEST] Finished: s901b
-UVM_INFO IfIdRegister_test.sv(360) @ 366196: uvm_test_top [IFID_TEST] Starting: s902a
-UVM_INFO IfIdRegister_sequences.sv(1972) @ 372596: uvm_test_top.env.agt.sqr@@s902a [IFID_SEQ] TC-902: cx_stall post_stall_normal done
-UVM_INFO IfIdRegister_test.sv(363) @ 372596: uvm_test_top [IFID_TEST] Finished: s902a
-UVM_INFO IfIdRegister_test.sv(360) @ 372596: uvm_test_top [IFID_TEST] Starting: s902b
-UVM_INFO IfIdRegister_sequences.sv(1972) @ 378996: uvm_test_top.env.agt.sqr@@s902b [IFID_SEQ] TC-902: cx_stall post_stall_normal done
-UVM_INFO IfIdRegister_test.sv(363) @ 378996: uvm_test_top [IFID_TEST] Finished: s902b
-UVM_INFO IfIdRegister_test.sv(360) @ 378996: uvm_test_top [IFID_TEST] Starting: s903a
-UVM_INFO IfIdRegister_sequences.sv(2001) @ 380196: uvm_test_top.env.agt.sqr@@s903a [IFID_SEQ] TC-903: cx_pc mixed combinations done
-UVM_INFO IfIdRegister_test.sv(363) @ 380196: uvm_test_top [IFID_TEST] Finished: s903a
-UVM_INFO IfIdRegister_test.sv(360) @ 380196: uvm_test_top [IFID_TEST] Starting: s903b
-UVM_INFO IfIdRegister_sequences.sv(2001) @ 381396: uvm_test_top.env.agt.sqr@@s903b [IFID_SEQ] TC-903: cx_pc mixed combinations done
-UVM_INFO IfIdRegister_test.sv(363) @ 381396: uvm_test_top [IFID_TEST] Finished: s903b
-UVM_INFO IfIdRegister_test.sv(360) @ 381396: uvm_test_top [IFID_TEST] Starting: s1001a
-UVM_INFO IfIdRegister_sequences.sv(2071) @ 382496: uvm_test_top.env.agt.sqr@@s1001a [IFID_SEQ] TC-1001: all opcodes × flush/normal done
-UVM_INFO IfIdRegister_test.sv(363) @ 382496: uvm_test_top [IFID_TEST] Finished: s1001a
-UVM_INFO IfIdRegister_test.sv(360) @ 382496: uvm_test_top [IFID_TEST] Starting: s1001b
-UVM_INFO IfIdRegister_sequences.sv(2071) @ 383596: uvm_test_top.env.agt.sqr@@s1001b [IFID_SEQ] TC-1001: all opcodes × flush/normal done
-UVM_INFO IfIdRegister_test.sv(363) @ 383596: uvm_test_top [IFID_TEST] Finished: s1001b
-UVM_INFO IfIdRegister_test.sv(360) @ 383596: uvm_test_top [IFID_TEST] Starting: s1002a
-UVM_INFO IfIdRegister_sequences.sv(2104) @ 385196: uvm_test_top.env.agt.sqr@@s1002a [IFID_SEQ] TC-1002: cx_pc remaining bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 385196: uvm_test_top [IFID_TEST] Finished: s1002a
-UVM_INFO IfIdRegister_test.sv(360) @ 385196: uvm_test_top [IFID_TEST] Starting: s1002b
-UVM_INFO IfIdRegister_sequences.sv(2104) @ 386796: uvm_test_top.env.agt.sqr@@s1002b [IFID_SEQ] TC-1002: cx_pc remaining bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 386796: uvm_test_top [IFID_TEST] Finished: s1002b
-UVM_INFO IfIdRegister_test.sv(360) @ 386796: uvm_test_top [IFID_TEST] Starting: s1003a
-UVM_INFO IfIdRegister_sequences.sv(2149) @ 394396: uvm_test_top.env.agt.sqr@@s1003a [IFID_SEQ] TC-1003: cx_flush post=other bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 394396: uvm_test_top [IFID_TEST] Finished: s1003a
-UVM_INFO IfIdRegister_test.sv(360) @ 394396: uvm_test_top [IFID_TEST] Starting: s1003b
-UVM_INFO IfIdRegister_sequences.sv(2149) @ 401996: uvm_test_top.env.agt.sqr@@s1003b [IFID_SEQ] TC-1003: cx_flush post=other bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 401996: uvm_test_top [IFID_TEST] Finished: s1003b
-UVM_INFO IfIdRegister_test.sv(360) @ 401996: uvm_test_top [IFID_TEST] Starting: s1003c
-UVM_INFO IfIdRegister_sequences.sv(2149) @ 409596: uvm_test_top.env.agt.sqr@@s1003c [IFID_SEQ] TC-1003: cx_flush post=other bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 409596: uvm_test_top [IFID_TEST] Finished: s1003c
-UVM_INFO IfIdRegister_test.sv(360) @ 409596: uvm_test_top [IFID_TEST] Starting: s1004a
-UVM_INFO IfIdRegister_sequences.sv(2202) @ 416796: uvm_test_top.env.agt.sqr@@s1004a [IFID_SEQ] TC-1004: cx_stall post_stall_flush bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 416796: uvm_test_top [IFID_TEST] Finished: s1004a
-UVM_INFO IfIdRegister_test.sv(360) @ 416796: uvm_test_top [IFID_TEST] Starting: s1004b
-UVM_INFO IfIdRegister_sequences.sv(2202) @ 423996: uvm_test_top.env.agt.sqr@@s1004b [IFID_SEQ] TC-1004: cx_stall post_stall_flush bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 423996: uvm_test_top [IFID_TEST] Finished: s1004b
-UVM_INFO IfIdRegister_test.sv(360) @ 423996: uvm_test_top [IFID_TEST] Starting: s1004c
-UVM_INFO IfIdRegister_sequences.sv(2202) @ 431196: uvm_test_top.env.agt.sqr@@s1004c [IFID_SEQ] TC-1004: cx_stall post_stall_flush bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 431196: uvm_test_top [IFID_TEST] Finished: s1004c
-UVM_INFO IfIdRegister_test.sv(360) @ 431196: uvm_test_top [IFID_TEST] Starting: s1005a
-UVM_INFO IfIdRegister_sequences.sv(2225) @ 431996: uvm_test_top.env.agt.sqr@@s1005a [IFID_SEQ] TC-1005: cx_pc max_pc bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 431996: uvm_test_top [IFID_TEST] Finished: s1005a
-UVM_INFO IfIdRegister_test.sv(360) @ 431996: uvm_test_top [IFID_TEST] Starting: s1005b
-UVM_INFO IfIdRegister_sequences.sv(2225) @ 432796: uvm_test_top.env.agt.sqr@@s1005b [IFID_SEQ] TC-1005: cx_pc max_pc bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 432796: uvm_test_top [IFID_TEST] Finished: s1005b
-UVM_INFO IfIdRegister_test.sv(360) @ 432796: uvm_test_top [IFID_TEST] Starting: s1005c
-UVM_INFO IfIdRegister_sequences.sv(2225) @ 433596: uvm_test_top.env.agt.sqr@@s1005c [IFID_SEQ] TC-1005: cx_pc max_pc bins done
-UVM_INFO IfIdRegister_test.sv(363) @ 433596: uvm_test_top [IFID_TEST] Finished: s1005c
-UVM_INFO IfIdRegister_test.sv(355) @ 433596: uvm_test_top [IFID_TEST] ===== REGRESSION COMPLETE =====
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 433596: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO IfIdRegister_driver.sv(125) @ 433596: uvm_test_top.env.agt.drv [IFID_DRV] Driver sent 34018 transactions
-UVM_INFO IfIdRegister_monitor.sv(159) @ 433596: uvm_test_top.env.agt.mon [IFID_MON] Monitor sampled 48028 transactions
+UVM_INFO IfIdRegister_test.sv(377) @ 216: uvm_test_top [IFID_TEST] Finished: s001
+UVM_INFO IfIdRegister_test.sv(374) @ 216: uvm_test_top [IFID_TEST] Starting: s101
+UVM_INFO IfIdRegister_test.sv(377) @ 266: uvm_test_top [IFID_TEST] Finished: s101
+UVM_INFO IfIdRegister_test.sv(374) @ 266: uvm_test_top [IFID_TEST] Starting: s102
+UVM_INFO IfIdRegister_test.sv(377) @ 306: uvm_test_top [IFID_TEST] Finished: s102
+UVM_INFO IfIdRegister_test.sv(374) @ 306: uvm_test_top [IFID_TEST] Starting: s103
+UVM_INFO IfIdRegister_test.sv(377) @ 316: uvm_test_top [IFID_TEST] Finished: s103
+UVM_INFO IfIdRegister_test.sv(374) @ 316: uvm_test_top [IFID_TEST] Starting: s104
+UVM_INFO IfIdRegister_test.sv(377) @ 326: uvm_test_top [IFID_TEST] Finished: s104
+UVM_INFO IfIdRegister_test.sv(374) @ 326: uvm_test_top [IFID_TEST] Starting: s105
+UVM_INFO IfIdRegister_test.sv(377) @ 346: uvm_test_top [IFID_TEST] Finished: s105
+UVM_INFO IfIdRegister_test.sv(374) @ 346: uvm_test_top [IFID_TEST] Starting: s106
+UVM_INFO IfIdRegister_test.sv(377) @ 356: uvm_test_top [IFID_TEST] Finished: s106
+UVM_INFO IfIdRegister_test.sv(374) @ 356: uvm_test_top [IFID_TEST] Starting: s107
+UVM_INFO IfIdRegister_test.sv(377) @ 366: uvm_test_top [IFID_TEST] Finished: s107
+UVM_INFO IfIdRegister_test.sv(374) @ 366: uvm_test_top [IFID_TEST] Starting: s108
+UVM_INFO IfIdRegister_test.sv(377) @ 376: uvm_test_top [IFID_TEST] Finished: s108
+UVM_INFO IfIdRegister_test.sv(374) @ 376: uvm_test_top [IFID_TEST] Starting: s109
+UVM_INFO IfIdRegister_test.sv(377) @ 386: uvm_test_top [IFID_TEST] Finished: s109
+UVM_INFO IfIdRegister_test.sv(374) @ 386: uvm_test_top [IFID_TEST] Starting: s110
+UVM_INFO IfIdRegister_test.sv(377) @ 406: uvm_test_top [IFID_TEST] Finished: s110
+UVM_INFO IfIdRegister_test.sv(374) @ 406: uvm_test_top [IFID_TEST] Starting: s111
+UVM_INFO IfIdRegister_test.sv(377) @ 726: uvm_test_top [IFID_TEST] Finished: s111
+UVM_INFO IfIdRegister_test.sv(374) @ 726: uvm_test_top [IFID_TEST] Starting: s112
+UVM_INFO IfIdRegister_test.sv(377) @ 1046: uvm_test_top [IFID_TEST] Finished: s112
+UVM_INFO IfIdRegister_test.sv(374) @ 1046: uvm_test_top [IFID_TEST] Starting: s113
+UVM_INFO IfIdRegister_test.sv(377) @ 1076: uvm_test_top [IFID_TEST] Finished: s113
+UVM_INFO IfIdRegister_test.sv(374) @ 1076: uvm_test_top [IFID_TEST] Starting: s114
+UVM_INFO IfIdRegister_test.sv(377) @ 1106: uvm_test_top [IFID_TEST] Finished: s114
+UVM_INFO IfIdRegister_test.sv(374) @ 1106: uvm_test_top [IFID_TEST] Starting: s115
+UVM_INFO IfIdRegister_test.sv(377) @ 1146: uvm_test_top [IFID_TEST] Finished: s115
+UVM_INFO IfIdRegister_test.sv(374) @ 1146: uvm_test_top [IFID_TEST] Starting: s116
+UVM_INFO IfIdRegister_test.sv(377) @ 1206: uvm_test_top [IFID_TEST] Finished: s116
+UVM_INFO IfIdRegister_test.sv(374) @ 1206: uvm_test_top [IFID_TEST] Starting: s117
+UVM_INFO IfIdRegister_test.sv(377) @ 1236: uvm_test_top [IFID_TEST] Finished: s117
+UVM_INFO IfIdRegister_test.sv(374) @ 1236: uvm_test_top [IFID_TEST] Starting: s118
+UVM_INFO IfIdRegister_test.sv(377) @ 1556: uvm_test_top [IFID_TEST] Finished: s118
+UVM_INFO IfIdRegister_test.sv(374) @ 1556: uvm_test_top [IFID_TEST] Starting: s119
+UVM_INFO IfIdRegister_test.sv(377) @ 1856: uvm_test_top [IFID_TEST] Finished: s119
+UVM_INFO IfIdRegister_test.sv(374) @ 1856: uvm_test_top [IFID_TEST] Starting: s120
+UVM_INFO IfIdRegister_test.sv(377) @ 1896: uvm_test_top [IFID_TEST] Finished: s120
+UVM_INFO IfIdRegister_test.sv(374) @ 1896: uvm_test_top [IFID_TEST] Starting: s121
+UVM_INFO IfIdRegister_test.sv(377) @ 1986: uvm_test_top [IFID_TEST] Finished: s121
+UVM_INFO IfIdRegister_test.sv(374) @ 1986: uvm_test_top [IFID_TEST] Starting: s201
+UVM_INFO IfIdRegister_sequences.sv(673) @ 6986: uvm_test_top.env.agt.sqr@@s201 [IFID_SEQ] TC-201: 500 random NORMAL txns sent
+UVM_INFO IfIdRegister_test.sv(377) @ 6986: uvm_test_top [IFID_TEST] Finished: s201
+UVM_INFO IfIdRegister_test.sv(374) @ 6986: uvm_test_top [IFID_TEST] Starting: s202
+UVM_INFO IfIdRegister_sequences.sv(709) @ 11986: uvm_test_top.env.agt.sqr@@s202 [IFID_SEQ] TC-202: 500 txns, 49 flushes (~9.8%)
+UVM_INFO IfIdRegister_test.sv(377) @ 11986: uvm_test_top [IFID_TEST] Finished: s202
+UVM_INFO IfIdRegister_test.sv(374) @ 11986: uvm_test_top [IFID_TEST] Starting: s301
+UVM_INFO IfIdRegister_test.sv(377) @ 12076: uvm_test_top [IFID_TEST] Finished: s301
+UVM_INFO IfIdRegister_test.sv(374) @ 12076: uvm_test_top [IFID_TEST] Starting: s302
+UVM_INFO IfIdRegister_sequences.sv(793) @ 12126: uvm_test_top.env.agt.sqr@@s302 [IFID_SEQ] TC-302: burst=4
+UVM_INFO IfIdRegister_test.sv(377) @ 12126: uvm_test_top [IFID_TEST] Finished: s302
+UVM_INFO IfIdRegister_test.sv(374) @ 12126: uvm_test_top [IFID_TEST] Starting: s303
+UVM_INFO IfIdRegister_sequences.sv(830) @ 42766: uvm_test_top.env.agt.sqr@@s303 [IFID_SEQ] TC-303: RST=532 FLU=311 NRM=1157
+UVM_INFO IfIdRegister_test.sv(377) @ 42766: uvm_test_top [IFID_TEST] Finished: s303
+UVM_INFO IfIdRegister_test.sv(374) @ 42766: uvm_test_top [IFID_TEST] Starting: s304
+UVM_INFO IfIdRegister_test.sv(377) @ 43406: uvm_test_top [IFID_TEST] Finished: s304
+UVM_INFO IfIdRegister_test.sv(374) @ 43406: uvm_test_top [IFID_TEST] Starting: s305
+UVM_INFO IfIdRegister_sequences.sv(885) @ 45406: uvm_test_top.env.agt.sqr@@s305 [IFID_SEQ] TC-305: 200 txns, 23 stalls
+UVM_INFO IfIdRegister_test.sv(377) @ 45406: uvm_test_top [IFID_TEST] Finished: s305
+UVM_INFO IfIdRegister_test.sv(374) @ 45406: uvm_test_top [IFID_TEST] Starting: s401
+UVM_INFO IfIdRegister_test.sv(377) @ 45416: uvm_test_top [IFID_TEST] Finished: s401
+UVM_INFO IfIdRegister_test.sv(374) @ 45416: uvm_test_top [IFID_TEST] Starting: s402
+UVM_INFO IfIdRegister_test.sv(377) @ 45426: uvm_test_top [IFID_TEST] Finished: s402
+UVM_INFO IfIdRegister_test.sv(374) @ 45426: uvm_test_top [IFID_TEST] Starting: s403
+UVM_INFO IfIdRegister_test.sv(377) @ 45476: uvm_test_top [IFID_TEST] Finished: s403
+UVM_INFO IfIdRegister_test.sv(374) @ 45476: uvm_test_top [IFID_TEST] Starting: s404
+UVM_INFO IfIdRegister_test.sv(377) @ 45506: uvm_test_top [IFID_TEST] Finished: s404
+UVM_INFO IfIdRegister_test.sv(374) @ 45506: uvm_test_top [IFID_TEST] Starting: s405
+UVM_INFO IfIdRegister_test.sv(377) @ 45556: uvm_test_top [IFID_TEST] Finished: s405
+UVM_INFO IfIdRegister_test.sv(374) @ 45556: uvm_test_top [IFID_TEST] Starting: s406
+UVM_INFO IfIdRegister_test.sv(377) @ 45566: uvm_test_top [IFID_TEST] Finished: s406
+UVM_INFO IfIdRegister_test.sv(374) @ 45566: uvm_test_top [IFID_TEST] Starting: s407
+UVM_INFO IfIdRegister_test.sv(377) @ 45576: uvm_test_top [IFID_TEST] Finished: s407
+UVM_INFO IfIdRegister_test.sv(374) @ 45576: uvm_test_top [IFID_TEST] Starting: s408
+UVM_INFO IfIdRegister_test.sv(377) @ 45616: uvm_test_top [IFID_TEST] Finished: s408
+UVM_INFO IfIdRegister_test.sv(374) @ 45616: uvm_test_top [IFID_TEST] Starting: s404b_1
+UVM_INFO IfIdRegister_test.sv(377) @ 45966: uvm_test_top [IFID_TEST] Finished: s404b_1
+UVM_INFO IfIdRegister_test.sv(374) @ 45966: uvm_test_top [IFID_TEST] Starting: s404b_2
+UVM_INFO IfIdRegister_test.sv(377) @ 46316: uvm_test_top [IFID_TEST] Finished: s404b_2
+UVM_INFO IfIdRegister_test.sv(374) @ 46316: uvm_test_top [IFID_TEST] Starting: s404b_3
+UVM_INFO IfIdRegister_test.sv(377) @ 46666: uvm_test_top [IFID_TEST] Finished: s404b_3
+UVM_INFO IfIdRegister_test.sv(374) @ 46666: uvm_test_top [IFID_TEST] Starting: s404b_4
+UVM_INFO IfIdRegister_test.sv(377) @ 47016: uvm_test_top [IFID_TEST] Finished: s404b_4
+UVM_INFO IfIdRegister_test.sv(374) @ 47016: uvm_test_top [IFID_TEST] Starting: s404b_5
+UVM_INFO IfIdRegister_test.sv(377) @ 47366: uvm_test_top [IFID_TEST] Finished: s404b_5
+UVM_INFO IfIdRegister_test.sv(374) @ 47366: uvm_test_top [IFID_TEST] Starting: s501
+UVM_INFO IfIdRegister_test.sv(377) @ 47466: uvm_test_top [IFID_TEST] Finished: s501
+UVM_INFO IfIdRegister_test.sv(374) @ 47466: uvm_test_top [IFID_TEST] Starting: s502
+UVM_INFO IfIdRegister_sequences.sv(1099) @ 47666: uvm_test_top.env.agt.sqr@@s502 [IFID_SEQ] TC-502: 20 permanent flush cycles
+UVM_INFO IfIdRegister_test.sv(377) @ 47666: uvm_test_top [IFID_TEST] Finished: s502
+UVM_INFO IfIdRegister_test.sv(374) @ 47666: uvm_test_top [IFID_TEST] Starting: s503
+UVM_INFO IfIdRegister_test.sv(377) @ 47886: uvm_test_top [IFID_TEST] Finished: s503
+UVM_INFO IfIdRegister_test.sv(374) @ 47886: uvm_test_top [IFID_TEST] Starting: s504
+UVM_INFO IfIdRegister_sequences.sv(1154) @ 48686: uvm_test_top.env.agt.sqr@@s504 [IFID_SEQ] TC-504: 20 bounce cycles done
+UVM_INFO IfIdRegister_test.sv(377) @ 48686: uvm_test_top [IFID_TEST] Finished: s504
+UVM_INFO IfIdRegister_test.sv(374) @ 48686: uvm_test_top [IFID_TEST] Starting: s601
+UVM_INFO IfIdRegister_sequences.sv(1188) @ 50686: uvm_test_top.env.agt.sqr@@s601 [IFID_SEQ] TC-601: 200 back-to-back txns
+UVM_INFO IfIdRegister_test.sv(377) @ 50686: uvm_test_top [IFID_TEST] Finished: s601
+UVM_INFO IfIdRegister_test.sv(374) @ 50686: uvm_test_top [IFID_TEST] Starting: s602
+UVM_INFO IfIdRegister_sequences.sv(1239) @ 60686: uvm_test_top.env.agt.sqr@@s602 [IFID_SEQ] TC-602: 500 pairs sent
+UVM_INFO IfIdRegister_test.sv(377) @ 60686: uvm_test_top [IFID_TEST] Finished: s602
+UVM_INFO IfIdRegister_test.sv(374) @ 60686: uvm_test_top [IFID_TEST] Starting: s603
+UVM_INFO IfIdRegister_sequences.sv(1263) @ 62686: uvm_test_top.env.agt.sqr@@s603 [IFID_SEQ] TC-603: 200 toggle cycles
+UVM_INFO IfIdRegister_test.sv(377) @ 62686: uvm_test_top [IFID_TEST] Finished: s603
+UVM_INFO IfIdRegister_test.sv(374) @ 62686: uvm_test_top [IFID_TEST] Starting: s701a
+UVM_INFO IfIdRegister_test.sv(377) @ 63086: uvm_test_top [IFID_TEST] Finished: s701a
+UVM_INFO IfIdRegister_test.sv(374) @ 63086: uvm_test_top [IFID_TEST] Starting: s701b
+UVM_INFO IfIdRegister_test.sv(377) @ 63486: uvm_test_top [IFID_TEST] Finished: s701b
+UVM_INFO IfIdRegister_test.sv(374) @ 63486: uvm_test_top [IFID_TEST] Starting: s701c
+UVM_INFO IfIdRegister_test.sv(377) @ 63886: uvm_test_top [IFID_TEST] Finished: s701c
+UVM_INFO IfIdRegister_test.sv(374) @ 63886: uvm_test_top [IFID_TEST] Starting: s702a
+UVM_INFO IfIdRegister_test.sv(377) @ 64006: uvm_test_top [IFID_TEST] Finished: s702a
+UVM_INFO IfIdRegister_test.sv(374) @ 64006: uvm_test_top [IFID_TEST] Starting: s702b
+UVM_INFO IfIdRegister_test.sv(377) @ 64126: uvm_test_top [IFID_TEST] Finished: s702b
+UVM_INFO IfIdRegister_test.sv(374) @ 64126: uvm_test_top [IFID_TEST] Starting: s702c
+UVM_INFO IfIdRegister_test.sv(377) @ 64246: uvm_test_top [IFID_TEST] Finished: s702c
+UVM_INFO IfIdRegister_test.sv(374) @ 64246: uvm_test_top [IFID_TEST] Starting: s703a
+UVM_INFO IfIdRegister_test.sv(377) @ 64336: uvm_test_top [IFID_TEST] Finished: s703a
+UVM_INFO IfIdRegister_test.sv(374) @ 64336: uvm_test_top [IFID_TEST] Starting: s703b
+UVM_INFO IfIdRegister_test.sv(377) @ 64426: uvm_test_top [IFID_TEST] Finished: s703b
+UVM_INFO IfIdRegister_test.sv(374) @ 64426: uvm_test_top [IFID_TEST] Starting: s704a
+UVM_INFO IfIdRegister_test.sv(377) @ 64786: uvm_test_top [IFID_TEST] Finished: s704a
+UVM_INFO IfIdRegister_test.sv(374) @ 64786: uvm_test_top [IFID_TEST] Starting: s704b
+UVM_INFO IfIdRegister_test.sv(377) @ 65146: uvm_test_top [IFID_TEST] Finished: s704b
+UVM_INFO IfIdRegister_test.sv(374) @ 65146: uvm_test_top [IFID_TEST] Starting: s704c
+UVM_INFO IfIdRegister_test.sv(377) @ 65506: uvm_test_top [IFID_TEST] Finished: s704c
+UVM_INFO IfIdRegister_test.sv(374) @ 65506: uvm_test_top [IFID_TEST] Starting: s705a
+UVM_INFO IfIdRegister_sequences.sv(1468) @ 67476: uvm_test_top.env.agt.sqr@@s705a [IFID_SEQ] TC-705: condition matrix complete
+UVM_INFO IfIdRegister_test.sv(377) @ 67476: uvm_test_top [IFID_TEST] Finished: s705a
+UVM_INFO IfIdRegister_test.sv(374) @ 67476: uvm_test_top [IFID_TEST] Starting: s705b
+UVM_INFO IfIdRegister_sequences.sv(1468) @ 69446: uvm_test_top.env.agt.sqr@@s705b [IFID_SEQ] TC-705: condition matrix complete
+UVM_INFO IfIdRegister_test.sv(377) @ 69446: uvm_test_top [IFID_TEST] Finished: s705b
+UVM_INFO IfIdRegister_test.sv(374) @ 69446: uvm_test_top [IFID_TEST] Starting: s705c
+UVM_INFO IfIdRegister_sequences.sv(1468) @ 71416: uvm_test_top.env.agt.sqr@@s705c [IFID_SEQ] TC-705: condition matrix complete
+UVM_INFO IfIdRegister_test.sv(377) @ 71416: uvm_test_top [IFID_TEST] Finished: s705c
+UVM_INFO IfIdRegister_test.sv(374) @ 71416: uvm_test_top [IFID_TEST] Starting: s705d
+UVM_INFO IfIdRegister_sequences.sv(1468) @ 73386: uvm_test_top.env.agt.sqr@@s705d [IFID_SEQ] TC-705: condition matrix complete
+UVM_INFO IfIdRegister_test.sv(377) @ 73386: uvm_test_top [IFID_TEST] Finished: s705d
+UVM_INFO IfIdRegister_test.sv(374) @ 73386: uvm_test_top [IFID_TEST] Starting: s705e
+UVM_INFO IfIdRegister_sequences.sv(1468) @ 75356: uvm_test_top.env.agt.sqr@@s705e [IFID_SEQ] TC-705: condition matrix complete
+UVM_INFO IfIdRegister_test.sv(377) @ 75356: uvm_test_top [IFID_TEST] Finished: s705e
+UVM_INFO IfIdRegister_test.sv(374) @ 75356: uvm_test_top [IFID_TEST] Starting: s504b
+UVM_INFO IfIdRegister_sequences.sv(1154) @ 76156: uvm_test_top.env.agt.sqr@@s504b [IFID_SEQ] TC-504: 20 bounce cycles done
+UVM_INFO IfIdRegister_test.sv(377) @ 76156: uvm_test_top [IFID_TEST] Finished: s504b
+UVM_INFO IfIdRegister_test.sv(374) @ 76156: uvm_test_top [IFID_TEST] Starting: s504c
+UVM_INFO IfIdRegister_sequences.sv(1154) @ 76956: uvm_test_top.env.agt.sqr@@s504c [IFID_SEQ] TC-504: 20 bounce cycles done
+UVM_INFO IfIdRegister_test.sv(377) @ 76956: uvm_test_top [IFID_TEST] Finished: s504c
+UVM_INFO IfIdRegister_test.sv(374) @ 76956: uvm_test_top [IFID_TEST] Starting: s504d
+UVM_INFO IfIdRegister_sequences.sv(1154) @ 77756: uvm_test_top.env.agt.sqr@@s504d [IFID_SEQ] TC-504: 20 bounce cycles done
+UVM_INFO IfIdRegister_test.sv(377) @ 77756: uvm_test_top [IFID_TEST] Finished: s504d
+UVM_INFO IfIdRegister_test.sv(374) @ 77756: uvm_test_top [IFID_TEST] Starting: s801a
+UVM_INFO IfIdRegister_sequences.sv(1513) @ 78196: uvm_test_top.env.agt.sqr@@s801a [IFID_SEQ] TC-801: flush-wins-over-stall branch done
+UVM_INFO IfIdRegister_test.sv(377) @ 78196: uvm_test_top [IFID_TEST] Finished: s801a
+UVM_INFO IfIdRegister_test.sv(374) @ 78196: uvm_test_top [IFID_TEST] Starting: s801b
+UVM_INFO IfIdRegister_sequences.sv(1513) @ 78636: uvm_test_top.env.agt.sqr@@s801b [IFID_SEQ] TC-801: flush-wins-over-stall branch done
+UVM_INFO IfIdRegister_test.sv(377) @ 78636: uvm_test_top [IFID_TEST] Finished: s801b
+UVM_INFO IfIdRegister_test.sv(374) @ 78636: uvm_test_top [IFID_TEST] Starting: s801c
+UVM_INFO IfIdRegister_sequences.sv(1513) @ 79076: uvm_test_top.env.agt.sqr@@s801c [IFID_SEQ] TC-801: flush-wins-over-stall branch done
+UVM_INFO IfIdRegister_test.sv(377) @ 79076: uvm_test_top [IFID_TEST] Finished: s801c
+UVM_INFO IfIdRegister_test.sv(374) @ 79076: uvm_test_top [IFID_TEST] Starting: s802a
+UVM_INFO IfIdRegister_sequences.sv(1566) @ 83876: uvm_test_top.env.agt.sqr@@s802a [IFID_SEQ] TC-802: MC/DC condition pairs complete
+UVM_INFO IfIdRegister_test.sv(377) @ 83876: uvm_test_top [IFID_TEST] Finished: s802a
+UVM_INFO IfIdRegister_test.sv(374) @ 83876: uvm_test_top [IFID_TEST] Starting: s802b
+UVM_INFO IfIdRegister_sequences.sv(1566) @ 88676: uvm_test_top.env.agt.sqr@@s802b [IFID_SEQ] TC-802: MC/DC condition pairs complete
+UVM_INFO IfIdRegister_test.sv(377) @ 88676: uvm_test_top [IFID_TEST] Finished: s802b
+UVM_INFO IfIdRegister_test.sv(374) @ 88676: uvm_test_top [IFID_TEST] Starting: s802c
+UVM_INFO IfIdRegister_sequences.sv(1566) @ 93476: uvm_test_top.env.agt.sqr@@s802c [IFID_SEQ] TC-802: MC/DC condition pairs complete
+UVM_INFO IfIdRegister_test.sv(377) @ 93476: uvm_test_top [IFID_TEST] Finished: s802c
+UVM_INFO IfIdRegister_test.sv(374) @ 93476: uvm_test_top [IFID_TEST] Starting: s802d
+UVM_INFO IfIdRegister_sequences.sv(1566) @ 98276: uvm_test_top.env.agt.sqr@@s802d [IFID_SEQ] TC-802: MC/DC condition pairs complete
+UVM_INFO IfIdRegister_test.sv(377) @ 98276: uvm_test_top [IFID_TEST] Finished: s802d
+UVM_INFO IfIdRegister_test.sv(374) @ 98276: uvm_test_top [IFID_TEST] Starting: s802e
+UVM_INFO IfIdRegister_sequences.sv(1566) @ 103076: uvm_test_top.env.agt.sqr@@s802e [IFID_SEQ] TC-802: MC/DC condition pairs complete
+UVM_INFO IfIdRegister_test.sv(377) @ 103076: uvm_test_top [IFID_TEST] Finished: s802e
+UVM_INFO IfIdRegister_test.sv(374) @ 103076: uvm_test_top [IFID_TEST] Starting: s803a
+UVM_INFO IfIdRegister_sequences.sv(1643) @ 103656: uvm_test_top.env.agt.sqr@@s803a [IFID_SEQ] TC-803: all RTL line groups exercised
+UVM_INFO IfIdRegister_test.sv(377) @ 103656: uvm_test_top [IFID_TEST] Finished: s803a
+UVM_INFO IfIdRegister_test.sv(374) @ 103656: uvm_test_top [IFID_TEST] Starting: s803b
+UVM_INFO IfIdRegister_sequences.sv(1643) @ 104236: uvm_test_top.env.agt.sqr@@s803b [IFID_SEQ] TC-803: all RTL line groups exercised
+UVM_INFO IfIdRegister_test.sv(377) @ 104236: uvm_test_top [IFID_TEST] Finished: s803b
+UVM_INFO IfIdRegister_test.sv(374) @ 104236: uvm_test_top [IFID_TEST] Starting: s803c
+UVM_INFO IfIdRegister_sequences.sv(1643) @ 104816: uvm_test_top.env.agt.sqr@@s803c [IFID_SEQ] TC-803: all RTL line groups exercised
+UVM_INFO IfIdRegister_test.sv(377) @ 104816: uvm_test_top [IFID_TEST] Finished: s803c
+UVM_INFO IfIdRegister_test.sv(374) @ 104816: uvm_test_top [IFID_TEST] Starting: s804a
+UVM_INFO IfIdRegister_sequences.sv(1700) @ 106916: uvm_test_top.env.agt.sqr@@s804a [IFID_SEQ] TC-804: full branch walk complete
+UVM_INFO IfIdRegister_test.sv(377) @ 106916: uvm_test_top [IFID_TEST] Finished: s804a
+UVM_INFO IfIdRegister_test.sv(374) @ 106916: uvm_test_top [IFID_TEST] Starting: s804b
+UVM_INFO IfIdRegister_sequences.sv(1700) @ 109016: uvm_test_top.env.agt.sqr@@s804b [IFID_SEQ] TC-804: full branch walk complete
+UVM_INFO IfIdRegister_test.sv(377) @ 109016: uvm_test_top [IFID_TEST] Finished: s804b
+UVM_INFO IfIdRegister_test.sv(374) @ 109016: uvm_test_top [IFID_TEST] Starting: s804c
+UVM_INFO IfIdRegister_sequences.sv(1700) @ 111116: uvm_test_top.env.agt.sqr@@s804c [IFID_SEQ] TC-804: full branch walk complete
+UVM_INFO IfIdRegister_test.sv(377) @ 111116: uvm_test_top [IFID_TEST] Finished: s804c
+UVM_INFO IfIdRegister_test.sv(374) @ 111116: uvm_test_top [IFID_TEST] Starting: s804d
+UVM_INFO IfIdRegister_sequences.sv(1700) @ 113216: uvm_test_top.env.agt.sqr@@s804d [IFID_SEQ] TC-804: full branch walk complete
+UVM_INFO IfIdRegister_test.sv(377) @ 113216: uvm_test_top [IFID_TEST] Finished: s804d
+UVM_INFO IfIdRegister_test.sv(374) @ 113216: uvm_test_top [IFID_TEST] Starting: s805a
+UVM_INFO IfIdRegister_sequences.sv(1737) @ 115416: uvm_test_top.env.agt.sqr@@s805a [IFID_SEQ] TC-805: buffer_empty_in in all modes done
+UVM_INFO IfIdRegister_test.sv(377) @ 115416: uvm_test_top [IFID_TEST] Finished: s805a
+UVM_INFO IfIdRegister_test.sv(374) @ 115416: uvm_test_top [IFID_TEST] Starting: s805b
+UVM_INFO IfIdRegister_sequences.sv(1737) @ 117616: uvm_test_top.env.agt.sqr@@s805b [IFID_SEQ] TC-805: buffer_empty_in in all modes done
+UVM_INFO IfIdRegister_test.sv(377) @ 117616: uvm_test_top [IFID_TEST] Finished: s805b
+UVM_INFO IfIdRegister_test.sv(374) @ 117616: uvm_test_top [IFID_TEST] Starting: s806a
+UVM_INFO IfIdRegister_sequences.sv(1779) @ 117976: uvm_test_top.env.agt.sqr@@s806a [IFID_SEQ] TC-806: long-stall-to-flush branch done
+UVM_INFO IfIdRegister_test.sv(377) @ 117976: uvm_test_top [IFID_TEST] Finished: s806a
+UVM_INFO IfIdRegister_test.sv(374) @ 117976: uvm_test_top [IFID_TEST] Starting: s806b
+UVM_INFO IfIdRegister_sequences.sv(1779) @ 118336: uvm_test_top.env.agt.sqr@@s806b [IFID_SEQ] TC-806: long-stall-to-flush branch done
+UVM_INFO IfIdRegister_test.sv(377) @ 118336: uvm_test_top [IFID_TEST] Finished: s806b
+UVM_INFO IfIdRegister_test.sv(374) @ 118336: uvm_test_top [IFID_TEST] Starting: s806c
+UVM_INFO IfIdRegister_sequences.sv(1779) @ 118696: uvm_test_top.env.agt.sqr@@s806c [IFID_SEQ] TC-806: long-stall-to-flush branch done
+UVM_INFO IfIdRegister_test.sv(377) @ 118696: uvm_test_top [IFID_TEST] Finished: s806c
+UVM_INFO IfIdRegister_test.sv(374) @ 118696: uvm_test_top [IFID_TEST] Starting: s807a
+UVM_INFO IfIdRegister_sequences.sv(1809) @ 121446: uvm_test_top.env.agt.sqr@@s807a [IFID_SEQ] TC-807: async reset line coverage done
+UVM_INFO IfIdRegister_test.sv(377) @ 121446: uvm_test_top [IFID_TEST] Finished: s807a
+UVM_INFO IfIdRegister_test.sv(374) @ 121446: uvm_test_top [IFID_TEST] Starting: s807b
+UVM_INFO IfIdRegister_sequences.sv(1809) @ 124196: uvm_test_top.env.agt.sqr@@s807b [IFID_SEQ] TC-807: async reset line coverage done
+UVM_INFO IfIdRegister_test.sv(377) @ 124196: uvm_test_top [IFID_TEST] Finished: s807b
+UVM_INFO IfIdRegister_test.sv(374) @ 124196: uvm_test_top [IFID_TEST] Starting: s807c
+UVM_INFO IfIdRegister_sequences.sv(1809) @ 126946: uvm_test_top.env.agt.sqr@@s807c [IFID_SEQ] TC-807: async reset line coverage done
+UVM_INFO IfIdRegister_test.sv(377) @ 126946: uvm_test_top [IFID_TEST] Finished: s807c
+UVM_INFO IfIdRegister_test.sv(374) @ 126946: uvm_test_top [IFID_TEST] Starting: s808a
+UVM_INFO IfIdRegister_sequences.sv(1871) @ 136946: uvm_test_top.env.agt.sqr@@s808a [IFID_SEQ] TC-808: all 8 control combos exercised x50
+UVM_INFO IfIdRegister_test.sv(377) @ 136946: uvm_test_top [IFID_TEST] Finished: s808a
+UVM_INFO IfIdRegister_test.sv(374) @ 136946: uvm_test_top [IFID_TEST] Starting: s808b
+UVM_INFO IfIdRegister_sequences.sv(1871) @ 146946: uvm_test_top.env.agt.sqr@@s808b [IFID_SEQ] TC-808: all 8 control combos exercised x50
+UVM_INFO IfIdRegister_test.sv(377) @ 146946: uvm_test_top [IFID_TEST] Finished: s808b
+UVM_INFO IfIdRegister_test.sv(374) @ 146946: uvm_test_top [IFID_TEST] Starting: s808c
+UVM_INFO IfIdRegister_sequences.sv(1871) @ 156946: uvm_test_top.env.agt.sqr@@s808c [IFID_SEQ] TC-808: all 8 control combos exercised x50
+UVM_INFO IfIdRegister_test.sv(377) @ 156946: uvm_test_top [IFID_TEST] Finished: s808c
+UVM_INFO IfIdRegister_test.sv(374) @ 156946: uvm_test_top [IFID_TEST] Starting: s809a
+UVM_INFO IfIdRegister_sequences.sv(1907) @ 158066: uvm_test_top.env.agt.sqr@@s809a [IFID_SEQ] TC-809: stall-hold branch coverage done
+UVM_INFO IfIdRegister_test.sv(377) @ 158066: uvm_test_top [IFID_TEST] Finished: s809a
+UVM_INFO IfIdRegister_test.sv(374) @ 158066: uvm_test_top [IFID_TEST] Starting: s809b
+UVM_INFO IfIdRegister_sequences.sv(1907) @ 159186: uvm_test_top.env.agt.sqr@@s809b [IFID_SEQ] TC-809: stall-hold branch coverage done
+UVM_INFO IfIdRegister_test.sv(377) @ 159186: uvm_test_top [IFID_TEST] Finished: s809b
+UVM_INFO IfIdRegister_test.sv(374) @ 159186: uvm_test_top [IFID_TEST] Starting: s810a
+UVM_INFO IfIdRegister_sequences.sv(1959) @ 224706: uvm_test_top.env.agt.sqr@@s810a [IFID_SEQ] TC-810: 5000 txns | RST=776 FLU=1008 (F+S=285) STL=835 NRM=2381
+UVM_INFO IfIdRegister_test.sv(377) @ 224706: uvm_test_top [IFID_TEST] Finished: s810a
+UVM_INFO IfIdRegister_test.sv(374) @ 224706: uvm_test_top [IFID_TEST] Starting: s810b
+UVM_INFO IfIdRegister_sequences.sv(1959) @ 289266: uvm_test_top.env.agt.sqr@@s810b [IFID_SEQ] TC-810: 5000 txns | RST=728 FLU=1074 (F+S=260) STL=798 NRM=2400
+UVM_INFO IfIdRegister_test.sv(377) @ 289266: uvm_test_top [IFID_TEST] Finished: s810b
+UVM_INFO IfIdRegister_test.sv(374) @ 289266: uvm_test_top [IFID_TEST] Starting: s810c
+UVM_INFO IfIdRegister_sequences.sv(1959) @ 354746: uvm_test_top.env.agt.sqr@@s810c [IFID_SEQ] TC-810: 5000 txns | RST=774 FLU=1070 (F+S=274) STL=832 NRM=2324
+UVM_INFO IfIdRegister_test.sv(377) @ 354746: uvm_test_top [IFID_TEST] Finished: s810c
+UVM_INFO IfIdRegister_test.sv(374) @ 354746: uvm_test_top [IFID_TEST] Starting: s901a
+UVM_INFO IfIdRegister_sequences.sv(1997) @ 360546: uvm_test_top.env.agt.sqr@@s901a [IFID_SEQ] TC-901: cx_flush post_flush_normal done
+UVM_INFO IfIdRegister_test.sv(377) @ 360546: uvm_test_top [IFID_TEST] Finished: s901a
+UVM_INFO IfIdRegister_test.sv(374) @ 360546: uvm_test_top [IFID_TEST] Starting: s901b
+UVM_INFO IfIdRegister_sequences.sv(1997) @ 366346: uvm_test_top.env.agt.sqr@@s901b [IFID_SEQ] TC-901: cx_flush post_flush_normal done
+UVM_INFO IfIdRegister_test.sv(377) @ 366346: uvm_test_top [IFID_TEST] Finished: s901b
+UVM_INFO IfIdRegister_test.sv(374) @ 366346: uvm_test_top [IFID_TEST] Starting: s902a
+UVM_INFO IfIdRegister_sequences.sv(2038) @ 372746: uvm_test_top.env.agt.sqr@@s902a [IFID_SEQ] TC-902: cx_stall post_stall_normal done
+UVM_INFO IfIdRegister_test.sv(377) @ 372746: uvm_test_top [IFID_TEST] Finished: s902a
+UVM_INFO IfIdRegister_test.sv(374) @ 372746: uvm_test_top [IFID_TEST] Starting: s902b
+UVM_INFO IfIdRegister_sequences.sv(2038) @ 379146: uvm_test_top.env.agt.sqr@@s902b [IFID_SEQ] TC-902: cx_stall post_stall_normal done
+UVM_INFO IfIdRegister_test.sv(377) @ 379146: uvm_test_top [IFID_TEST] Finished: s902b
+UVM_INFO IfIdRegister_test.sv(374) @ 379146: uvm_test_top [IFID_TEST] Starting: s903a
+UVM_INFO IfIdRegister_sequences.sv(2067) @ 380346: uvm_test_top.env.agt.sqr@@s903a [IFID_SEQ] TC-903: cx_pc mixed combinations done
+UVM_INFO IfIdRegister_test.sv(377) @ 380346: uvm_test_top [IFID_TEST] Finished: s903a
+UVM_INFO IfIdRegister_test.sv(374) @ 380346: uvm_test_top [IFID_TEST] Starting: s903b
+UVM_INFO IfIdRegister_sequences.sv(2067) @ 381546: uvm_test_top.env.agt.sqr@@s903b [IFID_SEQ] TC-903: cx_pc mixed combinations done
+UVM_INFO IfIdRegister_test.sv(377) @ 381546: uvm_test_top [IFID_TEST] Finished: s903b
+UVM_INFO IfIdRegister_test.sv(374) @ 381546: uvm_test_top [IFID_TEST] Starting: s1001a
+UVM_INFO IfIdRegister_sequences.sv(2137) @ 382646: uvm_test_top.env.agt.sqr@@s1001a [IFID_SEQ] TC-1001: all opcodes × flush/normal done
+UVM_INFO IfIdRegister_test.sv(377) @ 382646: uvm_test_top [IFID_TEST] Finished: s1001a
+UVM_INFO IfIdRegister_test.sv(374) @ 382646: uvm_test_top [IFID_TEST] Starting: s1001b
+UVM_INFO IfIdRegister_sequences.sv(2137) @ 383746: uvm_test_top.env.agt.sqr@@s1001b [IFID_SEQ] TC-1001: all opcodes × flush/normal done
+UVM_INFO IfIdRegister_test.sv(377) @ 383746: uvm_test_top [IFID_TEST] Finished: s1001b
+UVM_INFO IfIdRegister_test.sv(374) @ 383746: uvm_test_top [IFID_TEST] Starting: s1002a
+UVM_INFO IfIdRegister_sequences.sv(2170) @ 385346: uvm_test_top.env.agt.sqr@@s1002a [IFID_SEQ] TC-1002: cx_pc remaining bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 385346: uvm_test_top [IFID_TEST] Finished: s1002a
+UVM_INFO IfIdRegister_test.sv(374) @ 385346: uvm_test_top [IFID_TEST] Starting: s1002b
+UVM_INFO IfIdRegister_sequences.sv(2170) @ 386946: uvm_test_top.env.agt.sqr@@s1002b [IFID_SEQ] TC-1002: cx_pc remaining bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 386946: uvm_test_top [IFID_TEST] Finished: s1002b
+UVM_INFO IfIdRegister_test.sv(374) @ 386946: uvm_test_top [IFID_TEST] Starting: s1003a
+UVM_INFO IfIdRegister_sequences.sv(2215) @ 394546: uvm_test_top.env.agt.sqr@@s1003a [IFID_SEQ] TC-1003: cx_flush post=other bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 394546: uvm_test_top [IFID_TEST] Finished: s1003a
+UVM_INFO IfIdRegister_test.sv(374) @ 394546: uvm_test_top [IFID_TEST] Starting: s1003b
+UVM_INFO IfIdRegister_sequences.sv(2215) @ 402146: uvm_test_top.env.agt.sqr@@s1003b [IFID_SEQ] TC-1003: cx_flush post=other bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 402146: uvm_test_top [IFID_TEST] Finished: s1003b
+UVM_INFO IfIdRegister_test.sv(374) @ 402146: uvm_test_top [IFID_TEST] Starting: s1003c
+UVM_INFO IfIdRegister_sequences.sv(2215) @ 409746: uvm_test_top.env.agt.sqr@@s1003c [IFID_SEQ] TC-1003: cx_flush post=other bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 409746: uvm_test_top [IFID_TEST] Finished: s1003c
+UVM_INFO IfIdRegister_test.sv(374) @ 409746: uvm_test_top [IFID_TEST] Starting: s1004a
+UVM_INFO IfIdRegister_sequences.sv(2268) @ 416946: uvm_test_top.env.agt.sqr@@s1004a [IFID_SEQ] TC-1004: cx_stall post_stall_flush bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 416946: uvm_test_top [IFID_TEST] Finished: s1004a
+UVM_INFO IfIdRegister_test.sv(374) @ 416946: uvm_test_top [IFID_TEST] Starting: s1004b
+UVM_INFO IfIdRegister_sequences.sv(2268) @ 424146: uvm_test_top.env.agt.sqr@@s1004b [IFID_SEQ] TC-1004: cx_stall post_stall_flush bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 424146: uvm_test_top [IFID_TEST] Finished: s1004b
+UVM_INFO IfIdRegister_test.sv(374) @ 424146: uvm_test_top [IFID_TEST] Starting: s1004c
+UVM_INFO IfIdRegister_sequences.sv(2268) @ 431346: uvm_test_top.env.agt.sqr@@s1004c [IFID_SEQ] TC-1004: cx_stall post_stall_flush bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 431346: uvm_test_top [IFID_TEST] Finished: s1004c
+UVM_INFO IfIdRegister_test.sv(374) @ 431346: uvm_test_top [IFID_TEST] Starting: s1005a
+UVM_INFO IfIdRegister_sequences.sv(2291) @ 432146: uvm_test_top.env.agt.sqr@@s1005a [IFID_SEQ] TC-1005: cx_pc max_pc bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 432146: uvm_test_top [IFID_TEST] Finished: s1005a
+UVM_INFO IfIdRegister_test.sv(374) @ 432146: uvm_test_top [IFID_TEST] Starting: s1005b
+UVM_INFO IfIdRegister_sequences.sv(2291) @ 432946: uvm_test_top.env.agt.sqr@@s1005b [IFID_SEQ] TC-1005: cx_pc max_pc bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 432946: uvm_test_top [IFID_TEST] Finished: s1005b
+UVM_INFO IfIdRegister_test.sv(374) @ 432946: uvm_test_top [IFID_TEST] Starting: s1005c
+UVM_INFO IfIdRegister_sequences.sv(2291) @ 433746: uvm_test_top.env.agt.sqr@@s1005c [IFID_SEQ] TC-1005: cx_pc max_pc bins done
+UVM_INFO IfIdRegister_test.sv(377) @ 433746: uvm_test_top [IFID_TEST] Finished: s1005c
+UVM_INFO IfIdRegister_test.sv(369) @ 433746: uvm_test_top [IFID_TEST] ===== REGRESSION COMPLETE =====
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 433746: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO IfIdRegister_driver.sv(125) @ 433746: uvm_test_top.env.agt.drv [IFID_DRV] Driver sent 34033 transactions
+UVM_INFO IfIdRegister_monitor.sv(188) @ 433746: uvm_test_top.env.agt.mon [IFID_MON] Monitor sampled 48043 transactions
 
 Warning-[STASKW_EMFW20] Exceeds maximum field width of 20
 IfIdRegister_coverage.sv, 289
@@ -374,10 +376,10 @@ IfIdRegister_coverage.sv, 289
   width of 20. Resetting field width to 20.
   Please use field width not greater than 20 in format specifier.
 
-UVM_INFO IfIdRegister_coverage.sv(289) @ 433596: uvm_test_top.env.cov [IFID_COV_RPT] 
+UVM_INFO IfIdRegister_coverage.sv(289) @ 433746: uvm_test_top.env.cov [IFID_COV_RPT] 
 ╔══════════════════════════════════════════╗             
 ║  COVERAGE  :  IfIdRegister               ║             
-║  Samples   : 48028                 ║             
+║  Samples   : 48043                 ║             
 ║  CG-01 Control inputs  :   0.00%         ║             
 ║  CG-02 Op modes        :   0.00%         ║             
 ║  CG-03 Opcode class    :   0.00%         ║             
@@ -392,48 +394,48 @@ UVM_INFO IfIdRegister_coverage.sv(289) @ 433596: uvm_test_top.env.cov [IFID_COV_
 ╚══════════════════════════════════════════╝
 
 Warning-[STASKW_EMFW20] Exceeds maximum field width of 20
-IfIdRegister_scoreboard.sv, 300
+IfIdRegister_scoreboard.sv, 402
   Field width given in format specifier is '26' which exceeds maximum field 
   width of 20. Resetting field width to 20.
   Please use field width not greater than 20 in format specifier.
 
 
 Warning-[STASKW_EMFW20] Exceeds maximum field width of 20
-IfIdRegister_scoreboard.sv, 300
+IfIdRegister_scoreboard.sv, 402
   Field width given in format specifier is '26' which exceeds maximum field 
   width of 20. Resetting field width to 20.
   Please use field width not greater than 20 in format specifier.
 
 
 Warning-[STASKW_EMFW20] Exceeds maximum field width of 20
-IfIdRegister_scoreboard.sv, 300
+IfIdRegister_scoreboard.sv, 402
   Field width given in format specifier is '26' which exceeds maximum field 
   width of 20. Resetting field width to 20.
   Please use field width not greater than 20 in format specifier.
 
 
 Warning-[STASKW_EMFW20] Exceeds maximum field width of 20
-IfIdRegister_scoreboard.sv, 300
+IfIdRegister_scoreboard.sv, 402
   Field width given in format specifier is '26' which exceeds maximum field 
   width of 20. Resetting field width to 20.
   Please use field width not greater than 20 in format specifier.
 
-UVM_INFO IfIdRegister_scoreboard.sv(300) @ 433596: uvm_test_top.env.sbd [IFID_SBD_RPT] 
+UVM_INFO IfIdRegister_scoreboard.sv(402) @ 433746: uvm_test_top.env.sbd [IFID_SBD_RPT] 
 ╔══════════════════════════════════════════╗             
 ║  SCOREBOARD  :  IfIdRegister             ║             
 ║  Result      :  PASSED                      ║             
-║  Total checks:  40638                 ║             
-║  PASS        :  140788                ║             
+║  Total checks:  37394                 ║             
+║  PASS        :  143404                ║             
 ║  FAIL        :  0                     ║             
-║  SKIPPED     :  7390                  ║             
+║  SKIPPED     :  10649                 ║             
 ╚══════════════════════════════════════════╝
-UVM_INFO IfIdRegister_test.sv(53) @ 433596: uvm_test_top [IFID_TEST] 
+UVM_INFO IfIdRegister_test.sv(53) @ 433746: uvm_test_top [IFID_TEST] 
 ╔══════════════════════════════════════════╗             
 ║  TEST RESULT : PASSED                      ║             
 ║  Test  : uvm_test_top                      ║             
 ║  Errors: 0      Fatals: 0                 ║             
 ╚══════════════════════════════════════════╝
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 433596: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 433746: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -444,11 +446,11 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 433596: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 433746: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  318
+UVM_INFO :  320
 UVM_WARNING :    0
 UVM_ERROR :    0
 UVM_FATAL :    0
@@ -458,7 +460,7 @@ UVM_FATAL :    0
 [IFID_MON]     1
 [IFID_SBD_RPT]     1
 [IFID_SEQ]    68
-[IFID_TEST]   238
+[IFID_TEST]   240
 [NO_DPI_TSTNAME]     1
 [RNTST]     1
 [TEST_DONE]     1
@@ -468,36 +470,39 @@ UVM_FATAL :    0
 [UVMTOP]     1
 
 $finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time               433596
-"IfIdRegister_assertions.sv", 32: IfIdRegister_tb_top.dut.u_assert.COV_A01, 43360 attempts, 4669 match
-"IfIdRegister_assertions.sv", 41: IfIdRegister_tb_top.dut.u_assert.COV_A02, 43360 attempts, 9853 match
-"IfIdRegister_assertions.sv", 51: IfIdRegister_tb_top.dut.u_assert.COV_A03, 43360 attempts, 16910 match
-"IfIdRegister_assertions.sv", 61: IfIdRegister_tb_top.dut.u_assert.COV_A04, 43360 attempts, 16910 match
-"IfIdRegister_assertions.sv", 71: IfIdRegister_tb_top.dut.u_assert.COV_A05, 43360 attempts, 16910 match
-"IfIdRegister_assertions.sv", 81: IfIdRegister_tb_top.dut.u_assert.COV_A06, 43360 attempts, 16910 match
-"IfIdRegister_assertions.sv", 91: IfIdRegister_tb_top.dut.u_assert.COV_A07, 43360 attempts, 7255 match
-"IfIdRegister_assertions.sv", 101: IfIdRegister_tb_top.dut.u_assert.COV_A08, 43360 attempts, 7255 match
-"IfIdRegister_assertions.sv", 111: IfIdRegister_tb_top.dut.u_assert.COV_A09, 43360 attempts, 7255 match
-"IfIdRegister_assertions.sv", 121: IfIdRegister_tb_top.dut.u_assert.COV_A10, 43360 attempts, 7255 match
-"IfIdRegister_assertions.sv", 130: IfIdRegister_tb_top.dut.u_assert.COV_A11, 43360 attempts, 9853 match
-"IfIdRegister_assertions.sv", 139: IfIdRegister_tb_top.dut.u_assert.COV_A12, 43360 attempts, 9853 match
-"IfIdRegister_assertions.sv", 148: IfIdRegister_tb_top.dut.u_assert.COV_A13, 43360 attempts, 9853 match
-"IfIdRegister_assertions.sv", 157: IfIdRegister_tb_top.dut.u_assert.COV_A14, 43360 attempts, 9853 match
-"IfIdRegister_assertions.sv", 167: IfIdRegister_tb_top.dut.u_assert.COV_A15, 43360 attempts, 1414 match
-"IfIdRegister_assertions.sv", 176: IfIdRegister_tb_top.dut.u_assert.COV_A16, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 185: IfIdRegister_tb_top.dut.u_assert.COV_A17, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 195: IfIdRegister_tb_top.dut.u_assert.COV_A18a, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 203: IfIdRegister_tb_top.dut.u_assert.COV_A18b, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 211: IfIdRegister_tb_top.dut.u_assert.COV_A18c, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 219: IfIdRegister_tb_top.dut.u_assert.COV_A18d, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 228: IfIdRegister_tb_top.dut.u_assert.COV_A19a, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 236: IfIdRegister_tb_top.dut.u_assert.COV_A19b, 43360 attempts, 38687 match
-"IfIdRegister_assertions.sv", 246: IfIdRegister_tb_top.dut.u_assert.COV_A20, 43360 attempts, 15940 match
+$finish at simulation time               433746
+"IfIdRegister_assertions.sv", 36: IfIdRegister_tb_top.dut.u_assert.COV_A01, 43375 attempts, 4669 match
+"IfIdRegister_assertions.sv", 45: IfIdRegister_tb_top.dut.u_assert.COV_A02, 43375 attempts, 9853 match
+"IfIdRegister_assertions.sv", 57: IfIdRegister_tb_top.dut.u_assert.COV_A03, 43375 attempts, 9714 match
+"IfIdRegister_assertions.sv", 71: IfIdRegister_tb_top.dut.u_assert.COV_A03b, 43375 attempts, 7207 match
+"IfIdRegister_assertions.sv", 84: IfIdRegister_tb_top.dut.u_assert.COV_A04, 43375 attempts, 9714 match
+"IfIdRegister_assertions.sv", 100: IfIdRegister_tb_top.dut.u_assert.COV_A04b, 43375 attempts, 7207 match
+"IfIdRegister_assertions.sv", 113: IfIdRegister_tb_top.dut.u_assert.COV_A05, 43375 attempts, 9714 match
+"IfIdRegister_assertions.sv", 124: IfIdRegister_tb_top.dut.u_assert.COV_A05b, 43375 attempts, 7207 match
+"IfIdRegister_assertions.sv", 137: IfIdRegister_tb_top.dut.u_assert.COV_A06, 43375 attempts, 16921 match
+"IfIdRegister_assertions.sv", 147: IfIdRegister_tb_top.dut.u_assert.COV_A07, 43375 attempts, 7259 match
+"IfIdRegister_assertions.sv", 157: IfIdRegister_tb_top.dut.u_assert.COV_A08, 43375 attempts, 7259 match
+"IfIdRegister_assertions.sv", 167: IfIdRegister_tb_top.dut.u_assert.COV_A09, 43375 attempts, 7259 match
+"IfIdRegister_assertions.sv", 177: IfIdRegister_tb_top.dut.u_assert.COV_A10, 43375 attempts, 7259 match
+"IfIdRegister_assertions.sv", 186: IfIdRegister_tb_top.dut.u_assert.COV_A11, 43375 attempts, 9853 match
+"IfIdRegister_assertions.sv", 195: IfIdRegister_tb_top.dut.u_assert.COV_A12, 43375 attempts, 9853 match
+"IfIdRegister_assertions.sv", 204: IfIdRegister_tb_top.dut.u_assert.COV_A13, 43375 attempts, 9853 match
+"IfIdRegister_assertions.sv", 213: IfIdRegister_tb_top.dut.u_assert.COV_A14, 43375 attempts, 9853 match
+"IfIdRegister_assertions.sv", 225: IfIdRegister_tb_top.dut.u_assert.COV_A15, 43375 attempts, 1414 match
+"IfIdRegister_assertions.sv", 234: IfIdRegister_tb_top.dut.u_assert.COV_A16, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 243: IfIdRegister_tb_top.dut.u_assert.COV_A17, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 252: IfIdRegister_tb_top.dut.u_assert.COV_A18a, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 260: IfIdRegister_tb_top.dut.u_assert.COV_A18b, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 268: IfIdRegister_tb_top.dut.u_assert.COV_A18c, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 276: IfIdRegister_tb_top.dut.u_assert.COV_A18d, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 285: IfIdRegister_tb_top.dut.u_assert.COV_A19a, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 293: IfIdRegister_tb_top.dut.u_assert.COV_A19b, 43375 attempts, 38702 match
+"IfIdRegister_assertions.sv", 306: IfIdRegister_tb_top.dut.u_assert.COV_A20, 43375 attempts, 15940 match
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 433596
-CPU Time:      1.990 seconds;       Data structure size:   0.7Mb
-Wed Jul 22 09:59:54 2026
+Time: 433746
+CPU Time:      1.980 seconds;       Data structure size:   0.7Mb
+Wed Oct 28 12:34:01 2026

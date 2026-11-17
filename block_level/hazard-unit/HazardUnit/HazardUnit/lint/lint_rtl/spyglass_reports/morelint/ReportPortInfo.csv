@@ -10,13 +10,17 @@ HazardUnit,Top_Level,buffer_empty,INPUT,1,-,-,-
 HazardUnit,Top_Level,use_rs1,INPUT,1,-,-,-
 HazardUnit,Top_Level,use_rs2,INPUT,1,-,-,-
 HazardUnit,Top_Level,md_busy,INPUT,1,-,-,-
+HazardUnit,Top_Level,branch_taken,INPUT,1,-,-,-
 HazardUnit,Top_Level,trap_flush,INPUT,1,-,-,-
 HazardUnit,Top_Level,pc_src,INPUT,3,[2:0],-,-
+HazardUnit,Top_Level,csr_enable,INPUT,1,-,-,-
+HazardUnit,Top_Level,csr_imm_sel,INPUT,1,-,-,-
 HazardUnit,Top_Level,pc_freeze,OUTPUT,1,-,-,-
 HazardUnit,Top_Level,if_id_flush,OUTPUT,1,-,-,-
 HazardUnit,Top_Level,if_id_stall,OUTPUT,1,-,-,-
 HazardUnit,Top_Level,id_ie_flush,OUTPUT,1,-,-,-
 HazardUnit,Top_Level,id_ie_stall,OUTPUT,1,-,-,-
+HazardUnit,Top_Level,flush_i,OUTPUT,1,-,-,-
 HazardUnit,Top_Level,flush_buffer,OUTPUT,1,-,-,-
 HazardUnit,Top_Level,fw_1,OUTPUT,1,-,-,-
 HazardUnit,Top_Level,fw_2,OUTPUT,1,-,-,-

@@ -1,0 +1,122 @@
+Command: /home/tops/1TOPS_MicroMind/block_level/prefetch_buffer/./simv_pb -cm line+cond+tgl+branch+assert -cm_dir simv_pb.vdb -cm_hier coverage_exclude.cfg -cm_name test_TC18_Random_Unconstrained_1K_vseq +UVM_TESTNAME=test_TC18_Random_Unconstrained_1K_vseq +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_test_TC18_Random_Unconstrained_1K_vseq.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug 13 09:27 2026
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
+----------------------------------------------------------------
+UVM-1.2.Synopsys
+(C) 2007-2014 Mentor Graphics Corporation
+(C) 2007-2014 Cadence Design Systems, Inc.
+(C) 2006-2014 Synopsys, Inc.
+(C) 2011-2013 Cypress Semiconductor Corp.
+(C) 2013-2014 NVIDIA Corporation
+----------------------------------------------------------------
+
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_NO_DEPRECATED undefined.
+  See http://www.eda.org/svdb/view.php?id=3313 for more details.
+
+  You are using a version of the UVM library that has been compiled
+  with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+  See http://www.eda.org/svdb/view.php?id=3770 for more details.
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+
+Warning-[MON-RTOPTIGN] Runtime option ignored.
+  Ignoring -cm_hier for runtime. -cm_hier can be passed only at compile 
+  time.No action will be taken for this option at runtime.
+  Please refer to VCS documentation for more information.
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test test_TC18_Random_Unconstrained_1K_vseq...
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
+------------------------------------------------------------------------------
+Name                       Type                                    Size  Value
+------------------------------------------------------------------------------
+uvm_test_top               test_TC18_Random_Unconstrained_1K_vseq  -     @344 
+  env                      PrefetchBuffer_env                      -     @357 
+    coverage               PrefetchBuffer_coverage                 -     @433 
+      analysis_imp         uvm_analysis_imp                        -     @442 
+    decode_agent           PrefetchBuffer_decode_agent             -     @376 
+      drv                  PrefetchBuffer_decode_driver            -     @727 
+        ap                 uvm_analysis_port                       -     @756 
+        rsp_port           uvm_analysis_port                       -     @746 
+        seq_item_port      uvm_seq_item_pull_port                  -     @736 
+      sqr                  uvm_sequencer                           -     @590 
+        rsp_export         uvm_analysis_export                     -     @599 
+        seq_item_export    uvm_seq_item_pull_imp                   -     @717 
+        arbitration_queue  array                                   0     -    
+        lock_queue         array                                   0     -    
+        num_last_reqs      integral                                32    'd1  
+        num_last_rsps      integral                                32    'd1  
+    fetch_agent            PrefetchBuffer_fetch_agent              -     @367 
+      drv                  PrefetchBuffer_fetch_driver             -     @910 
+        ap                 uvm_analysis_port                       -     @939 
+        rsp_port           uvm_analysis_port                       -     @929 
+        seq_item_port      uvm_seq_item_pull_port                  -     @919 
+      sqr                  uvm_sequencer                           -     @773 
+        rsp_export         uvm_analysis_export                     -     @782 
+        seq_item_export    uvm_seq_item_pull_imp                   -     @900 
+        arbitration_queue  array                                   0     -    
+        lock_queue         array                                   0     -    
+        num_last_reqs      integral                                32    'd1  
+        num_last_rsps      integral                                32    'd1  
+    monitor                PrefetchBuffer_monitor                  -     @385 
+      cov_ap               uvm_analysis_port                       -     @404 
+      sb_ap                uvm_analysis_port                       -     @394 
+    scoreboard             PrefetchBuffer_scoreboard               -     @414 
+      sb_imp               uvm_analysis_imp                        -     @423 
+    vseqr                  PrefetchBuffer_vseqr                    -     @452 
+      rsp_export           uvm_analysis_export                     -     @461 
+      seq_item_export      uvm_seq_item_pull_imp                   -     @579 
+      arbitration_queue    array                                   0     -    
+      lock_queue           array                                   0     -    
+      num_last_reqs        integral                                32    'd1  
+      num_last_rsps        integral                                32    'd1  
+------------------------------------------------------------------------------
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 10095000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO PrefetchBuffer_scoreboard.sv(138) @ 10095000: uvm_test_top.env.scoreboard [SB] Scoreboard checks=1009 errors=0
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 10095000: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 10095000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :    8
+UVM_WARNING :    0
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[RNTST]     1
+[SB]     1
+[TEST_DONE]     1
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[UVMTOP]     1
+
+$finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
+$finish at simulation time             10095000
+
+---------------------------------------------------------------------------
+VCS Coverage Metrics: during simulation line, cond, branch, tgl was monitored
+---------------------------------------------------------------------------
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 10095000 ps
+CPU Time:      0.230 seconds;       Data structure size:   0.6Mb
+Thu Aug 13 09:27:02 2026

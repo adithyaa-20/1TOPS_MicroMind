@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Module :: InstructionDecoder</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Module Definition</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | <a href="groups.html" ><b>groups</b></a> | <a href="tests.html" ><b>tests</b></a> | <a href="asserts.html" ><b>asserts</b></a></div>
+
+</div>
+<div class="ui-layout-west">
+<div name='tag_InstructionDecoder'>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module : <a href="#"  onclick="showContent('tag_InstructionDecoder')">InstructionDecoder</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt"><a href="mod1.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Cond" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Toggle" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Branch" >100.00</a></td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder.v')">/home/tops/1TOPS_MicroMind/block_level/inst_decoder/InstructionDecoder.v</a><br clear=all>
+<br clear=all>
+<span class=repname>Module self-instances :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="wht cl wordwrap"><a href="mod1.html#inst_tag_1"  onclick="showContent('inst_tag_1')">InstructionDecoder_tb_top.dut</a></td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt"><a href="mod1.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Cond" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Toggle" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Branch" >100.00</a></td>
+<td class="wht cl rt"></td>
+</tr></table></div>
+</div>
+<br clear=all>
+<div name='tag_InstructionDecoder'>
+<hr>
+<a name="inst_tag_1"></a>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module Instance : <a href="hierarchy.html#tag_urg_inst_1" >InstructionDecoder_tb_top.dut</a></span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Instance :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt"><a href="mod1.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Cond" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Toggle" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod1.html#Branch" >100.00</a></td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Instance's subtree :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt">100.00</td>
+<td class="wht cl rt"></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Parent : </span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td><td class="alfsrt">NAME</td></tr><tr>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td><a href="mod4.html#inst_tag_4" >InstructionDecoder_tb_top</a></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Subtrees :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>BRANCH</td><td>ASSERT</td></tr><tr>
+<td colspan=7>no children</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<hr>
+Since this is the module's only instance, the coverage report is the same as for the module.</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div name='tag_InstructionDecoder'>
+<a name="Line"></a>
+Line Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="4" width="82">
+<tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s10"><td class="lf">TOTAL</td><td></td><td>90</td><td>90</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>38</td><td>90</td><td>90</td><td>100.00</td></tr>
+</table>
+<pre class="code"><br clear=all>
+37                          //----------------------------------------------------------
+38         1/1              op_code      = `OPCODE_DEFAULT;
+39         1/1              fn_3         = `FUNCT3_0;
+40         1/1              fn_7         = `FUNCT7_NORMAL;
+41                      
+42         1/1              rs_1         = {REG_ADDR_W{1'b0}};
+43         1/1              rs_2         = {REG_ADDR_W{1'b0}};
+44         1/1              rd           = {REG_ADDR_W{1'b0}};
+45                      
+46         1/1              imm          = {(IMM_WIDTH-7){1'b0}};
+47         1/1              zimm         = {REG_ADDR_W{1'b0}};
+48                      
+49         1/1              csr_imm_sel  = 1'b0;
+50         1/1              illegal_inst = 1'b0;
+51         1/1              ecall        = 1'b0;
+52         1/1              ebreak       = 1'b0;
+53         1/1              csr_enable   = 1'b0;
+54         1/1              mret         = 1'b0;
+55                      
+56                          //----------------------------------------------------------
+57                          // R-Type
+58                          //----------------------------------------------------------
+59         1/1              if (inst_out[6:0] == `OPCODE_RTYPE) begin
+60                      
+61         1/1                  op_code = inst_out[6:0];
+62         1/1                  fn_3    = inst_out[14:12];
+63         1/1                  fn_7    = inst_out[31:25];
+64                      
+65         1/1                  rs_1    = inst_out[19:15];
+66         1/1                  rs_2    = inst_out[24:20];
+67         1/1                  rd      = inst_out[11:7];
+68                      
+69                          end
+70                      
+71                          //----------------------------------------------------------
+72                          // I-Type ALU
+73                          //----------------------------------------------------------
+74         1/1              else if (inst_out[6:0] == `OPCODE_ITYPE) begin
+75                      
+76         1/1                  op_code = inst_out[6:0];
+77         1/1                  fn_3    = inst_out[14:12];
+78         1/1                  fn_7    = inst_out[31:25];
+79                      
+80         1/1                  rs_1    = inst_out[19:15];
+81         1/1                  rd      = inst_out[11:7];
+82                      
+83         1/1                  imm     = inst_out[31:7];
+84                      
+85                          end
+86                      
+87                          //----------------------------------------------------------
+88                          // Load
+89                          //----------------------------------------------------------
+90         1/1              else if (inst_out[6:0] == `OPCODE_LTYPE) begin
+91                      
+92         1/1                  op_code = inst_out[6:0];
+93         1/1                  fn_3    = inst_out[14:12];
+94                      
+95         1/1                  rs_1    = inst_out[19:15];
+96         1/1                  rd      = inst_out[11:7];
+97                      
+98         1/1                  imm     = inst_out[31:7];
+99                      
+100                         end
+101                     
+102                         //----------------------------------------------------------
+103                         // JALR
+104                         //----------------------------------------------------------
+105        1/1              else if (inst_out[6:0] == `OPCODE_JALR) begin
+106                     
+107        1/1                  fn_3 = inst_out[14:12];
+108                     
+109        1/1                  if(fn_3 == `FUNCT3_0) begin
+110                     
+111        1/1                      op_code = inst_out[6:0];
+112                     
+113        1/1                      rs_1 = inst_out[19:15];
+114        1/1                      rd   = inst_out[11:7];
+115                     
+116        1/1                      imm  = inst_out[31:7];
+117                     
+118                             end
+119                             else
+120        1/1                      illegal_inst = 1'b1;
+121                     
+122                         end
+123                     
+124                         //----------------------------------------------------------
+125                         // Store
+126                         //----------------------------------------------------------
+127        1/1              else if (inst_out[6:0] == `OPCODE_STYPE) begin
+128                     
+129        1/1                  op_code = inst_out[6:0];
+130        1/1                  fn_3    = inst_out[14:12];
+131                     
+132        1/1                  rs_1    = inst_out[19:15];
+133        1/1                  rs_2    = inst_out[24:20];
+134                     
+135        1/1                  imm     = inst_out[31:7];
+136                     
+137                         end
+138                     
+139                         //----------------------------------------------------------
+140                         // Branch
+141                         //----------------------------------------------------------
+142        1/1              else if (inst_out[6:0] == `OPCODE_BTYPE) begin
+143                     
+144        1/1                  op_code = inst_out[6:0];
+145        1/1                  fn_3    = inst_out[14:12];
+146                     
+147        1/1                  rs_1    = inst_out[19:15];
+148        1/1                  rs_2    = inst_out[24:20];
+149                     
+150        1/1                  imm = inst_out[31:7];
+151                     
+152                         end
+153                     
+154                         //----------------------------------------------------------
+155                         // LUI
+156                         //----------------------------------------------------------
+157        1/1              else if (inst_out[6:0] == `OPCODE_LUI) begin
+158                     
+159        1/1                  op_code = inst_out[6:0];
+160        1/1                  rd      = inst_out[11:7];
+161        1/1                  imm     = inst_out[31:7];
+162                     
+163                         end
+164                     
+165                         //----------------------------------------------------------
+166                         // AUIPC
+167                         //----------------------------------------------------------
+168        1/1              else if (inst_out[6:0] == `OPCODE_AUIPC) begin
+169                     
+170        1/1                  op_code = inst_out[6:0];
+171        1/1                  rd      = inst_out[11:7];
+172        1/1                  imm     = inst_out[31:7];
+173                     
+174                         end
+175                     
+176                         //----------------------------------------------------------
+177                         // JAL
+178                         //----------------------------------------------------------
+179        1/1              else if (inst_out[6:0] == `OPCODE_JAL) begin
+180                     
+181        1/1                  op_code = inst_out[6:0];
+182        1/1                  rd      = inst_out[11:7];
+183                     
+184        1/1                  imm = inst_out[31:7];
+185                     
+186                         end
+187                     
+188                         //----------------------------------------------------------
+189                         // SYSTEM
+190                         //----------------------------------------------------------
+191        1/1              else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
+192        1/1          	op_code = inst_out[6:0];  
+193        1/1                  fn_3 = inst_out[14:12];
+194        1/1                  rd   = inst_out[11:7];
+195                     
+196        1/1                  if(fn_3 == `FUNCT3_0) begin
+197                     
+198        1/1                      if(inst_out[31:20]==12'h000)
+199        1/1                          ecall = 1'b1;
+200        1/1                      else if(inst_out[31:20]==12'h001)
+201        1/1                          ebreak = 1'b1;
+202        1/1                      else if(inst_out[31:20]==12'h302)
+203        1/1                          mret = 1'b1;
+                        MISSING_ELSE
+204                     
+205                             end
+206                     
+207        1/1                  else if(fn_3==`FUNCT3_1 ||
+208                                     fn_3==`FUNCT3_2 ||
+209                                     fn_3==`FUNCT3_3) begin
+210                     
+211                     
+212        1/1                      rs_1        = inst_out[19:15];
+213        1/1                      csr_enable  = 1'b1;
+214        1/1                      csr_imm_sel = 1'b0;
+215                     
+216                             end
+217                     
+218        1/1                  else if(fn_3==`FUNCT3_5 ||
+219                                     fn_3==`FUNCT3_6 ||
+220                                     fn_3==`FUNCT3_7) begin
+221                     
+222        1/1                      zimm        = inst_out[19:15];
+223        1/1                      csr_enable  = 1'b1;
+224        1/1                      csr_imm_sel = 1'b1;
+225                     
+226                             end
+227                     
+228                             else
+229        1/1                      illegal_inst = 1'b1;
+230                     
+231                         end
+232                     
+233                         //----------------------------------------------------------
+234                         // FENCE
+235                         //----------------------------------------------------------
+236        1/1              else if (inst_out[6:0] == `OPCODE_FENCE) begin
+237                     
+238        1/1                  op_code = inst_out[6:0];
+239        1/1                  fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
+240                         end
+241                     
+242                         //----------------------------------------------------------
+243                         // Illegal Instruction
+244                         //----------------------------------------------------------
+245                         else begin
+246        1/1                  illegal_inst = 1'b1;
+</pre>
+<hr>
+<a name="Cond"></a>
+Cond Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="3" width="82">
+<tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s10"><td class="lf">Conditions</td><td>52</td><td>52</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">Logical</td><td>52</td><td>52</td><td>100.00</td></tr>
+<tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
+<tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       59
+ EXPRESSION (inst_out[6:0] == 7'b0110011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       74
+ EXPRESSION (inst_out[6:0] == 7'b0010011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       90
+ EXPRESSION (inst_out[6:0] == 7'b0000011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       105
+ EXPRESSION (inst_out[6:0] == 7'b1100111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       109
+ EXPRESSION (fn_3 == 3'b0)
+            -------1------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       127
+ EXPRESSION (inst_out[6:0] == 7'b0100011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       142
+ EXPRESSION (inst_out[6:0] == 7'b1100011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       157
+ EXPRESSION (inst_out[6:0] == 7'b0110111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       168
+ EXPRESSION (inst_out[6:0] == 7'b0010111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       179
+ EXPRESSION (inst_out[6:0] == 7'b1101111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       191
+ EXPRESSION (inst_out[6:0] == 7'b1110011)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       196
+ EXPRESSION (fn_3 == 3'b0)
+            -------1------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       198
+ EXPRESSION (inst_out[31:20] == 12'b0)
+            -------------1------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       200
+ EXPRESSION (inst_out[31:20] == 12'b1)
+            -------------1------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       202
+ EXPRESSION (inst_out[31:20] == 12'h302)
+            --------------1-------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       207
+ EXPRESSION ((fn_3 == 3'b1) || (fn_3 == 3'b010) || (fn_3 == 3'b011))
+             -------1------    --------2-------    --------3-------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       207
+ SUB-EXPRESSION (fn_3 == 3'b1)
+                -------1------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       207
+ SUB-EXPRESSION (fn_3 == 3'b010)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       207
+ SUB-EXPRESSION (fn_3 == 3'b011)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       218
+ EXPRESSION ((fn_3 == 3'b101) || (fn_3 == 3'b110) || (fn_3 == 3'b111))
+             --------1-------    --------2-------    --------3-------
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>0</td><td>1</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>0</td><td>1</td><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td>0</td><td>0</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       218
+ SUB-EXPRESSION (fn_3 == 3'b101)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       218
+ SUB-EXPRESSION (fn_3 == 3'b110)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       218
+ SUB-EXPRESSION (fn_3 == 3'b111)
+                --------1-------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       236
+ EXPRESSION (inst_out[6:0] == 7'b0001111)
+            --------------1--------------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td></tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td></tr>
+</table>
+<hr>
+<a name="Toggle"></a>
+Toggle Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
+<td>Totals</td>
+<td class="rt">15</td>
+<td class="rt">15</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>Total Bits</td>
+<td class="rt">200</td>
+<td class="rt">200</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Total Bits 0->1</td>
+<td class="rt">100</td>
+<td class="rt">100</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Total Bits 1->0</td>
+<td class="rt">100</td>
+<td class="rt">100</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s10">
+<td>Ports</td>
+<td class="rt">15</td>
+<td class="rt">15</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>Port Bits</td>
+<td class="rt">200</td>
+<td class="rt">200</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Port Bits 0->1</td>
+<td class="rt">100</td>
+<td class="rt">100</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td nowrap>Port Bits 1->0</td>
+<td class="rt">100</td>
+<td class="rt">100</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Port Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Toggle 0->1</td><td class="alfsrt">Direction</td></tr><tr>
+<td>inst_out[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>INPUT</td>
+</tr><tr>
+<td>op_code[6:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>fn_3[2:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>fn_7[6:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>rs_1[4:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>rs_2[4:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>rd[4:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>imm[31:7]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>zimm[4:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>csr_imm_sel</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>illegal_inst</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>ecall</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>ebreak</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>csr_enable</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>mret</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td>OUTPUT</td>
+</tr></table><br clear=all>
+<hr>
+<a name="Branch"></a>
+Branch Coverage for Module : <a href="mod1.html" >InstructionDecoder</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Line No.</th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s10">
+<td>Branches</td>
+<td></td>
+<td class="rt">19</td>
+<td class="rt">19</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>IF</td>
+<td class="rt">59</td>
+<td class="rt">19</td>
+<td class="rt">19</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+59             if (inst_out[6:0] == `OPCODE_RTYPE) begin
+               <font color = "green">-1-</font>  
+60         
+61                 op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+62                 fn_3    = inst_out[14:12];
+63                 fn_7    = inst_out[31:25];
+64         
+65                 rs_1    = inst_out[19:15];
+66                 rs_2    = inst_out[24:20];
+67                 rd      = inst_out[11:7];
+68         
+69             end
+70         
+71             //----------------------------------------------------------
+72             // I-Type ALU
+73             //----------------------------------------------------------
+74             else if (inst_out[6:0] == `OPCODE_ITYPE) begin
+                    <font color = "green">-2-</font>  
+75         
+76                 op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+77                 fn_3    = inst_out[14:12];
+78                 fn_7    = inst_out[31:25];
+79         
+80                 rs_1    = inst_out[19:15];
+81                 rd      = inst_out[11:7];
+82         
+83                 imm     = inst_out[31:7];
+84         
+85             end
+86         
+87             //----------------------------------------------------------
+88             // Load
+89             //----------------------------------------------------------
+90             else if (inst_out[6:0] == `OPCODE_LTYPE) begin
+                    <font color = "green">-3-</font>  
+91         
+92                 op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+93                 fn_3    = inst_out[14:12];
+94         
+95                 rs_1    = inst_out[19:15];
+96                 rd      = inst_out[11:7];
+97         
+98                 imm     = inst_out[31:7];
+99         
+100            end
+101        
+102            //----------------------------------------------------------
+103            // JALR
+104            //----------------------------------------------------------
+105            else if (inst_out[6:0] == `OPCODE_JALR) begin
+                    <font color = "green">-4-</font>  
+106        
+107                fn_3 = inst_out[14:12];
+108        
+109                if(fn_3 == `FUNCT3_0) begin
+                   <font color = "green">-5-</font>  
+110        
+111                    op_code = inst_out[6:0];
+           <font color = "green">            ==></font>
+112        
+113                    rs_1 = inst_out[19:15];
+114                    rd   = inst_out[11:7];
+115        
+116                    imm  = inst_out[31:7];
+117        
+118                end
+119                else
+120                    illegal_inst = 1'b1;
+           <font color = "green">            ==></font>
+121        
+122            end
+123        
+124            //----------------------------------------------------------
+125            // Store
+126            //----------------------------------------------------------
+127            else if (inst_out[6:0] == `OPCODE_STYPE) begin
+                    <font color = "green">-6-</font>  
+128        
+129                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+130                fn_3    = inst_out[14:12];
+131        
+132                rs_1    = inst_out[19:15];
+133                rs_2    = inst_out[24:20];
+134        
+135                imm     = inst_out[31:7];
+136        
+137            end
+138        
+139            //----------------------------------------------------------
+140            // Branch
+141            //----------------------------------------------------------
+142            else if (inst_out[6:0] == `OPCODE_BTYPE) begin
+                    <font color = "green">-7-</font>  
+143        
+144                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+145                fn_3    = inst_out[14:12];
+146        
+147                rs_1    = inst_out[19:15];
+148                rs_2    = inst_out[24:20];
+149        
+150                imm = inst_out[31:7];
+151        
+152            end
+153        
+154            //----------------------------------------------------------
+155            // LUI
+156            //----------------------------------------------------------
+157            else if (inst_out[6:0] == `OPCODE_LUI) begin
+                    <font color = "green">-8-</font>  
+158        
+159                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+160                rd      = inst_out[11:7];
+161                imm     = inst_out[31:7];
+162        
+163            end
+164        
+165            //----------------------------------------------------------
+166            // AUIPC
+167            //----------------------------------------------------------
+168            else if (inst_out[6:0] == `OPCODE_AUIPC) begin
+                    <font color = "green">-9-</font>  
+169        
+170                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+171                rd      = inst_out[11:7];
+172                imm     = inst_out[31:7];
+173        
+174            end
+175        
+176            //----------------------------------------------------------
+177            // JAL
+178            //----------------------------------------------------------
+179            else if (inst_out[6:0] == `OPCODE_JAL) begin
+                    <font color = "green">-10-</font>  
+180        
+181                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+182                rd      = inst_out[11:7];
+183        
+184                imm = inst_out[31:7];
+185        
+186            end
+187        
+188            //----------------------------------------------------------
+189            // SYSTEM
+190            //----------------------------------------------------------
+191            else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
+                    <font color = "green">-11-</font>  
+192        	op_code = inst_out[6:0];  
+193                fn_3 = inst_out[14:12];
+194                rd   = inst_out[11:7];
+195        
+196                if(fn_3 == `FUNCT3_0) begin
+                   <font color = "green">-12-</font>  
+197        
+198                    if(inst_out[31:20]==12'h000)
+                       <font color = "green">-13-</font>  
+199                        ecall = 1'b1;
+           <font color = "green">                ==></font>
+200                    else if(inst_out[31:20]==12'h001)
+                            <font color = "green">-14-</font>  
+201                        ebreak = 1'b1;
+           <font color = "green">                ==></font>
+202                    else if(inst_out[31:20]==12'h302)
+                            <font color = "green">-15-</font>  
+203                        mret = 1'b1;
+           <font color = "green">                ==></font>
+                           MISSING_ELSE
+           <font color = "green">                ==></font>
+204        
+205                end
+206        
+207                else if(fn_3==`FUNCT3_1 ||
+                        <font color = "green">-16-</font>  
+208                        fn_3==`FUNCT3_2 ||
+209                        fn_3==`FUNCT3_3) begin
+210        
+211        
+212                    rs_1        = inst_out[19:15];
+           <font color = "green">            ==></font>
+213                    csr_enable  = 1'b1;
+214                    csr_imm_sel = 1'b0;
+215        
+216                end
+217        
+218                else if(fn_3==`FUNCT3_5 ||
+                        <font color = "green">-17-</font>  
+219                        fn_3==`FUNCT3_6 ||
+220                        fn_3==`FUNCT3_7) begin
+221        
+222                    zimm        = inst_out[19:15];
+           <font color = "green">            ==></font>
+223                    csr_enable  = 1'b1;
+224                    csr_imm_sel = 1'b1;
+225        
+226                end
+227        
+228                else
+229                    illegal_inst = 1'b1;
+           <font color = "green">            ==></font>
+230        
+231            end
+232        
+233            //----------------------------------------------------------
+234            // FENCE
+235            //----------------------------------------------------------
+236            else if (inst_out[6:0] == `OPCODE_FENCE) begin
+                    <font color = "green">-18-</font>  
+237        
+238                op_code = inst_out[6:0];
+           <font color = "green">        ==></font>
+239                fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
+240            end
+241        
+242            //----------------------------------------------------------
+243            // Illegal Instruction
+244            //----------------------------------------------------------
+245            else begin
+246                illegal_inst = 1'b1;
+           <font color = "green">        ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>-5-</th><th nowrap width=80>-6-</th><th nowrap width=80>-7-</th><th nowrap width=80>-8-</th><th nowrap width=80>-9-</th><th nowrap width=80>-10-</th><th nowrap width=80>-11-</th><th nowrap width=80>-12-</th><th nowrap width=80>-13-</th><th nowrap width=80>-14-</th><th nowrap width=80>-15-</th><th nowrap width=80>-16-</th><th nowrap width=80>-17-</th><th nowrap width=80>-18-</th><th nowrap width=80>Status</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td>Covered</td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td>Covered</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul name="inst_tag_1">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+  <ul name="tag_InstructionDecoder">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

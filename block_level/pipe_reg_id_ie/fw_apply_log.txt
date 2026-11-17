@@ -1,0 +1,72 @@
+Applying fw_1/fw_2 UVM updates in: /home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie
+
+[IdIeRegister_if.sv]
+  [backup] IdIeRegister_if.sv -> IdIeRegister_if.sv.bak_20260829_151133
+  [WARN] 'if.sv: add fw_1_id/fw_2_id ID-stage signals' -- old_str not found, skipped.
+  [WARN] 'if.sv: add fw_1_ie/fw_2_ie EX-stage signals' -- old_str not found, skipped.
+  [WARN] 'if.sv: add fw_1_id/fw_2_id to drv_cb clocking block' -- old_str not found, skipped.
+  [WARN] 'if.sv: add fw_1_ie/fw_2_ie + fw_1_id/fw_2_id to mon_cb clocking block' -- old_str not found, skipped.
+  -> 0/4 edits applied to IdIeRegister_if.sv
+
+[IdIeRegister_seq_item.sv]
+  [backup] IdIeRegister_seq_item.sv -> IdIeRegister_seq_item.sv.bak_20260829_151133
+  [WARN] 'seq_item.sv: add rand fw_1_id/fw_2_id fields' -- old_str not found, skipped.
+  [WARN] 'seq_item.sv: add fw_1_ie/fw_2_ie observed fields' -- old_str not found, skipped.
+  [WARN] 'seq_item.sv: register fw_1_id/fw_2_id in uvm_field_int macro' -- old_str not found, skipped.
+  [WARN] 'seq_item.sv: add fw_1_id/fw_2_id to convert2str()' -- old_str not found, skipped.
+  -> 0/4 edits applied to IdIeRegister_seq_item.sv
+
+[IdIeRegister_driver.sv]
+  [backup] IdIeRegister_driver.sv -> IdIeRegister_driver.sv.bak_20260829_151133
+  [WARN] 'driver.sv: drive_idle() default fw_1_id/fw_2_id to 0' -- old_str not found, skipped.
+  [WARN] 'driver.sv: drive_item() drive fw_1_id/fw_2_id from req' -- old_str not found, skipped.
+  -> 0/2 edits applied to IdIeRegister_driver.sv
+
+[IdIeRegister_monitor.sv]
+  [backup] IdIeRegister_monitor.sv -> IdIeRegister_monitor.sv.bak_20260829_151133
+  [WARN] 'monitor.sv: sample fw_1_id/fw_2_id (ID side)' -- old_str not found, skipped.
+  [WARN] 'monitor.sv: sample fw_1_ie/fw_2_ie (EX side)' -- old_str not found, skipped.
+  -> 0/2 edits applied to IdIeRegister_monitor.sv
+
+[IdIeRegister_scoreboard.sv]
+  [backup] IdIeRegister_scoreboard.sv -> IdIeRegister_scoreboard.sv.bak_20260829_151133
+  [WARN] 'scoreboard.sv: clear_shadow() clears fw_1_ie/fw_2_ie' -- old_str not found, skipped.
+  [WARN] 'scoreboard.sv: advance_shadow() pass-through for fw_1_ie/fw_2_ie' -- old_str not found, skipped.
+  [WARN] 'scoreboard.sv: sb_check() compares fw_1_ie/fw_2_ie' -- old_str not found, skipped.
+  -> 0/3 edits applied to IdIeRegister_scoreboard.sv
+
+[IdIeRegister_assertions.sv]
+  [backup] IdIeRegister_assertions.sv -> IdIeRegister_assertions.sv.bak_20260829_151133
+  [WARN] 'assertions.sv: add fw_1_id/fw_2_id ports' -- old_str not found, skipped.
+  [WARN] 'assertions.sv: add fw_1_ie/fw_2_ie ports' -- old_str not found, skipped.
+  [WARN] 'assertions.sv: p_reset_clears also checks fw_1_ie/fw_2_ie' -- old_str not found, skipped.
+  [WARN] 'assertions.sv: p_flush_inserts_bubble also checks fw_1_ie/fw_2_ie' -- old_str not found, skipped.
+  [WARN] 'assertions.sv: p_stall_holds also checks fw_1_ie/fw_2_ie' -- old_str not found, skipped.
+  [WARN] 'assertions.sv: add p_passthrough_fw1 / p_passthrough_fw2 properties' -- old_str not found, skipped.
+  [WARN] 'assertions.sv: p_no_x_outputs also checks fw_1_ie/fw_2_ie' -- old_str not found, skipped.
+  -> 0/7 edits applied to IdIeRegister_assertions.sv
+
+[IdIeRegister_coverage.sv]
+  [backup] IdIeRegister_coverage.sv -> IdIeRegister_coverage.sv.bak_20260829_151133
+  [WARN] 'coverage.sv: add cp_fw_1/cp_fw_2 coverpoints and cx_flush_fw cross' -- old_str not found, skipped.
+  -> 0/1 edits applied to IdIeRegister_coverage.sv
+
+[IdIeRegister_tb_top.sv]
+  [backup] IdIeRegister_tb_top.sv -> IdIeRegister_tb_top.sv.bak_20260829_151133
+  [WARN] 'tb_top.sv: wire fw_1_id/fw_2_id/fw_1_ie/fw_2_ie into DUT instantiation' -- old_str not found, skipped.
+  [WARN] 'tb_top.sv: wire fw_1_id/fw_2_id/fw_1_ie/fw_2_ie into assertion bind' -- old_str not found, skipped.
+  -> 0/2 edits applied to IdIeRegister_tb_top.sv
+
+[IdIeRegister_sequences.sv]
+  [backup] IdIeRegister_sequences.sv -> IdIeRegister_sequences.sv.bak_20260829_151133
+  [OK]   sequences.sv: insert IdIeRegister_fw_seq class before regression mix
+  [WARN] 'sequences.sv: declare fw_seq in regression_seq' -- old_str not found, skipped.
+  [WARN] 'sequences.sv: run fw_seq in regression_seq before random tail' -- old_str not found, skipped.
+  -> 1/3 edits applied to IdIeRegister_sequences.sv
+
+Done. Files not needing changes (no diff applied, by design):
+  IdIeRegister_agent.sv, IdIeRegister_env.sv, IdIeRegister_sequencer.sv, IdIeRegister_test.sv
+
+Next steps:
+  rm -rf simv simv.daidir csrc
+  <rerun your VCS compile/regression command>

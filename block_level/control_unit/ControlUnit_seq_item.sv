@@ -9,6 +9,10 @@
 //           Mapped directly to Verification Plan v1.0
 //           Sections 1.3, 1.4, 4 (F-01..F-17), 6 (A-01..A-18)
 //
+// CHANGE  : c_valid_opcode now includes OPCODE_SYSTEM.
+//           Before, randomize() with cu_op_code == SYSTEM always
+//           failed (and dist weights for SYSTEM were ignored).
+//
 // INPUTS  (rand, driven by driver):
 //   op_code [6:0], fn_3 [2:0], fn_7 [6:0]
 //
@@ -21,9 +25,6 @@ class cu_seq_item extends riscv_base_seq_item;
 
     // ─────────────────────────────────────────────────────────
     // SECTION 1 — DUT INPUT FIELDS
-    // Section 1.3: op_code[6:0], fn_3[2:0], fn_7[6:0]
-    // NOTE: base class has opcode/funct3/funct7 — we alias here
-    // for clarity and use dedicated rand fields
     // ─────────────────────────────────────────────────────────
     rand bit [6:0]  cu_op_code;   // op_code[6:0]  — ISA opcode
     rand bit [2:0]  cu_fn_3;      // fn_3[2:0]     — funct3
@@ -31,39 +32,21 @@ class cu_seq_item extends riscv_base_seq_item;
 
     // ─────────────────────────────────────────────────────────
     // SECTION 2 — DUT OUTPUT FIELDS  (Section 1.3)
-    // All 11 outputs sampled by monitor from DUT
     // ─────────────────────────────────────────────────────────
-
-    // Pass-through outputs (F-13, F-14)
     bit [6:0]   dut_op_code_id;  // op_code_id — combinational copy
     bit [2:0]   dut_fn_3_id;     // fn_3_id    — combinational copy
-
-    // Result mux select (Section 1.4 — result_src encoding)
     bit [2:0]   dut_result_src;  // RESULT_ALU/MEM/NEXT_ADDR/IMM_EX/TARGET/MD
-
-    // Memory control (F-05, F-06, F-15, A-02, A-03, A-04)
     bit         dut_mem_wr;      // assert HIGH for Store instructions
     bit         dut_mem_r;       // assert HIGH for Load instructions
-
-    // ALU operation (Section 1.4 — alu_ctrl 6-bit encoding)
     bit [5:0]   dut_alu_ctrl;    // exact ALU op or memory access type
-
-    // ALU operand select (F-03, F-05, F-06, F-11)
     bit         dut_alu_src;     // 0=RS2, 1=sign-extended immediate
-
-    // Register file write enable (F-06, F-07, F-16, A-01, A-03)
     bit         dut_reg_wr;      // assert HIGH to write result to RF
-
-    // Hazard detection flags (F-17, A-14)
     bit         dut_use_rs1;     // instruction reads RS1
     bit         dut_use_rs2;     // instruction reads RS2
-
-    // Immediate encoding select (Section 1.4 — imm_src encoding)
     bit [2:0]   dut_imm_src;     // I/S/B/LUI/AUIPC/JAL/JALR
 
     // ─────────────────────────────────────────────────────────
     // SECTION 3 — GOLDEN MODEL EXPECTED OUTPUTS
-    // Scoreboard fills these via golden_model(); compared vs DUT
     // ─────────────────────────────────────────────────────────
     bit [6:0]   exp_op_code_id;
     bit [2:0]   exp_fn_3_id;
@@ -79,7 +62,6 @@ class cu_seq_item extends riscv_base_seq_item;
 
     // ─────────────────────────────────────────────────────────
     // SECTION 4 — PER-OUTPUT PASS FLAGS
-    // Individual pass/fail per output for detailed reporting
     // ─────────────────────────────────────────────────────────
     bit pass_op_code_id;
     bit pass_fn_3_id;
@@ -95,7 +77,6 @@ class cu_seq_item extends riscv_base_seq_item;
 
     // ─────────────────────────────────────────────────────────
     // SECTION 5 — ASSERTION RESULT FLAGS  (Section 6, A-01..A-18)
-    // Set by scoreboard after each transaction; used by coverage
     // ─────────────────────────────────────────────────────────
     bit a01_reg_wr_store_branch;   // A-01: reg_wr=0 for STYPE/BTYPE
     bit a02_mem_mutex;             // A-02: mem_wr & mem_r never both 1
@@ -183,13 +164,12 @@ class cu_seq_item extends riscv_base_seq_item;
 
     // ─────────────────────────────────────────────────────────
     // CONSTRAINTS — default (legal) mode
-    // Applied during directed and constrained random sequences
     // Disable per-constraint with constraint_mode(0) for corner
     // and error sequences
     // ─────────────────────────────────────────────────────────
 
     // TC-201, TC-301: valid opcodes only in normal mode
-    // 9 valid CU opcodes per Section 1.3
+    // 11 decoded CU opcodes (10 base + SYSTEM)
     constraint c_valid_opcode {
         cu_op_code inside {
             `OPCODE_RTYPE,    // 7'b0110011
@@ -200,11 +180,13 @@ class cu_seq_item extends riscv_base_seq_item;
             `OPCODE_JAL,      // 7'b1101111
             `OPCODE_JALR,     // 7'b1100111
             `OPCODE_LUI,      // 7'b0110111
-            `OPCODE_AUIPC     // 7'b0010111
+            `OPCODE_AUIPC,    // 7'b0010111
+            `OPCODE_FENCE,    // 7'b0001111
+            `OPCODE_SYSTEM    // 7'b1110011  (CSR / ECALL / EBREAK / MRET)
         };
     }
 
-    // TC-TC-202, TC-302: R-type funct7 restricted to 3 legal values
+    // TC-202, TC-302: R-type funct7 restricted to 3 legal values
     constraint c_rtype_funct7 {
         (cu_op_code == `OPCODE_RTYPE) ->
             (cu_fn_7 inside {`FUNCT7_NORMAL, `FUNCT7_ALT, `FUNCT7_MEXT});
@@ -233,36 +215,34 @@ class cu_seq_item extends riscv_base_seq_item;
 
     // ─────────────────────────────────────────────────────────
     // HELPER FUNCTIONS — opcode classification
-    // Used by scoreboard, coverage, and assertions
     // ─────────────────────────────────────────────────────────
 
-    // Returns 1 if opcode is one of the 9 valid CU opcodes
+    // Returns 1 if opcode is one of the 11 decoded CU opcodes
     function bit is_valid_opcode();
         return (cu_op_code inside {
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+            `OPCODE_FENCE, `OPCODE_SYSTEM
         });
     endfunction
 
-    // Returns 1 for opcodes that use fn_3 (R/I/L/S/B/JALR)
-    // Used by A-06 (fn_3_id passthrough check)
+    // Returns 1 for opcodes that use fn_3
     function bit uses_fn3();
         return (cu_op_code inside {
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
-            `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JALR
+            `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JALR,
+            `OPCODE_FENCE, `OPCODE_SYSTEM
         });
     endfunction
 
     // Returns 1 if this is an M-extension instruction
-    // Used by A-07, A-08, CG-03
     function bit is_mext();
         return (cu_op_code == `OPCODE_RTYPE && cu_fn_7 == `FUNCT7_MEXT);
     endfunction
 
     // ─────────────────────────────────────────────────────────
     // CHECK ALL OUTPUTS — called by scoreboard after golden model
-    // Sets all 11 per-output pass flags + overall pass
     // ─────────────────────────────────────────────────────────
     function void check_all_outputs();
         pass_op_code_id  = (dut_op_code_id === exp_op_code_id);
@@ -286,11 +266,10 @@ class cu_seq_item extends riscv_base_seq_item;
 
     // ─────────────────────────────────────────────────────────
     // EVALUATE ASSERTIONS — Section 6, A-01..A-18
-    // Called by scoreboard; sets assertion result flags
     // ─────────────────────────────────────────────────────────
     function void eval_assertions();
-	
-	bit invalid_jalr;
+
+        bit invalid_jalr;
 
         // A-01: reg_wr never 1 for Store or Branch
         a01_reg_wr_store_branch =
@@ -307,18 +286,16 @@ class cu_seq_item extends riscv_base_seq_item;
         a04_mem_r_no_mem_wr = !(dut_mem_r && dut_mem_wr);
 
         // A-05: op_code_id == op_code for any valid instruction
-        
+        invalid_jalr = (cu_op_code == `OPCODE_JALR && cu_fn_3 != `FUNCT3_0);
 
-	invalid_jalr = (cu_op_code == `OPCODE_JALR && cu_fn_3 != `FUNCT3_0);
-
-	a05_op_code_id_pass =
-    		 (!is_valid_opcode() || invalid_jalr) ||
-   		 (dut_op_code_id === cu_op_code);
+        a05_op_code_id_pass =
+                 (!is_valid_opcode() || invalid_jalr) ||
+                 (dut_op_code_id === cu_op_code);
 
         // A-06: fn_3_id == fn_3 for R/I/L/S/B/JALR types
         a06_fn_3_id_pass =
-   		 (!uses_fn3() || invalid_jalr) ||
-   		 (dut_fn_3_id === cu_fn_3);
+                 (!uses_fn3() || invalid_jalr) ||
+                 (dut_fn_3_id === cu_fn_3);
 
         // A-07: R-TYPE + MEXT → result_src must be RESULT_MD
         a07_mext_result_md =
@@ -365,7 +342,6 @@ class cu_seq_item extends riscv_base_seq_item;
             (!dut_mem_wr && !dut_mem_r);
 
         // A-16: alu_ctrl never X or Z — checked structurally
-        // (X/Z caught by === comparison in scoreboard; flag set to 1 always)
         a16_alu_ctrl_no_xz = 1'b1;  // scoreboard checks with === separately
 
         // A-17: imm_src=STYPE only when op_code=STYPE

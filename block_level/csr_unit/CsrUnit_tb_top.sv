@@ -3,15 +3,11 @@
 
 // =============================================================================
 // CsrUnit_tb_top.sv
-// Top-level testbench module: generates clk, instantiates CsrUnit_if and
-// the DUT, binds the assertion module, sets the vif in the config db, and
-// kicks off UVM.
+// Top-level testbench module.
+// RTL-sync changes: instret_commit wired to DUT; bind map extended with
+// funct3, mcycle_reg, minstret_reg and instret_commit for the new assertions.
 // =============================================================================
 
-// NOTE: uvm_pkg must be imported before any of the included files below,
-// since csr_decode_seq_item, csr_env, csr_base_test, etc. all extend
-// uvm_pkg base classes (uvm_sequence_item, uvm_component, ...) and are
-// compiled in source order as plain `include text, outside any module.
 import uvm_pkg::*;
 
 `include "CsrUnit_if.sv"
@@ -31,15 +27,9 @@ module CsrUnit_tb_top;
 
     import uvm_pkg::*;
 
-    // ---------------------------------------------------------------
-    // Clock generation: 10ns period (100MHz)
-    // ---------------------------------------------------------------
     logic clk = 1'b0;
     always #5ns clk = ~clk;
 
-    // ---------------------------------------------------------------
-    // Interface + DUT
-    // ---------------------------------------------------------------
     CsrUnit_if vif (.clk(clk));
 
     CsrUnit #(
@@ -64,6 +54,7 @@ module CsrUnit_tb_top;
         .interrupt_code  (vif.interrupt_code),
         .pc_location     (vif.pc_location),
         .mtval_data      (vif.mtval_data),
+        .instret_commit  (vif.instret_commit),     // NEW
         .mie_bits        (vif.mie_bits),
         .global_mie      (vif.global_mie),
         .csr_rdata       (vif.csr_rdata),
@@ -71,14 +62,12 @@ module CsrUnit_tb_top;
         .trap_pc         (vif.trap_pc)
     );
 
-    // ---------------------------------------------------------------
-    // Assertion module (Section 6, A01-A16) bound to internal DUT regs
-    // ---------------------------------------------------------------
     bind CsrUnit CsrUnit_assertion u_assertion (
         .clk             (clk),
         .rst_n           (rst_n),
         .csr_enable      (csr_enable),
         .csr_addr        (csr_addr),
+        .funct3          (funct3),                 // NEW
         .mret            (mret),
         .exception_taken (exception_taken),
         .interrupt_taken (interrupt_taken),
@@ -91,49 +80,35 @@ module CsrUnit_tb_top;
         .mip_msip_reg    (mip_msip_reg),
         .mip_mtip_reg    (mip_mtip_reg),
         .mip_meip_reg    (mip_meip_reg),
+        .mcycle_reg      (mcycle_reg),             // NEW
+        .minstret_reg    (minstret_reg),           // NEW
         .mie_bits        (mie_bits),
         .global_mie      (global_mie),
         .csr_rdata       (csr_rdata),
         .mret_pc         (mret_pc),
         .trap_pc         (trap_pc),
-        // needed by the corrected A10 (vectored trap_pc must include the
-        // cause-code offset, not just the base address)
         .exception_code  (exception_code),
         .interrupt_code  (interrupt_code),
-
-        // Rev 2: STEP 0 mux signals, needed by A19
         .rd_1            (rd_1),
         .zimm            (zimm),
         .csr_imm_sel     (csr_imm_sel),
         .csr_wdata_in    (csr_wdata_in),
-
-        // needed by the corrected (non-vacuous) A08
         .irq_software    (irq_software),
         .irq_timer       (irq_timer),
-        .irq_external    (irq_external)
+        .irq_external    (irq_external),
+        .instret_commit  (instret_commit)          // NEW
     );
 
-    // ---------------------------------------------------------------
-    // UVM hookup
-    // ---------------------------------------------------------------
     initial begin
         uvm_config_db#(virtual CsrUnit_if)::set(null, "*", "vif", vif);
         run_test();
     end
 
-    // ---------------------------------------------------------------
-    // Safety timeout in case a test hangs
-    // ---------------------------------------------------------------
-    // ---------------------------------------------------------------
-    // Safety timeout in case a test hangs. Excluded from coverage: this
-    // uvm_fatal is structurally unreachable in any passing regression --
-    // it only fires if a test hangs and never reaches $finish. Forcing
-    // it to trigger for coverage would mean deliberately hanging the
-    // simulation for zero verification value.
-    // ---------------------------------------------------------------
+    // Safety timeout. Raised from 50ms: the regression now contains ~600k+
+    // cycles at 10ns/cycle plus the new long tests.
     // VCS coverage off
     initial begin
-        #50ms;
+        #200ms;
         `uvm_fatal("TB_TOP", "Global timeout reached — simulation did not finish")
     end
     // VCS coverage on

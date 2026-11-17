@@ -303,6 +303,46 @@ class MulDivUnit_negate_path_seq extends uvm_sequence #(MulDivUnit_seq_item);
     endtask
 endclass
 
+// ----------------------------------------------------------------
+// Fix 7: A10 / C_ctrl_held_across_completion — hold alu_ctrl on the
+// SAME op across the busy->idle edge, so $fell(md_busy) samples
+// with alu_ctrl still decoding that op and op_issued still set.
+// ----------------------------------------------------------------
+class MulDivUnit_ctrl_held_across_completion_seq extends uvm_sequence #(MulDivUnit_seq_item);
+    `uvm_object_utils(MulDivUnit_ctrl_held_across_completion_seq)
+    task send_held(logic [5:0] ctrl, logic [31:0] a, logic [31:0] b);
+        MulDivUnit_seq_item item;
+        // Issue the op once, then re-issue an item with IDENTICAL
+        // ctrl/operands back-to-back with no gap, so the driver
+        // doesn't deassert alu_ctrl between the op's own completion
+        // and the next item pulling it low. Whether this actually
+        // lands on the completion edge depends on how the driver
+        // ends an item (on md_busy accept vs full deassert) --
+        // see note below.
+        repeat (2) begin
+            item = MulDivUnit_seq_item::type_id::create("item");
+            start_item(item);
+            item.constraint_mode(0);
+            if (!item.randomize() with {
+                alu_ctrl == ctrl;
+                rd_1     == a;
+                rd_2     == b;
+                rst_n    == 1'b1;
+            }) `uvm_fatal("SEQ", "Directed randomization failed")
+            finish_item(item);
+        end
+    endtask
+    function new(string name = "MulDivUnit_ctrl_held_across_completion_seq");
+        super.new(name);
+    endfunction
+    task body();
+        // non-special, full 33-cycle-busy ops so there's a real
+        // completion edge to hold across
+        send_held(`ALU_MUL, 32'h1234_5678, 32'hDEAD_BEEF);
+        send_held(`ALU_DIV, 32'd1000,      32'd7);
+    endtask
+endclass
+
 // ================================================================
 // Master fix sequence
 // ================================================================
@@ -321,7 +361,13 @@ class MulDivUnit_final_coverage_fix_seq extends uvm_sequence #(MulDivUnit_seq_it
         run_child(MulDivUnit_signed_mag_seq::type_id::create("signed_mag"));
         run_child(MulDivUnit_mul_negate_exec_seq::type_id::create("mul_negate"));
         run_child(MulDivUnit_negate_path_seq::type_id::create("negate_path"));
-	run_child(MulDivUnit_rst_while_busy_seq::type_id::create("rst_busy"));
+        run_child(MulDivUnit_rst_while_busy_seq::type_id::create("rst_busy"));
+        run_child(MulDivUnit_req_while_busy_seq::type_id::create("req_while_busy"));
+        // NEW — widened op_issued coverage: all 8 opcodes x normal +
+        // shortcut branches, held across the full busy window. Drives
+        // A13 (op_issued "hold" branch) plus the branch-coverage gap
+        // that was left when only MUL/DIV were exercised with hold_req.
+        run_child(MulDivUnit_op_issued_full_coverage_seq::type_id::create("op_issued_full_cov"));
     endtask
 endclass
 

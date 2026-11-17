@@ -8,10 +8,19 @@
 // PURPOSE : Complete stimulus library — every sequence mapped
 //           1-to-1 with Verification Plan v1.0 test cases
 //
+// CHANGES (max-volume update):
+//   * TC-118/120/403/601 now use all 11 decoded opcodes
+//     (added FENCE + SYSTEM)
+//   * TC-301 "other" set now includes FENCE + SYSTEM
+//   * Illegal-opcode exclusion lists (TC-501, TC-998, tc_final)
+//     now include SYSTEM (it is a decoded opcode, not illegal)
+//   * cu_regression_seq now runs every sequence at the same
+//     (max) counts used by cu_test.sv
+//
 // ── SANITY ─────────────────────────────────────────────────
 //   cu_sanity_seq              TC-001
 //
-// ── DIRECTED (TC-101..TC-120) ──────────────────────────────
+// ── DIRECTED (TC-101..TC-121) ──────────────────────────────
 //   cu_tc101_rtype_add_seq     TC-101  R-TYPE ADD
 //   cu_tc102_rtype_sub_seq     TC-102  R-TYPE SUB
 //   cu_tc103_rtype_sll_seq     TC-103  R-TYPE SLL
@@ -32,6 +41,7 @@
 //   cu_tc118_opcode_id_seq     TC-118  op_code_id passthrough
 //   cu_tc119_fn3_id_seq        TC-119  fn_3_id passthrough
 //   cu_tc120_mem_mutex_seq     TC-120  mem_wr+mem_r mutex
+//   cu_tc121_fence_seq         TC-121  FENCE fn_3 sweep
 //
 // ── RANDOM (TC-201..TC-202) ────────────────────────────────
 //   cu_tc201_full_random_seq   TC-201  Full random op_code sweep
@@ -47,7 +57,7 @@
 // ── CORNER CASES (TC-401..TC-406) ──────────────────────────
 //   cu_tc401_allzero_seq       TC-401  All-zero inputs
 //   cu_tc402_allones_seq       TC-402  All-ones inputs
-//   cu_tc403_opcode_sweep_seq  TC-403  Max valid opcode sequence
+//   cu_tc403_opcode_sweep_seq  TC-403  Every decoded opcode once
 //   cu_tc404_remu_edge_seq     TC-404  Simultaneous extreme (REMU)
 //   cu_tc405_jalr_boundary_seq TC-405  JALR fn_3 boundary
 //   cu_tc406_store_use_rs2_seq TC-406  Store with use_rs2
@@ -108,8 +118,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-101 — R-TYPE ADD
-// op_code=R-TYPE, fn_3=0, fn_7=NORMAL
-// Expected: ALU_ADD, result_src=ALU, reg_wr=1, use_rs1=use_rs2=1
 // ------------------------------------------------------------
 class cu_tc101_rtype_add_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -136,8 +144,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-102 — R-TYPE SUB
-// op_code=R-TYPE, fn_3=0, fn_7=ALT
-// Expected: ALU_SUB, result_src=ALU, reg_wr=1
 // ------------------------------------------------------------
 class cu_tc102_rtype_sub_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -164,8 +170,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-103 — R-TYPE SLL
-// op_code=R-TYPE, fn_3=1, fn_7=NORMAL
-// Expected: ALU_SLL, result_src=ALU, reg_wr=1
 // ------------------------------------------------------------
 class cu_tc103_rtype_sll_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -192,8 +196,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-104 — R-TYPE SRL / SRA
-// fn_3=5, fn_7=NORMAL → ALU_SRL ; fn_7=ALT → ALU_SRA
-// Expected: fn_7 correctly disambiguates shift direction
 // ------------------------------------------------------------
 class cu_tc104_rtype_srl_sra_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -233,8 +235,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-105 — M-EXT MUL
-// op_code=R-TYPE, fn_3=0, fn_7=MEXT
-// Expected: ALU_MUL, result_src=RESULT_MD, reg_wr=1
 // ------------------------------------------------------------
 class cu_tc105_mext_mul_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -261,8 +261,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-106 — M-EXT DIV/REM sweep
-// All fn_3=0..7 with fn_7=MEXT
-// Expected: Correct ALU ctrl for all 8 M-ext ops, result_src=MD
 // ------------------------------------------------------------
 class cu_tc106_mext_sweep_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -297,8 +295,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-107 — ADDI
-// op_code=ITYPE, fn_3=0
-// Expected: ALU_ADDI, alu_src=1, imm_src=ITYPE, reg_wr=1
 // ------------------------------------------------------------
 class cu_tc107_addi_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -324,8 +320,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-108 — SRLI vs SRAI
-// op_code=ITYPE, fn_3=5; fn_7=NORMAL → SRLI; fn_7=ALT → SRAI
-// Expected: fn_7 correctly selects SRLI vs SRAI
 // ------------------------------------------------------------
 class cu_tc108_srli_srai_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -365,8 +359,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-109 — All I-type ops sweep
-// fn_3=0..7 with ITYPE opcode
-// Expected: correct alu_ctrl per fn_3; ALU_DEFAULT on fn_3=3
 // ------------------------------------------------------------
 class cu_tc109_itype_sweep_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -401,8 +393,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-110 — LB/LH/LW/LBU/LHU
-// op_code=LTYPE, fn_3 = 0,1,2,4,5
-// Expected: mem_r=1, reg_wr=1, result_src=MEM; correct alu_ctrl
 // ------------------------------------------------------------
 class cu_tc110_load_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -435,8 +425,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-111 — SB/SH/SW
-// op_code=STYPE, fn_3=0,1,2
-// Expected: mem_wr=1, reg_wr=0, imm_src=STYPE
 // ------------------------------------------------------------
 class cu_tc111_store_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -467,8 +455,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-112 — BEQ/BNE/BLT/BGE
-// op_code=BTYPE, fn_3 = 0,1,4,5
-// Expected: correct alu_ctrl; alu_src=0, reg_wr=0
 // ------------------------------------------------------------
 class cu_tc112_branch_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -501,8 +487,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-113 — BLTU / BGEU  (unsigned branches)
-// op_code=BTYPE, fn_3=6,7
-// Expected: ALU_BLTU/BGEU, use_rs1=use_rs2=1
 // ------------------------------------------------------------
 class cu_tc113_branch_u_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -533,9 +517,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-114 — LUI
-// op_code=LUI
-// Expected: reg_wr=1, result_src=IMM_EX, imm_src=LUI,
-//           alu_src=0, use_rs1=0, use_rs2=0, mem_wr=0, mem_r=0
 // ------------------------------------------------------------
 class cu_tc114_lui_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -560,8 +541,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-115 — AUIPC
-// op_code=AUIPC
-// Expected: reg_wr=1, result_src=TARGET, imm_src=AUIPC
 // ------------------------------------------------------------
 class cu_tc115_auipc_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -586,8 +565,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-116 — JAL
-// op_code=JAL
-// Expected: reg_wr=1, result_src=NEXT_ADDR, imm_src=JAL
 // ------------------------------------------------------------
 class cu_tc116_jal_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -612,9 +589,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-117 — JALR fn_3=0
-// op_code=JALR, fn_3=0
-// Expected: reg_wr=1, alu_src=1, use_rs1=1,
-//           alu_ctrl=ALU_JALR, result_src=NEXT_ADDR
 // ------------------------------------------------------------
 class cu_tc117_jalr_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -640,7 +614,7 @@ endclass
 
 // ------------------------------------------------------------
 // TC-118 — op_code_id passthrough
-// Any valid op_code × 5 cycles
+// Every decoded opcode (11) x 5 cycles
 // Expected: op_code_id == op_code every cycle
 // ------------------------------------------------------------
 class cu_tc118_opcode_id_seq extends riscv_base_sequence #(cu_seq_item);
@@ -652,10 +626,11 @@ class cu_tc118_opcode_id_seq extends riscv_base_sequence #(cu_seq_item);
 
     task body();
         cu_seq_item tx;
-        automatic bit [6:0] all_opc[9] = '{
+        automatic bit [6:0] all_opc[11] = '{
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+            `OPCODE_FENCE, `OPCODE_SYSTEM
         };
         // 5 cycles per opcode as specified
         foreach (all_opc[i]) begin
@@ -677,8 +652,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-119 — fn_3_id passthrough
-// R/I/L/S/B/JALR types with varying fn_3
-// Expected: fn_3_id == fn_3 stable every cycle
 // ------------------------------------------------------------
 class cu_tc119_fn3_id_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -695,23 +668,23 @@ class cu_tc119_fn3_id_seq extends riscv_base_sequence #(cu_seq_item);
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JALR
         };
         foreach (fn3_opc[i]) begin
-   	     for (int f3 = 0; f3 <= 7; f3++) begin
+             for (int f3 = 0; f3 <= 7; f3++) begin
 
-       		 if ((fn3_opc[i] == `OPCODE_JALR) && (f3 != 0))
-           		 continue;
+                 if ((fn3_opc[i] == `OPCODE_JALR) && (f3 != 0))
+                         continue;
 
-       		 tx = cu_seq_item::type_id::create("tx");
-       		 start_item(tx);
+                 tx = cu_seq_item::type_id::create("tx");
+                 start_item(tx);
 
-       		 if (!tx.randomize() with {
-           		 cu_op_code == fn3_opc[i];
-           		 cu_fn_3    == f3[2:0];
-       		 }) `uvm_fatal("TC119","Randomize failed")
+                 if (!tx.randomize() with {
+                         cu_op_code == fn3_opc[i];
+                         cu_fn_3    == f3[2:0];
+                 }) `uvm_fatal("TC119","Randomize failed")
 
-        	 tx.trans_type = "TC119_FN3_ID";
-       		 finish_item(tx);
-       	     end
-	end
+                 tx.trans_type = "TC119_FN3_ID";
+                 finish_item(tx);
+             end
+        end
         `uvm_info("TC119","fn_3_id passthrough done", UVM_LOW)
     endtask
 
@@ -720,8 +693,7 @@ endclass
 
 // ------------------------------------------------------------
 // TC-120 — mem_wr + mem_r mutex
-// All 9 instruction types
-// Expected: mem_wr & mem_r never simultaneously HIGH (A-02)
+// All 11 decoded instruction types
 // ------------------------------------------------------------
 class cu_tc120_mem_mutex_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -732,10 +704,11 @@ class cu_tc120_mem_mutex_seq extends riscv_base_sequence #(cu_seq_item);
 
     task body();
         cu_seq_item tx;
-        automatic bit [6:0] all_opc[9] = '{
+        automatic bit [6:0] all_opc[11] = '{
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+            `OPCODE_FENCE, `OPCODE_SYSTEM
         };
         foreach (all_opc[i]) begin
             tx = cu_seq_item::type_id::create("tx");
@@ -752,14 +725,40 @@ class cu_tc120_mem_mutex_seq extends riscv_base_sequence #(cu_seq_item);
 endclass
 
 
+// ------------------------------------------------------------
+// TC-121 — FENCE / FENCE.I (MISC-MEM)
+// ------------------------------------------------------------
+class cu_tc121_fence_seq extends riscv_base_sequence #(cu_seq_item);
+
+    `uvm_object_utils(cu_tc121_fence_seq)
+    function new(string name = "cu_tc121_fence_seq");
+        super.new(name);
+    endfunction
+
+    task body();
+        cu_seq_item tx;
+        for (int f3 = 0; f3 <= 7; f3++) begin
+            tx = cu_seq_item::type_id::create("tx");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_FENCE;
+                cu_fn_3    == f3[2:0];
+            }) `uvm_fatal("TC121","Randomize failed")
+            tx.trans_type = "TC121_FENCE";
+            finish_item(tx);
+        end
+        `uvm_info("TC121","FENCE sweep done", UVM_LOW)
+    endtask
+
+endclass
+
+
 // ============================================================
 // ══ RANDOM TEST CASES ═══════════════════════════════════════
 // ============================================================
 
 // ------------------------------------------------------------
 // TC-201 — Full random op_code sweep
-// Randomize all 7-bit op_code values uniformly; 5000 vectors
-// Expected: DUT matches golden for valid; defaults for illegal
 // ------------------------------------------------------------
 class cu_tc201_full_random_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -795,8 +794,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-202 — Full random fn_3/fn_7 sweep (R-TYPE fixed)
-// Fix op_code=R-TYPE; randomize fn_3[2:0] and fn_7[6:0]
-// 2000 vectors; all known fn_3/fn_7 combos hit at least once
 // ------------------------------------------------------------
 class cu_tc202_rtype_random_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -834,8 +831,8 @@ endclass
 
 // ------------------------------------------------------------
 // TC-301 — Weighted opcode distribution
-// Valid opcodes; R-type+I-type at 30% each; 10k vectors
-// Expected: all 9 instruction types exercised; coverage closed
+// R-type + I-type at 30% each; remaining 9 decoded opcodes
+// (L,S,B,JAL,JALR,LUI,AUIPC,FENCE,SYSTEM) share 40%
 // ------------------------------------------------------------
 class cu_tc301_weighted_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -852,7 +849,7 @@ class cu_tc301_weighted_seq extends riscv_base_sequence #(cu_seq_item);
         int rtype_count  = 0;
         int itype_count  = 0;
         int other_count  = 0;
-        // Target: R=30%, I=30%, remaining 7 opcodes share 40%
+        // Target: R=30%, I=30%, remaining opcodes share 40%
         int rtype_target = num_tx * 3 / 10;
         int itype_target = num_tx * 3 / 10;
         int other_target = num_tx - rtype_target - itype_target;
@@ -878,7 +875,7 @@ class cu_tc301_weighted_seq extends riscv_base_sequence #(cu_seq_item);
                     cu_op_code inside {
                         `OPCODE_LTYPE, `OPCODE_STYPE, `OPCODE_BTYPE,
                         `OPCODE_JAL,   `OPCODE_JALR,  `OPCODE_LUI,
-                        `OPCODE_AUIPC
+                        `OPCODE_AUIPC, `OPCODE_FENCE, `OPCODE_SYSTEM
                     };
                 }) `uvm_fatal("TC301","OTHER randomize failed")
                 other_count++;
@@ -897,8 +894,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-302 — M-extension focus
-// op_code=R-TYPE, fn_7=MEXT; random fn_3
-// Expected: all 8 M-ext ops decoded; result_src=MD every tx
 // ------------------------------------------------------------
 class cu_tc302_mext_focus_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -932,8 +927,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-303 — Load/Store pairing
-// Alternating LTYPE then STYPE every 2 cycles; 500 pairs
-// Expected: mem_r and mem_wr alternate; mutex never violated
 // ------------------------------------------------------------
 class cu_tc303_ls_pair_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -976,9 +969,7 @@ endclass
 
 
 // ------------------------------------------------------------
-// TC-304 — Branch type coverage
-// op_code=BTYPE; random fn_3 equal weight; 500 vectors
-// Expected: all 6 branch alu_ctrl values exercised
+// TC-304 — Branch type coverage (+ full-range boost + default case)
 // ------------------------------------------------------------
 class cu_tc304_branch_cov_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -991,52 +982,49 @@ class cu_tc304_branch_cov_seq extends riscv_base_sequence #(cu_seq_item);
     endfunction
 
     task body();
-    cu_seq_item tx;
+        cu_seq_item tx;
 
-    // ✅ EXISTING LOGIC (KEEP)
-    automatic bit [2:0] br_f3[6] = '{
-        3'b000, 3'b001, 3'b100, 3'b101, 3'b110, 3'b111
-    };
+        automatic bit [2:0] br_f3[6] = '{
+            3'b000, 3'b001, 3'b100, 3'b101, 3'b110, 3'b111
+        };
 
-    for (int i = 0; i < num_tx; i++) begin
+        for (int i = 0; i < num_tx; i++) begin
+            tx = cu_seq_item::type_id::create("tx");
+            start_item(tx);
+            if (!tx.randomize() with {
+                cu_op_code == `OPCODE_BTYPE;
+                cu_fn_3    == br_f3[i % 6];
+            }) `uvm_fatal("TC304","Randomize failed")
+            tx.trans_type = "TC304_BRANCH_COV";
+            finish_item(tx);
+        end
+
+        // Cover all opcodes + all combinations
+        repeat (200) begin
+            tx = cu_seq_item::type_id::create("tx");
+            start_item(tx);
+
+            tx.cu_op_code = $urandom_range(0, 127);
+            tx.cu_fn_3    = $urandom_range(0, 7);
+            tx.cu_fn_7    = $urandom_range(0, 127);
+
+            tx.trans_type = "TC304_FULL_BRANCH";
+            finish_item(tx);
+        end
+
+        // Force default case
         tx = cu_seq_item::type_id::create("tx");
         start_item(tx);
-        if (!tx.randomize() with {
-            cu_op_code == `OPCODE_BTYPE;
-            cu_fn_3    == br_f3[i % 6];
-        }) `uvm_fatal("TC304","Randomize failed")
-        tx.trans_type = "TC304_BRANCH_COV";
+
+        tx.cu_op_code = 7'b1111111; // invalid opcode
+        tx.cu_fn_3    = 3'b111;
+        tx.cu_fn_7    = 7'b1111111;
+
+        tx.trans_type = "TC304_DEFAULT_CASE";
         finish_item(tx);
-    end
 
-    // 🔥 ADD THIS BLOCK (CRITICAL)
-
-    // Cover all opcodes + all combinations
-    repeat (200) begin
-        tx = cu_seq_item::type_id::create("tx");
-        start_item(tx);
-
-        tx.cu_op_code = $urandom_range(0, 127);
-        tx.cu_fn_3    = $urandom_range(0, 7);
-        tx.cu_fn_7    = $urandom_range(0, 127);
-
-        tx.trans_type = "TC304_FULL_BRANCH";
-        finish_item(tx);
-    end
-
-    // 🔥 FORCE DEFAULT CASE (VERY IMPORTANT)
-    tx = cu_seq_item::type_id::create("tx");
-    start_item(tx);
-
-    tx.cu_op_code = 7'b1111111; // invalid opcode
-    tx.cu_fn_3    = 3'b111;
-    tx.cu_fn_7    = 7'b1111111;
-
-    tx.trans_type = "TC304_DEFAULT_CASE";
-    finish_item(tx);
-
-    `uvm_info("TC304",
-        $sformatf("Branch coverage boosted — %0d tx", num_tx), UVM_LOW)
+        `uvm_info("TC304",
+            $sformatf("Branch coverage boosted — %0d tx", num_tx), UVM_LOW)
     endtask
 
 endclass
@@ -1044,8 +1032,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-305 — JALR with fn_3 != 0
-// op_code=JALR; fn_3 != 0 (RTL has no decode for these)
-// Expected: all outputs default (reg_wr=0, alu_src=0 etc.)
 // ------------------------------------------------------------
 class cu_tc305_jalr_fn3_nr0_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1084,8 +1070,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-401 — All-zero inputs
-// op_code=7'h00, fn_3=3'h0, fn_7=7'h00
-// Expected: all outputs default/safe; no X; mem/reg=0
 // ------------------------------------------------------------
 class cu_tc401_allzero_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1116,8 +1100,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-402 — All-ones inputs
-// op_code=7'h7F, fn_3=3'h7, fn_7=7'h7F
-// Expected: ALU_DEFAULT; mem_wr=mem_r=reg_wr=0; no X
 // ------------------------------------------------------------
 class cu_tc402_allones_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1147,9 +1129,7 @@ endclass
 
 
 // ------------------------------------------------------------
-// TC-403 — Max valid opcode sequence
-// Drive every valid opcode once in sequence
-// Expected: each decodes to its correct unique control vector
+// TC-403 — Every decoded opcode once (11)
 // ------------------------------------------------------------
 class cu_tc403_opcode_sweep_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1160,10 +1140,11 @@ class cu_tc403_opcode_sweep_seq extends riscv_base_sequence #(cu_seq_item);
 
     task body();
         cu_seq_item tx;
-        automatic bit [6:0] all_opc[9] = '{
+        automatic bit [6:0] all_opc[11] = '{
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+            `OPCODE_FENCE, `OPCODE_SYSTEM
         };
         foreach (all_opc[i]) begin
             tx = cu_seq_item::type_id::create("tx");
@@ -1174,7 +1155,7 @@ class cu_tc403_opcode_sweep_seq extends riscv_base_sequence #(cu_seq_item);
             tx.trans_type = $sformatf("TC403_OPC_0x%02h", all_opc[i]);
             finish_item(tx);
         end
-        `uvm_info("TC403","Max valid opcode sweep done", UVM_LOW)
+        `uvm_info("TC403","Decoded opcode sweep done", UVM_LOW)
     endtask
 
 endclass
@@ -1182,8 +1163,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-404 — Simultaneous extreme (REMU edge case)
-// op_code=RTYPE, fn_3=7, fn_7=MEXT  (REMU — highest fn_3+MEXT)
-// Expected: ALU_REMU, result_src=MD, reg_wr=1
 // ------------------------------------------------------------
 class cu_tc404_remu_edge_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1210,8 +1189,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-405 — JALR fn_3 boundary
-// fn_3=0: full JALR decode; fn_3=1: all outputs must default
-// Expected: no spurious reg_wr on fn_3=1
 // ------------------------------------------------------------
 class cu_tc405_jalr_boundary_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1250,8 +1227,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-406 — Store with use_rs2
-// op_code=STYPE, all fn_3 values
-// Expected: use_rs2=1 on all store variants
 // ------------------------------------------------------------
 class cu_tc406_store_use_rs2_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1285,8 +1260,7 @@ endclass
 
 // ------------------------------------------------------------
 // TC-501 — Illegal opcode sweep
-// All op_code values NOT in the 9 valid ones
-// Expected: all outputs remain at default; no latching
+// All op_code values NOT in the 11 decoded ones (117 illegal)
 // ------------------------------------------------------------
 class cu_tc501_illegal_opc_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1334,11 +1308,12 @@ class cu_tc501_illegal_opc_seq extends riscv_base_sequence #(cu_seq_item);
             tx.c_jalr_fn3.constraint_mode(0);
             tx.c_itype_shift_fn7.constraint_mode(0);
             if (!tx.randomize() with {
-                // All 128 - 9 valid = 119 illegal opcodes
+                // All 128 - 11 decoded = 117 illegal opcodes
                 !(cu_op_code inside {
                     `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
                     `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-                    `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+                    `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+                    `OPCODE_FENCE, `OPCODE_SYSTEM
                 });
             }) `uvm_fatal("TC501","Random illegal randomize failed")
             tx.trans_type = "TC501_ILL_RAND";
@@ -1351,11 +1326,7 @@ endclass
 
 
 // ------------------------------------------------------------
-// TC-502 — Undefined fn_3 for R-type
-// op_code=R-TYPE with fn_7 outside NORMAL/ALT/MEXT (hits inner default)
-// NOTE: R-type fn_3 covers 0-7 — "undefined fn_3" per plan means
-//       undefined fn_7 causing the inner else to fire
-// Expected: ALU_DEFAULT; no unintended reg write
+// TC-502 — Undefined fn_7 for R-type (inner default)
 // ------------------------------------------------------------
 class cu_tc502_undef_fn3_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1406,9 +1377,7 @@ endclass
 
 
 // ------------------------------------------------------------
-// TC-503 — JALR with fn_3 = 1,2,3,4,5,6,7
-// All fn_3 values where RTL has no decode (only fn_3=0 is valid)
-// Expected: all outputs remain at default; reg_wr=0, alu_src=0
+// TC-503 — JALR with fn_3 = 1..7
 // ------------------------------------------------------------
 class cu_tc503_jalr_bad_fn3_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1439,8 +1408,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-504 — Undefined fn_7 for I-type fn_3=5
-// op_code=ITYPE, fn_3=5, fn_7 ∉ {NORMAL, ALT}
-// Expected: ALU_DEFAULT selected by the else branch
 // ------------------------------------------------------------
 class cu_tc504_itype_bad_fn7_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1497,9 +1464,7 @@ endclass
 // ============================================================
 
 // ------------------------------------------------------------
-// TC-601 — Back-to-back opcode toggling
-// Toggle op_code every cycle through all 9 types for 1000 cycles
-// Expected: no glitch; each cycle decodes correctly
+// TC-601 — Back-to-back opcode toggling (all 11 decoded opcodes)
 // ------------------------------------------------------------
 class cu_tc601_b2b_toggle_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1513,16 +1478,17 @@ class cu_tc601_b2b_toggle_seq extends riscv_base_sequence #(cu_seq_item);
 
     task body();
         cu_seq_item tx;
-        automatic bit [6:0] all_opc[9] = '{
+        automatic bit [6:0] all_opc[11] = '{
             `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
             `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+            `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+            `OPCODE_FENCE, `OPCODE_SYSTEM
         };
         for (int i = 0; i < num_cycles; i++) begin
             tx = cu_seq_item::type_id::create("tx");
             start_item(tx);
             if (!tx.randomize() with {
-                cu_op_code == all_opc[i % 9];
+                cu_op_code == all_opc[i % 11];
             }) `uvm_fatal("TC601","Randomize failed")
             tx.trans_type = "TC601_B2B_TOGGLE";
             finish_item(tx);
@@ -1536,9 +1502,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-602 — Rapid fn_3/fn_7 sweep
-// Fix op_code=R-TYPE; rotate fn_3 0-7 and fn_7 defined values
-// every cycle for 5000 cycles
-// Expected: continuous correct decode; result_src alternates
 // ------------------------------------------------------------
 class cu_tc602_rtype_sweep_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1575,8 +1538,6 @@ endclass
 
 // ------------------------------------------------------------
 // TC-603 — Maximum duration random
-// 100k random legal vectors with scoreboard enabled
-// Expected: 0 mismatches; toggle coverage goal met
 // ------------------------------------------------------------
 class cu_tc603_max_random_seq extends riscv_base_sequence #(cu_seq_item);
 
@@ -1644,7 +1605,7 @@ class cu_tc999_cov_closure_seq extends riscv_base_sequence #(cu_seq_item);
         finish_item(tx);
 
         // LOAD invalid fn_3
-        
+
         tx = cu_seq_item::type_id::create("load_bad_3");
         start_item(tx);
         if (!tx.randomize() with {
@@ -1838,6 +1799,20 @@ class cu_tc998_assert_closure_seq extends riscv_base_sequence #(cu_seq_item);
             finish_item(tx);
         end
 
+        // CSR / SYSTEM (CSR register + immediate forms, all fn_3)
+        for (int f3 = 0; f3 <= 7; f3++)
+            repeat (3) begin
+                // Direct assignment: bypasses cu_seq_item constraints
+                // (randomize with SYSTEM + forced fn_3 was rejected)
+                tx = cu_seq_item::type_id::create("sys");
+                start_item(tx);
+                tx.cu_op_code = `OPCODE_SYSTEM;
+                tx.cu_fn_3    = f3[2:0];
+                tx.cu_fn_7    = 7'($urandom_range(0,127));
+                tx.trans_type = "TC998_SYSTEM";
+                finish_item(tx);
+            end
+
         // ILLEGAL
         repeat (20) begin
             tx = cu_seq_item::type_id::create("ill");
@@ -1850,7 +1825,8 @@ class cu_tc998_assert_closure_seq extends riscv_base_sequence #(cu_seq_item);
                 !(cu_op_code inside {
                     `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
                     `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-                    `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+                    `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+                    `OPCODE_FENCE, `OPCODE_SYSTEM
                 });
             }) `uvm_fatal("TC998","ILLEGAL failed")
             tx.trans_type = "TC998_ILLEGAL";
@@ -1871,7 +1847,7 @@ class cu_tc1000_else_closure_seq extends riscv_base_sequence #(cu_seq_item);
 
     task body();
         cu_seq_item tx;
-	int f3_list [3] = '{3,6,7};
+        int f3_list [3] = '{3,6,7};
         // R-TYPE invalid fn3 + fn7
         for (int i=0; i<10; i++) begin
             tx = cu_seq_item::type_id::create("rt_else");
@@ -1886,18 +1862,18 @@ class cu_tc1000_else_closure_seq extends riscv_base_sequence #(cu_seq_item);
         end
 
         // LOAD invalid fn3
-        
+
 
         for (int i = 0; i < 3; i++) begin
-    		int f3 = f3_list[i];
+                int f3 = f3_list[i];
 
-    		tx = cu_seq_item::type_id::create("ld_else");
-    		start_item(tx);
-    		if (!tx.randomize() with {
-        		cu_op_code == `OPCODE_LTYPE;
-        		cu_fn_3 == f3;
-    			}) `uvm_fatal("TC1000","LD ELSE fail")
-    			finish_item(tx);
+                tx = cu_seq_item::type_id::create("ld_else");
+                start_item(tx);
+                if (!tx.randomize() with {
+                        cu_op_code == `OPCODE_LTYPE;
+                        cu_fn_3 == f3;
+                        }) `uvm_fatal("TC1000","LD ELSE fail")
+                        finish_item(tx);
         end
 
         // STORE invalid fn3
@@ -1926,7 +1902,7 @@ class cu_tc1000_else_closure_seq extends riscv_base_sequence #(cu_seq_item);
         for (int f3=1; f3<=7; f3++) begin
             tx = cu_seq_item::type_id::create("jalr_else");
             start_item(tx);
-	    tx.c_jalr_fn3.constraint_mode(0);
+            tx.c_jalr_fn3.constraint_mode(0);
             if (!tx.randomize() with {
                 cu_op_code == `OPCODE_JALR;
                 cu_fn_3 == f3;
@@ -2005,7 +1981,7 @@ class cu_tc_final_assert_seq extends riscv_base_sequence #(cu_seq_item);
         });
         finish_item(tx);
 
-        // A15 illegal opcode
+        // A15 illegal opcode (SYSTEM is decoded, so excluded)
         tx = cu_seq_item::type_id::create("illegal");
         start_item(tx);
         tx.c_valid_opcode.constraint_mode(0);
@@ -2013,9 +1989,28 @@ class cu_tc_final_assert_seq extends riscv_base_sequence #(cu_seq_item);
             !(cu_op_code inside {
                 `OPCODE_RTYPE, `OPCODE_ITYPE, `OPCODE_LTYPE,
                 `OPCODE_STYPE, `OPCODE_BTYPE, `OPCODE_JAL,
-                `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC
+                `OPCODE_JALR,  `OPCODE_LUI,   `OPCODE_AUIPC,
+                `OPCODE_FENCE, `OPCODE_SYSTEM
             });
         });
+        finish_item(tx);
+
+        // A05/A06 FENCE op_code_id / fn_3_id passthrough
+        tx = cu_seq_item::type_id::create("fence");
+        start_item(tx);
+        assert(tx.randomize() with {
+            cu_op_code == `OPCODE_FENCE;
+        });
+        finish_item(tx);
+
+        // SYSTEM / CSR
+        // Direct assignment: bypasses cu_seq_item constraints
+        tx = cu_seq_item::type_id::create("system");
+        start_item(tx);
+        tx.cu_op_code = `OPCODE_SYSTEM;
+        tx.cu_fn_3    = 3'b001;
+        tx.cu_fn_7    = `FUNCT7_NORMAL;
+        tx.trans_type = "TC_FINAL_SYSTEM";
         finish_item(tx);
 
     endtask
@@ -2023,9 +2018,10 @@ endclass
 
 // ============================================================
 // ══ REGRESSION SEQUENCE ═════════════════════════════════════
-// Runs ALL test cases from the verification plan in order:
+// Runs ALL test cases from the verification plan in order,
+// every sequence at its MAX count (same as cu_test.sv):
 //   1. Sanity  (TC-001)
-//   2. Directed (TC-101..TC-120)
+//   2. Directed (TC-101..TC-121)
 //   3. Random   (TC-201..TC-202)
 //   4. Constrained Random (TC-301..TC-305)
 //   5. Corner Cases (TC-401..TC-406)
@@ -2073,19 +2069,20 @@ class cu_regression_seq extends riscv_base_sequence #(cu_seq_item);
         `RUN_SEQ(cu_tc118_opcode_id_seq,     "tc118")
         `RUN_SEQ(cu_tc119_fn3_id_seq,        "tc119")
         `RUN_SEQ(cu_tc120_mem_mutex_seq,     "tc120")
+        `RUN_SEQ(cu_tc121_fence_seq,         "tc121")
         `uvm_info("CU_REGR","Directed DONE", UVM_LOW)
 
         `uvm_info("CU_REGR","═══ RANDOM ═══", UVM_LOW)
         begin
             cu_tc201_full_random_seq s;
             s = cu_tc201_full_random_seq::type_id::create("tc201");
-            s.num_tx = 500;
+            s.num_tx = 5000;
             s.start(m_sequencer);
         end
         begin
             cu_tc202_rtype_random_seq s;
             s = cu_tc202_rtype_random_seq::type_id::create("tc202");
-            s.num_tx = 200;
+            s.num_tx = 2000;
             s.start(m_sequencer);
         end
         `uvm_info("CU_REGR","Random DONE", UVM_LOW)
@@ -2094,31 +2091,31 @@ class cu_regression_seq extends riscv_base_sequence #(cu_seq_item);
         begin
             cu_tc301_weighted_seq s;
             s = cu_tc301_weighted_seq::type_id::create("tc301");
-            s.num_tx = 1000;
+            s.num_tx = 10000;
             s.start(m_sequencer);
         end
         begin
             cu_tc302_mext_focus_seq s;
             s = cu_tc302_mext_focus_seq::type_id::create("tc302");
-            s.num_tx = 100;
+            s.num_tx = 500;
             s.start(m_sequencer);
         end
         begin
             cu_tc303_ls_pair_seq s;
             s = cu_tc303_ls_pair_seq::type_id::create("tc303");
-            s.num_pairs = 100;
+            s.num_pairs = 500;
             s.start(m_sequencer);
         end
         begin
             cu_tc304_branch_cov_seq s;
             s = cu_tc304_branch_cov_seq::type_id::create("tc304");
-            s.num_tx = 100;
+            s.num_tx = 500;
             s.start(m_sequencer);
         end
         begin
             cu_tc305_jalr_fn3_nr0_seq s;
             s = cu_tc305_jalr_fn3_nr0_seq::type_id::create("tc305");
-            s.num_tx = 50;
+            s.num_tx = 200;
             s.start(m_sequencer);
         end
         `uvm_info("CU_REGR","Constrained Random DONE", UVM_LOW)
@@ -2136,39 +2133,39 @@ class cu_regression_seq extends riscv_base_sequence #(cu_seq_item);
         begin
             cu_tc501_illegal_opc_seq s;
             s = cu_tc501_illegal_opc_seq::type_id::create("tc501");
-            s.num_tx = 50;
+            s.num_tx = 100;
             s.start(m_sequencer);
         end
         begin
             cu_tc502_undef_fn3_seq s;
             s = cu_tc502_undef_fn3_seq::type_id::create("tc502");
-            s.num_tx = 20;
+            s.num_tx = 50;
             s.start(m_sequencer);
         end
         `RUN_SEQ(cu_tc503_jalr_bad_fn3_seq,  "tc503")
         begin
             cu_tc504_itype_bad_fn7_seq s;
             s = cu_tc504_itype_bad_fn7_seq::type_id::create("tc504");
-            s.num_tx = 20;
+            s.num_tx = 50;
             s.start(m_sequencer);
         end
         `uvm_info("CU_REGR","Error/Illegal DONE", UVM_LOW)
 
-	`uvm_info("CU_REGR","═══ ASSERT CLOSURE ═══", UVM_LOW)
-	`RUN_SEQ(cu_tc998_assert_closure_seq, "tc998")
-	`uvm_info("CU_REGR","Assert Closure DONE", UVM_LOW)
+        `uvm_info("CU_REGR","═══ ASSERT CLOSURE ═══", UVM_LOW)
+        `RUN_SEQ(cu_tc998_assert_closure_seq, "tc998")
+        `uvm_info("CU_REGR","Assert Closure DONE", UVM_LOW)
 
-	`uvm_info("CU_REGR","═══ COVERAGE CLOSURE ═══", UVM_LOW)
-	`RUN_SEQ(cu_tc999_cov_closure_seq, "tc999")
-	`uvm_info("CU_REGR","Coverage Closure DONE", UVM_LOW)
+        `uvm_info("CU_REGR","═══ COVERAGE CLOSURE ═══", UVM_LOW)
+        `RUN_SEQ(cu_tc999_cov_closure_seq, "tc999")
+        `uvm_info("CU_REGR","Coverage Closure DONE", UVM_LOW)
 
-	`uvm_info("CU_REGR","═══ ELSE CLOSURE ═══", UVM_LOW)
-	`RUN_SEQ(cu_tc1000_else_closure_seq, "tc1000")
-	`uvm_info("CU_REGR","Else Closure DONE", UVM_LOW)
+        `uvm_info("CU_REGR","═══ ELSE CLOSURE ═══", UVM_LOW)
+        `RUN_SEQ(cu_tc1000_else_closure_seq, "tc1000")
+        `uvm_info("CU_REGR","Else Closure DONE", UVM_LOW)
 
 
-	`uvm_info("CU_REGR","═══ FINAL ASSERT FIX ═══", UVM_LOW)
-	`RUN_SEQ(cu_tc_final_assert_seq, "tc_final")
+        `uvm_info("CU_REGR","═══ FINAL ASSERT FIX ═══", UVM_LOW)
+        `RUN_SEQ(cu_tc_final_assert_seq, "tc_final")
         `uvm_info("CU_REGR","═══ BRANCH CLOSURE ═══", UVM_LOW)
         begin
             cu_seq_item tx;
@@ -2234,27 +2231,27 @@ class cu_regression_seq extends riscv_base_sequence #(cu_seq_item);
 
         end
         `uvm_info("CU_REGR","Branch Closure DONE", UVM_LOW)
-	
 
-	`uvm_info("CU_REGR","═══ STRESS ═══", UVM_LOW)
+
+        `uvm_info("CU_REGR","═══ STRESS ═══", UVM_LOW)
         begin
             cu_tc601_b2b_toggle_seq s;
             s = cu_tc601_b2b_toggle_seq::type_id::create("tc601");
-            s.num_cycles = 100;
+            s.num_cycles = 1000;
             s.start(m_sequencer);
         end
         begin
             cu_tc602_rtype_sweep_seq s;
             s = cu_tc602_rtype_sweep_seq::type_id::create("tc602");
-            s.num_cycles = 500;
+            s.num_cycles = 5000;
             s.start(m_sequencer);
         end
         begin
             cu_tc603_max_random_seq s;
             s = cu_tc603_max_random_seq::type_id::create("tc603");
-            s.num_tx = 1000;
+            s.num_tx = 100000;
             s.start(m_sequencer);
-        end 
+        end
         `uvm_info("CU_REGR","Stress DONE", UVM_LOW)
 
         `uvm_info("CU_REGR",
@@ -2266,4 +2263,4 @@ class cu_regression_seq extends riscv_base_sequence #(cu_seq_item);
 
 endclass
 
-`endif // CU_SEQUENCE_SV`
+`endif // CU_SEQUENCE_SV

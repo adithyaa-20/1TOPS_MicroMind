@@ -28,8 +28,7 @@ interface TrapHandler_if #(parameter DATA_WIDTH = 32) (input logic clk);
     logic                    instruction_address_misalign;
     logic [DATA_WIDTH-1:0]   mie_bits;
 
-    // Drive safe defaults at time 0 so the first posedge (5000ps) never
-    // samples X on the assertion module's inputs
+    // Drive safe defaults at time 0 so the first posedge never samples X
     initial begin
         illegal_inst                 = 1'b0;
         misalign_load                = 1'b0;
@@ -56,6 +55,7 @@ interface TrapHandler_if #(parameter DATA_WIDTH = 32) (input logic clk);
     // ---------- Outputs from DUT ----------
     logic                    trap_flush;
     logic                    trap_taken;
+    logic                    ie_trap;          // NEW
     logic                    exception_taken;
     logic [3:0]              exception_code;
     logic                    interrupt_taken;
@@ -113,6 +113,7 @@ interface TrapHandler_if #(parameter DATA_WIDTH = 32) (input logic clk);
         input mie_bits;
         input trap_flush;
         input trap_taken;
+        input ie_trap;                         // NEW
         input exception_taken;
         input exception_code;
         input interrupt_taken;

@@ -65,8 +65,10 @@ module cu_assertions (
     wire is_jalr   = (op_code == `OPCODE_JALR);
     wire is_lui    = (op_code == `OPCODE_LUI);
     wire is_auipc  = (op_code == `OPCODE_AUIPC);
+    wire is_fence  = (op_code == `OPCODE_FENCE);
     wire is_valid  = is_rtype | is_itype | is_load | is_store |
-                     is_branch | is_jal | is_jalr | is_lui | is_auipc;
+                     is_branch | is_jal | is_jalr | is_lui | is_auipc |
+                     is_fence;
     wire is_mext   = is_rtype && (fn_7 == `FUNCT7_MEXT);
 
     // ────────────────────────────────────────────────────────────────
@@ -131,7 +133,7 @@ module cu_assertions (
     // A-06 : fn_3_id == fn_3 for types that use fn_3
     // ────────────────────────────────────────────────────────────────
     wire uses_fn3 = is_rtype | is_itype | is_load | is_store |
-                    is_branch | is_jalr;
+                    is_branch | is_jalr | is_fence;
     property p_a06_fn3_id_passthrough;
     	@(posedge clk) 
     	( uses_fn3 &&
@@ -294,6 +296,7 @@ module cu_assertions (
     C08_AUIPC_SEEN:      cover property (@(posedge clk) is_auipc);
     C09_ILLEGAL_SEEN:    cover property (@(posedge clk) !is_valid);
     C10_USE_RS2_SET:     cover property (@(posedge clk) use_rs2);
+    C11_FENCE_SEEN:       cover property (@(posedge clk) is_fence);
 
 endmodule : cu_assertions
 

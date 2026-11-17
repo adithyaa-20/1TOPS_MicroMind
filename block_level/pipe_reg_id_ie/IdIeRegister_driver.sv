@@ -47,6 +47,8 @@ class IdIeRegister_driver extends uvm_driver #(IdIeRegister_seq_item);
         vif.drv_cb.pc_out_id     <= '0;
         vif.drv_cb.imm_ex_id     <= '0;
         vif.drv_cb.pc_next_id    <= '0;
+        vif.drv_cb.fw_1_id       <= 1'b0;   // <-- new
+        vif.drv_cb.fw_2_id       <= 1'b0;   // <-- new
         vif.drv_cb.id_ie_flush   <= 1'b0;
         vif.drv_cb.id_ie_stall   <= 1'b0;
     endtask
@@ -70,6 +72,8 @@ class IdIeRegister_driver extends uvm_driver #(IdIeRegister_seq_item);
         vif.drv_cb.pc_out_id     <= req.pc_out_id;
         vif.drv_cb.imm_ex_id     <= req.imm_ex_id;
         vif.drv_cb.pc_next_id    <= req.pc_next_id;
+        vif.drv_cb.fw_1_id       <= req.fw_1_id;   // <-- new
+        vif.drv_cb.fw_2_id       <= req.fw_2_id;   // <-- new
         vif.drv_cb.id_ie_flush   <= req.id_ie_flush;
         vif.drv_cb.id_ie_stall   <= req.id_ie_stall;
         @(vif.drv_cb);

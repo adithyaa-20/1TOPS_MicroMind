@@ -1,7 +1,7 @@
-Group : $unit::csr_coverage::cg_csr_addr_op
+Group : $unit::csr_coverage::cg_mtvec_trap
 
 ===============================================================================
-Group : $unit::csr_coverage::cg_csr_addr_op
+Group : $unit::csr_coverage::cg_mtvec_trap
 ===============================================================================
 SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
 100.00 1      100    1        64           64            
@@ -15,134 +15,223 @@ Source File(s) :
 
 -------------------------------------------------------------------------------
 
-Summary for Group   $unit::csr_coverage::cg_csr_addr_op
+Summary for Group   $unit::csr_coverage::cg_mtvec_trap
 
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 12       0         12      100.00  
-Crosses   32       0         32      100.00  
+Variables 20       0         20      100.00  
+Crosses   48       0         48      100.00  
 
 
-Variables for Group  $unit::csr_coverage::cg_csr_addr_op
+Variables for Group  $unit::csr_coverage::cg_mtvec_trap
 
 
-VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_csr_addr 8        0         8       100.00  100  1      1        0                    
-cp_csr_op   4        0         4       100.00  100  1      1        0                    
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mtvec_mode 1        0         1       100.00  100  1      1        0                    
+cp_trap_type  3        0         3       100.00  100  1      1        0                    
+cp_cause_code 16       0         16      100.00  100  1      1        0                    
 
 
-Crosses for Group  $unit::csr_coverage::cg_csr_addr_op
+Crosses for Group  $unit::csr_coverage::cg_mtvec_trap
 
 
-CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_addr_op 32       0         32      100.00  100  1      1        0                     
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_type_mode 48       0         48      100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
 
-Summary for Variable cp_csr_addr
+Summary for Variable cp_mtvec_mode
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for cp_mtvec_mode
+
+
+Bins
+
+NAME    COUNT  AT LEAST 
+touched 388828 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_trap_type
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_trap_type
+
+
+Bins
+
+NAME      COUNT   AT LEAST 
+none      1102926 1        
+interrupt 1797645 1        
+exception 1811350 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_cause_code
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 16       0         16      100.00  
+
+
+User Defined Bins for cp_cause_code
+
+
+Bins
+
+NAME    COUNT  AT LEAST 
+code[0] 287472 1        
+code[1] 288584 1        
+code[2] 332576 1        
+code[3] 288379 1        
+code[4] 322035 1        
+code[5] 284597 1        
+code[6] 289164 1        
+code[7] 286566 1        
+code[8] 291122 1        
+code[9] 287173 1        
+code[a] 286396 1        
+code[b] 321413 1        
+code[c] 285932 1        
+code[d] 288214 1        
+code[e] 285269 1        
+code[f] 287029 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_type_mode
+
+
+Samples crossed: cp_trap_type cp_cause_code
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 48       0         48      100.00          
+
+
+Automatically Generated Cross Bins for cx_type_mode
+
+
+Bins
+
+cp_trap_type cp_cause_code COUNT  AT LEAST 
+none         code[0]       62856  1        
+none         code[1]       61489  1        
+none         code[2]       106936 1        
+none         code[3]       62077  1        
+none         code[4]       97716  1        
+none         code[5]       61147  1        
+none         code[6]       63319  1        
+none         code[7]       61537  1        
+none         code[8]       67531  1        
+none         code[9]       62478  1        
+none         code[a]       61354  1        
+none         code[b]       87135  1        
+none         code[c]       61027  1        
+none         code[d]       61413  1        
+none         code[e]       62984  1        
+none         code[f]       61927  1        
+interrupt    code[0]       111847 1        
+interrupt    code[1]       112886 1        
+interrupt    code[2]       112544 1        
+interrupt    code[3]       113126 1        
+interrupt    code[4]       110982 1        
+interrupt    code[5]       111107 1        
+interrupt    code[6]       112574 1        
+interrupt    code[7]       113229 1        
+interrupt    code[8]       111305 1        
+interrupt    code[9]       112156 1        
+interrupt    code[a]       113048 1        
+interrupt    code[b]       113260 1        
+interrupt    code[c]       112935 1        
+interrupt    code[d]       112316 1        
+interrupt    code[e]       111838 1        
+interrupt    code[f]       112492 1        
+exception    code[0]       112769 1        
+exception    code[1]       114209 1        
+exception    code[2]       113096 1        
+exception    code[3]       113176 1        
+exception    code[4]       113337 1        
+exception    code[5]       112343 1        
+exception    code[6]       113271 1        
+exception    code[7]       111800 1        
+exception    code[8]       112286 1        
+exception    code[9]       112539 1        
+exception    code[a]       111994 1        
+exception    code[b]       121018 1        
+exception    code[c]       111970 1        
+exception    code[d]       114485 1        
+exception    code[e]       110447 1        
+exception    code[f]       112610 1        
+
+
+Group : $unit::csr_coverage::cg_irq_combo
+
+===============================================================================
+Group : $unit::csr_coverage::cg_irq_combo
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/csr_unit/CsrUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::csr_coverage::cg_irq_combo
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 8        0         8       100.00  
+
+
+Variables for Group  $unit::csr_coverage::cg_irq_combo
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_irq_combo 8        0         8       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_irq_combo
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
 User Defined Bins 8        0         8       100.00  
 
 
-User Defined Bins for cp_csr_addr
-
-
-Excluded/Illegal bins
-
-NAME        COUNT STATUS   
-illegal_c00 1     Excluded 
-illegal_038 1     Excluded 
-illegal_080 1     Excluded 
-illegal_000 7     Excluded 
-illegal_001 12    Excluded 
-
-
-Covered bins
-
-NAME     COUNT  AT LEAST 
-mip      143091 1        
-mtval    143302 1        
-mcause   142501 1        
-mepc     142043 1        
-mscratch 142885 1        
-mtvec    144107 1        
-mie      142302 1        
-mstatus  143679 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_csr_op
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 4        0         4       100.00  
-
-
-User Defined Bins for cp_csr_op
+User Defined Bins for cp_irq_combo
 
 
 Bins
 
-NAME  COUNT  AT LEAST 
-clear 288099 1        
-set   286135 1        
-write 569675 1        
-noop  23     1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_addr_op
-
-
-Samples crossed: cp_csr_addr cp_csr_op
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 32       0         32      100.00          
-
-
-Automatically Generated Cross Bins for cx_addr_op
-
-
-Bins
-
-cp_csr_addr cp_csr_op COUNT AT LEAST 
-mip         write     71046 1        
-mip         noop      2     1        
-mip         set       35815 1        
-mip         clear     36228 1        
-mtval       write     72074 1        
-mtval       noop      1     1        
-mtval       set       35577 1        
-mtval       clear     35650 1        
-mcause      write     70648 1        
-mcause      noop      1     1        
-mcause      clear     35913 1        
-mcause      set       35939 1        
-mepc        write     70232 1        
-mepc        noop      1     1        
-mepc        set       35710 1        
-mepc        clear     36100 1        
-mscratch    write     70674 1        
-mscratch    noop      8     1        
-mscratch    set       35578 1        
-mscratch    clear     36625 1        
-mtvec       write     71923 1        
-mtvec       noop      1     1        
-mtvec       clear     35768 1        
-mtvec       set       36415 1        
-mie         write     70739 1        
-mie         noop      1     1        
-mie         clear     35862 1        
-mie         set       35700 1        
-mstatus     write     72324 1        
-mstatus     noop      1     1        
-mstatus     clear     35953 1        
-mstatus     set       35401 1        
+NAME    COUNT  AT LEAST 
+combo_0 726024 1        
+combo_1 571465 1        
+combo_2 568660 1        
+combo_3 568479 1        
+combo_4 569485 1        
+combo_5 568958 1        
+combo_6 569795 1        
+combo_7 569055 1        
 
 
 Group : $unit::csr_coverage::cg_mie_gate
@@ -201,8 +290,8 @@ User Defined Bins for cp_global_mie
 Bins
 
 NAME    COUNT   AT LEAST 
-mie_off 1090446 1        
-mie_on  53486   1        
+mie_off 4431336 1        
+mie_on  280585  1        
 
 
 -------------------------------------------------------------------------------
@@ -219,11 +308,11 @@ Automatically Generated Bins for cp_csr_op_g3
 
 Bins
 
-NAME    COUNT  AT LEAST 
-auto[0] 23     1        
-auto[1] 569675 1        
-auto[2] 286135 1        
-auto[3] 288099 1        
+NAME    COUNT   AT LEAST 
+auto[0] 192     1        
+auto[1] 2360975 1        
+auto[2] 1175657 1        
+auto[3] 1175097 1        
 
 
 -------------------------------------------------------------------------------
@@ -241,251 +330,15 @@ Automatically Generated Cross Bins for cx_mie_op
 
 Bins
 
-cp_global_mie cp_csr_op_g3 COUNT  AT LEAST 
-mie_off       auto[2]      272793 1        
-mie_off       auto[0]      14     1        
-mie_off       auto[3]      274963 1        
-mie_off       auto[1]      542676 1        
-mie_on        auto[0]      9      1        
-mie_on        auto[2]      13342  1        
-mie_on        auto[3]      13136  1        
-mie_on        auto[1]      26999  1        
-
-
-Group : $unit::csr_coverage::cg_irq_combo
-
-===============================================================================
-Group : $unit::csr_coverage::cg_irq_combo
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/csr_unit/CsrUnit_coverage.sv
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   $unit::csr_coverage::cg_irq_combo
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 8        0         8       100.00  
-
-
-Variables for Group  $unit::csr_coverage::cg_irq_combo
-
-
-VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_irq_combo 8        0         8       100.00  100  1      1        0                    
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_irq_combo
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 8        0         8       100.00  
-
-
-User Defined Bins for cp_irq_combo
-
-
-Bins
-
-NAME    COUNT  AT LEAST 
-combo_0 139274 1        
-combo_1 140010 1        
-combo_2 139373 1        
-combo_3 138904 1        
-combo_4 157203 1        
-combo_5 138908 1        
-combo_6 151155 1        
-combo_7 139105 1        
-
-
-Group : $unit::csr_coverage::cg_mtvec_trap
-
-===============================================================================
-Group : $unit::csr_coverage::cg_mtvec_trap
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/block_level/csr_unit/CsrUnit_coverage.sv
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   $unit::csr_coverage::cg_mtvec_trap
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 20       0         20      100.00  
-Crosses   48       0         48      100.00  
-
-
-Variables for Group  $unit::csr_coverage::cg_mtvec_trap
-
-
-VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_mtvec_mode 1        0         1       100.00  100  1      1        0                    
-cp_trap_type  3        0         3       100.00  100  1      1        0                    
-cp_cause_code 16       0         16      100.00  100  1      1        0                    
-
-
-Crosses for Group  $unit::csr_coverage::cg_mtvec_trap
-
-
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_type_mode 48       0         48      100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_mtvec_mode
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 1        0         1       100.00  
-
-
-User Defined Bins for cp_mtvec_mode
-
-
-Bins
-
-NAME    COUNT  AT LEAST 
-touched 144107 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_trap_type
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 3        0         3       100.00  
-
-
-User Defined Bins for cp_trap_type
-
-
-Bins
-
-NAME      COUNT  AT LEAST 
-none      224100 1        
-interrupt 463839 1        
-exception 455993 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_cause_code
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 16       0         16      100.00  
-
-
-User Defined Bins for cp_cause_code
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-code[0] 69770 1        
-code[1] 70366 1        
-code[2] 86367 1        
-code[3] 69808 1        
-code[4] 69493 1        
-code[5] 71541 1        
-code[6] 70579 1        
-code[7] 70308 1        
-code[8] 69596 1        
-code[9] 69993 1        
-code[a] 70095 1        
-code[b] 73225 1        
-code[c] 72118 1        
-code[d] 71031 1        
-code[e] 69601 1        
-code[f] 70041 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_type_mode
-
-
-Samples crossed: cp_trap_type cp_cause_code
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 48       0         48      100.00          
-
-
-Automatically Generated Cross Bins for cx_type_mode
-
-
-Bins
-
-cp_trap_type cp_cause_code COUNT AT LEAST 
-none         code[d]       13966 1        
-none         code[0]       14007 1        
-none         code[e]       14226 1        
-none         code[1]       13953 1        
-none         code[5]       13821 1        
-none         code[4]       13838 1        
-none         code[a]       13928 1        
-none         code[9]       14204 1        
-none         code[b]       14192 1        
-none         code[6]       14389 1        
-none         code[8]       13916 1        
-none         code[7]       13889 1        
-none         code[c]       13788 1        
-none         code[3]       13849 1        
-none         code[f]       14025 1        
-none         code[2]       14109 1        
-interrupt    code[d]       28367 1        
-interrupt    code[0]       27821 1        
-interrupt    code[e]       27945 1        
-interrupt    code[1]       28181 1        
-interrupt    code[a]       28210 1        
-interrupt    code[5]       29740 1        
-interrupt    code[4]       27570 1        
-interrupt    code[6]       28081 1        
-interrupt    code[8]       27794 1        
-interrupt    code[c]       30223 1        
-interrupt    code[9]       27901 1        
-interrupt    code[7]       28884 1        
-interrupt    code[b]       27970 1        
-interrupt    code[2]       39146 1        
-interrupt    code[3]       27890 1        
-interrupt    code[f]       28116 1        
-exception    code[1]       28232 1        
-exception    code[d]       28698 1        
-exception    code[e]       27430 1        
-exception    code[0]       27942 1        
-exception    code[a]       27957 1        
-exception    code[5]       27980 1        
-exception    code[4]       28085 1        
-exception    code[8]       27886 1        
-exception    code[7]       27535 1        
-exception    code[c]       28107 1        
-exception    code[b]       31063 1        
-exception    code[9]       27888 1        
-exception    code[6]       28109 1        
-exception    code[f]       27900 1        
-exception    code[3]       28069 1        
-exception    code[2]       33112 1        
+cp_global_mie cp_csr_op_g3 COUNT   AT LEAST 
+mie_off       auto[0]      144     1        
+mie_off       auto[1]      2217900 1        
+mie_off       auto[2]      1106159 1        
+mie_off       auto[3]      1107133 1        
+mie_on        auto[0]      48      1        
+mie_on        auto[1]      143075  1        
+mie_on        auto[2]      69498   1        
+mie_on        auto[3]      67964   1        
 
 
 Group : $unit::csr_coverage::cg_priority
@@ -535,14 +388,173 @@ User Defined Bins for cp_priority
 Bins
 
 NAME            COUNT  AT LEAST 
-trap_mret_write 223357 1        
-trap_and_mret   227080 1        
-mret_and_write  56099  1        
-trap_and_write  244259 1        
-write_only      56202  1        
-mret_only       55961  1        
-trap_only       225136 1        
-idle            55838  1        
+trap_mret_write 893397 1        
+trap_and_mret   895927 1        
+mret_and_write  228570 1        
+trap_and_write  903252 1        
+write_only      344408 1        
+mret_only       231157 1        
+trap_only       916419 1        
+idle            298791 1        
+
+
+Group : $unit::csr_coverage::cg_counters
+
+===============================================================================
+Group : $unit::csr_coverage::cg_counters
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/csr_unit/CsrUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::csr_coverage::cg_counters
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 9        0         9       100.00  
+Crosses   20       0         20      100.00  
+
+
+Variables for Group  $unit::csr_coverage::cg_counters
+
+
+VARIABLE      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_ctr_addr   4        0         4       100.00  100  1      1        0                    
+cp_ctr_access 3        0         3       100.00  100  1      1        0                    
+cp_retire     2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::csr_coverage::cg_counters
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_ctr_access 12       0         12      100.00  100  1      1        0                     
+cx_ctr_retire 8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ctr_addr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_ctr_addr
+
+
+Bins
+
+NAME      COUNT  AT LEAST 
+minstreth 395577 1        
+minstret  393964 1        
+mcycleh   399129 1        
+mcycle    395538 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_ctr_access
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_ctr_access
+
+
+Bins
+
+NAME          COUNT   AT LEAST 
+write_blocked 2025219 1        
+write_accept  344408  1        
+read          2342294 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_retire
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_retire
+
+
+Bins
+
+NAME   COUNT   AT LEAST 
+retire 3292763 1        
+stall  1419158 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ctr_access
+
+
+Samples crossed: cp_ctr_addr cp_ctr_access
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 12       0         12      100.00          
+
+
+Automatically Generated Cross Bins for cx_ctr_access
+
+
+Bins
+
+cp_ctr_addr cp_ctr_access COUNT  AT LEAST 
+minstreth   write_blocked 169624 1        
+minstreth   write_accept  31694  1        
+minstreth   read          194259 1        
+minstret    write_blocked 169122 1        
+minstret    write_accept  31549  1        
+minstret    read          193293 1        
+mcycleh     write_blocked 168945 1        
+mcycleh     write_accept  31526  1        
+mcycleh     read          198658 1        
+mcycle      write_blocked 169029 1        
+mcycle      write_accept  30960  1        
+mcycle      read          195549 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_ctr_retire
+
+
+Samples crossed: cp_ctr_addr cp_retire
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 8        0         8       100.00          
+
+
+Automatically Generated Cross Bins for cx_ctr_retire
+
+
+Bins
+
+cp_ctr_addr cp_retire COUNT  AT LEAST 
+minstreth   retire    277117 1        
+minstreth   stall     118460 1        
+minstret    retire    275897 1        
+minstret    stall     118067 1        
+mcycleh     retire    275484 1        
+mcycleh     stall     123645 1        
+mcycle      retire    274817 1        
+mcycle      stall     120721 1        
 
 
 Group : $unit::csr_coverage::cg_mux_step0
@@ -567,8 +579,8 @@ Summary for Group   $unit::csr_coverage::cg_mux_step0
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 45       0         45      100.00  
-Crosses   112      0         112     100.00  
+Variables 49       0         49      100.00  
+Crosses   120      0         120     100.00  
 
 
 Variables for Group  $unit::csr_coverage::cg_mux_step0
@@ -578,7 +590,7 @@ VARIABLE        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN
 cp_imm_sel      2        0         2       100.00  100  1      1        0                    
 cp_zimm_value   32       0         32      100.00  100  1      1        0                    
 cp_csr_op_g8    3        0         3       100.00  100  1      1        0                    
-cp_csr_addr_dup 8        0         8       100.00  100  1      1        0                    
+cp_csr_addr_dup 12       0         12      100.00  100  1      1        0                    
 
 
 Crosses for Group  $unit::csr_coverage::cg_mux_step0
@@ -586,7 +598,7 @@ Crosses for Group  $unit::csr_coverage::cg_mux_step0
 
 CROSS          EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
 cx_zimm_op     96       0         96      100.00  100  1      1        0                     
-cx_immsel_addr 16       0         16      100.00  100  1      1        0                     
+cx_immsel_addr 24       0         24      100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -604,8 +616,8 @@ User Defined Bins for cp_imm_sel
 Bins
 
 NAME      COUNT   AT LEAST 
-imm_sel_1 3139    1        
-imm_sel_0 1140793 1        
+imm_sel_1 10888   1        
+imm_sel_0 4701033 1        
 
 
 -------------------------------------------------------------------------------
@@ -623,38 +635,38 @@ User Defined Bins for cp_zimm_value
 Bins
 
 NAME    COUNT AT LEAST 
-val[00] 319   1        
-val[01] 75    1        
-val[02] 103   1        
-val[03] 96    1        
-val[04] 81    1        
-val[05] 87    1        
-val[06] 70    1        
-val[07] 89    1        
-val[08] 321   1        
-val[09] 83    1        
-val[0a] 87    1        
-val[0b] 91    1        
-val[0c] 90    1        
-val[0d] 87    1        
-val[0e] 70    1        
-val[0f] 71    1        
-val[10] 72    1        
-val[11] 80    1        
-val[12] 66    1        
-val[13] 76    1        
-val[14] 62    1        
-val[15] 95    1        
-val[16] 92    1        
-val[17] 89    1        
-val[18] 78    1        
-val[19] 70    1        
-val[1a] 81    1        
-val[1b] 90    1        
-val[1c] 96    1        
-val[1d] 55    1        
-val[1e] 75    1        
-val[1f] 142   1        
+val[00] 361   1        
+val[01] 335   1        
+val[02] 332   1        
+val[03] 355   1        
+val[04] 326   1        
+val[05] 357   1        
+val[06] 338   1        
+val[07] 318   1        
+val[08] 316   1        
+val[09] 323   1        
+val[0a] 363   1        
+val[0b] 318   1        
+val[0c] 317   1        
+val[0d] 329   1        
+val[0e] 311   1        
+val[0f] 366   1        
+val[10] 322   1        
+val[11] 336   1        
+val[12] 332   1        
+val[13] 340   1        
+val[14] 303   1        
+val[15] 334   1        
+val[16] 340   1        
+val[17] 337   1        
+val[18] 342   1        
+val[19] 345   1        
+val[1a] 313   1        
+val[1b] 324   1        
+val[1c] 340   1        
+val[1d] 337   1        
+val[1e] 333   1        
+val[1f] 545   1        
 
 
 -------------------------------------------------------------------------------
@@ -671,10 +683,10 @@ User Defined Bins for cp_csr_op_g8
 
 Bins
 
-NAME  COUNT  AT LEAST 
-clear 288099 1        
-set   286135 1        
-write 569675 1        
+NAME  COUNT   AT LEAST 
+clear 1175097 1        
+set   1175657 1        
+write 2360975 1        
 
 
 -------------------------------------------------------------------------------
@@ -683,7 +695,7 @@ Summary for Variable cp_csr_addr_dup
 
 
 CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 8        0         8       100.00  
+User Defined Bins 12       0         12      100.00  
 
 
 User Defined Bins for cp_csr_addr_dup
@@ -692,24 +704,87 @@ User Defined Bins for cp_csr_addr_dup
 Excluded/Illegal bins
 
 NAME      COUNT STATUS   
-other_c00 1     Excluded 
-other_038 1     Excluded 
-other_080 1     Excluded 
-other_000 7     Excluded 
-other_001 12    Excluded 
+other_001 8     Excluded 
+other_007 2     Excluded 
+other_008 4     Excluded 
+other_010 4     Excluded 
+other_020 4     Excluded 
+other_026 2     Excluded 
+other_038 4     Excluded 
+other_080 4     Excluded 
+other_0ff 4     Excluded 
+other_10c 2     Excluded 
+other_12d 2     Excluded 
+other_153 2     Excluded 
+other_1c2 2     Excluded 
+other_1c5 2     Excluded 
+other_1fa 2     Excluded 
+other_202 2     Excluded 
+other_20e 2     Excluded 
+other_259 2     Excluded 
+other_2bd 2     Excluded 
+other_2fc 2     Excluded 
+other_351 2     Excluded 
+other_400 4     Excluded 
+other_429 2     Excluded 
+other_477 2     Excluded 
+other_493 2     Excluded 
+other_4c7 2     Excluded 
+other_5f7 2     Excluded 
+other_627 2     Excluded 
+other_636 2     Excluded 
+other_646 2     Excluded 
+other_716 2     Excluded 
+other_74e 2     Excluded 
+other_789 2     Excluded 
+other_7c4 2     Excluded 
+other_7d1 2     Excluded 
+other_7ff 4     Excluded 
+other_800 4     Excluded 
+other_811 2     Excluded 
+other_870 2     Excluded 
+other_8bf 2     Excluded 
+other_8df 2     Excluded 
+other_933 2     Excluded 
+other_94d 2     Excluded 
+other_964 2     Excluded 
+other_971 2     Excluded 
+other_9a3 2     Excluded 
+other_9c0 2     Excluded 
+other_9de 2     Excluded 
+other_9f0 2     Excluded 
+other_a32 2     Excluded 
+other_a33 2     Excluded 
+other_ae3 2     Excluded 
+other_b1e 2     Excluded 
+other_b58 2     Excluded 
+other_b9a 2     Excluded 
+other_bb3 2     Excluded 
+other_be8 2     Excluded 
+other_c00 4     Excluded 
+other_c24 2     Excluded 
+other_c30 2     Excluded 
+other_c5d 2     Excluded 
+other_cfd 2     Excluded 
+other_dbe 2     Excluded 
+other_df8 2     Excluded 
 
 
 Covered bins
 
-NAME     COUNT  AT LEAST 
-mip      143091 1        
-mtval    143302 1        
-mcause   142501 1        
-mepc     142043 1        
-mscratch 142885 1        
-mtvec    144107 1        
-mie      142302 1        
-mstatus  143679 1        
+NAME      COUNT  AT LEAST 
+minstreth 395577 1        
+minstret  393964 1        
+mcycleh   399129 1        
+mcycle    395538 1        
+mip       411150 1        
+mtval     380031 1        
+mcause    384112 1        
+mepc      384067 1        
+mscratch  384794 1        
+mtvec     388828 1        
+mie       382008 1        
+mstatus   412547 1        
 
 
 -------------------------------------------------------------------------------
@@ -728,102 +803,102 @@ Automatically Generated Cross Bins for cx_zimm_op
 Bins
 
 cp_zimm_value cp_csr_op_g8 COUNT AT LEAST 
-val[00]       write        270   1        
-val[00]       clear        18    1        
-val[00]       set          24    1        
-val[01]       write        29    1        
-val[01]       clear        27    1        
-val[01]       set          19    1        
-val[02]       write        40    1        
-val[02]       set          33    1        
-val[02]       clear        30    1        
-val[03]       write        32    1        
-val[03]       set          27    1        
-val[03]       clear        37    1        
-val[04]       write        29    1        
-val[04]       set          26    1        
-val[04]       clear        26    1        
-val[05]       write        31    1        
-val[05]       clear        23    1        
-val[05]       set          33    1        
-val[06]       write        24    1        
-val[06]       clear        19    1        
-val[06]       set          27    1        
-val[07]       write        30    1        
-val[07]       clear        27    1        
-val[07]       set          32    1        
-val[08]       write        259   1        
-val[08]       clear        32    1        
-val[08]       set          30    1        
-val[09]       write        32    1        
-val[09]       set          27    1        
-val[09]       clear        24    1        
-val[0a]       write        34    1        
-val[0a]       clear        28    1        
-val[0a]       set          25    1        
-val[0b]       write        27    1        
-val[0b]       set          32    1        
-val[0b]       clear        32    1        
-val[0c]       write        32    1        
-val[0c]       clear        28    1        
-val[0c]       set          30    1        
-val[0d]       write        37    1        
-val[0d]       set          27    1        
-val[0d]       clear        23    1        
-val[0e]       write        25    1        
-val[0e]       clear        26    1        
-val[0e]       set          19    1        
-val[0f]       write        19    1        
-val[0f]       clear        26    1        
-val[0f]       set          26    1        
-val[10]       write        24    1        
-val[10]       clear        23    1        
-val[10]       set          25    1        
-val[11]       write        28    1        
-val[11]       set          28    1        
-val[11]       clear        24    1        
-val[12]       write        19    1        
-val[12]       clear        20    1        
-val[12]       set          27    1        
-val[13]       write        28    1        
-val[13]       clear        21    1        
-val[13]       set          27    1        
-val[14]       write        21    1        
-val[14]       set          18    1        
-val[14]       clear        23    1        
-val[15]       write        35    1        
-val[15]       set          28    1        
-val[15]       clear        32    1        
-val[16]       write        25    1        
-val[16]       set          37    1        
-val[16]       clear        30    1        
-val[17]       write        30    1        
-val[17]       set          29    1        
-val[17]       clear        30    1        
-val[18]       write        35    1        
-val[18]       clear        23    1        
-val[18]       set          20    1        
-val[19]       write        20    1        
-val[19]       set          22    1        
-val[19]       clear        28    1        
-val[1a]       write        29    1        
-val[1a]       clear        26    1        
-val[1a]       set          26    1        
-val[1b]       write        28    1        
-val[1b]       clear        35    1        
-val[1b]       set          27    1        
-val[1c]       write        39    1        
-val[1c]       clear        28    1        
-val[1c]       set          29    1        
-val[1d]       write        19    1        
-val[1d]       set          23    1        
-val[1d]       clear        13    1        
-val[1e]       write        28    1        
-val[1e]       clear        16    1        
-val[1e]       set          31    1        
-val[1f]       write        84    1        
-val[1f]       set          25    1        
-val[1f]       clear        33    1        
+val[00]       clear        123   1        
+val[00]       set          99    1        
+val[00]       write        139   1        
+val[01]       clear        115   1        
+val[01]       set          104   1        
+val[01]       write        116   1        
+val[02]       clear        107   1        
+val[02]       set          106   1        
+val[02]       write        119   1        
+val[03]       clear        104   1        
+val[03]       set          123   1        
+val[03]       write        128   1        
+val[04]       clear        100   1        
+val[04]       set          109   1        
+val[04]       write        117   1        
+val[05]       clear        107   1        
+val[05]       set          117   1        
+val[05]       write        133   1        
+val[06]       clear        107   1        
+val[06]       set          100   1        
+val[06]       write        131   1        
+val[07]       clear        100   1        
+val[07]       set          104   1        
+val[07]       write        114   1        
+val[08]       clear        96    1        
+val[08]       set          100   1        
+val[08]       write        120   1        
+val[09]       clear        100   1        
+val[09]       set          103   1        
+val[09]       write        120   1        
+val[0a]       clear        111   1        
+val[0a]       set          129   1        
+val[0a]       write        123   1        
+val[0b]       clear        119   1        
+val[0b]       set          98    1        
+val[0b]       write        101   1        
+val[0c]       clear        97    1        
+val[0c]       set          93    1        
+val[0c]       write        127   1        
+val[0d]       clear        111   1        
+val[0d]       set          91    1        
+val[0d]       write        127   1        
+val[0e]       clear        103   1        
+val[0e]       set          97    1        
+val[0e]       write        111   1        
+val[0f]       clear        122   1        
+val[0f]       set          119   1        
+val[0f]       write        125   1        
+val[10]       clear        104   1        
+val[10]       set          100   1        
+val[10]       write        118   1        
+val[11]       clear        114   1        
+val[11]       set          106   1        
+val[11]       write        116   1        
+val[12]       clear        119   1        
+val[12]       set          110   1        
+val[12]       write        103   1        
+val[13]       clear        106   1        
+val[13]       set          109   1        
+val[13]       write        125   1        
+val[14]       clear        98    1        
+val[14]       set          98    1        
+val[14]       write        107   1        
+val[15]       clear        95    1        
+val[15]       set          125   1        
+val[15]       write        114   1        
+val[16]       clear        113   1        
+val[16]       set          101   1        
+val[16]       write        126   1        
+val[17]       clear        113   1        
+val[17]       set          109   1        
+val[17]       write        115   1        
+val[18]       clear        110   1        
+val[18]       set          107   1        
+val[18]       write        125   1        
+val[19]       clear        115   1        
+val[19]       set          124   1        
+val[19]       write        106   1        
+val[1a]       clear        105   1        
+val[1a]       set          104   1        
+val[1a]       write        104   1        
+val[1b]       clear        109   1        
+val[1b]       set          90    1        
+val[1b]       write        125   1        
+val[1c]       clear        118   1        
+val[1c]       set          111   1        
+val[1c]       write        111   1        
+val[1d]       clear        111   1        
+val[1d]       set          105   1        
+val[1d]       write        121   1        
+val[1e]       clear        101   1        
+val[1e]       set          114   1        
+val[1e]       write        118   1        
+val[1f]       clear        129   1        
+val[1f]       set          126   1        
+val[1f]       write        290   1        
 
 
 -------------------------------------------------------------------------------
@@ -833,7 +908,7 @@ Summary for Cross cx_immsel_addr
 
 Samples crossed: cp_imm_sel cp_csr_addr_dup
 CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 16       0         16      100.00          
+Automatically Generated Cross Bins 24       0         24      100.00          
 
 
 Automatically Generated Cross Bins for cx_immsel_addr
@@ -842,21 +917,307 @@ Automatically Generated Cross Bins for cx_immsel_addr
 Bins
 
 cp_imm_sel cp_csr_addr_dup COUNT  AT LEAST 
-imm_sel_1  mtval           300    1        
-imm_sel_1  mepc            300    1        
-imm_sel_1  mip             313    1        
-imm_sel_1  mcause          309    1        
-imm_sel_1  mstatus         812    1        
-imm_sel_1  mtvec           307    1        
-imm_sel_1  mie             306    1        
-imm_sel_1  mscratch        482    1        
-imm_sel_0  mtval           143002 1        
-imm_sel_0  mcause          142192 1        
-imm_sel_0  mip             142778 1        
-imm_sel_0  mepc            141743 1        
-imm_sel_0  mstatus         142867 1        
-imm_sel_0  mscratch        142403 1        
-imm_sel_0  mtvec           143800 1        
-imm_sel_0  mie             141996 1        
+imm_sel_1  minstreth       819    1        
+imm_sel_1  minstret        817    1        
+imm_sel_1  mcycleh         817    1        
+imm_sel_1  mcycle          811    1        
+imm_sel_1  mip             868    1        
+imm_sel_1  mtval           932    1        
+imm_sel_1  mcause          866    1        
+imm_sel_1  mepc            834    1        
+imm_sel_1  mscratch        1636   1        
+imm_sel_1  mtvec           847    1        
+imm_sel_1  mie             804    1        
+imm_sel_1  mstatus         837    1        
+imm_sel_0  minstreth       394758 1        
+imm_sel_0  minstret        393147 1        
+imm_sel_0  mcycleh         398312 1        
+imm_sel_0  mcycle          394727 1        
+imm_sel_0  mip             410282 1        
+imm_sel_0  mtval           379099 1        
+imm_sel_0  mcause          383246 1        
+imm_sel_0  mepc            383233 1        
+imm_sel_0  mscratch        383158 1        
+imm_sel_0  mtvec           387981 1        
+imm_sel_0  mie             381204 1        
+imm_sel_0  mstatus         411710 1        
+
+
+Group : $unit::csr_coverage::cg_csr_addr_op
+
+===============================================================================
+Group : $unit::csr_coverage::cg_csr_addr_op
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/csr_unit/CsrUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::csr_coverage::cg_csr_addr_op
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 16       0         16      100.00  
+Crosses   48       0         48      100.00  
+
+
+Variables for Group  $unit::csr_coverage::cg_csr_addr_op
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_csr_addr 12       0         12      100.00  100  1      1        0                    
+cp_csr_op   4        0         4       100.00  100  1      1        0                    
+
+
+Crosses for Group  $unit::csr_coverage::cg_csr_addr_op
+
+
+CROSS      EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_addr_op 48       0         48      100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_csr_addr
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 12       0         12      100.00  
+
+
+User Defined Bins for cp_csr_addr
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+illegal_001 8     Excluded 
+illegal_007 2     Excluded 
+illegal_008 4     Excluded 
+illegal_010 4     Excluded 
+illegal_020 4     Excluded 
+illegal_026 2     Excluded 
+illegal_038 4     Excluded 
+illegal_080 4     Excluded 
+illegal_0ff 4     Excluded 
+illegal_10c 2     Excluded 
+illegal_12d 2     Excluded 
+illegal_153 2     Excluded 
+illegal_1c2 2     Excluded 
+illegal_1c5 2     Excluded 
+illegal_1fa 2     Excluded 
+illegal_202 2     Excluded 
+illegal_20e 2     Excluded 
+illegal_259 2     Excluded 
+illegal_2bd 2     Excluded 
+illegal_2fc 2     Excluded 
+illegal_351 2     Excluded 
+illegal_400 4     Excluded 
+illegal_429 2     Excluded 
+illegal_477 2     Excluded 
+illegal_493 2     Excluded 
+illegal_4c7 2     Excluded 
+illegal_5f7 2     Excluded 
+illegal_627 2     Excluded 
+illegal_636 2     Excluded 
+illegal_646 2     Excluded 
+illegal_716 2     Excluded 
+illegal_74e 2     Excluded 
+illegal_789 2     Excluded 
+illegal_7c4 2     Excluded 
+illegal_7d1 2     Excluded 
+illegal_7ff 4     Excluded 
+illegal_800 4     Excluded 
+illegal_811 2     Excluded 
+illegal_870 2     Excluded 
+illegal_8bf 2     Excluded 
+illegal_8df 2     Excluded 
+illegal_933 2     Excluded 
+illegal_94d 2     Excluded 
+illegal_964 2     Excluded 
+illegal_971 2     Excluded 
+illegal_9a3 2     Excluded 
+illegal_9c0 2     Excluded 
+illegal_9de 2     Excluded 
+illegal_9f0 2     Excluded 
+illegal_a32 2     Excluded 
+illegal_a33 2     Excluded 
+illegal_ae3 2     Excluded 
+illegal_b1e 2     Excluded 
+illegal_b58 2     Excluded 
+illegal_b9a 2     Excluded 
+illegal_bb3 2     Excluded 
+illegal_be8 2     Excluded 
+illegal_c00 4     Excluded 
+illegal_c24 2     Excluded 
+illegal_c30 2     Excluded 
+illegal_c5d 2     Excluded 
+illegal_cfd 2     Excluded 
+illegal_dbe 2     Excluded 
+illegal_df8 2     Excluded 
+
+
+Covered bins
+
+NAME      COUNT  AT LEAST 
+minstreth 395577 1        
+minstret  393964 1        
+mcycleh   399129 1        
+mcycle    395538 1        
+mip       411150 1        
+mtval     380031 1        
+mcause    384112 1        
+mepc      384067 1        
+mscratch  384794 1        
+mtvec     388828 1        
+mie       382008 1        
+mstatus   412547 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_csr_op
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        0         4       100.00  
+
+
+User Defined Bins for cp_csr_op
+
+
+Bins
+
+NAME  COUNT   AT LEAST 
+clear 1175097 1        
+set   1175657 1        
+write 2360975 1        
+noop  192     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_addr_op
+
+
+Samples crossed: cp_csr_addr cp_csr_op
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 48       0         48      100.00          
+
+
+Automatically Generated Cross Bins for cx_addr_op
+
+
+Bins
+
+cp_csr_addr cp_csr_op COUNT  AT LEAST 
+minstreth   clear     98061  1        
+minstreth   set       98295  1        
+minstreth   write     199205 1        
+minstreth   noop      16     1        
+minstret    clear     98658  1        
+minstret    set       97771  1        
+minstret    write     197519 1        
+minstret    noop      16     1        
+mcycleh     clear     97791  1        
+mcycleh     set       102570 1        
+mcycleh     write     198752 1        
+mcycleh     noop      16     1        
+mcycle      clear     98134  1        
+mcycle      set       98656  1        
+mcycle      write     198732 1        
+mcycle      noop      16     1        
+mip         clear     102940 1        
+mip         set       103263 1        
+mip         write     204931 1        
+mip         noop      16     1        
+mtval       clear     95799  1        
+mtval       set       94735  1        
+mtval       write     189481 1        
+mtval       noop      16     1        
+mcause      clear     96185  1        
+mcause      set       96410  1        
+mcause      write     191501 1        
+mcause      noop      16     1        
+mepc        clear     95695  1        
+mepc        set       96400  1        
+mepc        write     191956 1        
+mepc        noop      16     1        
+mscratch    clear     97059  1        
+mscratch    set       96086  1        
+mscratch    write     191633 1        
+mscratch    noop      16     1        
+mtvec       clear     97978  1        
+mtvec       set       97175  1        
+mtvec       write     193659 1        
+mtvec       noop      16     1        
+mie         clear     96634  1        
+mie         set       95593  1        
+mie         write     189765 1        
+mie         noop      16     1        
+mstatus     clear     100136 1        
+mstatus     set       98668  1        
+mstatus     write     213727 1        
+mstatus     noop      16     1        
+
+
+Group : $unit::csr_coverage::cg_mtvec_mode_req
+
+===============================================================================
+Group : $unit::csr_coverage::cg_mtvec_mode_req
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/block_level/csr_unit/CsrUnit_coverage.sv
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   $unit::csr_coverage::cg_mtvec_mode_req
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 3        0         3       100.00  
+
+
+Variables for Group  $unit::csr_coverage::cg_mtvec_mode_req
+
+
+VARIABLE    EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mode_req 3        0         3       100.00  100  1      1        0                    
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mode_req
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for cp_mode_req
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+reserved_req 13364 1        
+vectored_req 6994  1        
+direct       6891  1        
 
 

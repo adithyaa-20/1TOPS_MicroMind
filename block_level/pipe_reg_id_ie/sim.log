@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie/./simv_ide -no_save -cm line+cond+fsm+tgl+branch+assert -cm_hier coverage_exclude.cfg -cm_name ide_regression_v1 +UVM_TESTNAME=IdIeRegister_regression_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=50000,NO +ntb_random_seed=1 -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 22 09:14 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug 29 15:29 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -58,10 +58,9 @@ uvm_test_top               IdIeRegister_regression_test  -     @348
 --------------------------------------------------------------------
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 2775000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO IdIeRegister_coverage.sv(87) @ 2775000: uvm_test_top.env.coverage [COV_SUMMARY] cg_control=100.00%  cg_fields=98.61%  cg_rd_boundary=100.00%
-UVM_INFO IdIeRegister_scoreboard.sv(132) @ 2775000: uvm_test_top.env.scoreboard [SB_SUMMARY] Checked=274  Mismatches=0
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 2775000: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 2935000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO IdIeRegister_coverage.sv(97) @ 2935000: uvm_test_top.env.coverage [COV_SUMMARY] cg_control=96.88%  cg_fields=98.78%  cg_rd_boundary=100.00%
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 2935000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -72,11 +71,11 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 2775000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 2935000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :    9
+UVM_INFO :    8
 UVM_WARNING :    0
 UVM_ERROR :    0
 UVM_FATAL :    0
@@ -84,7 +83,6 @@ UVM_FATAL :    0
 [COV_SUMMARY]     1
 [NO_DPI_TSTNAME]     1
 [RNTST]     1
-[SB_SUMMARY]     1
 [TEST_DONE]     1
 [UVM/COMP/NAMECHECK]     1
 [UVM/RELNOTES]     1
@@ -92,12 +90,12 @@ UVM_FATAL :    0
 [UVMTOP]     1
 
 $finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time              2775000
+$finish at simulation time              2935000
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 2775000 ps
-CPU Time:      0.170 seconds;       Data structure size:   0.6Mb
-Wed Jul 22 09:14:03 2026
+Time: 2935000 ps
+CPU Time:      0.180 seconds;       Data structure size:   0.6Mb
+Sat Aug 29 15:29:53 2026

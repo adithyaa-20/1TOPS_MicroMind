@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/block_level/data_bus/./simv_databus -no_save -cm line+cond+fsm+tgl+branch+assert -cm_name half_load_test_v1 +UVM_TESTNAME=half_load_test +UVM_VERBOSITY=UVM_LOW +UVM_TIMEOUT=500000000,YES -l sim_half_load_test.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug  7 15:06 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Nov 15 14:37 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -24,6 +24,7 @@ UVM-1.2.Synopsys
 
       (Specify +UVM_NO_RELNOTES to turn off this notice)
 
+CANARY_DATABUS_V8 file=DataBus_AXI4Lite_tb_top.dut compiled_at_0
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(463) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
 UVM_INFO @ 0: reporter [RNTST] Running test half_load_test...
 *Verdi* Loading libsscore_vcs202303.so
@@ -91,14 +92,17 @@ uvm_test_top               half_load_test            -     @352
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_traversal.svh(279) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 65: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=103fe5d8 funct3=1 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=103fe5d8 rdata=57f937a0 funct3=001
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 105: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=105 item_id=1269 load_data=37a0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 105: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=105 item_id=1269 load_data=37a0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 105: uvm_test_top.env.sb [SB_DEBUG] POP addr=103fe5d8 r_txn=1 w_txn=0 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 115: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=efbbe5de funct3=1 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=efbbe5de rdata=2f2ae29a funct3=001
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 155: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=155 item_id=1295 load_data=2f2a
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 155: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=155 item_id=1295 load_data=2f2a
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 155: uvm_test_top.env.sb [SB_DEBUG] POP addr=efbbe5de r_txn=1 w_txn=0 qsize_after=0
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(71) @ 165: uvm_test_top.env.sb [SB_DEBUG] PUSH addr=fe77eabc funct3=101 mem_r=1 mem_wr=0 qsize=1
+[DRD] araddr=fe77eabc rdata=e97ca658 funct3=101
 UVM_INFO DataBus_AXI4Lite_monitor.sv(99) @ 205: uvm_test_top.env.req_agt.mon [DBG_RACE] MON_SET time=205 item_id=1319 load_data=a658
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(112) @ 205: uvm_test_top.env.sb [DBG_RACE] SB_POP  time=205 item_id=1319 load_data=a658
 UVM_INFO DataBus_AXI4Lite_scoreboard.sv(114) @ 205: uvm_test_top.env.sb [SB_DEBUG] POP addr=fe77eabc r_txn=1 w_txn=0 qsize_after=0
@@ -147,4 +151,4 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 315
 CPU Time:      0.170 seconds;       Data structure size:   0.7Mb
-Fri Aug  7 15:06:23 2026
+Sun Nov 15 14:37:29 2026

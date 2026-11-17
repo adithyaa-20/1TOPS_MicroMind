@@ -733,9 +733,9 @@ simv_databus
 DataBus_AXI4Lite.v
 DataBus_AXI4Lite_assertion.sv
 DataBus_AXI4Lite_tb_top.sv
-41
+51
 which_declare=declare -f
-XDG_SESSION_ID=23
+XDG_SESSION_ID=39
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -755,9 +755,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/0
-SSH_CONNECTION=127.0.0.1 58780 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 58780 22
+SSH_TTY=/dev/pts/1
+SSH_CONNECTION=127.0.0.1 58076 127.0.0.1 22
+SSH_CLIENT=127.0.0.1 58076 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -766,6 +766,9 @@ SELINUX_ROLE_REQUESTED=
 SELINUX_LEVEL_REQUESTED=
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
+RISCV_OBJCOPY=/home/tops/riscv/bin/riscv32-unknown-elf-objcopy
+RISCV_GCC=/home/tops/riscv/bin/riscv32-unknown-elf-gcc
 RISCV=/home/tops/riscv
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
@@ -773,23 +776,30 @@ LC_ALL=C
 HISTCONTROL=ignoredups
 GDK_BACKEND=x11
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-eIKfGvEPim,guid=68d737470e4e20c7c6a90b2f6a75a6e1
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-DlcrrmeHhx,guid=ee327545ecc66f2e477cb5ae6af9750d
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
 197
-1785126256 DataBus_AXI4Lite_test.sv
+1793338803 DataBus_AXI4Lite_test.sv
 1784908483 DataBus_AXI4Lite_env.sv
-1784998592 DataBus_AXI4Lite_scoreboard.sv
-1785126422 DataBus_AXI4Lite_coverage.sv
-1785126201 DataBus_AXI4Lite_seq.sv
+1793339111 DataBus_AXI4Lite_scoreboard.sv
+1787979977 DataBus_AXI4Lite_coverage.sv
+1793338803 DataBus_AXI4Lite_seq.sv
 1784886061 DataBus_AXI4Lite_agent.sv
-1785036284 DataBus_AXI4Lite_monitor.sv
+1786944469 DataBus_AXI4Lite_monitor.sv
 1785124385 DataBus_AXI4Lite_driver.sv
 1784886096 DataBus_AXI4Lite_sequencer.sv
 1785086001 DataBus_AXI4Lite_seq_item.sv
-1784863516 DataBus_AXI4Lite_if.sv
-1784863211 header.vh
+1786944641 DataBus_AXI4Lite_if.sv
+1789463531 header.vh
 1773815408 ../common_riscv.sv/riscv_base_assertions.sv
 1773815408 ../common_riscv.sv/riscv_base_test.sv
 1773815408 ../common_riscv.sv/riscv_base_env.sv
@@ -963,9 +973,9 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_global_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_version_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh
-1785125484 DataBus_AXI4Lite_tb_top.sv
-1784863131 DataBus_AXI4Lite_assertion.sv
-1784876926 DataBus_AXI4Lite.v
+1786944641 DataBus_AXI4Lite_tb_top.sv
+1786693316 DataBus_AXI4Lite_assertion.sv
+1794733621 DataBus_AXI4Lite.v
 1773898034 ../common_riscv.sv/riscv_pkg.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
@@ -982,5 +992,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1786095365 simv_databus.daidir
+1794733638 simv_databus.daidir
 -1 partitionlib

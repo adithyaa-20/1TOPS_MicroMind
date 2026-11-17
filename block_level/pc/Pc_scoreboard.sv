@@ -67,11 +67,11 @@ class Pc_scoreboard extends uvm_scoreboard;
         // one extra cycle at this boundary that the 1-item prediction model
         // isn't aware of. Resync from the actual value instead of erroring.
         if (have_prev && !(prev_rst_n == 1'b0 && item.rst_n == 1'b1)) begin
-            if (item.pc_current !== predicted_pc) begin
+            if (item.pc_current !== (item.rst_n ? predicted_pc : {`PC_WIDTH{1'b0}})) begin
                 mismatch_count++;
                 `uvm_error("SB_MISMATCH",
                     $sformatf("pc_current mismatch: exp=%0h act=%0h",
-                              predicted_pc, item.pc_current))
+                              (item.rst_n ? predicted_pc : {`PC_WIDTH{1'b0}}), item.pc_current))
             end else begin
                 match_count++;
             end
@@ -80,9 +80,6 @@ class Pc_scoreboard extends uvm_scoreboard;
         // Predict pc_current for the *next* sampled item
         if (!item.rst_n) begin
             predicted_pc = '0;
-        end else if (prev_rst_n == 1'b0) begin
-            // Just came out of reset boundary artifact - resync from actual
-            predicted_pc = item.pc_current;
         end else if (item.pc_freeze || item.buffer_full) begin
             predicted_pc = item.pc_current;
         end else begin

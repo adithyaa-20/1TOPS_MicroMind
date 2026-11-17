@@ -113,11 +113,12 @@ class InstructionDecoder_scoreboard extends uvm_scoreboard;
             imm     = inst_out[31:7];
         end
         else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
+            op_code = inst_out[6:0];
             fn_3 = inst_out[14:12];
             rd   = inst_out[11:7];
 
             if (fn_3 == `FUNCT3_0) begin
-                
+
 
                 if (inst_out[31:20] == 12'h000)
                     ecall = 1'b1;
@@ -127,21 +128,29 @@ class InstructionDecoder_scoreboard extends uvm_scoreboard;
                     mret = 1'b1;
             end
             else if (fn_3 == `FUNCT3_1 || fn_3 == `FUNCT3_2 || fn_3 == `FUNCT3_3) begin
-                
+
                 rs_1        = inst_out[19:15];
-                
+
                 csr_enable  = 1'b1;
                 csr_imm_sel = 1'b0;
             end
             else if (fn_3 == `FUNCT3_5 || fn_3 == `FUNCT3_6 || fn_3 == `FUNCT3_7) begin
-                
+
                 zimm        = inst_out[19:15];
-                
+
                 csr_enable  = 1'b1;
                 csr_imm_sel = 1'b1;
             end
             else
                 illegal_inst = 1'b1;
+        end
+        else if (inst_out[6:0] == `OPCODE_FENCE) begin
+            // FENCE / FENCE.I (MISC-MEM). Architectural NOP in this
+            // RTL: op_code and fn_3 are populated, illegal_inst stays
+            // 0, and rs_1/rs_2/rd/imm are left at their zero defaults
+            // above (the RTL never reassigns them for this opcode).
+            op_code = inst_out[6:0];
+            fn_3    = inst_out[14:12];
         end
         else begin
             illegal_inst = 1'b1;
