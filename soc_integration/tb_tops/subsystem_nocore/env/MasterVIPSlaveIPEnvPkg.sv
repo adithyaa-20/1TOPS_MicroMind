@@ -18,6 +18,7 @@ package MasterVIPSlaveIPEnvPkg;
   `include "MasterVIPSlaveIPEnvConfig.sv"
   `include "MasterVIPSlaveIPVirtualSequencer.sv"
   `include "MasterVIPSlaveIPScoreboard.sv"
+  `include "MemMapDecodeChecker.sv"
   `include "MasterVIPSlaveIPEnv.sv"
   `include "SubsystemFunctionalCoverage.sv"
 

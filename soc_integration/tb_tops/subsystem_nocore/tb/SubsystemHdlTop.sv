@@ -20,9 +20,13 @@ module SubsystemHdlTop;
   bit clk_i;
   bit rst_ni;
 
+  // Verification-only APB decode interface
+  memmap_decode_if memmap_if(clk_i);
+
   initial begin
     $display("SUBSYSTEM_NOCORE_HDLTOP");
   end
+
 
   initial begin
     clk_i = 1'b0;
@@ -157,6 +161,22 @@ module SubsystemHdlTop;
     .i2c_sda_o         (                    ),
     .i2c_sda_oe_o      (                    )
   );
+
+  // Verification-only observation of peripheral decode.
+  assign memmap_if.rst_n   = rst_ni;
+  assign memmap_if.paddr   = dut.i_periph.apb_paddr;
+  assign memmap_if.psel    = dut.i_periph.apb_psel;
+  assign memmap_if.penable = dut.i_periph.apb_penable;
+  assign memmap_if.pready  = dut.i_periph.apb_pready;
+  assign memmap_if.selects = {
+    dut.i_periph.sel_clint,
+    dut.i_periph.sel_plic,
+    dut.i_periph.sel_timer,
+    dut.i_periph.sel_i2c,
+    dut.i_periph.sel_spi,
+    dut.i_periph.sel_gpio,
+    dut.i_periph.sel_uart
+  };
 
 endmodule : SubsystemHdlTop
 

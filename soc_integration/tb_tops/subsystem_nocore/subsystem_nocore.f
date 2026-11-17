@@ -86,6 +86,7 @@ ${AXI4LITE_SLAVE}/src/axi4LiteSlaveEnv/Axi4LiteSlaveAgentBFM.sv
 +incdir+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/test/
 +incdir+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/
 
+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/memmap_decode_if.sv
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/env/MasterVIPSlaveIPEnvPkg.sv
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/virtualSequences/SubsystemVirtualSeqPkg.sv
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/virtualSequences/MasterVIPSlaveIPVirtualSeqPkg.sv

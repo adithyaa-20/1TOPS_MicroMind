@@ -6,6 +6,8 @@ module SubsystemHvlTop;
   import uvm_pkg::*;
 
   initial begin : START_TEST
+    uvm_config_db#(virtual memmap_decode_if)::set(
+      null, "*", "memmap_decode_vif", SubsystemHdlTop.memmap_if);
     run_test("SubsystemSmokeTest");
   end
 

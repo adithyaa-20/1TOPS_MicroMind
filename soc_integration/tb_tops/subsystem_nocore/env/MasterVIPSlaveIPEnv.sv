@@ -14,7 +14,15 @@ class MasterVIPSlaveIPEnv extends uvm_env;
   Axi4LiteMasterEnvConfig axi4LiteMasterEnvConfig;
   Axi4LiteSlaveEnvConfig axi4LiteSlaveEnvConfig;
 
+
+  // Memory Map Decode Verification FIFOs
+  uvm_tlm_analysis_fifo #(Axi4LiteMasterWriteTransaction) memmap_write_addr_fifo;
+  uvm_tlm_analysis_fifo #(Axi4LiteMasterWriteTransaction) memmap_write_resp_fifo;
+  uvm_tlm_analysis_fifo #(Axi4LiteMasterReadTransaction)  memmap_read_addr_fifo;
+  uvm_tlm_analysis_fifo #(Axi4LiteMasterReadTransaction)  memmap_read_data_fifo;
+
   MasterVIPSlaveIPScoreboard masterVIPSlaveIPScoreboard;
+  MemMapDecodeChecker memMapDecodeChecker;
 
   extern function new(string name = "MasterVIPSlaveIPEnv", uvm_component parent = null);
   extern virtual function void build_phase(uvm_phase phase);
@@ -55,6 +63,15 @@ function void MasterVIPSlaveIPEnv::build_phase(uvm_phase phase);
      masterVIPSlaveIPScoreboard = MasterVIPSlaveIPScoreboard::type_id::create("masterVIPSlaveIPScoreboard",this); 
    end
   
+
+  memMapDecodeChecker = MemMapDecodeChecker::type_id::create("memMapDecodeChecker", this);
+
+  // Create Memory Map Verification FIFOs
+  memmap_write_addr_fifo = new("memmap_write_addr_fifo", this);
+  memmap_write_resp_fifo = new("memmap_write_resp_fifo", this);
+  memmap_read_addr_fifo  = new("memmap_read_addr_fifo", this);
+  memmap_read_data_fifo  = new("memmap_read_data_fifo", this);
+
 endfunction : build_phase
 
 function void MasterVIPSlaveIPEnv::connect_phase(uvm_phase phase);
@@ -77,6 +94,17 @@ function void MasterVIPSlaveIPEnv::connect_phase(uvm_phase phase);
       axi4LiteSlaveEnv.axi4LiteSlaveEnvReadAddressAnalysisPort.connect(masterVIPSlaveIPScoreboard.axi4LiteSlaveReadEnvAddressFIFO.analysis_export);
       axi4LiteSlaveEnv.axi4LiteSlaveEnvReadDataAnalysisPort.connect(masterVIPSlaveIPScoreboard.axi4LiteSlaveReadEnvDataFIFO.analysis_export);
     end
+
+
+  // Connect master AVIP analysis ports to Memory Map FIFOs
+  axi4LiteMasterEnv.axi4LiteMasterEnvWriteAddressAnalysisPort.connect(
+      memmap_write_addr_fifo.analysis_export);
+  axi4LiteMasterEnv.axi4LiteMasterEnvWriteResponseAnalysisPort.connect(
+      memmap_write_resp_fifo.analysis_export);
+  axi4LiteMasterEnv.axi4LiteMasterEnvReadAddressAnalysisPort.connect(
+      memmap_read_addr_fifo.analysis_export);
+  axi4LiteMasterEnv.axi4LiteMasterEnvReadDataAnalysisPort.connect(
+      memmap_read_data_fifo.analysis_export);
 
 endfunction : connect_phase
 
