@@ -1,0 +1,23 @@
+##Data Import Section
+
+read_file -type verilog header.vh
+#BackRefFile:/home/tops/1TOPS_MicroMind/riscv_top/RiscvTop.prj #LineNumber:3
+read_file -type verilog core_memory_pkg.sv
+#BackRefFile:/home/tops/1TOPS_MicroMind/riscv_top/RiscvTop.prj #LineNumber:4
+read_file -type verilog RiscvTop.sv
+#BackRefFile:/home/tops/1TOPS_MicroMind/riscv_top/RiscvTop.prj #LineNumber:5
+read_file -type sgdc RiscvTop.sgdc
+read_file -type waiver ./RiscvTop/RiscvTop/lint/lint_rtl/RiscvTop_waiver_file.awl
+
+##Common Options Section
+
+set_option enableSV yes
+set_option enableSV09 yes
+set_option top RiscvTop
+set_option projectwdir .
+
+
+##Goal Setup Section
+
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+

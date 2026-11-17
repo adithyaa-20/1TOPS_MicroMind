@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Module List</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.treetable.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.treetable.js"></script>
+<script type="text/javascript" src="js/.colResizable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    }  });
+  $("#hierarchyTable tbody tr").mousedown(function() {
+    $("tr.selected").removeClass("selected");
+    $("td.selected").removeClass("selected");
+    $(this).addClass("selected");
+    $(this).children().addClass("selected");
+  });
+  $("tr[data-tt-id='hierarchyTable_root']").each(function () {
+    $(this).attr("style", "display:none");
+  });
+  $("tr[data-tt-parent-id='hierarchyTable_root']").each(function () {
+    $(this).attr("style", "display:table-row");
+    $("#hierarchyTable").treetable("expandNode", $(this).attr("data-tt-id"));
+  });
+  $("table").colResizable({    liveDrag:true,
+    fixed:false,
+    draggingClass:"dragging"
+  });
+});
+function expandAll() {
+  $("#hierarchyTable").treetable("expandAll");
+}
+function collapseAll() {
+  if ($("tr[data-tt-parent-id='hierarchyTable_root']").length > 0) {
+    $("tr[data-tt-parent-id='hierarchyTable_root']").each(function () {
+      var nodeId = $(this).attr("data-tt-id");
+      var node = $("#hierarchyTable").treetable("node", nodeId);
+      $("#hierarchyTable").treetable("collapseNodeRecursive", node);
+    });
+  } else {
+    $("#hierarchyTable").treetable("collapseAll");
+  }
+}
+</script>
+</head>
+<body><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Design Module List</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | groups | <a href="tests.html" ><b>tests</b></a> | asserts</div>
+
+</div>
+<div class="ui-layout-center">
+<b>Total Module Definition Coverage Summary</b>&nbsp;<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td nowrap width=65>SCORE</td><td nowrap width=65>LINE</td><td nowrap width=65>COND</td><td nowrap width=65>TOGGLE</td><td nowrap width=65>FSM</td><td nowrap width=65>BRANCH</td></tr><tr>
+<td class="s8 cl rt"> 86.01</td>
+<td class="s9 cl rt"> 91.07</td>
+<td class="s9 cl rt"> 93.54</td>
+<td class="s8 cl rt"> 80.32</td>
+<td class="s7 cl rt"> 78.57</td>
+<td class="s8 cl rt"> 86.53</td>
+</tr></table><br clear=all>
+<br clear=all>
+Total modules in report: 23<hr>
+<table class="noborder">
+  <tr>
+    <td class="noborder"><input type="button" value="Expand All" onClick="expandAll()"></td>
+    <td class="noborder"><input type="button" value="Collapse All" onClick="collapseAll()"></td>
+  </tr>
+</table>
+<table id="hierarchyTable" border="0" cellpadding="0" cellspacing="0" class="sortable">
+  <thead class="table-header">
+    <tr>
+<th class="alfsrt">NAME</th><th>SCORE</th><th>LINE</th><th>COND</th><th>TOGGLE</th><th>FSM</th><th>BRANCH</th>    </tr>
+  </thead>
+  <tbody>
+    <tr data-tt-id="hierarchyTable_root">
+<td></td><td></td><td></td><td></td><td></td><td></td><td></td>    </tr>
+    <tr data-tt-id="mod_15" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_TrapHandler"></a>
+<a href="mod15.html" >TrapHandler</a></td>
+<td class="s5 cl rt"> 59.98</td>
+<td class="s5 cl rt"><a href="mod15.html#Line" > 51.33</a></td>
+<td class="s7 cl rt"><a href="mod15.html#Cond" > 77.78</a></td>
+<td class="s6 cl rt"><a href="mod15.html#Toggle" > 64.65</a></td>
+<td class="wht cl rt"></td>
+<td class="s4 cl rt"><a href="mod15.html#Branch" > 46.15</a></td>
+    </tr>
+    <tr data-tt-id="mod_8" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_CsrUnit"></a>
+<a href="mod8.html" >CsrUnit</a></td>
+<td class="s7 cl rt"> 76.70</td>
+<td class="s9 cl rt"><a href="mod8.html#Line" > 94.67</a></td>
+<td class="s7 cl rt"><a href="mod8.html#Cond" > 75.00</a></td>
+<td class="s4 cl rt"><a href="mod8.html#Toggle" > 49.94</a></td>
+<td class="wht cl rt"></td>
+<td class="s8 cl rt"><a href="mod8.html#Branch" > 87.18</a></td>
+    </tr>
+    <tr data-tt-id="mod_1" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_InstructionFetchUnit"></a>
+<a href="mod1.html" >InstructionFetchUnit</a></td>
+<td class="s7 cl rt"> 77.93</td>
+<td class="s8 cl rt"><a href="mod1.html#Line" > 86.67</a></td>
+<td class="s8 cl rt"><a href="mod1.html#Cond" > 83.33</a></td>
+<td class="s6 cl rt"><a href="mod1.html#Toggle" > 64.66</a></td>
+<td class="s7 cl rt"><a href="mod1.html#FSM" > 75.00</a></td>
+<td class="s8 cl rt"><a href="mod1.html#Branch" > 80.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_6" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_HazardUnit"></a>
+<a href="mod6.html" >HazardUnit</a></td>
+<td class="s7 cl rt"> 79.95</td>
+<td class="s6 cl rt"><a href="mod6.html#Line" > 68.63</a></td>
+<td class="s10 cl rt"><a href="mod6.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod6.html#Toggle" > 94.03</a></td>
+<td class="wht cl rt"></td>
+<td class="s5 cl rt"><a href="mod6.html#Branch" > 57.14</a></td>
+    </tr>
+    <tr data-tt-id="mod_25" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_FetchStage"></a>
+<a href="mod25.html" >FetchStage</a></td>
+<td class="s8 cl rt"> 83.21</td>
+<td class="s10 cl rt"><a href="mod25.html#Line" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s6 cl rt"><a href="mod25.html#Toggle" > 66.42</a></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+    </tr>
+    <tr data-tt-id="mod_12" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_Pc"></a>
+<a href="mod12.html" >Pc</a></td>
+<td class="s8 cl rt"> 83.51</td>
+<td class="s10 cl rt"><a href="mod12.html#Line" >100.00</a></td>
+<td class="s7 cl rt"><a href="mod12.html#Cond" > 75.00</a></td>
+<td class="s5 cl rt"><a href="mod12.html#Toggle" > 59.05</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod12.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_18" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_PrefetchBuffer"></a>
+<a href="mod18.html" >PrefetchBuffer</a></td>
+<td class="s8 cl rt"> 85.48</td>
+<td class="s9 cl rt"><a href="mod18.html#Line" > 96.00</a></td>
+<td class="s8 cl rt"><a href="mod18.html#Cond" > 83.33</a></td>
+<td class="s7 cl rt"><a href="mod18.html#Toggle" > 72.57</a></td>
+<td class="wht cl rt"></td>
+<td class="s9 cl rt"><a href="mod18.html#Branch" > 90.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_0" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_ExecuteStage"></a>
+<a href="mod0.html" >ExecuteStage</a></td>
+<td class="s8 cl rt"> 87.09</td>
+<td class="s10 cl rt"><a href="mod0.html#Line" >100.00</a></td>
+<td class="s8 cl rt"><a href="mod0.html#Cond" > 82.14</a></td>
+<td class="s9 cl rt"><a href="mod0.html#Toggle" > 93.47</a></td>
+<td class="wht cl rt"></td>
+<td class="s7 cl rt"><a href="mod0.html#Branch" > 72.73</a></td>
+    </tr>
+    <tr data-tt-id="mod_13" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_DataBus_AXI4Lite"></a>
+<a href="mod13.html" >DataBus_AXI4Lite</a></td>
+<td class="s8 cl rt"> 88.36</td>
+<td class="s9 cl rt"><a href="mod13.html#Line" > 96.23</a></td>
+<td class="s8 cl rt"><a href="mod13.html#Cond" > 89.09</a></td>
+<td class="s9 cl rt"><a href="mod13.html#Toggle" > 97.93</a></td>
+<td class="s8 cl rt"><a href="mod13.html#FSM" > 80.00</a></td>
+<td class="s7 cl rt"><a href="mod13.html#Branch" > 78.57</a></td>
+    </tr>
+    <tr data-tt-id="mod_22" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_IfIdRegister"></a>
+<a href="mod22.html" >IfIdRegister</a></td>
+<td class="s8 cl rt"> 88.38</td>
+<td class="s10 cl rt"><a href="mod22.html#Line" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s6 cl rt"><a href="mod22.html#Toggle" > 65.14</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod22.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_7" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_ResultMux"></a>
+<a href="mod7.html" >ResultMux</a></td>
+<td class="s8 cl rt"> 89.94</td>
+<td class="s8 cl rt"><a href="mod7.html#Line" > 88.89</a></td>
+<td class="wht cl rt"></td>
+<td class="s9 cl rt"><a href="mod7.html#Toggle" > 93.44</a></td>
+<td class="wht cl rt"></td>
+<td class="s8 cl rt"><a href="mod7.html#Branch" > 87.50</a></td>
+    </tr>
+    <tr data-tt-id="mod_11" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_RiscvTop"></a>
+<a href="mod11.html" >RiscvTop</a></td>
+<td class="s9 cl rt"> 94.31</td>
+<td class="s10 cl rt"><a href="mod11.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod11.html#Cond" >100.00</a></td>
+<td class="s7 cl rt"><a href="mod11.html#Toggle" > 77.24</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod11.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_4" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_ControlUnit"></a>
+<a href="mod4.html" >ControlUnit</a></td>
+<td class="s9 cl rt"> 94.72</td>
+<td class="s9 cl rt"><a href="mod4.html#Line" > 94.92</a></td>
+<td class="s9 cl rt"><a href="mod4.html#Cond" > 94.74</a></td>
+<td class="s10 cl rt"><a href="mod4.html#Toggle" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s8 cl rt"><a href="mod4.html#Branch" > 89.23</a></td>
+    </tr>
+    <tr data-tt-id="mod_17" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_MulDivUnit"></a>
+<a href="mod17.html" >MulDivUnit</a></td>
+<td class="s9 cl rt"> 95.69</td>
+<td class="s9 cl rt"><a href="mod17.html#Line" > 96.79</a></td>
+<td class="s9 cl rt"><a href="mod17.html#Cond" > 98.15</a></td>
+<td class="s9 cl rt"><a href="mod17.html#Toggle" > 98.83</a></td>
+<td class="wht cl rt"></td>
+<td class="s8 cl rt"><a href="mod17.html#Branch" > 89.01</a></td>
+    </tr>
+    <tr data-tt-id="mod_9" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_InstructionDecoder"></a>
+<a href="mod9.html" >InstructionDecoder</a></td>
+<td class="s9 cl rt"> 95.75</td>
+<td class="s9 cl rt"><a href="mod9.html#Line" > 97.80</a></td>
+<td class="s9 cl rt"><a href="mod9.html#Cond" > 97.73</a></td>
+<td class="s9 cl rt"><a href="mod9.html#Toggle" > 98.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s8 cl rt"><a href="mod9.html#Branch" > 89.47</a></td>
+    </tr>
+    <tr data-tt-id="mod_20" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_IdIeRegister"></a>
+<a href="mod20.html" >IdIeRegister</a></td>
+<td class="s9 cl rt"> 96.19</td>
+<td class="s10 cl rt"><a href="mod20.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod20.html#Cond" >100.00</a></td>
+<td class="s8 cl rt"><a href="mod20.html#Toggle" > 84.77</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod20.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_23" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_LsbClear"></a>
+<a href="mod23.html" >LsbClear</a></td>
+<td class="s9 cl rt"> 99.06</td>
+<td class="s10 cl rt"><a href="mod23.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod23.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod23.html#Toggle" > 97.18</a></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+    </tr>
+    <tr data-tt-id="mod_24" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_DecodeStage"></a>
+<a href="mod24.html" >DecodeStage</a></td>
+<td class="s9 cl rt"> 99.58</td>
+<td class="s10 cl rt"><a href="mod24.html#Line" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s9 cl rt"><a href="mod24.html#Toggle" > 99.16</a></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+    </tr>
+    <tr data-tt-id="mod_19" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_RegisterFile"></a>
+<a href="mod19.html" >RegisterFile</a></td>
+<td class="s9 cl rt"> 99.89</td>
+<td class="s10 cl rt"><a href="mod19.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod19.html#Cond" >100.00</a></td>
+<td class="s9 cl rt"><a href="mod19.html#Toggle" > 99.56</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod19.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_5" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_PcSrcCtrlUnit"></a>
+<a href="mod5.html" >PcSrcCtrlUnit</a></td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt"><a href="mod5.html#Line" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod5.html#Toggle" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod5.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_14" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_ExtendUnit"></a>
+<a href="mod14.html" >ExtendUnit</a></td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt"><a href="mod14.html#Line" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod14.html#Toggle" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod14.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_16" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_AluUnit"></a>
+<a href="mod16.html" >AluUnit</a></td>
+<td class="s10 cl rt">100.00</td>
+<td class="s10 cl rt"><a href="mod16.html#Line" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod16.html#Cond" >100.00</a></td>
+<td class="s10 cl rt"><a href="mod16.html#Toggle" >100.00</a></td>
+<td class="wht cl rt"></td>
+<td class="s10 cl rt"><a href="mod16.html#Branch" >100.00</a></td>
+    </tr>
+    <tr data-tt-id="mod_10" data-tt-parent-id="hierarchyTable_root">
+<td class="wordwrap min-width"><a name="tag_arch_test_tb"></a>
+<a href="mod10.html" >arch_test_tb</a></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+<td class="wht cl rt"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+
+<script>
+$("#hierarchyTable").treetable({ expandable: true });
+</script>
+</body>
+</html>

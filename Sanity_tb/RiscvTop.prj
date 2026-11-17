@@ -1,0 +1,11 @@
+set_option enableSV yes
+set_option enableSV09 yes
+read_file -type verilog  header.vh
+read_file -type verilog  core_memory_pkg.sv
+read_file -type verilog  RiscvTop.sv
+set_option top RiscvTop
+set_option projectwdir .
+read_file -type sgdc RiscvTop.sgdc
+read_file -type waiver ./RiscvTop/RiscvTop/lint/lint_rtl/RiscvTop_waiver_file.awl
+current_methodology $SPYGLASS_HOME/GuideWare/latest/block/rtl_handoff
+current_goal lint/lint_rtl -top RiscvTop

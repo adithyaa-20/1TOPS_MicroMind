@@ -1,0 +1,81 @@
++lint=TFIPC-L +incdir+. +incdir+/home/tops/1TOPS_MicroMind/stage_level/fetch_stage \
++incdir+/home/tops/1TOPS_MicroMind/stage_level/decode_stage +incdir+/home/tops/1TOPS_MicroMind/stage_level/execute_stage \
++incdir+/home/tops/1TOPS_MicroMind/block_level/header_files +incdir+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_if_id \
++incdir+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie +incdir+/home/tops/1TOPS_MicroMind/block_level/csr_unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/trap_handler +incdir+/home/tops/1TOPS_MicroMind/block_level/inst_decoder \
++incdir+/home/tops/1TOPS_MicroMind/block_level/control_unit +incdir+/home/tops/1TOPS_MicroMind/block_level/reg_file \
++incdir+/home/tops/1TOPS_MicroMind/block_level/extend_unit +incdir+/home/tops/1TOPS_MicroMind/block_level/hazard-unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/pc +incdir+/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer +incdir+/home/tops/1TOPS_MicroMind/block_level/pc_src_ctrl_unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/alu_unit +incdir+/home/tops/1TOPS_MicroMind/block_level/data_bus \
++incdir+/home/tops/1TOPS_MicroMind/block_level/lsb_clear +incdir+/home/tops/1TOPS_MicroMind/block_level/result_mux \
++incdir+/home/tops/1TOPS_MicroMind/block_level/mul_div_unit core_memory_pkg.sv imem_model.sv \
+dmem_model.sv PcSrcCtrlUnit.v DataBus_AXI4Lite.v MulDivUnit.v ResultMux.v /home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit.v \
+/home/tops/1TOPS_MicroMind/block_level/lsb_clear/LsbClear.v RiscvTop.sv arch_test_tb.sv \
+-l compile_arch_test_lint.log
+                         Chronologic VCS (TM)
+         Version U-2023.03_Full64 -- Mon Sep 21 09:20:10 2026
+
+                    Copyright (c) 1991 - 2023 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+--
+Lint-[TFIPC-L] Too few instance port connections
+RiscvTop.sv, 228
+RiscvTop, "FetchStage #(.ADDR_WIDTH(PC_WIDTH), .DATA_WIDTH(DATA_WIDTH), .PC_SRC_W(PC_SRC_WIDTH)) u_fetch_stage( .clk (clk),  .rst_n (rst_n),  .pc_src (pc_src),  .pc_freeze (pc_freeze),  .pc_target (pc_target_o),  .jalr_pc (jalr_pc),  .mret_pc (mret_pc),  .trap_pc (trap_pc),  .if_id_stall (if_id_stall),  .instr_out (instr_out_f),  .pc_out (pc_out_f),  .buffer_empty (buffer_empty_f),  .flush_i (flush_i),  .flush_buffer (flush_buffer),  .i_axi_araddr (i_axi_araddr),  .i_axi_arvalid (i_axi_arvalid),  .i_axi_arready (i_axi_arready),  .i_axi_rdata (i_axi_rdata),  .i_axi_rresp (i_axi_rresp),  .i_axi_rvalid (i_axi_rvalid),  .i_axi_rready (i_axi_rready),  .stall_i (stall_i),  .instruction_access_fault (instruction_access_fault),  .pc_next_in (pc_next_in_f),  .pc_current (p ... "
+  The above instance has fewer port connections than the module definition,
+  There are 26 port(s) in module "FetchStage" definition, but only 25 port 
+  connect(s) in the instance.
+  output port 'buffer_full' is not connected.
+
+
+Lint-[TFIPC-L] Too few instance port connections
+RiscvTop.sv, 459
+RiscvTop, "ExecuteStage #(.DATA_WIDTH(DATA_WIDTH), .ADDR_WIDTH(PC_WIDTH), .PC_WIDTH(PC_WIDTH), .PC_SRC_WIDTH(PC_SRC_WIDTH), .WSTRB_WIDTH(WSTRB_WIDTH)) u_execute_stage( .clk (clk),  .rst_n (rst_n),  .op_code_ie (op_code_ie),  .fn_3_ie (fn_3_ie),  .mem_wr_ie (mem_wr_ie),  .mem_r_ie (mem_r_ie),  .alu_src_ie (alu_src_ie),  .alu_ctrl_ie (alu_ctrl_ie),  .result_src_ie (result_src_ie),  .rd_1_ie (rd_1_ie),  .rd_2_ie (rd_2_ie),  .pc_out_ie (pc_out_ie),  .imm_ex_ie (imm_ex_ie),  .pc_next_ie (pc_next_ie),  .inst_decoder_mret (mret),  .trap_taken (trap_taken),  .fw_1_ie (fw_1_ie),  .fw_2_ie (fw_2_ie),  .csr_rdata (csr_rdata_ie),  .d_axi_araddr (d_axi_araddr),  .d_axi_arvalid (d_axi_arvalid),  .d_axi_arready (d_axi_arready),  .d_axi_rdata (d_axi_rdata),  .d_axi_rresp (d_axi_r ... "
+  The above instance has fewer port connections than the module definition,
+  There are 52 port(s) in module "ExecuteStage" definition, but only 51 port 
+  connect(s) in the instance.
+  output port 'misalign_target_addr' is not connected.
+
+
+Lint-[TFIPC-L] Too few instance port connections
+RiscvTop.sv, 529
+RiscvTop, "CsrUnit #(.DATA_WIDTH(DATA_WIDTH), .REG_ADDR_W(5)) u_csr_unit( .clk (clk),  .rst_n (rst_n),  .irq_software (irq_software),  .irq_external (irq_external),  .irq_timer (irq_timer),  .csr_enable (csr_enable_commit),  .csr_addr (csr_addr),  .funct3 (funct3),  .mret (mret),  .rd_1 (rd_1_id),  .zimm (zimm),  .csr_imm_sel (csr_imm_sel),  .exception_taken (exception_taken),  .exception_code (exception_code),  .interrupt_taken (interrupt_taken),  .interrupt_code (interrupt_code),  .pc_location (pc_location),  .mtval_data (mtval_data),  .mie_bits (mie_bits),  .global_mie (global_mie),  .csr_rdata (csr_rdata),  .mret_pc (mret_pc),  .trap_pc (trap_pc));"
+  The above instance has fewer port connections than the module definition,
+  There are 24 port(s) in module "CsrUnit" definition, but only 23 port 
+  connect(s) in the instance.
+  input port 'instret_commit' is not connected.
+
+Starting vcs inline pass...
+
+8 modules and 0 UDP read.
+recompiling package core_memory_pkg
+recompiling module imem_model
+recompiling module dmem_model
+recompiling module DecodeStage
+recompiling module CsrUnit
+recompiling module TrapHandler
+recompiling module HazardUnit
+recompiling module arch_test_tb
+All of 8 modules done
+rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
+if [ -x ../simv_arch_test ]; then chmod a-x ../simv_arch_test; fi
+g++  -o ../simv_arch_test      -rdynamic  -Wl,-rpath='$ORIGIN'/simv_arch_test.daidir \
+-Wl,-rpath=./simv_arch_test.daidir -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
+-L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib  -Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 \
+objs/amcQw_d.o   _9639_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o \
+rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o            -lvirsim -lerrorinf -lsnpsmalloc \
+-lvfs    -lvcsnew -lsimprofile -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o \
+-Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive        _vcs_pli_stub_.o   \
+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
+-ldl  -lc -lm -lpthread -ldl 

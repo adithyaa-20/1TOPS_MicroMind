@@ -1,0 +1,58 @@
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : RiscvTop
+Version: V-2023.12-SP5-3
+Date   : Wed Oct 14 10:08:03 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed32rvt_tt0p85v125c (File: /mnt/tools/SAED32_EDK/lib/stdcell_rvt/db_nldm/saed32rvt_tt0p85v125c.db)
+
+
+Operating Conditions: tt0p85v125c   Library: saed32rvt_tt0p85v125c
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+RiscvTop               16000             saed32rvt_tt0p85v125c
+
+
+Global Operating Voltage = 0.85 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =   2.5656 mW  (100%)
+  Net Switching Power  =  10.2886 uW    (0%)
+                         ---------
+Total Dynamic Power    =   2.5759 mW  (100%)
+
+Cell Leakage Power     =   7.1223 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network  2.5523e+03            0.0000            0.0000        2.5523e+03  (  26.32%)  i
+register           3.4033            1.0425        4.1108e+09        4.1153e+03  (  42.43%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      9.9332            9.2461        3.0115e+09        3.0307e+03  (  31.25%)
+--------------------------------------------------------------------------------------------------
+Total          2.5656e+03 uW        10.2886 uW     7.1223e+09 pW     9.6982e+03 uW
+1

@@ -1,0 +1,816 @@
+Tests
+
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH 
+ 86.01  91.07  93.54  80.32  78.57  86.53 
+
+
+Total tests in report: 40
+-------------------------------------------------------------------------------
+Data from the following tests was used to generate this report
+TEST LOCATION                              
+cov/simv/arith0                            
+cov/simv/riscv_arithmetic_basic_test_0     
+cov/simv/riscv_arithmetic_basic_test_1     
+cov/simv/riscv_arithmetic_basic_test_2     
+cov/simv/riscv_ebreak_debug_mode_test_0    
+cov/simv/riscv_ebreak_debug_mode_test_1    
+cov/simv/riscv_ebreak_debug_mode_test_2    
+cov/simv/riscv_ebreak_test_0               
+cov/simv/riscv_ebreak_test_1               
+cov/simv/riscv_ebreak_test_2               
+cov/simv/riscv_full_interrupt_test_0       
+cov/simv/riscv_full_interrupt_test_1       
+cov/simv/riscv_full_interrupt_test_2       
+cov/simv/riscv_illegal_instr_test_0        
+cov/simv/riscv_illegal_instr_test_1        
+cov/simv/riscv_illegal_instr_test_2        
+cov/simv/riscv_jump_stress_test_0          
+cov/simv/riscv_jump_stress_test_1          
+cov/simv/riscv_jump_stress_test_2          
+cov/simv/riscv_loop_test_0                 
+cov/simv/riscv_loop_test_1                 
+cov/simv/riscv_loop_test_2                 
+cov/simv/riscv_mmu_stress_test_0           
+cov/simv/riscv_mmu_stress_test_1           
+cov/simv/riscv_mmu_stress_test_2           
+cov/simv/riscv_no_fence_test_0             
+cov/simv/riscv_no_fence_test_1             
+cov/simv/riscv_no_fence_test_2             
+cov/simv/riscv_non_compressed_instr_test_0 
+cov/simv/riscv_non_compressed_instr_test_1 
+cov/simv/riscv_non_compressed_instr_test_2 
+cov/simv/riscv_rand_instr_test_0           
+cov/simv/riscv_rand_instr_test_1           
+cov/simv/riscv_rand_instr_test_2           
+cov/simv/riscv_rand_jump_test_0            
+cov/simv/riscv_rand_jump_test_1            
+cov/simv/riscv_rand_jump_test_2            
+cov/simv/riscv_unaligned_load_store_test_0 
+cov/simv/riscv_unaligned_load_store_test_1 
+cov/simv/riscv_unaligned_load_store_test_2 
+
+
+Total test records in report: 40
+-------------------------------------------------------------------------------
+TEST NO TEST LOCATION                              TEST NAME STATUS STARTED                   FINISHED                  SIMULATION TIME 
+T1      cov/simv/arith0                                             Oct 16 10:35:23 AM IST 26 Oct 16 10:35:25 AM IST 26 687335000 ps    
+T2      cov/simv/riscv_arithmetic_basic_test_0                      Oct 16 11:23:52 AM IST 26 Oct 16 11:23:55 AM IST 26 687335000 ps    
+T3      cov/simv/riscv_arithmetic_basic_test_1                      Oct 16 11:23:55 AM IST 26 Oct 16 11:23:58 AM IST 26 743105000 ps    
+T16     cov/simv/riscv_arithmetic_basic_test_2                      Oct 16 11:23:58 AM IST 26 Oct 16 11:24:00 AM IST 26 702045000 ps    
+T10     cov/simv/riscv_ebreak_debug_mode_test_0                     Oct 16 11:24:00 AM IST 26 Oct 16 11:24:02 AM IST 26 852735000 ps    
+T11     cov/simv/riscv_ebreak_debug_mode_test_1                     Oct 16 11:24:03 AM IST 26 Oct 16 11:24:05 AM IST 26 427895000 ps    
+T12     cov/simv/riscv_ebreak_debug_mode_test_2                     Oct 16 11:24:05 AM IST 26 Oct 16 11:24:07 AM IST 26 214965000 ps    
+T20     cov/simv/riscv_ebreak_test_0                                Oct 16 11:24:07 AM IST 26 Oct 16 11:24:09 AM IST 26 49105000 ps     
+T18     cov/simv/riscv_ebreak_test_1                                Oct 16 11:24:09 AM IST 26 Oct 16 11:24:12 AM IST 26 1729785000 ps   
+T17     cov/simv/riscv_ebreak_test_2                                Oct 16 11:24:12 AM IST 26 Oct 16 11:24:15 AM IST 26 1646065000 ps   
+T13     cov/simv/riscv_full_interrupt_test_0                        Oct 16 11:24:15 AM IST 26 Oct 16 11:24:17 AM IST 26 810795000 ps    
+T14     cov/simv/riscv_full_interrupt_test_1                        Oct 16 11:24:17 AM IST 26 Oct 16 11:24:20 AM IST 26 1911195000 ps   
+T15     cov/simv/riscv_full_interrupt_test_2                        Oct 16 11:24:20 AM IST 26 Oct 16 11:24:23 AM IST 26 540825000 ps    
+T4      cov/simv/riscv_illegal_instr_test_0                         Oct 16 11:24:23 AM IST 26 Oct 16 11:24:26 AM IST 26 2000045000 ps   
+T5      cov/simv/riscv_illegal_instr_test_1                         Oct 16 11:24:26 AM IST 26 Oct 16 11:24:29 AM IST 26 2000045000 ps   
+T6      cov/simv/riscv_illegal_instr_test_2                         Oct 16 11:24:29 AM IST 26 Oct 16 11:24:31 AM IST 26 1243945000 ps   
+T21     cov/simv/riscv_jump_stress_test_0                           Oct 16 11:24:31 AM IST 26 Oct 16 11:24:33 AM IST 26 167255000 ps    
+T22     cov/simv/riscv_jump_stress_test_1                           Oct 16 11:24:34 AM IST 26 Oct 16 11:24:36 AM IST 26 23355000 ps     
+T23     cov/simv/riscv_jump_stress_test_2                           Oct 16 11:24:36 AM IST 26 Oct 16 11:24:38 AM IST 26 155705000 ps    
+T24     cov/simv/riscv_loop_test_0                                  Oct 16 11:24:38 AM IST 26 Oct 16 11:24:40 AM IST 26 1557025000 ps   
+T25     cov/simv/riscv_loop_test_1                                  Oct 16 11:24:41 AM IST 26 Oct 16 11:24:43 AM IST 26 865245000 ps    
+T26     cov/simv/riscv_loop_test_2                                  Oct 16 11:24:43 AM IST 26 Oct 16 11:24:45 AM IST 26 1016325000 ps   
+T27     cov/simv/riscv_mmu_stress_test_0                            Oct 16 11:24:46 AM IST 26 Oct 16 11:24:48 AM IST 26 894035000 ps    
+T28     cov/simv/riscv_mmu_stress_test_1                            Oct 16 11:24:48 AM IST 26 Oct 16 11:24:51 AM IST 26 1173535000 ps   
+T29     cov/simv/riscv_mmu_stress_test_2                            Oct 16 11:24:51 AM IST 26 Oct 16 11:24:54 AM IST 26 21335000 ps     
+T30     cov/simv/riscv_no_fence_test_0                              Oct 16 11:24:55 AM IST 26 Oct 16 11:24:57 AM IST 26 749225000 ps    
+T31     cov/simv/riscv_no_fence_test_1                              Oct 16 11:24:57 AM IST 26 Oct 16 11:25:00 AM IST 26 867795000 ps    
+T32     cov/simv/riscv_no_fence_test_2                              Oct 16 11:25:00 AM IST 26 Oct 16 11:25:02 AM IST 26 159505000 ps    
+T33     cov/simv/riscv_non_compressed_instr_test_0                  Oct 16 11:25:02 AM IST 26 Oct 16 11:25:04 AM IST 26 126315000 ps    
+T34     cov/simv/riscv_non_compressed_instr_test_1                  Oct 16 11:25:04 AM IST 26 Oct 16 11:25:06 AM IST 26 23365000 ps     
+T19     cov/simv/riscv_non_compressed_instr_test_2                  Oct 16 11:25:06 AM IST 26 Oct 16 11:25:09 AM IST 26 828025000 ps    
+T35     cov/simv/riscv_rand_instr_test_0                            Oct 16 11:25:09 AM IST 26 Oct 16 11:25:11 AM IST 26 321345000 ps    
+T36     cov/simv/riscv_rand_instr_test_1                            Oct 16 11:25:11 AM IST 26 Oct 16 11:25:14 AM IST 26 2000045000 ps   
+T37     cov/simv/riscv_rand_instr_test_2                            Oct 16 11:25:14 AM IST 26 Oct 16 11:25:16 AM IST 26 160615000 ps    
+T38     cov/simv/riscv_rand_jump_test_0                             Oct 16 11:25:16 AM IST 26 Oct 16 11:25:18 AM IST 26 37095000 ps     
+T39     cov/simv/riscv_rand_jump_test_1                             Oct 16 11:25:18 AM IST 26 Oct 16 11:25:21 AM IST 26 500335000 ps    
+T40     cov/simv/riscv_rand_jump_test_2                             Oct 16 11:25:21 AM IST 26 Oct 16 11:25:24 AM IST 26 247885000 ps    
+T8      cov/simv/riscv_unaligned_load_store_test_0                  Oct 16 11:25:24 AM IST 26 Oct 16 11:25:26 AM IST 26 11795000 ps     
+T7      cov/simv/riscv_unaligned_load_store_test_1                  Oct 16 11:25:26 AM IST 26 Oct 16 11:25:28 AM IST 26 12365000 ps     
+T9      cov/simv/riscv_unaligned_load_store_test_2                  Oct 16 11:25:28 AM IST 26 Oct 16 11:25:31 AM IST 26 11805000 ps     
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/arith0                                                                                                                                        
+Short name      T1                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 687335000 ps                                                                                                                                           
+CPU time        0.39 seconds                                                                                                                                           
+Started         Oct 16 10:35:23 AM IST 26                                                                                                                              
+Finished        Oct 16 10:35:25 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test +IMEM_HEX=stress_hex/arith0.imem.hex +DMEM_HEX=stress_hex/arith0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 
+                 +SIGNATURE=/tmp/arith0.sig -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name arith0 -l logs/arith0.simv.log                                  
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_arithmetic_basic_test_0                                                                                                                 
+Short name      T2                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 687335000 ps                                                                                                                                           
+CPU time        0.38 seconds                                                                                                                                           
+Started         Oct 16 11:23:52 AM IST 26                                                                                                                              
+Finished        Oct 16 11:23:55 AM IST 26                                                                                                                              
+Peak memory     137284 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_arithmetic_basic_test_0 +IMEM_HEX=stress_hex/riscv_arithmetic_basic_ 
+                test_0.imem.hex +DMEM_HEX=stress_hex/riscv_arithmetic_basic_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sig 
+                s/riscv_arithmetic_basic_test_0.signature.output -l logs/riscv_arithmetic_basic_test_0.simv.log                                                        
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_arithmetic_basic_test_1                                                                                                                 
+Short name      T3                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 743105000 ps                                                                                                                                           
+CPU time        0.39 seconds                                                                                                                                           
+Started         Oct 16 11:23:55 AM IST 26                                                                                                                              
+Finished        Oct 16 11:23:58 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_arithmetic_basic_test_1 +IMEM_HEX=stress_hex/riscv_arithmetic_basic_ 
+                test_1.imem.hex +DMEM_HEX=stress_hex/riscv_arithmetic_basic_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sig 
+                s/riscv_arithmetic_basic_test_1.signature.output -l logs/riscv_arithmetic_basic_test_1.simv.log                                                        
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_arithmetic_basic_test_2                                                                                                                 
+Short name      T16                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 702045000 ps                                                                                                                                           
+CPU time        0.38 seconds                                                                                                                                           
+Started         Oct 16 11:23:58 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:00 AM IST 26                                                                                                                              
+Peak memory     137272 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_arithmetic_basic_test_2 +IMEM_HEX=stress_hex/riscv_arithmetic_basic_ 
+                test_2.imem.hex +DMEM_HEX=stress_hex/riscv_arithmetic_basic_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sig 
+                s/riscv_arithmetic_basic_test_2.signature.output -l logs/riscv_arithmetic_basic_test_2.simv.log                                                        
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_ebreak_debug_mode_test_0                                                                                                                
+Short name      T10                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 852735000 ps                                                                                                                                           
+CPU time        0.48 seconds                                                                                                                                           
+Started         Oct 16 11:24:00 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:02 AM IST 26                                                                                                                              
+Peak memory     137284 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_debug_mode_test_0 +IMEM_HEX=stress_hex/riscv_ebreak_debug_mod 
+                e_test_0.imem.hex +DMEM_HEX=stress_hex/riscv_ebreak_debug_mode_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE= 
+                sigs/riscv_ebreak_debug_mode_test_0.signature.output -l logs/riscv_ebreak_debug_mode_test_0.simv.log                                                   
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_ebreak_debug_mode_test_1                                                                                                                
+Short name      T11                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 427895000 ps                                                                                                                                           
+CPU time        0.31 seconds                                                                                                                                           
+Started         Oct 16 11:24:03 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:05 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_debug_mode_test_1 +IMEM_HEX=stress_hex/riscv_ebreak_debug_mod 
+                e_test_1.imem.hex +DMEM_HEX=stress_hex/riscv_ebreak_debug_mode_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE= 
+                sigs/riscv_ebreak_debug_mode_test_1.signature.output -l logs/riscv_ebreak_debug_mode_test_1.simv.log                                                   
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_ebreak_debug_mode_test_2                                                                                                                
+Short name      T12                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 214965000 ps                                                                                                                                           
+CPU time        0.23 seconds                                                                                                                                           
+Started         Oct 16 11:24:05 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:07 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_debug_mode_test_2 +IMEM_HEX=stress_hex/riscv_ebreak_debug_mod 
+                e_test_2.imem.hex +DMEM_HEX=stress_hex/riscv_ebreak_debug_mode_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE= 
+                sigs/riscv_ebreak_debug_mode_test_2.signature.output -l logs/riscv_ebreak_debug_mode_test_2.simv.log                                                   
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_ebreak_test_0                                                                                                                           
+Short name      T20                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 49105000 ps                                                                                                                                            
+CPU time        0.16 seconds                                                                                                                                           
+Started         Oct 16 11:24:07 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:09 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_test_0 +IMEM_HEX=stress_hex/riscv_ebreak_test_0.imem.hex +DME 
+                M_HEX=stress_hex/riscv_ebreak_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_ebreak_test_0.signatur 
+                e.output -l logs/riscv_ebreak_test_0.simv.log                                                                                                          
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_ebreak_test_1                                                                                                                           
+Short name      T18                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 1729785000 ps                                                                                                                                          
+CPU time        0.85 seconds                                                                                                                                           
+Started         Oct 16 11:24:09 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:12 AM IST 26                                                                                                                              
+Peak memory     137292 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_test_1 +IMEM_HEX=stress_hex/riscv_ebreak_test_1.imem.hex +DME 
+                M_HEX=stress_hex/riscv_ebreak_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_ebreak_test_1.signatur 
+                e.output -l logs/riscv_ebreak_test_1.simv.log                                                                                                          
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_ebreak_test_2                                                                                                                           
+Short name      T17                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 1646065000 ps                                                                                                                                          
+CPU time        0.81 seconds                                                                                                                                           
+Started         Oct 16 11:24:12 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:15 AM IST 26                                                                                                                              
+Peak memory     137292 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_test_2 +IMEM_HEX=stress_hex/riscv_ebreak_test_2.imem.hex +DME 
+                M_HEX=stress_hex/riscv_ebreak_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_ebreak_test_2.signatur 
+                e.output -l logs/riscv_ebreak_test_2.simv.log                                                                                                          
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_full_interrupt_test_0                                                                                                                   
+Short name      T13                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 810795000 ps                                                                                                                                           
+CPU time        0.46 seconds                                                                                                                                           
+Started         Oct 16 11:24:15 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:17 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_full_interrupt_test_0 +IMEM_HEX=stress_hex/riscv_full_interrupt_test 
+                _0.imem.hex +DMEM_HEX=stress_hex/riscv_full_interrupt_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/risc 
+                v_full_interrupt_test_0.signature.output -l logs/riscv_full_interrupt_test_0.simv.log                                                                  
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_full_interrupt_test_1                                                                                                                   
+Short name      T14                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 1911195000 ps                                                                                                                                          
+CPU time        0.89 seconds                                                                                                                                           
+Started         Oct 16 11:24:17 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:20 AM IST 26                                                                                                                              
+Peak memory     133668 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_full_interrupt_test_1 +IMEM_HEX=stress_hex/riscv_full_interrupt_test 
+                _1.imem.hex +DMEM_HEX=stress_hex/riscv_full_interrupt_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/risc 
+                v_full_interrupt_test_1.signature.output -l logs/riscv_full_interrupt_test_1.simv.log                                                                  
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_full_interrupt_test_2                                                                                                                   
+Short name      T15                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 540825000 ps                                                                                                                                           
+CPU time        0.35 seconds                                                                                                                                           
+Started         Oct 16 11:24:20 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:23 AM IST 26                                                                                                                              
+Peak memory     137336 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_full_interrupt_test_2 +IMEM_HEX=stress_hex/riscv_full_interrupt_test 
+                _2.imem.hex +DMEM_HEX=stress_hex/riscv_full_interrupt_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/risc 
+                v_full_interrupt_test_2.signature.output -l logs/riscv_full_interrupt_test_2.simv.log                                                                  
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_illegal_instr_test_0                                                                                                                    
+Short name      T4                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 2000045000 ps                                                                                                                                          
+CPU time        0.98 seconds                                                                                                                                           
+Started         Oct 16 11:24:23 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:26 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_illegal_instr_test_0 +IMEM_HEX=stress_hex/riscv_illegal_instr_test_0 
+                .imem.hex +DMEM_HEX=stress_hex/riscv_illegal_instr_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_i 
+                llegal_instr_test_0.signature.output -l logs/riscv_illegal_instr_test_0.simv.log                                                                       
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_illegal_instr_test_1                                                                                                                    
+Short name      T5                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 2000045000 ps                                                                                                                                          
+CPU time        0.98 seconds                                                                                                                                           
+Started         Oct 16 11:24:26 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:29 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_illegal_instr_test_1 +IMEM_HEX=stress_hex/riscv_illegal_instr_test_1 
+                .imem.hex +DMEM_HEX=stress_hex/riscv_illegal_instr_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_i 
+                llegal_instr_test_1.signature.output -l logs/riscv_illegal_instr_test_1.simv.log                                                                       
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_illegal_instr_test_2                                                                                                                    
+Short name      T6                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 1243945000 ps                                                                                                                                          
+CPU time        0.62 seconds                                                                                                                                           
+Started         Oct 16 11:24:29 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:31 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_illegal_instr_test_2 +IMEM_HEX=stress_hex/riscv_illegal_instr_test_2 
+                .imem.hex +DMEM_HEX=stress_hex/riscv_illegal_instr_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_i 
+                llegal_instr_test_2.signature.output -l logs/riscv_illegal_instr_test_2.simv.log                                                                       
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_jump_stress_test_0                                                                                                                      
+Short name      T21                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 167255000 ps                                                                                                                                           
+CPU time        0.2 seconds                                                                                                                                            
+Started         Oct 16 11:24:31 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:33 AM IST 26                                                                                                                              
+Peak memory     135240 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_jump_stress_test_0 +IMEM_HEX=stress_hex/riscv_jump_stress_test_0.ime 
+                m.hex +DMEM_HEX=stress_hex/riscv_jump_stress_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_jump_st 
+                ress_test_0.signature.output -l logs/riscv_jump_stress_test_0.simv.log                                                                                 
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_jump_stress_test_1                                                                                                                      
+Short name      T22                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 23355000 ps                                                                                                                                            
+CPU time        0.15 seconds                                                                                                                                           
+Started         Oct 16 11:24:34 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:36 AM IST 26                                                                                                                              
+Peak memory     135244 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_jump_stress_test_1 +IMEM_HEX=stress_hex/riscv_jump_stress_test_1.ime 
+                m.hex +DMEM_HEX=stress_hex/riscv_jump_stress_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_jump_st 
+                ress_test_1.signature.output -l logs/riscv_jump_stress_test_1.simv.log                                                                                 
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_jump_stress_test_2                                                                                                                      
+Short name      T23                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 155705000 ps                                                                                                                                           
+CPU time        0.2 seconds                                                                                                                                            
+Started         Oct 16 11:24:36 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:38 AM IST 26                                                                                                                              
+Peak memory     135244 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_jump_stress_test_2 +IMEM_HEX=stress_hex/riscv_jump_stress_test_2.ime 
+                m.hex +DMEM_HEX=stress_hex/riscv_jump_stress_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_jump_st 
+                ress_test_2.signature.output -l logs/riscv_jump_stress_test_2.simv.log                                                                                 
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_loop_test_0                                                                                                                             
+Short name      T24                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 1557025000 ps                                                                                                                                          
+CPU time        0.68 seconds                                                                                                                                           
+Started         Oct 16 11:24:38 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:40 AM IST 26                                                                                                                              
+Peak memory     137304 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_loop_test_0 +IMEM_HEX=stress_hex/riscv_loop_test_0.imem.hex +DMEM_HE 
+                X=stress_hex/riscv_loop_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_loop_test_0.signature.output 
+                 -l logs/riscv_loop_test_0.simv.log                                                                                                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_loop_test_1                                                                                                                             
+Short name      T25                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 865245000 ps                                                                                                                                           
+CPU time        0.45 seconds                                                                                                                                           
+Started         Oct 16 11:24:41 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:43 AM IST 26                                                                                                                              
+Peak memory     137300 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_loop_test_1 +IMEM_HEX=stress_hex/riscv_loop_test_1.imem.hex +DMEM_HE 
+                X=stress_hex/riscv_loop_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_loop_test_1.signature.output 
+                 -l logs/riscv_loop_test_1.simv.log                                                                                                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_loop_test_2                                                                                                                             
+Short name      T26                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 1016325000 ps                                                                                                                                          
+CPU time        0.51 seconds                                                                                                                                           
+Started         Oct 16 11:24:43 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:45 AM IST 26                                                                                                                              
+Peak memory     137304 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_loop_test_2 +IMEM_HEX=stress_hex/riscv_loop_test_2.imem.hex +DMEM_HE 
+                X=stress_hex/riscv_loop_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_loop_test_2.signature.output 
+                 -l logs/riscv_loop_test_2.simv.log                                                                                                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_mmu_stress_test_0                                                                                                                       
+Short name      T27                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 894035000 ps                                                                                                                                           
+CPU time        0.49 seconds                                                                                                                                           
+Started         Oct 16 11:24:46 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:48 AM IST 26                                                                                                                              
+Peak memory     137276 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_mmu_stress_test_0 +IMEM_HEX=stress_hex/riscv_mmu_stress_test_0.imem. 
+                hex +DMEM_HEX=stress_hex/riscv_mmu_stress_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_mmu_stress 
+                _test_0.signature.output -l logs/riscv_mmu_stress_test_0.simv.log                                                                                      
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_mmu_stress_test_1                                                                                                                       
+Short name      T28                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 1173535000 ps                                                                                                                                          
+CPU time        0.59 seconds                                                                                                                                           
+Started         Oct 16 11:24:48 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:51 AM IST 26                                                                                                                              
+Peak memory     137272 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_mmu_stress_test_1 +IMEM_HEX=stress_hex/riscv_mmu_stress_test_1.imem. 
+                hex +DMEM_HEX=stress_hex/riscv_mmu_stress_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_mmu_stress 
+                _test_1.signature.output -l logs/riscv_mmu_stress_test_1.simv.log                                                                                      
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_mmu_stress_test_2                                                                                                                       
+Short name      T29                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 21335000 ps                                                                                                                                            
+CPU time        0.15 seconds                                                                                                                                           
+Started         Oct 16 11:24:51 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:54 AM IST 26                                                                                                                              
+Peak memory     137264 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_mmu_stress_test_2 +IMEM_HEX=stress_hex/riscv_mmu_stress_test_2.imem. 
+                hex +DMEM_HEX=stress_hex/riscv_mmu_stress_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_mmu_stress 
+                _test_2.signature.output -l logs/riscv_mmu_stress_test_2.simv.log                                                                                      
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_no_fence_test_0                                                                                                                         
+Short name      T30                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 749225000 ps                                                                                                                                           
+CPU time        0.41 seconds                                                                                                                                           
+Started         Oct 16 11:24:55 AM IST 26                                                                                                                              
+Finished        Oct 16 11:24:57 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_no_fence_test_0 +IMEM_HEX=stress_hex/riscv_no_fence_test_0.imem.hex  
+                +DMEM_HEX=stress_hex/riscv_no_fence_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_no_fence_test_0. 
+                signature.output -l logs/riscv_no_fence_test_0.simv.log                                                                                                
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_no_fence_test_1                                                                                                                         
+Short name      T31                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 867795000 ps                                                                                                                                           
+CPU time        0.47 seconds                                                                                                                                           
+Started         Oct 16 11:24:57 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:00 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_no_fence_test_1 +IMEM_HEX=stress_hex/riscv_no_fence_test_1.imem.hex  
+                +DMEM_HEX=stress_hex/riscv_no_fence_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_no_fence_test_1. 
+                signature.output -l logs/riscv_no_fence_test_1.simv.log                                                                                                
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_no_fence_test_2                                                                                                                         
+Short name      T32                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 159505000 ps                                                                                                                                           
+CPU time        0.2 seconds                                                                                                                                            
+Started         Oct 16 11:25:00 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:02 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_no_fence_test_2 +IMEM_HEX=stress_hex/riscv_no_fence_test_2.imem.hex  
+                +DMEM_HEX=stress_hex/riscv_no_fence_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_no_fence_test_2. 
+                signature.output -l logs/riscv_no_fence_test_2.simv.log                                                                                                
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_non_compressed_instr_test_0                                                                                                             
+Short name      T33                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 126315000 ps                                                                                                                                           
+CPU time        0.19 seconds                                                                                                                                           
+Started         Oct 16 11:25:02 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:04 AM IST 26                                                                                                                              
+Peak memory     137276 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_non_compressed_instr_test_0 +IMEM_HEX=stress_hex/riscv_non_compresse 
+                d_instr_test_0.imem.hex +DMEM_HEX=stress_hex/riscv_non_compressed_instr_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +S 
+                IGNATURE=sigs/riscv_non_compressed_instr_test_0.signature.output -l logs/riscv_non_compressed_instr_test_0.simv.log                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_non_compressed_instr_test_1                                                                                                             
+Short name      T34                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 23365000 ps                                                                                                                                            
+CPU time        0.15 seconds                                                                                                                                           
+Started         Oct 16 11:25:04 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:06 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_non_compressed_instr_test_1 +IMEM_HEX=stress_hex/riscv_non_compresse 
+                d_instr_test_1.imem.hex +DMEM_HEX=stress_hex/riscv_non_compressed_instr_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +S 
+                IGNATURE=sigs/riscv_non_compressed_instr_test_1.signature.output -l logs/riscv_non_compressed_instr_test_1.simv.log                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_non_compressed_instr_test_2                                                                                                             
+Short name      T19                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 828025000 ps                                                                                                                                           
+CPU time        0.45 seconds                                                                                                                                           
+Started         Oct 16 11:25:06 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:09 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_non_compressed_instr_test_2 +IMEM_HEX=stress_hex/riscv_non_compresse 
+                d_instr_test_2.imem.hex +DMEM_HEX=stress_hex/riscv_non_compressed_instr_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +S 
+                IGNATURE=sigs/riscv_non_compressed_instr_test_2.signature.output -l logs/riscv_non_compressed_instr_test_2.simv.log                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_rand_instr_test_0                                                                                                                       
+Short name      T35                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 321345000 ps                                                                                                                                           
+CPU time        0.27 seconds                                                                                                                                           
+Started         Oct 16 11:25:09 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:11 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_instr_test_0 +IMEM_HEX=stress_hex/riscv_rand_instr_test_0.imem. 
+                hex +DMEM_HEX=stress_hex/riscv_rand_instr_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_instr 
+                _test_0.signature.output -l logs/riscv_rand_instr_test_0.simv.log                                                                                      
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_rand_instr_test_1                                                                                                                       
+Short name      T36                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 2000045000 ps                                                                                                                                          
+CPU time        0.91 seconds                                                                                                                                           
+Started         Oct 16 11:25:11 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:14 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_instr_test_1 +IMEM_HEX=stress_hex/riscv_rand_instr_test_1.imem. 
+                hex +DMEM_HEX=stress_hex/riscv_rand_instr_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_instr 
+                _test_1.signature.output -l logs/riscv_rand_instr_test_1.simv.log                                                                                      
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_rand_instr_test_2                                                                                                                       
+Short name      T37                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 160615000 ps                                                                                                                                           
+CPU time        0.19 seconds                                                                                                                                           
+Started         Oct 16 11:25:14 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:16 AM IST 26                                                                                                                              
+Peak memory     137280 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_instr_test_2 +IMEM_HEX=stress_hex/riscv_rand_instr_test_2.imem. 
+                hex +DMEM_HEX=stress_hex/riscv_rand_instr_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_instr 
+                _test_2.signature.output -l logs/riscv_rand_instr_test_2.simv.log                                                                                      
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_rand_jump_test_0                                                                                                                        
+Short name      T38                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 37095000 ps                                                                                                                                            
+CPU time        0.15 seconds                                                                                                                                           
+Started         Oct 16 11:25:16 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:18 AM IST 26                                                                                                                              
+Peak memory     137292 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_jump_test_0 +IMEM_HEX=stress_hex/riscv_rand_jump_test_0.imem.he 
+                x +DMEM_HEX=stress_hex/riscv_rand_jump_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_jump_tes 
+                t_0.signature.output -l logs/riscv_rand_jump_test_0.simv.log                                                                                           
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_rand_jump_test_1                                                                                                                        
+Short name      T39                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 500335000 ps                                                                                                                                           
+CPU time        0.33 seconds                                                                                                                                           
+Started         Oct 16 11:25:18 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:21 AM IST 26                                                                                                                              
+Peak memory     137292 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_jump_test_1 +IMEM_HEX=stress_hex/riscv_rand_jump_test_1.imem.he 
+                x +DMEM_HEX=stress_hex/riscv_rand_jump_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_jump_tes 
+                t_1.signature.output -l logs/riscv_rand_jump_test_1.simv.log                                                                                           
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_rand_jump_test_2                                                                                                                        
+Short name      T40                                                                                                                                                    
+Test name       
+Test status     
+Simulation time 247885000 ps                                                                                                                                           
+CPU time        0.23 seconds                                                                                                                                           
+Started         Oct 16 11:25:21 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:24 AM IST 26                                                                                                                              
+Peak memory     137272 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_jump_test_2 +IMEM_HEX=stress_hex/riscv_rand_jump_test_2.imem.he 
+                x +DMEM_HEX=stress_hex/riscv_rand_jump_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_jump_tes 
+                t_2.signature.output -l logs/riscv_rand_jump_test_2.simv.log                                                                                           
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_unaligned_load_store_test_0                                                                                                             
+Short name      T8                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 11795000 ps                                                                                                                                            
+CPU time        0.15 seconds                                                                                                                                           
+Started         Oct 16 11:25:24 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:26 AM IST 26                                                                                                                              
+Peak memory     137288 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_unaligned_load_store_test_0 +IMEM_HEX=stress_hex/riscv_unaligned_loa 
+                d_store_test_0.imem.hex +DMEM_HEX=stress_hex/riscv_unaligned_load_store_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +S 
+                IGNATURE=sigs/riscv_unaligned_load_store_test_0.signature.output -l logs/riscv_unaligned_load_store_test_0.simv.log                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_unaligned_load_store_test_1                                                                                                             
+Short name      T7                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 12365000 ps                                                                                                                                            
+CPU time        0.14 seconds                                                                                                                                           
+Started         Oct 16 11:25:26 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:28 AM IST 26                                                                                                                              
+Peak memory     137268 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_unaligned_load_store_test_1 +IMEM_HEX=stress_hex/riscv_unaligned_loa 
+                d_store_test_1.imem.hex +DMEM_HEX=stress_hex/riscv_unaligned_load_store_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +S 
+                IGNATURE=sigs/riscv_unaligned_load_store_test_1.signature.output -l logs/riscv_unaligned_load_store_test_1.simv.log                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+
+
+-------------------------------------------------------------------------------
+Test location   cov/simv/riscv_unaligned_load_store_test_2                                                                                                             
+Short name      T9                                                                                                                                                     
+Test name       
+Test status     
+Simulation time 11805000 ps                                                                                                                                            
+CPU time        0.15 seconds                                                                                                                                           
+Started         Oct 16 11:25:28 AM IST 26                                                                                                                              
+Finished        Oct 16 11:25:31 AM IST 26                                                                                                                              
+Peak memory     137264 kb                                                                                                                                              
+Host            c2seaswari-ecevlsi.eec.srmrmp.edu.in                                                                                                                   
+User            tops                                                                                                                                                   
+Command         ./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_unaligned_load_store_test_2 +IMEM_HEX=stress_hex/riscv_unaligned_loa 
+                d_store_test_2.imem.hex +DMEM_HEX=stress_hex/riscv_unaligned_load_store_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +S 
+                IGNATURE=sigs/riscv_unaligned_load_store_test_2.signature.output -l logs/riscv_unaligned_load_store_test_2.simv.log                                    
+Directory       /home/tops/1TOPS_MicroMind/Sanity_tb                                                                                                                   
+

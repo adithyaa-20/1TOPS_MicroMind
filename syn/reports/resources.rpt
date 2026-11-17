@@ -1,0 +1,74 @@
+ 
+****************************************
+Report : resources
+Design : RiscvTop
+Version: V-2023.12-SP5-3
+Date   : Wed Oct 14 10:08:03 2026
+****************************************
+
+
+Resource Report for this hierarchy in file
+        /home/tops/1TOPS_MicroMind/syn/inputs/Sanity_tb/IfIdRegister.v
+=============================================================================
+| Cell           | Module         | Parameters | Contained Operations       |
+=============================================================================
+| add_x_1        | DW01_add       | width=32   | u_if_id_reg/add_48 (IfIdRegister.v:48) |
+| eq_x_8         | DW_cmp         | width=12   | u_hazard_unit/eq_58 (HazardUnit.v:58) |
+| add_x_45       | DW01_add       | width=32   | u_execute_stage/add_155 (ExecuteStage.sv:155) |
+| add_x_56       | DW01_add       | width=32   | u_fetch_stage/u_pc_reg/add_32 (Pc.v:32) |
+| add_x_74       | DW01_inc       | width=2    | u_fetch_stage/u_prefetch_buffer/add_66 (PrefetchBuffer.v:66) |
+| add_x_75       | DW01_inc       | width=2    | u_fetch_stage/u_prefetch_buffer/add_71 (PrefetchBuffer.v:71) |
+| add_x_76       | DW01_inc       | width=3    | u_fetch_stage/u_prefetch_buffer/add_76 (PrefetchBuffer.v:76) |
+| sub_x_77       | DW01_dec       | width=3    | u_fetch_stage/u_prefetch_buffer/sub_77 (PrefetchBuffer.v:77) |
+| lt_x_147       | DW_cmp         | width=32   | u_execute_stage/u_alu/lt_70 (AluUnit.v:70) |
+| lt_x_148       | DW_cmp         | width=32   | u_execute_stage/u_alu/lt_71 (AluUnit.v:71) |
+| eq_x_149       | DW_cmp         | width=32   | u_execute_stage/u_alu/eq_73 (AluUnit.v:73) |
+| ash_150        | DW_leftsh      | A_width=32 | u_execute_stage/u_alu/sll_109 (AluUnit.v:109) |
+               | SH_width=5 |                            |
+| ashr_151       | DW_rightsh     | A_width=32 | u_execute_stage/u_alu/srl_112 (AluUnit.v:112) |
+               | SH_width=5 |                            |
+| ashr_152       | DW_rightsh     | A_width=32 | u_execute_stage/u_alu/sra_115 (AluUnit.v:115) |
+               | SH_width=5 |                            |
+| eq_x_190       | DW_cmp         | width=5    | u_hazard_unit/eq_154 (HazardUnit.v:154) |
+    |                |            | u_hazard_unit/eq_45 (HazardUnit.v:45) |
+| eq_x_191       | DW_cmp         | width=5    | u_hazard_unit/eq_159 (HazardUnit.v:159) |
+    |                |            | u_hazard_unit/eq_90_2 (HazardUnit.v:90) |
+=============================================================================
+
+
+Resource Report for Ungrouped Hierarchy u_csr_unit in file
+        /home/tops/1TOPS_MicroMind/syn/inputs/Sanity_tb/CsrUnit.v
+=============================================================================
+| Cell           | Module         | Parameters | Contained Operations       |
+=============================================================================
+| add_x_6        | DW01_inc       | width=64   | add_210 (CsrUnit.v:210)    |
+| add_x_7        | DW01_inc       | width=64   | add_217 (CsrUnit.v:217)    |
+=============================================================================
+
+
+Implementation Report
+===============================================================================
+|                    |                  | Current            | Set            |
+| Cell               | Module           | Implementation     | Implementation |
+===============================================================================
+| add_x_1            | DW01_add         | apparch (area)     |                |
+| eq_x_8             | DW_cmp           | apparch (area)     |                |
+| add_x_45           | DW01_add         | apparch (area)     |                |
+| add_x_56           | DW01_add         | apparch (area)     |                |
+| add_x_74           | DW01_inc         | apparch (area)     |                |
+| add_x_75           | DW01_inc         | apparch (area)     |                |
+| add_x_76           | DW01_inc         | apparch (area)     |                |
+| sub_x_77           | DW01_dec         | apparch (area)     |                |
+| lt_x_147           | DW_cmp           | apparch (area)     |                |
+| lt_x_148           | DW_cmp           | apparch (area)     |                |
+| eq_x_149           | DW_cmp           | apparch (area)     |                |
+| ash_150            | DW_leftsh        | astr (area)        |                |
+| ashr_151           | DW_rightsh       | astr (area)        |                |
+| ashr_152           | DW_rightsh       | astr (area)        |                |
+| eq_x_190           | DW_cmp           | apparch (area)     |                |
+| eq_x_191           | DW_cmp           | apparch (area)     |                |
+| add_x_6            | DW01_inc         | apparch (area)     |                |
+| add_x_7            | DW01_inc         | apparch (area)     |                |
+===============================================================================
+
+1

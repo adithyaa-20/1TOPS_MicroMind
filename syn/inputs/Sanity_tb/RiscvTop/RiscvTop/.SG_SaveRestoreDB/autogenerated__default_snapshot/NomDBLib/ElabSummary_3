@@ -1,0 +1,233 @@
+================================================================================
+Elaborated Name: 'FetchStage'
+    (RTL Design Unit name: 'FetchStage', FetchStage.sv:16)
+     Parameters (Total: 3)
+         ADDR_WIDTH = 32 (default: 32)
+         DATA_WIDTH = 32 (default: 32)
+         PC_SRC_W   = 3 (default: 3)
+     Instances (Total: 1): RiscvTop.u_fetch_stage 
+
+================================================================================
+
+Elaborated Name: 'Pc'
+    (RTL Design Unit name: 'Pc', Pc.v:1)
+     Parameters (Total: 1)
+         PC_WIDTH = 32 (default: 32)
+     Instances (Total: 1): RiscvTop.u_fetch_stage.u_pc_reg 
+
+================================================================================
+
+Elaborated Name: 'InstructionFetchUnit'
+    (RTL Design Unit name: 'InstructionFetchUnit', InstructionFetchUnit.v:1)
+     Parameters (Total: 6)
+         ADDR_WIDTH  = 32 (default: 32)
+         DATA_WIDTH  = 32 (default: 32)
+         STATE_WIDTH = 2 (default: 2)
+         IDLE        = 0 (default: {{ (STATE_WIDTH - 2){ 1'b0} }  ,2'b00})
+         ADDR        = 1 (default: {{ (STATE_WIDTH - 2){ 1'b0} }  ,2'b01})
+         WAIT_R      = 2 (default: {{ (STATE_WIDTH - 2){ 1'b0} }  ,2'b10})
+     Instances (Total: 1): RiscvTop.u_fetch_stage.u_inst_fetch 
+
+================================================================================
+
+Elaborated Name: 'PrefetchBuffer'
+    (RTL Design Unit name: 'PrefetchBuffer', PrefetchBuffer.v:3)
+     Parameters (Total: 3)
+         DATA_WIDTH = 32 (default: 32)
+         FIFO_DEPTH = 4 (default: 4)
+         PTR_WIDTH  = 2 (default: 2)
+     Instances (Total: 1): RiscvTop.u_fetch_stage.u_prefetch_buffer 
+
+================================================================================
+
+Elaborated Name: 'IfIdRegister'
+    (RTL Design Unit name: 'IfIdRegister', IfIdRegister.v:1)
+     Parameters (Total: 2)
+         INSTR_W = 32 (default: 32)
+         PC_W    = 32 (default: 32)
+     Instances (Total: 1): RiscvTop.u_if_id_reg 
+
+================================================================================
+
+Elaborated Name: 'DecodeStage'
+    (RTL Design Unit name: 'DecodeStage', DecodeStage.sv:16)
+     Parameters (Total: 0)
+     Instances (Total: 1): RiscvTop.u_decode_stage 
+
+================================================================================
+
+Elaborated Name: 'InstructionDecoder'
+    (RTL Design Unit name: 'InstructionDecoder', InstructionDecoder.v:3)
+     Parameters (Total: 7)
+         INST_WIDTH   = 32 (default: 32)
+         OPCODE_WIDTH = 7 (default: 7)
+         FUNCT3_WIDTH = 3 (default: 3)
+         FUNCT7_WIDTH = 7 (default: 7)
+         REG_ADDR_W   = 5 (default: 5)
+         IMM_WIDTH    = 32 (default: 32)
+         CSR_ADDR_W   = 12 (default: 12)
+     Instances (Total: 1): RiscvTop.u_decode_stage.u_InstructionDecoder 
+
+================================================================================
+
+Elaborated Name: 'ControlUnit'
+    (RTL Design Unit name: 'ControlUnit', ControlUnit.v:3)
+     Parameters (Total: 6)
+         OPCODE_W     = 7 (default: 7)
+         FUN3_W       = 3 (default: 3)
+         FUN7_W       = 7 (default: 7)
+         RESULT_SRC_W = 3 (default: 3)
+         ALU_CTRL_W   = 6 (default: 6)
+         IMM_SRC_W    = 3 (default: 3)
+     Instances (Total: 1): RiscvTop.u_decode_stage.u_ControlUnit 
+
+================================================================================
+
+Elaborated Name: 'RegisterFile'
+    (RTL Design Unit name: 'RegisterFile', RegisterFile.v:1)
+     Parameters (Total: 2)
+         WIDTH  = 32 (default: 32)
+         ADDR_W = 5 (default: 5)
+     Instances (Total: 1): RiscvTop.u_decode_stage.u_RegisterFile 
+
+================================================================================
+
+Elaborated Name: 'ExtendUnit'
+    (RTL Design Unit name: 'ExtendUnit', ExtendUnit.v:3)
+     Parameters (Total: 1)
+         DATA_WIDTH = 32 (default: 32)
+     Instances (Total: 1): RiscvTop.u_decode_stage.u_ExtendUnit 
+
+================================================================================
+
+Elaborated Name: 'HazardUnit'
+    (RTL Design Unit name: 'HazardUnit', HazardUnit.v:3)
+     Parameters (Total: 2)
+         REG_ADDR_WIDTH = 5 (default: 5)
+         PC_SRC_WIDTH   = 3 (default: 3)
+     Instances (Total: 1): RiscvTop.u_hazard_unit 
+
+================================================================================
+
+Elaborated Name: 'IdIeRegister'
+    (RTL Design Unit name: 'IdIeRegister', IdIeRegister.v:1)
+     Parameters (Total: 6)
+         OP_CODE_W    = 7 (default: 7)
+         FN_3_W       = 3 (default: 3)
+         RESULT_SRC_W = 3 (default: 3)
+         ALU_CTRL_W   = 6 (default: 6)
+         DATA_W       = 32 (default: 32)
+         RD_W         = 5 (default: 5)
+     Instances (Total: 1): RiscvTop.u_id_ie_reg 
+
+================================================================================
+
+Elaborated Name: 'ExecuteStage'
+    (RTL Design Unit name: 'ExecuteStage', ExecuteStage.sv:27)
+     Parameters (Total: 11)
+         DATA_WIDTH       = 32 (default: 32)
+         ADDR_WIDTH       = 32 (default: 32)
+         PC_WIDTH         = 32 (default: 32)
+         PC_SRC_WIDTH     = 3 (default: 3)
+         OPCODE_WIDTH     = 7 (default: 7)
+         FUNCT3_WIDTH     = 3 (default: 3)
+         RESULT_SRC_WIDTH = 3 (default: 3)
+         ALU_CTRL_WIDTH   = 6 (default: 6)
+         AXI_RESP_WIDTH   = 2 (default: 2)
+         STATE_WIDTH      = 3 (default: 3)
+         WSTRB_WIDTH      = 4 (default: (DATA_WIDTH / 8))
+     Instances (Total: 1): RiscvTop.u_execute_stage 
+
+================================================================================
+
+Elaborated Name: 'PcSrcCtrlUnit'
+    (RTL Design Unit name: 'PcSrcCtrlUnit', PcSrcCtrlUnit.v:3)
+     Parameters (Total: 0)
+     Instances (Total: 1): RiscvTop.u_execute_stage.u_pc_src_ctrl 
+
+================================================================================
+
+Elaborated Name: 'AluUnit'
+    (RTL Design Unit name: 'AluUnit', AluUnit.v:3)
+     Parameters (Total: 1)
+         WIDTH = 32 (default: 32)
+     Instances (Total: 1): RiscvTop.u_execute_stage.u_alu 
+
+================================================================================
+
+Elaborated Name: 'LsbClear'
+    (RTL Design Unit name: 'LsbClear', LsbClear.v:3)
+     Parameters (Total: 1)
+         WIDTH = 32 (default: 32)
+     Instances (Total: 1): RiscvTop.u_execute_stage.u_lsb_clear 
+
+================================================================================
+
+Elaborated Name: 'DataBus_AXI4Lite'
+    (RTL Design Unit name: 'DataBus_AXI4Lite', DataBus_AXI4Lite.v:3)
+     Parameters (Total: 9)
+         ADDR_WIDTH  = 32 (default: 32)
+         DATA_WIDTH  = 32 (default: 32)
+         STATE_WIDTH = 3 (default: 3)
+         IDLE        = 0 (default: 3'd0)
+         READ_ADDR   = 1 (default: 3'd1)
+         READ_DATA   = 2 (default: 3'd2)
+         WRITE_REQ   = 3 (default: 3'd3)
+         WRITE_RESP  = 4 (default: 3'd4)
+         FAULT       = 5 (default: 3'd5)
+     Instances (Total: 1): RiscvTop.u_execute_stage.u_data_bus 
+
+================================================================================
+
+Elaborated Name: 'MulDivUnit'
+    (RTL Design Unit name: 'MulDivUnit', MulDivUnit.v:3)
+     Parameters (Total: 5)
+         DATA_WIDTH  = 32 (default: 32)
+         CTRL_WIDTH  = 6 (default: 6)
+         COUNT_WIDTH = 6 (default: 6)
+         DWIDTH2     = 64 (default: (DATA_WIDTH * 2))
+         REM_WIDTH   = 33 (default: (DATA_WIDTH + 1))
+     Instances (Total: 1): RiscvTop.u_execute_stage.u_muldiv 
+
+================================================================================
+
+Elaborated Name: 'ResultMux'
+    (RTL Design Unit name: 'ResultMux', ResultMux.v:2)
+     Parameters (Total: 1)
+         WIDTH = 32 (default: 32)
+     Instances (Total: 1): RiscvTop.u_execute_stage.u_result_mux 
+
+================================================================================
+
+Elaborated Name: 'CsrUnit'
+    (RTL Design Unit name: 'CsrUnit', CsrUnit.v:9)
+     Parameters (Total: 2)
+         DATA_WIDTH = 32 (default: 32)
+         REG_ADDR_W = 5 (default: 5)
+     Instances (Total: 1): RiscvTop.u_csr_unit 
+
+================================================================================
+
+Elaborated Name: 'TrapHandler'
+    (RTL Design Unit name: 'TrapHandler', TrapHandler.v:3)
+     Parameters (Total: 1)
+         DATA_WIDTH = 32 (default: 32)
+     Instances (Total: 1): RiscvTop.u_trap_handler 
+
+================================================================================
+
+Elaborated Name: 'RiscvTop'
+    (RTL Design Unit name: 'RiscvTop', RiscvTop.sv:30)
+     Parameters (Total: 11)
+         PC_WIDTH       = 32 (default: 32)
+         DATA_WIDTH     = 32 (default: 32)
+         PC_SRC_WIDTH   = 3 (default: 3)
+         WSTRB_WIDTH    = 4 (default: (DATA_WIDTH / 8))
+         ALU_CTRL_WIDTH = 6 (default: 6)
+         OPCODE_WIDTH   = 7 (default: 7)
+         CSR_ADDR_WIDTH = 12 (default: 12)
+         RD_WIDTH       = 5 (default: 5)
+         ZIMM_WIDTH     = 5 (default: 5)
+         FUNC3_WIDTH    = 3 (default: 3)
+         TRAP_WIDTH     = 4 (default: 4)
+================================================================================

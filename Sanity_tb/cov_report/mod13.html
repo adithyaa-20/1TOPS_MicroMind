@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Module :: DataBus_AXI4Lite</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<link type="text/css" rel="stylesheet" href="css/.breadcrumb.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript" src="js/.breadcrumb.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  if ($("#north-bread-crumb")) {
+    $("#north-bread-crumb").jBreadCrumb({easing:'swing'})
+  }
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    },
+    west: {
+      size: 500,
+      resizable: true,
+      initClosed: false
+    }
+  });
+  centerLayout = $('div.ui-layout-center').layout({
+    north__paneSelector: ".ui-layout-center-inner-north",
+    center__paneSelector: ".ui-layout-center-inner-center", 
+    north__size: 50,
+    spacing_open: 4,
+    spacing_closed: 4
+  });
+});
+</script>
+</head>
+<body onLoad="initPage();"><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Module Definition</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | groups | <a href="tests.html" ><b>tests</b></a> | asserts</div>
+
+</div>
+<div class="ui-layout-west">
+<div name='tag_DataBus_AXI4Lite'>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module : <a href="#"  onclick="showContent('tag_DataBus_AXI4Lite')">DataBus_AXI4Lite</a></span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="s8 cl rt"> 88.36</td>
+<td class="s9 cl rt"><a href="mod13.html#Line" > 96.23</a></td>
+<td class="s8 cl rt"><a href="mod13.html#Cond" > 89.09</a></td>
+<td class="s9 cl rt"><a href="mod13.html#Toggle" > 97.93</a></td>
+<td class="s8 cl rt"><a href="mod13.html#FSM" > 80.00</a></td>
+<td class="s7 cl rt"><a href="mod13.html#Branch" > 78.57</a></td>
+</tr></table><br clear=all>
+<span class=repname>Source File(s) : </span>
+<br clear=all>
+<a href="javascript:void(0);"  onclick="openSrcFile('/home/tops/1TOPS_MicroMind/Sanity_tb/DataBus_AXI4Lite.v')">/home/tops/1TOPS_MicroMind/Sanity_tb/DataBus_AXI4Lite.v</a><br clear=all>
+<br clear=all>
+<span class=repname>Module self-instances :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="wht cl wordwrap"><a href="mod13.html#inst_tag_13"  onclick="showContent('inst_tag_13')">arch_test_tb.dut.u_execute_stage.u_data_bus</a></td>
+<td class="s8 cl rt"> 88.36</td>
+<td class="s9 cl rt"><a href="mod13.html#Line" > 96.23</a></td>
+<td class="s8 cl rt"><a href="mod13.html#Cond" > 89.09</a></td>
+<td class="s9 cl rt"><a href="mod13.html#Toggle" > 97.93</a></td>
+<td class="s8 cl rt"><a href="mod13.html#FSM" > 80.00</a></td>
+<td class="s7 cl rt"><a href="mod13.html#Branch" > 78.57</a></td>
+</tr></table></div>
+</div>
+<br clear=all>
+<div name='tag_DataBus_AXI4Lite'>
+<hr>
+<a name="inst_tag_13"></a>
+<div class=modhdr>
+<br clear=all>
+<span class=titlename>Module Instance : <a href="hierarchy.html#tag_urg_inst_13" >arch_test_tb.dut.u_execute_stage.u_data_bus</a></span>
+<br clear=all>
+<br clear=all>
+<span class=repname>Instance :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="s8 cl rt"> 88.36</td>
+<td class="s9 cl rt"><a href="mod13.html#Line" > 96.23</a></td>
+<td class="s8 cl rt"><a href="mod13.html#Cond" > 89.09</a></td>
+<td class="s9 cl rt"><a href="mod13.html#Toggle" > 97.93</a></td>
+<td class="s8 cl rt"><a href="mod13.html#FSM" > 80.00</a></td>
+<td class="s7 cl rt"><a href="mod13.html#Branch" > 78.57</a></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Instance's subtree :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td class="s8 cl rt"> 88.36</td>
+<td class="s9 cl rt"> 96.23</td>
+<td class="s8 cl rt"> 89.09</td>
+<td class="s9 cl rt"> 97.93</td>
+<td class="s8 cl rt"> 80.00</td>
+<td class="s7 cl rt"> 78.57</td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Parent : </span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td><td class="alfsrt">NAME</td></tr><tr>
+<td class="s8 cl rt"> 87.09</td>
+<td class="s10 cl rt">100.00</td>
+<td class="s8 cl rt"> 82.14</td>
+<td class="s9 cl rt"> 93.47</td>
+<td class="wht cl rt"></td>
+<td class="s7 cl rt"> 72.73</td>
+<td><a href="mod0.html#inst_tag_0" >u_execute_stage</a></td>
+</tr></table><br clear=all>
+<br clear=all>
+<span class=repname>Subtrees :</span>
+<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td class="alfsrt">NAME</td><td>SCORE</td><td>LINE</td><td>COND</td><td>TOGGLE</td><td>FSM</td><td>BRANCH</td></tr><tr>
+<td colspan=7>no children</td>
+</tr></table><br clear=all>
+</div>
+</div>
+<hr>
+Since this is the module's only instance, the coverage report is the same as for the module.</div>
+<div class="ui-layout-center">
+<div class="ui-layout-center-inner-center">
+<div name='tag_DataBus_AXI4Lite'>
+<a name="Line"></a>
+Line Coverage for Module : <a href="mod13.html" >DataBus_AXI4Lite</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="4" width="82">
+<tr><th></th><th>Line No.</th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s9"><td class="lf">TOTAL</td><td></td><td>106</td><td>102</td><td>96.23</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>89</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>110</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>112</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">INITIAL</td><td>158</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>161</td><td>3</td><td>3</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>169</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>176</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>177</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>187</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>190</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>191</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>204</td><td>13</td><td>13</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>257</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">CONT_ASSIGN</td><td>258</td><td>1</td><td>1</td><td>100.00</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>264</td><td>7</td><td>7</td><td>100.00</td></tr>
+<tr class="s9"><td class="lf">ALWAYS</td><td>281</td><td>67</td><td>63</td><td>94.03</td></tr>
+<tr class="s10"><td class="lf">ALWAYS</td><td>563</td><td>4</td><td>4</td><td>100.00</td></tr>
+</table>
+<pre class="code"><br clear=all>
+88                      
+89         1/1          wire [1:0] mem_size = funct3[1:0];
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+90                      
+91                      //---------------------------------------------------------
+92                      // Internal Registers
+93                      //---------------------------------------------------------
+94                      
+95                      // Write handshake completion flags
+96                      reg aw_hs_done;
+97                      reg w_hs_done;
+98                      
+99                      // Latched at request time so extraction is stable through the multi-cycle read.
+100                     // Full funct3 is latched (rather than a decomposed size/unsigned pair) so the
+101                     // extraction logic below can decode directly against the RISC-V encoding
+102                     // (LB/LH/LW/LBU/LHU), matching the ISA one-to-one.
+103                     reg [2:0] load_funct3_r;
+104                     reg [1:0] load_byte_addr;
+105                     
+106                     //---------------------------------------------------------
+107                     // AXI Ready Signals
+108                     //---------------------------------------------------------
+109                     
+110        1/1          assign axi_rready = (state == READ_DATA);
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+111                     
+112        1/1          assign axi_bready = (state == WRITE_RESP);
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+113                     
+114                     //---------------------------------------------------------
+115                     // Pipeline Stall
+116                     //---------------------------------------------------------
+117                     // FIX (this revision): stall_d must stay asserted for exactly one
+118                     // extra cycle after the AXI handshake completes, because load_data
+119                     // is written via a nonblocking assignment on that same completing
+120                     // edge and is therefore not actually valid/visible until the cycle
+121                     // AFTER completion. Dropping stall_d on the completing cycle itself
+122                     // (state != IDLE check alone, or a naive &quot;release immediately on
+123                     // rvalid&amp;&amp;rready&quot; version) let the IE register advance one cycle too
+124                     // early, so the writeback fired using the NEXT instruction's rd /
+125                     // result_src_ie against a load_data that hadn't landed yet -- e.g.
+126                     // LW x11 reading back 0x00000000 instead of the just-stored
+127                     // 0x11223344.
+128                     //
+129                     // just_completed is a one-cycle pulse: it goes high the cycle AFTER
+130                     // the handshake completes (i.e. exactly the cycle load_data becomes
+131                     // valid and state has already rolled over to IDLE). During that one
+132                     // cycle, the raw (state != IDLE) term is false, but mem_r/mem_wr are
+133                     // still stale-true (IE hasn't advanced yet) -- just_completed
+134                     // suppresses that stale term so stall_d can finally drop, IE
+135                     // advances, and the correct writeback happens with the now-valid
+136                     // load_data. On the very next cycle, just_completed has already
+137                     // decayed back to 0, so a genuinely new load/store dispatched by the
+138                     // (now-advanced) IE register is stalled/dispatched normally again.
+139                     //
+140                     // BUGFIX (previous revision): a second, one-cycle-further-delayed
+141                     // flag (`just_completed_d`) was ANDed into this same suppression
+142                     // window, extending it to TWO cycles instead of one. On that second
+143                     // cycle, a brand-new instruction already resident in IE (which may
+144                     // itself be a genuine, unrelated load/store) was blocked from
+145                     // dispatching to the AXI bus -- and because stall_d was also held
+146                     // low that same cycle, the pipeline did NOT wait for it either. The
+147                     // result: that load/store was silently skipped. If it was a load,
+148                     // its destination register never received a new value and was left
+149                     // holding a stale value from a completely unrelated earlier
+150                     // instruction, with no exception and no visible symptom until that
+151                     // stale value was consumed much later (e.g. as a jump-table index),
+152                     // at which point an unrelated, misleading fault would surface far
+153                     // downstream of the actual bug. Removed `just_completed_d` entirely;
+154                     // only the single-cycle `just_completed` suppression described above
+155                     // is required or correct here.
+156                     //---------------------------------------------------------
+157                     // canary — top of DataBus_AXI4Lite.v, outside any always block
+158        1/1          initial $display(&quot;CANARY_DATABUS_V8 file=%m compiled_at_%0t&quot;, $time);
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+159                     reg just_completed;
+160                     always @(posedge clk or negedge rst_n) begin
+161        1/1              if (!rst_n) begin
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+162        1/1                  just_completed   &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+163                         end else begin
+164        1/1                  just_completed   &lt;= (state == READ_DATA  &amp;&amp; axi_rvalid &amp;&amp; axi_rready) ||
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+165                                                  (state == WRITE_RESP &amp;&amp; axi_bvalid &amp;&amp; axi_bready);
+166                         end
+167                     end
+168                     
+169        1/1          assign stall_d = (state != IDLE) ||
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+170                                       ((mem_r || mem_wr) &amp;&amp; !just_completed);
+171                     //---------------------------------------------------------
+172                     // Write-path handshake look-ahead (avoids an extra cycle when
+173                     // both AW and W handshakes complete on the same clock edge)
+174                     //---------------------------------------------------------
+175                     
+176        1/1          wire aw_done_now = aw_hs_done || (axi_awvalid &amp;&amp; axi_awready);
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+177        1/1          wire w_done_now  = w_hs_done  || (axi_wvalid  &amp;&amp; axi_wready);
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+178                     
+179                     //---------------------------------------------------------
+180                     // Misaligned Access Detection
+181                     // Half accesses must be 2-byte aligned, word accesses 4-byte
+182                     // aligned. Byte accesses are always aligned. Checked before
+183                     // ever asserting ARVALID/AWVALID so a misaligned access never
+184                     // reaches the AXI bus.
+185                     //---------------------------------------------------------
+186                     
+187        1/1          wire misaligned = (mem_size[1]        &amp;&amp; (alu_result[1:0] != 2'b00)) ||
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+188                                       ((mem_size == `MEM_SIZE_HALF) &amp;&amp; alu_result[0]);
+189                     
+190        1/1          assign misalign_load  = mem_r  &amp;&amp; misaligned;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+191        1/1          assign misalign_store = mem_wr &amp;&amp; misaligned;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+192                     
+193                     //---------------------------------------------------------
+194                     // Byte-Lane / WSTRB Generation (combinational)
+195                     // NOTE: assumes DATA_WIDTH == 32 (4 byte lanes). Extend the case
+196                     // statements below if a wider data bus is ever needed.
+197                     //---------------------------------------------------------
+198                     
+199                     reg [(DATA_WIDTH/8)-1:0] wstrb_gen;
+200                     reg [DATA_WIDTH-1:0]     wdata_gen;
+201                     
+202                     always @*
+203                     begin
+204        1/1              case(mem_size)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+205                     
+206                             `MEM_SIZE_BYTE:
+207                             begin
+208        1/1                      case(alu_result[1:0])
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+209        1/1                          2'b00:   wstrb_gen = `WSTRB_BYTE0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+210        1/1                          2'b01:   wstrb_gen = `WSTRB_BYTE1;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+211        1/1                          2'b10:   wstrb_gen = `WSTRB_BYTE2;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+212        1/1                          default: wstrb_gen = `WSTRB_BYTE3;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+213                                 endcase
+214        1/1                      wdata_gen = {4{rd2[7:0]}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+215                             end
+216                     
+217                             `MEM_SIZE_HALF:
+218                             begin
+219        1/1                      case(alu_result[1])
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+220        1/1                          1'b0:    wstrb_gen = `WSTRB_HALF_LOW;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+221        1/1                          default: wstrb_gen = `WSTRB_HALF_HIGH;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+222                                 endcase
+223        1/1                      wdata_gen = {2{rd2[15:0]}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+224                             end
+225                     
+226                             default: // word
+227                             begin
+228        1/1                      wstrb_gen = {(DATA_WIDTH/8){1'b1}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+229        1/1                      wdata_gen = rd2;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+230                             end
+231                     
+232                         endcase
+233                     end
+234                     
+235                     //---------------------------------------------------------
+236                     // Load Data Extraction (combinational)
+237                     // Decoded directly against the latched funct3 (LB/LH/LW/LBU/LHU),
+238                     // following the RISC-V encoding one-to-one instead of recombining
+239                     // a separate size + unsigned pair.
+240                     //
+241                     // funct3   Instruction
+242                     // 000      LB
+243                     // 001      LH
+244                     // 010      LW
+245                     // 100      LBU
+246                     // 101      LHU
+247                     //
+248                     // NOTE: assumes DATA_WIDTH == 32, same as the WSTRB generation.
+249                     // The bit-select below assumes an aligned access (load_byte_addr
+250                     // is 00/10 for half, 00 for word), which holds today because
+251                     // misaligned accesses are trapped in FAULT before ever reaching
+252                     // the AXI bus. If misaligned loads are ever permitted in the
+253                     // future, this selection logic will need to handle byte_addr
+254                     // values of 01/11 for halfwords as well.
+255                     //---------------------------------------------------------
+256                     
+257        1/1          wire [7:0]  load_byte_sel = axi_rdata[(load_byte_addr * 8) +: 8];
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+258        1/1          wire [15:0] load_half_sel = axi_rdata[(load_byte_addr[1] * 16) +: 16];
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+259                     
+260                     reg [DATA_WIDTH-1:0] load_value_ext;
+261                     
+262                     always @*
+263                     begin
+264        1/1              case(load_funct3_r)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+265        1/1                  3'b000:  load_value_ext = {{24{load_byte_sel[7]}},  load_byte_sel};  // LB
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+266        1/1                  3'b001:  load_value_ext = {{16{load_half_sel[15]}}, load_half_sel};  // LH
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+267        1/1                  3'b010:  load_value_ext = axi_rdata;                                 // LW
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+268        1/1                  3'b100:  load_value_ext = {24'b0, load_byte_sel};                    // LBU
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+269        1/1                  3'b101:  load_value_ext = {16'b0, load_half_sel};                    // LHU
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+270        1/1                  default: load_value_ext = axi_rdata;                                 // unreachable for valid loads
+           Tests:       <span title = "cov/simv/riscv_illegal_instr_test_2">T6</span>&nbsp;
+271                         endcase
+272                     end
+273                     
+274                     //---------------------------------------------------------
+275                     // Main FSM
+276                     //---------------------------------------------------------
+277                     
+278                     always @(posedge clk or negedge rst_n)
+279                     begin
+280                     
+281        1/1              if(!rst_n)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+282                         begin
+283                     
+284                             //--------------------------------------------------
+285                             // FSM
+286                             //--------------------------------------------------
+287                     
+288        1/1                  state &lt;= IDLE;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+289                     
+290                             //--------------------------------------------------
+291                             // Read Address Channel
+292                             //--------------------------------------------------
+293                     
+294        1/1                  axi_araddr  &lt;= {ADDR_WIDTH{1'b0}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+295        1/1                  axi_arvalid &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+296                     
+297                             //--------------------------------------------------
+298                             // Write Address Channel
+299                             //--------------------------------------------------
+300                     
+301        1/1                  axi_awaddr  &lt;= {ADDR_WIDTH{1'b0}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+302        1/1                  axi_awvalid &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+303                     
+304                             //--------------------------------------------------
+305                             // Write Data Channel
+306                             //--------------------------------------------------
+307                     
+308        1/1                  axi_wdata   &lt;= {DATA_WIDTH{1'b0}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+309        1/1                  axi_wstrb   &lt;= {(DATA_WIDTH/8){1'b0}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+310        1/1                  axi_wvalid  &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+311                     
+312                             //--------------------------------------------------
+313                             // Handshake Flags
+314                             //--------------------------------------------------
+315                     
+316        1/1                  aw_hs_done &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+317        1/1                  w_hs_done  &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+318                     
+319        1/1                  load_funct3_r  &lt;= 3'b000;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+320        1/1                  load_byte_addr &lt;= 2'b00;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+321                     
+322        1/1                  load_data   &lt;= {DATA_WIDTH{1'b0}};
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+323        1/1                  load_fault  &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+324        1/1                  store_fault &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+325                     
+326                         end
+327                         else
+328                         begin
+329                     
+330                             //--------------------------------------------------
+331                             // Default: load_fault / store_fault are 1-cycle pulses.
+332                             // Clear them every cycle here; the branches below
+333                             // re-assert 1'b1 only on the cycle a fault actually
+334                             // occurs (an error response in READ_DATA / WRITE_RESP).
+335                             // Misaligned accesses do NOT assert these: they are
+336                             // reported solely through misalign_load / misalign_store,
+337                             // so TrapHandler sees one trap, not a second access-fault
+338                             // trap one cycle later.
+339                             //--------------------------------------------------
+340                     
+341        1/1                  load_fault  &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+342        1/1                  store_fault &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+343                     
+344        1/1                  case(state)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+345                                     IDLE:
+346                             begin
+347                     
+348        1/1                      axi_arvalid &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+349        1/1                      axi_awvalid &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+350        1/1                      axi_wvalid  &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+351                     
+352                                 //------------------------------------------------
+353                                 // READ REQUEST
+354                                 //------------------------------------------------
+355        1/1                      if(mem_r &amp;&amp; !just_completed)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+356                                 begin
+357                     
+358        1/1                          if(misaligned)
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+359                                     begin
+360                                         // FIX: load_fault no longer asserted here;
+361                                         // misalign_load already raises the trap.
+362        1/1                              load_data  &lt;= {DATA_WIDTH{1'b0}};
+           Tests:       <span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span>&nbsp;
+363        1/1                              state      &lt;= FAULT;
+           Tests:       <span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span>&nbsp;
+364                                     end
+365                                     else
+366                                     begin
+367                     
+368        1/1                              axi_araddr  &lt;= alu_result;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+369        1/1                              axi_arvalid &lt;= 1'b1;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+370                     
+371        1/1                              load_funct3_r  &lt;= funct3;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+372        1/1                              load_byte_addr &lt;= alu_result[1:0];
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+373                     
+374        1/1                              state &lt;= READ_ADDR;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+375                     
+376                                     end
+377                     
+378                                 end
+379                     
+380                                 //------------------------------------------------
+381                                 // WRITE REQUEST
+382                                 //------------------------------------------------
+383                     
+384        1/1                      else if(mem_wr &amp;&amp; !just_completed)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+385                                 begin
+386                     
+387        1/1                          if(misaligned)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+388                                     begin
+389                                         // FIX: store_fault no longer asserted here;
+390                                         // misalign_store already raises the trap.
+391        1/1                              state       &lt;= FAULT;
+           Tests:       <span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>&nbsp;<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span>&nbsp;
+392                                     end
+393                                     else
+394                                     begin
+395                     
+396        1/1                              axi_awaddr  &lt;= alu_result;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+397        1/1                              axi_awvalid &lt;= 1'b1;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+398                     
+399        1/1                              axi_wdata   &lt;= wdata_gen;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+400        1/1                              axi_wstrb   &lt;= wstrb_gen;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+401        1/1                              axi_wvalid  &lt;= 1'b1;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+402                     
+403        1/1                              aw_hs_done &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+404        1/1                              w_hs_done  &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+405                     
+406        1/1                              state &lt;= WRITE_REQ;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+407                     
+408                                     end
+409                     
+410                                 end
+                        MISSING_ELSE
+411                     
+412                             end
+413                     
+414                             //---------------------------------------------------------
+415                             // READ ADDRESS
+416                             //---------------------------------------------------------
+417                     
+418                             READ_ADDR:
+419                             begin
+420                     
+421        1/1                      if(axi_arvalid &amp;&amp; axi_arready)
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+422                                 begin
+423                     
+424        1/1                          axi_arvalid &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+425                     
+426        1/1                          state &lt;= READ_DATA;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+427                     
+428                                 end
+                   <font color = "red">==>  MISSING_ELSE</font>
+429                     
+430                             end
+431                     
+432                             //---------------------------------------------------------
+433                             // READ DATA
+434                             //---------------------------------------------------------
+435                     
+436                             READ_DATA:
+437                             begin
+438                     
+439        1/1                      if(axi_rvalid &amp;&amp; axi_rready)
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+440                                 begin
+441                     
+442                                     //--------------------------------------------
+443                                     // Successful Read
+444                                     //--------------------------------------------
+445        1/1                          if(axi_rresp == `AXI_RESP_OKAY)
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+446                                     begin
+447        1/1                              load_data  &lt;= load_value_ext;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+448                                     end
+449                                     //--------------------------------------------
+450                                     // Read Error
+451                                     //--------------------------------------------
+452                                     else
+453                                     begin
+454        <font color = "red">0/1     ==>                      load_data  &lt;= {DATA_WIDTH{1'b0}};</font>
+455        <font color = "red">0/1     ==>                      load_fault &lt;= 1'b1;</font>
+456                                     end
+457                     
+458        1/1                          state &lt;= IDLE;
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+459                     
+460                                 end
+                        MISSING_ELSE
+461                     
+462                             end
+463                     
+464                             //---------------------------------------------------------
+465                             // WRITE REQUEST
+466                             //---------------------------------------------------------
+467                     
+468                             WRITE_REQ:
+469                             begin
+470                     
+471                                 //------------------------------------------------
+472                                 // Address Handshake
+473                                 //------------------------------------------------
+474                     
+475        1/1                      if(!aw_hs_done)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+476                                 begin
+477        1/1                          if(axi_awvalid &amp;&amp; axi_awready)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+478                                     begin
+479        1/1                              axi_awvalid &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+480        1/1                              aw_hs_done  &lt;= 1'b1;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+481                                     end
+                   <font color = "red">==>  MISSING_ELSE</font>
+482                                 end
+                   <font color = "red">==>  MISSING_ELSE</font>
+483                     
+484                                 //------------------------------------------------
+485                                 // Write Data Handshake
+486                                 //------------------------------------------------
+487        1/1                      if(!w_hs_done)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+488                                 begin
+489        1/1                          if(axi_wvalid &amp;&amp; axi_wready)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+490                                     begin
+491        1/1                              axi_wvalid &lt;= 1'b0;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+492        1/1                              w_hs_done  &lt;= 1'b1;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+493                                     end
+                   <font color = "red">==>  MISSING_ELSE</font>
+494                                 end
+                   <font color = "red">==>  MISSING_ELSE</font>
+495                     
+496                                 //------------------------------------------------
+497                                 // Both Handshakes Completed
+498                                 //------------------------------------------------
+499        1/1                      if(aw_done_now &amp;&amp; w_done_now)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+500                                 begin
+501        1/1                          state &lt;= WRITE_RESP;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+502                                 end
+                   <font color = "red">==>  MISSING_ELSE</font>
+503                     
+504                             end
+505                     
+506                             //---------------------------------------------------------
+507                             // WRITE RESPONSE
+508                             //---------------------------------------------------------
+509                     
+510                             WRITE_RESP:
+511                             begin
+512                     
+513        1/1                      if(axi_bvalid &amp;&amp; axi_bready)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+514                                 begin
+515                     
+516                                     //--------------------------------------------
+517                                     // Successful Write
+518                                     //--------------------------------------------
+519        1/1                          if(axi_bresp == `AXI_RESP_OKAY)
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+520                                     begin
+521                                         // store_fault already defaulted to 0 above
+522                                     end
+523                                     //--------------------------------------------
+524                                     // Write Error
+525                                     //--------------------------------------------
+526                                     else
+527                                     begin
+528        <font color = "red">0/1     ==>                      store_fault &lt;= 1'b1;</font>
+529                                     end
+530                     
+531        1/1                          state &lt;= IDLE;
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+532                     
+533                                 end
+                        MISSING_ELSE
+534                     
+535                             end
+536                     
+537                             //---------------------------------------------------------
+538                             // FAULT (misaligned access — held for stall_d consistency,
+539                             // never touched the AXI bus)
+540                             //---------------------------------------------------------
+541                     
+542                             FAULT:
+543                             begin
+544        1/1                      state &lt;= IDLE;
+           Tests:       <span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>&nbsp;<span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span>&nbsp;<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span>&nbsp;
+545                             end
+546                     
+547                             //---------------------------------------------------------
+548                             // DEFAULT
+549                             //---------------------------------------------------------
+550                     
+551                             default:
+552                             begin
+553        <font color = "red">0/1     ==>              state &lt;= IDLE;</font>
+554                             end
+555                     
+556                             endcase
+557                     
+558                         end
+559                     
+560                     end
+561                     // ---- TEMP DEBUG: data-bus read monitor (no $time dependence) ----
+562                     always @(posedge clk) begin
+563        1/1              if (state==READ_DATA &amp;&amp; axi_rvalid &amp;&amp; axi_rready) begin
+           Tests:       <span title = "cov/simv/arith0">T1</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>&nbsp;<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span>&nbsp;
+564        1/1                  $display(&quot;[DRD] araddr=%h rdata=%h funct3=%b&quot;, axi_araddr, axi_rdata, load_funct3_r);
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+565        1/1                  if ((^axi_rdata) === 1'bx)
+           Tests:       <span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>&nbsp;<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span>&nbsp;
+566        1/1                      $display(&quot;[DRD] ^^^ X on read data above&quot;);
+           Tests:       <span title = "cov/simv/riscv_illegal_instr_test_0">T4</span>&nbsp;<span title = "cov/simv/riscv_illegal_instr_test_1">T5</span>&nbsp;
+                        MISSING_ELSE
+567                         end
+                        MISSING_ELSE
+</pre>
+<hr>
+<a name="Cond"></a>
+Cond Coverage for Module : <a href="mod13.html" >DataBus_AXI4Lite</a><br clear=all>
+<table class="noborder">
+<col width="122">
+<col span="3" width="82">
+<tr><th></th><th>Total</th><th>Covered</th><th>Percent</th></tr>
+<tr class="s8"><td class="lf">Conditions</td><td>110</td><td>98</td><td>89.09</td></tr>
+<tr class="s8"><td class="lf">Logical</td><td>110</td><td>98</td><td>89.09</td></tr>
+<tr class="wht"><td class="lf">Non-Logical</td><td>0</td><td>0</td><td></td></tr>
+<tr class="wht"><td class="lf">Event</td><td>0</td><td>0</td><td></td></tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       110
+ EXPRESSION (state == READ_DATA)
+            ----------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       112
+ EXPRESSION (state == WRITE_RESP)
+            ----------1----------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       164
+ EXPRESSION (((state == READ_DATA) &amp;&amp; axi_rvalid &amp;&amp; axi_rready) || ((state == WRITE_RESP) &amp;&amp; axi_bvalid &amp;&amp; axi_bready))
+             -------------------------1------------------------    -------------------------2-------------------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       164
+ SUB-EXPRESSION ((state == READ_DATA) &amp;&amp; axi_rvalid &amp;&amp; axi_rready)
+                 ----------1---------    -----2----    -----3----
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       164
+ SUB-EXPRESSION ((state == WRITE_RESP) &amp;&amp; axi_bvalid &amp;&amp; axi_bready)
+                 ----------1----------    -----2----    -----3----
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       169
+ EXPRESSION ((state != IDLE) || ((mem_r || mem_wr) &amp;&amp; ((!just_completed))))
+             -------1-------    ---------------------2--------------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       169
+ SUB-EXPRESSION ((mem_r || mem_wr) &amp;&amp; ((!just_completed)))
+                 --------1--------    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       169
+ SUB-EXPRESSION (mem_r || mem_wr)
+                 --1--    ---2--
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       176
+ EXPRESSION (aw_hs_done || (axi_awvalid &amp;&amp; axi_awready))
+             -----1----    --------------2-------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       176
+ SUB-EXPRESSION (axi_awvalid &amp;&amp; axi_awready)
+                 -----1-----    -----2-----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       177
+ EXPRESSION (w_hs_done || (axi_wvalid &amp;&amp; axi_wready))
+             ----1----    -------------2------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       177
+ SUB-EXPRESSION (axi_wvalid &amp;&amp; axi_wready)
+                 -----1----    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       187
+ EXPRESSION ((mem_size[1] &amp;&amp; (alu_result[1:0] != 2'b0)) || ((mem_size == 2'b1) &amp;&amp; alu_result[0]))
+             ---------------------1--------------------    ------------------2------------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       187
+ SUB-EXPRESSION (mem_size[1] &amp;&amp; (alu_result[1:0] != 2'b0))
+                 -----1-----    ------------2------------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       187
+ SUB-EXPRESSION ((mem_size == 2'b1) &amp;&amp; alu_result[0])
+                 ---------1--------    ------2------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       190
+ EXPRESSION (mem_r &amp;&amp; misaligned)
+             --1--    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       191
+ EXPRESSION (mem_wr &amp;&amp; misaligned)
+             ---1--    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       355
+ EXPRESSION (mem_r &amp;&amp; ((!just_completed)))
+             --1--    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       384
+ EXPRESSION (mem_wr &amp;&amp; ((!just_completed)))
+             ---1--    ---------2---------
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       421
+ EXPRESSION (axi_arvalid &amp;&amp; axi_arready)
+             -----1-----    -----2-----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uRed"><td>0</td><td>-</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uRed"><td>-</td><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       439
+ EXPRESSION (axi_rvalid &amp;&amp; axi_rready)
+             -----1----    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uRed"><td>-</td><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       445
+ EXPRESSION (axi_rresp == 2'b0)
+            ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uRed"><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       477
+ EXPRESSION (axi_awvalid &amp;&amp; axi_awready)
+             -----1-----    -----2-----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uRed"><td>0</td><td>-</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uRed"><td>-</td><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       489
+ EXPRESSION (axi_wvalid &amp;&amp; axi_wready)
+             -----1----    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uRed"><td>0</td><td>-</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uRed"><td>-</td><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       499
+ EXPRESSION (aw_done_now &amp;&amp; w_done_now)
+             -----1-----    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uRed"><td>0</td><td>-</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uRed"><td>-</td><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       513
+ EXPRESSION (axi_bvalid &amp;&amp; axi_bready)
+             -----1----    -----2----
+</pre>
+<table class="noborder">
+<col span="2" width="40">
+<tr><th>-1-</th><th>-2-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uRed"><td>-</td><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       519
+ EXPRESSION (axi_bresp == 2'b0)
+            ---------1---------
+</pre>
+<table class="noborder">
+<col width="40">
+<tr><th>-1-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uRed"><td>0</td><td class="lf">Not Covered</td><td class="lf"></td>
+</tr>
+<tr class="uGreen"><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+</table>
+<br clear=all>
+<pre class="code"> LINE       563
+ EXPRESSION ((state == READ_DATA) &amp;&amp; axi_rvalid &amp;&amp; axi_rready)
+             ----------1---------    -----2----    -----3----
+</pre>
+<table class="noborder">
+<col span="3" width="40">
+<tr><th>-1-</th><th>-2-</th><th>-3-</th><th>Status</th><th>Tests</th></tr>
+<tr class="uGreen"><td>0</td><td>-</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>1</td><td>-</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>0</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>1</td><td>-</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>-</td><td>0</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr>
+<tr class="uGreen"><td>-</td><td>-</td><td>1</td><td class="lf">Covered</td><td class="lf"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr>
+</table>
+<hr>
+<a name="Toggle"></a>
+Toggle Coverage for Module : <a href="mod13.html" >DataBus_AXI4Lite</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s8">
+<td>Totals</td>
+<td class="rt">45</td>
+<td class="rt">38</td>
+<td class="rt">84.44 </td>
+</tr><tr class="s9">
+<td>Total Bits</td>
+<td class="rt">724</td>
+<td class="rt">709</td>
+<td class="rt">97.93 </td>
+</tr><tr class="s9">
+<td nowrap>Total Bits 0->1</td>
+<td class="rt">362</td>
+<td class="rt">356</td>
+<td class="rt">98.34 </td>
+</tr><tr class="s9">
+<td nowrap>Total Bits 1->0</td>
+<td class="rt">362</td>
+<td class="rt">353</td>
+<td class="rt">97.51 </td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s8">
+<td>Ports</td>
+<td class="rt">30</td>
+<td class="rt">25</td>
+<td class="rt">83.33 </td>
+</tr><tr class="s9">
+<td>Port Bits</td>
+<td class="rt">508</td>
+<td class="rt">495</td>
+<td class="rt">97.44 </td>
+</tr><tr class="s9">
+<td nowrap>Port Bits 0->1</td>
+<td class="rt">254</td>
+<td class="rt">248</td>
+<td class="rt">97.64 </td>
+</tr><tr class="s9">
+<td nowrap>Port Bits 1->0</td>
+<td class="rt">254</td>
+<td class="rt">247</td>
+<td class="rt">97.24 </td>
+</tr></table><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80></th><th nowrap width=80></th><th nowrap width=80></th></tr><tr class="s8">
+<td>Signals</td>
+<td class="rt">15</td>
+<td class="rt">13</td>
+<td class="rt">86.67 </td>
+</tr><tr class="s9">
+<td>Signal Bits</td>
+<td class="rt">216</td>
+<td class="rt">214</td>
+<td class="rt">99.07 </td>
+</tr><tr class="s10">
+<td nowrap>Signal Bits 0->1</td>
+<td class="rt">108</td>
+<td class="rt">108</td>
+<td class="rt">100.00</td>
+</tr><tr class="s9">
+<td nowrap>Signal Bits 1->0</td>
+<td class="rt">108</td>
+<td class="rt">106</td>
+<td class="rt">98.15 </td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Port Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Tests</td><td class="alfsrt">Toggle 0->1</td><td class="alfsrt">Tests</td><td class="alfsrt">Direction</td></tr><tr>
+<td>clk</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>rst_n</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>mem_r</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>mem_wr</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>funct3[2:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>alu_result[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>rd2[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>load_data[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>stall_d</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>load_fault</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>store_fault</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>misalign_load</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>misalign_store</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_araddr[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_arvalid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_arready</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rdata[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rresp[1:0]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rvalid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_rready</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_awaddr[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_awvalid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_awready</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_wdata[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_wstrb[3:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_wvalid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>OUTPUT</td>
+</tr><tr>
+<td>axi_wready</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_bresp[1:0]</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_bvalid</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>INPUT</td>
+</tr><tr>
+<td>axi_bready</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td>OUTPUT</td>
+</tr></table><br clear=all>
+<table align=left class="sortable noborder">
+<caption><b>Signal Details</b></caption>
+<tr class="sortablehead">
+<td class="alfsrt">Name</td><td class="alfsrt">Toggle</td><td class="alfsrt">Toggle 1->0</td><td class="alfsrt">Tests</td><td class="alfsrt">Toggle 0->1</td><td class="alfsrt">Tests</td></tr><tr>
+<td>state[2:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>mem_size[1:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>aw_hs_done</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>w_hs_done</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>load_funct3_r[2:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr>
+<td>load_byte_addr[1:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr>
+<td>just_completed</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>aw_done_now</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>w_done_now</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl">No</td>
+<td class="s3 cl"></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>misaligned</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>wstrb_gen[3:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>wdata_gen[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr>
+<td>load_byte_sel[7:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr>
+<td>load_half_sel[15:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr>
+<td>load_value_ext[31:0]</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+<td class="s9 cl">Yes</td>
+<td class="s9 cl"><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr></table><br clear=all>
+<hr>
+<a name="FSM"></a>
+FSM Coverage for Module : <a href="mod13.html" >DataBus_AXI4Lite</a><br clear=all>
+<table align=left class="noborder">
+<caption><b>Summary for FSM :: state</b></caption>
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th><th nowrap width=200></th></tr><tr class="wht">
+<td>States</td>
+<td class="rt">6</td>
+<td class="rt">6</td>
+<td class="rt">100.00</td>
+<td>(Not included in score)</td>
+</tr><tr class="s8">
+<td>Transitions</td>
+<td class="rt">10</td>
+<td class="rt">8</td>
+<td class="rt">80.00 </td>
+<td></td>
+</tr><tr class="wht">
+<td>Sequences</td>
+<td class="rt">0</td>
+<td class="rt">0</td>
+<td></td>
+<td></td>
+</tr></table><br clear=all>
+<b>State, Transition and Sequence Details for FSM :: state</b><hr>
+<table align=left class="sortable noborder">
+<tr class="sortablehead">
+<td class="alfsrt">states</td><td>Line No.</td><td class="alfsrt">Covered</td><td class="alfsrt">Tests</td></tr><tr class="uGreen">
+<td nowrap>FAULT</td>
+<td class="rt">363</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span></td>
+</tr><tr class="uGreen">
+<td nowrap>IDLE</td>
+<td class="rt">288</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td nowrap>READ_ADDR</td>
+<td class="rt">374</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td nowrap>READ_DATA</td>
+<td class="rt">426</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td nowrap>WRITE_REQ</td>
+<td class="rt">406</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td nowrap>WRITE_RESP</td>
+<td class="rt">501</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr></table><br clear=all>
+<br clear=all>
+<table align=left class="sortable noborder">
+<tr class="sortablehead">
+<td class="alfsrt">transitions</td><td>Line No.</td><td class="alfsrt">Covered</td><td class="alfsrt">Tests</td></tr><tr class="uGreen">
+<td nowrap>FAULT->IDLE</td>
+<td class="rt">288</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span></td>
+</tr><tr class="uGreen">
+<td nowrap>IDLE->FAULT</td>
+<td class="rt">363</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span></td>
+</tr><tr class="uGreen">
+<td nowrap>IDLE->READ_ADDR</td>
+<td class="rt">374</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td nowrap>IDLE->WRITE_REQ</td>
+<td class="rt">406</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uRed">
+<td nowrap>READ_ADDR->IDLE</td>
+<td class="rt">288</td>
+<td>Not&nbsp;Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td nowrap>READ_ADDR->READ_DATA</td>
+<td class="rt">426</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td nowrap>READ_DATA->IDLE</td>
+<td class="rt">288</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uRed">
+<td nowrap>WRITE_REQ->IDLE</td>
+<td class="rt">288</td>
+<td>Not&nbsp;Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td nowrap>WRITE_REQ->WRITE_RESP</td>
+<td class="rt">501</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td nowrap>WRITE_RESP->IDLE</td>
+<td class="rt">288</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr></table><br clear=all>
+<br clear=all>
+<hr>
+<a name="Branch"></a>
+Branch Coverage for Module : <a href="mod13.html" >DataBus_AXI4Lite</a><br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=120></th><th nowrap width=80>Line No.</th><th nowrap width=80>Total</th><th nowrap width=80>Covered</th><th nowrap width=80>Percent</th></tr><tr class="s7">
+<td>Branches</td>
+<td></td>
+<td class="rt">42</td>
+<td class="rt">33</td>
+<td class="rt">78.57 </td>
+</tr><tr class="s10">
+<td>IF</td>
+<td class="rt">161</td>
+<td class="rt">2</td>
+<td class="rt">2</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>CASE</td>
+<td class="rt">204</td>
+<td class="rt">7</td>
+<td class="rt">7</td>
+<td class="rt">100.00</td>
+</tr><tr class="s10">
+<td>CASE</td>
+<td class="rt">264</td>
+<td class="rt">6</td>
+<td class="rt">6</td>
+<td class="rt">100.00</td>
+</tr><tr class="s6">
+<td>IF</td>
+<td class="rt">281</td>
+<td class="rt">24</td>
+<td class="rt">15</td>
+<td class="rt">62.50 </td>
+</tr><tr class="s10">
+<td>IF</td>
+<td class="rt">563</td>
+<td class="rt">3</td>
+<td class="rt">3</td>
+<td class="rt">100.00</td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+161            if (!rst_n) begin
+               <font color = "green">-1-</font>  
+162                just_completed   <= 1'b0;
+           <font color = "green">        ==></font>
+163            end else begin
+164                just_completed   <= (state == READ_DATA  && axi_rvalid && axi_rready) ||
+           <font color = "green">        ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th><th nowrap width=80>Tests</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+204            case(mem_size)
+               <font color = "green">-1-</font>  
+205        
+206                `MEM_SIZE_BYTE:
+207                begin
+208                    case(alu_result[1:0])
+                       <font color = "green">-2-</font>  
+209                        2'b00:   wstrb_gen = `WSTRB_BYTE0;
+           <font color = "green">                ==></font>
+210                        2'b01:   wstrb_gen = `WSTRB_BYTE1;
+           <font color = "green">                ==></font>
+211                        2'b10:   wstrb_gen = `WSTRB_BYTE2;
+           <font color = "green">                ==></font>
+212                        default: wstrb_gen = `WSTRB_BYTE3;
+           <font color = "green">                ==></font>
+213                    endcase
+214                    wdata_gen = {4{rd2[7:0]}};
+215                end
+216        
+217                `MEM_SIZE_HALF:
+218                begin
+219                    case(alu_result[1])
+                       <font color = "green">-3-</font>  
+220                        1'b0:    wstrb_gen = `WSTRB_HALF_LOW;
+           <font color = "green">                ==></font>
+221                        default: wstrb_gen = `WSTRB_HALF_HIGH;
+           <font color = "green">                ==></font>
+222                    endcase
+223                    wdata_gen = {2{rd2[15:0]}};
+224                end
+225        
+226                default: // word
+227                begin
+228                    wstrb_gen = {(DATA_WIDTH/8){1'b1}};
+           <font color = "green">            ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>Status</th><th nowrap width=80>Tests</th></tr><tr class="uGreen">
+<td align=center>2'b00 </td>
+<td align=center>2'b00 </td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>2'b00 </td>
+<td align=center>2'b01 </td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>2'b00 </td>
+<td align=center>2'b10 </td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>2'b00 </td>
+<td align=center>default</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>2'b01 </td>
+<td align=center nowrap>-</td>
+<td align=center>1'b0 </td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>2'b01 </td>
+<td align=center nowrap>-</td>
+<td align=center>default</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>default</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+264            case(load_funct3_r)
+               <font color = "green">-1-</font>  
+265                3'b000:  load_value_ext = {{24{load_byte_sel[7]}},  load_byte_sel};  // LB
+           <font color = "green">        ==></font>
+266                3'b001:  load_value_ext = {{16{load_half_sel[15]}}, load_half_sel};  // LH
+           <font color = "green">        ==></font>
+267                3'b010:  load_value_ext = axi_rdata;                                 // LW
+           <font color = "green">        ==></font>
+268                3'b100:  load_value_ext = {24'b0, load_byte_sel};                    // LBU
+           <font color = "green">        ==></font>
+269                3'b101:  load_value_ext = {16'b0, load_half_sel};                    // LHU
+           <font color = "green">        ==></font>
+270                default: load_value_ext = axi_rdata;                                 // unreachable for valid loads
+           <font color = "green">        ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>Status</th><th nowrap width=80>Tests</th></tr><tr class="uGreen">
+<td align=center>3'b000 </td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>3'b001 </td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td align=center>3'b010 </td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td align=center>3'b100 </td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td align=center>3'b101 </td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td align=center>default</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_illegal_instr_test_2">T6</span></td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+281            if(!rst_n)
+               <font color = "green">-1-</font>  
+282            begin
+283        
+284                //--------------------------------------------------
+285                // FSM
+286                //--------------------------------------------------
+287        
+288                state <= IDLE;
+           <font color = "green">        ==></font>
+289        
+290                //--------------------------------------------------
+291                // Read Address Channel
+292                //--------------------------------------------------
+293        
+294                axi_araddr  <= {ADDR_WIDTH{1'b0}};
+295                axi_arvalid <= 1'b0;
+296        
+297                //--------------------------------------------------
+298                // Write Address Channel
+299                //--------------------------------------------------
+300        
+301                axi_awaddr  <= {ADDR_WIDTH{1'b0}};
+302                axi_awvalid <= 1'b0;
+303        
+304                //--------------------------------------------------
+305                // Write Data Channel
+306                //--------------------------------------------------
+307        
+308                axi_wdata   <= {DATA_WIDTH{1'b0}};
+309                axi_wstrb   <= {(DATA_WIDTH/8){1'b0}};
+310                axi_wvalid  <= 1'b0;
+311        
+312                //--------------------------------------------------
+313                // Handshake Flags
+314                //--------------------------------------------------
+315        
+316                aw_hs_done <= 1'b0;
+317                w_hs_done  <= 1'b0;
+318        
+319                load_funct3_r  <= 3'b000;
+320                load_byte_addr <= 2'b00;
+321        
+322                load_data   <= {DATA_WIDTH{1'b0}};
+323                load_fault  <= 1'b0;
+324                store_fault <= 1'b0;
+325        
+326            end
+327            else
+328            begin
+329        
+330                //--------------------------------------------------
+331                // Default: load_fault / store_fault are 1-cycle pulses.
+332                // Clear them every cycle here; the branches below
+333                // re-assert 1'b1 only on the cycle a fault actually
+334                // occurs (an error response in READ_DATA / WRITE_RESP).
+335                // Misaligned accesses do NOT assert these: they are
+336                // reported solely through misalign_load / misalign_store,
+337                // so TrapHandler sees one trap, not a second access-fault
+338                // trap one cycle later.
+339                //--------------------------------------------------
+340        
+341                load_fault  <= 1'b0;
+342                store_fault <= 1'b0;
+343        
+344                case(state)
+                   <font color = "red">-2-</font>  
+345                        IDLE:
+346                begin
+347        
+348                    axi_arvalid <= 1'b0;
+349                    axi_awvalid <= 1'b0;
+350                    axi_wvalid  <= 1'b0;
+351        
+352                    //------------------------------------------------
+353                    // READ REQUEST
+354                    //------------------------------------------------
+355                    if(mem_r && !just_completed)
+                       <font color = "green">-3-</font>  
+356                    begin
+357        
+358                        if(misaligned)
+                           <font color = "green">-4-</font>  
+359                        begin
+360                            // FIX: load_fault no longer asserted here;
+361                            // misalign_load already raises the trap.
+362                            load_data  <= {DATA_WIDTH{1'b0}};
+           <font color = "green">                    ==></font>
+363                            state      <= FAULT;
+364                        end
+365                        else
+366                        begin
+367        
+368                            axi_araddr  <= alu_result;
+           <font color = "green">                    ==></font>
+369                            axi_arvalid <= 1'b1;
+370        
+371                            load_funct3_r  <= funct3;
+372                            load_byte_addr <= alu_result[1:0];
+373        
+374                            state <= READ_ADDR;
+375        
+376                        end
+377        
+378                    end
+379        
+380                    //------------------------------------------------
+381                    // WRITE REQUEST
+382                    //------------------------------------------------
+383        
+384                    else if(mem_wr && !just_completed)
+                            <font color = "green">-5-</font>  
+385                    begin
+386        
+387                        if(misaligned)
+                           <font color = "green">-6-</font>  
+388                        begin
+389                            // FIX: store_fault no longer asserted here;
+390                            // misalign_store already raises the trap.
+391                            state       <= FAULT;
+           <font color = "green">                    ==></font>
+392                        end
+393                        else
+394                        begin
+395        
+396                            axi_awaddr  <= alu_result;
+           <font color = "green">                    ==></font>
+397                            axi_awvalid <= 1'b1;
+398        
+399                            axi_wdata   <= wdata_gen;
+400                            axi_wstrb   <= wstrb_gen;
+401                            axi_wvalid  <= 1'b1;
+402        
+403                            aw_hs_done <= 1'b0;
+404                            w_hs_done  <= 1'b0;
+405        
+406                            state <= WRITE_REQ;
+407        
+408                        end
+409        
+410                    end
+                       MISSING_ELSE
+           <font color = "green">            ==></font>
+411        
+412                end
+413        
+414                //---------------------------------------------------------
+415                // READ ADDRESS
+416                //---------------------------------------------------------
+417        
+418                READ_ADDR:
+419                begin
+420        
+421                    if(axi_arvalid && axi_arready)
+                       <font color = "red">-7-</font>  
+422                    begin
+423        
+424                        axi_arvalid <= 1'b0;
+           <font color = "green">                ==></font>
+425        
+426                        state <= READ_DATA;
+427        
+428                    end
+                       MISSING_ELSE
+           <font color = "red">            ==></font>
+429        
+430                end
+431        
+432                //---------------------------------------------------------
+433                // READ DATA
+434                //---------------------------------------------------------
+435        
+436                READ_DATA:
+437                begin
+438        
+439                    if(axi_rvalid && axi_rready)
+                       <font color = "green">-8-</font>  
+440                    begin
+441        
+442                        //--------------------------------------------
+443                        // Successful Read
+444                        //--------------------------------------------
+445                        if(axi_rresp == `AXI_RESP_OKAY)
+                           <font color = "red">-9-</font>  
+446                        begin
+447                            load_data  <= load_value_ext;
+           <font color = "green">                    ==></font>
+448                        end
+449                        //--------------------------------------------
+450                        // Read Error
+451                        //--------------------------------------------
+452                        else
+453                        begin
+454                            load_data  <= {DATA_WIDTH{1'b0}};
+           <font color = "red">                    ==></font>
+455                            load_fault <= 1'b1;
+456                        end
+457        
+458                        state <= IDLE;
+459        
+460                    end
+                       MISSING_ELSE
+           <font color = "green">            ==></font>
+461        
+462                end
+463        
+464                //---------------------------------------------------------
+465                // WRITE REQUEST
+466                //---------------------------------------------------------
+467        
+468                WRITE_REQ:
+469                begin
+470        
+471                    //------------------------------------------------
+472                    // Address Handshake
+473                    //------------------------------------------------
+474        
+475                    if(!aw_hs_done)
+                       <font color = "red">-10-</font>  
+476                    begin
+477                        if(axi_awvalid && axi_awready)
+                           <font color = "red">-11-</font>  
+478                        begin
+479                            axi_awvalid <= 1'b0;
+           <font color = "green">                    ==></font>
+480                            aw_hs_done  <= 1'b1;
+481                        end
+                           MISSING_ELSE
+           <font color = "red">                ==></font>
+482                    end
+                       MISSING_ELSE
+           <font color = "red">            ==></font>
+483        
+484                    //------------------------------------------------
+485                    // Write Data Handshake
+486                    //------------------------------------------------
+487                    if(!w_hs_done)
+                       <font color = "red">-12-</font>  
+488                    begin
+489                        if(axi_wvalid && axi_wready)
+                           <font color = "red">-13-</font>  
+490                        begin
+491                            axi_wvalid <= 1'b0;
+           <font color = "green">                    ==></font>
+492                            w_hs_done  <= 1'b1;
+493                        end
+                           MISSING_ELSE
+           <font color = "red">                ==></font>
+494                    end
+                       MISSING_ELSE
+           <font color = "red">            ==></font>
+495        
+496                    //------------------------------------------------
+497                    // Both Handshakes Completed
+498                    //------------------------------------------------
+499                    if(aw_done_now && w_done_now)
+                       <font color = "red">-14-</font>  
+500                    begin
+501                        state <= WRITE_RESP;
+           <font color = "green">                ==></font>
+502                    end
+                       MISSING_ELSE
+           <font color = "red">            ==></font>
+503        
+504                end
+505        
+506                //---------------------------------------------------------
+507                // WRITE RESPONSE
+508                //---------------------------------------------------------
+509        
+510                WRITE_RESP:
+511                begin
+512        
+513                    if(axi_bvalid && axi_bready)
+                       <font color = "green">-15-</font>  
+514                    begin
+515        
+516                        //--------------------------------------------
+517                        // Successful Write
+518                        //--------------------------------------------
+519                        if(axi_bresp == `AXI_RESP_OKAY)
+                           <font color = "red">-16-</font>  
+           <font color = "green">                ==></font>
+520                        begin
+521                            // store_fault already defaulted to 0 above
+522                        end
+523                        //--------------------------------------------
+524                        // Write Error
+525                        //--------------------------------------------
+526                        else
+527                        begin
+528                            store_fault <= 1'b1;
+           <font color = "red">                    ==></font>
+529                        end
+530        
+531                        state <= IDLE;
+532        
+533                    end
+                       MISSING_ELSE
+           <font color = "green">            ==></font>
+534        
+535                end
+536        
+537                //---------------------------------------------------------
+538                // FAULT (misaligned access — held for stall_d consistency,
+539                // never touched the AXI bus)
+540                //---------------------------------------------------------
+541        
+542                FAULT:
+543                begin
+544                    state <= IDLE;
+           <font color = "green">            ==></font>
+545                end
+546        
+547                //---------------------------------------------------------
+548                // DEFAULT
+549                //---------------------------------------------------------
+550        
+551                default:
+552                begin
+553                    state <= IDLE;
+           <font color = "red">            ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>-3-</th><th nowrap width=80>-4-</th><th nowrap width=80>-5-</th><th nowrap width=80>-6-</th><th nowrap width=80>-7-</th><th nowrap width=80>-8-</th><th nowrap width=80>-9-</th><th nowrap width=80>-10-</th><th nowrap width=80>-11-</th><th nowrap width=80>-12-</th><th nowrap width=80>-13-</th><th nowrap width=80>-14-</th><th nowrap width=80>-15-</th><th nowrap width=80>-16-</th><th nowrap width=80>Status</th><th nowrap width=80>Tests</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>IDLE </td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>IDLE </td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>IDLE </td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>IDLE </td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>IDLE </td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>READ_ADDR </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>READ_ADDR </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>READ_DATA </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>READ_DATA </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>READ_DATA </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>WRITE_REQ </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>WRITE_RESP </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>1</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>WRITE_RESP </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>1</td>
+<td align=center>0</td>
+<td>Not Covered</td>
+<td></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>WRITE_RESP </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center>FAULT </td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_unaligned_load_store_test_0">T8</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_1">T7</span>,<span title = "cov/simv/riscv_unaligned_load_store_test_2">T9</span></td>
+</tr><tr class="uRed">
+<td align=center>0</td>
+<td align=center>default</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td align=center nowrap>-</td>
+<td>Not Covered</td>
+<td></td>
+</tr></table><br clear=all>
+<pre class="code"><br clear=all>
+563            if (state==READ_DATA && axi_rvalid && axi_rready) begin
+               <font color = "green">-1-</font>  
+564                $display("[DRD] araddr=%h rdata=%h funct3=%b", axi_araddr, axi_rdata, load_funct3_r);
+565                if ((^axi_rdata) === 1'bx)
+                   <font color = "green">-2-</font>  
+566                    $display("[DRD] ^^^ X on read data above");
+           <font color = "green">            ==></font>
+                       MISSING_ELSE
+           <font color = "green">            ==></font>
+567            end
+               MISSING_ELSE
+           <font color = "green">    ==></font>
+</pre>
+<br clear=all>
+<span class=repname>Branches:</span>
+<br clear=all>
+<table align=left class="noborder">
+<tr>
+<th nowrap width=80>-1-</th><th nowrap width=80>-2-</th><th nowrap width=80>Status</th><th nowrap width=80>Tests</th></tr><tr class="uGreen">
+<td align=center>1</td>
+<td align=center>1</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_illegal_instr_test_0">T4</span>,<span title = "cov/simv/riscv_illegal_instr_test_1">T5</span></td>
+</tr><tr class="uGreen">
+<td align=center>1</td>
+<td align=center>0</td>
+<td>Covered</td>
+<td><span title = "cov/simv/riscv_ebreak_debug_mode_test_0">T10</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_1">T11</span>,<span title = "cov/simv/riscv_ebreak_debug_mode_test_2">T12</span></td>
+</tr><tr class="uGreen">
+<td align=center>0</td>
+<td align=center nowrap>-</td>
+<td>Covered</td>
+<td><span title = "cov/simv/arith0">T1</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_0">T2</span>,<span title = "cov/simv/riscv_arithmetic_basic_test_1">T3</span></td>
+</tr></table><br clear=all>
+</div>
+</div>
+<div class="ui-layout-center-inner-north">
+<div id="center-bread-crumb" class="breadCrumb module urg-margin-bottom">
+  <ul name="inst_tag_13">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#FSM">FSM</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+  <ul name="tag_DataBus_AXI4Lite">
+    <li>
+      <a href="#Line">Line</a>    </li>
+    <li>
+      <a href="#Cond">Cond</a>    </li>
+    <li>
+      <a href="#Toggle">Toggle</a>    </li>
+    <li>
+      <a href="#FSM">FSM</a>    </li>
+    <li>
+      <a href="#Branch">Branch</a>    </li>
+  </ul>
+</div>
+</div>
+</div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

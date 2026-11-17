@@ -1,0 +1,53 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH              
+ 86.01  91.07  93.54  80.32  78.57  86.53 arch_test_tb 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH     
+   86.01  91.07  93.54  80.32  78.57  86.53 dut 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH                
+     76.70  94.67  75.00  49.94 --      87.18 u_csr_unit     
+     95.62  96.18  96.21  99.19 --      90.91 u_decode_stage 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH                      
+       94.72  94.92  94.74 100.00 --      89.23 u_ControlUnit        
+      100.00 100.00 --     100.00 --     100.00 u_ExtendUnit         
+       95.75  97.80  97.73  98.00 --      89.47 u_InstructionDecoder 
+       99.89 100.00 100.00  99.56 --     100.00 u_RegisterFile       
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH                 
+     91.09  96.95  94.26  96.31  80.00  87.96 u_execute_stage 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH               
+      100.00 100.00 100.00 100.00 --     100.00 u_alu         
+       88.36  96.23  89.09  97.93  80.00  78.57 u_data_bus    
+       99.06 100.00 100.00  97.18 --     --     u_lsb_clear   
+       95.69  96.79  98.15  98.83 --      89.01 u_muldiv      
+      100.00 100.00 --     100.00 --     100.00 u_pc_src_ctrl 
+       89.94  88.89 --      93.44 --      87.50 u_result_mux  
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH               
+     80.52  91.67  82.50  65.22  75.00  88.24 u_fetch_stage 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH                   
+       77.93  86.67  83.33  64.66  75.00  80.00 u_inst_fetch      
+       83.51 100.00  75.00  59.05 --     100.00 u_pc_reg          
+       85.48  96.00  83.33  72.57 --      90.00 u_prefetch_buffer 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH                
+     79.95  68.63 100.00  94.03 --      57.14 u_hazard_unit  
+     96.19 100.00 100.00  84.77 --     100.00 u_id_ie_reg    
+     88.38 100.00 --      65.14 --     100.00 u_if_id_reg    
+     59.98  51.33  77.78  64.65 --      46.15 u_trap_handler 
+

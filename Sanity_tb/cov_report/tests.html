@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Author" content="<username>"> <meta name="GENERATOR" content="urg/version [en] (platform name) [urg]">
+<title>Unified Coverage Report :: Tests</title>
+<link type="text/css" rel="stylesheet" href="css/.urg.css">
+<link type="text/css" rel="stylesheet" href="css/.layout.css">
+<script type="text/javascript" src="js/.jquery.js"></script>
+<script type="text/javascript" src="js/.jquery-ui.js"></script>
+<script type="text/javascript" src="js/.sortable.js"></script>
+<script type="text/javascript" src="js/.colResizable.js"></script>
+<script type="text/javascript" src="js/.layout.js"></script>
+<script type="text/javascript">
+var layout, westLayout, centerLayout;
+$(document).ready(function () {
+  layout = $("body").layout({ 
+    resizable: true,
+    spacing_open: 4,
+    spacing_closed: 4,
+    north: {
+      size: 76
+    },
+    south: {
+      size: 45,
+      initClosed: true
+    }  });
+  $("table").colResizable({    liveDrag:true,
+    fixed:false,
+    draggingClass:"dragging"
+  });
+});
+</script>
+</head>
+<body><div class="ui-layout-north">
+<div class="logo"></div>
+<center class="pagetitle">Tests</center>
+<div align="center"><a href="dashboard.html" ><b>dashboard</b></a> | <a href="hierarchy.html" ><b>hierarchy</b></a> | <a href="modlist.html" ><b>modlist</b></a> | groups | <a href="tests.html" ><b>tests</b></a> | asserts</div>
+
+</div>
+<div class="ui-layout-center">
+<b>Total Coverage Summary</b>&nbsp;<br clear=all>
+<table align=left>
+<tr class="sortablehead">
+<td nowrap width=65>SCORE</td><td nowrap width=65>LINE</td><td nowrap width=65>COND</td><td nowrap width=65>TOGGLE</td><td nowrap width=65>FSM</td><td nowrap width=65>BRANCH</td></tr><tr>
+<td class="s8 cl rt"> 86.01</td>
+<td class="s9 cl rt"> 91.07</td>
+<td class="s9 cl rt"> 93.54</td>
+<td class="s8 cl rt"> 80.32</td>
+<td class="s7 cl rt"> 78.57</td>
+<td class="s8 cl rt"> 86.53</td>
+</tr></table><br clear=all>
+<br clear=all>
+Total tests in report: 40<hr>
+<b>Data from the following tests was used to generate this report</b><br clear=all>
+<table align=left>
+<tr>
+<th nowrap width=80>TEST LOCATION</th></tr><tr>
+<td>cov/simv/arith0</td>
+</tr><tr>
+<td>cov/simv/riscv_arithmetic_basic_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_arithmetic_basic_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_arithmetic_basic_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_ebreak_debug_mode_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_ebreak_debug_mode_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_ebreak_debug_mode_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_ebreak_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_ebreak_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_ebreak_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_full_interrupt_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_full_interrupt_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_full_interrupt_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_illegal_instr_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_illegal_instr_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_illegal_instr_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_jump_stress_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_jump_stress_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_jump_stress_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_loop_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_loop_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_loop_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_mmu_stress_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_mmu_stress_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_mmu_stress_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_no_fence_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_no_fence_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_no_fence_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_non_compressed_instr_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_non_compressed_instr_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_non_compressed_instr_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_rand_instr_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_rand_instr_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_rand_instr_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_rand_jump_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_rand_jump_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_rand_jump_test_2</td>
+</tr><tr>
+<td>cov/simv/riscv_unaligned_load_store_test_0</td>
+</tr><tr>
+<td>cov/simv/riscv_unaligned_load_store_test_1</td>
+</tr><tr>
+<td>cov/simv/riscv_unaligned_load_store_test_2</td>
+</tr></table><br clear=all>
+<br clear=all>
+Total test records in report: 40<hr>
+<table align=left>
+<tr>
+<th nowrap width=80>TEST NO</th><th nowrap width=80>TEST LOCATION</th><th nowrap width=80>TEST NAME</th><th nowrap width=80>STATUS</th><th nowrap width=80>STARTED</th><th nowrap width=80>FINISHED</th><th nowrap width=80>SIMULATION TIME</th></tr><tr>
+<td><a href="#T1" >T1</a></td>
+<td>cov/simv/arith0</td>
+<td></td>
+<td></td>
+<td>Oct 16 10:35:23 AM IST 26</td>
+<td>Oct 16 10:35:25 AM IST 26</td>
+<td>687335000 ps</td>
+</tr><tr>
+<td><a href="#T2" >T2</a></td>
+<td>cov/simv/riscv_arithmetic_basic_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:23:52 AM IST 26</td>
+<td>Oct 16 11:23:55 AM IST 26</td>
+<td>687335000 ps</td>
+</tr><tr>
+<td><a href="#T3" >T3</a></td>
+<td>cov/simv/riscv_arithmetic_basic_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:23:55 AM IST 26</td>
+<td>Oct 16 11:23:58 AM IST 26</td>
+<td>743105000 ps</td>
+</tr><tr>
+<td><a href="#T16" >T16</a></td>
+<td>cov/simv/riscv_arithmetic_basic_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:23:58 AM IST 26</td>
+<td>Oct 16 11:24:00 AM IST 26</td>
+<td>702045000 ps</td>
+</tr><tr>
+<td><a href="#T10" >T10</a></td>
+<td>cov/simv/riscv_ebreak_debug_mode_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:00 AM IST 26</td>
+<td>Oct 16 11:24:02 AM IST 26</td>
+<td>852735000 ps</td>
+</tr><tr>
+<td><a href="#T11" >T11</a></td>
+<td>cov/simv/riscv_ebreak_debug_mode_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:03 AM IST 26</td>
+<td>Oct 16 11:24:05 AM IST 26</td>
+<td>427895000 ps</td>
+</tr><tr>
+<td><a href="#T12" >T12</a></td>
+<td>cov/simv/riscv_ebreak_debug_mode_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:05 AM IST 26</td>
+<td>Oct 16 11:24:07 AM IST 26</td>
+<td>214965000 ps</td>
+</tr><tr>
+<td><a href="#T20" >T20</a></td>
+<td>cov/simv/riscv_ebreak_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:07 AM IST 26</td>
+<td>Oct 16 11:24:09 AM IST 26</td>
+<td>49105000 ps</td>
+</tr><tr>
+<td><a href="#T18" >T18</a></td>
+<td>cov/simv/riscv_ebreak_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:09 AM IST 26</td>
+<td>Oct 16 11:24:12 AM IST 26</td>
+<td>1729785000 ps</td>
+</tr><tr>
+<td><a href="#T17" >T17</a></td>
+<td>cov/simv/riscv_ebreak_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:12 AM IST 26</td>
+<td>Oct 16 11:24:15 AM IST 26</td>
+<td>1646065000 ps</td>
+</tr><tr>
+<td><a href="#T13" >T13</a></td>
+<td>cov/simv/riscv_full_interrupt_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:15 AM IST 26</td>
+<td>Oct 16 11:24:17 AM IST 26</td>
+<td>810795000 ps</td>
+</tr><tr>
+<td><a href="#T14" >T14</a></td>
+<td>cov/simv/riscv_full_interrupt_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:17 AM IST 26</td>
+<td>Oct 16 11:24:20 AM IST 26</td>
+<td>1911195000 ps</td>
+</tr><tr>
+<td><a href="#T15" >T15</a></td>
+<td>cov/simv/riscv_full_interrupt_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:20 AM IST 26</td>
+<td>Oct 16 11:24:23 AM IST 26</td>
+<td>540825000 ps</td>
+</tr><tr>
+<td><a href="#T4" >T4</a></td>
+<td>cov/simv/riscv_illegal_instr_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:23 AM IST 26</td>
+<td>Oct 16 11:24:26 AM IST 26</td>
+<td>2000045000 ps</td>
+</tr><tr>
+<td><a href="#T5" >T5</a></td>
+<td>cov/simv/riscv_illegal_instr_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:26 AM IST 26</td>
+<td>Oct 16 11:24:29 AM IST 26</td>
+<td>2000045000 ps</td>
+</tr><tr>
+<td><a href="#T6" >T6</a></td>
+<td>cov/simv/riscv_illegal_instr_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:29 AM IST 26</td>
+<td>Oct 16 11:24:31 AM IST 26</td>
+<td>1243945000 ps</td>
+</tr><tr>
+<td><a href="#T21" >T21</a></td>
+<td>cov/simv/riscv_jump_stress_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:31 AM IST 26</td>
+<td>Oct 16 11:24:33 AM IST 26</td>
+<td>167255000 ps</td>
+</tr><tr>
+<td><a href="#T22" >T22</a></td>
+<td>cov/simv/riscv_jump_stress_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:34 AM IST 26</td>
+<td>Oct 16 11:24:36 AM IST 26</td>
+<td>23355000 ps</td>
+</tr><tr>
+<td><a href="#T23" >T23</a></td>
+<td>cov/simv/riscv_jump_stress_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:36 AM IST 26</td>
+<td>Oct 16 11:24:38 AM IST 26</td>
+<td>155705000 ps</td>
+</tr><tr>
+<td><a href="#T24" >T24</a></td>
+<td>cov/simv/riscv_loop_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:38 AM IST 26</td>
+<td>Oct 16 11:24:40 AM IST 26</td>
+<td>1557025000 ps</td>
+</tr><tr>
+<td><a href="#T25" >T25</a></td>
+<td>cov/simv/riscv_loop_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:41 AM IST 26</td>
+<td>Oct 16 11:24:43 AM IST 26</td>
+<td>865245000 ps</td>
+</tr><tr>
+<td><a href="#T26" >T26</a></td>
+<td>cov/simv/riscv_loop_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:43 AM IST 26</td>
+<td>Oct 16 11:24:45 AM IST 26</td>
+<td>1016325000 ps</td>
+</tr><tr>
+<td><a href="#T27" >T27</a></td>
+<td>cov/simv/riscv_mmu_stress_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:46 AM IST 26</td>
+<td>Oct 16 11:24:48 AM IST 26</td>
+<td>894035000 ps</td>
+</tr><tr>
+<td><a href="#T28" >T28</a></td>
+<td>cov/simv/riscv_mmu_stress_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:48 AM IST 26</td>
+<td>Oct 16 11:24:51 AM IST 26</td>
+<td>1173535000 ps</td>
+</tr><tr>
+<td><a href="#T29" >T29</a></td>
+<td>cov/simv/riscv_mmu_stress_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:51 AM IST 26</td>
+<td>Oct 16 11:24:54 AM IST 26</td>
+<td>21335000 ps</td>
+</tr><tr>
+<td><a href="#T30" >T30</a></td>
+<td>cov/simv/riscv_no_fence_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:55 AM IST 26</td>
+<td>Oct 16 11:24:57 AM IST 26</td>
+<td>749225000 ps</td>
+</tr><tr>
+<td><a href="#T31" >T31</a></td>
+<td>cov/simv/riscv_no_fence_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:24:57 AM IST 26</td>
+<td>Oct 16 11:25:00 AM IST 26</td>
+<td>867795000 ps</td>
+</tr><tr>
+<td><a href="#T32" >T32</a></td>
+<td>cov/simv/riscv_no_fence_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:00 AM IST 26</td>
+<td>Oct 16 11:25:02 AM IST 26</td>
+<td>159505000 ps</td>
+</tr><tr>
+<td><a href="#T33" >T33</a></td>
+<td>cov/simv/riscv_non_compressed_instr_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:02 AM IST 26</td>
+<td>Oct 16 11:25:04 AM IST 26</td>
+<td>126315000 ps</td>
+</tr><tr>
+<td><a href="#T34" >T34</a></td>
+<td>cov/simv/riscv_non_compressed_instr_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:04 AM IST 26</td>
+<td>Oct 16 11:25:06 AM IST 26</td>
+<td>23365000 ps</td>
+</tr><tr>
+<td><a href="#T19" >T19</a></td>
+<td>cov/simv/riscv_non_compressed_instr_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:06 AM IST 26</td>
+<td>Oct 16 11:25:09 AM IST 26</td>
+<td>828025000 ps</td>
+</tr><tr>
+<td><a href="#T35" >T35</a></td>
+<td>cov/simv/riscv_rand_instr_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:09 AM IST 26</td>
+<td>Oct 16 11:25:11 AM IST 26</td>
+<td>321345000 ps</td>
+</tr><tr>
+<td><a href="#T36" >T36</a></td>
+<td>cov/simv/riscv_rand_instr_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:11 AM IST 26</td>
+<td>Oct 16 11:25:14 AM IST 26</td>
+<td>2000045000 ps</td>
+</tr><tr>
+<td><a href="#T37" >T37</a></td>
+<td>cov/simv/riscv_rand_instr_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:14 AM IST 26</td>
+<td>Oct 16 11:25:16 AM IST 26</td>
+<td>160615000 ps</td>
+</tr><tr>
+<td><a href="#T38" >T38</a></td>
+<td>cov/simv/riscv_rand_jump_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:16 AM IST 26</td>
+<td>Oct 16 11:25:18 AM IST 26</td>
+<td>37095000 ps</td>
+</tr><tr>
+<td><a href="#T39" >T39</a></td>
+<td>cov/simv/riscv_rand_jump_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:18 AM IST 26</td>
+<td>Oct 16 11:25:21 AM IST 26</td>
+<td>500335000 ps</td>
+</tr><tr>
+<td><a href="#T40" >T40</a></td>
+<td>cov/simv/riscv_rand_jump_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:21 AM IST 26</td>
+<td>Oct 16 11:25:24 AM IST 26</td>
+<td>247885000 ps</td>
+</tr><tr>
+<td><a href="#T8" >T8</a></td>
+<td>cov/simv/riscv_unaligned_load_store_test_0</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:24 AM IST 26</td>
+<td>Oct 16 11:25:26 AM IST 26</td>
+<td>11795000 ps</td>
+</tr><tr>
+<td><a href="#T7" >T7</a></td>
+<td>cov/simv/riscv_unaligned_load_store_test_1</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:26 AM IST 26</td>
+<td>Oct 16 11:25:28 AM IST 26</td>
+<td>12365000 ps</td>
+</tr><tr>
+<td><a href="#T9" >T9</a></td>
+<td>cov/simv/riscv_unaligned_load_store_test_2</td>
+<td></td>
+<td></td>
+<td>Oct 16 11:25:28 AM IST 26</td>
+<td>Oct 16 11:25:31 AM IST 26</td>
+<td>11805000 ps</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T1"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/arith0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T1</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>687335000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.39 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 10:35:23 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 10:35:25 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test +IMEM_HEX=stress_hex/arith0.imem.hex +DMEM_HEX=stress_hex/arith0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000<br> +SIGNATURE=/tmp/arith0.sig -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name arith0 -l logs/arith0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T2"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_arithmetic_basic_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T2</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>687335000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.38 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:23:52 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:23:55 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137284 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_arithmetic_basic_test_0 +IMEM_HEX=stress_hex/riscv_arithmetic_basic_<br>test_0.imem.hex +DMEM_HEX=stress_hex/riscv_arithmetic_basic_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE<br>=sigs/riscv_arithmetic_basic_test_0.signature.output -l logs/riscv_arithmetic_basic_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T3"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_arithmetic_basic_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T3</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>743105000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.39 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:23:55 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:23:58 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_arithmetic_basic_test_1 +IMEM_HEX=stress_hex/riscv_arithmetic_basic_<br>test_1.imem.hex +DMEM_HEX=stress_hex/riscv_arithmetic_basic_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE<br>=sigs/riscv_arithmetic_basic_test_1.signature.output -l logs/riscv_arithmetic_basic_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T16"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_arithmetic_basic_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T16</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>702045000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.38 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:23:58 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:00 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137272 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_arithmetic_basic_test_2 +IMEM_HEX=stress_hex/riscv_arithmetic_basic_<br>test_2.imem.hex +DMEM_HEX=stress_hex/riscv_arithmetic_basic_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE<br>=sigs/riscv_arithmetic_basic_test_2.signature.output -l logs/riscv_arithmetic_basic_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T10"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_ebreak_debug_mode_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T10</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>852735000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.48 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:00 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:02 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137284 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_debug_mode_test_0 +IMEM_HEX=stress_hex/riscv_ebreak_debug_mod<br>e_test_0.imem.hex +DMEM_HEX=stress_hex/riscv_ebreak_debug_mode_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNAT<br>URE=sigs/riscv_ebreak_debug_mode_test_0.signature.output -l logs/riscv_ebreak_debug_mode_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T11"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_ebreak_debug_mode_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T11</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>427895000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.31 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:03 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:05 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_debug_mode_test_1 +IMEM_HEX=stress_hex/riscv_ebreak_debug_mod<br>e_test_1.imem.hex +DMEM_HEX=stress_hex/riscv_ebreak_debug_mode_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNAT<br>URE=sigs/riscv_ebreak_debug_mode_test_1.signature.output -l logs/riscv_ebreak_debug_mode_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T12"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_ebreak_debug_mode_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T12</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>214965000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.23 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:05 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:07 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_debug_mode_test_2 +IMEM_HEX=stress_hex/riscv_ebreak_debug_mod<br>e_test_2.imem.hex +DMEM_HEX=stress_hex/riscv_ebreak_debug_mode_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNAT<br>URE=sigs/riscv_ebreak_debug_mode_test_2.signature.output -l logs/riscv_ebreak_debug_mode_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T20"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_ebreak_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T20</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>49105000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.16 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:07 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:09 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_test_0 +IMEM_HEX=stress_hex/riscv_ebreak_test_0.imem.hex +DME<br>M_HEX=stress_hex/riscv_ebreak_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_ebreak_test_0.sign<br>ature.output -l logs/riscv_ebreak_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T18"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_ebreak_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T18</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>1729785000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.85 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:09 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:12 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137292 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_test_1 +IMEM_HEX=stress_hex/riscv_ebreak_test_1.imem.hex +DME<br>M_HEX=stress_hex/riscv_ebreak_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_ebreak_test_1.sign<br>ature.output -l logs/riscv_ebreak_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T17"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_ebreak_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T17</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>1646065000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.81 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:12 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:15 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137292 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_ebreak_test_2 +IMEM_HEX=stress_hex/riscv_ebreak_test_2.imem.hex +DME<br>M_HEX=stress_hex/riscv_ebreak_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_ebreak_test_2.sign<br>ature.output -l logs/riscv_ebreak_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T13"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_full_interrupt_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T13</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>810795000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.46 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:15 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:17 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_full_interrupt_test_0 +IMEM_HEX=stress_hex/riscv_full_interrupt_test<br>_0.imem.hex +DMEM_HEX=stress_hex/riscv_full_interrupt_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/<br>riscv_full_interrupt_test_0.signature.output -l logs/riscv_full_interrupt_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T14"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_full_interrupt_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T14</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>1911195000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.89 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:17 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:20 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>133668 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_full_interrupt_test_1 +IMEM_HEX=stress_hex/riscv_full_interrupt_test<br>_1.imem.hex +DMEM_HEX=stress_hex/riscv_full_interrupt_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/<br>riscv_full_interrupt_test_1.signature.output -l logs/riscv_full_interrupt_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T15"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_full_interrupt_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T15</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>540825000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.35 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:20 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:23 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137336 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_full_interrupt_test_2 +IMEM_HEX=stress_hex/riscv_full_interrupt_test<br>_2.imem.hex +DMEM_HEX=stress_hex/riscv_full_interrupt_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/<br>riscv_full_interrupt_test_2.signature.output -l logs/riscv_full_interrupt_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T4"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_illegal_instr_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T4</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>2000045000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.98 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:23 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:26 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_illegal_instr_test_0 +IMEM_HEX=stress_hex/riscv_illegal_instr_test_0<br>.imem.hex +DMEM_HEX=stress_hex/riscv_illegal_instr_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/ris<br>cv_illegal_instr_test_0.signature.output -l logs/riscv_illegal_instr_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T5"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_illegal_instr_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T5</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>2000045000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.98 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:26 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:29 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_illegal_instr_test_1 +IMEM_HEX=stress_hex/riscv_illegal_instr_test_1<br>.imem.hex +DMEM_HEX=stress_hex/riscv_illegal_instr_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/ris<br>cv_illegal_instr_test_1.signature.output -l logs/riscv_illegal_instr_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T6"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_illegal_instr_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T6</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>1243945000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.62 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:29 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:31 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_illegal_instr_test_2 +IMEM_HEX=stress_hex/riscv_illegal_instr_test_2<br>.imem.hex +DMEM_HEX=stress_hex/riscv_illegal_instr_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/ris<br>cv_illegal_instr_test_2.signature.output -l logs/riscv_illegal_instr_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T21"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_jump_stress_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T21</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>167255000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.2 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:31 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:33 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>135240 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_jump_stress_test_0 +IMEM_HEX=stress_hex/riscv_jump_stress_test_0.ime<br>m.hex +DMEM_HEX=stress_hex/riscv_jump_stress_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_jum<br>p_stress_test_0.signature.output -l logs/riscv_jump_stress_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T22"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_jump_stress_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T22</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>23355000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.15 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:34 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:36 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>135244 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_jump_stress_test_1 +IMEM_HEX=stress_hex/riscv_jump_stress_test_1.ime<br>m.hex +DMEM_HEX=stress_hex/riscv_jump_stress_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_jum<br>p_stress_test_1.signature.output -l logs/riscv_jump_stress_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T23"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_jump_stress_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T23</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>155705000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.2 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:36 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:38 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>135244 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_jump_stress_test_2 +IMEM_HEX=stress_hex/riscv_jump_stress_test_2.ime<br>m.hex +DMEM_HEX=stress_hex/riscv_jump_stress_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_jum<br>p_stress_test_2.signature.output -l logs/riscv_jump_stress_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T24"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_loop_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T24</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>1557025000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.68 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:38 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:40 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137304 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_loop_test_0 +IMEM_HEX=stress_hex/riscv_loop_test_0.imem.hex +DMEM_HE<br>X=stress_hex/riscv_loop_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_loop_test_0.signature.ou<br>tput -l logs/riscv_loop_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T25"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_loop_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T25</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>865245000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.45 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:41 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:43 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137300 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_loop_test_1 +IMEM_HEX=stress_hex/riscv_loop_test_1.imem.hex +DMEM_HE<br>X=stress_hex/riscv_loop_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_loop_test_1.signature.ou<br>tput -l logs/riscv_loop_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T26"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_loop_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T26</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>1016325000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.51 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:43 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:45 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137304 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_loop_test_2 +IMEM_HEX=stress_hex/riscv_loop_test_2.imem.hex +DMEM_HE<br>X=stress_hex/riscv_loop_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_loop_test_2.signature.ou<br>tput -l logs/riscv_loop_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T27"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_mmu_stress_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T27</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>894035000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.49 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:46 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:48 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137276 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_mmu_stress_test_0 +IMEM_HEX=stress_hex/riscv_mmu_stress_test_0.imem.<br>hex +DMEM_HEX=stress_hex/riscv_mmu_stress_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_mmu_st<br>ress_test_0.signature.output -l logs/riscv_mmu_stress_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T28"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_mmu_stress_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T28</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>1173535000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.59 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:48 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:51 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137272 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_mmu_stress_test_1 +IMEM_HEX=stress_hex/riscv_mmu_stress_test_1.imem.<br>hex +DMEM_HEX=stress_hex/riscv_mmu_stress_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_mmu_st<br>ress_test_1.signature.output -l logs/riscv_mmu_stress_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T29"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_mmu_stress_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T29</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>21335000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.15 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:51 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:54 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137264 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_mmu_stress_test_2 +IMEM_HEX=stress_hex/riscv_mmu_stress_test_2.imem.<br>hex +DMEM_HEX=stress_hex/riscv_mmu_stress_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_mmu_st<br>ress_test_2.signature.output -l logs/riscv_mmu_stress_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T30"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_no_fence_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T30</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>749225000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.41 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:55 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:24:57 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_no_fence_test_0 +IMEM_HEX=stress_hex/riscv_no_fence_test_0.imem.hex <br>+DMEM_HEX=stress_hex/riscv_no_fence_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_no_fence_tes<br>t_0.signature.output -l logs/riscv_no_fence_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T31"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_no_fence_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T31</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>867795000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.47 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:24:57 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:00 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_no_fence_test_1 +IMEM_HEX=stress_hex/riscv_no_fence_test_1.imem.hex <br>+DMEM_HEX=stress_hex/riscv_no_fence_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_no_fence_tes<br>t_1.signature.output -l logs/riscv_no_fence_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T32"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_no_fence_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T32</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>159505000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.2 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:00 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:02 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_no_fence_test_2 +IMEM_HEX=stress_hex/riscv_no_fence_test_2.imem.hex <br>+DMEM_HEX=stress_hex/riscv_no_fence_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_no_fence_tes<br>t_2.signature.output -l logs/riscv_no_fence_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T33"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_non_compressed_instr_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T33</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>126315000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.19 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:02 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:04 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137276 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_non_compressed_instr_test_0 +IMEM_HEX=stress_hex/riscv_non_compresse<br>d_instr_test_0.imem.hex +DMEM_HEX=stress_hex/riscv_non_compressed_instr_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=0020000<br>0 +SIGNATURE=sigs/riscv_non_compressed_instr_test_0.signature.output -l logs/riscv_non_compressed_instr_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T34"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_non_compressed_instr_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T34</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>23365000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.15 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:04 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:06 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_non_compressed_instr_test_1 +IMEM_HEX=stress_hex/riscv_non_compresse<br>d_instr_test_1.imem.hex +DMEM_HEX=stress_hex/riscv_non_compressed_instr_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=0020000<br>0 +SIGNATURE=sigs/riscv_non_compressed_instr_test_1.signature.output -l logs/riscv_non_compressed_instr_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T19"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_non_compressed_instr_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T19</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>828025000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.45 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:06 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:09 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_non_compressed_instr_test_2 +IMEM_HEX=stress_hex/riscv_non_compresse<br>d_instr_test_2.imem.hex +DMEM_HEX=stress_hex/riscv_non_compressed_instr_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=0020000<br>0 +SIGNATURE=sigs/riscv_non_compressed_instr_test_2.signature.output -l logs/riscv_non_compressed_instr_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T35"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_rand_instr_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T35</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>321345000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.27 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:09 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:11 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_instr_test_0 +IMEM_HEX=stress_hex/riscv_rand_instr_test_0.imem.<br>hex +DMEM_HEX=stress_hex/riscv_rand_instr_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_i<br>nstr_test_0.signature.output -l logs/riscv_rand_instr_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T36"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_rand_instr_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T36</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>2000045000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.91 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:11 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:14 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_instr_test_1 +IMEM_HEX=stress_hex/riscv_rand_instr_test_1.imem.<br>hex +DMEM_HEX=stress_hex/riscv_rand_instr_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_i<br>nstr_test_1.signature.output -l logs/riscv_rand_instr_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T37"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_rand_instr_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T37</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>160615000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.19 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:14 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:16 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137280 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_instr_test_2 +IMEM_HEX=stress_hex/riscv_rand_instr_test_2.imem.<br>hex +DMEM_HEX=stress_hex/riscv_rand_instr_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_i<br>nstr_test_2.signature.output -l logs/riscv_rand_instr_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T38"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_rand_jump_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T38</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>37095000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.15 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:16 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:18 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137292 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_jump_test_0 +IMEM_HEX=stress_hex/riscv_rand_jump_test_0.imem.he<br>x +DMEM_HEX=stress_hex/riscv_rand_jump_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_jump<br>_test_0.signature.output -l logs/riscv_rand_jump_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T39"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_rand_jump_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T39</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>500335000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.33 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:18 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:21 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137292 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_jump_test_1 +IMEM_HEX=stress_hex/riscv_rand_jump_test_1.imem.he<br>x +DMEM_HEX=stress_hex/riscv_rand_jump_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_jump<br>_test_1.signature.output -l logs/riscv_rand_jump_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T40"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_rand_jump_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T40</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>247885000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.23 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:21 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:24 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137272 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_rand_jump_test_2 +IMEM_HEX=stress_hex/riscv_rand_jump_test_2.imem.he<br>x +DMEM_HEX=stress_hex/riscv_rand_jump_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=00200000 +SIGNATURE=sigs/riscv_rand_jump<br>_test_2.signature.output -l logs/riscv_rand_jump_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T8"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_unaligned_load_store_test_0</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T8</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>11795000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.15 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:24 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:26 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137288 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_unaligned_load_store_test_0 +IMEM_HEX=stress_hex/riscv_unaligned_loa<br>d_store_test_0.imem.hex +DMEM_HEX=stress_hex/riscv_unaligned_load_store_test_0.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=0020000<br>0 +SIGNATURE=sigs/riscv_unaligned_load_store_test_0.signature.output -l logs/riscv_unaligned_load_store_test_0.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T7"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_unaligned_load_store_test_1</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T7</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>12365000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.14 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:26 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:28 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137268 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_unaligned_load_store_test_1 +IMEM_HEX=stress_hex/riscv_unaligned_loa<br>d_store_test_1.imem.hex +DMEM_HEX=stress_hex/riscv_unaligned_load_store_test_1.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=0020000<br>0 +SIGNATURE=sigs/riscv_unaligned_load_store_test_1.signature.output -l logs/riscv_unaligned_load_store_test_1.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table><br clear=all>
+<hr>
+<a name="T9"></a>
+<table align=left>
+<tr>
+<td><b>Test location</b></td>
+<td><b>cov/simv/riscv_unaligned_load_store_test_2</b></td>
+</tr><tr>
+<td>Short name</td>
+<td>T9</td>
+</tr><tr>
+<td>Test name</td>
+<td></td>
+</tr><tr>
+<td>Test status</td>
+<td></td>
+</tr><tr>
+<td>Simulation time</td>
+<td>11805000 ps</td>
+</tr><tr>
+<td>CPU time</td>
+<td>0.15 seconds</td>
+</tr><tr>
+<td>Started</td>
+<td>Oct 16 11:25:28 AM IST 26</td>
+</tr><tr>
+<td>Finished</td>
+<td>Oct 16 11:25:31 AM IST 26</td>
+</tr><tr>
+<td>Peak memory</td>
+<td>137264 kb</td>
+</tr><tr>
+<td>Host</td>
+<td nowrap>c2seaswari-ecevlsi.eec.srmrmp.edu.in</td>
+</tr><tr>
+<td>User</td>
+<td>tops</td>
+</tr><tr>
+<td>Command</td>
+<td nowrap>./simv_arch_test -cm line+cond+fsm+tgl+branch -cm_dir cov/simv.vdb -cm_name riscv_unaligned_load_store_test_2 +IMEM_HEX=stress_hex/riscv_unaligned_loa<br>d_store_test_2.imem.hex +DMEM_HEX=stress_hex/riscv_unaligned_load_store_test_2.dmem.hex +SIG_START=00200000 +SIG_END=00200000 +TOHOST_ADDR=0020000<br>0 +SIGNATURE=sigs/riscv_unaligned_load_store_test_2.signature.output -l logs/riscv_unaligned_load_store_test_2.simv.log</td>
+</tr><tr>
+<td>Directory</td>
+<td>/home/tops/1TOPS_MicroMind/Sanity_tb</td>
+</tr></table></div>
+<div class="ui-layout-south">
+<table align=center><tr><td class="s0 cl">0%</td>
+<td class="s1 cl">10%</td>
+<td class="s2 cl">20%</td>
+<td class="s3 cl">30%</td>
+<td class="s4 cl">40%</td>
+<td class="s5 cl">50%</td>
+<td class="s6 cl">60%</td>
+<td class="s7 cl">70%</td>
+<td class="s8 cl">80%</td>
+<td class="s9 cl">90%</td>
+<td class="s10 cl">100%</td></tr></table></div>
+</body>
+</html>

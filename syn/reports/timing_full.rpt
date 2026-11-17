@@ -1,0 +1,622 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -nets
+        -max_paths 3
+Design : RiscvTop
+Version: V-2023.12-SP5-3
+Date   : Wed Oct 14 10:08:03 2026
+****************************************
+
+ # A fanout number of 1000 was used for high fanout net computations.
+
+Operating Conditions: tt0p85v125c   Library: saed32rvt_tt0p85v125c
+Wire Load Model Mode: top
+
+  Startpoint: u_id_ie_reg/fw_2_ie_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_csr_unit/minstret_reg_reg[63]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  RiscvTop           16000                 saed32rvt_tt0p85v125c
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                              0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  u_id_ie_reg/fw_2_ie_reg/CLK (DFFARX1_RVT)              0.000 #    0.000 r
+  u_id_ie_reg/fw_2_ie_reg/Q (DFFARX1_RVT)                0.162      0.162 f
+  fw_2_ie (net)                                 4        0.000      0.162 f
+  U3032/A (NBUFFX4_RVT)                                  0.020      0.182 f
+  U3032/Y (NBUFFX4_RVT)                                  0.070      0.252 f
+  n2953 (net)                                  31        0.000      0.252 f
+  U3043/A (INVX2_RVT)                                    0.139      0.391 f
+  U3043/Y (INVX2_RVT)                                    0.053      0.444 r
+  n2893 (net)                                  17        0.000      0.444 r
+  U3401/A3 (AO22X1_RVT)                                  0.034      0.478 r
+  U3401/Y (AO22X1_RVT)                                   0.094      0.573 r
+  u_execute_stage/data_2_fw2[4] (net)          11        0.000      0.573 r
+  U3021/A4 (OA22X1_RVT)                                  0.023      0.596 r
+  U3021/Y (OA22X1_RVT)                                   0.091      0.686 r
+  n4123 (net)                                   9        0.000      0.686 r
+  U3012/A (INVX0_RVT)                                    0.022      0.708 r
+  U3012/Y (INVX0_RVT)                                    0.078      0.786 f
+  n4115 (net)                                  11        0.000      0.786 f
+  U3843/A1 (AO222X1_RVT)                                 0.024      0.810 f
+  U3843/Y (AO222X1_RVT)                                  0.109      0.919 f
+  n3053 (net)                                   1        0.000      0.919 f
+  U3846/A2 (OA221X1_RVT)                                 0.010      0.929 f
+  U3846/Y (OA221X1_RVT)                                  0.080      1.009 f
+  n3061 (net)                                   1        0.000      1.009 f
+  U3851/A2 (AO221X1_RVT)                                 0.011      1.020 f
+  U3851/Y (AO221X1_RVT)                                  0.091      1.111 f
+  n3064 (net)                                   1        0.000      1.111 f
+  U3852/A1 (AND2X1_RVT)                                  0.012      1.123 f
+  U3852/Y (AND2X1_RVT)                                   0.045      1.168 f
+  n3075 (net)                                   1        0.000      1.168 f
+  U3858/A1 (AND2X1_RVT)                                  0.012      1.180 f
+  U3858/Y (AND2X1_RVT)                                   0.048      1.228 f
+  n3076 (net)                                   1        0.000      1.228 f
+  U3859/CI (FADDX1_RVT)                                  0.029      1.256 f
+  U3859/CO (FADDX1_RVT)                                  0.060      1.316 f
+  n3078 (net)                                   1        0.000      1.316 f
+  U3860/A1 (NAND2X0_RVT)                                 0.011      1.327 f
+  U3860/Y (NAND2X0_RVT)                                  0.035      1.362 r
+  n3080 (net)                                   1        0.000      1.362 r
+  U3861/A2 (NAND3X0_RVT)                                 0.011      1.373 r
+  U3861/Y (NAND3X0_RVT)                                  0.042      1.416 f
+  n3083 (net)                                   1        0.000      1.416 f
+  U3862/A3 (AO22X1_RVT)                                  0.011      1.427 f
+  U3862/Y (AO22X1_RVT)                                   0.052      1.479 f
+  n3084 (net)                                   1        0.000      1.479 f
+  U3863/A2 (NAND2X0_RVT)                                 0.009      1.488 f
+  U3863/Y (NAND2X0_RVT)                                  0.034      1.522 r
+  n3085 (net)                                   1        0.000      1.522 r
+  U3864/A4 (AO22X1_RVT)                                  0.011      1.533 r
+  U3864/Y (AO22X1_RVT)                                   0.058      1.592 r
+  n3088 (net)                                   1        0.000      1.592 r
+  U3866/A3 (AO22X1_RVT)                                  0.011      1.603 r
+  U3866/Y (AO22X1_RVT)                                   0.052      1.655 r
+  n3092 (net)                                   1        0.000      1.655 r
+  U3867/A2 (OA221X1_RVT)                                 0.010      1.666 r
+  U3867/Y (OA221X1_RVT)                                  0.078      1.744 r
+  n3095 (net)                                   2        0.000      1.744 r
+  U3868/A2 (AO222X1_RVT)                                 0.013      1.756 r
+  U3868/Y (AO222X1_RVT)                                  0.112      1.868 r
+  n3096 (net)                                   1        0.000      1.868 r
+  U3869/A4 (OA22X1_RVT)                                  0.011      1.879 r
+  U3869/Y (OA22X1_RVT)                                   0.057      1.935 r
+  n3099 (net)                                   1        0.000      1.935 r
+  U3870/A1 (NAND3X0_RVT)                                 0.012      1.948 r
+  U3870/Y (NAND3X0_RVT)                                  0.035      1.983 f
+  n3103 (net)                                   1        0.000      1.983 f
+  U3872/A2 (NAND3X0_RVT)                                 0.011      1.994 f
+  U3872/Y (NAND3X0_RVT)                                  0.047      2.041 r
+  n3105 (net)                                   2        0.000      2.041 r
+  U3873/A4 (AO222X1_RVT)                                 0.013      2.054 r
+  U3873/Y (AO222X1_RVT)                                  0.098      2.152 r
+  n3108 (net)                                   1        0.000      2.152 r
+  U3874/A3 (AO22X1_RVT)                                  0.011      2.163 r
+  U3874/Y (AO22X1_RVT)                                   0.056      2.219 r
+  n3111 (net)                                   1        0.000      2.219 r
+  U3876/A3 (AO22X1_RVT)                                  0.011      2.230 r
+  U3876/Y (AO22X1_RVT)                                   0.057      2.287 r
+  n3141 (net)                                   2        0.000      2.287 r
+  U3877/A4 (AO22X1_RVT)                                  0.013      2.300 r
+  U3877/Y (AO22X1_RVT)                                   0.061      2.362 r
+  n3209 (net)                                   2        0.000      2.362 r
+  U4025/A3 (AOI22X1_RVT)                                 0.013      2.374 r
+  U4025/Y (AOI22X1_RVT)                                  0.070      2.445 f
+  n3219 (net)                                   1        0.000      2.445 f
+  U3250/A2 (NAND4X0_RVT)                                 0.012      2.456 f
+  U3250/Y (NAND4X0_RVT)                                  0.067      2.523 r
+  n5838 (net)                                   7        0.000      2.523 r
+  U4030/A3 (AO22X1_RVT)                                  0.018      2.541 r
+  U4030/Y (AO22X1_RVT)                                   0.071      2.612 r
+  n4589 (net)                                   3        0.000      2.612 r
+  U4031/A2 (NAND2X0_RVT)                                 0.012      2.624 r
+  U4031/Y (NAND2X0_RVT)                                  0.037      2.661 f
+  n4601 (net)                                   2        0.000      2.661 f
+  U3020/A3 (OAI21X1_RVT)                                 0.011      2.672 f
+  U3020/Y (OAI21X1_RVT)                                  0.093      2.765 r
+  n4590 (net)                                   3        0.000      2.765 r
+  U4032/A2 (OR2X1_RVT)                                   0.017      2.783 r
+  U4032/Y (OR2X1_RVT)                                    0.048      2.831 r
+  n3224 (net)                                   2        0.000      2.831 r
+  U3237/A (INVX0_RVT)                                    0.014      2.845 r
+  U3237/Y (INVX0_RVT)                                    0.018      2.862 f
+  n3223 (net)                                   1        0.000      2.862 f
+  U4034/A1 (AND2X1_RVT)                                  0.012      2.874 f
+  U4034/Y (AND2X1_RVT)                                   0.048      2.922 f
+  n5111 (net)                                   3        0.000      2.922 f
+  U3113/A3 (OAI21X2_RVT)                                 0.012      2.935 f
+  U3113/Y (OAI21X2_RVT)                                  0.088      3.023 r
+  n4555 (net)                                   4        0.000      3.023 r
+  U4036/A1 (AND2X1_RVT)                                  0.016      3.039 r
+  U4036/Y (AND2X1_RVT)                                   0.044      3.082 r
+  n3228 (net)                                   1        0.000      3.082 r
+  U4042/A1 (NAND4X0_RVT)                                 0.013      3.096 r
+  U4042/Y (NAND4X0_RVT)                                  0.063      3.159 f
+  n4689 (net)                                   3        0.000      3.159 f
+  U3045/A2 (NOR2X2_RVT)                                  0.017      3.176 f
+  U3045/Y (NOR2X2_RVT)                                   0.100      3.276 r
+  n5116 (net)                                  12        0.000      3.276 r
+  U4043/A1 (NAND2X0_RVT)                                 0.025      3.302 r
+  U4043/Y (NAND2X0_RVT)                                  0.040      3.341 f
+  n4035 (net)                                   2        0.000      3.341 f
+  U3033/A2 (OR2X1_RVT)                                   0.016      3.357 f
+  U3033/Y (OR2X1_RVT)                                    0.062      3.420 f
+  n6047 (net)                                   4        0.000      3.420 f
+  U4044/A2 (NOR2X0_RVT)                                  0.018      3.438 f
+  U4044/Y (NOR2X0_RVT)                                   0.066      3.504 r
+  n3261 (net)                                   2        0.000      3.504 r
+  U4090/A1 (AND3X1_RVT)                                  0.013      3.517 r
+  U4090/Y (AND3X1_RVT)                                   0.050      3.567 r
+  n3263 (net)                                   1        0.000      3.567 r
+  U4092/A1 (NAND4X0_RVT)                                 0.013      3.580 r
+  U4092/Y (NAND4X0_RVT)                                  0.046      3.626 f
+  n4681 (net)                                   2        0.000      3.626 f
+  U4093/A2 (NAND2X0_RVT)                                 0.011      3.637 f
+  U4093/Y (NAND2X0_RVT)                                  0.064      3.701 r
+  n4418 (net)                                   2        0.000      3.701 r
+  U3041/A2 (NOR2X2_RVT)                                  0.016      3.717 r
+  U3041/Y (NOR2X2_RVT)                                   0.083      3.800 f
+  n4965 (net)                                   5        0.000      3.800 f
+  U3048/A2 (NAND3X2_RVT)                                 0.014      3.814 f
+  U3048/Y (NAND3X2_RVT)                                  0.095      3.909 r
+  n5117 (net)                                   4        0.000      3.909 r
+  U3047/A (INVX2_RVT)                                    0.038      3.947 r
+  U3047/Y (INVX2_RVT)                                    0.032      3.979 f
+  n4967 (net)                                  11        0.000      3.979 f
+  U3040/A3 (AND4X4_RVT)                                  0.019      3.997 f
+  U3040/Y (AND4X4_RVT)                                   0.139      4.136 f
+  n4722 (net)                                  23        0.000      4.136 f
+  U3039/A2 (OR2X2_RVT)                                   0.057      4.193 f
+  U3039/Y (OR2X2_RVT)                                    0.076      4.269 f
+  n5183 (net)                                  16        0.000      4.269 f
+  U5547/A1 (NAND2X0_RVT)                                 0.032      4.301 f
+  U5547/Y (NAND2X0_RVT)                                  0.055      4.356 r
+  n4770 (net)                                   2        0.000      4.356 r
+  U3028/A (NBUFFX4_RVT)                                  0.017      4.373 r
+  U3028/Y (NBUFFX4_RVT)                                  0.070      4.443 r
+  n5184 (net)                                  29        0.000      4.443 r
+  U5620/A4 (OAI22X1_RVT)                                 0.059      4.502 r
+  U5620/Y (OAI22X1_RVT)                                  0.069      4.571 f
+  n4787 (net)                                   2        0.000      4.571 f
+  U5632/A3 (AO21X1_RVT)                                  0.012      4.584 f
+  U5632/Y (AO21X1_RVT)                                   0.045      4.629 f
+  n4830 (net)                                   3        0.000      4.629 f
+  U3518/A1 (OAI221X1_RVT)                                0.012      4.641 f
+  U3518/Y (OAI221X1_RVT)                                 0.109      4.750 r
+  n4834 (net)                                   1        0.000      4.750 r
+  U5680/A1 (NAND3X0_RVT)                                 0.012      4.762 r
+  U5680/Y (NAND3X0_RVT)                                  0.034      4.796 f
+  u_csr_unit/n587 (net)                         1        0.000      4.796 f
+  u_csr_unit/minstret_reg_reg[63]/D (DFFARX1_RVT)        0.011      4.807 f
+  data arrival time                                                 4.807
+
+  clock sys_clk (rise edge)                              5.000      5.000
+  clock network delay (ideal)                            0.000      5.000
+  clock uncertainty                                     -0.150      4.850
+  u_csr_unit/minstret_reg_reg[63]/CLK (DFFARX1_RVT)      0.000      4.850 r
+  library setup time                                    -0.041      4.809
+  data required time                                                4.809
+  --------------------------------------------------------------------------
+  data required time                                                4.809
+  data arrival time                                                -4.807
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.003
+
+
+  Startpoint: u_id_ie_reg/fw_2_ie_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_csr_unit/minstret_reg_reg[6]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  RiscvTop           16000                 saed32rvt_tt0p85v125c
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                              0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  u_id_ie_reg/fw_2_ie_reg/CLK (DFFARX1_RVT)              0.000 #    0.000 r
+  u_id_ie_reg/fw_2_ie_reg/Q (DFFARX1_RVT)                0.162      0.162 f
+  fw_2_ie (net)                                 4        0.000      0.162 f
+  U3591/A1 (AO22X2_RVT)                                  0.014      0.176 f
+  U3591/Y (AO22X2_RVT)                                   0.100      0.276 f
+  n4239 (net)                                  13        0.000      0.276 f
+  U3592/A4 (OA22X1_RVT)                                  0.026      0.302 f
+  U3592/Y (OA22X1_RVT)                                   0.083      0.385 f
+  n2999 (net)                                   3        0.000      0.385 f
+  U3618/A2 (NAND2X0_RVT)                                 0.012      0.397 f
+  U3618/Y (NAND2X0_RVT)                                  0.088      0.485 r
+  n3157 (net)                                   6        0.000      0.485 r
+  U3840/A2 (AO222X1_RVT)                                 0.017      0.502 r
+  U3840/Y (AO222X1_RVT)                                  0.133      0.635 r
+  n3047 (net)                                   2        0.000      0.635 r
+  U3841/A2 (AO222X1_RVT)                                 0.013      0.648 r
+  U3841/Y (AO222X1_RVT)                                  0.121      0.770 r
+  n3048 (net)                                   2        0.000      0.770 r
+  U3842/A4 (AO222X1_RVT)                                 0.013      0.783 r
+  U3842/Y (AO222X1_RVT)                                  0.104      0.887 r
+  n3050 (net)                                   2        0.000      0.887 r
+  U3843/A4 (AO222X1_RVT)                                 0.013      0.900 r
+  U3843/Y (AO222X1_RVT)                                  0.098      0.998 r
+  n3053 (net)                                   1        0.000      0.998 r
+  U3846/A2 (OA221X1_RVT)                                 0.010      1.008 r
+  U3846/Y (OA221X1_RVT)                                  0.076      1.084 r
+  n3061 (net)                                   1        0.000      1.084 r
+  U3851/A2 (AO221X1_RVT)                                 0.011      1.095 r
+  U3851/Y (AO221X1_RVT)                                  0.085      1.180 r
+  n3064 (net)                                   1        0.000      1.180 r
+  U3852/A1 (AND2X1_RVT)                                  0.012      1.192 r
+  U3852/Y (AND2X1_RVT)                                   0.043      1.235 r
+  n3075 (net)                                   1        0.000      1.235 r
+  U3858/A1 (AND2X1_RVT)                                  0.012      1.247 r
+  U3858/Y (AND2X1_RVT)                                   0.046      1.293 r
+  n3076 (net)                                   1        0.000      1.293 r
+  U3859/CI (FADDX1_RVT)                                  0.028      1.322 r
+  U3859/CO (FADDX1_RVT)                                  0.069      1.391 r
+  n3078 (net)                                   1        0.000      1.391 r
+  U3860/A1 (NAND2X0_RVT)                                 0.011      1.402 r
+  U3860/Y (NAND2X0_RVT)                                  0.028      1.430 f
+  n3080 (net)                                   1        0.000      1.430 f
+  U3861/A2 (NAND3X0_RVT)                                 0.011      1.441 f
+  U3861/Y (NAND3X0_RVT)                                  0.035      1.477 r
+  n3083 (net)                                   1        0.000      1.477 r
+  U3862/A3 (AO22X1_RVT)                                  0.011      1.488 r
+  U3862/Y (AO22X1_RVT)                                   0.054      1.542 r
+  n3084 (net)                                   1        0.000      1.542 r
+  U3863/A2 (NAND2X0_RVT)                                 0.009      1.551 r
+  U3863/Y (NAND2X0_RVT)                                  0.030      1.581 f
+  n3085 (net)                                   1        0.000      1.581 f
+  U3864/A4 (AO22X1_RVT)                                  0.011      1.592 f
+  U3864/Y (AO22X1_RVT)                                   0.052      1.644 f
+  n3088 (net)                                   1        0.000      1.644 f
+  U3866/A3 (AO22X1_RVT)                                  0.011      1.655 f
+  U3866/Y (AO22X1_RVT)                                   0.042      1.697 f
+  n3092 (net)                                   1        0.000      1.697 f
+  U3867/A2 (OA221X1_RVT)                                 0.010      1.707 f
+  U3867/Y (OA221X1_RVT)                                  0.084      1.791 f
+  n3095 (net)                                   2        0.000      1.791 f
+  U3868/A2 (AO222X1_RVT)                                 0.013      1.804 f
+  U3868/Y (AO222X1_RVT)                                  0.089      1.892 f
+  n3096 (net)                                   1        0.000      1.892 f
+  U3869/A4 (OA22X1_RVT)                                  0.011      1.903 f
+  U3869/Y (OA22X1_RVT)                                   0.053      1.956 f
+  n3099 (net)                                   1        0.000      1.956 f
+  U3870/A1 (NAND3X0_RVT)                                 0.012      1.968 f
+  U3870/Y (NAND3X0_RVT)                                  0.031      1.999 r
+  n3103 (net)                                   1        0.000      1.999 r
+  U3872/A2 (NAND3X0_RVT)                                 0.011      2.010 r
+  U3872/Y (NAND3X0_RVT)                                  0.054      2.064 f
+  n3105 (net)                                   2        0.000      2.064 f
+  U3873/A4 (AO222X1_RVT)                                 0.013      2.077 f
+  U3873/Y (AO222X1_RVT)                                  0.085      2.163 f
+  n3108 (net)                                   1        0.000      2.163 f
+  U3874/A3 (AO22X1_RVT)                                  0.011      2.174 f
+  U3874/Y (AO22X1_RVT)                                   0.044      2.218 f
+  n3111 (net)                                   1        0.000      2.218 f
+  U3876/A3 (AO22X1_RVT)                                  0.011      2.229 f
+  U3876/Y (AO22X1_RVT)                                   0.047      2.276 f
+  n3141 (net)                                   2        0.000      2.276 f
+  U3877/A4 (AO22X1_RVT)                                  0.013      2.289 f
+  U3877/Y (AO22X1_RVT)                                   0.051      2.340 f
+  n3209 (net)                                   2        0.000      2.340 f
+  U4025/A3 (AOI22X1_RVT)                                 0.013      2.353 f
+  U4025/Y (AOI22X1_RVT)                                  0.064      2.417 r
+  n3219 (net)                                   1        0.000      2.417 r
+  U3250/A2 (NAND4X0_RVT)                                 0.012      2.428 r
+  U3250/Y (NAND4X0_RVT)                                  0.107      2.535 f
+  n5838 (net)                                   7        0.000      2.535 f
+  U4030/A3 (AO22X1_RVT)                                  0.018      2.553 f
+  U4030/Y (AO22X1_RVT)                                   0.080      2.633 f
+  n4589 (net)                                   3        0.000      2.633 f
+  U4031/A2 (NAND2X0_RVT)                                 0.012      2.645 f
+  U4031/Y (NAND2X0_RVT)                                  0.050      2.694 r
+  n4601 (net)                                   2        0.000      2.694 r
+  U3020/A3 (OAI21X1_RVT)                                 0.011      2.705 r
+  U3020/Y (OAI21X1_RVT)                                  0.095      2.801 f
+  n4590 (net)                                   3        0.000      2.801 f
+  U4032/A2 (OR2X1_RVT)                                   0.017      2.818 f
+  U4032/Y (OR2X1_RVT)                                    0.047      2.865 f
+  n3224 (net)                                   2        0.000      2.865 f
+  U3237/A (INVX0_RVT)                                    0.013      2.878 f
+  U3237/Y (INVX0_RVT)                                    0.021      2.899 r
+  n3223 (net)                                   1        0.000      2.899 r
+  U4034/A1 (AND2X1_RVT)                                  0.012      2.911 r
+  U4034/Y (AND2X1_RVT)                                   0.047      2.958 r
+  n5111 (net)                                   3        0.000      2.958 r
+  U3113/A3 (OAI21X2_RVT)                                 0.013      2.971 r
+  U3113/Y (OAI21X2_RVT)                                  0.088      3.058 f
+  n4555 (net)                                   4        0.000      3.058 f
+  U4036/A1 (AND2X1_RVT)                                  0.016      3.074 f
+  U4036/Y (AND2X1_RVT)                                   0.048      3.122 f
+  n3228 (net)                                   1        0.000      3.122 f
+  U4042/A1 (NAND4X0_RVT)                                 0.013      3.136 f
+  U4042/Y (NAND4X0_RVT)                                  0.047      3.183 r
+  n4689 (net)                                   3        0.000      3.183 r
+  U3045/A2 (NOR2X2_RVT)                                  0.017      3.200 r
+  U3045/Y (NOR2X2_RVT)                                   0.096      3.296 f
+  n5116 (net)                                  12        0.000      3.296 f
+  U4043/A1 (NAND2X0_RVT)                                 0.025      3.321 f
+  U4043/Y (NAND2X0_RVT)                                  0.050      3.372 r
+  n4035 (net)                                   2        0.000      3.372 r
+  U3033/A2 (OR2X1_RVT)                                   0.016      3.388 r
+  U3033/Y (OR2X1_RVT)                                    0.068      3.455 r
+  n6047 (net)                                   4        0.000      3.455 r
+  U4044/A2 (NOR2X0_RVT)                                  0.019      3.474 r
+  U4044/Y (NOR2X0_RVT)                                   0.067      3.541 f
+  n3261 (net)                                   2        0.000      3.541 f
+  U4090/A1 (AND3X1_RVT)                                  0.012      3.553 f
+  U4090/Y (AND3X1_RVT)                                   0.051      3.604 f
+  n3263 (net)                                   1        0.000      3.604 f
+  U4092/A1 (NAND4X0_RVT)                                 0.013      3.617 f
+  U4092/Y (NAND4X0_RVT)                                  0.037      3.655 r
+  n4681 (net)                                   2        0.000      3.655 r
+  U4093/A2 (NAND2X0_RVT)                                 0.011      3.665 r
+  U4093/Y (NAND2X0_RVT)                                  0.044      3.710 f
+  n4418 (net)                                   2        0.000      3.710 f
+  U3041/A2 (NOR2X2_RVT)                                  0.016      3.725 f
+  U3041/Y (NOR2X2_RVT)                                   0.084      3.809 r
+  n4965 (net)                                   5        0.000      3.809 r
+  U3048/A2 (NAND3X2_RVT)                                 0.014      3.824 r
+  U3048/Y (NAND3X2_RVT)                                  0.085      3.909 f
+  n5117 (net)                                   4        0.000      3.909 f
+  U3047/A (INVX2_RVT)                                    0.038      3.947 f
+  U3047/Y (INVX2_RVT)                                    0.035      3.981 r
+  n4967 (net)                                  11        0.000      3.981 r
+  U3049/A2 (NAND4X1_RVT)                                 0.020      4.001 r
+  U3049/Y (NAND4X1_RVT)                                  0.103      4.105 f
+  n5246 (net)                                   5        0.000      4.105 f
+  U3030/A (INVX0_RVT)                                    0.017      4.121 f
+  U3030/Y (INVX0_RVT)                                    0.059      4.180 r
+  n4778 (net)                                   8        0.000      4.180 r
+  U3037/A (NBUFFX2_RVT)                                  0.020      4.200 r
+  U3037/Y (NBUFFX2_RVT)                                  0.072      4.273 r
+  n5252 (net)                                  16        0.000      4.273 r
+  U3194/A2 (OR2X1_RVT)                                   0.041      4.313 r
+  U3194/Y (OR2X1_RVT)                                    0.085      4.398 r
+  n5243 (net)                                  12        0.000      4.398 r
+  U3022/A (INVX0_RVT)                                    0.027      4.425 r
+  U3022/Y (INVX0_RVT)                                    0.096      4.521 f
+  n5251 (net)                                  15        0.000      4.521 f
+  U5670/A3 (AO21X1_RVT)                                  0.029      4.550 f
+  U5670/Y (AO21X1_RVT)                                   0.070      4.620 f
+  n4850 (net)                                   3        0.000      4.620 f
+  U3531/A1 (OAI221X1_RVT)                                0.012      4.632 f
+  U3531/Y (OAI221X1_RVT)                                 0.113      4.745 r
+  n4854 (net)                                   1        0.000      4.745 r
+  U5694/A1 (NAND3X0_RVT)                                 0.012      4.758 r
+  U5694/Y (NAND3X0_RVT)                                  0.034      4.792 f
+  u_csr_unit/n643 (net)                         1        0.000      4.792 f
+  u_csr_unit/minstret_reg_reg[6]/D (DFFARX1_RVT)         0.011      4.802 f
+  data arrival time                                                 4.802
+
+  clock sys_clk (rise edge)                              5.000      5.000
+  clock network delay (ideal)                            0.000      5.000
+  clock uncertainty                                     -0.150      4.850
+  u_csr_unit/minstret_reg_reg[6]/CLK (DFFARX1_RVT)       0.000      4.850 r
+  library setup time                                    -0.040      4.810
+  data required time                                                4.810
+  --------------------------------------------------------------------------
+  data required time                                                4.810
+  data arrival time                                                -4.802
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.008
+
+
+  Startpoint: u_id_ie_reg/fw_2_ie_reg
+              (rising edge-triggered flip-flop clocked by sys_clk)
+  Endpoint: u_csr_unit/minstret_reg_reg[10]
+            (rising edge-triggered flip-flop clocked by sys_clk)
+  Path Group: sys_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  RiscvTop           16000                 saed32rvt_tt0p85v125c
+
+  Point                                       Fanout      Incr       Path
+  --------------------------------------------------------------------------
+  clock sys_clk (rise edge)                              0.000      0.000
+  clock network delay (ideal)                            0.000      0.000
+  u_id_ie_reg/fw_2_ie_reg/CLK (DFFARX1_RVT)              0.000 #    0.000 r
+  u_id_ie_reg/fw_2_ie_reg/Q (DFFARX1_RVT)                0.162      0.162 f
+  fw_2_ie (net)                                 4        0.000      0.162 f
+  U3591/A1 (AO22X2_RVT)                                  0.014      0.176 f
+  U3591/Y (AO22X2_RVT)                                   0.100      0.276 f
+  n4239 (net)                                  13        0.000      0.276 f
+  U3592/A4 (OA22X1_RVT)                                  0.026      0.302 f
+  U3592/Y (OA22X1_RVT)                                   0.083      0.385 f
+  n2999 (net)                                   3        0.000      0.385 f
+  U3618/A2 (NAND2X0_RVT)                                 0.012      0.397 f
+  U3618/Y (NAND2X0_RVT)                                  0.088      0.485 r
+  n3157 (net)                                   6        0.000      0.485 r
+  U3840/A2 (AO222X1_RVT)                                 0.017      0.502 r
+  U3840/Y (AO222X1_RVT)                                  0.133      0.635 r
+  n3047 (net)                                   2        0.000      0.635 r
+  U3841/A2 (AO222X1_RVT)                                 0.013      0.648 r
+  U3841/Y (AO222X1_RVT)                                  0.121      0.770 r
+  n3048 (net)                                   2        0.000      0.770 r
+  U3842/A4 (AO222X1_RVT)                                 0.013      0.783 r
+  U3842/Y (AO222X1_RVT)                                  0.104      0.887 r
+  n3050 (net)                                   2        0.000      0.887 r
+  U3843/A4 (AO222X1_RVT)                                 0.013      0.900 r
+  U3843/Y (AO222X1_RVT)                                  0.098      0.998 r
+  n3053 (net)                                   1        0.000      0.998 r
+  U3846/A2 (OA221X1_RVT)                                 0.010      1.008 r
+  U3846/Y (OA221X1_RVT)                                  0.076      1.084 r
+  n3061 (net)                                   1        0.000      1.084 r
+  U3851/A2 (AO221X1_RVT)                                 0.011      1.095 r
+  U3851/Y (AO221X1_RVT)                                  0.085      1.180 r
+  n3064 (net)                                   1        0.000      1.180 r
+  U3852/A1 (AND2X1_RVT)                                  0.012      1.192 r
+  U3852/Y (AND2X1_RVT)                                   0.043      1.235 r
+  n3075 (net)                                   1        0.000      1.235 r
+  U3858/A1 (AND2X1_RVT)                                  0.012      1.247 r
+  U3858/Y (AND2X1_RVT)                                   0.046      1.293 r
+  n3076 (net)                                   1        0.000      1.293 r
+  U3859/CI (FADDX1_RVT)                                  0.028      1.322 r
+  U3859/CO (FADDX1_RVT)                                  0.069      1.391 r
+  n3078 (net)                                   1        0.000      1.391 r
+  U3860/A1 (NAND2X0_RVT)                                 0.011      1.402 r
+  U3860/Y (NAND2X0_RVT)                                  0.028      1.430 f
+  n3080 (net)                                   1        0.000      1.430 f
+  U3861/A2 (NAND3X0_RVT)                                 0.011      1.441 f
+  U3861/Y (NAND3X0_RVT)                                  0.035      1.477 r
+  n3083 (net)                                   1        0.000      1.477 r
+  U3862/A3 (AO22X1_RVT)                                  0.011      1.488 r
+  U3862/Y (AO22X1_RVT)                                   0.054      1.542 r
+  n3084 (net)                                   1        0.000      1.542 r
+  U3863/A2 (NAND2X0_RVT)                                 0.009      1.551 r
+  U3863/Y (NAND2X0_RVT)                                  0.030      1.581 f
+  n3085 (net)                                   1        0.000      1.581 f
+  U3864/A4 (AO22X1_RVT)                                  0.011      1.592 f
+  U3864/Y (AO22X1_RVT)                                   0.052      1.644 f
+  n3088 (net)                                   1        0.000      1.644 f
+  U3866/A3 (AO22X1_RVT)                                  0.011      1.655 f
+  U3866/Y (AO22X1_RVT)                                   0.042      1.697 f
+  n3092 (net)                                   1        0.000      1.697 f
+  U3867/A2 (OA221X1_RVT)                                 0.010      1.707 f
+  U3867/Y (OA221X1_RVT)                                  0.084      1.791 f
+  n3095 (net)                                   2        0.000      1.791 f
+  U3868/A2 (AO222X1_RVT)                                 0.013      1.804 f
+  U3868/Y (AO222X1_RVT)                                  0.089      1.892 f
+  n3096 (net)                                   1        0.000      1.892 f
+  U3869/A4 (OA22X1_RVT)                                  0.011      1.903 f
+  U3869/Y (OA22X1_RVT)                                   0.053      1.956 f
+  n3099 (net)                                   1        0.000      1.956 f
+  U3870/A1 (NAND3X0_RVT)                                 0.012      1.968 f
+  U3870/Y (NAND3X0_RVT)                                  0.031      1.999 r
+  n3103 (net)                                   1        0.000      1.999 r
+  U3872/A2 (NAND3X0_RVT)                                 0.011      2.010 r
+  U3872/Y (NAND3X0_RVT)                                  0.054      2.064 f
+  n3105 (net)                                   2        0.000      2.064 f
+  U3873/A4 (AO222X1_RVT)                                 0.013      2.077 f
+  U3873/Y (AO222X1_RVT)                                  0.085      2.163 f
+  n3108 (net)                                   1        0.000      2.163 f
+  U3874/A3 (AO22X1_RVT)                                  0.011      2.174 f
+  U3874/Y (AO22X1_RVT)                                   0.044      2.218 f
+  n3111 (net)                                   1        0.000      2.218 f
+  U3876/A3 (AO22X1_RVT)                                  0.011      2.229 f
+  U3876/Y (AO22X1_RVT)                                   0.047      2.276 f
+  n3141 (net)                                   2        0.000      2.276 f
+  U3877/A4 (AO22X1_RVT)                                  0.013      2.289 f
+  U3877/Y (AO22X1_RVT)                                   0.051      2.340 f
+  n3209 (net)                                   2        0.000      2.340 f
+  U4025/A3 (AOI22X1_RVT)                                 0.013      2.353 f
+  U4025/Y (AOI22X1_RVT)                                  0.064      2.417 r
+  n3219 (net)                                   1        0.000      2.417 r
+  U3250/A2 (NAND4X0_RVT)                                 0.012      2.428 r
+  U3250/Y (NAND4X0_RVT)                                  0.107      2.535 f
+  n5838 (net)                                   7        0.000      2.535 f
+  U4030/A3 (AO22X1_RVT)                                  0.018      2.553 f
+  U4030/Y (AO22X1_RVT)                                   0.080      2.633 f
+  n4589 (net)                                   3        0.000      2.633 f
+  U4031/A2 (NAND2X0_RVT)                                 0.012      2.645 f
+  U4031/Y (NAND2X0_RVT)                                  0.050      2.694 r
+  n4601 (net)                                   2        0.000      2.694 r
+  U3020/A3 (OAI21X1_RVT)                                 0.011      2.705 r
+  U3020/Y (OAI21X1_RVT)                                  0.095      2.801 f
+  n4590 (net)                                   3        0.000      2.801 f
+  U4032/A2 (OR2X1_RVT)                                   0.017      2.818 f
+  U4032/Y (OR2X1_RVT)                                    0.047      2.865 f
+  n3224 (net)                                   2        0.000      2.865 f
+  U3237/A (INVX0_RVT)                                    0.013      2.878 f
+  U3237/Y (INVX0_RVT)                                    0.021      2.899 r
+  n3223 (net)                                   1        0.000      2.899 r
+  U4034/A1 (AND2X1_RVT)                                  0.012      2.911 r
+  U4034/Y (AND2X1_RVT)                                   0.047      2.958 r
+  n5111 (net)                                   3        0.000      2.958 r
+  U3113/A3 (OAI21X2_RVT)                                 0.013      2.971 r
+  U3113/Y (OAI21X2_RVT)                                  0.088      3.058 f
+  n4555 (net)                                   4        0.000      3.058 f
+  U4036/A1 (AND2X1_RVT)                                  0.016      3.074 f
+  U4036/Y (AND2X1_RVT)                                   0.048      3.122 f
+  n3228 (net)                                   1        0.000      3.122 f
+  U4042/A1 (NAND4X0_RVT)                                 0.013      3.136 f
+  U4042/Y (NAND4X0_RVT)                                  0.047      3.183 r
+  n4689 (net)                                   3        0.000      3.183 r
+  U3045/A2 (NOR2X2_RVT)                                  0.017      3.200 r
+  U3045/Y (NOR2X2_RVT)                                   0.096      3.296 f
+  n5116 (net)                                  12        0.000      3.296 f
+  U4043/A1 (NAND2X0_RVT)                                 0.025      3.321 f
+  U4043/Y (NAND2X0_RVT)                                  0.050      3.372 r
+  n4035 (net)                                   2        0.000      3.372 r
+  U3033/A2 (OR2X1_RVT)                                   0.016      3.388 r
+  U3033/Y (OR2X1_RVT)                                    0.068      3.455 r
+  n6047 (net)                                   4        0.000      3.455 r
+  U4044/A2 (NOR2X0_RVT)                                  0.019      3.474 r
+  U4044/Y (NOR2X0_RVT)                                   0.067      3.541 f
+  n3261 (net)                                   2        0.000      3.541 f
+  U4090/A1 (AND3X1_RVT)                                  0.012      3.553 f
+  U4090/Y (AND3X1_RVT)                                   0.051      3.604 f
+  n3263 (net)                                   1        0.000      3.604 f
+  U4092/A1 (NAND4X0_RVT)                                 0.013      3.617 f
+  U4092/Y (NAND4X0_RVT)                                  0.037      3.655 r
+  n4681 (net)                                   2        0.000      3.655 r
+  U4093/A2 (NAND2X0_RVT)                                 0.011      3.665 r
+  U4093/Y (NAND2X0_RVT)                                  0.044      3.710 f
+  n4418 (net)                                   2        0.000      3.710 f
+  U3041/A2 (NOR2X2_RVT)                                  0.016      3.725 f
+  U3041/Y (NOR2X2_RVT)                                   0.084      3.809 r
+  n4965 (net)                                   5        0.000      3.809 r
+  U3048/A2 (NAND3X2_RVT)                                 0.014      3.824 r
+  U3048/Y (NAND3X2_RVT)                                  0.085      3.909 f
+  n5117 (net)                                   4        0.000      3.909 f
+  U3047/A (INVX2_RVT)                                    0.038      3.947 f
+  U3047/Y (INVX2_RVT)                                    0.035      3.981 r
+  n4967 (net)                                  11        0.000      3.981 r
+  U3049/A2 (NAND4X1_RVT)                                 0.020      4.001 r
+  U3049/Y (NAND4X1_RVT)                                  0.103      4.105 f
+  n5246 (net)                                   5        0.000      4.105 f
+  U3030/A (INVX0_RVT)                                    0.017      4.121 f
+  U3030/Y (INVX0_RVT)                                    0.059      4.180 r
+  n4778 (net)                                   8        0.000      4.180 r
+  U3037/A (NBUFFX2_RVT)                                  0.020      4.200 r
+  U3037/Y (NBUFFX2_RVT)                                  0.072      4.273 r
+  n5252 (net)                                  16        0.000      4.273 r
+  U3194/A2 (OR2X1_RVT)                                   0.041      4.313 r
+  U3194/Y (OR2X1_RVT)                                    0.085      4.398 r
+  n5243 (net)                                  12        0.000      4.398 r
+  U3022/A (INVX0_RVT)                                    0.027      4.425 r
+  U3022/Y (INVX0_RVT)                                    0.096      4.521 f
+  n5251 (net)                                  15        0.000      4.521 f
+  U5673/A3 (AO21X1_RVT)                                  0.029      4.550 f
+  U5673/Y (AO21X1_RVT)                                   0.070      4.620 f
+  n4840 (net)                                   3        0.000      4.620 f
+  U5684/A1 (OAI221X1_RVT)                                0.012      4.632 f
+  U5684/Y (OAI221X1_RVT)                                 0.113      4.745 r
+  n4844 (net)                                   1        0.000      4.745 r
+  U5687/A1 (NAND3X0_RVT)                                 0.012      4.758 r
+  U5687/Y (NAND3X0_RVT)                                  0.034      4.792 f
+  u_csr_unit/n639 (net)                         1        0.000      4.792 f
+  u_csr_unit/minstret_reg_reg[10]/D (DFFARX1_RVT)        0.011      4.802 f
+  data arrival time                                                 4.802
+
+  clock sys_clk (rise edge)                              5.000      5.000
+  clock network delay (ideal)                            0.000      5.000
+  clock uncertainty                                     -0.150      4.850
+  u_csr_unit/minstret_reg_reg[10]/CLK (DFFARX1_RVT)      0.000      4.850 r
+  library setup time                                    -0.040      4.810
+  data required time                                                4.810
+  --------------------------------------------------------------------------
+  data required time                                                4.810
+  data arrival time                                                -4.802
+  --------------------------------------------------------------------------
+  slack (MET)                                                       0.008
+
+
+1
