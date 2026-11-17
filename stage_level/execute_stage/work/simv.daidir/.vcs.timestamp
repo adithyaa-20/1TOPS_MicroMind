@@ -983,17 +983,6 @@
 0 ../../block_level/alu_unit/MulDivUnit_coverage.sv
 0 ../../block_level/data_bus/MulDivUnit_coverage.sv
 0 ../../block_level/lsb_clear/MulDivUnit_coverage.sv
-0 MulDivUnit_coverage_fix_seq.sv
-0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/systemverilog/MulDivUnit_coverage_fix_seq.sv
-0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/MulDivUnit_coverage_fix_seq.sv
-0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/MulDivUnit_coverage_fix_seq.sv
-0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/MulDivUnit_coverage_fix_seq.sv
-0 ../../block_level/common_riscv.sv/MulDivUnit_coverage_fix_seq.sv
-0 ../../block_level/header_files/MulDivUnit_coverage_fix_seq.sv
-0 ./MulDivUnit_coverage_fix_seq.sv
-0 ../../block_level/alu_unit/MulDivUnit_coverage_fix_seq.sv
-0 ../../block_level/data_bus/MulDivUnit_coverage_fix_seq.sv
-0 ../../block_level/lsb_clear/MulDivUnit_coverage_fix_seq.sv
 0 MulDivUnit_scoreboard.sv
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/systemverilog/MulDivUnit_scoreboard.sv
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/MulDivUnit_scoreboard.sv
@@ -1027,6 +1016,17 @@
 0 ../../block_level/alu_unit/MulDivUnit_seq.sv
 0 ../../block_level/data_bus/MulDivUnit_seq.sv
 0 ../../block_level/lsb_clear/MulDivUnit_seq.sv
+0 MulDivUnit_coverage_fix_seq.sv
+0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/systemverilog/MulDivUnit_coverage_fix_seq.sv
+0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/MulDivUnit_coverage_fix_seq.sv
+0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/MulDivUnit_coverage_fix_seq.sv
+0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/MulDivUnit_coverage_fix_seq.sv
+0 ../../block_level/common_riscv.sv/MulDivUnit_coverage_fix_seq.sv
+0 ../../block_level/header_files/MulDivUnit_coverage_fix_seq.sv
+0 ./MulDivUnit_coverage_fix_seq.sv
+0 ../../block_level/alu_unit/MulDivUnit_coverage_fix_seq.sv
+0 ../../block_level/data_bus/MulDivUnit_coverage_fix_seq.sv
+0 ../../block_level/lsb_clear/MulDivUnit_coverage_fix_seq.sv
 0 MulDivUnit_env.sv
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/systemverilog/MulDivUnit_env.sv
 0 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/vcs/MulDivUnit_env.sv
@@ -1314,9 +1314,9 @@ work/cm.vdb
 work/simv
 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
 Ex_stage_filelist.f
-41
+49
 which_declare=declare -f
-XDG_SESSION_ID=47
+XDG_SESSION_ID=448
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -1336,9 +1336,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/3
-SSH_CONNECTION=127.0.0.1 51302 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 51302 22
+SSH_TTY=/dev/pts/0
+SSH_CONNECTION=10.11.17.27 60416 10.11.17.175 22
+SSH_CLIENT=10.11.17.27 60416 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -1347,6 +1347,7 @@ SELINUX_ROLE_REQUESTED=
 SELINUX_LEVEL_REQUESTED=
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
 RISCV=/home/tops/riscv
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
@@ -1354,21 +1355,28 @@ LC_ALL=C
 HISTCONTROL=ignoredups
 GDK_BACKEND=x11
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-EcmQDSkOeI,guid=b2ed5d6067d9ffbb214333566a7941f2
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-slnY2qavRi,guid=9028c03cd2d6a92eabe8b4006a963dc6
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
 272
 1786333877 ExecuteStage_test.sv
-1784692171 ExecuteStage_env.sv
-1784692171 ExecuteStage_coverage.sv
-1786263653 ExecuteStage_scoreboard.sv
-1786333913 ExecuteStage_seq.sv
-1784692171 ExecuteStage_agent.sv
-1785476106 ExecuteStage_monitor.sv
-1786173112 ExecuteStage_driver.sv
-1784692171 ExecuteStage_sequencer.sv
-1784692171 ExecuteStage_seq_item.sv
+1787901960 ExecuteStage_env.sv
+1787904946 ExecuteStage_coverage.sv
+1788236511 ExecuteStage_scoreboard.sv
+1788232313 ExecuteStage_seq.sv
+1787904907 ExecuteStage_agent.sv
+1788232463 ExecuteStage_monitor.sv
+1787904962 ExecuteStage_driver.sv
+1787904928 ExecuteStage_sequencer.sv
+1788232463 ExecuteStage_seq_item.sv
 1781237330 ../../block_level/result_mux/ResultMux_env.sv
 1781237330 ../../block_level/result_mux/ResultMux_seq.sv
 1781237330 ../../block_level/result_mux/ResultMux_agent.sv
@@ -1388,15 +1396,15 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1781237329 ../../block_level/pc_src_ctrl_unit/PcSrcCtrlUnit_sequencer.sv
 1781237329 ../../block_level/pc_src_ctrl_unit/PcSrcCtrlUnit_seq_item.sv
 1782303100 ../../block_level/mul_div_unit/MulDivUnit_env.sv
-1782531703 ../../block_level/mul_div_unit/MulDivUnit_seq.sv
+1788075722 ../../block_level/mul_div_unit/MulDivUnit_coverage_fix_seq.sv
+1788075237 ../../block_level/mul_div_unit/MulDivUnit_seq.sv
 1782303073 ../../block_level/mul_div_unit/MulDivUnit_agent.sv
 1785493070 ../../block_level/mul_div_unit/MulDivUnit_scoreboard.sv
-1782532660 ../../block_level/mul_div_unit/MulDivUnit_coverage_fix_seq.sv
 1785493104 ../../block_level/mul_div_unit/MulDivUnit_coverage.sv
-1782472739 ../../block_level/mul_div_unit/MulDivUnit_monitor.sv
-1782533038 ../../block_level/mul_div_unit/MulDivUnit_driver.sv
+1788078849 ../../block_level/mul_div_unit/MulDivUnit_monitor.sv
+1788077843 ../../block_level/mul_div_unit/MulDivUnit_driver.sv
 1782302933 ../../block_level/mul_div_unit/MulDivUnit_sequencer.sv
-1782453467 ../../block_level/mul_div_unit/MulDivUnit_seq_item.sv
+1788074589 ../../block_level/mul_div_unit/MulDivUnit_seq_item.sv
 1781237329 ../../block_level/lsb_clear/LsbClear_env.sv
 1785390699 ../../block_level/lsb_clear/LsbClear_seq.sv
 1781237329 ../../block_level/lsb_clear/LsbClear_agent.sv
@@ -1410,8 +1418,8 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1784908483 ../../block_level/data_bus/DataBus_AXI4Lite_env.sv
 1784886061 ../../block_level/data_bus/DataBus_AXI4Lite_agent.sv
 1784998592 ../../block_level/data_bus/DataBus_AXI4Lite_scoreboard.sv
-1785126422 ../../block_level/data_bus/DataBus_AXI4Lite_coverage.sv
-1785036284 ../../block_level/data_bus/DataBus_AXI4Lite_monitor.sv
+1787979977 ../../block_level/data_bus/DataBus_AXI4Lite_coverage.sv
+1786944469 ../../block_level/data_bus/DataBus_AXI4Lite_monitor.sv
 1785124385 ../../block_level/data_bus/DataBus_AXI4Lite_driver.sv
 1784886096 ../../block_level/data_bus/DataBus_AXI4Lite_sequencer.sv
 1784093779 header.vh
@@ -1420,7 +1428,7 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1785389924 ../../block_level/alu_unit/AluUnit_seq.sv
 1781237328 ../../block_level/alu_unit/AluUnit_sequences.sv
 1781237328 ../../block_level/alu_unit/AluUnit_agent.sv
-1785389959 ../../block_level/alu_unit/AluUnit_scoreboard.sv
+1786947291 ../../block_level/alu_unit/AluUnit_scoreboard.sv
 1784703553 ../../block_level/alu_unit/AluUnit_coverage.sv
 1784703701 ../../block_level/alu_unit/AluUnit_monitor.sv
 1781237328 ../../block_level/alu_unit/AluUnit_driver.sv
@@ -1599,28 +1607,28 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_global_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_version_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh
-1784692171 ExecuteStage_tb_top.sv
+1788080820 ExecuteStage_tb_top.sv
 1785125974 Ex_stage_pkg.sv
-1785493164 ExecuteStage_if.sv
-1785391622 ExecuteStage.sv
-1785493408 MulDivUnit.v
-1784094910 ResultMux.v
-1785391638 LsbClear.v
-1785297241 DataBus_AXI4Lite.v
-1785390463 AluUnit.v
-1784691233 PcSrcCtrlUnit.v
+1788080797 ExecuteStage_if.sv
+1788172763 ExecuteStage.sv
+1788235438 MulDivUnit.v
+1787199351 ResultMux.v
+1787199142 LsbClear.v
+1788079453 DataBus_AXI4Lite.v
+1787199480 AluUnit.v
+1787199293 PcSrcCtrlUnit.v
 1784605453 ../../block_level/result_mux/result_mux_pkg.sv
 1781237330 ../../block_level/result_mux/ResultMux_if.sv
 1784605759 ../../block_level/pc_src_ctrl_unit/pc_src_ctrl_pkg.sv
 1781237329 ../../block_level/pc_src_ctrl_unit/PcSrcCtrlUnit_if.sv
-1784605711 ../../block_level/mul_div_unit/mul_div_pkg.sv
-1782444859 ../../block_level/mul_div_unit/MulDivUnit_if.sv
+1787898356 ../../block_level/mul_div_unit/mul_div_pkg.sv
+1787892933 ../../block_level/mul_div_unit/MulDivUnit_if.sv
 1784605663 ../../block_level/lsb_clear/lsb_clear_pkg.sv
 1785390510 ../../block_level/lsb_clear/LsbClear_if.sv
 1785125852 ../../block_level/data_bus/data_bus_pkg.sv
-1784863516 ../../block_level/data_bus/DataBus_AXI4Lite_if.sv
+1786944641 ../../block_level/data_bus/DataBus_AXI4Lite_if.sv
 1784605588 ../../block_level/alu_unit/alu_pkg.sv
-1784701421 ../../block_level/alu_unit/AluUnit_if.sv
+1786948155 ../../block_level/alu_unit/AluUnit_if.sv
 1784261286 ../../block_level/header_files/header.vh
 1773898034 ../../block_level/common_riscv.sv/riscv_pkg.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
@@ -1638,5 +1646,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1786339488 work/simv.daidir
+1788236717 work/simv.daidir
 -1 partitionlib

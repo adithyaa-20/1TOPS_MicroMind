@@ -1,4 +1,11 @@
 set_option enableSV yes
+read_file -type verilog  ../../block_level/header_files/header.vh
+read_file -type verilog  PcSrcCtrlUnit.v
+read_file -type verilog  AluUnit.v
+read_file -type verilog  LsbClear.v
+read_file -type verilog  DataBus_AXI4Lite.v
+read_file -type verilog  MulDivUnit.v
+read_file -type verilog  ResultMux.v
 read_file -type verilog  ExecuteStage.sv
 set_option top ExecuteStage
 set_option projectwdir .

@@ -95,10 +95,32 @@ class decode_stage_scoreboard extends uvm_scoreboard;
 
         // -------------------------------------------------------
         // TODO: RegisterFile read-port model. rd1/rd2 depend on the
-        // scoreboard's own shadow register file, updated whenever
-        // reg_wr_ie/rd_ie/result_ex indicate a writeback occurred on
-        // a previous cycle. This needs a local associative array /
-        // array[32] of bit[31:0] maintained across write() calls.
+        // scoreboard's own shadow register file, updated whenever a
+        // writeback actually commits on a previous cycle.
+        //
+        // IMPORTANT (post reg_wr_commit RTL change): DecodeStage.sv now
+        // gates RegisterFile.reg_wr with reg_wr_commit, NOT reg_wr_ie.
+        // reg_wr_ie is held high for every cycle of a multi-cycle
+        // MUL/DIV/load-store stall; reg_wr_commit is the single-cycle
+        // qualified pulse. The shadow model below MUST key off
+        // tr.reg_wr_commit (now available on decode_stage_mon_item),
+        // not tr.reg_wr_ie, or it will over-write the shadow regfile on
+        // every stall cycle.
+        //
+        // Needs a local array[32] of bit[31:0] maintained across write()
+        // calls, e.g.:
+        //
+        //   bit [31:0] shadow_rf[32];  // class member
+        //   ...
+        //   // read BEFORE applying this cycle's write, matching
+        //   // RegisterFile.v's actual read/write ordering - confirm
+        //   // against RegisterFile.v whether it has same-address
+        //   // write-then-read bypass behavior before finalizing this.
+        //   exp_rd_1_id = shadow_rf[exp_rs_1];
+        //   exp_rd_2_id = shadow_rf[exp_rs_2];
+        //
+        //   if (tr.reg_wr_commit && tr.rd_ie != 5'd0)
+        //       shadow_rf[tr.rd_ie] = tr.result_ex;
         // -------------------------------------------------------
 
         // op_code_id passthrough, except:
@@ -119,7 +141,7 @@ class decode_stage_scoreboard extends uvm_scoreboard;
                                           7'b1101111,   // JAL
                                           7'b1110011})) // SYSTEM
                   ? '0 : exp_op_code;
-	exp_fn_3_id    = exp_fn_3;
+        exp_fn_3_id    = exp_fn_3;
         exp_rd_id      = exp_rd;
 
         // -------------------------------------------------------

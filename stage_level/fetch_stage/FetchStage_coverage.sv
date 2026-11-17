@@ -8,6 +8,12 @@
 // PC+4/IFU/PrefetchBuffer agents' own packages; this class adds
 // only the NEW cross bins that only exist once blocks are
 // composed.
+//
+// UPDATE 2026-08-18: RTL change wires pc_freeze directly into
+// InstructionFetchUnit (previously it only reached Pc.v). Added
+// cp_freeze plus two new crosses (cx_src_freeze, cx_occ_freeze) so
+// "freeze asserted while X" is now a first-class stage-level
+// interaction, not just an implicit PC-holding side effect.
 //=============================================================
 `ifndef FETCHSTAGE_COVERAGE_SV
 `define FETCHSTAGE_COVERAGE_SV
@@ -33,11 +39,16 @@ class FetchStage_coverage extends uvm_subscriber #(FetchStage_txn);
       bins mret    = {3'd3};
       bins trap    = {3'd4};
     }
-    cp_flush: coverpoint txn.flush_i;
-    cp_stall: coverpoint txn.if_id_stall;
+    cp_flush:  coverpoint txn.flush_i;
+    cp_stall:  coverpoint txn.if_id_stall;
+    cp_freeze: coverpoint txn.pc_freeze;
 
-    cx_src_flush: cross cp_pc_src, cp_flush;
-    cx_src_stall: cross cp_pc_src, cp_stall;
+    cx_src_flush:  cross cp_pc_src, cp_flush;
+    cx_src_stall:  cross cp_pc_src, cp_stall;
+    // New 2026-08-18: pc_freeze now reaches the IFU itself (not just
+    // Pc.v), so a redirect arriving while frozen is a distinct
+    // stage-level interaction worth its own bins.
+    cx_src_freeze: cross cp_pc_src, cp_freeze;
   endgroup
 
   covergroup cg_buffer_x_control;
@@ -45,9 +56,16 @@ class FetchStage_coverage extends uvm_subscriber #(FetchStage_txn);
     cp_buf_occ: coverpoint buf_occ;
     cp_flush:   coverpoint txn.flush_i;
     cp_stall:   coverpoint txn.if_id_stall;
+    cp_freeze:  coverpoint txn.pc_freeze;
 
-    cx_occ_flush: cross cp_buf_occ, cp_flush;
-    cx_occ_stall: cross cp_buf_occ, cp_stall;
+    cx_occ_flush:  cross cp_buf_occ, cp_flush;
+    cx_occ_stall:  cross cp_buf_occ, cp_stall;
+    // New 2026-08-18: closes "frozen while buffer at each occupancy
+    // level" now that freeze can also suppress new IFU fetches
+    // (previously buffer occupancy could only change due to
+    // if_id_stall/flush while frozen, since pc_freeze didn't touch
+    // the IFU's own fetch cadence).
+    cx_occ_freeze: cross cp_buf_occ, cp_freeze;
   endgroup
 
   covergroup cg_fault_x_timing;

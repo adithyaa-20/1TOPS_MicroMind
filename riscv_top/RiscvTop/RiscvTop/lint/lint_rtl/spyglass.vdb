@@ -1,5 +1,5 @@
 ##spyglass_version: SpyGlass_vU-2023.03-SP2
-##date: Wed Jul 22 09:34:33 2026
+##date: Fri Aug 28 09:05:56 2026
 ##user: tops
 ##cwd: /home/tops/1TOPS_MicroMind/riscv_top
 ##lang: verilog+vhdl
@@ -1574,58 +1574,50 @@
 ##file_label: multidim_array_data -file ./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/lint/SignalUsageReport.rpt -policy lint -external
 ##file_label: morelint_ReportPortInfo -file ./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/morelint/ReportPortInfo -policy morelint -external
 checkCMD_ignore01@@OptionWOCmdOnly@@Info@@N.A.@@0@@1@@10@@Option 'enableSV' ignored as another option(s) 'enableSV09' have been specified
-WRN_1464@@WRN_1464@@Warning@@ExecuteStage.sv@@178@@1@@1000@@Parameter name ( OPCODE_WIDTH ) in instance ( u_pc_src_ctrl ) does not match with parent, ignoring it
-##sde_property: violation -ruleLang 1 
-WRN_1464@@WRN_1464@@Warning@@ExecuteStage.sv@@178@@1@@1000@@Parameter name ( PC_SRC_WIDTH ) in instance ( u_pc_src_ctrl ) does not match with parent, ignoring it
-##sde_property: violation -ruleLang 1 
-WRN_1464@@WRN_1464@@Warning@@ExecuteStage.sv@@193@@1@@1000@@Parameter name ( CTRL_WIDTH ) in instance ( u_alu ) does not match with parent, ignoring it
-##sde_property: violation -ruleLang 1 
-WRN_1464@@WRN_1464@@Warning@@ExecuteStage.sv@@286@@1@@1000@@Parameter name ( RESULT_SRC_WIDTH ) in instance ( u_result_mux ) does not match with parent, ignoring it
-##sde_property: violation -ruleLang 1 
 ##file_label: SPG_ELAB_SUMMARY_FILE -file ./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt -policy SpyGlass -external
 ElabSummary@@ElabSummary@@Info@@./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt@@0@@1@@2@@Please refer file './RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt' for elab summary report
 ##sde_property: msg_label DEFAULT
 ##sde_property: msg_id DEFAULT
-##files_verilog: RiscvTop.sv
-##sde_property: file header.vh -id 1 -inactiveList compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266
+##files_verilog: RiscvTop.sv PcSrcCtrlUnit.v AluUnit.v LsbClear.v DataBus_AXI4Lite.v MulDivUnit.v ResultMux.v
+##sde_property: file header.vh -id 1 -inactiveList compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266 compiler_directive 2 266
 ##sde_property: file core_memory_pkg.sv -id 2
-##sde_property: file RiscvTop.sv -id 3 -include header.vh FetchStage.sv IfIdRegister.v DecodeStage.sv IdIeRegister.v ExecuteStage.sv CsrUnit.v TrapHandler.v InstructionDecoder.v ControlUnit.v RegisterFile.v ExtendUnit.v HazardUnit.v -inactiveList slc 1 12 1 slc 49 51 1 slc 56 58 1 slc 62 64 1 slc 69 72 1 slc 100 102 1 slc 111 113 1 slc 121 123 1 slc 140 142 1 slc 154 156 1 slc 170 172 1 slc 179 181 1 slc 195 197 1 slc 239 241 1 slc 263 265 1 slc 305 307 1 slc 339 341 1 slc 384 386 1 slc 456 458 1 slc 493 495 1 slc 530 536 1 slc 538 538 1 slc 540 540 1 slc 551 551 1
-##sde_property: file RiscvTop.sgdc -id 4 -inactiveList slc 1 1 0 slc 5 5 0 slc 7 7 0 slc 11 11 0 slc 13 13 0 slc 15 15 0
-##sde_property: file ./RiscvTop/RiscvTop/lint/lint_rtl/RiscvTop_waiver_file.awl -id 5
-##sde_property: file FetchStage.sv -id 7 -include header.vh Pc.v InstructionFetchUnit.v PrefetchBuffer.v -inactiveList slc 1 9 1 slc 21 23 1 slc 27 29 1 slc 38 40 1 slc 49 51 1 slc 63 65 1 slc 73 75 1 slc 81 83 1 slc 86 88 1 slc 110 112 1 slc 126 126 1 slc 132 132 1 slc 139 139 1 slc 150 152 1
-##sde_property: file Pc.v -id 8 -inactiveList slc 4 4 1 slc 8 8 1 slc 13 13 1 slc 19 19 1 slc 24 24 1 slc 27 27 1 slc 30 30 1 slc 33 34 1 slc 37 37 1 slc 40 45 1 slc 49 49 1
-##sde_property: file InstructionFetchUnit.v -id 9 -inactiveList slc 12 12 1 slc 17 17 1 slc 33 40 1 slc 55 57 1 slc 68 74 1 slc 80 82 1 slc 90 92 1 mlc 94 29 94 0 mlc 100 28 100 0 slc 103 105 1 mlc 107 29 107 0 mlc 113 28 113 0 slc 116 123 1 slc 134 136 1 mlc 148 28 148 0 mlc 152 27 152 0 slc 163 163 1
-##sde_property: file PrefetchBuffer.v -id 10 -include header.vh -inactiveList slc 6 6 1 slc 25 27 1 slc 36 38 1 slc 48 50 1 slc 72 72 1 slc 80 80 1 slc 88 88 1
-##sde_property: file IfIdRegister.v -id 11
-##sde_property: file DecodeStage.sv -id 12 -inactiveList slc 6 14 1 slc 18 20 1 slc 23 26 1 slc 29 31 1 slc 35 37 1 slc 41 43 1 slc 48 50 1 slc 58 60 1 slc 64 66 1 slc 81 83 1 slc 92 94 1 slc 104 106 1 slc 125 127 1 slc 145 150 1 slc 155 155 1 slc 163 165 1 slc 172 175 1 slc 184 186 1
-##sde_property: file IdIeRegister.v -id 13 -inactiveList slc 9 11 1 slc 27 29 1 slc 35 37 1 slc 72 72 1 slc 89 89 1 slc 106 106 1
-##sde_property: file ExecuteStage.sv -id 14 -include header.vh PcSrcCtrlUnit.v AluUnit.v DataBus_AXI4Lite.v LsbClear.v ResultMux.v MulDivUnit.v -inactiveList slc 1 17 1 slc 28 38 1 slc 43 45 1 slc 59 61 1 slc 65 67 1 slc 72 74 1 slc 77 79 1 slc 102 104 1 slc 119 124 1 slc 131 134 1 slc 144 146 1 slc 149 151 1 slc 154 156 1 slc 159 161 1 slc 164 166 1 slc 169 171 1 slc 175 177 1 slc 190 192 1 slc 208 210 1 slc 219 221 1 slc 266 268 1 slc 283 285 1
-##sde_property: file PcSrcCtrlUnit.v -id 15 -include header.vh -inactiveList slc 16 16 1 slc 26 26 1 slc 31 31 1 slc 35 35 1
-##sde_property: file AluUnit.v -id 16 -include header.vh -inactiveList slc 17 17 1 slc 25 27 1 slc 46 48 1 slc 66 68 1 slc 74 74 1 slc 77 77 1 slc 82 84 1 slc 88 88 1 slc 91 91 1 slc 96 98 1 slc 106 108 1 slc 114 116 1
-##sde_property: file DataBus_AXI4Lite.v -id 17 -include header.vh -inactiveList slc 11 13 1 slc 16 16 1 slc 28 30 1 slc 35 37 1 slc 43 45 1 slc 50 52 1 slc 58 60 1 slc 66 68 1 slc 75 75 1 slc 79 84 1 slc 88 90 1 slc 92 92 1 slc 96 99 1 slc 103 105 1 slc 111 113 1 slc 117 120 1 slc 125 131 1 slc 136 140 1 slc 169 169 1 slc 178 198 1 slc 208 213 1 slc 217 219 1 slc 227 229 1 slc 233 235 1 slc 240 242 1 slc 247 249 1 slc 255 257 1 slc 275 277 1 slc 286 288 1 slc 307 307 1 slc 317 319 1 slc 352 354 1 slc 370 372 1 slc 380 382 1 slc 388 390 1 slc 403 405 1 slc 410 412 1 slc 423 425 1 slc 435 437 1 slc 445 447 1 slc 455 457 1 slc 462 464 1 slc 476 479 1 slc 486 488 1
-##sde_property: file LsbClear.v -id 18 -include header.vh -inactiveList slc 12 12 1 slc 15 15 1
-##sde_property: file ResultMux.v -id 19 -include header.vh
-##sde_property: file MulDivUnit.v -id 20 -include header.vh -inactiveList slc 9 9 1 slc 20 22 1 slc 32 34 1 slc 46 48 1 slc 52 54 1 slc 67 69 1 slc 73 75 1 slc 83 85 1 slc 91 93 1 slc 96 96 1 slc 117 119 1 slc 122 122 1 slc 130 130 1 slc 138 138 1 slc 146 146 1 slc 154 154 1 slc 162 162 1 slc 170 170 1 slc 178 178 1 slc 188 189 1 slc 192 193 1 slc 199 199 1 slc 201 201 1 slc 204 204 1 slc 240 242 1 slc 245 245 1 slc 259 259 1 slc 272 272 1 slc 280 280 1 slc 294 294 1 slc 308 308 1 slc 321 321 1 slc 365 367 1 slc 372 372 1 slc 417 417 1
+##sde_property: file RiscvTop.sv -id 3 -include header.vh FetchStage.sv IfIdRegister.v DecodeStage.sv IdIeRegister.v ExecuteStage.sv CsrUnit.v TrapHandler.v InstructionDecoder.v ControlUnit.v RegisterFile.v ExtendUnit.v HazardUnit.v -inactiveList slc 2 19 1 slc 56 58 1 slc 63 65 1 slc 69 71 1 slc 75 78 1 slc 85 88 1 slc 116 118 1 slc 127 129 1 slc 137 139 1 slc 156 158 1 slc 171 173 1 slc 187 189 1 slc 196 198 1 slc 212 214 1 slc 256 258 1 slc 280 282 1 slc 292 292 1 slc 323 325 1 slc 358 360 1 slc 396 396 1 slc 405 407 1 slc 477 479 1 slc 514 516 1 slc 551 557 1 slc 559 559 1 slc 561 561 1 slc 572 572 1 slc 600 602 1
+##sde_property: file AluUnit.v -id 4 -include header.vh -inactiveList slc 16 16 1 slc 23 25 1 slc 44 46 1 slc 64 66 1 slc 72 72 1 slc 76 78 1 slc 82 82 1 slc 86 88 1 slc 96 98 1 slc 103 105 1
+##sde_property: file DataBus_AXI4Lite.v -id 5 -include header.vh -inactiveList slc 11 13 1 slc 16 16 1 slc 31 33 1 slc 38 40 1 slc 46 48 1 slc 53 55 1 slc 61 63 1 slc 69 71 1 slc 78 78 1 slc 82 87 1 slc 91 93 1 slc 95 95 1 slc 99 102 1 slc 106 108 1 slc 114 139 1 slc 152 155 1 slc 160 166 1 slc 174 178 1 slc 207 207 1 slc 216 236 1 slc 246 251 1 slc 255 257 1 slc 265 267 1 slc 271 273 1 slc 278 280 1 slc 285 287 1 slc 293 295 1 slc 311 319 1 slc 326 328 1 slc 337 339 1 slc 356 356 1 slc 366 368 1 slc 399 401 1 slc 417 419 1 slc 427 429 1 slc 434 436 1 slc 449 451 1 slc 456 458 1 slc 469 471 1 slc 481 483 1 slc 491 493 1 slc 501 503 1 slc 506 506 1 slc 508 510 1 slc 522 525 1 slc 532 534 1
+##sde_property: file LsbClear.v -id 6 -include header.vh -inactiveList slc 8 8 1 slc 14 14 1 slc 17 17 1
+##sde_property: file MulDivUnit.v -id 7 -include header.vh -inactiveList slc 9 9 1 slc 20 22 1 slc 32 34 1 slc 46 48 1 slc 52 52 1 slc 54 58 1 slc 61 63 1 slc 76 78 1 slc 82 84 1 slc 92 94 1 slc 100 102 1 slc 105 105 1 slc 127 129 1 slc 132 132 1 slc 141 141 1 slc 150 150 1 slc 159 159 1 slc 168 168 1 slc 177 177 1 slc 186 186 1 slc 195 195 1 slc 206 207 1 slc 210 211 1 slc 217 217 1 slc 219 219 1 slc 222 222 1 slc 259 261 1 slc 264 264 1 slc 279 279 1 slc 293 293 1 slc 302 302 1 slc 317 317 1 slc 332 332 1 slc 346 346 1 slc 392 394 1 slc 397 397 1 slc 399 403 1 slc 412 412 1 slc 457 457 1
+##sde_property: file PcSrcCtrlUnit.v -id 8 -include header.vh -inactiveList slc 19 19 1 slc 29 29 1 slc 34 34 1 slc 38 38 1
+##sde_property: file ResultMux.v -id 9 -include header.vh
+##sde_property: file RiscvTop.sgdc -id 10 -inactiveList slc 1 1 0 slc 5 5 0 slc 7 7 0 slc 11 11 0 slc 13 13 0 slc 15 15 0
+##sde_property: file ./RiscvTop/RiscvTop/lint/lint_rtl/RiscvTop_waiver_file.awl -id 11
+##sde_property: file FetchStage.sv -id 13 -include header.vh Pc.v InstructionFetchUnit.v PrefetchBuffer.v -inactiveList slc 1 9 1 slc 21 23 1 slc 27 29 1 slc 38 40 1 slc 49 51 1 slc 63 65 1 slc 73 75 1 slc 80 82 1 slc 85 87 1 slc 109 111 1 slc 126 126 1 slc 132 132 1 slc 139 139 1 slc 150 152 1
+##sde_property: file Pc.v -id 14 -inactiveList slc 4 4 1 slc 8 8 1 slc 13 13 1 slc 19 19 1 slc 24 24 1 slc 27 27 1 slc 30 30 1 slc 33 34 1 slc 37 37 1 slc 40 45 1 slc 49 49 1
+##sde_property: file InstructionFetchUnit.v -id 15 -inactiveList slc 13 13 1 slc 18 18 1 slc 34 41 1 slc 56 58 1 slc 69 75 1 slc 81 83 1 slc 93 95 1 slc 106 108 1 mlc 110 43 110 0 mlc 116 42 116 0 slc 119 126 1 slc 137 139 1 mlc 151 35 151 0 mlc 155 34 155 0 slc 166 166 1
+##sde_property: file PrefetchBuffer.v -id 16 -inactiveList slc 19 20 1 slc 39 39 1 slc 50 50 1 slc 57 57 1 slc 71 71 1
+##sde_property: file IfIdRegister.v -id 17 -inactiveList slc 25 25 1 slc 31 31 1 slc 37 38 1 slc 41 41 1 slc 43 43 1 slc 50 50 1
+##sde_property: file DecodeStage.sv -id 18 -inactiveList slc 15 17 1 slc 20 24 1 slc 108 112 1
+##sde_property: file IdIeRegister.v -id 19 -inactiveList slc 44 49 1
+##sde_property: file ExecuteStage.sv -id 20 -inactiveList slc 1 17 1 slc 22 32 1 slc 37 39 1 slc 53 55 1 slc 59 61 1 slc 66 68 1 slc 71 73 1 slc 96 98 1 slc 113 118 1 slc 126 129 1 slc 139 141 1 slc 144 146 1 slc 149 151 1 slc 154 156 1 slc 159 161 1 slc 164 166 1 slc 170 172 1 slc 185 187 1 slc 201 203 1 slc 213 215 1 slc 263 265 1 slc 280 282 1
 ##sde_property: file CsrUnit.v -id 21 -include header.vh -inactiveList slc 3 7 1 slc 16 19 1 slc 21 25 1 slc 27 31 1 slc 33 33 1 slc 38 39 1 slc 41 43 1 slc 49 53 1 slc 56 56 1 slc 64 66 1 slc 68 68 1 slc 75 80 1 slc 84 86 1 slc 103 105 1 slc 116 118 1 slc 124 124 1 slc 128 128 1 slc 131 131 1 slc 134 135 1 slc 139 142 1 slc 157 157 1 slc 179 180 1 slc 186 186 1
 ##sde_property: file TrapHandler.v -id 22 -include header.vh -inactiveList slc 39 39 1 slc 50 50 1 slc 64 64 1 slc 78 78 1 slc 92 92 1 slc 105 106 1 slc 119 120 1 slc 133 134 1 slc 147 148 1 slc 161 162 1 slc 175 176 1 slc 189 189 1 slc 202 202 1
 ##sde_property: file InstructionDecoder.v -id 23 -include header.vh -inactiveList slc 35 37 1 slc 56 58 1 slc 71 73 1 slc 87 89 1 slc 102 104 1 slc 124 126 1 slc 139 141 1 slc 154 156 1 slc 165 167 1 slc 176 178 1 slc 188 190 1 slc 233 235 1
 ##sde_property: file ControlUnit.v -id 24 -include header.vh -inactiveList slc 29 29 1 slc 42 42 1 mlc 180 18 183 0 slc 187 187 1 slc 213 213 1 slc 217 217 1 slc 238 238 1 slc 256 256 1 slc 276 276 1 slc 284 284 1 slc 292 292 1 slc 300 300 1
 ##sde_property: file RegisterFile.v -id 25
 ##sde_property: file ExtendUnit.v -id 26 -include header.vh
-##sde_property: file HazardUnit.v -id 27 -include header.vh -inactiveList slc 35 35 1 slc 44 44 1 slc 52 52 1 slc 59 59 1 slc 70 70 1 slc 75 75 1 slc 82 82 1 slc 89 89 1
-#span RiscvTop RiscvTop.sv 30 579
+##sde_property: file HazardUnit.v -id 27 -include header.vh -inactiveList slc 42 42 1 slc 50 50 1 slc 57 57 1 slc 63 63 1 slc 72 72 1 slc 78 78 1 slc 84 84 1 slc 88 88 1 slc 91 91 1 slc 96 96 1
+#span RiscvTop RiscvTop.sv 37 608
 #rtl_idmap RiscvTop 1 -lang 1
 #span FetchStage FetchStage.sv 16 178
 #rtl_idmap FetchStage 2 -lang 1
-#span Pc Pc.v 1 60 FetchStage.sv 1 9 RiscvTop.sv 1 12
+#span Pc Pc.v 1 60 FetchStage.sv 1 9 RiscvTop.sv 2 19
 #rtl_idmap Pc 3 -lang 1
-#span InstructionFetchUnit InstructionFetchUnit.v 1 178
+#span InstructionFetchUnit InstructionFetchUnit.v 1 181
 #rtl_idmap InstructionFetchUnit 4 -lang 1
-#span PrefetchBuffer PrefetchBuffer.v 3 99
+#span PrefetchBuffer PrefetchBuffer.v 1 83
 #rtl_idmap PrefetchBuffer 5 -lang 1
-#span IfIdRegister IfIdRegister.v 1 46
+#span IfIdRegister IfIdRegister.v 1 56
 #rtl_idmap IfIdRegister 6 -lang 1
-#span DecodeStage DecodeStage.sv 16 190 DecodeStage.sv 6 190
+#span DecodeStage DecodeStage.sv 1 142
 #rtl_idmap DecodeStage 7 -lang 1
 #span InstructionDecoder InstructionDecoder.v 3 242
 #rtl_idmap InstructionDecoder 8 -lang 1
@@ -1635,23 +1627,23 @@ ElabSummary@@ElabSummary@@Info@@./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_repor
 #rtl_idmap RegisterFile 10 -lang 1
 #span ExtendUnit ExtendUnit.v 3 26
 #rtl_idmap ExtendUnit 11 -lang 1
-#span HazardUnit HazardUnit.v 3 111
+#span HazardUnit HazardUnit.v 2 115
 #rtl_idmap HazardUnit 12 -lang 1
-#span IdIeRegister IdIeRegister.v 1 124
+#span IdIeRegister IdIeRegister.v 1 122
 #rtl_idmap IdIeRegister 13 -lang 1
-#span ExecuteStage ExecuteStage.sv 27 303
+#span ExecuteStage ExecuteStage.sv 21 300 ExecuteStage.sv 1 300
 #rtl_idmap ExecuteStage 14 -lang 1
-#span PcSrcCtrlUnit PcSrcCtrlUnit.v 3 47 ExecuteStage.sv 1 17
+#span PcSrcCtrlUnit PcSrcCtrlUnit.v 3 50
 #rtl_idmap PcSrcCtrlUnit 15 -lang 1
-#span AluUnit AluUnit.v 3 138
+#span AluUnit AluUnit.v 3 127
 #rtl_idmap AluUnit 16 -lang 1
-#span LsbClear LsbClear.v 3 19
+#span LsbClear LsbClear.v 3 21
 #rtl_idmap LsbClear 17 -lang 1
-#span DataBus_AXI4Lite DataBus_AXI4Lite.v 3 501
+#span DataBus_AXI4Lite DataBus_AXI4Lite.v 3 547
 #rtl_idmap DataBus_AXI4Lite 18 -lang 1
-#span MulDivUnit MulDivUnit.v 3 481
+#span MulDivUnit MulDivUnit.v 3 521
 #rtl_idmap MulDivUnit 19 -lang 1
-#span ResultMux ResultMux.v 2 29
+#span ResultMux ResultMux.v 2 30
 #rtl_idmap ResultMux 20 -lang 1
 #span CsrUnit CsrUnit.v 9 192 CsrUnit.v 3 192
 #rtl_idmap CsrUnit 21 -lang 1
@@ -1680,79 +1672,79 @@ ElabSummary@@ElabSummary@@Info@@./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_repor
 #greybox CsrUnit 15
 #greybox TrapHandler 15
 ##files_sgdc: RiscvTop.sgdc
-DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@RiscvTop.sv@@30@@1@@2@@Module RiscvTop is a top level design unit
+DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@RiscvTop.sv@@37@@1@@2@@Module RiscvTop is a top level design unit
 ##sde_property: violation -duId 1 
 #rtl_top_modules RiscvTop
 ##file_label: SPG_CHECKSUM_RPT_FILE -file ./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/SpyGlass/checksum.rpt -policy SpyGlass -external
-W415a@@@@Warning@@RiscvTop.sv@@541@@1@@5@@Signal instr_req_o.ar.addr is being assigned multiple times ( previous assignment at line 540 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@562@@1@@5@@Signal instr_req_o.ar.addr is being assigned multiple times ( previous assignment at line 561 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.1(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@542@@1@@5@@Signal instr_req_o.ar_valid is being assigned multiple times ( previous assignment at line 540 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@563@@1@@5@@Signal instr_req_o.ar_valid is being assigned multiple times ( previous assignment at line 561 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.3(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@543@@1@@5@@Signal instr_req_o.r_ready is being assigned multiple times ( previous assignment at line 540 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@564@@1@@5@@Signal instr_req_o.r_ready is being assigned multiple times ( previous assignment at line 561 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.5(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@554@@1@@5@@Signal data_req_o.ar.addr is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@575@@1@@5@@Signal data_req_o.ar.addr is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.7(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@555@@1@@5@@Signal data_req_o.ar_valid is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@576@@1@@5@@Signal data_req_o.ar_valid is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.9(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@556@@1@@5@@Signal data_req_o.r_ready is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@577@@1@@5@@Signal data_req_o.r_ready is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.11(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@558@@1@@5@@Signal data_req_o.aw.addr is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@579@@1@@5@@Signal data_req_o.aw.addr is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.13(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@559@@1@@5@@Signal data_req_o.aw_valid is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@580@@1@@5@@Signal data_req_o.aw_valid is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.15(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@561@@1@@5@@Signal data_req_o.w.data is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@582@@1@@5@@Signal data_req_o.w.data is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.17(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@562@@1@@5@@Signal data_req_o.w.strb is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@583@@1@@5@@Signal data_req_o.w.strb is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.19(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@563@@1@@5@@Signal data_req_o.w_valid is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@584@@1@@5@@Signal data_req_o.w_valid is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.21(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W415a@@@@Warning@@RiscvTop.sv@@565@@1@@5@@Signal data_req_o.b_ready is being assigned multiple times ( previous assignment at line 553 ) in same always block [Hierarchy: ':RiscvTop']@@0
+W415a@@@@Warning@@RiscvTop.sv@@586@@1@@5@@Signal data_req_o.b_ready is being assigned multiple times ( previous assignment at line 574 ) in same always block [Hierarchy: ':RiscvTop']@@0
 ##continue: ST.23(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-W240@@@@Warning@@RiscvTop.sv@@60@@1@@10@@Input 'instr_resp_i.aw_ready' declared but not read.[Hierarchy: ':RiscvTop']
+W240@@@@Warning@@RiscvTop.sv@@67@@1@@10@@Input 'instr_resp_i.aw_ready' declared but not read.[Hierarchy: ':RiscvTop']
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label veCheckUsage_Viol_Msg
 ##sde_property: msg_id veCheckUsage_Viol_Msg
-W240@@@@Warning@@RiscvTop.sv@@60@@1@@10@@Input 'instr_resp_i.w_ready' declared but not read.[Hierarchy: ':RiscvTop']
+W240@@@@Warning@@RiscvTop.sv@@67@@1@@10@@Input 'instr_resp_i.w_ready' declared but not read.[Hierarchy: ':RiscvTop']
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label veCheckUsage_Viol_Msg
 ##sde_property: msg_id veCheckUsage_Viol_Msg
-W240@@@@Warning@@RiscvTop.sv@@60@@1@@10@@Input 'instr_resp_i.b_valid' declared but not read.[Hierarchy: ':RiscvTop']
+W240@@@@Warning@@RiscvTop.sv@@67@@1@@10@@Input 'instr_resp_i.b_valid' declared but not read.[Hierarchy: ':RiscvTop']
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
 ##sde_property: msg_label veCheckUsage_Viol_Msg
 ##sde_property: msg_id veCheckUsage_Viol_Msg
@@ -1760,43 +1752,84 @@ W240@@@@Info@@./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/lint/SignalUsag
 ##sde_property: violation -ruleLang 1 -elabDuId 1 
 ##sde_property: msg_label SignalUsageReport_Refer
 ##sde_property: msg_id SignalUsageReport_Refer
-W240@@@@Warning@@RiscvTop.sv@@60@@1@@10@@Input 'instr_resp_i.b.resp[1:0]' declared but not read.[Hierarchy: ':RiscvTop']
+W240@@@@Warning@@RiscvTop.sv@@67@@1@@10@@Input 'instr_resp_i.b.resp[1:0]' declared but not read.[Hierarchy: ':RiscvTop']
 ##continue:
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 resp -mergeRange1 1:0 -completeRange1 -1:0  
 ##sde_property: msg_label veCheckUsage_Viol_Msg
 ##sde_property: msg_id veCheckUsage_Viol_Msg
+W287b@@@@Warning@@RiscvTop.sv@@215@@1@@5@@Instance output port 'buffer_full' is not connected
+##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 
+##sde_property: msg_label W287b_msg
+##sde_property: msg_id W287b_msg
 W528@@@@Info@@./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/lint/SignalUsageReport.rpt@@0@@1@@10@@Please refer to 'SignalUsageReport.rpt' for details of violating bits
 ##sde_property: violation -ruleLang 1 -elabDuId 1 
 ##sde_property: msg_label SignalUsageReport_Refer
 ##sde_property: msg_id SignalUsageReport_Refer
-W528@@@@Warning@@RiscvTop.sv@@444@@1@@10@@Variable 'load_data[31:0]' set but not read.[Hierarchy: ':RiscvTop']
+W528@@@@Warning@@RiscvTop.sv@@465@@1@@10@@Variable 'load_data[31:0]' set but not read.[Hierarchy: ':RiscvTop']
 ##continue:
 ##sde_property: violation -ruleLang 1 -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 load_data -mergeRange1 31:0 -completeRange1 -1:0  
 ##sde_property: msg_label veCheckUsage_Viol_Msg
 ##sde_property: msg_id veCheckUsage_Viol_Msg
 ReportPortInfo-ML@@@@Data@@./RiscvTop/RiscvTop/lint/lint_rtl/spyglass_reports/morelint/ReportPortInfo@@1@@1@@2@@Port Information for top design unit has been generated. For details see report ReportPortInfo.rpt
 ##sde_property: violation -elabDuId 1 
-STARC05-2.2.3.3@@InitValUsingNBA@@Warning@@InstructionFetchUnit.v@@111@@1@@5@@Flipflop 'flush_pending' is assigned over the same signal in an always construct for sequential circuits (at line '76')
+STARC05-2.2.3.3@@InitValUsingNBA@@Warning@@InstructionFetchUnit.v@@114@@1@@5@@Flipflop 'flush_pending' is assigned over the same signal in an always construct for sequential circuits (at line '77')
 ##sde_property: violation -ruleLang 1 -duId 4 -elabDuId 4 
 ##sde_property: msg_label STARC-2.2.3.3_ve
 ##sde_property: msg_id STARC-2.2.3.3_ve
-STARC05-2.2.3.3@@InitValUsingNBA@@Warning@@InstructionFetchUnit.v@@127@@1@@5@@Flipflop 'flush_pending' is assigned over the same signal in an always construct for sequential circuits (at line '76')
+STARC05-2.2.3.3@@InitValUsingNBA@@Warning@@InstructionFetchUnit.v@@130@@1@@5@@Flipflop 'flush_pending' is assigned over the same signal in an always construct for sequential circuits (at line '77')
 ##sde_property: violation -ruleLang 1 -duId 4 -elabDuId 4 
 ##sde_property: msg_label STARC-2.2.3.3_ve
 ##sde_property: msg_id STARC-2.2.3.3_ve
-STARC05-2.11.3.1@@SepStateNextLogic@@Warning@@InstructionFetchUnit.v@@78@@1@@10@@Combinational and sequential parts of an FSM 'InstructionFetchUnit.state' described in same always block
+STARC05-2.11.3.1@@SepStateNextLogic@@Warning@@InstructionFetchUnit.v@@79@@1@@10@@Combinational and sequential parts of an FSM 'InstructionFetchUnit.state' described in same always block
 ##sde_property: violation -ruleLang 1 -duId 4 -elabDuId 4 
 ##sde_property: msg_label STARC-2.11.3.1_ve
 ##sde_property: msg_id STARC-2.11.3.1_ve
-W415a@@@@Warning@@InstructionFetchUnit.v@@170@@1@@5@@Signal pc_current_o is being assigned multiple times ( previous assignment at line 161 ) in same always block [Hierarchy: ':RiscvTop:u_fetch_stage@FetchStage:u_inst_fetch@InstructionFetchUnit']@@0
+W415a@@@@Warning@@InstructionFetchUnit.v@@173@@1@@5@@Signal pc_current_o is being assigned multiple times ( previous assignment at line 164 ) in same always block [Hierarchy: ':RiscvTop:u_fetch_stage@FetchStage:u_inst_fetch@InstructionFetchUnit']@@0
 ##continue: ST.25(multi_line_viewer) 
 ##sde_property: violation -ruleLang 1 -duId 4 -elabDuId 4 
 ##sde_property: msg_label W415a_msg1
 ##sde_property: msg_id W415a_msg1
-STARC05-2.11.3.1@@SepStateNextLogic@@Warning@@DataBus_AXI4Lite.v@@273@@1@@10@@Combinational and sequential parts of an FSM 'DataBus_AXI4Lite.state' described in same always block
+STARC05-2.2.3.3@@InitValUsingNBA@@Warning@@IfIdRegister.v@@48@@1@@5@@Flipflop 'pc_next' is assigned over the same signal in an always construct for sequential circuits (at line '47')
+##sde_property: violation -ruleLang 1 -duId 6 -elabDuId 6 
+##sde_property: msg_label STARC-2.2.3.3_ve
+##sde_property: msg_id STARC-2.2.3.3_ve
+W415a@@@@Warning@@IfIdRegister.v@@48@@1@@5@@Signal pc_next is being assigned multiple times ( previous assignment at line 47 ) in same always block [Hierarchy: ':RiscvTop:u_if_id_reg@IfIdRegister']@@0
+##continue: ST.27(multi_line_viewer) 
+##sde_property: violation -ruleLang 1 -duId 6 -elabDuId 6 
+##sde_property: msg_label W415a_msg1
+##sde_property: msg_id W415a_msg1
+W240@@@@Warning@@DecodeStage.sv@@18@@1@@10@@Input 'reg_wr_ie' declared but not read.[Hierarchy: ':RiscvTop:u_decode_stage@DecodeStage']
+##sde_property: violation -ruleLang 1 -duId 7 -elabDuId 7 
+##sde_property: msg_label veCheckUsage_Viol_Msg
+##sde_property: msg_id veCheckUsage_Viol_Msg
+STARC05-2.11.3.1@@SepStateNextLogic@@Warning@@DataBus_AXI4Lite.v@@324@@1@@10@@Combinational and sequential parts of an FSM 'DataBus_AXI4Lite.state' described in same always block
 ##sde_property: violation -ruleLang 1 -duId 18 -elabDuId 18 
 ##sde_property: msg_label STARC-2.11.3.1_ve
 ##sde_property: msg_id STARC-2.11.3.1_ve
+STARC05-2.1.4.5@@NoLogicalOpOnMultBit@@Warning@@TrapHandler.v@@53@@1@@5@@Use bit-wise operator instead of logical operator '&&' in expression '(((irq_external==1'b1)&&(global_mie==1'b1))&&(mie_bits & 32'h00000800))'
+##sde_property: violation -ruleLang 1 -duId 22 -elabDuId 22 
+##sde_property: msg_label STARC-2.1.4.6_ve
+##sde_property: msg_id STARC-2.1.4.6_ve
+STARC05-2.1.4.5@@NoLogicalOpOnMultBit@@Warning@@TrapHandler.v@@67@@1@@5@@Use bit-wise operator instead of logical operator '&&' in expression '(((irq_timer==1'b1)&&(global_mie==1'b1))&&(mie_bits & 32'h00000080))'
+##sde_property: violation -ruleLang 1 -duId 22 -elabDuId 22 
+##sde_property: msg_label STARC-2.1.4.6_ve
+##sde_property: msg_id STARC-2.1.4.6_ve
+STARC05-2.1.4.5@@NoLogicalOpOnMultBit@@Warning@@TrapHandler.v@@81@@1@@5@@Use bit-wise operator instead of logical operator '&&' in expression '(((irq_software==1'b1)&&(global_mie==1'b1))&&(mie_bits & 32'h00000008))'
+##sde_property: violation -ruleLang 1 -duId 22 -elabDuId 22 
+##sde_property: msg_label STARC-2.1.4.6_ve
+##sde_property: msg_id STARC-2.1.4.6_ve
+STARC05-2.10.3.2a@@MatchWidthOnBoolExpr@@Recommended1@@TrapHandler.v@@52@@1@@10@@Operand bit-width mismatch for operator '&&': '((irq_external==1'b1)&&(global_mie==1'b1))' ('1' bits) and '(mie_bits & 32'h00000800)' ('32' bits). [Hierarchy: ':RiscvTop:u_trap_handler@TrapHandler']
+##sde_property: violation -ruleLang 1 -duId 22 -elabDuId 22 
+##sde_property: msg_label STARC-2.10.3.2a_ve
+##sde_property: msg_id STARC-2.10.3.2a_ve
+STARC05-2.10.3.2a@@MatchWidthOnBoolExpr@@Recommended1@@TrapHandler.v@@66@@1@@10@@Operand bit-width mismatch for operator '&&': '((irq_timer==1'b1)&&(global_mie==1'b1))' ('1' bits) and '(mie_bits & 32'h00000080)' ('32' bits). [Hierarchy: ':RiscvTop:u_trap_handler@TrapHandler']
+##sde_property: violation -ruleLang 1 -duId 22 -elabDuId 22 
+##sde_property: msg_label STARC-2.10.3.2a_ve
+##sde_property: msg_id STARC-2.10.3.2a_ve
+STARC05-2.10.3.2a@@MatchWidthOnBoolExpr@@Recommended1@@TrapHandler.v@@80@@1@@10@@Operand bit-width mismatch for operator '&&': '((irq_software==1'b1)&&(global_mie==1'b1))' ('1' bits) and '(mie_bits & 32'h00000008)' ('32' bits). [Hierarchy: ':RiscvTop:u_trap_handler@TrapHandler']
+##sde_property: violation -ruleLang 1 -duId 22 -elabDuId 22 
+##sde_property: msg_label STARC-2.10.3.2a_ve
+##sde_property: msg_id STARC-2.10.3.2a_ve
 W240@@@@Warning@@TrapHandler.v@@12@@1@@10@@Input 'if_id_pc_out[31:0]' declared but not read.[Hierarchy: ':RiscvTop:u_trap_handler@TrapHandler']
 ##continue:
 ##sde_property: violation -ruleLang 1 -duId 22 -elabDuId 22 -type 1WBusMerge -mergeStr1 if_id_pc_out -mergeRange1 31:0 -completeRange1 -1:0  
@@ -1845,171 +1878,183 @@ RegInputOutput-ML@@@@Data@@TrapHandler.v@@80@@1@@10@@Port 'irq_software' is not 
 ##sde_property: violation -duId 22 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@543@@1@@10@@Port 'instr_req_o[r_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@564@@1@@10@@Port 'instr_req_o[r_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.4
 ##sde_property: container S.4 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@540@@1@@10@@Port 'instr_req_o[b_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@561@@1@@10@@Port 'instr_req_o[b_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.5
 ##sde_property: container S.5 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@540@@1@@10@@Port 'instr_req_o[w_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@561@@1@@10@@Port 'instr_req_o[w_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.6
 ##sde_property: container S.6 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@540@@1@@10@@Port 'instr_req_o[aw_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@561@@1@@10@@Port 'instr_req_o[aw_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.9
 ##sde_property: container S.9 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@108@@1@@10@@Port 'instr_resp_i[r_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@111@@1@@10@@Port 'instr_resp_i[r_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.11
 ##sde_property: container S.11 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 4 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@95@@1@@10@@Port 'instr_resp_i[ar_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@98@@1@@10@@Port 'instr_resp_i[ar_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.14
 ##sde_property: container S.14 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 4 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@60@@1@@10@@Port 'instr_resp_i[b_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@67@@1@@10@@Port 'instr_resp_i[b_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.15
 ##sde_property: container S.15 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@60@@1@@10@@Port 'instr_resp_i[w_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@67@@1@@10@@Port 'instr_resp_i[w_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.17
 ##sde_property: container S.17 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@60@@1@@10@@Port 'instr_resp_i[aw_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@67@@1@@10@@Port 'instr_resp_i[aw_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.18
 ##sde_property: container S.18 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@556@@1@@10@@Port 'data_req_o[r_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@577@@1@@10@@Port 'data_req_o[r_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.19
 ##sde_property: container S.19 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@565@@1@@10@@Port 'data_req_o[b_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@586@@1@@10@@Port 'data_req_o[b_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.20
 ##sde_property: container S.20 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@377@@1@@10@@Port 'data_resp_i[r_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@146@@1@@10@@Port 'data_resp_i[r_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.21
 ##sde_property: container S.21 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 18 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@359@@1@@10@@Port 'data_resp_i[ar_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@406@@1@@10@@Port 'data_resp_i[ar_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.24
 ##sde_property: container S.24 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 18 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@452@@1@@10@@Port 'data_resp_i[b_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@147@@1@@10@@Port 'data_resp_i[b_valid]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.25
 ##sde_property: container S.25 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 18 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@123@@1@@10@@Port 'data_resp_i[w_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@158@@1@@10@@Port 'data_resp_i[w_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.27
 ##sde_property: container S.27 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 18 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@122@@1@@10@@Port 'data_resp_i[aw_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@157@@1@@10@@Port 'data_resp_i[aw_ready]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.28
 ##sde_property: container S.28 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 18 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@458@@1@@10@@Port 'data_resp_i[b][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@603@@1@@10@@Port 'o_reg_wr' is not registered [Hierarchy: 'RiscvTop']@@0
+##continue: S.29
+##sde_property: container S.29 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@605@@1@@10@@Port 'o_result[31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+##continue: S.30
+##sde_property: container S.30 -rtlpath 1 
+##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 o_result -mergeRange1 31:0 -completeRange1 31:0  
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@504@@1@@10@@Port 'data_resp_i[b][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.26
 ##sde_property: container S.26 -rtlpath 1 
 ##sde_property: violation -duId 18 -elabDuId 1 -type 1WBusMerge -mergeStr1 data_resp_i[b][resp] -mergeRange1 1:0 -completeRange1 1:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@213@@1@@10@@Port 'data_resp_i[r][data][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@251@@1@@10@@Port 'data_resp_i[r][data][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.23
 ##sde_property: container S.23 -rtlpath 1 
 ##sde_property: violation -duId 18 -elabDuId 1 -type 1WBusMerge -mergeStr1 data_resp_i[r][data] -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@383@@1@@10@@Port 'data_resp_i[r][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@430@@1@@10@@Port 'data_resp_i[r][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.22
 ##sde_property: container S.22 -rtlpath 1 
 ##sde_property: violation -duId 18 -elabDuId 1 -type 1WBusMerge -mergeStr1 data_resp_i[r][resp] -mergeRange1 1:0 -completeRange1 1:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@60@@1@@10@@Port 'instr_resp_i[b][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@67@@1@@10@@Port 'instr_resp_i[b][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.16
 ##sde_property: container S.16 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 instr_resp_i[b][resp] -mergeRange1 1:0 -completeRange1 1:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@165@@1@@10@@Port 'instr_resp_i[r][data][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@168@@1@@10@@Port 'instr_resp_i[r][data][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.13
 ##sde_property: container S.13 -rtlpath 1 
 ##sde_property: violation -duId 4 -elabDuId 1 -type 1WBusMerge -mergeStr1 instr_resp_i[r][data] -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@164@@1@@10@@Port 'instr_resp_i[r][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@InstructionFetchUnit.v@@167@@1@@10@@Port 'instr_resp_i[r][resp][1:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.12
 ##sde_property: container S.12 -rtlpath 1 
 ##sde_property: violation -duId 4 -elabDuId 1 -type 1WBusMerge -mergeStr1 instr_resp_i[r][resp] -mergeRange1 1:0 -completeRange1 1:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@540@@1@@10@@Port 'instr_req_o[aw][addr][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@561@@1@@10@@Port 'instr_req_o[aw][addr][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.10
 ##sde_property: container S.10 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 instr_req_o[aw][addr] -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@540@@1@@10@@Port 'instr_req_o[w][data][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@561@@1@@10@@Port 'instr_req_o[w][data][31:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.8
 ##sde_property: container S.8 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 instr_req_o[w][data] -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@RiscvTop.sv@@540@@1@@10@@Port 'instr_req_o[w][strb][3:0]' is not registered [Hierarchy: 'RiscvTop']@@0
+RegInputOutput-ML@@@@Data@@RiscvTop.sv@@561@@1@@10@@Port 'instr_req_o[w][strb][3:0]' is not registered [Hierarchy: 'RiscvTop']@@0
 ##continue: S.7
 ##sde_property: container S.7 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 instr_req_o[w][strb] -mergeRange1 3:0 -completeRange1 3:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-STARC05-1.3.1.3@@AsyncResetOtherUse@@Warning@@Pc.v@@54@@1@@10@@Asynchronous reset signal 'RiscvTop.rst_n' (flop: 'RiscvTop.pc_current_f[0]') used as non-reset/synchronous-reset at instance 'RiscvTop.u_fetch_stage.u_prefetch_buffer.\inst_fifo_reg[3][0] .EN' (File Name: 'PrefetchBuffer.v' ,Line no.: '53')@@0
-##continue: S.29 ST.27(multi_line_viewer)
-##sde_property: container S.29 -rtlpath 1
+STARC05-1.3.1.3@@AsyncResetOtherUse@@Warning@@Pc.v@@54@@1@@10@@Asynchronous reset signal 'RiscvTop.rst_n' (flop: 'RiscvTop.pc_current_f[0]') used as non-reset/synchronous-reset at instance 'RiscvTop.u_fetch_stage.u_prefetch_buffer.\inst_fifo_reg[3][0] .EN' (File Name: 'PrefetchBuffer.v' ,Line no.: '45')@@0
+##continue: S.31 ST.29(multi_line_viewer)
+##sde_property: container S.31 -rtlpath 1
 ##sde_property: violation -duId 3 
 ##sde_property: msg_label STARC-1.3.1.3
 ##sde_property: msg_id STARC-1.3.1.3
 ##warning_total_suppressed_count:         0
 ##error_total_suppressed_count:         0
-##warning_total_reported_count:        33
+##warning_total_reported_count:        39
 ##error_total_reported_count:         0
 ##total_warning_waived_viol_count:         0
 ##total_error_waived_viol_count:         0
-##totalGeneratedCount:        33
+##totalGeneratedCount:        39
 ##totalWaivedViolationCount:         0
-##totalReportCount:        33
-##totalDataSeverityCount:        29
+##totalReportCount:        39
+##totalDataSeverityCount:        31
 ##totalSuppressedCount:         0
 ##Active_Rules  BlockHeader BufClock CheckDelayTimescale-ML CombLoop FlopClockConstant FlopEConst LatchFeedback NoAssignX-ML NoXInCase-ML ParamWidthMismatch-ML STARC05-1.2.1.2 STARC05-1.3.1.3 STARC05-2.1.3.1 STARC05-2.1.4.5 STARC05-2.1.5.3 STARC05-2.1.6.5 STARC05-2.10.1.4a STARC05-2.10.1.4b STARC05-2.10.2.3 STARC05-2.10.3.2a STARC05-2.11.3.1 STARC05-2.2.3.3 STARC05-2.3.1.2c STARC05-2.3.1.5b STARC05-2.3.1.6 STARC05-2.3.3.1 STARC05-2.3.4.1v STARC05-2.4.1.5 STARC05-2.5.1.2 STARC05-2.5.1.7 STARC05-2.5.1.9 UndrivenInTerm-ML W110 W110a W116 W122 W123 W156 W19 W215 W216 W218 W224 W240 W263 W287a W287b W289 W292 W293 W317 W336 W337 W339a W352 W362 W392 W398 W414 W415 W415a W416 W421 W422 W424 W426 W442a W442b W442c W442f W450L W467 W480 W481a W481b W486 W496a W496b W499 W502 W505 W528 W66 W71 badimplicitSM1 badimplicitSM2 badimplicitSM4 bothedges mixedsenselist sim_race02

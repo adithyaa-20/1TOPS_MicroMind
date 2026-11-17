@@ -8,6 +8,18 @@
 //                             ExecuteStage; TB is the responder/slave)
 // Kept in one file to match the requested 1-file-per-role layout;
 // see Test Plan Section 2.2 for why two interfaces/agents are needed.
+//
+// CHANGE (this revision): ExecuteStage's wrapper now exposes a new
+// top-level output, branch_taken_o (assign branch_taken_o =
+// branch_taken;), driven straight out of AluUnit's branch comparator.
+// The interface previously had no signal to carry it and mon_cb never
+// sampled it, so nothing downstream (ex_out_txn / ex_monitor /
+// ex_scoreboard) could see or check it even though ex_ref_model's
+// predict() was already computing the correct value internally and
+// silently discarding it. Added branch_taken_o as a plain DUT output,
+// sampled through mon_cb exactly like every other ExecuteStage output
+// (result, pc_src, bad_address, etc.). Not added to drv_cb -- Agent 1
+// never drives this signal, it's DUT-generated only.
 //=====================================================================
 
 interface ExecuteStage_if #(
@@ -56,6 +68,14 @@ interface ExecuteStage_if #(
     logic                        load_fault;
     logic                        store_fault;
     logic                        md_busy;
+    // ExecuteStage's updated RTL bubbles up MulDivUnit's md_req
+    // as a new top-level output. Added alongside md_busy so Agent 1
+    // can sample it every cycle like every other DUT output.
+    logic                        md_req;
+    // NEW: ExecuteStage's updated wrapper also bubbles up AluUnit's
+    // branch_taken comparator result as branch_taken_o. Added for the
+    // same reason as md_req above -- see header note.
+    logic                        branch_taken_o;
     logic [DATA_WIDTH-1:0]       result;
     logic [DATA_WIDTH-1:0]       bad_address;
     logic                        misalign_load;
@@ -82,7 +102,7 @@ interface ExecuteStage_if #(
     // through drv_cb guarantees the driver and monitor agree on its
     // value on every edge.
     //
-    // FIX (this revision): md_busy is now sampled here too, for the
+    // FIX (prior revision): md_busy is now sampled here too, for the
     // same reason and by the same mechanism as stall_d above.
     // stage_level testing has no HazardUnit instantiated (it is a
     // global/riscv_top block, not present at this level), so nothing
@@ -91,6 +111,11 @@ interface ExecuteStage_if #(
     // checks `vif.drv_cb.md_busy` alongside `vif.drv_cb.stall_d`; that
     // requires md_busy to be a drv_cb input, same as stall_d, rather
     // than an unsynchronized raw modport read.
+    //
+    // branch_taken_o is NOT added here -- it is a pure DUT output the
+    // driver never needs to react to (unlike stall_d/md_busy, which
+    // gate the driver's hold loop), so it only needs to be visible to
+    // mon_cb below.
     //-------------------------------------------------------------
     clocking drv_cb @(posedge clk);
         default input #1step output #2;
@@ -113,6 +138,8 @@ interface ExecuteStage_if #(
               fw_1, fw_2, csr_rdata,
               pc_src, pc_target_o, jalr_pc, inst_addr_misaligned,
               load_data, stall_d, load_fault, store_fault, md_busy,
+              md_req,           // ExecuteStage's md_req output
+              branch_taken_o,   // NEW: ExecuteStage's branch_taken_o output
               result, bad_address, misalign_load, misalign_store;
     endclocking
 

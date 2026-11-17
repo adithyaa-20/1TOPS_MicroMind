@@ -11,7 +11,8 @@ interface decode_stage_if (input logic clk, input logic rst_n);
     // ---------------------------------------------------------------
     logic [31:0] instr_out;     // from IfIdRegister (IF -> ID)
     logic [31:0] result_ex;     // from EX-stage ResultMux (WB bypass)
-    logic        reg_wr_ie;     // from IdIeRegister (writeback control)
+    logic        reg_wr_ie;     // from IdIeRegister (writeback control, HELD across stalls)
+    logic        reg_wr_commit; // NEW: qualified one-shot commit pulse (reg_wr_ie & ~id_ie_stall)
     logic [4:0]  rd_ie;         // from IdIeRegister (writeback address)
 
     // ---------------------------------------------------------------
@@ -52,14 +53,14 @@ interface decode_stage_if (input logic clk, input logic rst_n);
     // Clocking block for the active driver (synchronous drive of inputs)
     // ---------------------------------------------------------------
     clocking drv_cb @(posedge clk);
-        output instr_out, result_ex, reg_wr_ie, rd_ie;
+        output instr_out, result_ex, reg_wr_ie, reg_wr_commit, rd_ie;
     endclocking
 
     // ---------------------------------------------------------------
     // Clocking block for the passive monitor (sample everything)
     // ---------------------------------------------------------------
     clocking mon_cb @(posedge clk);
-        input instr_out, result_ex, reg_wr_ie, rd_ie;
+        input instr_out, result_ex, reg_wr_ie, reg_wr_commit, rd_ie;
         input illegal_inst, ecall, ebreak;
         input csr_addr, funct3, zimm, csr_imm_sel, csr_enable, mret;
         input use_rs1, use_rs2;

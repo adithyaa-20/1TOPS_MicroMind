@@ -50,7 +50,7 @@ always @(*) begin
     // External Interrupt //
 
     if (irq_external == 1'b1 && global_mie == 1'b1 &&
-       (mie_bits == `MIE || mie_bits == `MEIE))
+       (mie_bits & `MEIE))
     begin
         trap_taken      = 1'b1;
         trap_flush      = 1'b1;
@@ -64,7 +64,7 @@ always @(*) begin
     // Timer Interrupt //
 
     else if (irq_timer == 1'b1 && global_mie == 1'b1 &&
-            (mie_bits == `MIE || mie_bits == `MTIE))
+            (mie_bits & `MTIE))
     begin
         trap_taken      = 1'b1;
         trap_flush      = 1'b1;
@@ -78,7 +78,7 @@ always @(*) begin
     // Software Interrupt //
 
     else if (irq_software == 1'b1 && global_mie == 1'b1 &&
-            (mie_bits == `MIE || mie_bits == `MSIE))
+            (mie_bits & `MSIE))
     begin
         trap_taken      = 1'b1;
         trap_flush      = 1'b1;

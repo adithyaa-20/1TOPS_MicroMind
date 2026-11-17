@@ -1,6 +1,7 @@
 `include "header.vh"
 module ResultMux #(
-    parameter WIDTH = 32
+    parameter WIDTH = 32,
+    parameter RESULT_SRC_WIDTH = 3
 )(
     input  wire [WIDTH-1:0] alu_result,
     input  wire [WIDTH-1:0] rd_mem,
@@ -9,7 +10,7 @@ module ResultMux #(
     input  wire [WIDTH-1:0] imm_ex,
     input  wire [WIDTH-1:0] md_result,
     input  wire [WIDTH-1:0] csr_rdata,
-    input  wire [2:0]       result_src_ie,  
+    input  wire [RESULT_SRC_WIDTH-1:0]       result_src_ie,
     output reg  [WIDTH-1:0] result
 );
 

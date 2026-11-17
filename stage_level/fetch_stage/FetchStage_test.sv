@@ -4,6 +4,12 @@
 // Non-parameterized test wrapper classes (project convention --
 // see LsbClear block: parameterized +UVM_TESTNAME wrappers were
 // previously found to break test selection).
+//
+// UPDATE 2026-08-18: added FetchStage_freeze_test to cover the RTL
+// change that wires pc_freeze directly into InstructionFetchUnit
+// (previously it only reached Pc.v). See FetchStage_freeze_seq in
+// FetchStage_seq.sv and the SB_FREEZE_NEW_FETCH check in
+// FetchStage_scoreboard.sv for details.
 //=============================================================
 `ifndef FETCHSTAGE_TEST_SV
 `define FETCHSTAGE_TEST_SV
@@ -338,5 +344,33 @@ class FetchStage_axi_protocol_viol_test extends FetchStage_base_test;
     phase.drop_objection(this);
   endtask
 endclass : FetchStage_axi_protocol_viol_test
+
+//-------------------------------------------------------------
+// Category K (added 2026-08-18): pc_freeze now reaching
+// InstructionFetchUnit directly. Covers freeze asserted while the
+// IFU is idle, and while a fetch is already in flight.
+//-------------------------------------------------------------
+class FetchStage_freeze_test extends FetchStage_base_test;
+  `uvm_component_utils(FetchStage_freeze_test)
+
+  function new(string name = "FetchStage_freeze_test", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  task run_phase(uvm_phase phase);
+    FetchStage_freeze_seq seq;
+    phase.raise_objection(this);
+
+    seq = FetchStage_freeze_seq::type_id::create("seq");
+    seq.randomize() with { assert_during_inflight == 0; };
+    seq.start(env.agent.sequencer);
+
+    seq = FetchStage_freeze_seq::type_id::create("seq");
+    seq.randomize() with { assert_during_inflight == 1; };
+    seq.start(env.agent.sequencer);
+
+    phase.drop_objection(this);
+  endtask
+endclass : FetchStage_freeze_test
 
 `endif

@@ -1,7 +1,7 @@
-Command: /home/tops/1TOPS_MicroMind/stage_level/fetch_stage/./simv_if_stage +UVM_TESTNAME=FetchStage_axi_protocol_viol_test +ntb_random_seed=1 -cm line+cond+fsm+branch+tgl -cm_dir coverage_report -cm_name FetchStage_axi_protocol_viol_test_seed1 -cm_hier ./cov.cfg -l sim.log
+Command: /home/tops/1TOPS_MicroMind/stage_level/fetch_stage/./simv_if_stage +UVM_TESTNAME=FetchStage_freeze_test +ntb_random_seed=1 -cm line+cond+fsm+branch+tgl -cm_dir coverage_report -cm_name FetchStage_freeze_test_seed1 -cm_hier ./cov.cfg -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 23 09:10 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug 18 11:16 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -30,7 +30,7 @@ Warning-[MON-RTOPTIGN] Runtime option ignored.
   time.No action will be taken for this option at runtime.
   Please refer to VCS documentation for more information.
 
-UVM_INFO @ 0: reporter [RNTST] Running test FetchStage_axi_protocol_viol_test...
+UVM_INFO @ 0: reporter [RNTST] Running test FetchStage_freeze_test...
 *Verdi* Loading libsscore_vcs202303.so
 FSDB Dumper for VCS, Release Verdi_U-2023.03-SP1, Linux x86_64/64bit, 05/28/2023
 (C) 1996 - 2023 by Synopsys, Inc.
@@ -39,32 +39,32 @@ FSDB Dumper for VCS, Release Verdi_U-2023.03-SP1, Linux x86_64/64bit, 05/28/2023
 *Verdi* : Begin traversing the scope (FetchStage_tb_top), layer (0).
 *Verdi* : End of traversing.
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(589) @ 0: reporter [UVMTOP] UVM testbench topology:
--------------------------------------------------------------------------
-Name                       Type                               Size  Value
--------------------------------------------------------------------------
-uvm_test_top               FetchStage_axi_protocol_viol_test  -     @352 
-  env                      FetchStage_env                     -     @365 
-    agent                  FetchStage_agent                   -     @374 
-      driver               FetchStage_driver                  -     @441 
-        rsp_port           uvm_analysis_port                  -     @460 
-        seq_item_port      uvm_seq_item_pull_port             -     @450 
-      monitor              FetchStage_monitor                 -     @422 
-        ap                 uvm_analysis_port                  -     @431 
-      sequencer            FetchStage_sequencer               -     @470 
-        rsp_export         uvm_analysis_export                -     @479 
-        seq_item_export    uvm_seq_item_pull_imp              -     @597 
-        arbitration_queue  array                              0     -    
-        lock_queue         array                              0     -    
-        num_last_reqs      integral                           32    'd1  
-        num_last_rsps      integral                           32    'd1  
-    coverage               FetchStage_coverage                -     @402 
-      analysis_imp         uvm_analysis_imp                   -     @411 
-    scoreboard             FetchStage_scoreboard              -     @383 
-      ap_imp               uvm_analysis_imp                   -     @392 
--------------------------------------------------------------------------
+--------------------------------------------------------------
+Name                       Type                    Size  Value
+--------------------------------------------------------------
+uvm_test_top               FetchStage_freeze_test  -     @352 
+  env                      FetchStage_env          -     @365 
+    agent                  FetchStage_agent        -     @374 
+      driver               FetchStage_driver       -     @441 
+        rsp_port           uvm_analysis_port       -     @460 
+        seq_item_port      uvm_seq_item_pull_port  -     @450 
+      monitor              FetchStage_monitor      -     @422 
+        ap                 uvm_analysis_port       -     @431 
+      sequencer            FetchStage_sequencer    -     @470 
+        rsp_export         uvm_analysis_export     -     @479 
+        seq_item_export    uvm_seq_item_pull_imp   -     @597 
+        arbitration_queue  array                   0     -    
+        lock_queue         array                   0     -    
+        num_last_reqs      integral                32    'd1  
+        num_last_rsps      integral                32    'd1  
+    coverage               FetchStage_coverage     -     @402 
+      analysis_imp         uvm_analysis_imp        -     @411 
+    scoreboard             FetchStage_scoreboard   -     @383 
+      ap_imp               uvm_analysis_imp        -     @392 
+--------------------------------------------------------------
 
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 255000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO FetchStage_scoreboard.sv(335) @ 255000: uvm_test_top.env.scoreboard [SB_SUMMARY] FetchStage_scoreboard: 0 mismatches
+UVM_INFO FetchStage_scoreboard.sv(375) @ 255000: uvm_test_top.env.scoreboard [SB_SUMMARY] FetchStage_scoreboard: 0 mismatches
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 255000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
@@ -101,4 +101,4 @@ VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitor
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 255000 ps
 CPU Time:      0.190 seconds;       Data structure size:   0.8Mb
-Thu Jul 23 09:10:10 2026
+Tue Aug 18 11:16:17 2026

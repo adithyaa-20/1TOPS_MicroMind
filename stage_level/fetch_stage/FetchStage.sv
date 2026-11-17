@@ -5,7 +5,7 @@
 //   - Program Counter
 //   - Instruction Fetch Unit
 //   - Prefetch Buffer
-//   
+//
 //=============================================================
 
 `include "header.vh"
@@ -121,6 +121,7 @@ module FetchStage #(
 
         .pc_current (pc_current),
         .flush_i    (flush_i),
+        .pc_freeze  (pc_freeze),
 
         //---------------- AXI Read Address ----------------
 

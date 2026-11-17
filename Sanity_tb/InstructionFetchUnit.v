@@ -8,6 +8,7 @@ module InstructionFetchUnit #(
 
     input  wire [ADDR_WIDTH-1:0]   pc_current,
     input  wire                    flush_i,
+    input  wire                    pc_freeze,
 
     // AXI4-Lite Read Address Channel
     output reg  [ADDR_WIDTH-1:0]   axi_araddr,
@@ -81,36 +82,38 @@ module InstructionFetchUnit #(
                 // Initiate AXI Read Transaction
                 //-------------------------------------------------
                 IDLE: begin
-                    axi_araddr  <= pc_current;
-                    axi_arvalid <= 1'b1;
-                    pc_latched  <= pc_current;
-                    state       <= ADDR;
+                    if (!pc_freeze) begin
+                        axi_araddr  <= pc_current;
+                        axi_arvalid <= 1'b1;
+                        pc_latched  <= pc_current;
+                        state       <= ADDR;
+                    end
                 end
 
                 //-------------------------------------------------
                 // Wait for Address Handshake Completion
                 //-------------------------------------------------
                 ADDR: begin
-		    /* VCS coverage_off */
+
                     if (axi_arvalid && axi_arready) begin
-		    
+
                         axi_arvalid <= 1'b0;
                         state       <= WAIT_R;
                     end
-		    /* VCS coverage_on */
+
                 end
 
                 //-------------------------------------------------
                 // Wait for Read Data
                 //-------------------------------------------------
                 WAIT_R: begin
-		    /* VCS coverage_off */
+                    /* VCS coverage_off */
                     if (axi_rvalid && axi_rready) begin
-	            
+
                         state         <= IDLE;
                         flush_pending <= 1'b0;
                     end
-		    /* VCS coverage_on */
+                    /* VCS coverage_on */
                 end
 
                 //-------------------------------------------------
@@ -145,11 +148,11 @@ module InstructionFetchUnit #(
 
             fetch_valid              <= 1'b0;
             instruction_access_fault <= 1'b0;
-	    /* VCS coverage_off */
+            /* VCS coverage_off */
             if ((state == WAIT_R) &&
                 axi_rvalid &&
                 axi_rready) begin
-	    /* VCS coverage_on */
+            /* VCS coverage_on */
 
                 if (flush_i || flush_pending) begin
                     instr_fetch_out          <= {DATA_WIDTH{1'b0}};

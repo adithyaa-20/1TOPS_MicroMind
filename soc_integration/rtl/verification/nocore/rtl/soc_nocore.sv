@@ -103,7 +103,7 @@ module soc_nocore
         .DATA_WIDTH ( 32         ),
         .GPIO_WIDTH ( GPIO_WIDTH ),
         .TIMER_CNT  ( 2          ),
-        .N_SOURCE   ( 8          ),
+        .N_SOURCE   ( 10         ),
         .N_TARGET   ( 1          ),
         .MAX_PRIO   ( 7          )
     ) i_periph (

@@ -1,5 +1,5 @@
 ##spyglass_version: SpyGlass_vU-2023.03-SP2
-##date: Fri Jul 17 08:44:42 2026
+##date: Fri Aug 28 13:55:09 2026
 ##user: tops
 ##cwd: /home/tops/1TOPS_MicroMind/stage_level/execute_stage
 ##lang: verilog+vhdl
@@ -1573,33 +1573,32 @@
 ##file_label: multidim_array_data -file ./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/lint/SignalUsageReport.rpt -policy lint -external
 ##file_label: multidim_array_data -file ./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/lint/SignalUsageReport.rpt -policy lint -external
 ##file_label: morelint_ReportPortInfo -file ./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/morelint/ReportPortInfo -policy morelint -external
-WRN_1464@@WRN_1464@@Warning@@ExecuteStage.sv@@193@@1@@1000@@Parameter name ( CTRL_WIDTH ) in instance ( u_alu ) does not match with parent, ignoring it
-##sde_property: violation -ruleLang 1 
 ##file_label: SPG_ELAB_SUMMARY_FILE -file ./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt -policy SpyGlass -external
 ElabSummary@@ElabSummary@@Info@@./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt@@0@@1@@2@@Please refer file './ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/SpyGlass/elab_summary.rpt' for elab summary report
 ##sde_property: msg_label DEFAULT
 ##sde_property: msg_id DEFAULT
-##files_verilog: ExecuteStage.sv
+##files_verilog: ExecuteStage.sv PcSrcCtrlUnit.v AluUnit.v LsbClear.v DataBus_AXI4Lite.v MulDivUnit.v ResultMux.v
 ##sde_property: file ExecuteStage.sgdc -id 1 -inactiveList slc 1 1 0 slc 1 1 0 slc 4 5 0 slc 4 5 0 slc 8 10 0 slc 8 10 0
-##sde_property: file /home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.sv -id 2 -include header.vh PcSrcCtrlUnit.v AluUnit.v DataBus_AXI4Lite.v LsbClear.v ResultMux.v MulDivUnit.v -inactiveList slc 1 17 1 slc 28 38 1 slc 43 45 1 slc 59 61 1 slc 65 67 1 slc 72 74 1 slc 77 79 1 slc 102 104 1 slc 119 124 1 slc 131 134 1 slc 144 146 1 slc 149 151 1 slc 154 156 1 slc 159 161 1 slc 164 166 1 slc 169 171 1 slc 175 177 1 slc 190 192 1 slc 208 210 1 slc 219 221 1 slc 266 268 1 slc 283 285 1
-##sde_property: file header.vh -id 4 -inactiveList compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258 slc 7 9 1 slc 24 26 1 slc 32 34 1 slc 45 47 1 slc 57 59 1 slc 69 71 1 slc 74 74 1 slc 86 86 1 slc 97 97 1 slc 104 104 1 slc 109 109 1 slc 117 117 1 slc 120 120 1 slc 130 132 1 slc 140 142 1 slc 148 150 1 slc 162 164 1 slc 171 173 1 slc 180 182 1 slc 193 195 1 slc 200 202 1 slc 204 206 1 slc 208 210 1 slc 212 214 1 slc 216 218 1 slc 222 224 1 slc 231 233 1 slc 241 243 1 slc 245 245 1 slc 251 251 1 slc 255 255 1
-##sde_property: file PcSrcCtrlUnit.v -id 5 -include header.vh -inactiveList slc 19 19 1 slc 29 29 1 slc 34 34 1 slc 38 38 1
-##sde_property: file AluUnit.v -id 6 -include header.vh -inactiveList slc 17 17 1 slc 25 27 1 slc 46 48 1 slc 66 68 1 slc 74 74 1 slc 77 77 1 slc 82 84 1 slc 88 88 1 slc 91 91 1 slc 96 98 1 slc 106 108 1 slc 114 116 1
-##sde_property: file DataBus_AXI4Lite.v -id 7 -include header.vh -inactiveList slc 11 13 1 slc 16 16 1 slc 28 30 1 slc 35 37 1 slc 43 45 1 slc 50 52 1 slc 58 60 1 slc 66 68 1 slc 75 75 1 slc 79 84 1 slc 88 90 1 slc 92 92 1 slc 96 99 1 slc 103 105 1 slc 111 113 1 slc 117 120 1 slc 125 131 1 slc 136 140 1 slc 169 169 1 slc 178 198 1 slc 208 213 1 slc 217 219 1 slc 227 229 1 slc 233 235 1 slc 240 242 1 slc 247 249 1 slc 255 257 1 slc 275 277 1 slc 286 288 1 slc 307 307 1 slc 317 319 1 slc 352 354 1 slc 370 372 1 slc 380 382 1 slc 388 390 1 slc 403 405 1 slc 410 412 1 slc 423 425 1 slc 435 437 1 slc 445 447 1 slc 455 457 1 slc 462 464 1 slc 476 479 1 slc 486 488 1
-##sde_property: file LsbClear.v -id 8 -include header.vh -inactiveList slc 12 12 1 slc 15 15 1
+##sde_property: file /home/tops/1TOPS_MicroMind/block_level/header_files/header.vh -id 2
+##sde_property: file /home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.sv -id 3 -inactiveList slc 1 17 1 slc 22 32 1 slc 37 39 1 slc 53 55 1 slc 59 61 1 slc 68 70 1 slc 73 75 1 slc 98 100 1 slc 115 120 1 slc 128 142 1 slc 151 153 1 slc 156 158 1 slc 161 163 1 slc 166 168 1 slc 171 173 1 slc 176 178 1 slc 181 183 1 slc 187 189 1 slc 202 204 1 slc 218 220 1 slc 230 232 1 slc 280 282 1 slc 298 300 1
+##sde_property: file PcSrcCtrlUnit.v -id 4 -include header.vh -inactiveList slc 19 19 1 slc 29 29 1 slc 34 34 1 slc 38 38 1
+##sde_property: file AluUnit.v -id 5 -include header.vh -inactiveList slc 16 16 1 slc 23 25 1 slc 44 46 1 slc 64 66 1 slc 72 72 1 slc 76 78 1 slc 82 82 1 slc 86 88 1 slc 96 98 1 slc 103 105 1
+##sde_property: file LsbClear.v -id 6 -include header.vh -inactiveList slc 8 8 1 slc 14 14 1 slc 17 17 1
+##sde_property: file DataBus_AXI4Lite.v -id 7 -include header.vh -inactiveList slc 11 13 1 slc 16 16 1 slc 31 33 1 slc 38 40 1 slc 46 48 1 slc 53 55 1 slc 61 63 1 slc 69 71 1 slc 78 78 1 slc 82 87 1 slc 91 93 1 slc 95 95 1 slc 99 102 1 slc 106 108 1 slc 114 139 1 slc 152 155 1 slc 160 166 1 slc 174 178 1 slc 207 207 1 slc 216 236 1 slc 246 251 1 slc 255 257 1 slc 265 267 1 slc 271 273 1 slc 278 280 1 slc 285 287 1 slc 293 295 1 slc 311 319 1 slc 326 328 1 slc 337 339 1 slc 356 356 1 slc 366 368 1 slc 399 401 1 slc 417 419 1 slc 427 429 1 slc 434 436 1 slc 449 451 1 slc 456 458 1 slc 469 471 1 slc 481 483 1 slc 491 493 1 slc 501 503 1 slc 506 506 1 slc 508 510 1 slc 522 525 1 slc 532 534 1
+##sde_property: file MulDivUnit.v -id 8 -include header.vh -inactiveList slc 9 9 1 slc 15 15 1 slc 21 23 1 slc 33 35 1 slc 47 49 1 slc 53 53 1 slc 55 59 1 slc 62 64 1 slc 77 79 1 slc 81 83 1 slc 87 89 1 slc 97 99 1 slc 105 107 1 slc 110 110 1 slc 132 134 1 slc 137 137 1 slc 146 146 1 slc 155 155 1 slc 164 164 1 slc 173 173 1 slc 182 182 1 slc 191 191 1 slc 200 200 1 slc 211 212 1 slc 215 216 1 slc 222 222 1 slc 224 224 1 slc 227 227 1 slc 264 266 1 slc 269 269 1 slc 284 284 1 slc 298 298 1 slc 307 307 1 slc 322 322 1 slc 337 337 1 slc 351 351 1 slc 397 399 1 slc 402 402 1 slc 404 408 1 slc 417 417 1 slc 462 462 1
 ##sde_property: file ResultMux.v -id 9 -include header.vh
-##sde_property: file MulDivUnit.v -id 10 -include header.vh -inactiveList slc 9 9 1 slc 20 22 1 slc 32 34 1 slc 46 48 1 slc 52 54 1 slc 67 69 1 slc 73 75 1 slc 83 85 1 slc 91 93 1 slc 96 96 1 slc 117 119 1 slc 122 122 1 slc 130 130 1 slc 138 138 1 slc 146 146 1 slc 154 154 1 slc 162 162 1 slc 170 170 1 slc 178 178 1 slc 188 189 1 slc 192 193 1 slc 199 199 1 slc 201 201 1 slc 204 204 1 slc 240 242 1 slc 245 245 1 slc 259 259 1 slc 272 272 1 slc 280 280 1 slc 294 294 1 slc 308 308 1 slc 321 321 1 slc 365 367 1 slc 372 372 1 slc 417 417 1
-#span ExecuteStage ExecuteStage.sv 27 303
+##sde_property: file header.vh -id 11 -inactiveList compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258 compiler_directive 2 258
+#span ExecuteStage ExecuteStage.sv 21 318 ExecuteStage.sv 1 318
 #rtl_idmap ExecuteStage 1 -lang 1
-#span PcSrcCtrlUnit PcSrcCtrlUnit.v 3 50 ExecuteStage.sv 1 17 header.vh 7 255
+#span PcSrcCtrlUnit PcSrcCtrlUnit.v 3 50
 #rtl_idmap PcSrcCtrlUnit 2 -lang 1
-#span AluUnit AluUnit.v 3 138
+#span AluUnit AluUnit.v 3 127
 #rtl_idmap AluUnit 3 -lang 1
-#span LsbClear LsbClear.v 3 19
+#span LsbClear LsbClear.v 3 21
 #rtl_idmap LsbClear 4 -lang 1
-#span DataBus_AXI4Lite DataBus_AXI4Lite.v 3 501
+#span DataBus_AXI4Lite DataBus_AXI4Lite.v 3 547
 #rtl_idmap DataBus_AXI4Lite 5 -lang 1
-#span MulDivUnit MulDivUnit.v 3 481
+#span MulDivUnit MulDivUnit.v 3 526
 #rtl_idmap MulDivUnit 6 -lang 1
 #span ResultMux ResultMux.v 2 30
 #rtl_idmap ResultMux 7 -lang 1
@@ -1611,13 +1610,13 @@ ElabSummary@@ElabSummary@@Info@@./ExecuteStage/ExecuteStage/lint/lint_rtl/spygla
 #greybox MulDivUnit 15
 #greybox ResultMux 15
 ##files_sgdc: ExecuteStage.sgdc
-DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@ExecuteStage.sv@@27@@1@@2@@Module ExecuteStage is a top level design unit
+DetectTopDesignUnits@@DetectTopDesignUnits@@Info@@ExecuteStage.sv@@21@@1@@2@@Module ExecuteStage is a top level design unit
 ##sde_property: violation -duId 1 
 #rtl_top_modules ExecuteStage
 ##file_label: SPG_CHECKSUM_RPT_FILE -file ./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/SpyGlass/checksum.rpt -policy SpyGlass -external
 ReportPortInfo-ML@@@@Data@@./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass_reports/morelint/ReportPortInfo@@1@@1@@2@@Port Information for top design unit has been generated. For details see report ReportPortInfo.rpt
 ##sde_property: violation -elabDuId 1 
-STARC05-2.11.3.1@@SepStateNextLogic@@Warning@@DataBus_AXI4Lite.v@@273@@1@@10@@Combinational and sequential parts of an FSM 'DataBus_AXI4Lite.state' described in same always block
+STARC05-2.11.3.1@@SepStateNextLogic@@Warning@@DataBus_AXI4Lite.v@@324@@1@@10@@Combinational and sequential parts of an FSM 'DataBus_AXI4Lite.state' described in same always block
 ##sde_property: violation -ruleLang 1 -duId 5 -elabDuId 5 
 ##sde_property: msg_label STARC-2.11.3.1_ve
 ##sde_property: msg_id STARC-2.11.3.1_ve
@@ -1631,19 +1630,19 @@ STARC05-2.11.3.1@@SepStateNextLogic@@Warning@@DataBus_AXI4Lite.v@@273@@1@@10@@Co
 #top_modules ExecuteStage
 #bbox_modules
 #precompiled_dulist
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@344@@1@@10@@Port 'mem_wr_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@391@@1@@10@@Port 'mem_wr_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.3
 ##sde_property: container S.3 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 5 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@321@@1@@10@@Port 'mem_r_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@370@@1@@10@@Port 'mem_r_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.4
 ##sde_property: container S.4 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 5 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@157@@1@@10@@Port 'alu_src_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@170@@1@@10@@Port 'alu_src_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.5
 ##sde_property: container S.5 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
@@ -1655,133 +1654,145 @@ RegInputOutput-ML@@@@Data@@PcSrcCtrlUnit.v@@43@@1@@10@@Port 'inst_decoder_mret' 
 ##sde_property: violation -duId 2 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@105@@1@@10@@Port 'trap_taken' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@101@@1@@10@@Port 'trap_taken' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.14
 ##sde_property: container S.14 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@147@@1@@10@@Port 'fw_1' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@159@@1@@10@@Port 'fw_1_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.15
 ##sde_property: container S.15 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@152@@1@@10@@Port 'fw_2' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@164@@1@@10@@Port 'fw_2_ie' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.16
 ##sde_property: container S.16 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@359@@1@@10@@Port 'd_axi_arready' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@406@@1@@10@@Port 'd_axi_arready' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.18
 ##sde_property: container S.18 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 5 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@377@@1@@10@@Port 'd_axi_rvalid' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@146@@1@@10@@Port 'd_axi_rvalid' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.21
 ##sde_property: container S.21 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 5 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@250@@1@@10@@Port 'd_axi_rready' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@264@@1@@10@@Port 'd_axi_rready' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.22
 ##sde_property: container S.22 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@122@@1@@10@@Port 'd_axi_awready' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@157@@1@@10@@Port 'd_axi_awready' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.23
 ##sde_property: container S.23 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 5 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@123@@1@@10@@Port 'd_axi_wready' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@158@@1@@10@@Port 'd_axi_wready' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.24
 ##sde_property: container S.24 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 5 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@452@@1@@10@@Port 'd_axi_bvalid' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@147@@1@@10@@Port 'd_axi_bvalid' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.26
 ##sde_property: container S.26 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 5 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@263@@1@@10@@Port 'd_axi_bready' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@277@@1@@10@@Port 'd_axi_bready' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.27
 ##sde_property: container S.27 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@216@@1@@10@@Port 'inst_addr_misaligned' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@227@@1@@10@@Port 'inst_addr_misaligned' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.31
 ##sde_property: container S.31 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@238@@1@@10@@Port 'stall_d' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@249@@1@@10@@Port 'stall_d' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.32
 ##sde_property: container S.32 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@202@@1@@10@@Port 'misalign_load' is not registered [Hierarchy: 'ExecuteStage']@@0
-##continue: S.35
-##sde_property: container S.35 -rtlpath 1 -nonprob
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@295@@1@@10@@Port 'md_req' is not registered [Hierarchy: 'ExecuteStage']@@0
+##continue: S.33
+##sde_property: container S.33 -rtlpath 1 -nonprob
 ##sde_property: violation -duId 1 -elabDuId 1 
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@203@@1@@10@@Port 'misalign_store' is not registered [Hierarchy: 'ExecuteStage']@@0
-##continue: S.36
-##sde_property: container S.36 -rtlpath 1 -nonprob
-##sde_property: violation -duId 1 -elabDuId 1 
-##sde_property: msg_label RegInputOutput-ML
-##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@167@@1@@10@@Port 'bad_address[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@316@@1@@10@@Port 'branch_taken_o' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.34
-##sde_property: container S.34 -rtlpath 1 
+##sde_property: container S.34 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@251@@1@@10@@Port 'misalign_load' is not registered [Hierarchy: 'ExecuteStage']@@0
+##continue: S.37
+##sde_property: container S.37 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@252@@1@@10@@Port 'misalign_store' is not registered [Hierarchy: 'ExecuteStage']@@0
+##continue: S.38
+##sde_property: container S.38 -rtlpath 1 -nonprob
+##sde_property: violation -duId 1 -elabDuId 1 
+##sde_property: msg_label RegInputOutput-ML
+##sde_property: msg_id RegInputOutput-ML
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@179@@1@@10@@Port 'bad_address[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+##continue: S.36
+##sde_property: container S.36 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 bad_address -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@298@@1@@10@@Port 'result[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
-##continue: S.33
-##sde_property: container S.33 -rtlpath 1 
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@313@@1@@10@@Port 'result[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+##continue: S.35
+##sde_property: container S.35 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 result -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@215@@1@@10@@Port 'jalr_pc[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@225@@1@@10@@Port 'jalr_pc[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.30
 ##sde_property: container S.30 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 jalr_pc -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@172@@1@@10@@Port 'pc_target_o[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@184@@1@@10@@Port 'pc_target_o[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.29
 ##sde_property: container S.29 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 pc_target_o -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@186@@1@@10@@Port 'pc_src[2:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@198@@1@@10@@Port 'pc_src[2:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.28
 ##sde_property: container S.28 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 pc_src -mergeRange1 2:0 -completeRange1 2:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@458@@1@@10@@Port 'd_axi_bresp[1:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@504@@1@@10@@Port 'd_axi_bresp[1:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.25
 ##sde_property: container S.25 -rtlpath 1 
 ##sde_property: violation -duId 5 -elabDuId 1 -type 1WBusMerge -mergeStr1 d_axi_bresp -mergeRange1 1:0 -completeRange1 1:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@383@@1@@10@@Port 'd_axi_rresp[1:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@430@@1@@10@@Port 'd_axi_rresp[1:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.20
 ##sde_property: container S.20 -rtlpath 1 
 ##sde_property: violation -duId 5 -elabDuId 1 -type 1WBusMerge -mergeStr1 d_axi_rresp -mergeRange1 1:0 -completeRange1 1:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@213@@1@@10@@Port 'd_axi_rdata[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@251@@1@@10@@Port 'd_axi_rdata[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.19
 ##sde_property: container S.19 -rtlpath 1 
 ##sde_property: violation -duId 5 -elabDuId 1 -type 1WBusMerge -mergeStr1 d_axi_rdata -mergeRange1 31:0 -completeRange1 31:0  
@@ -1805,19 +1816,19 @@ RegInputOutput-ML@@@@Data@@ResultMux.v@@23@@1@@10@@Port 'imm_ex_ie[31:0]' is not
 ##sde_property: violation -duId 7 -elabDuId 1 -type 1WBusMerge -mergeStr1 imm_ex_ie -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@162@@1@@10@@Port 'pc_out_ie[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@ExecuteStage.sv@@174@@1@@10@@Port 'pc_out_ie[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.10
 ##sde_property: container S.10 -rtlpath 1 
 ##sde_property: violation -duId 1 -elabDuId 1 -type 1WBusMerge -mergeStr1 pc_out_ie -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@166@@1@@10@@Port 'rd_2_ie[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@MulDivUnit.v@@242@@1@@10@@Port 'rd_2_ie[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.9
 ##sde_property: container S.9 -rtlpath 1 
-##sde_property: violation -duId 5 -elabDuId 1 -type 1WBusMerge -mergeStr1 rd_2_ie -mergeRange1 31:0 -completeRange1 31:0  
+##sde_property: violation -duId 6 -elabDuId 1 -type 1WBusMerge -mergeStr1 rd_2_ie -mergeRange1 31:0 -completeRange1 31:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@MulDivUnit.v@@255@@1@@10@@Port 'rd_1_ie[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@MulDivUnit.v@@280@@1@@10@@Port 'rd_1_ie[31:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.8
 ##sde_property: container S.8 -rtlpath 1 
 ##sde_property: violation -duId 6 -elabDuId 1 -type 1WBusMerge -mergeStr1 rd_1_ie -mergeRange1 31:0 -completeRange1 31:0  
@@ -1829,13 +1840,13 @@ RegInputOutput-ML@@@@Data@@ResultMux.v@@18@@1@@10@@Port 'result_src_ie[2:0]' is 
 ##sde_property: violation -duId 7 -elabDuId 1 -type 1WBusMerge -mergeStr1 result_src_ie -mergeRange1 2:0 -completeRange1 2:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@AluUnit.v@@23@@1@@10@@Port 'alu_ctrl_ie[5:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@AluUnit.v@@21@@1@@10@@Port 'alu_ctrl_ie[5:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.6
 ##sde_property: container S.6 -rtlpath 1 
 ##sde_property: violation -duId 3 -elabDuId 1 -type 1WBusMerge -mergeStr1 alu_ctrl_ie -mergeRange1 5:0 -completeRange1 5:0  
 ##sde_property: msg_label RegInputOutput-ML
 ##sde_property: msg_id RegInputOutput-ML
-RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@147@@1@@10@@Port 'fn_3_ie[1:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
+RegInputOutput-ML@@@@Data@@DataBus_AXI4Lite.v@@185@@1@@10@@Port 'fn_3_ie[1:0]' is not registered [Hierarchy: 'ExecuteStage']@@0
 ##continue: S.2
 ##sde_property: container S.2 -rtlpath 1 
 ##sde_property: violation -duId 5 -elabDuId 1 -type 1WBusMerge -mergeStr1 fn_3_ie -mergeRange1 1:0 -completeRange1 1:0  
@@ -1849,13 +1860,13 @@ RegInputOutput-ML@@@@Data@@PcSrcCtrlUnit.v@@27@@1@@10@@Port 'op_code_ie[6:0]' is
 ##sde_property: msg_id RegInputOutput-ML
 ##warning_total_suppressed_count:         0
 ##error_total_suppressed_count:         0
-##warning_total_reported_count:         4
+##warning_total_reported_count:         3
 ##error_total_reported_count:         0
 ##total_warning_waived_viol_count:         0
 ##total_error_waived_viol_count:         0
-##totalGeneratedCount:         4
+##totalGeneratedCount:         3
 ##totalWaivedViolationCount:         0
-##totalReportCount:         4
-##totalDataSeverityCount:        37
+##totalReportCount:         3
+##totalDataSeverityCount:        39
 ##totalSuppressedCount:         0
 ##Active_Rules  BlockHeader BufClock CheckDelayTimescale-ML CombLoop FlopClockConstant FlopEConst LatchFeedback NoAssignX-ML NoXInCase-ML ParamWidthMismatch-ML STARC05-1.2.1.2 STARC05-1.3.1.3 STARC05-2.1.3.1 STARC05-2.1.4.5 STARC05-2.1.5.3 STARC05-2.1.6.5 STARC05-2.10.1.4a STARC05-2.10.1.4b STARC05-2.10.2.3 STARC05-2.10.3.2a STARC05-2.11.3.1 STARC05-2.2.3.3 STARC05-2.3.1.2c STARC05-2.3.1.5b STARC05-2.3.1.6 STARC05-2.3.3.1 STARC05-2.3.4.1v STARC05-2.4.1.5 STARC05-2.5.1.2 STARC05-2.5.1.7 STARC05-2.5.1.9 UndrivenInTerm-ML W110 W110a W116 W122 W123 W156 W19 W215 W216 W218 W224 W240 W263 W287a W287b W289 W292 W293 W317 W336 W337 W339a W352 W362 W392 W398 W414 W415 W415a W416 W421 W422 W424 W426 W442a W442b W442c W442f W450L W467 W480 W481a W481b W486 W496a W496b W499 W502 W505 W528 W66 W71 badimplicitSM1 badimplicitSM2 badimplicitSM4 bothedges mixedsenselist sim_race02

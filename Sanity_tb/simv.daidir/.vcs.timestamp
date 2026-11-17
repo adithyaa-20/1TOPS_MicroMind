@@ -1,6 +1,28 @@
 0
-38
+66
 +incdir+.
++incdir+/home/tops/1TOPS_MicroMind/block_level/alu_unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/control_unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/csr_unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/data_bus
++incdir+/home/tops/1TOPS_MicroMind/block_level/extend_unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/hazard-unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/header_files
++incdir+/home/tops/1TOPS_MicroMind/block_level/inst_decoder
++incdir+/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/lsb_clear
++incdir+/home/tops/1TOPS_MicroMind/block_level/mul_div_unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/pc
++incdir+/home/tops/1TOPS_MicroMind/block_level/pc_src_ctrl_unit
++incdir+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie
++incdir+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_if_id
++incdir+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer
++incdir+/home/tops/1TOPS_MicroMind/block_level/reg_file
++incdir+/home/tops/1TOPS_MicroMind/block_level/result_mux
++incdir+/home/tops/1TOPS_MicroMind/block_level/trap_handler
++incdir+/home/tops/1TOPS_MicroMind/stage_level/decode_stage
++incdir+/home/tops/1TOPS_MicroMind/stage_level/execute_stage
++incdir+/home/tops/1TOPS_MicroMind/stage_level/fetch_stage
 +itf+/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdp_lite.tab
 +vcsd1
 +vpi
@@ -36,11 +58,17 @@ compile.log
 core_memory_pkg.sv
 imem_model.sv
 dmem_model.sv
-Riscvtop_connected.sv
+PcSrcCtrlUnit.v
+DataBus_AXI4Lite.v
+MulDivUnit.v
+ResultMux.v
+/home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit.v
+/home/tops/1TOPS_MicroMind/block_level/lsb_clear/LsbClear.v
+RiscvTop.sv
 core_sanity_tb.sv
-40
+50
 which_declare=declare -f
-XDG_SESSION_ID=50
+XDG_SESSION_ID=46
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -59,9 +87,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/2
-SSH_CONNECTION=127.0.0.1 41658 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 41658 22
+SSH_TTY=/dev/pts/0
+SSH_CONNECTION=127.0.0.1 35744 127.0.0.1 22
+SSH_CLIENT=127.0.0.1 35744 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
 SNPS_INTERNAL_VCS_LINUX_OS=linux
@@ -70,6 +98,9 @@ SELINUX_ROLE_REQUESTED=
 SELINUX_LEVEL_REQUESTED=
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
+RISCV_OBJCOPY=/home/tops/riscv/bin/riscv32-unknown-elf-objcopy
+RISCV_GCC=/home/tops/riscv/bin/riscv32-unknown-elf-gcc
 RISCV=/home/tops/riscv
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
@@ -77,43 +108,45 @@ LC_ALL=C
 HISTCONTROL=ignoredups
 GDK_BACKEND=x11
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-y1bdnFTA0V,guid=f3c17c96c2bad100aad900e86a795d2c
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-DmDUuxBf60,guid=883ca33d647dc3358db39c186af9cea3
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
-34
-1776741890 test_m_extension.sv
-1776741890 test_load_store.sv
-1776741890 test_jumps.sv
-1776741890 test_branches.sv
-1776741890 test_arithmetic.sv
-1786332246 HazardUnit.v
-1786332246 ExtendUnit.v
-1786332246 RegisterFile.v
-1786332246 ControlUnit.v
-1786332246 InstructionDecoder.v
-1786332246 TrapHandler.v
-1786332246 CsrUnit.v
-1786332246 MulDivUnit.v
-1786332246 ResultMux.v
-1786332246 LsbClear.v
-1786332246 DataBus_AXI4Lite.v
-1786332246 AluUnit.v
-1786332246 PcSrcCtrlUnit.v
-1786332246 ExecuteStage.sv
-1786332246 IdIeRegister.v
-1786332246 DecodeStage.sv
-1786332246 IfIdRegister.v
-1786332246 PrefetchBuffer.v
-1786332246 InstructionFetchUnit.v
-1786332246 Pc.v
-1786332246 FetchStage.sv
-1786332246 header.vh
-1785479490 core_sanity_tb.sv
-1785480075 Riscvtop_connected.sv
-1786339624 dmem_model.sv
+29
+1790225152 HazardUnit.v
+1786346156 ExtendUnit.v
+1786346156 RegisterFile.v
+1788943885 ControlUnit.v
+1790937320 InstructionDecoder.v
+1790937364 TrapHandler.v
+1790600730 CsrUnit.v
+1789539234 ExecuteStage.sv
+1789541828 IdIeRegister.v
+1786527984 DecodeStage.sv
+1786958337 IfIdRegister.v
+1786526583 PrefetchBuffer.v
+1787031187 InstructionFetchUnit.v
+1790053264 Pc.v
+1787031154 FetchStage.sv
+1789445908 header.vh
+1794758323 core_sanity_tb.sv
+1790937390 RiscvTop.sv
+1785390800 /home/tops/1TOPS_MicroMind/block_level/lsb_clear/LsbClear.v
+1789022381 /home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit.v
+1786949022 ResultMux.v
+1788245886 MulDivUnit.v
+1790937342 DataBus_AXI4Lite.v
+1786346156 PcSrcCtrlUnit.v
+1789968568 dmem_model.sv
 1776741890 imem_model.sv
-1786339501 core_memory_pkg.sv
+1786347444 core_memory_pkg.sv
 1685268911 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
 1677384340 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcsdp_lite.tab
 4
@@ -121,5 +154,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1786339654 simv.daidir
+1794758328 simv.daidir
 -1 partitionlib

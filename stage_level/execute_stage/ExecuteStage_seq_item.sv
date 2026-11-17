@@ -6,9 +6,11 @@
 //   - ex_out_txn        : Agent 1 monitor output (inputs+outputs/cycle)
 //   - ex_axi_seq_item   : Agent 2 (AXI4-Lite responder) config item
 //   - ex_axi_out_txn    : Agent 2 completed-transaction record
-//=====================================================================
-//               the sampled inputs *and* DUT outputs from the same
-//               clock edge, for the scoreboard/coverage (Section 3.3).
+//
+// CHANGE (this revision): ex_out_txn gets a new branch_taken_o field to
+// carry ExecuteStage's new branch_taken_o output from the monitor
+// through to the scoreboard/coverage. See ExecuteStage_if.sv and
+// ExecuteStage_monitor.sv for the corresponding signal/capture changes.
 //=====================================================================
 
 class ex_seq_item extends uvm_sequence_item;
@@ -144,6 +146,11 @@ class ex_out_txn extends uvm_sequence_item;
     bit                        load_fault;
     bit                        store_fault;
     bit                        md_busy;
+    bit                        md_req;            // NEW: ExecuteStage's md_req output
+                                                    // (combinational load-cycle indicator,
+                                                    // was sampled into mon_cb but never
+                                                    // copied into this transaction object)
+    bit                        branch_taken_o;   // NEW: ExecuteStage's new output
     bit [DATA_WIDTH-1:0]       result;
     bit [DATA_WIDTH-1:0]       bad_address;
     bit                        misalign_load;
@@ -159,6 +166,10 @@ class ex_out_txn extends uvm_sequence_item;
 
 endclass : ex_out_txn
 
+
+//=====================================================================
+// ex_axi_seq_item -- Agent 2 (AXI4-Lite responder) config item.
+// (wait states before asserting *READY / *VALID, response codes, error
 // injection per sequence).
 //=====================================================================
 
@@ -256,4 +267,3 @@ class ex_axi_out_txn extends uvm_sequence_item;
         super.new(name);
     endfunction
 endclass : ex_axi_out_txn
-

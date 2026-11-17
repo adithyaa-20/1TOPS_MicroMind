@@ -1,4 +1,4 @@
-`include "header.vh"
+
 module Pc #(
     parameter PC_WIDTH = `PC_WIDTH
 )(
@@ -59,4 +59,3 @@ module Pc #(
     end
 
 endmodule
-

@@ -1,9 +1,12 @@
-
 //=====================================================================
 // ExecuteStage_monitor -- Agent 1 monitor, Agent 2 passive monitor,
 // and the ex_axi_cycle_txn class it publishes.
-//=====================================================================
-// virtual interface on the same edge).
+//
+// CHANGE (this revision): ex_monitor::run_phase now also captures
+// vif.mon_cb.branch_taken_o into t.branch_taken_o, mirroring how every
+// other ExecuteStage output is captured. See ExecuteStage_if.sv for
+// the new signal and ExecuteStage_seq_item.sv for the new ex_out_txn
+// field it's written into.
 //=====================================================================
 class ex_monitor extends uvm_monitor;
 
@@ -58,6 +61,8 @@ class ex_monitor extends uvm_monitor;
                 t.load_fault            = vif.mon_cb.load_fault;
                 t.store_fault           = vif.mon_cb.store_fault;
                 t.md_busy               = vif.mon_cb.md_busy;
+                t.md_req                = vif.mon_cb.md_req;           // NEW
+                t.branch_taken_o        = vif.mon_cb.branch_taken_o;   // NEW
                 t.result                = vif.mon_cb.result;
                 t.bad_address           = vif.mon_cb.bad_address;
                 t.misalign_load         = vif.mon_cb.misalign_load;

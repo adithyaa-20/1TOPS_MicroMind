@@ -1023,9 +1023,9 @@ coverage_report
 simv_decode_stage
 /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/verdi.tab
 Decode_stage_filelist.f
-42
+50
 which_declare=declare -f
-XDG_SESSION_ID=13
+XDG_SESSION_ID=478
 XDG_RUNTIME_DIR=/run/user/1048
 XDG_DATA_DIRS=/home/tops/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -1045,9 +1045,9 @@ UVM_HOME=/mnt/tools/uvm/uvm-1.2
 UNAME=/bin/uname
 TOOL_HOME=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64
 SYNOPSYS_LC_ROOT=/mnt/tools/lc/install/lc/W-2024.09-SP3
-SSH_TTY=/dev/pts/0
-SSH_CONNECTION=127.0.0.1 39114 127.0.0.1 22
-SSH_CLIENT=127.0.0.1 39114 22
+SSH_TTY=/dev/pts/7
+SSH_CONNECTION=10.11.17.27 54354 10.11.17.175 22
+SSH_CLIENT=10.11.17.27 54354 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SNPS_VERDI_INTERNAL_LP_XML_NEW_FLOW=1
 SNPS_VCS_CLANG_PATH=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/clang
@@ -1057,6 +1057,7 @@ SELINUX_ROLE_REQUESTED=
 SELINUX_LEVEL_REQUESTED=
 SCRNAME=vcs
 SCRIPT_NAME=vcs
+RTL=/home/tops/1TOPS_MicroMind/soc_integration/rtl
 RISCV=/home/tops/riscv
 OVA_UUM=0
 LESSOPEN=||/usr/bin/lesspipe.sh %s
@@ -1064,8 +1065,15 @@ LC_ALL=C
 HISTCONTROL=ignoredups
 GDK_BACKEND=x11
 DEBUGINFOD_URLS=https://debuginfod.centos.org/ 
-DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-Qa0jbir3Lr,guid=dec257f79e3b1559345f9eea6a61a353
+DBUS_SESSION_BUS_ADDRESS=unix:abstract=/tmp/dbus-6mvl8Oe225,guid=1db37134735522383ef05b496a9687eb
 BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty-only --read-alias --read-functions --show-tilde --show-dot $@_}
+AXI4LITE_SLAVEWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveWriteVIP
+AXI4LITE_SLAVEREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP/src/axi4LiteSlaveReadVIP
+AXI4LITE_SLAVE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteSlaveVIP
+AXI4LITE_PROJECT=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip
+AXI4LITE_MASTERWRITE=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterWriteVIP
+AXI4LITE_MASTERREAD=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP/src/axi4LiteMasterReadVIP
+AXI4LITE_MASTER=/home/tops/1TOPS_MicroMind/soc_integration/tb/axi/axi4Lite_avip/src/axi4LiteMasterVIP
 0
 0
 253
@@ -1074,15 +1082,15 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1784094378 Decode_stage_test.sv
 1784001430 Decode_stage_env.sv
 1784085945 Decode_stage_coverage.sv
-1784193114 Decode_stage_scoreboard.sv
+1786593908 Decode_stage_scoreboard.sv
 1783936197 Decode_stage_agent.sv
-1783936100 Decode_stage_monitor.sv
-1783936053 Decode_stage_driver.sv
+1786593882 Decode_stage_monitor.sv
+1786593836 Decode_stage_driver.sv
 1784624383 Decode_stage_coverage_closure_seq.sv
 1783936014 Decode_stage_seq.sv
 1783935920 Decode_stage_sequencer.sv
-1784006464 Decode_stage_mon_item.sv
-1784017899 Decode_stage_seq_item.sv
+1786593860 Decode_stage_mon_item.sv
+1786593809 Decode_stage_seq_item.sv
 1783570975 ../../block_level/extend_unit/extend_unit_coverage.sv
 1773824475 ../../block_level/extend_unit/extend_unit_agent.sv
 1773824216 ../../block_level/extend_unit/extend_unit_monitor.sv
@@ -1100,24 +1108,24 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1781599839 ../../block_level/reg_file/RegisterFile_seq.sv
 1781598877 ../../block_level/reg_file/RegisterFile_sequencer.sv
 1781598857 ../../block_level/reg_file/RegisterFile_seq_item.sv
-1774430783 ../../block_level/control_unit/ControlUnit_coverage.sv
+1788250554 ../../block_level/control_unit/ControlUnit_coverage.sv
 1774430470 ../../block_level/control_unit/ControlUnit_agent.sv
 1774430641 ../../block_level/control_unit/ControlUnit_monitor.sv
 1774430602 ../../block_level/control_unit/ControlUnit_driver.sv
-1781237328 ../../block_level/control_unit/ControlUnit_seq.sv
+1788250554 ../../block_level/control_unit/ControlUnit_seq.sv
 1774431465 ../../block_level/control_unit/ControlUnit_sequencer.sv
-1774587284 ../../block_level/control_unit/ControlUnit_seq_item.sv
+1788250554 ../../block_level/control_unit/ControlUnit_seq_item.sv
 1782981411 ../../block_level/inst_decoder/InstructionDecoder_test.sv
 1782981368 ../../block_level/inst_decoder/InstructionDecoder_env.sv
-1784182618 ../../block_level/inst_decoder/InstructionDecoder_coverage.sv
-1784180965 ../../block_level/inst_decoder/InstructionDecoder_scoreboard.sv
+1788251048 ../../block_level/inst_decoder/InstructionDecoder_coverage.sv
+1788251011 ../../block_level/inst_decoder/InstructionDecoder_scoreboard.sv
 1782981347 ../../block_level/inst_decoder/InstructionDecoder_agent.sv
 1782981230 ../../block_level/inst_decoder/InstructionDecoder_monitor.sv
 1782981209 ../../block_level/inst_decoder/InstructionDecoder_driver.sv
-1782982438 ../../block_level/inst_decoder/InstructionDecoder_seq.sv
+1788250994 ../../block_level/inst_decoder/InstructionDecoder_seq.sv
 1782981184 ../../block_level/inst_decoder/InstructionDecoder_sequencer.sv
-1784181135 ../../block_level/inst_decoder/InstructionDecoder_seq_item.sv
-1783932879 header.vh
+1788250924 ../../block_level/inst_decoder/InstructionDecoder_seq_item.sv
+1788251525 header.vh
 1773815408 ../../block_level/common_riscv.sv/riscv_base_assertions.sv
 1773815408 ../../block_level/common_riscv.sv/riscv_base_test.sv
 1773815408 ../../block_level/common_riscv.sv/riscv_base_env.sv
@@ -1291,9 +1299,9 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_global_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/macros/uvm_version_defines.svh
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/uvm_macros.svh
-1784260686 Tb_top.sv
+1786593779 Tb_top.sv
 1784195681 Decode_stage_pkg.sv
-1784006464 Decode_stage_if.sv
+1786593757 Decode_stage_if.sv
 1784000465 ../../block_level/extend_unit/extend_unit_pkg.sv
 1784181857 ../../block_level/reg_file/RegisterFile_pkg.sv
 1783995337 ../../block_level/control_unit/control_unit_pkg.sv
@@ -1301,17 +1309,17 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1784003990 Decode_stage_assertion_binds.sv
 1773901874 ../../block_level/extend_unit/extend_unit_assertions.sv
 1781600762 ../../block_level/reg_file/RegisterFile_assertion.sv
-1784006675 ../../block_level/control_unit/ControlUnit_assertion.sv
-1784181670 ../../block_level/inst_decoder/InstructionDecoder_assertion.sv
+1788250554 ../../block_level/control_unit/ControlUnit_assertion.sv
+1788251030 ../../block_level/inst_decoder/InstructionDecoder_assertion.sv
 1773898067 ../../block_level/extend_unit/extend_unit_if.sv
 1781598835 ../../block_level/reg_file/RegisterFile_if.sv
 1774430427 ../../block_level/control_unit/ControlUnit_if.sv
 1784181006 ../../block_level/inst_decoder/InstructionDecoder_if.sv
-1784777246 DecodeStage.sv
-1783915786 ../../block_level/extend_unit/extend_unit.v
-1781851076 ../../block_level/reg_file/RegisterFile.v
-1784266609 ../../block_level/control_unit/ControlUnit.v
-1784180147 ../../block_level/inst_decoder/InstructionDecoder.v
+1787202251 DecodeStage.sv
+1787198732 ../../block_level/extend_unit/extend_unit.v
+1787198852 ../../block_level/reg_file/RegisterFile.v
+1788251087 ../../block_level/control_unit/ControlUnit.v
+1788251062 ../../block_level/inst_decoder/InstructionDecoder.v
 1773898034 ../../block_level/common_riscv.sv/riscv_pkg.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 1677387030 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
@@ -1329,5 +1337,5 @@ BASH_FUNC_which%%=() {  ( alias;_ eval ${which_declare} ) | /usr/bin/which --tty
 1677385060 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/liberrorinf.so
 1677385018 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libsnpsmalloc.so
 1677385055 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/libvfs.so
-1784783931 simv_decode_stage.daidir
+1788251632 simv_decode_stage.daidir
 -1 partitionlib

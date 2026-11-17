@@ -396,7 +396,10 @@ module obi_uart_rx import obi_uart_pkg::*; #()
 
       RXSTOP: begin
         if (stop_finish) begin
-          if (framing_err_q) begin
+          if (framing_err_d) begin  // was framing_err_q (registered/stale) -- fixed to use
+                                    // the combinational, current-cycle value so this
+                                    // transition is reachable in the same cycle the
+                                    // framing error is detected
             state_d = RXRESYNCHRONIZE;
           end else begin
             state_d = RXIDLE;

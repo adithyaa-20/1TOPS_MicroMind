@@ -1,61 +1,35 @@
-
-
-
-
-
-//=====================================================================
-// decode_stage.sv
-// Instruction Decode (ID) stage - combinational logic between
-// IfIdRegister (IF -> ID) and IdIeRegister (ID -> EX).
-//
-// Instantiated here : InstructionDecoder, ControlUnit, RegisterFile, ExtendUnit
-// NOT instantiated here (top-level, port-connected only):
-//   IfIdRegister, IdIeRegister, HazardUnit, TrapHandler, CsrUnit
-//=====================================================================
-
 module DecodeStage #(
-	parameter INSTRUCTION_WIDTH = 32,
-	parameter RD_WIDTH = 5,
-	parameter CSR_ADDR_WIDTH = 12,
+        parameter INSTRUCTION_WIDTH = 32,
+        parameter RD_WIDTH = 5,
+        parameter CSR_ADDR_WIDTH = 12,
         parameter FUNCT3 = 3,
         parameter RESULT_SRC = 3,
-	parameter OPCODE_WIDTH = 7,
-	parameter ALU_CTRL = 6
+        parameter OPCODE_WIDTH = 7,
+        parameter ALU_CTRL = 6
 )(
-
-    // -----------------------------------------------------------------
-    // IfIdRegister -> decode_stage (IF -> ID)
-    // -----------------------------------------------------------------
     input  logic [INSTRUCTION_WIDTH-1:0] instr_out,
-
-    // -----------------------------------------------------------------
-    // EX-stage ResultMux -> RegisterFile.wd
-    // Direct combinational bypass; does NOT pass through IdIeRegister
-    // -----------------------------------------------------------------
     input  logic [INSTRUCTION_WIDTH-1:0] result_ex,
-
-    // -----------------------------------------------------------------
-    // RegisterFile clock/reset
-    // -----------------------------------------------------------------
     input  logic         clk,
     input  logic         rst_n,
 
-    // -----------------------------------------------------------------
-    // IdIeRegister -> decode_stage (write-back info for EX/WB instr)
-    // -----------------------------------------------------------------
+    // reg_wr_ie: still needed as-is for anything that wants the HELD
+    // write-intent bit (kept for interface compatibility / any future
+    // consumer added to this stage).
     input  logic         reg_wr_ie,
+
+    // NEW: qualified one-shot commit pulse from IdIeRegister
+    // (reg_wr_ie & ~id_ie_stall). This -- not reg_wr_ie -- is what
+    // must drive RegisterFile.reg_wr, since reg_wr_ie is held high
+    // for every cycle of a multi-cycle MUL/DIV or load/store stall,
+    // not just the one cycle the result is actually valid.
+    input  logic         reg_wr_commit,
+
     input  logic [RD_WIDTH-1:0]   rd_ie,
 
-    // -----------------------------------------------------------------
-    // decode_stage -> TrapHandler
-    // -----------------------------------------------------------------
     output logic         illegal_inst,
     output logic         ecall,
     output logic         ebreak,
 
-    // -----------------------------------------------------------------
-    // decode_stage -> CsrUnit
-    // -----------------------------------------------------------------
     output logic [CSR_ADDR_WIDTH-1:0]  csr_addr,
     output logic [FUNCT3-1:0]   funct3,
     output logic [RD_WIDTH-1:0]   zimm,
@@ -63,15 +37,9 @@ module DecodeStage #(
     output logic         csr_enable,
     output logic         mret,
 
-    // -----------------------------------------------------------------
-    // decode_stage -> HazardUnit
-    // -----------------------------------------------------------------
     output logic         use_rs1,
     output logic         use_rs2,
 
-    // -----------------------------------------------------------------
-    // decode_stage -> IdIeRegister (ID -> EX)
-    // -----------------------------------------------------------------
     output logic [RD_WIDTH-1:0]   rd_id,
     output logic [OPCODE_WIDTH-1:0]   op_code_id,
     output logic [FUNCT3-1:0]   fn_3_id,
@@ -86,9 +54,6 @@ module DecodeStage #(
     output logic [INSTRUCTION_WIDTH-1:0]  imm_ex_id
 );
 
-    // -----------------------------------------------------------------
-    // Internal nets - InstructionDecoder outputs
-    // -----------------------------------------------------------------
     logic [OPCODE_WIDTH-1:0]  op_code;
     logic [FUNCT3-1:0]  fn_3;
     logic [OPCODE_WIDTH-1:0]  fn_7;
@@ -97,9 +62,6 @@ module DecodeStage #(
     logic [RD_WIDTH-1:0]  rd;
     logic [INSTRUCTION_WIDTH-1:OPCODE_WIDTH] imm;
 
-    // -----------------------------------------------------------------
-    // Internal nets - ControlUnit outputs
-    // -----------------------------------------------------------------
     logic [RESULT_SRC-1:0]  result_src;
     logic        mem_wr;
     logic        mem_r;
@@ -108,10 +70,6 @@ module DecodeStage #(
     logic        reg_wr;
     logic [RESULT_SRC-1:0]  imm_src;
 
-
-    // ===================================================================
-    // InstructionDecoder
-    // ===================================================================
     InstructionDecoder u_InstructionDecoder (
         .inst_out       (instr_out),
         .op_code        (op_code),
@@ -130,9 +88,6 @@ module DecodeStage #(
         .mret           (mret)
     );
 
-    // ===================================================================
-    // ControlUnit
-    // ===================================================================
     ControlUnit u_ControlUnit (
         .op_code        (op_code),
         .fn_3           (fn_3),
@@ -152,35 +107,27 @@ module DecodeStage #(
 
     // ===================================================================
     // RegisterFile
-    // Read ports  : addressed by instruction being decoded now
-    // Write port  : addressed by instruction in EX/WB (rd_ie/reg_wr_ie)
-    // wd          : bypassed directly from EX ResultMux, not via IdIeRegister
+    // Write port now gated by reg_wr_commit (was reg_wr_ie) -- see the
+    // NEW port comment above for why the raw held bit isn't safe here.
     // ===================================================================
     RegisterFile u_RegisterFile (
         .clk            (clk),
         .rst_n          (rst_n),
         .rs1            (rs_1),
-        .rs2            (rs_2),          // table said "rs_2 -> rs1" (typo); wired to rs2
+        .rs2            (rs_2),
         .rd             (rd_ie),
-        .reg_wr         (reg_wr_ie),
+        .reg_wr         (reg_wr_commit),
         .wd             (result_ex),
         .rd1            (rd_1_id),
         .rd2            (rd_2_id)
     );
 
-    // ===================================================================
-    // ExtendUnit
-    // ===================================================================
     ExtendUnit u_ExtendUnit (
         .imm            (imm[31:7]),
         .imm_src        (imm_src),
         .imm_ex         (imm_ex_id)
     );
 
-    // ===================================================================
-    // Direct assigns to IdIeRegister
-    // (op_code_id / fn_3_id already driven directly by ControlUnit above)
-    // ===================================================================
     assign rd_id         = rd;
     assign result_src_id = result_src;
     assign mem_wr_id     = mem_wr;
@@ -189,9 +136,6 @@ module DecodeStage #(
     assign alu_src_id    = alu_src;
     assign reg_wr_id     = reg_wr;
 
-    // ===================================================================
-    // Direct slices to CsrUnit
-    // ===================================================================
     assign csr_addr = instr_out[31:20];
     assign funct3    = instr_out[14:12];
 

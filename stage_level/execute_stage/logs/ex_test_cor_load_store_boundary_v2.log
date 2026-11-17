@@ -1,7 +1,7 @@
-Command: /home/tops/1TOPS_MicroMind/stage_level/execute_stage/work/simv -cm line+cond+branch+tgl+assert -cm_dir work/cm.vdb -cm_name ex_test_cor_load_store_boundary_v2 +UVM_TESTNAME=ex_test_cor_load_store_boundary_v2 +UVM_VERBOSITY=UVM_LOW +uvm_set_action=*,*,UVM_ERROR,UVM_DISPLAY|UVM_COUNT|UVM_STOP +uvm_max_quit_count=1 -sv_seed 23362 -l logs/ex_test_cor_load_store_boundary_v2.log
+Command: /home/tops/1TOPS_MicroMind/stage_level/execute_stage/work/simv -cm line+cond+branch+tgl+assert -cm_dir work/cm.vdb -cm_name ex_test_cor_load_store_boundary_v2 +UVM_TESTNAME=ex_test_cor_load_store_boundary_v2 +UVM_VERBOSITY=UVM_LOW +uvm_set_action=*,*,UVM_ERROR,UVM_DISPLAY|UVM_COUNT|UVM_STOP +uvm_max_quit_count=1 -sv_seed 29399 -l logs/ex_test_cor_load_store_boundary_v2.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Aug 10 11:01 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Sep  1 09:57 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -26,474 +26,313 @@ UVM-1.2.Synopsys
 
 UVM_INFO @ 0: reporter [RNTST] Running test ex_test_cor_load_store_boundary_v2...
 UVM_INFO ExecuteStage_test.sv(80) @ 0: uvm_test_top [EX_TEST] reset handled by ExecuteStage_tb_top; waiting for rst_n deassertion
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 45000: uvm_test_top.env.sb.model [EX_DEBUG] t=45000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 55000: uvm_test_top.env.sb.model [EX_DEBUG] t=55000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 65000: uvm_test_top.env.sb.model [EX_DEBUG] t=65000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 75000: uvm_test_top.env.sb.model [EX_DEBUG] t=75000 fw_1=1 rd_1_ie=0x26bdc910 fw_reg_model=0x0 data_1=0x26bdc910 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 85000: uvm_test_top.env.sb.model [EX_DEBUG] t=85000 fw_1=1 rd_1_ie=0xc5137770 fw_reg_model=0x0 data_1=0xc5137770 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 95000: uvm_test_top.env.sb.model [EX_DEBUG] t=95000 fw_1=1 rd_1_ie=0x3e8eb851 fw_reg_model=0x0 data_1=0x3e8eb851 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 105000: uvm_test_top.env.sb.model [EX_DEBUG] t=105000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0xffc alu_ctrl=0x1 alu_result=0xffc
-[DUT][115000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 115000: uvm_test_top.env.sb.model [EX_DEBUG] t=115000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0xffc data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 45000: uvm_test_top.env.sb.model [EX_DEBUG] t=45000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 55000: uvm_test_top.env.sb.model [EX_DEBUG] t=55000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 65000: uvm_test_top.env.sb.model [EX_DEBUG] t=65000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 75000: uvm_test_top.env.sb.model [EX_DEBUG] t=75000 fw_1=1 rd_1_ie=0x26bdc910 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 85000: uvm_test_top.env.sb.model [EX_DEBUG] t=85000 fw_1=1 rd_1_ie=0xc5137770 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 95000: uvm_test_top.env.sb.model [EX_DEBUG] t=95000 fw_1=1 rd_1_ie=0x3e8eb851 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 105000: uvm_test_top.env.sb.model [EX_DEBUG] t=105000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 115000: uvm_test_top.env.sb.model [EX_DEBUG] t=115000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
 [DRV][115000] handle_read got cfg: ar_lat=1 r_lat=6 rresp=AXI_OKAY
-[DUT][125000] READ_ADDR: arvalid=1 arready=0
 [DRV][125000] driving arready=1 (ar_ready_latency was 1)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 125000: uvm_test_top.env.sb.model [EX_DEBUG] t=125000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][135000] READ_ADDR: arvalid=1 arready=1
-[DUT][135000] AR HANDSHAKE FIRES -> READ_DATA
-[DRV][135000] AR handshake sampled, addr=0xffc, dropping arready
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 135000: uvm_test_top.env.sb.model [EX_DEBUG] t=135000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][145000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 145000: uvm_test_top.env.sb.model [EX_DEBUG] t=145000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][155000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 155000: uvm_test_top.env.sb.model [EX_DEBUG] t=155000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][165000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 165000: uvm_test_top.env.sb.model [EX_DEBUG] t=165000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][175000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 175000: uvm_test_top.env.sb.model [EX_DEBUG] t=175000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][185000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 185000: uvm_test_top.env.sb.model [EX_DEBUG] t=185000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][195000] READ_DATA: rvalid=0 rready=1 rresp=0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 125000: uvm_test_top.env.sb.model [EX_DEBUG] t=125000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][135000] AR handshake sampled, addr=0x0, dropping arready
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 135000: uvm_test_top.env.sb.model [EX_DEBUG] t=135000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 145000: uvm_test_top.env.sb.model [EX_DEBUG] t=145000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 155000: uvm_test_top.env.sb.model [EX_DEBUG] t=155000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 165000: uvm_test_top.env.sb.model [EX_DEBUG] t=165000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 175000: uvm_test_top.env.sb.model [EX_DEBUG] t=175000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 185000: uvm_test_top.env.sb.model [EX_DEBUG] t=185000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
 [DRV][195000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 6)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 195000: uvm_test_top.env.sb.model [EX_DEBUG] t=195000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-[DUT][205000] READ_DATA: rvalid=1 rready=1 rresp=0
-[DUT][205000] R HANDSHAKE FIRES, sampled rresp=0 (OKAY=1) -> IDLE
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 195000: uvm_test_top.env.sb.model [EX_DEBUG] t=195000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
 [DRV][205000] R handshake sampled, dropping rvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 205000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=205000 kind=AXI_TXN_READ addr=0xffc data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 205000: uvm_test_top.env.sb.model [EX_DEBUG] t=205000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 215000: uvm_test_top.env.sb.model [EX_DEBUG] t=215000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0x0 data_1=0x4cab0987 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 225000: uvm_test_top.env.sb.model [EX_DEBUG] t=225000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 235000: uvm_test_top.env.sb.model [EX_DEBUG] t=235000 fw_1=1 rd_1_ie=0x971bbfcf fw_reg_model=0x0 data_1=0x971bbfcf alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 245000: uvm_test_top.env.sb.model [EX_DEBUG] t=245000 fw_1=1 rd_1_ie=0xf1100673 fw_reg_model=0x0 data_1=0xf1100673 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 255000: uvm_test_top.env.sb.model [EX_DEBUG] t=255000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0xffc alu_ctrl=0x1 alu_result=0xffc
-[DUT][265000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 265000: uvm_test_top.env.sb.model [EX_DEBUG] t=265000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0xffc data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DRV][265000] handle_write got cfg: aw_lat=3 w_lat=8 b_lat=2 bresp=AXI_OKAY
-[DUT][275000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 275000: uvm_test_top.env.sb.model [EX_DEBUG] t=275000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][285000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 285000: uvm_test_top.env.sb.model [EX_DEBUG] t=285000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][295000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 295000: uvm_test_top.env.sb.model [EX_DEBUG] t=295000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][305000] WRITE_REQ: awvalid=1 awready=1 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-[DUT][305000] AW HANDSHAKE FIRES
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 305000: uvm_test_top.env.sb.model [EX_DEBUG] t=305000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][315000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 315000: uvm_test_top.env.sb.model [EX_DEBUG] t=315000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][325000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 325000: uvm_test_top.env.sb.model [EX_DEBUG] t=325000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][335000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 335000: uvm_test_top.env.sb.model [EX_DEBUG] t=335000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][345000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 345000: uvm_test_top.env.sb.model [EX_DEBUG] t=345000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][355000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=1 aw_hs_done=1 w_hs_done=0
-[DUT][355000] W HANDSHAKE FIRES
-[DUT][355000] BOTH DONE -> WRITE_RESP
-[DRV][355000] both AW/W handshakes done, addr=0xffc wdata=0x2e1de846 strb=1111
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 355000: uvm_test_top.env.sb.model [EX_DEBUG] t=355000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][365000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 365000: uvm_test_top.env.sb.model [EX_DEBUG] t=365000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][375000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-[DRV][375000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 2)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 375000: uvm_test_top.env.sb.model [EX_DEBUG] t=375000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-[DUT][385000] WRITE_RESP: bvalid=1 bready=1 bresp=0
-[DUT][385000] B HANDSHAKE FIRES, sampled bresp=0 (OKAY=1) -> IDLE
-[DRV][385000] B handshake sampled, dropping bvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 385000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=385000 kind=AXI_TXN_WRITE addr=0xffc data=0x2e1de846 resp=AXI_OKAY exp_rd=0 exp_wr=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 385000: uvm_test_top.env.sb.model [EX_DEBUG] t=385000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 395000: uvm_test_top.env.sb.model [EX_DEBUG] t=395000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0x0 data_1=0x434f2ac alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 405000: uvm_test_top.env.sb.model [EX_DEBUG] t=405000 fw_1=1 rd_1_ie=0x7e54033a fw_reg_model=0x0 data_1=0x7e54033a alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 415000: uvm_test_top.env.sb.model [EX_DEBUG] t=415000 fw_1=1 rd_1_ie=0x4d24809 fw_reg_model=0x0 data_1=0x4d24809 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 425000: uvm_test_top.env.sb.model [EX_DEBUG] t=425000 fw_1=1 rd_1_ie=0x627b7623 fw_reg_model=0x0 data_1=0x627b7623 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 435000: uvm_test_top.env.sb.model [EX_DEBUG] t=435000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x1000 alu_ctrl=0x1 alu_result=0x1000
-[DUT][445000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 445000: uvm_test_top.env.sb.model [EX_DEBUG] t=445000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x1000 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DRV][445000] handle_read got cfg: ar_lat=7 r_lat=8 rresp=AXI_OKAY
-[DUT][455000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 455000: uvm_test_top.env.sb.model [EX_DEBUG] t=455000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][465000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 465000: uvm_test_top.env.sb.model [EX_DEBUG] t=465000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][475000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 475000: uvm_test_top.env.sb.model [EX_DEBUG] t=475000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][485000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 485000: uvm_test_top.env.sb.model [EX_DEBUG] t=485000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][495000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 495000: uvm_test_top.env.sb.model [EX_DEBUG] t=495000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][505000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 505000: uvm_test_top.env.sb.model [EX_DEBUG] t=505000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][515000] READ_ADDR: arvalid=1 arready=0
-[DRV][515000] driving arready=1 (ar_ready_latency was 7)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 515000: uvm_test_top.env.sb.model [EX_DEBUG] t=515000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][525000] READ_ADDR: arvalid=1 arready=1
-[DUT][525000] AR HANDSHAKE FIRES -> READ_DATA
-[DRV][525000] AR handshake sampled, addr=0x1000, dropping arready
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 525000: uvm_test_top.env.sb.model [EX_DEBUG] t=525000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][535000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 535000: uvm_test_top.env.sb.model [EX_DEBUG] t=535000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][545000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 545000: uvm_test_top.env.sb.model [EX_DEBUG] t=545000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][555000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 555000: uvm_test_top.env.sb.model [EX_DEBUG] t=555000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][565000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 565000: uvm_test_top.env.sb.model [EX_DEBUG] t=565000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][575000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 575000: uvm_test_top.env.sb.model [EX_DEBUG] t=575000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][585000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 585000: uvm_test_top.env.sb.model [EX_DEBUG] t=585000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][595000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 595000: uvm_test_top.env.sb.model [EX_DEBUG] t=595000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][605000] READ_DATA: rvalid=0 rready=1 rresp=0
-[DRV][605000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 8)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 605000: uvm_test_top.env.sb.model [EX_DEBUG] t=605000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-[DUT][615000] READ_DATA: rvalid=1 rready=1 rresp=0
-[DUT][615000] R HANDSHAKE FIRES, sampled rresp=0 (OKAY=1) -> IDLE
-[DRV][615000] R handshake sampled, dropping rvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 615000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=615000 kind=AXI_TXN_READ addr=0x1000 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 615000: uvm_test_top.env.sb.model [EX_DEBUG] t=615000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 625000: uvm_test_top.env.sb.model [EX_DEBUG] t=625000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0x0 data_1=0xff6a7683 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 635000: uvm_test_top.env.sb.model [EX_DEBUG] t=635000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 645000: uvm_test_top.env.sb.model [EX_DEBUG] t=645000 fw_1=1 rd_1_ie=0x53d0aa0c fw_reg_model=0x0 data_1=0x53d0aa0c alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 655000: uvm_test_top.env.sb.model [EX_DEBUG] t=655000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 665000: uvm_test_top.env.sb.model [EX_DEBUG] t=665000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x1000 alu_ctrl=0x1 alu_result=0x1000
-[DUT][675000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 675000: uvm_test_top.env.sb.model [EX_DEBUG] t=675000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x1000 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DRV][675000] handle_read got cfg: ar_lat=4 r_lat=5 rresp=AXI_OKAY
-[DUT][685000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 685000: uvm_test_top.env.sb.model [EX_DEBUG] t=685000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][695000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 695000: uvm_test_top.env.sb.model [EX_DEBUG] t=695000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][705000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 705000: uvm_test_top.env.sb.model [EX_DEBUG] t=705000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][715000] READ_ADDR: arvalid=1 arready=0
-[DRV][715000] driving arready=1 (ar_ready_latency was 4)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 715000: uvm_test_top.env.sb.model [EX_DEBUG] t=715000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][725000] READ_ADDR: arvalid=1 arready=1
-[DUT][725000] AR HANDSHAKE FIRES -> READ_DATA
-[DRV][725000] AR handshake sampled, addr=0x1000, dropping arready
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 725000: uvm_test_top.env.sb.model [EX_DEBUG] t=725000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][735000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 735000: uvm_test_top.env.sb.model [EX_DEBUG] t=735000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][745000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 745000: uvm_test_top.env.sb.model [EX_DEBUG] t=745000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][755000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 755000: uvm_test_top.env.sb.model [EX_DEBUG] t=755000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][765000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 765000: uvm_test_top.env.sb.model [EX_DEBUG] t=765000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][775000] READ_DATA: rvalid=0 rready=1 rresp=0
-[DRV][775000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 5)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 775000: uvm_test_top.env.sb.model [EX_DEBUG] t=775000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-[DUT][785000] READ_DATA: rvalid=1 rready=1 rresp=0
-[DUT][785000] R HANDSHAKE FIRES, sampled rresp=0 (OKAY=1) -> IDLE
-[DRV][785000] R handshake sampled, dropping rvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 785000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=785000 kind=AXI_TXN_READ addr=0x1000 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 785000: uvm_test_top.env.sb.model [EX_DEBUG] t=785000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 795000: uvm_test_top.env.sb.model [EX_DEBUG] t=795000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x0 data_1=0xe0c6bace alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 805000: uvm_test_top.env.sb.model [EX_DEBUG] t=805000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 815000: uvm_test_top.env.sb.model [EX_DEBUG] t=815000 fw_1=1 rd_1_ie=0x1 fw_reg_model=0x0 data_1=0x1 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 825000: uvm_test_top.env.sb.model [EX_DEBUG] t=825000 fw_1=1 rd_1_ie=0xdf15333 fw_reg_model=0x0 data_1=0xdf15333 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 835000: uvm_test_top.env.sb.model [EX_DEBUG] t=835000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x1000 alu_ctrl=0x1 alu_result=0x1000
-[DUT][845000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 845000: uvm_test_top.env.sb.model [EX_DEBUG] t=845000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x1000 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DRV][845000] handle_read got cfg: ar_lat=2 r_lat=6 rresp=AXI_OKAY
-[DUT][855000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 855000: uvm_test_top.env.sb.model [EX_DEBUG] t=855000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][865000] READ_ADDR: arvalid=1 arready=0
-[DRV][865000] driving arready=1 (ar_ready_latency was 2)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 865000: uvm_test_top.env.sb.model [EX_DEBUG] t=865000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][875000] READ_ADDR: arvalid=1 arready=1
-[DUT][875000] AR HANDSHAKE FIRES -> READ_DATA
-[DRV][875000] AR handshake sampled, addr=0x1000, dropping arready
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 875000: uvm_test_top.env.sb.model [EX_DEBUG] t=875000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][885000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 885000: uvm_test_top.env.sb.model [EX_DEBUG] t=885000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][895000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 895000: uvm_test_top.env.sb.model [EX_DEBUG] t=895000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][905000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 905000: uvm_test_top.env.sb.model [EX_DEBUG] t=905000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][915000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 915000: uvm_test_top.env.sb.model [EX_DEBUG] t=915000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][925000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 925000: uvm_test_top.env.sb.model [EX_DEBUG] t=925000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][935000] READ_DATA: rvalid=0 rready=1 rresp=0
-[DRV][935000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 6)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 935000: uvm_test_top.env.sb.model [EX_DEBUG] t=935000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-[DUT][945000] READ_DATA: rvalid=1 rready=1 rresp=0
-[DUT][945000] R HANDSHAKE FIRES, sampled rresp=0 (OKAY=1) -> IDLE
-[DRV][945000] R handshake sampled, dropping rvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 945000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=945000 kind=AXI_TXN_READ addr=0x1000 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 945000: uvm_test_top.env.sb.model [EX_DEBUG] t=945000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 955000: uvm_test_top.env.sb.model [EX_DEBUG] t=955000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0xc145aa5b alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 965000: uvm_test_top.env.sb.model [EX_DEBUG] t=965000 fw_1=1 rd_1_ie=0xec80bc8d fw_reg_model=0x0 data_1=0xec80bc8d alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 975000: uvm_test_top.env.sb.model [EX_DEBUG] t=975000 fw_1=1 rd_1_ie=0xe1be65b5 fw_reg_model=0x0 data_1=0xe1be65b5 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 985000: uvm_test_top.env.sb.model [EX_DEBUG] t=985000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x7fffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 995000: uvm_test_top.env.sb.model [EX_DEBUG] t=995000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0xfffffffc alu_ctrl=0x1 alu_result=0xfffffffc
-[DUT][1005000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1005000: uvm_test_top.env.sb.model [EX_DEBUG] t=1005000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0xfffffffc data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DRV][1005000] handle_read got cfg: ar_lat=4 r_lat=4 rresp=AXI_OKAY
-[DUT][1015000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1015000: uvm_test_top.env.sb.model [EX_DEBUG] t=1015000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1025000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1025000: uvm_test_top.env.sb.model [EX_DEBUG] t=1025000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1035000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1035000: uvm_test_top.env.sb.model [EX_DEBUG] t=1035000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1045000] READ_ADDR: arvalid=1 arready=0
-[DRV][1045000] driving arready=1 (ar_ready_latency was 4)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1045000: uvm_test_top.env.sb.model [EX_DEBUG] t=1045000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1055000] READ_ADDR: arvalid=1 arready=1
-[DUT][1055000] AR HANDSHAKE FIRES -> READ_DATA
-[DRV][1055000] AR handshake sampled, addr=0xfffffffc, dropping arready
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1055000: uvm_test_top.env.sb.model [EX_DEBUG] t=1055000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1065000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1065000: uvm_test_top.env.sb.model [EX_DEBUG] t=1065000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1075000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1075000: uvm_test_top.env.sb.model [EX_DEBUG] t=1075000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1085000] READ_DATA: rvalid=0 rready=1 rresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1085000: uvm_test_top.env.sb.model [EX_DEBUG] t=1085000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1095000] READ_DATA: rvalid=0 rready=1 rresp=0
-[DRV][1095000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 4)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1095000: uvm_test_top.env.sb.model [EX_DEBUG] t=1095000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-[DUT][1105000] READ_DATA: rvalid=1 rready=1 rresp=0
-[DUT][1105000] R HANDSHAKE FIRES, sampled rresp=0 (OKAY=1) -> IDLE
-[DRV][1105000] R handshake sampled, dropping rvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 1105000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1105000 kind=AXI_TXN_READ addr=0xfffffffc data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1105000: uvm_test_top.env.sb.model [EX_DEBUG] t=1105000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1115000: uvm_test_top.env.sb.model [EX_DEBUG] t=1115000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x14d2da alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1125000: uvm_test_top.env.sb.model [EX_DEBUG] t=1125000 fw_1=1 rd_1_ie=0x9d53ef89 fw_reg_model=0x0 data_1=0x9d53ef89 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1135000: uvm_test_top.env.sb.model [EX_DEBUG] t=1135000 fw_1=1 rd_1_ie=0xebfcbeb0 fw_reg_model=0x0 data_1=0xebfcbeb0 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1145000: uvm_test_top.env.sb.model [EX_DEBUG] t=1145000 fw_1=1 rd_1_ie=0x1 fw_reg_model=0x0 data_1=0x1 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1155000: uvm_test_top.env.sb.model [EX_DEBUG] t=1155000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0xfffffffc alu_ctrl=0x1 alu_result=0xfffffffc
-[DUT][1165000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1165000: uvm_test_top.env.sb.model [EX_DEBUG] t=1165000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0xfffffffc data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DRV][1165000] handle_write got cfg: aw_lat=4 w_lat=3 b_lat=4 bresp=AXI_OKAY
-[DUT][1175000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1175000: uvm_test_top.env.sb.model [EX_DEBUG] t=1175000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1185000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1185000: uvm_test_top.env.sb.model [EX_DEBUG] t=1185000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1195000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1195000: uvm_test_top.env.sb.model [EX_DEBUG] t=1195000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1205000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=1 aw_hs_done=0 w_hs_done=0
-[DUT][1205000] W HANDSHAKE FIRES
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1205000: uvm_test_top.env.sb.model [EX_DEBUG] t=1205000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1215000] WRITE_REQ: awvalid=1 awready=1 wvalid=0 wready=0 aw_hs_done=0 w_hs_done=1
-[DUT][1215000] AW HANDSHAKE FIRES
-[DUT][1215000] BOTH DONE -> WRITE_RESP
-[DRV][1215000] both AW/W handshakes done, addr=0xfffffffc wdata=0x13be13be strb=11
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1215000: uvm_test_top.env.sb.model [EX_DEBUG] t=1215000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1225000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1225000: uvm_test_top.env.sb.model [EX_DEBUG] t=1225000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1235000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1235000: uvm_test_top.env.sb.model [EX_DEBUG] t=1235000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1245000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1245000: uvm_test_top.env.sb.model [EX_DEBUG] t=1245000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1255000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-[DRV][1255000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 4)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1255000: uvm_test_top.env.sb.model [EX_DEBUG] t=1255000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1265000] WRITE_RESP: bvalid=1 bready=1 bresp=0
-[DUT][1265000] B HANDSHAKE FIRES, sampled bresp=0 (OKAY=1) -> IDLE
-[DRV][1265000] B handshake sampled, dropping bvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 1265000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1265000 kind=AXI_TXN_WRITE addr=0xfffffffc data=0x13be13be resp=AXI_OKAY exp_rd=0 exp_wr=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1265000: uvm_test_top.env.sb.model [EX_DEBUG] t=1265000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1275000: uvm_test_top.env.sb.model [EX_DEBUG] t=1275000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1285000: uvm_test_top.env.sb.model [EX_DEBUG] t=1285000 fw_1=1 rd_1_ie=0x7360cf8d fw_reg_model=0x0 data_1=0x7360cf8d alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1295000: uvm_test_top.env.sb.model [EX_DEBUG] t=1295000 fw_1=1 rd_1_ie=0x71dd6e89 fw_reg_model=0x0 data_1=0x71dd6e89 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1305000: uvm_test_top.env.sb.model [EX_DEBUG] t=1305000 fw_1=1 rd_1_ie=0xe7bd2e14 fw_reg_model=0x0 data_1=0xe7bd2e14 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1315000: uvm_test_top.env.sb.model [EX_DEBUG] t=1315000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0xfffffffc alu_ctrl=0x1 alu_result=0xfffffffc
-[DUT][1325000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1325000: uvm_test_top.env.sb.model [EX_DEBUG] t=1325000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0xfffffffc data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DRV][1325000] handle_read got cfg: ar_lat=8 r_lat=0 rresp=AXI_OKAY
-[DUT][1335000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1335000: uvm_test_top.env.sb.model [EX_DEBUG] t=1335000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1345000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1345000: uvm_test_top.env.sb.model [EX_DEBUG] t=1345000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1355000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1355000: uvm_test_top.env.sb.model [EX_DEBUG] t=1355000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1365000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1365000: uvm_test_top.env.sb.model [EX_DEBUG] t=1365000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1375000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1375000: uvm_test_top.env.sb.model [EX_DEBUG] t=1375000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1385000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1385000: uvm_test_top.env.sb.model [EX_DEBUG] t=1385000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1395000] READ_ADDR: arvalid=1 arready=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1395000: uvm_test_top.env.sb.model [EX_DEBUG] t=1395000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1405000] READ_ADDR: arvalid=1 arready=0
-[DRV][1405000] driving arready=1 (ar_ready_latency was 8)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1405000: uvm_test_top.env.sb.model [EX_DEBUG] t=1405000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1415000] READ_ADDR: arvalid=1 arready=1
-[DUT][1415000] AR HANDSHAKE FIRES -> READ_DATA
-[DRV][1415000] AR handshake sampled, addr=0xfffffffc, dropping arready
-[DRV][1415000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 0)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1415000: uvm_test_top.env.sb.model [EX_DEBUG] t=1415000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-[DUT][1425000] READ_DATA: rvalid=1 rready=1 rresp=0
-[DUT][1425000] R HANDSHAKE FIRES, sampled rresp=0 (OKAY=1) -> IDLE
-[DRV][1425000] R handshake sampled, dropping rvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 1425000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1425000 kind=AXI_TXN_READ addr=0xfffffffc data=0x13be resp=AXI_OKAY exp_rd=1 exp_wr=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1425000: uvm_test_top.env.sb.model [EX_DEBUG] t=1425000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1435000: uvm_test_top.env.sb.model [EX_DEBUG] t=1435000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1445000: uvm_test_top.env.sb.model [EX_DEBUG] t=1445000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1455000: uvm_test_top.env.sb.model [EX_DEBUG] t=1455000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1465000: uvm_test_top.env.sb.model [EX_DEBUG] t=1465000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x80000000 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1475000: uvm_test_top.env.sb.model [EX_DEBUG] t=1475000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
-[DUT][1485000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1485000: uvm_test_top.env.sb.model [EX_DEBUG] t=1485000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DRV][1485000] handle_write got cfg: aw_lat=8 w_lat=5 b_lat=6 bresp=AXI_OKAY
-[DUT][1495000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1495000: uvm_test_top.env.sb.model [EX_DEBUG] t=1495000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1505000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1505000: uvm_test_top.env.sb.model [EX_DEBUG] t=1505000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1515000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1515000: uvm_test_top.env.sb.model [EX_DEBUG] t=1515000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1525000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1525000: uvm_test_top.env.sb.model [EX_DEBUG] t=1525000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1535000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1535000: uvm_test_top.env.sb.model [EX_DEBUG] t=1535000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1545000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=1 aw_hs_done=0 w_hs_done=0
-[DUT][1545000] W HANDSHAKE FIRES
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1545000: uvm_test_top.env.sb.model [EX_DEBUG] t=1545000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1555000] WRITE_REQ: awvalid=1 awready=0 wvalid=0 wready=0 aw_hs_done=0 w_hs_done=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1555000: uvm_test_top.env.sb.model [EX_DEBUG] t=1555000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1565000] WRITE_REQ: awvalid=1 awready=0 wvalid=0 wready=0 aw_hs_done=0 w_hs_done=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1565000: uvm_test_top.env.sb.model [EX_DEBUG] t=1565000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1575000] WRITE_REQ: awvalid=1 awready=1 wvalid=0 wready=0 aw_hs_done=0 w_hs_done=1
-[DUT][1575000] AW HANDSHAKE FIRES
-[DUT][1575000] BOTH DONE -> WRITE_RESP
-[DRV][1575000] both AW/W handshakes done, addr=0x0 wdata=0x13131313 strb=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1575000: uvm_test_top.env.sb.model [EX_DEBUG] t=1575000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1585000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1585000: uvm_test_top.env.sb.model [EX_DEBUG] t=1585000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1595000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1595000: uvm_test_top.env.sb.model [EX_DEBUG] t=1595000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1605000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1605000: uvm_test_top.env.sb.model [EX_DEBUG] t=1605000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1615000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1615000: uvm_test_top.env.sb.model [EX_DEBUG] t=1615000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1625000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1625000: uvm_test_top.env.sb.model [EX_DEBUG] t=1625000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1635000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-[DRV][1635000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 6)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1635000: uvm_test_top.env.sb.model [EX_DEBUG] t=1635000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-[DUT][1645000] WRITE_RESP: bvalid=1 bready=1 bresp=0
-[DUT][1645000] B HANDSHAKE FIRES, sampled bresp=0 (OKAY=1) -> IDLE
-[DRV][1645000] B handshake sampled, dropping bvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 1645000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1645000 kind=AXI_TXN_WRITE addr=0x0 data=0x13131313 resp=AXI_OKAY exp_rd=0 exp_wr=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1645000: uvm_test_top.env.sb.model [EX_DEBUG] t=1645000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1655000: uvm_test_top.env.sb.model [EX_DEBUG] t=1655000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0xffffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1665000: uvm_test_top.env.sb.model [EX_DEBUG] t=1665000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x7fffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1675000: uvm_test_top.env.sb.model [EX_DEBUG] t=1675000 fw_1=1 rd_1_ie=0x47309a06 fw_reg_model=0x0 data_1=0x47309a06 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1685000: uvm_test_top.env.sb.model [EX_DEBUG] t=1685000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x7fffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1695000: uvm_test_top.env.sb.model [EX_DEBUG] t=1695000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
-[DUT][1705000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1705000: uvm_test_top.env.sb.model [EX_DEBUG] t=1705000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DRV][1705000] handle_write got cfg: aw_lat=0 w_lat=2 b_lat=5 bresp=AXI_OKAY
-[DUT][1715000] WRITE_REQ: awvalid=1 awready=1 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-[DUT][1715000] AW HANDSHAKE FIRES
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1715000: uvm_test_top.env.sb.model [EX_DEBUG] t=1715000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1725000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1725000: uvm_test_top.env.sb.model [EX_DEBUG] t=1725000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1735000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=1 aw_hs_done=1 w_hs_done=0
-[DUT][1735000] W HANDSHAKE FIRES
-[DUT][1735000] BOTH DONE -> WRITE_RESP
-[DRV][1735000] both AW/W handshakes done, addr=0x0 wdata=0x0 strb=11
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1735000: uvm_test_top.env.sb.model [EX_DEBUG] t=1735000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1745000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1745000: uvm_test_top.env.sb.model [EX_DEBUG] t=1745000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1755000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1755000: uvm_test_top.env.sb.model [EX_DEBUG] t=1755000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1765000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1765000: uvm_test_top.env.sb.model [EX_DEBUG] t=1765000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1775000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1775000: uvm_test_top.env.sb.model [EX_DEBUG] t=1775000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1785000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-[DRV][1785000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 5)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1785000: uvm_test_top.env.sb.model [EX_DEBUG] t=1785000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-[DUT][1795000] WRITE_RESP: bvalid=1 bready=1 bresp=0
-[DUT][1795000] B HANDSHAKE FIRES, sampled bresp=0 (OKAY=1) -> IDLE
-[DRV][1795000] B handshake sampled, dropping bvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 1795000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1795000 kind=AXI_TXN_WRITE addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=0 exp_wr=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1795000: uvm_test_top.env.sb.model [EX_DEBUG] t=1795000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1805000: uvm_test_top.env.sb.model [EX_DEBUG] t=1805000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0xf29158a6 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1815000: uvm_test_top.env.sb.model [EX_DEBUG] t=1815000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x7fffffff alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1825000: uvm_test_top.env.sb.model [EX_DEBUG] t=1825000 fw_1=1 rd_1_ie=0xa2613794 fw_reg_model=0x0 data_1=0xa2613794 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1835000: uvm_test_top.env.sb.model [EX_DEBUG] t=1835000 fw_1=1 rd_1_ie=0xabca0078 fw_reg_model=0x0 data_1=0xabca0078 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1845000: uvm_test_top.env.sb.model [EX_DEBUG] t=1845000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
-[DUT][1855000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1855000: uvm_test_top.env.sb.model [EX_DEBUG] t=1855000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DRV][1855000] handle_write got cfg: aw_lat=1 w_lat=6 b_lat=7 bresp=AXI_OKAY
-[DUT][1865000] WRITE_REQ: awvalid=1 awready=0 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1865000: uvm_test_top.env.sb.model [EX_DEBUG] t=1865000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1875000] WRITE_REQ: awvalid=1 awready=1 wvalid=1 wready=0 aw_hs_done=0 w_hs_done=0
-[DUT][1875000] AW HANDSHAKE FIRES
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1875000: uvm_test_top.env.sb.model [EX_DEBUG] t=1875000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1885000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1885000: uvm_test_top.env.sb.model [EX_DEBUG] t=1885000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1895000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1895000: uvm_test_top.env.sb.model [EX_DEBUG] t=1895000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1905000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1905000: uvm_test_top.env.sb.model [EX_DEBUG] t=1905000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1915000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=0 aw_hs_done=1 w_hs_done=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1915000: uvm_test_top.env.sb.model [EX_DEBUG] t=1915000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1925000] WRITE_REQ: awvalid=0 awready=0 wvalid=1 wready=1 aw_hs_done=1 w_hs_done=0
-[DUT][1925000] W HANDSHAKE FIRES
-[DUT][1925000] BOTH DONE -> WRITE_RESP
-[DRV][1925000] both AW/W handshakes done, addr=0x0 wdata=0x0 strb=1111
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1925000: uvm_test_top.env.sb.model [EX_DEBUG] t=1925000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1935000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1935000: uvm_test_top.env.sb.model [EX_DEBUG] t=1935000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1945000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1945000: uvm_test_top.env.sb.model [EX_DEBUG] t=1945000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1955000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1955000: uvm_test_top.env.sb.model [EX_DEBUG] t=1955000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1965000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1965000: uvm_test_top.env.sb.model [EX_DEBUG] t=1965000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1975000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1975000: uvm_test_top.env.sb.model [EX_DEBUG] t=1975000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1985000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1985000: uvm_test_top.env.sb.model [EX_DEBUG] t=1985000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][1995000] WRITE_RESP: bvalid=0 bready=1 bresp=0
-[DRV][1995000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 7)
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 1995000: uvm_test_top.env.sb.model [EX_DEBUG] t=1995000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-[DUT][2005000] WRITE_RESP: bvalid=1 bready=1 bresp=0
-[DUT][2005000] B HANDSHAKE FIRES, sampled bresp=0 (OKAY=1) -> IDLE
-[DRV][2005000] B handshake sampled, dropping bvalid
-UVM_INFO ExecuteStage_scoreboard.sv(688) @ 2005000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=2005000 kind=AXI_TXN_WRITE addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=0 exp_wr=1
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2005000: uvm_test_top.env.sb.model [EX_DEBUG] t=2005000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2015000: uvm_test_top.env.sb.model [EX_DEBUG] t=2015000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x0 data_1=0x835723e1 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2025000: uvm_test_top.env.sb.model [EX_DEBUG] t=2025000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2035000: uvm_test_top.env.sb.model [EX_DEBUG] t=2035000 fw_1=1 rd_1_ie=0x9106edc9 fw_reg_model=0x0 data_1=0x9106edc9 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2045000: uvm_test_top.env.sb.model [EX_DEBUG] t=2045000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2055000: uvm_test_top.env.sb.model [EX_DEBUG] t=2055000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2065000: uvm_test_top.env.sb.model [EX_DEBUG] t=2065000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2075000: uvm_test_top.env.sb.model [EX_DEBUG] t=2075000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2085000: uvm_test_top.env.sb.model [EX_DEBUG] t=2085000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2095000: uvm_test_top.env.sb.model [EX_DEBUG] t=2095000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2105000: uvm_test_top.env.sb.model [EX_DEBUG] t=2105000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2115000: uvm_test_top.env.sb.model [EX_DEBUG] t=2115000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2125000: uvm_test_top.env.sb.model [EX_DEBUG] t=2125000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2135000: uvm_test_top.env.sb.model [EX_DEBUG] t=2135000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2145000: uvm_test_top.env.sb.model [EX_DEBUG] t=2145000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2155000: uvm_test_top.env.sb.model [EX_DEBUG] t=2155000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2165000: uvm_test_top.env.sb.model [EX_DEBUG] t=2165000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2175000: uvm_test_top.env.sb.model [EX_DEBUG] t=2175000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2185000: uvm_test_top.env.sb.model [EX_DEBUG] t=2185000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2195000: uvm_test_top.env.sb.model [EX_DEBUG] t=2195000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2205000: uvm_test_top.env.sb.model [EX_DEBUG] t=2205000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2215000: uvm_test_top.env.sb.model [EX_DEBUG] t=2215000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2225000: uvm_test_top.env.sb.model [EX_DEBUG] t=2225000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2235000: uvm_test_top.env.sb.model [EX_DEBUG] t=2235000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2245000: uvm_test_top.env.sb.model [EX_DEBUG] t=2245000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2255000: uvm_test_top.env.sb.model [EX_DEBUG] t=2255000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2265000: uvm_test_top.env.sb.model [EX_DEBUG] t=2265000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2275000: uvm_test_top.env.sb.model [EX_DEBUG] t=2275000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2285000: uvm_test_top.env.sb.model [EX_DEBUG] t=2285000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2295000: uvm_test_top.env.sb.model [EX_DEBUG] t=2295000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2305000: uvm_test_top.env.sb.model [EX_DEBUG] t=2305000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2315000: uvm_test_top.env.sb.model [EX_DEBUG] t=2315000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2325000: uvm_test_top.env.sb.model [EX_DEBUG] t=2325000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2335000: uvm_test_top.env.sb.model [EX_DEBUG] t=2335000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO ExecuteStage_scoreboard.sv(506) @ 2345000: uvm_test_top.env.sb.model [EX_DEBUG] t=2345000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0xe917ed65 alu_ctrl=0x0 alu_result=0x0
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 2355000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
-UVM_INFO ExecuteStage_coverage.sv(173) @ 2355000: uvm_test_top.env.cov [EX_COV] Coverage: opcode=42.5% alu_ctrl=36.1% result_src=59.5% pc_src=28.9% fwd=41.7% mem=69.0% misalign=50.0% muldiv_special=50.0%
-UVM_INFO ExecuteStage_scoreboard.sv(804) @ 2355000: uvm_test_top.env.sb [EX_SB] Scoreboard summary: checked=231 mismatches=0 x/z=0
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 2355000: reporter [UVM/REPORT/CATCHER] 
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 205000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=205000 kind=AXI_TXN_READ addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 205000: uvm_test_top.env.sb.model [EX_DEBUG] t=205000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 215000: uvm_test_top.env.sb.model [EX_DEBUG] t=215000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 225000: uvm_test_top.env.sb.model [EX_DEBUG] t=225000 fw_1=1 rd_1_ie=0x4cab0987 fw_reg_model=0xffc data_1=0xffc alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 235000: uvm_test_top.env.sb.model [EX_DEBUG] t=235000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 245000: uvm_test_top.env.sb.model [EX_DEBUG] t=245000 fw_1=1 rd_1_ie=0x971bbfcf fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 255000: uvm_test_top.env.sb.model [EX_DEBUG] t=255000 fw_1=1 rd_1_ie=0xf1100673 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 265000: uvm_test_top.env.sb.model [EX_DEBUG] t=265000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 275000: uvm_test_top.env.sb.model [EX_DEBUG] t=275000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][275000] handle_write got cfg: aw_lat=3 w_lat=8 b_lat=2 bresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 285000: uvm_test_top.env.sb.model [EX_DEBUG] t=285000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 295000: uvm_test_top.env.sb.model [EX_DEBUG] t=295000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 305000: uvm_test_top.env.sb.model [EX_DEBUG] t=305000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 315000: uvm_test_top.env.sb.model [EX_DEBUG] t=315000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 325000: uvm_test_top.env.sb.model [EX_DEBUG] t=325000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 335000: uvm_test_top.env.sb.model [EX_DEBUG] t=335000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 345000: uvm_test_top.env.sb.model [EX_DEBUG] t=345000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 355000: uvm_test_top.env.sb.model [EX_DEBUG] t=355000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][365000] both AW/W handshakes done, addr=0x0 wdata=0x0 strb=1111
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 365000: uvm_test_top.env.sb.model [EX_DEBUG] t=365000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 375000: uvm_test_top.env.sb.model [EX_DEBUG] t=375000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][385000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 2)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 385000: uvm_test_top.env.sb.model [EX_DEBUG] t=385000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][395000] B handshake sampled, dropping bvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 395000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=395000 kind=AXI_TXN_WRITE addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=0 exp_wr=1
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 395000: uvm_test_top.env.sb.model [EX_DEBUG] t=395000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 405000: uvm_test_top.env.sb.model [EX_DEBUG] t=405000 fw_1=1 rd_1_ie=0xffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 415000: uvm_test_top.env.sb.model [EX_DEBUG] t=415000 fw_1=1 rd_1_ie=0x434f2ac fw_reg_model=0xfdceb6b4 data_1=0xfdceb6b4 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 425000: uvm_test_top.env.sb.model [EX_DEBUG] t=425000 fw_1=1 rd_1_ie=0x7e54033a fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 435000: uvm_test_top.env.sb.model [EX_DEBUG] t=435000 fw_1=1 rd_1_ie=0x4d24809 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 445000: uvm_test_top.env.sb.model [EX_DEBUG] t=445000 fw_1=1 rd_1_ie=0x627b7623 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 455000: uvm_test_top.env.sb.model [EX_DEBUG] t=455000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 465000: uvm_test_top.env.sb.model [EX_DEBUG] t=465000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][465000] handle_read got cfg: ar_lat=7 r_lat=8 rresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 475000: uvm_test_top.env.sb.model [EX_DEBUG] t=475000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 485000: uvm_test_top.env.sb.model [EX_DEBUG] t=485000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 495000: uvm_test_top.env.sb.model [EX_DEBUG] t=495000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 505000: uvm_test_top.env.sb.model [EX_DEBUG] t=505000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 515000: uvm_test_top.env.sb.model [EX_DEBUG] t=515000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 525000: uvm_test_top.env.sb.model [EX_DEBUG] t=525000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][535000] driving arready=1 (ar_ready_latency was 7)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 535000: uvm_test_top.env.sb.model [EX_DEBUG] t=535000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][545000] AR handshake sampled, addr=0x0, dropping arready
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 545000: uvm_test_top.env.sb.model [EX_DEBUG] t=545000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 555000: uvm_test_top.env.sb.model [EX_DEBUG] t=555000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 565000: uvm_test_top.env.sb.model [EX_DEBUG] t=565000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 575000: uvm_test_top.env.sb.model [EX_DEBUG] t=575000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 585000: uvm_test_top.env.sb.model [EX_DEBUG] t=585000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 595000: uvm_test_top.env.sb.model [EX_DEBUG] t=595000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 605000: uvm_test_top.env.sb.model [EX_DEBUG] t=605000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 615000: uvm_test_top.env.sb.model [EX_DEBUG] t=615000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][625000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 8)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 625000: uvm_test_top.env.sb.model [EX_DEBUG] t=625000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][635000] R handshake sampled, dropping rvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 635000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=635000 kind=AXI_TXN_READ addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 635000: uvm_test_top.env.sb.model [EX_DEBUG] t=635000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 645000: uvm_test_top.env.sb.model [EX_DEBUG] t=645000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 655000: uvm_test_top.env.sb.model [EX_DEBUG] t=655000 fw_1=1 rd_1_ie=0xff6a7683 fw_reg_model=0xd857bf0e data_1=0xd857bf0e alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 665000: uvm_test_top.env.sb.model [EX_DEBUG] t=665000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 675000: uvm_test_top.env.sb.model [EX_DEBUG] t=675000 fw_1=1 rd_1_ie=0x53d0aa0c fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 685000: uvm_test_top.env.sb.model [EX_DEBUG] t=685000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 695000: uvm_test_top.env.sb.model [EX_DEBUG] t=695000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 705000: uvm_test_top.env.sb.model [EX_DEBUG] t=705000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][705000] handle_read got cfg: ar_lat=4 r_lat=5 rresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 715000: uvm_test_top.env.sb.model [EX_DEBUG] t=715000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 725000: uvm_test_top.env.sb.model [EX_DEBUG] t=725000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 735000: uvm_test_top.env.sb.model [EX_DEBUG] t=735000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][745000] driving arready=1 (ar_ready_latency was 4)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 745000: uvm_test_top.env.sb.model [EX_DEBUG] t=745000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][755000] AR handshake sampled, addr=0x0, dropping arready
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 755000: uvm_test_top.env.sb.model [EX_DEBUG] t=755000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 765000: uvm_test_top.env.sb.model [EX_DEBUG] t=765000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 775000: uvm_test_top.env.sb.model [EX_DEBUG] t=775000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 785000: uvm_test_top.env.sb.model [EX_DEBUG] t=785000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 795000: uvm_test_top.env.sb.model [EX_DEBUG] t=795000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][805000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 5)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 805000: uvm_test_top.env.sb.model [EX_DEBUG] t=805000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][815000] R handshake sampled, dropping rvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 815000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=815000 kind=AXI_TXN_READ addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 815000: uvm_test_top.env.sb.model [EX_DEBUG] t=815000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 825000: uvm_test_top.env.sb.model [EX_DEBUG] t=825000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 835000: uvm_test_top.env.sb.model [EX_DEBUG] t=835000 fw_1=1 rd_1_ie=0xe0c6bace fw_reg_model=0x9d8c143b data_1=0x9d8c143b alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 845000: uvm_test_top.env.sb.model [EX_DEBUG] t=845000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 855000: uvm_test_top.env.sb.model [EX_DEBUG] t=855000 fw_1=1 rd_1_ie=0x1 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 865000: uvm_test_top.env.sb.model [EX_DEBUG] t=865000 fw_1=1 rd_1_ie=0xdf15333 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 875000: uvm_test_top.env.sb.model [EX_DEBUG] t=875000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 885000: uvm_test_top.env.sb.model [EX_DEBUG] t=885000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][885000] handle_read got cfg: ar_lat=2 r_lat=6 rresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 895000: uvm_test_top.env.sb.model [EX_DEBUG] t=895000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][905000] driving arready=1 (ar_ready_latency was 2)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 905000: uvm_test_top.env.sb.model [EX_DEBUG] t=905000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][915000] AR handshake sampled, addr=0x0, dropping arready
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 915000: uvm_test_top.env.sb.model [EX_DEBUG] t=915000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 925000: uvm_test_top.env.sb.model [EX_DEBUG] t=925000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 935000: uvm_test_top.env.sb.model [EX_DEBUG] t=935000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 945000: uvm_test_top.env.sb.model [EX_DEBUG] t=945000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 955000: uvm_test_top.env.sb.model [EX_DEBUG] t=955000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 965000: uvm_test_top.env.sb.model [EX_DEBUG] t=965000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][975000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 6)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 975000: uvm_test_top.env.sb.model [EX_DEBUG] t=975000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][985000] R handshake sampled, dropping rvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 985000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=985000 kind=AXI_TXN_READ addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 985000: uvm_test_top.env.sb.model [EX_DEBUG] t=985000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 995000: uvm_test_top.env.sb.model [EX_DEBUG] t=995000 fw_1=1 rd_1_ie=0x1000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1005000: uvm_test_top.env.sb.model [EX_DEBUG] t=1005000 fw_1=1 rd_1_ie=0xc145aa5b fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1015000: uvm_test_top.env.sb.model [EX_DEBUG] t=1015000 fw_1=1 rd_1_ie=0xec80bc8d fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1025000: uvm_test_top.env.sb.model [EX_DEBUG] t=1025000 fw_1=1 rd_1_ie=0xe1be65b5 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1035000: uvm_test_top.env.sb.model [EX_DEBUG] t=1035000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1045000: uvm_test_top.env.sb.model [EX_DEBUG] t=1045000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1055000: uvm_test_top.env.sb.model [EX_DEBUG] t=1055000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1055000] handle_read got cfg: ar_lat=4 r_lat=4 rresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1065000: uvm_test_top.env.sb.model [EX_DEBUG] t=1065000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1075000: uvm_test_top.env.sb.model [EX_DEBUG] t=1075000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1085000: uvm_test_top.env.sb.model [EX_DEBUG] t=1085000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1095000] driving arready=1 (ar_ready_latency was 4)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1095000: uvm_test_top.env.sb.model [EX_DEBUG] t=1095000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1105000] AR handshake sampled, addr=0x0, dropping arready
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1105000: uvm_test_top.env.sb.model [EX_DEBUG] t=1105000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1115000: uvm_test_top.env.sb.model [EX_DEBUG] t=1115000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1125000: uvm_test_top.env.sb.model [EX_DEBUG] t=1125000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1135000: uvm_test_top.env.sb.model [EX_DEBUG] t=1135000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1145000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 4)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1145000: uvm_test_top.env.sb.model [EX_DEBUG] t=1145000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1155000] R handshake sampled, dropping rvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 1155000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1155000 kind=AXI_TXN_READ addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1155000: uvm_test_top.env.sb.model [EX_DEBUG] t=1155000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1165000: uvm_test_top.env.sb.model [EX_DEBUG] t=1165000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1175000: uvm_test_top.env.sb.model [EX_DEBUG] t=1175000 fw_1=1 rd_1_ie=0x14d2da fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1185000: uvm_test_top.env.sb.model [EX_DEBUG] t=1185000 fw_1=1 rd_1_ie=0x9d53ef89 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1195000: uvm_test_top.env.sb.model [EX_DEBUG] t=1195000 fw_1=1 rd_1_ie=0xebfcbeb0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1205000: uvm_test_top.env.sb.model [EX_DEBUG] t=1205000 fw_1=1 rd_1_ie=0x1 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1215000: uvm_test_top.env.sb.model [EX_DEBUG] t=1215000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1225000: uvm_test_top.env.sb.model [EX_DEBUG] t=1225000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1225000] handle_write got cfg: aw_lat=4 w_lat=3 b_lat=4 bresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1235000: uvm_test_top.env.sb.model [EX_DEBUG] t=1235000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1245000: uvm_test_top.env.sb.model [EX_DEBUG] t=1245000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1255000: uvm_test_top.env.sb.model [EX_DEBUG] t=1255000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1265000: uvm_test_top.env.sb.model [EX_DEBUG] t=1265000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1275000] both AW/W handshakes done, addr=0x0 wdata=0x0 strb=11
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1275000: uvm_test_top.env.sb.model [EX_DEBUG] t=1275000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1285000: uvm_test_top.env.sb.model [EX_DEBUG] t=1285000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1295000: uvm_test_top.env.sb.model [EX_DEBUG] t=1295000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1305000: uvm_test_top.env.sb.model [EX_DEBUG] t=1305000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1315000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 4)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1315000: uvm_test_top.env.sb.model [EX_DEBUG] t=1315000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1325000] B handshake sampled, dropping bvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 1325000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1325000 kind=AXI_TXN_WRITE addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=0 exp_wr=1
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1325000: uvm_test_top.env.sb.model [EX_DEBUG] t=1325000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1335000: uvm_test_top.env.sb.model [EX_DEBUG] t=1335000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1345000: uvm_test_top.env.sb.model [EX_DEBUG] t=1345000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1355000: uvm_test_top.env.sb.model [EX_DEBUG] t=1355000 fw_1=1 rd_1_ie=0x7360cf8d fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1365000: uvm_test_top.env.sb.model [EX_DEBUG] t=1365000 fw_1=1 rd_1_ie=0x71dd6e89 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1375000: uvm_test_top.env.sb.model [EX_DEBUG] t=1375000 fw_1=1 rd_1_ie=0xe7bd2e14 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1385000: uvm_test_top.env.sb.model [EX_DEBUG] t=1385000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1395000: uvm_test_top.env.sb.model [EX_DEBUG] t=1395000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1395000] handle_read got cfg: ar_lat=8 r_lat=0 rresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1405000: uvm_test_top.env.sb.model [EX_DEBUG] t=1405000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1415000: uvm_test_top.env.sb.model [EX_DEBUG] t=1415000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1425000: uvm_test_top.env.sb.model [EX_DEBUG] t=1425000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1435000: uvm_test_top.env.sb.model [EX_DEBUG] t=1435000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1445000: uvm_test_top.env.sb.model [EX_DEBUG] t=1445000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1455000: uvm_test_top.env.sb.model [EX_DEBUG] t=1455000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1465000: uvm_test_top.env.sb.model [EX_DEBUG] t=1465000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1475000] driving arready=1 (ar_ready_latency was 8)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1475000: uvm_test_top.env.sb.model [EX_DEBUG] t=1475000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1485000] AR handshake sampled, addr=0x0, dropping arready
+[DRV][1485000] driving rvalid=1 rresp=AXI_OKAY (r_valid_latency was 0)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1485000: uvm_test_top.env.sb.model [EX_DEBUG] t=1485000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1495000] R handshake sampled, dropping rvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 1495000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1495000 kind=AXI_TXN_READ addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=1 exp_wr=0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1495000: uvm_test_top.env.sb.model [EX_DEBUG] t=1495000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1505000: uvm_test_top.env.sb.model [EX_DEBUG] t=1505000 fw_1=1 rd_1_ie=0xfffffffc fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1515000: uvm_test_top.env.sb.model [EX_DEBUG] t=1515000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x3323e09d data_1=0x3323e09d alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1525000: uvm_test_top.env.sb.model [EX_DEBUG] t=1525000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1535000: uvm_test_top.env.sb.model [EX_DEBUG] t=1535000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1545000: uvm_test_top.env.sb.model [EX_DEBUG] t=1545000 fw_1=1 rd_1_ie=0x80000000 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1555000: uvm_test_top.env.sb.model [EX_DEBUG] t=1555000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1565000: uvm_test_top.env.sb.model [EX_DEBUG] t=1565000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1565000] handle_write got cfg: aw_lat=8 w_lat=5 b_lat=6 bresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1575000: uvm_test_top.env.sb.model [EX_DEBUG] t=1575000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1585000: uvm_test_top.env.sb.model [EX_DEBUG] t=1585000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1595000: uvm_test_top.env.sb.model [EX_DEBUG] t=1595000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1605000: uvm_test_top.env.sb.model [EX_DEBUG] t=1605000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1615000: uvm_test_top.env.sb.model [EX_DEBUG] t=1615000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1625000: uvm_test_top.env.sb.model [EX_DEBUG] t=1625000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1635000: uvm_test_top.env.sb.model [EX_DEBUG] t=1635000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1645000: uvm_test_top.env.sb.model [EX_DEBUG] t=1645000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1655000] both AW/W handshakes done, addr=0x0 wdata=0x0 strb=1
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1655000: uvm_test_top.env.sb.model [EX_DEBUG] t=1655000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1665000: uvm_test_top.env.sb.model [EX_DEBUG] t=1665000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1675000: uvm_test_top.env.sb.model [EX_DEBUG] t=1675000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1685000: uvm_test_top.env.sb.model [EX_DEBUG] t=1685000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1695000: uvm_test_top.env.sb.model [EX_DEBUG] t=1695000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1705000: uvm_test_top.env.sb.model [EX_DEBUG] t=1705000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1715000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 6)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1715000: uvm_test_top.env.sb.model [EX_DEBUG] t=1715000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1725000] B handshake sampled, dropping bvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 1725000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1725000 kind=AXI_TXN_WRITE addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=0 exp_wr=1
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1725000: uvm_test_top.env.sb.model [EX_DEBUG] t=1725000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1735000: uvm_test_top.env.sb.model [EX_DEBUG] t=1735000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1745000: uvm_test_top.env.sb.model [EX_DEBUG] t=1745000 fw_1=1 rd_1_ie=0xffffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1755000: uvm_test_top.env.sb.model [EX_DEBUG] t=1755000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1765000: uvm_test_top.env.sb.model [EX_DEBUG] t=1765000 fw_1=1 rd_1_ie=0x47309a06 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1775000: uvm_test_top.env.sb.model [EX_DEBUG] t=1775000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1785000: uvm_test_top.env.sb.model [EX_DEBUG] t=1785000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1795000: uvm_test_top.env.sb.model [EX_DEBUG] t=1795000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1795000] handle_write got cfg: aw_lat=0 w_lat=2 b_lat=5 bresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1805000: uvm_test_top.env.sb.model [EX_DEBUG] t=1805000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1815000: uvm_test_top.env.sb.model [EX_DEBUG] t=1815000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1825000] both AW/W handshakes done, addr=0x0 wdata=0x0 strb=11
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1825000: uvm_test_top.env.sb.model [EX_DEBUG] t=1825000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1835000: uvm_test_top.env.sb.model [EX_DEBUG] t=1835000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1845000: uvm_test_top.env.sb.model [EX_DEBUG] t=1845000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1855000: uvm_test_top.env.sb.model [EX_DEBUG] t=1855000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1865000: uvm_test_top.env.sb.model [EX_DEBUG] t=1865000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1875000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 5)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1875000: uvm_test_top.env.sb.model [EX_DEBUG] t=1875000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1885000] B handshake sampled, dropping bvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 1885000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=1885000 kind=AXI_TXN_WRITE addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=0 exp_wr=1
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1885000: uvm_test_top.env.sb.model [EX_DEBUG] t=1885000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1895000: uvm_test_top.env.sb.model [EX_DEBUG] t=1895000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1905000: uvm_test_top.env.sb.model [EX_DEBUG] t=1905000 fw_1=1 rd_1_ie=0xf29158a6 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1915000: uvm_test_top.env.sb.model [EX_DEBUG] t=1915000 fw_1=1 rd_1_ie=0x7fffffff fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1925000: uvm_test_top.env.sb.model [EX_DEBUG] t=1925000 fw_1=1 rd_1_ie=0xa2613794 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1935000: uvm_test_top.env.sb.model [EX_DEBUG] t=1935000 fw_1=1 rd_1_ie=0xabca0078 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1945000: uvm_test_top.env.sb.model [EX_DEBUG] t=1945000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1955000: uvm_test_top.env.sb.model [EX_DEBUG] t=1955000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][1955000] handle_write got cfg: aw_lat=1 w_lat=6 b_lat=7 bresp=AXI_OKAY
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1965000: uvm_test_top.env.sb.model [EX_DEBUG] t=1965000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1975000: uvm_test_top.env.sb.model [EX_DEBUG] t=1975000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1985000: uvm_test_top.env.sb.model [EX_DEBUG] t=1985000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 1995000: uvm_test_top.env.sb.model [EX_DEBUG] t=1995000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2005000: uvm_test_top.env.sb.model [EX_DEBUG] t=2005000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2015000: uvm_test_top.env.sb.model [EX_DEBUG] t=2015000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][2025000] both AW/W handshakes done, addr=0x0 wdata=0x0 strb=1111
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2025000: uvm_test_top.env.sb.model [EX_DEBUG] t=2025000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2035000: uvm_test_top.env.sb.model [EX_DEBUG] t=2035000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2045000: uvm_test_top.env.sb.model [EX_DEBUG] t=2045000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2055000: uvm_test_top.env.sb.model [EX_DEBUG] t=2055000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2065000: uvm_test_top.env.sb.model [EX_DEBUG] t=2065000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2075000: uvm_test_top.env.sb.model [EX_DEBUG] t=2075000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2085000: uvm_test_top.env.sb.model [EX_DEBUG] t=2085000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][2095000] driving bvalid=1 bresp=AXI_OKAY (b_valid_latency was 7)
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2095000: uvm_test_top.env.sb.model [EX_DEBUG] t=2095000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+[DRV][2105000] B handshake sampled, dropping bvalid
+UVM_INFO ExecuteStage_scoreboard.sv(622) @ 2105000: uvm_test_top.env.sb [EX_DEBUG_AXIPOP] t=2105000 kind=AXI_TXN_WRITE addr=0x0 data=0x0 resp=AXI_OKAY exp_rd=0 exp_wr=1
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2105000: uvm_test_top.env.sb.model [EX_DEBUG] t=2105000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2115000: uvm_test_top.env.sb.model [EX_DEBUG] t=2115000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x1 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2125000: uvm_test_top.env.sb.model [EX_DEBUG] t=2125000 fw_1=1 rd_1_ie=0x835723e1 fw_reg_model=0x66fd6dba data_1=0x66fd6dba alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2135000: uvm_test_top.env.sb.model [EX_DEBUG] t=2135000 fw_1=1 rd_1_ie=0x0 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2145000: uvm_test_top.env.sb.model [EX_DEBUG] t=2145000 fw_1=1 rd_1_ie=0x9106edc9 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2155000: uvm_test_top.env.sb.model [EX_DEBUG] t=2155000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2165000: uvm_test_top.env.sb.model [EX_DEBUG] t=2165000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2175000: uvm_test_top.env.sb.model [EX_DEBUG] t=2175000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2185000: uvm_test_top.env.sb.model [EX_DEBUG] t=2185000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2195000: uvm_test_top.env.sb.model [EX_DEBUG] t=2195000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2205000: uvm_test_top.env.sb.model [EX_DEBUG] t=2205000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2215000: uvm_test_top.env.sb.model [EX_DEBUG] t=2215000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2225000: uvm_test_top.env.sb.model [EX_DEBUG] t=2225000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2235000: uvm_test_top.env.sb.model [EX_DEBUG] t=2235000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2245000: uvm_test_top.env.sb.model [EX_DEBUG] t=2245000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2255000: uvm_test_top.env.sb.model [EX_DEBUG] t=2255000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2265000: uvm_test_top.env.sb.model [EX_DEBUG] t=2265000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2275000: uvm_test_top.env.sb.model [EX_DEBUG] t=2275000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2285000: uvm_test_top.env.sb.model [EX_DEBUG] t=2285000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2295000: uvm_test_top.env.sb.model [EX_DEBUG] t=2295000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2305000: uvm_test_top.env.sb.model [EX_DEBUG] t=2305000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2315000: uvm_test_top.env.sb.model [EX_DEBUG] t=2315000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2325000: uvm_test_top.env.sb.model [EX_DEBUG] t=2325000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2335000: uvm_test_top.env.sb.model [EX_DEBUG] t=2335000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2345000: uvm_test_top.env.sb.model [EX_DEBUG] t=2345000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2355000: uvm_test_top.env.sb.model [EX_DEBUG] t=2355000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2365000: uvm_test_top.env.sb.model [EX_DEBUG] t=2365000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2375000: uvm_test_top.env.sb.model [EX_DEBUG] t=2375000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2385000: uvm_test_top.env.sb.model [EX_DEBUG] t=2385000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2395000: uvm_test_top.env.sb.model [EX_DEBUG] t=2395000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2405000: uvm_test_top.env.sb.model [EX_DEBUG] t=2405000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2415000: uvm_test_top.env.sb.model [EX_DEBUG] t=2415000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2425000: uvm_test_top.env.sb.model [EX_DEBUG] t=2425000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2435000: uvm_test_top.env.sb.model [EX_DEBUG] t=2435000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2445000: uvm_test_top.env.sb.model [EX_DEBUG] t=2445000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO ExecuteStage_scoreboard.sv(393) @ 2455000: uvm_test_top.env.sb.model [EX_DEBUG] t=2455000 fw_1=1 rd_1_ie=0xe917ed65 fw_reg_model=0x0 data_1=0x0 alu_ctrl=0x0 alu_result=0x0
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_objection.svh(1276) @ 2465000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+UVM_INFO ExecuteStage_coverage.sv(173) @ 2465000: uvm_test_top.env.cov [EX_COV] Coverage: opcode=42.5% alu_ctrl=36.1% result_src=59.5% pc_src=28.9% fwd=41.7% mem=69.0% misalign=50.0% muldiv_special=50.0%
+UVM_INFO ExecuteStage_scoreboard.sv(725) @ 2465000: uvm_test_top.env.sb [EX_SB] Scoreboard summary: checked=242 mismatches=0 x/z=0
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 2465000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
 
@@ -504,17 +343,17 @@ Number of caught UVM_FATAL reports   :    0
 Number of caught UVM_ERROR reports   :    0
 Number of caught UVM_WARNING reports :    0
 
-UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 2355000: reporter [UVM/REPORT/SERVER] 
+UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_server.svh(904) @ 2465000: reporter [UVM/REPORT/SERVER] 
 --- UVM Report Summary ---
 
 ** Report counts by severity
-UVM_INFO :  249
+UVM_INFO :  260
 UVM_WARNING :    0
 UVM_ERROR :    0
 UVM_FATAL :    0
 ** Report counts by id
 [EX_COV]     1
-[EX_DEBUG]   231
+[EX_DEBUG]   242
 [EX_DEBUG_AXIPOP]    11
 [EX_SB]     1
 [EX_TEST]     1
@@ -524,12 +363,12 @@ UVM_FATAL :    0
 [UVM/REPORT/CATCHER]     1
 
 $finish called from file "/mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh", line 527.
-$finish at simulation time              2355000
+$finish at simulation time              2465000
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
-Time: 2355000 ps
-CPU Time:      0.220 seconds;       Data structure size:   0.9Mb
-Mon Aug 10 11:01:05 2026
+Time: 2465000 ps
+CPU Time:      0.210 seconds;       Data structure size:   0.9Mb
+Tue Sep  1 09:57:14 2026

@@ -2,7 +2,7 @@
 Module : InstructionFetchUnit
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH 
- 96.19 100.00  80.95 100.00 100.00 100.00 
+ 91.19 100.00  80.95 100.00  75.00 100.00 
 
 Source File(s) : 
 
@@ -11,7 +11,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                               
- 96.19 100.00  80.95 100.00 100.00 100.00 FetchStage_tb_top.dut.u_inst_fetch 
+ 91.19 100.00  80.95 100.00  75.00 100.00 FetchStage_tb_top.dut.u_inst_fetch 
 
 
 
@@ -19,130 +19,133 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME
 Line Coverage for Module : InstructionFetchUnit
 
              Line No.   Total   Covered  Percent
-TOTAL                       42       42   100.00
-ALWAYS             59       22       22   100.00
-ALWAYS            138       20       20   100.00
+TOTAL                       43       43   100.00
+ALWAYS             60       23       23   100.00
+ALWAYS            141       20       20   100.00
 
-58                          always @(posedge clk or negedge rst_n) begin
-59         1/1                  if (!rst_n) begin
-60         1/1                      state         <= IDLE;
-61         1/1                      axi_araddr    <= {ADDR_WIDTH{1'b0}};
-62         1/1                      axi_arvalid   <= 1'b0;
-63         1/1                      pc_latched    <= {ADDR_WIDTH{1'b0}};
-64         1/1                      flush_pending <= 1'b0;
-65                              end
-66                              else begin
-67                      
-68                                  // Sample flush_i unconditionally, regardless of state.
-69                                  // Previously this was only checked inside the ADDR and
-70                                  // WAIT_R branches, so a single-cycle flush_i pulse that
-71                                  // landed while state == IDLE was silently dropped: the
-72                                  // in-flight fetch kicked off that same cycle would be
-73                                  // captured as valid instead of being squashed. Cleared
-74                                  // below whenever a fetch actually completes/restarts.
-75         1/1                      if (flush_i)
-76         1/1                          flush_pending <= 1'b1;
+59                          always @(posedge clk or negedge rst_n) begin
+60         1/1                  if (!rst_n) begin
+61         1/1                      state         <= IDLE;
+62         1/1                      axi_araddr    <= {ADDR_WIDTH{1'b0}};
+63         1/1                      axi_arvalid   <= 1'b0;
+64         1/1                      pc_latched    <= {ADDR_WIDTH{1'b0}};
+65         1/1                      flush_pending <= 1'b0;
+66                              end
+67                              else begin
+68                      
+69                                  // Sample flush_i unconditionally, regardless of state.
+70                                  // Previously this was only checked inside the ADDR and
+71                                  // WAIT_R branches, so a single-cycle flush_i pulse that
+72                                  // landed while state == IDLE was silently dropped: the
+73                                  // in-flight fetch kicked off that same cycle would be
+74                                  // captured as valid instead of being squashed. Cleared
+75                                  // below whenever a fetch actually completes/restarts.
+76         1/1                      if (flush_i)
+77         1/1                          flush_pending <= 1'b1;
                         MISSING_ELSE
-77                      
-78         1/1                      case (state)
-79                      
-80                                      //-------------------------------------------------
-81                                      // Initiate AXI Read Transaction
-82                                      //-------------------------------------------------
-83                                      IDLE: begin
-84         1/1                              axi_araddr  <= pc_current;
-85         1/1                              axi_arvalid <= 1'b1;
-86         1/1                              pc_latched  <= pc_current;
-87         1/1                              state       <= ADDR;
-88                                      end
-89                      
-90                                      //-------------------------------------------------
-91                                      // Wait for Address Handshake Completion
-92                                      //-------------------------------------------------
-93                                      ADDR: begin
-94                      		    
-95         1/1                              if (axi_arvalid && axi_arready) begin
-96                      		    
-97         1/1                                  axi_arvalid <= 1'b0;
-98         1/1                                  state       <= WAIT_R;
-99                                          end
+78                      
+79         1/1                      case (state)
+80                      
+81                                      //-------------------------------------------------
+82                                      // Initiate AXI Read Transaction
+83                                      //-------------------------------------------------
+84                                      IDLE: begin
+85         1/1                              if (!pc_freeze) begin
+86         1/1                                  axi_araddr  <= pc_current;
+87         1/1                                  axi_arvalid <= 1'b1;
+88         1/1                                  pc_latched  <= pc_current;
+89         1/1                                  state       <= ADDR;
+90                                          end
                         MISSING_ELSE
-100                     		    
-101                                     end
-102                     
-103                                     //-------------------------------------------------
-104                                     // Wait for Read Data
-105                                     //-------------------------------------------------
-106                                     WAIT_R: begin
-107                     		    /* VCS coverage_off */
-108        1/1                              if (axi_rvalid && axi_rready) begin
-109                     	            
-110        1/1                                  state         <= IDLE;
-111        1/1                                  flush_pending <= 1'b0;
-112                                         end
+91                                      end
+92                      
+93                                      //-------------------------------------------------
+94                                      // Wait for Address Handshake Completion
+95                                      //-------------------------------------------------
+96                                      ADDR: begin
+97                      
+98         1/1                              if (axi_arvalid && axi_arready) begin
+99                      
+100        1/1                                  axi_arvalid <= 1'b0;
+101        1/1                                  state       <= WAIT_R;
+102                                         end
                         MISSING_ELSE
-113                     		    /* VCS coverage_on */
-114                                     end
-115                     
-116                                     //-------------------------------------------------
-117                                     // Illegal / unreachable-by-design encoding recovery.
-118                                     // 2 bits gives 4 encodings but only 3 are used
-119                                     // (IDLE/ADDR/WAIT_R); without this branch a glitch,
-120                                     // reset race, or forced fault (2'b11) leaves `state`
-121                                     // permanently latched since no other logic ever
-122                                     // rewrites it -> FSM hangs forever.
-123                                     //-------------------------------------------------
-124                                     default: begin
-125        1/1                              state         <= IDLE;
-126        1/1                              axi_arvalid   <= 1'b0;
-127        1/1                              flush_pending <= 1'b0;
-128                                     end
-129                     
-130                                 endcase
-131                             end
-132                         end
-133                     
-134                         //---------------------------------------------------------
-135                         // Instruction Capture Logic
-136                         //---------------------------------------------------------
-137                         always @(posedge clk or negedge rst_n) begin
-138        1/1                  if (!rst_n) begin
-139        1/1                      instr_fetch_out          <= {DATA_WIDTH{1'b0}};
-140        1/1                      pc_current_o             <= {ADDR_WIDTH{1'b0}};
-141        1/1                      fetch_valid              <= 1'b0;
-142        1/1                      instruction_access_fault <= 1'b0;
-143                             end
-144                             else begin
-145                     
-146        1/1                      fetch_valid              <= 1'b0;
-147        1/1                      instruction_access_fault <= 1'b0;
-148                     	    /* VCS coverage_off */
-149        1/1                      if ((state == WAIT_R) &&
-150                                     axi_rvalid &&
-151                                     axi_rready) begin
-152                     	    /* VCS coverage_on */
-153                     
-154        1/1                          if (flush_i || flush_pending) begin
-155        1/1                              instr_fetch_out          <= {DATA_WIDTH{1'b0}};
-156        1/1                              pc_current_o             <= {ADDR_WIDTH{1'b0}};
-157        1/1                              fetch_valid              <= 1'b0;
-158        1/1                              instruction_access_fault <= 1'b0;
-159                                     end
-160                                     else begin
-161        1/1                              pc_current_o <= pc_latched;
-162                     
-163                                         // Successful AXI response
-164        1/1                              if (axi_rresp == 2'b00) begin
-165        1/1                                  instr_fetch_out <= axi_rdata;
-166        1/1                                  fetch_valid     <= 1'b1;
-167                                         end
-168                                         else begin
-169        1/1                                  instr_fetch_out          <= {DATA_WIDTH{1'b0}};
-170        1/1                                  pc_current_o             <= {ADDR_WIDTH{1'b0}};
-171        1/1                                  instruction_access_fault <= 1'b1;
-172                                         end
-173                                     end
-174                                 end
+103                     
+104                                     end
+105                     
+106                                     //-------------------------------------------------
+107                                     // Wait for Read Data
+108                                     //-------------------------------------------------
+109                                     WAIT_R: begin
+110                                         /* VCS coverage_off */
+111        1/1                              if (axi_rvalid && axi_rready) begin
+112                     
+113        1/1                                  state         <= IDLE;
+114        1/1                                  flush_pending <= 1'b0;
+115                                         end
+                        MISSING_ELSE
+116                                         /* VCS coverage_on */
+117                                     end
+118                     
+119                                     //-------------------------------------------------
+120                                     // Illegal / unreachable-by-design encoding recovery.
+121                                     // 2 bits gives 4 encodings but only 3 are used
+122                                     // (IDLE/ADDR/WAIT_R); without this branch a glitch,
+123                                     // reset race, or forced fault (2'b11) leaves `state`
+124                                     // permanently latched since no other logic ever
+125                                     // rewrites it -> FSM hangs forever.
+126                                     //-------------------------------------------------
+127                                     default: begin
+128        1/1                              state         <= IDLE;
+129        1/1                              axi_arvalid   <= 1'b0;
+130        1/1                              flush_pending <= 1'b0;
+131                                     end
+132                     
+133                                 endcase
+134                             end
+135                         end
+136                     
+137                         //---------------------------------------------------------
+138                         // Instruction Capture Logic
+139                         //---------------------------------------------------------
+140                         always @(posedge clk or negedge rst_n) begin
+141        1/1                  if (!rst_n) begin
+142        1/1                      instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+143        1/1                      pc_current_o             <= {ADDR_WIDTH{1'b0}};
+144        1/1                      fetch_valid              <= 1'b0;
+145        1/1                      instruction_access_fault <= 1'b0;
+146                             end
+147                             else begin
+148                     
+149        1/1                      fetch_valid              <= 1'b0;
+150        1/1                      instruction_access_fault <= 1'b0;
+151                                 /* VCS coverage_off */
+152        1/1                      if ((state == WAIT_R) &&
+153                                     axi_rvalid &&
+154                                     axi_rready) begin
+155                                 /* VCS coverage_on */
+156                     
+157        1/1                          if (flush_i || flush_pending) begin
+158        1/1                              instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+159        1/1                              pc_current_o             <= {ADDR_WIDTH{1'b0}};
+160        1/1                              fetch_valid              <= 1'b0;
+161        1/1                              instruction_access_fault <= 1'b0;
+162                                     end
+163                                     else begin
+164        1/1                              pc_current_o <= pc_latched;
+165                     
+166                                         // Successful AXI response
+167        1/1                              if (axi_rresp == 2'b00) begin
+168        1/1                                  instr_fetch_out <= axi_rdata;
+169        1/1                                  fetch_valid     <= 1'b1;
+170                                         end
+171                                         else begin
+172        1/1                                  instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+173        1/1                                  pc_current_o             <= {ADDR_WIDTH{1'b0}};
+174        1/1                                  instruction_access_fault <= 1'b1;
+175                                         end
+176                                     end
+177                                 end
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
@@ -154,7 +157,7 @@ Logical            21       17    80.95
 Non-Logical         0        0
 Event               0        0
 
- LINE       95
+ LINE       98
  EXPRESSION (axi_arvalid && axi_arready)
              -----1-----    -----2-----
 
@@ -163,7 +166,7 @@ Event               0        0
  1   0  Covered
  1   1  Covered
 
- LINE       108
+ LINE       111
  EXPRESSION (axi_rvalid && axi_rready)
              -----1----    -----2----
 
@@ -172,7 +175,7 @@ Event               0        0
  1   0  Not Covered
  1   1  Covered
 
- LINE       149
+ LINE       152
  EXPRESSION ((state == WAIT_R) && axi_rvalid && axi_rready)
              --------1--------    -----2----    -----3----
 
@@ -182,7 +185,7 @@ Event               0        0
  1   1   0  Not Covered
  1   1   1  Covered
 
- LINE       149
+ LINE       152
  SUB-EXPRESSION (state == WAIT_R)
                 --------1--------
 
@@ -190,7 +193,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       154
+ LINE       157
  EXPRESSION (flush_i || flush_pending)
              ---1---    ------2------
 
@@ -199,7 +202,7 @@ Event               0        0
  0   1  Covered
  1   0  Covered
 
- LINE       164
+ LINE       167
  EXPRESSION (axi_rresp == 2'b0)
             ---------1---------
 
@@ -207,7 +210,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       51
+ LINE       52
  EXPRESSION (state == WAIT_R)
             --------1--------
 
@@ -215,7 +218,7 @@ Event               0        0
  0  Covered
  1  Covered
 
- LINE       53
+ LINE       54
  EXPRESSION (state != IDLE)
             -------1-------
 
@@ -226,16 +229,16 @@ Event               0        0
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : InstructionFetchUnit
                 Total Covered Percent 
-Totals          19    19      100.00  
-Total Bits      414   414     100.00  
-Total Bits 0->1 207   207     100.00  
-Total Bits 1->0 207   207     100.00  
+Totals          20    20      100.00  
+Total Bits      416   416     100.00  
+Total Bits 0->1 208   208     100.00  
+Total Bits 1->0 208   208     100.00  
 
                               
-Ports          16  16  100.00 
-Port Bits      344 344 100.00 
-Port Bits 0->1 172 172 100.00 
-Port Bits 1->0 172 172 100.00 
+Ports          17  17  100.00 
+Port Bits      346 346 100.00 
+Port Bits 0->1 173 173 100.00 
+Port Bits 1->0 173 173 100.00 
 
                               
 Signals          3  3  100.00 
@@ -249,6 +252,7 @@ clk                      Yes    Yes         Yes         INPUT
 rst_n                    Yes    Yes         Yes         INPUT     
 pc_current[31:0]         Yes    Yes         Yes         INPUT     
 flush_i                  Yes    Yes         Yes         INPUT     
+pc_freeze                Yes    Yes         Yes         INPUT     
 axi_araddr[31:0]         Yes    Yes         Yes         OUTPUT    
 axi_arvalid              Yes    Yes         Yes         OUTPUT    
 axi_arready              Yes    Yes         Yes         INPUT     
@@ -274,175 +278,181 @@ FSM Coverage for Module : InstructionFetchUnit
 Summary for FSM :: state
             Total Covered Percent                         
 States      3     3       100.00  (Not included in score) 
-Transitions 4     4       100.00                          
+Transitions 4     3       75.00                           
 Sequences   0     0                                       
 
 State, Transition and Sequence Details for FSM :: state
 -------------------------------------------------------------------------------
 states Line No. Covered 
-ADDR   87       Covered 
-IDLE   60       Covered 
-WAIT_R 98       Covered 
+ADDR   89       Covered 
+IDLE   61       Covered 
+WAIT_R 101      Covered 
 
-transitions  Line No. Covered 
-ADDR->IDLE   60       Covered 
-ADDR->WAIT_R 98       Covered 
-IDLE->ADDR   87       Covered 
-WAIT_R->IDLE 60       Covered 
+transitions  Line No. Covered     
+ADDR->IDLE   61       Not Covered 
+ADDR->WAIT_R 101      Covered     
+IDLE->ADDR   89       Covered     
+WAIT_R->IDLE 61       Covered     
 
 
 -------------------------------------------------------------------------------
 Branch Coverage for Module : InstructionFetchUnit
          Line No. Total Covered Percent 
-Branches          14    14      100.00  
-IF       59       9     9       100.00  
-IF       138      5     5       100.00  
+Branches          15    15      100.00  
+IF       60       10    10      100.00  
+IF       141      5     5       100.00  
 
 
-59                 if (!rst_n) begin
+60                 if (!rst_n) begin
                    -1-  
-60                     state         <= IDLE;
+61                     state         <= IDLE;
                        ==>
-61                     axi_araddr    <= {ADDR_WIDTH{1'b0}};
-62                     axi_arvalid   <= 1'b0;
-63                     pc_latched    <= {ADDR_WIDTH{1'b0}};
-64                     flush_pending <= 1'b0;
-65                 end
-66                 else begin
-67         
-68                     // Sample flush_i unconditionally, regardless of state.
-69                     // Previously this was only checked inside the ADDR and
-70                     // WAIT_R branches, so a single-cycle flush_i pulse that
-71                     // landed while state == IDLE was silently dropped: the
-72                     // in-flight fetch kicked off that same cycle would be
-73                     // captured as valid instead of being squashed. Cleared
-74                     // below whenever a fetch actually completes/restarts.
-75                     if (flush_i)
+62                     axi_araddr    <= {ADDR_WIDTH{1'b0}};
+63                     axi_arvalid   <= 1'b0;
+64                     pc_latched    <= {ADDR_WIDTH{1'b0}};
+65                     flush_pending <= 1'b0;
+66                 end
+67                 else begin
+68         
+69                     // Sample flush_i unconditionally, regardless of state.
+70                     // Previously this was only checked inside the ADDR and
+71                     // WAIT_R branches, so a single-cycle flush_i pulse that
+72                     // landed while state == IDLE was silently dropped: the
+73                     // in-flight fetch kicked off that same cycle would be
+74                     // captured as valid instead of being squashed. Cleared
+75                     // below whenever a fetch actually completes/restarts.
+76                     if (flush_i)
                        -2-  
-76                         flush_pending <= 1'b1;
+77                         flush_pending <= 1'b1;
                            ==>
                            MISSING_ELSE
                            ==>
-77         
-78                     case (state)
+78         
+79                     case (state)
                        -3-  
-79         
-80                         //-------------------------------------------------
-81                         // Initiate AXI Read Transaction
-82                         //-------------------------------------------------
-83                         IDLE: begin
-84                             axi_araddr  <= pc_current;
-                               ==>
-85                             axi_arvalid <= 1'b1;
-86                             pc_latched  <= pc_current;
-87                             state       <= ADDR;
-88                         end
-89         
-90                         //-------------------------------------------------
-91                         // Wait for Address Handshake Completion
-92                         //-------------------------------------------------
-93                         ADDR: begin
-94         		    
-95                             if (axi_arvalid && axi_arready) begin
+80         
+81                         //-------------------------------------------------
+82                         // Initiate AXI Read Transaction
+83                         //-------------------------------------------------
+84                         IDLE: begin
+85                             if (!pc_freeze) begin
                                -4-  
-96         		    
-97                                 axi_arvalid <= 1'b0;
+86                                 axi_araddr  <= pc_current;
                                    ==>
-98                                 state       <= WAIT_R;
-99                             end
+87                                 axi_arvalid <= 1'b1;
+88                                 pc_latched  <= pc_current;
+89                                 state       <= ADDR;
+90                             end
                                MISSING_ELSE
                                ==>
-100        		    
-101                        end
-102        
-103                        //-------------------------------------------------
-104                        // Wait for Read Data
-105                        //-------------------------------------------------
-106                        WAIT_R: begin
-107        		    /* VCS coverage_off */
-108                            if (axi_rvalid && axi_rready) begin
+91                         end
+92         
+93                         //-------------------------------------------------
+94                         // Wait for Address Handshake Completion
+95                         //-------------------------------------------------
+96                         ADDR: begin
+97         
+98                             if (axi_arvalid && axi_arready) begin
                                -5-  
-109        	            
-110                                state         <= IDLE;
+99         
+100                                axi_arvalid <= 1'b0;
                                    ==>
-111                                flush_pending <= 1'b0;
-112                            end
+101                                state       <= WAIT_R;
+102                            end
                                MISSING_ELSE
                                ==>
-113        		    /* VCS coverage_on */
-114                        end
-115        
-116                        //-------------------------------------------------
-117                        // Illegal / unreachable-by-design encoding recovery.
-118                        // 2 bits gives 4 encodings but only 3 are used
-119                        // (IDLE/ADDR/WAIT_R); without this branch a glitch,
-120                        // reset race, or forced fault (2'b11) leaves `state`
-121                        // permanently latched since no other logic ever
-122                        // rewrites it -> FSM hangs forever.
-123                        //-------------------------------------------------
-124                        default: begin
-125                            state         <= IDLE;
+103        
+104                        end
+105        
+106                        //-------------------------------------------------
+107                        // Wait for Read Data
+108                        //-------------------------------------------------
+109                        WAIT_R: begin
+110                            /* VCS coverage_off */
+111                            if (axi_rvalid && axi_rready) begin
+                               -6-  
+112        
+113                                state         <= IDLE;
+                                   ==>
+114                                flush_pending <= 1'b0;
+115                            end
+                               MISSING_ELSE
+                               ==>
+116                            /* VCS coverage_on */
+117                        end
+118        
+119                        //-------------------------------------------------
+120                        // Illegal / unreachable-by-design encoding recovery.
+121                        // 2 bits gives 4 encodings but only 3 are used
+122                        // (IDLE/ADDR/WAIT_R); without this branch a glitch,
+123                        // reset race, or forced fault (2'b11) leaves `state`
+124                        // permanently latched since no other logic ever
+125                        // rewrites it -> FSM hangs forever.
+126                        //-------------------------------------------------
+127                        default: begin
+128                            state         <= IDLE;
                                ==>
 
 Branches:
 
--1- -2- -3-     -4- -5- Status  
-1   -   -       -   -   Covered 
-0   1   -       -   -   Covered 
-0   0   -       -   -   Covered 
-0   -   IDLE    -   -   Covered 
-0   -   ADDR    1   -   Covered 
-0   -   ADDR    0   -   Covered 
-0   -   WAIT_R  -   1   Covered 
-0   -   WAIT_R  -   0   Covered 
-0   -   default -   -   Covered 
+-1- -2- -3-     -4- -5- -6- Status  
+1   -   -       -   -   -   Covered 
+0   1   -       -   -   -   Covered 
+0   0   -       -   -   -   Covered 
+0   -   IDLE    1   -   -   Covered 
+0   -   IDLE    0   -   -   Covered 
+0   -   ADDR    -   1   -   Covered 
+0   -   ADDR    -   0   -   Covered 
+0   -   WAIT_R  -   -   1   Covered 
+0   -   WAIT_R  -   -   0   Covered 
+0   -   default -   -   -   Covered 
 
 
-138                if (!rst_n) begin
+141                if (!rst_n) begin
                    -1-  
-139                    instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+142                    instr_fetch_out          <= {DATA_WIDTH{1'b0}};
                        ==>
-140                    pc_current_o             <= {ADDR_WIDTH{1'b0}};
-141                    fetch_valid              <= 1'b0;
-142                    instruction_access_fault <= 1'b0;
-143                end
-144                else begin
-145        
-146                    fetch_valid              <= 1'b0;
-147                    instruction_access_fault <= 1'b0;
-148        	    /* VCS coverage_off */
-149                    if ((state == WAIT_R) &&
+143                    pc_current_o             <= {ADDR_WIDTH{1'b0}};
+144                    fetch_valid              <= 1'b0;
+145                    instruction_access_fault <= 1'b0;
+146                end
+147                else begin
+148        
+149                    fetch_valid              <= 1'b0;
+150                    instruction_access_fault <= 1'b0;
+151                    /* VCS coverage_off */
+152                    if ((state == WAIT_R) &&
                        -2-  
-150                        axi_rvalid &&
-151                        axi_rready) begin
-152        	    /* VCS coverage_on */
-153        
-154                        if (flush_i || flush_pending) begin
+153                        axi_rvalid &&
+154                        axi_rready) begin
+155                    /* VCS coverage_on */
+156        
+157                        if (flush_i || flush_pending) begin
                            -3-  
-155                            instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+158                            instr_fetch_out          <= {DATA_WIDTH{1'b0}};
                                ==>
-156                            pc_current_o             <= {ADDR_WIDTH{1'b0}};
-157                            fetch_valid              <= 1'b0;
-158                            instruction_access_fault <= 1'b0;
-159                        end
-160                        else begin
-161                            pc_current_o <= pc_latched;
-162        
-163                            // Successful AXI response
-164                            if (axi_rresp == 2'b00) begin
+159                            pc_current_o             <= {ADDR_WIDTH{1'b0}};
+160                            fetch_valid              <= 1'b0;
+161                            instruction_access_fault <= 1'b0;
+162                        end
+163                        else begin
+164                            pc_current_o <= pc_latched;
+165        
+166                            // Successful AXI response
+167                            if (axi_rresp == 2'b00) begin
                                -4-  
-165                                instr_fetch_out <= axi_rdata;
+168                                instr_fetch_out <= axi_rdata;
                                    ==>
-166                                fetch_valid     <= 1'b1;
-167                            end
-168                            else begin
-169                                instr_fetch_out          <= {DATA_WIDTH{1'b0}};
+169                                fetch_valid     <= 1'b1;
+170                            end
+171                            else begin
+172                                instr_fetch_out          <= {DATA_WIDTH{1'b0}};
                                    ==>
-170                                pc_current_o             <= {ADDR_WIDTH{1'b0}};
-171                                instruction_access_fault <= 1'b1;
-172                            end
-173                        end
-174                    end
+173                                pc_current_o             <= {ADDR_WIDTH{1'b0}};
+174                                instruction_access_fault <= 1'b1;
+175                            end
+176                        end
+177                    end
                        MISSING_ELSE
                        ==>
 
@@ -464,19 +474,19 @@ Module Instance : FetchStage_tb_top.dut.u_inst_fetch
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH 
- 96.19 100.00  80.95 100.00 100.00 100.00 
+ 91.19 100.00  80.95 100.00  75.00 100.00 
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH 
- 96.19 100.00  80.95 100.00 100.00 100.00 
+ 91.19 100.00  80.95 100.00  75.00 100.00 
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME                 
- 96.19 100.00  80.95 100.00 100.00 100.00 InstructionFetchUnit 
+ 91.19 100.00  80.95 100.00  75.00 100.00 InstructionFetchUnit 
 
 
 Parent : 
@@ -1052,7 +1062,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH 
- 97.65 100.00  88.24 100.00 100.00 100.00 
+ 92.65 100.00  88.24 100.00  75.00 100.00 
 
 
 Module : 
@@ -1070,7 +1080,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME              
- 96.19 100.00  80.95 100.00 100.00 100.00 u_inst_fetch      
+ 91.19 100.00  80.95 100.00  75.00 100.00 u_inst_fetch      
 100.00 100.00 100.00 100.00 --     100.00 u_pc_reg          
 100.00 100.00 100.00 100.00 --     100.00 u_prefetch_buffer 
 
@@ -1109,7 +1119,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH 
- 97.65 100.00  88.24 100.00 100.00 100.00 
+ 92.65 100.00  88.24 100.00  75.00 100.00 
 
 
 Module : 
@@ -1127,7 +1137,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH NAME 
- 97.65 100.00  88.24 100.00 100.00 100.00 dut  
+ 92.65 100.00  88.24 100.00  75.00 100.00 dut  
 
 
 

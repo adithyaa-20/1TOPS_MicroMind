@@ -2,22 +2,24 @@
 // decode_stage_seq_item.sv
 // Transaction driven onto the decode-stage boundary inputs.
 // Bundles the "instruction being decoded now" fields (instr_out) together
-// with the "in-flight writeback" fields (result_ex/reg_wr_ie/rd_ie) since
-// both arrive on the same clock edge, even though they represent two
-// different points in the pipeline.
+// with the "in-flight writeback" fields (result_ex/reg_wr_ie/reg_wr_commit/
+// rd_ie) since both arrive on the same clock edge, even though they
+// represent two different points in the pipeline.
 //==========================================================================
 class decode_stage_seq_item extends uvm_sequence_item;
 
     rand bit [31:0] instr_out;
     rand bit [31:0] result_ex;
     rand bit        reg_wr_ie;
+    rand bit        reg_wr_commit;
     rand bit [4:0]  rd_ie;
 
     `uvm_object_utils_begin(decode_stage_seq_item)
-        `uvm_field_int(instr_out,  UVM_ALL_ON)
-        `uvm_field_int(result_ex,  UVM_ALL_ON)
-        `uvm_field_int(reg_wr_ie,  UVM_ALL_ON)
-        `uvm_field_int(rd_ie,      UVM_ALL_ON)
+        `uvm_field_int(instr_out,     UVM_ALL_ON)
+        `uvm_field_int(result_ex,     UVM_ALL_ON)
+        `uvm_field_int(reg_wr_ie,     UVM_ALL_ON)
+        `uvm_field_int(reg_wr_commit, UVM_ALL_ON)
+        `uvm_field_int(rd_ie,         UVM_ALL_ON)
     `uvm_object_utils_end
 
     function new(string name = "decode_stage_seq_item");
@@ -26,6 +28,11 @@ class decode_stage_seq_item extends uvm_sequence_item;
 
     // basic sanity constraint - keep rd_ie in valid register range
     constraint c_rd_ie_range { rd_ie inside {[0:31]}; }
+
+    // reg_wr_commit is a sub-cycle pulse that can only occur while
+    // reg_wr_ie is held high (see RTL comment on DecodeStage's
+    // reg_wr_commit port) - never independently.
+    constraint c_commit_subset_of_ie { reg_wr_commit -> reg_wr_ie; }
 
     // constrain instr_out[6:0] (opcode field) to valid RV32I opcodes
     // so all immediate-encoding types (I/S/B/U/J) get exercised

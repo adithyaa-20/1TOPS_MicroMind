@@ -19,3 +19,4 @@ module LsbClear #(
            (alu_op == `ALU_JALR) & (jalr_pc[1:0] != 2'b00);
 
 endmodule
+

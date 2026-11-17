@@ -5,7 +5,7 @@
 //   - Program Counter
 //   - Instruction Fetch Unit
 //   - Prefetch Buffer
-//   
+//
 //=============================================================
 
 `include "header.vh"
@@ -44,7 +44,7 @@ module FetchStage #(
     output logic [ADDR_WIDTH-1:0]   pc_out,
 
     output logic                    buffer_empty,
-
+    output logic                    buffer_full,
 
     //---------------------------------------------------------
     // AXI4-Lite Interface
@@ -77,7 +77,6 @@ module FetchStage #(
     logic [DATA_WIDTH-1:0] instr_fetch_out;
     logic fetch_valid;
     logic read_enable;
-    logic buffer_full;
     //---------------------------------------------------------
     // Generate Read Enable
     //---------------------------------------------------------
@@ -122,6 +121,7 @@ module FetchStage #(
 
         .pc_current (pc_current),
         .flush_i    (flush_i),
+        .pc_freeze  (pc_freeze),
 
         //---------------- AXI Read Address ----------------
 

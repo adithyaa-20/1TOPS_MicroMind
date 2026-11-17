@@ -13,6 +13,17 @@
 // re-implementing buffer occupancy/pointer internals bit-for-bit.
 // PC_SRC encoding mirrors FetchStage_seq_item -- update both
 // together if the real mux encoding differs.
+//
+// UPDATE 2026-08-18: RTL change wires pc_freeze directly into
+// InstructionFetchUnit (previously it only reached Pc.v). Added a
+// freeze-aware check in track_axi_and_buffer(): see
+// SB_FREEZE_NEW_FETCH below. This is built on an ASSUMPTION about
+// the new pc_freeze semantics inside IFU (freeze == no NEW AR
+// while idle-and-frozen; an in-flight transaction is allowed to
+// complete). Confirm against the actual updated
+// InstructionFetchUnit.v and retime/relax the check if the real
+// RTL behaves differently (e.g. also holds RREADY, or aborts an
+// in-flight transaction).
 //=============================================================
 `ifndef FETCHSTAGE_SCOREBOARD_SV
 `define FETCHSTAGE_SCOREBOARD_SV
@@ -80,18 +91,16 @@ class FetchStage_scoreboard extends uvm_scoreboard;
   bit           pending_push_flush;
   bit           ar_requested;
   bit           flush_i_d1;  // t.flush_i delayed 1 cycle, to cover a
-                              // 1-cycle monitor sampling skew vs real DUT  // true from arvalid assertion (ADDR entry),
-                                 // not just from completed AR handshake --
-                                 // real RTL latches flush_pending as soon as
-                                 // it enters ADDR, before arready ever fires  // captures t.flush_i AT THE R-HANDSHAKE
-                                      // cycle itself, since a same-cycle flush
-                                      // zeroes outstanding_valid before the
-                                      // separate flush-latch check runs,
-                                      // making that check structurally blind
-                                      // to a flush landing exactly on the
-                                      // R-handshake cycle.
+                              // 1-cycle monitor sampling skew vs real DUT
   bit [31:0] outstanding_pc;
   bit        outstanding_valid;
+
+  // ---- pc_freeze -> IFU tracking (added 2026-08-18) ----
+  // Snapshot of "IFU idle" and "pc_freeze held" taken at the END of
+  // the previous sampled cycle, compared against THIS cycle's new
+  // AR assertion. See SB_FREEZE_NEW_FETCH check below.
+  bit was_idle_prev;
+  bit was_freeze_prev;
 
   int unsigned mismatch_count;
 
@@ -121,6 +130,8 @@ class FetchStage_scoreboard extends uvm_scoreboard;
       pending_push_valid          = 0;
       pending_push_flush          = 0;
       pending_valid                = 0;
+      was_idle_prev                = 0;
+      was_freeze_prev              = 0;
       shadow_q.delete();
       return;
     end
@@ -179,6 +190,9 @@ class FetchStage_scoreboard extends uvm_scoreboard;
     // now that it is wired end-to-end (2026-07-16), the model must
     // freeze on it too, or pred_pc_current silently over-advances
     // whenever the prefetch buffer fills and the real PC holds.
+    // NOTE: this Pc.v-level freeze behavior is unaffected by the
+    // 2026-08-18 IFU rewiring -- Pc.v's own pc_freeze input didn't
+    // change, only InstructionFetchUnit gained a new one.
     if (t.pc_freeze || t.buffer_full) begin
       // TC-IF-009: PC held during stall/freeze/buffer-full
       pred_pc_current = pred_pc_current;
@@ -198,6 +212,26 @@ class FetchStage_scoreboard extends uvm_scoreboard;
   // AXI completion -> shadow FIFO push, buffer pop tracking
   // ----------------------------------------------------------
   function void track_axi_and_buffer(FetchStage_txn t);
+
+    // ---- pc_freeze -> IFU: no NEW fetch may start while frozen ----
+    // ASSUMPTION (please confirm against your updated
+    // InstructionFetchUnit.v): pc_freeze now also freezes the IFU's
+    // FSM, so no NEW AXI read is issued while it is asserted. An
+    // already in-flight AXI transaction is assumed to still complete
+    // normally (aborting mid-transaction would violate AXI4-Lite
+    // protocol). "Idle" here means no AR already in progress
+    // (ar_requested) and no outstanding response pending
+    // (outstanding_valid), both snapshotted at the end of the
+    // previous cycle. If your RTL's actual semantics differ (e.g.
+    // it also suppresses rready, or aborts an in-flight response),
+    // adjust this check and/or was_idle_prev's definition to match.
+    if (was_freeze_prev && was_idle_prev && t.axi_arvalid) begin
+      `uvm_error("SB_FREEZE_NEW_FETCH",
+        $sformatf("New AR asserted (araddr=0x%0h) while pc_freeze was held with IFU idle last cycle -- IFU should not start a new fetch while frozen",
+                   t.axi_araddr))
+      mismatch_count++;
+    end
+
     if (t.flush_i)
       flush_pending_shadow = 1;
     // detect AR handshake to remember which PC this fetch was for
@@ -329,6 +363,12 @@ class FetchStage_scoreboard extends uvm_scoreboard;
       end
     end
       flush_i_d1 = t.flush_i;
+
+    // snapshot for next cycle's SB_FREEZE_NEW_FETCH check -- taken
+    // last, after this cycle's ar_requested/outstanding_valid updates
+    // above have settled.
+    was_idle_prev   = !ar_requested && !outstanding_valid;
+    was_freeze_prev = t.pc_freeze;
   endfunction
 
   function void report_phase(uvm_phase phase);

@@ -190,11 +190,13 @@ always @(*) begin
     //----------------------------------------------------------
     else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
 
-	fn_3 = inst_out[14:12];
+        fn_3 = inst_out[14:12];
         rd   = inst_out[11:7];
 
         if(fn_3 == `FUNCT3_0) begin
 
+            // ecall / ebreak / mret: op_code intentionally left at
+            // default so ControlUnit behavior for these is unchanged.
             if(inst_out[31:20]==12'h000)
                 ecall = 1'b1;
             else if(inst_out[31:20]==12'h001)
@@ -208,7 +210,11 @@ always @(*) begin
                 fn_3==`FUNCT3_2 ||
                 fn_3==`FUNCT3_3) begin
 
-            
+            // FIX: CSR register forms must report OPCODE_SYSTEM so
+            // ControlUnit's op_code == OPCODE_SYSTEM branch runs and
+            // reg_wr / use_rs1 are generated.
+            op_code     = inst_out[6:0];
+
             rs_1        = inst_out[19:15];
             csr_enable  = 1'b1;
             csr_imm_sel = 1'b0;
@@ -219,6 +225,9 @@ always @(*) begin
                 fn_3==`FUNCT3_6 ||
                 fn_3==`FUNCT3_7) begin
 
+            // FIX: same for CSR immediate forms (csrrwi/csrrsi/csrrci).
+            op_code     = inst_out[6:0];
+
             zimm        = inst_out[19:15];
             csr_enable  = 1'b1;
             csr_imm_sel = 1'b1;
@@ -227,6 +236,24 @@ always @(*) begin
 
         else
             illegal_inst = 1'b1;
+
+    end
+
+    //----------------------------------------------------------
+    // FENCE / FENCE.I  (MISC-MEM, opcode 0x0F)
+    // Architectural NOP: in-order, single-issue, no data cache /
+    // no out-of-order memory system, so there is nothing to
+    // actually fence. Decode it as a recognized, legal, inert
+    // instruction rather than letting it fall into illegal_inst.
+    //----------------------------------------------------------
+    else if (inst_out[6:0] == `OPCODE_FENCE) begin
+
+        op_code = inst_out[6:0];
+        fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
+        // rs_1, rs_2, rd, imm intentionally left at their zero
+        // defaults above — FENCE's rd/rs1/imm fields encode
+        // predecessor/successor ordering bits in real hardware,
+        // but this pipeline has no reordering for them to control.
 
     end
 

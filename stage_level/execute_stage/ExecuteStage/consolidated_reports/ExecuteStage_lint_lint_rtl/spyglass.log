@@ -1,4 +1,4 @@
-SpyGlass run started at 08:44:16 AM on Jul 17 2026 
+SpyGlass run started at 01:55:01 PM on Aug 28 2026 
 
 SpyGlass Predictive Analyzer(R) - Version SpyGlass_vU-2023.03-SP2
 Synopsys TestMAX(TM)
@@ -1889,8 +1889,20 @@ Version of Policy 'starc2002': SpyGlass_vU-2023.03-SP2
 
 
 INFO [326]    SpyGlass Design Database './ExecuteStage/ExecuteStage/.SG_SaveRestoreDB' can not be restored because:
-              Following design files/directories have been modified since design save
-    ExecuteStage.sv
+              Following Design Source related options differ from what was
+              specified during design save.
+-------------------------------------------------------------------------------
+Options          Save Value                     Restore Value                 
+-------------------------------------------------------------------------------
+<Verilog Files>  ../../block_level/header_files/header.vh ../../block_level/header_files/header.vh
+                 ExecuteStage.sv                PcSrcCtrlUnit.v               
+                                                AluUnit.v                     
+                                                LsbClear.v                    
+                                                DataBus_AXI4Lite.v            
+                                                MulDivUnit.v                  
+                                                ResultMux.v                   
+                                                ExecuteStage.sv               
+-------------------------------------------------------------------------------
 
               Saving Database again
 Loading perl file for 'Audits' policy from path: /mnt/tools/SynopsysTools/Spyglass/spyglass/U-2023.03-SP2/SPYGLASS_HOME/policies/Audits/Audits-policy.pl
@@ -2006,6 +2018,13 @@ Total Rules Enabled Only For Save : 30
              -strict=W342,W343 \
              -treat_latch_as_combinational=yes \
              -64bit  \
+             ../../block_level/header_files/header.vh \
+             PcSrcCtrlUnit.v \
+             AluUnit.v \
+             LsbClear.v \
+             DataBus_AXI4Lite.v \
+             MulDivUnit.v \
+             ResultMux.v \
              ExecuteStage.sv
 
 ##verbosity level   : 2
@@ -2017,14 +2036,21 @@ Total Rules Enabled Only For Save : 30
 ;	setenv SPYGLASS_DW_PATH /mnt/tools/SynopsysTools/Spyglass/spyglass/U-2023.03-SP2/SPYGLASS_HOME/dw_support
 ;	/mnt/tools/SynopsysTools/Spyglass/spyglass/U-2023.03-SP2/SPYGLASS_HOME/bin/spyglass  -batch -project ExecuteStage.prj -goal lint/lint_rtl -64bit
 ##spyglass_run.csh ends
-##files    : ExecuteStage.sv 
+##files    : ../../block_level/header_files/header.vh \
+             PcSrcCtrlUnit.v \
+             AluUnit.v \
+             LsbClear.v \
+             DataBus_AXI4Lite.v \
+             MulDivUnit.v \
+             ResultMux.v \
+             ExecuteStage.sv
 
  Reading sgdc file "ExecuteStage.sgdc" ...
 Performing unification checks on SGDC... done
 
 INFO [76]    Using './ExecuteStage/ExecuteStage/WORK/64' as the Work Directory for 64bit precompiled dump.
 Checking Rule SGDC_power_est29 (Rule 1 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.00s, Memory = 16.0K)
+Checking Rule PECHECK04 (Rule 2 of total 292) .... done (Time = 0.00s, Memory = 24.0K)
 Checking Rule PECHECK18 (Rule 3 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PEMVDD01 (Rule 4 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PrecompileLibCheck01 (Rule 5 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2071,8 +2097,8 @@ Checking Rule SGDC_libgroup04 (Rule 45 of total 292) .... done (Time = 0.00s, Me
 Checking Rule SGDC_power_data01 (Rule 46 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
 Checking Rule SGDC_ungroup01 (Rule 47 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port06 (Rule 48 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
-Checking Rule SGDC_abstract_port14 (Rule 49 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
-Checking Rule SGDC_abstract_port15 (Rule 50 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+Checking Rule SGDC_abstract_port14 (Rule 49 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+Checking Rule SGDC_abstract_port15 (Rule 50 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
 Checking Rule SGDC_abstract_port18 (Rule 51 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule sdc_init_rule (Rule 52 of total 292) .... done (Time = 0.00s, Memory = 48.0K)
 Checking Rule CMD_ignorelibs01 (Rule 53 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2092,19 +2118,26 @@ Checking Rule W421 (Rule 66 of total 292) .... done (Time = 0.00s, Memory = 0.0K
 Checking Rule STARC05-2.1.6.5 (Rule 67 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportStopSummary (Rule 68 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportIgnoreSummary (Rule 69 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis started: 2 sec, 9.13 sec, 503232 KB, 1440936 KB
-##SGDEBUG [BENCHMARK_INCR]: Analysis started: 2 sec, 9.13 sec, 503232 KB, 1440936 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis started: 2 sec, 3.72 sec, 503236 KB, 1440944 KB
+##SGDEBUG [BENCHMARK_INCR]: Analysis started: 2 sec, 3.72 sec, 503236 KB, 1440944 KB
+ Analyzing source file "../../block_level/header_files/header.vh" ....
+ Analyzing source file "PcSrcCtrlUnit.v" ....
+ Analyzing source file "AluUnit.v" ....
+ Analyzing source file "LsbClear.v" ....
+ Analyzing source file "DataBus_AXI4Lite.v" ....
+ Analyzing source file "MulDivUnit.v" ....
+ Analyzing source file "ResultMux.v" ....
  Analyzing source file "ExecuteStage.sv" ....
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis finished: 2 sec, 9.14 sec, 570896 KB, 1506852 KB
-##SGDEBUG [BENCHMARK_INCR]: Analysis finished: 0 sec, 0.00 sec, 67664 KB, 65916 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration started: 2 sec, 9.14 sec, 570896 KB, 1506852 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Analysis finished: 2 sec, 3.73 sec, 570908 KB, 1506860 KB
+##SGDEBUG [BENCHMARK_INCR]: Analysis finished: 0 sec, 0.00 sec, 67672 KB, 65916 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration started: 2 sec, 3.73 sec, 570908 KB, 1506860 KB
 ##SGDEBUG [BENCHMARK_INCR]: Elaboration started: 0 sec, 0.00 sec, 0 KB, 0 KB
  Elaborating Top Verilog Design Unit 'ExecuteStage' ..... done
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration finished: 2 sec, 9.14 sec, 636712 KB, 1572404 KB
-##SGDEBUG [BENCHMARK_INCR]: Elaboration finished: 0 sec, 0.00 sec, 65816 KB, 65552 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker started: 2 sec, 9.14 sec, 636712 KB, 1572404 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Elaboration finished: 2 sec, 3.73 sec, 636692 KB, 1572412 KB
+##SGDEBUG [BENCHMARK_INCR]: Elaboration finished: 0 sec, 0.00 sec, 65784 KB, 65552 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker started: 2 sec, 3.73 sec, 636692 KB, 1572412 KB
 ##SGDEBUG [BENCHMARK_INCR]: RTL Semantic Checker started: 0 sec, 0.00 sec, 0 KB, 0 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker finished: 2 sec, 9.14 sec, 636712 KB, 1572404 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: RTL Semantic Checker finished: 2 sec, 3.73 sec, 636692 KB, 1572412 KB
 ##SGDEBUG [BENCHMARK_INCR]: RTL Semantic Checker finished: 0 sec, 0.00 sec, 0 KB, 0 KB
 Checking Rule ElabSummary (Rule 70 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule ReportCheckDataSummary (Rule 71 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2125,16 +2158,16 @@ Checking Rule HdlLibDuCheck (Rule 79 of total 292) .... done (Time = 0.00s, Memo
 Checking Rule RtlDesignInfo (Rule 80 of total 292)
 ##SGDEBUG [BENCHMARK_DATA]: Number of RTL Design Units = 7
 ##SGDEBUG: RTL statistics for Verilog design units:
-##SGDEBUG[BENCHMARK_DATA]: RTL Ports = 108 1335 55
-##SGDEBUG[BENCHMARK_DATA]: RTL Insts = 24
-##SGDEBUG[BENCHMARK_DATA]: RTL Nets = 44 930 31
-##SGDEBUG[BENCHMARK_DATA]: RTL Terms = 95 799 32
+##SGDEBUG[BENCHMARK_DATA]: RTL Ports = 112 1344 56
+##SGDEBUG[BENCHMARK_DATA]: RTL Insts = 28
+##SGDEBUG[BENCHMARK_DATA]: RTL Nets = 47 938 32
+##SGDEBUG[BENCHMARK_DATA]: RTL Terms = 105 806 33
 
 ##SGDEBUG: NOTE: Following estimated data is applicable for structural designs only.
 ##SGDEBUG:     In case of RTL designs, this data may differ significantly from the actual figure.
 ##SGDEBUG[BENCHMARK_DATA]: Estimated Flat Insts = 6
-##SGDEBUG[BENCHMARK_DATA]: Estimated Flat Nets = 225
-##SGDEBUG[BENCHMARK_DATA]: Estimated Flat Terms = 799
+##SGDEBUG[BENCHMARK_DATA]: Estimated Flat Nets = 231
+##SGDEBUG[BENCHMARK_DATA]: Estimated Flat Terms = 806
 ##SGDEBUG[BENCHMARK_DATA]: Estimated Flat Paths = 1
  .... done (Time = 0.00s, Memory = 8.0K)
 Checking Rule W339a (Rule 81 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2142,7 +2175,7 @@ Checking Rule W416 (Rule 82 of total 292) .... done (Time = 0.00s, Memory = 0.0K
 Checking Rule mixedsenselist (Rule 83 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule W110a (Rule 84 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Pragma_setupa (Rule 85 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule _deltaDelay (Rule 86 of total 292) .... done (Time = 0.00s, Memory = -24.0K)
+Checking Rule _deltaDelay (Rule 86 of total 292) .... done (Time = 0.00s, Memory = -32.0K)
 Checking Rule _deltaDelay (Rule 87 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule preReq_ConsCase (Rule 88 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule CheckCelldefine (Rule 89 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2151,7 +2184,7 @@ Checking Rule SGDC_waive26 (Rule 91 of total 292) .... done (Time = 0.00s, Memor
 Checking Rule SGDC_waive27 (Rule 92 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive29 (Rule 93 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.3.1.5b (Rule 94 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule STARC05-2.3.3.1 (Rule 95 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
+Checking Rule STARC05-2.3.3.1 (Rule 95 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.3.3.1 (Rule 96 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-2.11.3.1 (Rule 97 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule Prereqs_STARC05-1.6.2.1 (Rule 98 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2233,7 +2266,7 @@ Checking ELABDU Rules for designUnit ExecuteStage
     Checking Rule W528 (Rule 173 of total 292) .... done (Time = 0.00s, Memory = 544.0K)
     Checking Rule Prereqs_Usage (Rule 174 of total 292) .... done (Time = 0.00s, Memory = -16.0K)
     Checking Rule Prereqs_ConstantInput-ML (Rule 175 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
-    Checking Rule ReportPortInfo-ML (Rule 176 of total 292) .... done (Time = 0.00s, Memory = 8.0K)
+    Checking Rule ReportPortInfo-ML (Rule 176 of total 292) .... done (Time = 0.01s, Memory = 8.0K)
     Checking Rule Prereqs_ReportPortInfo-ML (Rule 177 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule Prereqs_ReportPortInfo-ML (Rule 178 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule Prereqs_Elab_Hier_Dialog (Rule 179 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2344,7 +2377,7 @@ Checking ELABDU Rules for designUnit AluUnit
     Checking Rule W416 (Rule 150 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W352 (Rule 151 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W362 (Rule 152 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W415a (Rule 153 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+    Checking Rule W415a (Rule 153 of total 292) .... done (Time = 0.01s, Memory = 0.0K)
     Checking Rule W486 (Rule 154 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W499 (Rule 155 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W502 (Rule 156 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2545,7 +2578,7 @@ Checking ELABDU Rules for designUnit MulDivUnit
     Checking Rule W416 (Rule 150 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W352 (Rule 151 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W362 (Rule 152 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-    Checking Rule W415a (Rule 153 of total 292) .... done (Time = 0.00s, Memory = -32.0K)
+    Checking Rule W415a (Rule 153 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W486 (Rule 154 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W499 (Rule 155 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
     Checking Rule W502 (Rule 156 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2656,42 +2689,42 @@ Checking Rule SGDC_waive24 (Rule 186 of total 292) .... done (Time = 0.00s, Memo
 Checking Rule SGDC_waive25 (Rule 187 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive31 (Rule 188 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_waive35 (Rule 189 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis started: 2 sec, 9.44 sec, 638920 KB, 1573300 KB
-##SGDEBUG [BENCHMARK_INCR]: Synthesis started: 0 sec, 0.30 sec, 2208 KB, 896 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis started: 2 sec, 4.03 sec, 638908 KB, 1574204 KB
+##SGDEBUG [BENCHMARK_INCR]: Synthesis started: 0 sec, 0.31 sec, 2216 KB, 1792 KB
  Synthesizing module: ResultMux (elaborated name: ResultMux) ... (Module 1 of total 7)  done 
-     (Memory Used = -135056.0K(incr), 573792.0K(tot), Cpu Time = 0.00s(incr))
+     (Memory Used = -135048.0K(incr), 573796.0K(tot), Cpu Time = 0.00s(incr))
  Synthesizing module: MulDivUnit (elaborated name: MulDivUnit) ... (Module 2 of total 7)  done 
-     (Memory Used = -131352.0K(incr), 573856.0K(tot), Cpu Time = 0.04s(incr))
+     (Memory Used = -131344.0K(incr), 573868.0K(tot), Cpu Time = 0.04s(incr))
  Synthesizing module: DataBus_AXI4Lite (elaborated name: DataBus_AXI4Lite) ... (Module 3 of total 7)  done 
-     (Memory Used = 16.0K(incr), 573896.0K(tot), Cpu Time = 0.01s(incr))
+     (Memory Used = 16.0K(incr), 573908.0K(tot), Cpu Time = 0.01s(incr))
  Synthesizing module: LsbClear (elaborated name: LsbClear) ... (Module 4 of total 7)  done 
-     (Memory Used = 0.0K(incr), 573904.0K(tot), Cpu Time = 0.00s(incr))
+     (Memory Used = 0.0K(incr), 573908.0K(tot), Cpu Time = 0.00s(incr))
  Synthesizing module: AluUnit (elaborated name: AluUnit) ... (Module 5 of total 7)  done 
-     (Memory Used = 16.0K(incr), 573920.0K(tot), Cpu Time = 0.01s(incr))
+     (Memory Used = 272.0K(incr), 574188.0K(tot), Cpu Time = 0.01s(incr))
  Synthesizing module: PcSrcCtrlUnit (elaborated name: PcSrcCtrlUnit) ... (Module 6 of total 7)  done 
-     (Memory Used = 0.0K(incr), 573944.0K(tot), Cpu Time = 0.00s(incr))
+     (Memory Used = 0.0K(incr), 574212.0K(tot), Cpu Time = 0.00s(incr))
  Synthesizing module: ExecuteStage (elaborated name: ExecuteStage) ... (Module 7 of total 7)  done 
-     (Memory Used = 264.0K(incr), 574216.0K(tot), Cpu Time = 0.00s(incr))
+     (Memory Used = 8.0K(incr), 574220.0K(tot), Cpu Time = 0.00s(incr))
  Synthesis completed.
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis completed: 2 sec, 9.51 sec, 574736 KB, 1704404 KB
-##SGDEBUG [BENCHMARK_INCR]: Synthesis completed: 0 sec, 0.07 sec, -64184 KB, 131104 KB
-Checking Rule InferBlackBox (Rule 190 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Synthesis completed: 3 sec, 4.10 sec, 574740 KB, 1705308 KB
+##SGDEBUG [BENCHMARK_INCR]: Synthesis completed: 1 sec, 0.07 sec, -64168 KB, 131104 KB
+Checking Rule InferBlackBox (Rule 190 of total 292) .... done (Time = 0.01s, Memory = 8.0K)
 ##SGDEBUG [BENCHMARK_DATA]: Number of NOM Modules = 7
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances = 3182
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Nets = 4891
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Terminals = 18623
-##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances per Module (max and avg) = 2205, 454
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances = 3230
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Nets = 4947
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Terminals = 18733
+##SGDEBUG [BENCHMARK_DATA]: Number of NOM Instances per Module (max and avg) = 2235, 461
 Checking Rule checkCMD_mthresh (Rule 191 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM started: 2 sec, 9.51 sec, 574736 KB, 1704404 KB
-##SGDEBUG [BENCHMARK_INCR]: Saving NOM started: 0 sec, 0.00 sec, 0 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM started: 3 sec, 4.10 sec, 574748 KB, 1705308 KB
+##SGDEBUG [BENCHMARK_INCR]: Saving NOM started: 0 sec, 0.00 sec, 8 KB, 0 KB
 
 INFO [234]    Saving design database in directory './ExecuteStage/ExecuteStage/.SG_SaveRestoreDB/autogenerated__default_snapshot' ...
               done
 
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM completed: 3 sec, 9.51 sec, 632120 KB, 1724924 KB
-##SGDEBUG [BENCHMARK_INCR]: Saving NOM completed: 1 sec, 0.01 sec, 57384 KB, 20520 KB
-     (Memory Used = 57384.0K(incr), 632120.0K(tot), Cpu Time = 0.02s(incr))
-Checking Rule SGDC_waive37 (Rule 192 of total 292) .... done (Time = 0.00s, Memory = 120.0K)
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Saving NOM completed: 3 sec, 4.11 sec, 632140 KB, 1725828 KB
+##SGDEBUG [BENCHMARK_INCR]: Saving NOM completed: 0 sec, 0.01 sec, 57392 KB, 20520 KB
+     (Memory Used = 57392.0K(incr), 632140.0K(tot), Cpu Time = 0.00s(incr))
+Checking Rule SGDC_waive37 (Rule 192 of total 292) .... done (Time = 0.00s, Memory = -96.0K)
 Checking Rule Txv_SvaSetup01 for module ResultMux (Rule 193 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule PESVASETUP01 for module ResultMux (Rule 194 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule _cdc_save_license01 for module ResultMux (Rule 195 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2815,37 +2848,37 @@ Checking Rule ReportUngroup (Rule 225 of total 292) .... done (Time = 0.00s, Mem
 Checking Rule LINT_portReten (Rule 226 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule SGDC_abstract_port21 (Rule 227 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule InferLatch (Rule 228 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
-Checking Rule UndrivenInTerm-ML (Rule 229 of total 292) .... done (Time = 0.00s, Memory = 32.0K)
+Checking Rule UndrivenInTerm-ML (Rule 229 of total 292) .... done (Time = 0.01s, Memory = 32.0K)
 Checking Rule CheckDelayFlopRacePreReq_2-ML (Rule 230 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: VS rule checking finished...: 3 sec, 10.27 sec, 575456 KB, 1724924 KB
-##SGDEBUG [BENCHMARK_INCR]: VS rule checking finished...: 0 sec, 0.75 sec, -56664 KB, 0 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Elab View Deletion Finished: 3 sec, 10.27 sec, 509744 KB, 1724924 KB
-##SGDEBUG [BENCHMARK_INCR]: Elab View Deletion Finished: 0 sec, 0.00 sec, -65712 KB, 0 KB
-##SGDEBUG [BENCHMARK_ABSOLUTE]: After deleting RTL view: 3 sec, 10.27 sec, 442168 KB, 1724924 KB
-##SGDEBUG [BENCHMARK_INCR]: After deleting RTL view: 0 sec, 0.00 sec, -67576 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: VS rule checking finished...: 3 sec, 4.62 sec, 575476 KB, 1725828 KB
+##SGDEBUG [BENCHMARK_INCR]: VS rule checking finished...: 0 sec, 0.51 sec, -56664 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Elab View Deletion Finished: 3 sec, 4.62 sec, 509780 KB, 1725828 KB
+##SGDEBUG [BENCHMARK_INCR]: Elab View Deletion Finished: 0 sec, 0.00 sec, -65696 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: After deleting RTL view: 3 sec, 4.62 sec, 442196 KB, 1725828 KB
+##SGDEBUG [BENCHMARK_INCR]: After deleting RTL view: 0 sec, 0.00 sec, -67584 KB, 0 KB
 Checking Rule SGDC_assume_path05 (Rule 231 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening started: 3 sec, 10.27 sec, 444344 KB, 1724924 KB
-##SGDEBUG [BENCHMARK_INCR]: Flattening started: 0 sec, 0.00 sec, 2176 KB, 0 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening started: 3 sec, 4.62 sec, 444364 KB, 1725828 KB
+##SGDEBUG [BENCHMARK_INCR]: Flattening started: 0 sec, 0.00 sec, 2168 KB, 0 KB
  Flattening ExecuteStage (.lib instances separately flattened) ....
-     (Memory Used = 3192.0K(incr), 447536.0K(tot), Cpu Time = 0.01s(incr))
+     (Memory Used = 3192.0K(incr), 447556.0K(tot), Cpu Time = 0.01s(incr))
  Flattening completed
-##SGDEBUG [BENCHMARK_DATA]: Number of Flat Instances = 3176
-##SGDEBUG [BENCHMARK_DATA]: Number of Flat Nets = 3983
-##SGDEBUG [BENCHMARK_DATA]: Number of Flat Terms = 16889
+##SGDEBUG [BENCHMARK_DATA]: Number of Flat Instances = 3224
+##SGDEBUG [BENCHMARK_DATA]: Number of Flat Nets = 4031
+##SGDEBUG [BENCHMARK_DATA]: Number of Flat Terms = 17001
 ##SGDEBUG [BENCHMARK_DATA]: Number of Flat Paths = 7
-##SGDEBUG [BENCHMARK_DATA]: Number of Flat Ports = 559
+##SGDEBUG [BENCHMARK_DATA]: Number of Flat Ports = 561
 ##SGDEBUG [BENCHMARK_DATA]: Number of Black-Box Instances = 0
 ##SGDEBUG [BENCHMARK_DATA]: Number of Lib Instances = 0
 ##SGDEBUG [BENCHMARK_DATA]: Number of ILM Instances = 0
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening finished: 3 sec, 10.28 sec, 447536 KB, 1724924 KB
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Flattening finished: 3 sec, 4.63 sec, 447556 KB, 1725828 KB
 ##SGDEBUG [BENCHMARK_INCR]: Flattening finished: 0 sec, 0.01 sec, 3192 KB, 0 KB
 Checking Rule SGDC_set_case_analysis_LC (Rule 232 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule BufClock (Rule 233 of total 292) .... done (Time = 0.00s, Memory = 1576.0K)
-Checking Rule CombLoop (Rule 234 of total 292) .... done (Time = 0.01s, Memory = 992.0K)
+Checking Rule BufClock (Rule 233 of total 292) .... done (Time = 0.00s, Memory = 1584.0K)
+Checking Rule CombLoop (Rule 234 of total 292) .... done (Time = 0.01s, Memory = 984.0K)
 Checking Rule STARC05-2.5.1.2 (Rule 235 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-1.3.1.3 (Rule 236 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule STARC05-1.4.3.4 (Rule 237 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
-Checking Rule FlopClockConstant (Rule 238 of total 292) .... done (Time = 0.00s, Memory = 16.0K)
+Checking Rule FlopClockConstant (Rule 238 of total 292) .... done (Time = 0.00s, Memory = 24.0K)
 Checking Rule FlopSRConst (Rule 239 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule FlopEConst (Rule 240 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 Checking Rule checkPinConnectedToSupply (Rule 241 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
@@ -2858,12 +2891,12 @@ Checking Rule AnalyzeBBox (Rule 247 of total 292) .... done (Time = 0.00s, Memor
 Checking Rule ReportCheckDataSummary (Rule 71 of total 292) .... done (Time = 0.00s, Memory = 0.0K)
 
 Generating data for Console...
-##SGDEBUG [PEAK_VMSIZE_END_RULE]: 1724924 KB for entire run at 'Saving NOM completed' stage
+##SGDEBUG [PEAK_VMSIZE_END_RULE]: 1725828 KB for entire run at 'Saving NOM completed' stage
 ##SGDEBUG [PEAK_SWAP_MEMORY_END_RULE]: 0 KB for entire run
-##SGDEBUG [VMPEAK_MEMORY]: 1724924 KB for entire run
-##SGDEBUG [PEAK_RSS_MEMORY]: 715576 KB for entire run
-##SGDEBUG [BENCHMARK_ABSOLUTE]: Rule checking finished: 3 sec, 10.34 sec, 446224 KB, 1724924 KB
-##SGDEBUG [BENCHMARK_INCR]: Rule checking finished: 0 sec, 0.06 sec, -1312 KB, 0 KB
+##SGDEBUG [VMPEAK_MEMORY]: 1725828 KB for entire run
+##SGDEBUG [PEAK_RSS_MEMORY]: 716592 KB for entire run
+##SGDEBUG [BENCHMARK_ABSOLUTE]: Rule checking finished: 3 sec, 4.68 sec, 446260 KB, 1725828 KB
+##SGDEBUG [BENCHMARK_INCR]: Rule checking finished: 0 sec, 0.06 sec, -1296 KB, 0 KB
 
 
 =====================================================================================
@@ -6998,7 +7031,6 @@ Generating data for Console...
  BufClock                       openmore        Yes            0 FLATDU2_WL     -               
  InferLatch                     openmore        Yes            0 VSTOPDU        -               
  Prereqs_InferLatch   (Verilog) openmore        Yes            0 ELABDU         -               
- WRN_1464             (Verilog) SpyGlass        Yes            1 SETUP          -               
  ElabSummary                    SpyGlass        Yes            1 SETUP          -               
  DetectTopDesignUnits           SpyGlass        Yes            1 RTLALLDULIST   -               
 -------------------------------------------------------------------------------------
@@ -7013,7 +7045,7 @@ Results Summary:
 ---------------------------------------------------------------------------------------------
    Goal Run           :      lint/lint_rtl
    Command-line read  :      0 error,      0 warning,      0 information message 
-   Design Read        :      0 error,      1 warning,      2 information messages
+   Design Read        :      0 error,      0 warning,      2 information messages
       Found 1 top module:
          ExecuteStage   (file: ExecuteStage.sv)
 
@@ -7021,10 +7053,10 @@ Results Summary:
    SGDC Checks        :      0 error,      0 warning,      0 information message 
    Policy starc2005   :      0 error,      1 warning,      0 information message 
    -------------------------------------------------------------------------------------
-   Total              :      0 error,      2 warnings,     2 information messages
+   Total              :      0 error,      1 warning,      2 information messages
 
-  Total Number of Generated Messages     :         4 (0 error, 2 warnings, 2 Infos)
-  Number of Reported Messages            :         4 (0 error, 2 warnings, 2 Infos)
+  Total Number of Generated Messages     :         3 (0 error, 1 warning, 2 Infos)
+  Number of Reported Messages            :         3 (0 error, 1 warning, 2 Infos)
 
 ---------------------------------------------------------------------------------------------
 
@@ -7073,13 +7105,13 @@ Results Summary:
 ---------------------------------------------------------------------------------------------------
    Goal Violation Summary:
        Waived   Messages:                      0 Errors,      0 Warnings,      0 Infos
-       Reported Messages:         0 Fatals,    0 Errors,      2 Warnings,      2 Infos
+       Reported Messages:         0 Fatals,    0 Errors,      1 Warnings,      2 Infos
 ---------------------------------------------------------------------------------------------------
    
 ---------------------------------------------------------------------------------------------------
  
 SpyGlass Exit Code 0 (Rule-checking completed with warnings)
-SpyGlass total run-time is 00:00:27 (27 secs)
-SpyGlass total goal run-time is 00:00:10 (10 secs)
+SpyGlass total run-time is 00:00:09 (9 secs)
+SpyGlass total goal run-time is 00:00:05 (5 secs)
 SpyGlass total cpu-time is 3 secs
-SpyGlass run completed at 08:44:43 AM on Jul 17 2026
+SpyGlass run completed at 01:55:10 PM on Aug 28 2026

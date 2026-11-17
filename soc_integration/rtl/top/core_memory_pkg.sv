@@ -25,7 +25,7 @@
 // for the exact block to paste in). If core_memory_pkg.sv is compiled in a
 // context where soc_defines.vh is not already `included elsewhere in your
 // filelist ahead of this file, add that `include here explicitly:
-// `include "soc_defines.vh"
+`include "soc_defines.vh"
 
 package core_memory_pkg;
 
@@ -110,15 +110,21 @@ package core_memory_pkg;
   // ---------------------------------------------------------------------
   // axi_lite_xbar configuration struct (axi_pkg::xbar_cfg_t).
   //
-  // Field list and order VERIFIED against upstream src/axi_pkg.sv
-  // (13 fields total -- note PipelineStages, easy to miss since it's
-  // absent from the axi_lite_xbar.md doc table but present in the
-  // actual struct definition):
+  // Field list and order VERIFIED against this repo's vendored
+  // rtl/bus/axi_pkg.sv::xbar_cfg_t (12 fields total):
   //
   //   NoSlvPorts, NoMstPorts, MaxMstTrans, MaxSlvTrans, FallThrough,
-  //   LatencyMode, PipelineStages, AxiIdWidthSlvPorts, AxiIdUsedSlvPorts,
+  //   LatencyMode, AxiIdWidthSlvPorts, AxiIdUsedSlvPorts,
   //   UniqueIds, AxiAddrWidth, AxiDataWidth, NoAddrRules
   //
+  // NOTE (fixed 2026-09-05): a prior version of this file listed a
+  // 13-field struct including PipelineStages, likely written against
+  // a different/newer axi_pkg release. PipelineStages is not a member
+  // of xbar_cfg_t in this repo's vendored axi_pkg.sv (see line 395) and
+  // caused a VCS elaboration failure, cascading into 9 "cannot find
+  // cell" errors downstream. Latency here is fully governed by
+  // LatencyMode (CUT_ALL_AX); this axi_pkg version has no separate
+  // pipeline-depth field.
   // AxiIdWidthSlvPorts / AxiIdUsedSlvPorts / UniqueIds: not used by the
   // AXI-Lite crossbar (no ID field exists in AXI-Lite) -- set to 0 per
   // upstream axi_lite_xbar.md guidance ("Not used... set default: '0").
@@ -131,7 +137,6 @@ package core_memory_pkg;
                                              // from the AXI-Lite-to-APB bridge FSM)
     FallThrough:        1'b0,               // recommended default
     LatencyMode:        axi_pkg::CUT_ALL_AX,// recommended default (2-cycle latency on AW/AR)
-    PipelineStages:     0,                  // no extra multicut stages for now
     AxiIdWidthSlvPorts: 0,                  // unused by AXI-Lite
     AxiIdUsedSlvPorts:  0,                  // unused by AXI-Lite
     UniqueIds:          1'b0,               // unused by AXI-Lite

@@ -17,6 +17,7 @@
 `define OPCODE_JAL         7'b1101111
 `define OPCODE_JALR        7'b1100111
 `define OPCODE_SYSTEM      7'b1110011
+`define OPCODE_FENCE       7'b0001111
 
 `define OPCODE_DEFAULT     7'b0000000
 
@@ -190,6 +191,12 @@
 `define ADDR_MTVAL     12'h343
 `define ADDR_MIP       12'h344
 
+// -- NEW: Zicsr performance counters (RV32 low/high pairs) --
+`define ADDR_MCYCLE     12'hB00
+`define ADDR_MCYCLEH    12'hB80
+`define ADDR_MINSTRET   12'hB02
+`define ADDR_MINSTRETH  12'hB82
+
 // ============================================================
 // MSTATUS BIT INDICES
 //=============================================================
@@ -255,6 +262,7 @@
 // Word write
 `define WSTRB_WORD       4'b1111
 
+
 //============================================================
 // Prefetch Buffer Parameters
 //============================================================
@@ -262,6 +270,5 @@
 `define DATA_WIDTH          32
 `define PREFETCH_DEPTH      4
 `define PREFETCH_PTR_WIDTH  2
-
 
 `endif

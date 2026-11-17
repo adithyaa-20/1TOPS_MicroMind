@@ -2,7 +2,7 @@
 Module : ControlUnit
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.97  97.79  96.67 100.00 --      93.44 --     
+ 92.72  93.48  93.55 100.00 --      83.87 --     
 
 Source File(s) : 
 
@@ -11,7 +11,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                     
- 96.97  97.79  96.67 100.00 --      93.44 --     tb_top.dut.u_ControlUnit 
+ 92.72  93.48  93.55 100.00 --      83.87 --     tb_top.dut.u_ControlUnit 
 
 
 
@@ -19,8 +19,8 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : ControlUnit
 
              Line No.   Total   Covered  Percent
-TOTAL                      181      177    97.79
-ALWAYS             30      181      177    97.79
+TOTAL                      184      172    93.48
+ALWAYS             30      184      172    93.48
 
 29                          // default values
 30         1/1              mem_wr     = 1'b0;
@@ -85,8 +85,8 @@ ALWAYS             30      181      177    97.79
 89         1/1                              result_src = `RESULT_ALU;
 90                                      end
 91         1/1                          else if (fn_7 == `FUNCT7_MEXT) begin
-92         1/1                              alu_ctrl   = `ALU_MULSU;
-93         1/1                              result_src = `RESULT_MD;
+92         0/1     ==>                      alu_ctrl   = `ALU_MULSU;
+93         0/1     ==>                      result_src = `RESULT_MD;
 94                                      end
 95                                      else begin
 96         1/1                                  result_src = `RESULT_ALU;
@@ -119,8 +119,8 @@ ALWAYS             30      181      177    97.79
 123        1/1                              result_src = `RESULT_MD;
 124                                     end
 125                                     else begin
-126        0/1     ==>                          result_src = `RESULT_ALU;
-127        0/1     ==>                          alu_ctrl = `ALU_DEFAULT;
+126        1/1                                  result_src = `RESULT_ALU;
+127        1/1                                  alu_ctrl = `ALU_DEFAULT;
 128                                     end
 129                                 end
 130                     
@@ -134,8 +134,8 @@ ALWAYS             30      181      177    97.79
 138        1/1                              result_src = `RESULT_MD;
 139                                     end
 140        1/1                          else if (fn_7 == `FUNCT7_ALT) begin
-141        1/1                              alu_ctrl   = `ALU_SRA;
-142        1/1                              result_src = `RESULT_ALU;
+141        0/1     ==>                      alu_ctrl   = `ALU_SRA;
+142        0/1     ==>                      result_src = `RESULT_ALU;
 143                                     end
 144                                     else begin
 145        1/1                                  result_src = `RESULT_ALU;
@@ -192,7 +192,7 @@ ALWAYS             30      181      177    97.79
 195        1/1                  fn_3_id    = fn_3;
 196                     
 197        1/1                  case (fn_3)
-198        1/1                      `FUNCT3_0: alu_ctrl = `ALU_ADDI;
+198        0/1     ==>              `FUNCT3_0: alu_ctrl = `ALU_ADDI;
 199        1/1                      `FUNCT3_1: alu_ctrl = `ALU_SLLI;
 200        1/1                      `FUNCT3_2: alu_ctrl = `ALU_SLTI;
 201        1/1                      `FUNCT3_3: alu_ctrl = `ALU_SLTIU;
@@ -226,8 +226,8 @@ ALWAYS             30      181      177    97.79
 228        1/1                  case (fn_3)
 229        1/1                      `FUNCT3_0: alu_ctrl = `ALU_LB;
 230        1/1                      `FUNCT3_1: alu_ctrl = `ALU_LH;
-231        1/1                      `FUNCT3_2: alu_ctrl = `ALU_LW;
-232        1/1                      `FUNCT3_4: alu_ctrl = `ALU_LBU;
+231        0/1     ==>              `FUNCT3_2: alu_ctrl = `ALU_LW;
+232        0/1     ==>              `FUNCT3_4: alu_ctrl = `ALU_LBU;
 233        1/1                      `FUNCT3_5: alu_ctrl = `ALU_LHU;
 234        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
 235                             endcase
@@ -264,7 +264,7 @@ ALWAYS             30      181      177    97.79
 266        1/1                      `FUNCT3_0: alu_ctrl = `ALU_BEQ;
 267        1/1                      `FUNCT3_1: alu_ctrl = `ALU_BNE;
 268        1/1                      `FUNCT3_4: alu_ctrl = `ALU_BLT;
-269        1/1                      `FUNCT3_5: alu_ctrl = `ALU_BGE;
+269        0/1     ==>              `FUNCT3_5: alu_ctrl = `ALU_BGE;
 270        1/1                      `FUNCT3_6: alu_ctrl = `ALU_BLTU;
 271        1/1                      `FUNCT3_7: alu_ctrl = `ALU_BGEU;
 272        1/1                      default:   alu_ctrl = `ALU_DEFAULT;
@@ -314,14 +314,20 @@ ALWAYS             30      181      177    97.79
 316        0/1     ==>               alu_ctrl = `ALU_DEFAULT;
 317                             end
 318                         end
+319                     
+320                         // FENCE 
+321        1/1              else if (op_code == `OPCODE_FENCE) begin
+322        0/1     ==>          op_code_id = op_code;
+323        0/1     ==>          fn_3_id    = fn_3;
+324                         end
                         MISSING_ELSE
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : ControlUnit
 
                Total   Covered  Percent
-Conditions         60       58    96.67
-Logical            60       58    96.67
+Conditions         62       58    93.55
+Logical            62       58    93.55
 Non-Logical         0        0
 Event               0        0
 
@@ -387,7 +393,7 @@ Event               0        0
 
 -1- Status
  0  Covered
- 1  Covered
+ 1  Not Covered
 
  LINE       102
  EXPRESSION (fn_7 == 7'b0)
@@ -418,7 +424,7 @@ Event               0        0
             -------1------
 
 -1- Status
- 0  Not Covered
+ 0  Covered
  1  Covered
 
  LINE       132
@@ -443,7 +449,7 @@ Event               0        0
 
 -1- Status
  0  Covered
- 1  Covered
+ 1  Not Covered
 
  LINE       151
  EXPRESSION (fn_7 == 7'b0)
@@ -565,6 +571,14 @@ Event               0        0
  0  Not Covered
  1  Covered
 
+ LINE       321
+ EXPRESSION (op_code == 7'b0001111)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : ControlUnit
                 Total Covered Percent 
@@ -600,8 +614,8 @@ imm_src[2:0]    Yes    Yes         Yes         OUTPUT
 -------------------------------------------------------------------------------
 Branch Coverage for Module : ControlUnit
          Line No. Total Covered Percent 
-Branches          61    57      93.44   
-IF       43       61    57      93.44   
+Branches          62    52      83.87   
+IF       43       62    52      83.87   
 
 
 43             if (op_code == `OPCODE_RTYPE) begin
@@ -977,73 +991,82 @@ IF       43       61    57      93.44
 316                     alu_ctrl = `ALU_DEFAULT;
 317                end
 318            end
+319        
+320            // FENCE 
+321            else if (op_code == `OPCODE_FENCE) begin
+                    -36-  
+322                op_code_id = op_code;
+                   ==>
+323                fn_3_id    = fn_3;
+324            end
                MISSING_ELSE
                ==>
 
 Branches:
 
--1- -2-             -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- -18- -19- -20- -21- -22-            -23- -24- -25- -26-    -27- -28-    -29- -30-    -31- -32- -33- -34- -35- Status      
-1   3'b000          1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b000          0   1   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b000          0   0   1   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b000          0   0   0   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b001          -   -   -   1   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b001          -   -   -   0   1   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b001          -   -   -   0   0   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b010          -   -   -   -   -   1   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b010          -   -   -   -   -   0   1   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b010          -   -   -   -   -   0   0   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b011          -   -   -   -   -   -   -   1    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b011          -   -   -   -   -   -   -   0    1    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b011          -   -   -   -   -   -   -   0    0    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b100          -   -   -   -   -   -   -   -    -    1    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b100          -   -   -   -   -   -   -   -    -    0    1    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b100          -   -   -   -   -   -   -   -    -    0    0    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Not Covered 
-1   3'b101          -   -   -   -   -   -   -   -    -    -    -    1    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    1    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    0    1    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    0    0    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    1    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    1    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    0    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    1    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    1    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    0    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-1   MISSING_DEFAULT -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    Not Covered 
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b000          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b001          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b010          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b011          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b100          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          1    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          0    1    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          0    0    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b110          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b111          -    -    -    -       -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    MISSING_DEFAULT -    -    -    -       -    -       -    -       -    -    -    -    -    Not Covered 
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b000  -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b001  -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b010  -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b100  -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b101  -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    default -    -       -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b000  -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b001  -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b010  -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    default -    -       -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b000  -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b001  -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b100  -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b101  -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b110  -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b111  -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    default -    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       1    -    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    1    -    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    1    -    -    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    1    1    Covered     
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    1    0    Not Covered 
-0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    0    -    Covered     
+-1- -2-             -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- -18- -19- -20- -21- -22-            -23- -24- -25- -26-    -27- -28-    -29- -30-    -31- -32- -33- -34- -35- -36- Status      
+1   3'b000          1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b000          0   1   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b000          0   0   1   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b000          0   0   0   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b001          -   -   -   1   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b001          -   -   -   0   1   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b001          -   -   -   0   0   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b010          -   -   -   -   -   1   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b010          -   -   -   -   -   0   1   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Not Covered 
+1   3'b010          -   -   -   -   -   0   0   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b011          -   -   -   -   -   -   -   1    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b011          -   -   -   -   -   -   -   0    1    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b011          -   -   -   -   -   -   -   0    0    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b100          -   -   -   -   -   -   -   -    -    1    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b100          -   -   -   -   -   -   -   -    -    0    1    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b100          -   -   -   -   -   -   -   -    -    0    0    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    1    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    1    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    0    1    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Not Covered 
+1   3'b101          -   -   -   -   -   -   -   -    -    -    -    0    0    0    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    1    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    1    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b110          -   -   -   -   -   -   -   -    -    -    -    -    -    -    0    0    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    1    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    1    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   3'b111          -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    0    0    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+1   MISSING_DEFAULT -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    -    -               -    -    -    -       -    -       -    -       -    -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b000          -    -    -    -       -    -       -    -       -    -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b001          -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b010          -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b011          -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b100          -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          1    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          0    1    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b101          0    0    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b110          -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    3'b111          -    -    -    -       -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    1    MISSING_DEFAULT -    -    -    -       -    -       -    -       -    -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b000  -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b001  -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b010  -    -       -    -       -    -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b100  -    -       -    -       -    -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    3'b101  -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    1    default -    -       -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b000  -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b001  -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    3'b010  -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       1    default -    -       -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b000  -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b001  -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b100  -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b101  -    -    -    -    -    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b110  -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    3'b111  -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       1    default -    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       1    -    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    1    -    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    1    -    -    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    1    1    -    Covered     
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    1    0    -    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    0    -    1    Not Covered 
+0   -               -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    -    -    0    -               -    -    0    -       0    -       0    -       0    0    0    0    -    0    Covered     
 
 
 -------------------------------------------------------------------------------
@@ -1054,25 +1077,25 @@ Module Instance : tb_top.dut.u_ControlUnit
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.97  97.79  96.67 100.00 --      93.44 --     
+ 92.72  93.48  93.55 100.00 --      83.87 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 96.97  97.79  96.67 100.00 --      93.44 --     
+ 92.72  93.48  93.55 100.00 --      83.87 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
- 96.97  97.79  96.67 100.00 --      93.44 --     ControlUnit 
+ 92.72  93.48  93.55 100.00 --      83.87 --     ControlUnit 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 99.49 --     --      99.49 --     --     --     dut  
+ 99.50 --     --      99.50 --     --     --     dut  
 
 
 Subtrees :
@@ -1085,298 +1108,269 @@ no children
 -------------------------------------------------------------------------------
 Since this is the module's only instance, the coverage report is the same as for the module.
 ===============================================================================
-Module : InstructionDecoder_assertion
+Module : cu_assertions
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.01 --     --      99.01 --     --     --     
+ 94.13 --      93.18  98.31 --     --      90.91 
 
 Source File(s) : 
 
-/home/tops/1TOPS_MicroMind/stage_level/decode_stage/../../block_level/inst_decoder/InstructionDecoder_assertion.sv
+/home/tops/1TOPS_MicroMind/stage_level/decode_stage/../../block_level/control_unit/ControlUnit_assertion.sv
 
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
- 99.01 --     --      99.01 --     --     --     tb_top.dut.u_id_sva 
+ 94.13 --      93.18  98.31 --     --      90.91 tb_top.dut.u_cu_sva 
 
 
 
 -------------------------------------------------------------------------------
-Toggle Coverage for Module : InstructionDecoder_assertion
+Cond Coverage for Module : cu_assertions
+
+               Total   Covered  Percent
+Conditions         44       41    93.18
+Logical            44       41    93.18
+Non-Logical         0        0
+Event               0        0
+
+ LINE       59
+ EXPRESSION (op_code == 7'b0110011)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       60
+ EXPRESSION (op_code == 7'b0010011)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       61
+ EXPRESSION (op_code == 7'b0000011)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       62
+ EXPRESSION (op_code == 7'b0100011)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       63
+ EXPRESSION (op_code == 7'b1100011)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       64
+ EXPRESSION (op_code == 7'b1101111)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       65
+ EXPRESSION (op_code == 7'b1100111)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       66
+ EXPRESSION (op_code == 7'b0110111)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       67
+ EXPRESSION (op_code == 7'b0010111)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       68
+ EXPRESSION (op_code == 7'b0001111)
+            -----------1-----------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
+ LINE       69
+ EXPRESSION (is_rtype | is_itype | is_load | is_store | is_branch | is_jal | is_jalr | is_lui | is_auipc | is_fence)
+             ----1---   ----2---   ---3---   ----4---   ----5----   ---6--   ---7---   ---8--   ----9---   ---10---
+
+-1- -2- -3- -4- -5- -6- -7- -8- -9- -10- Status
+ 0   0   0   0   0   0   0   0   0    0  Covered
+ 0   0   0   0   0   0   0   0   0    1  Not Covered
+ 0   0   0   0   0   0   0   0   1    0  Covered
+ 0   0   0   0   0   0   0   1   0    0  Covered
+ 0   0   0   0   0   0   1   0   0    0  Covered
+ 0   0   0   0   0   1   0   0   0    0  Covered
+ 0   0   0   0   1   0   0   0   0    0  Covered
+ 0   0   0   1   0   0   0   0   0    0  Covered
+ 0   0   1   0   0   0   0   0   0    0  Covered
+ 0   1   0   0   0   0   0   0   0    0  Covered
+ 1   0   0   0   0   0   0   0   0    0  Covered
+
+ LINE       72
+ EXPRESSION (is_rtype && (fn_7 == 7'b1))
+             ----1---    -------2------
+
+-1- -2- Status
+ 0   1  Covered
+ 1   0  Covered
+ 1   1  Covered
+
+ LINE       72
+ SUB-EXPRESSION (fn_7 == 7'b1)
+                -------1------
+
+-1- Status
+ 0  Covered
+ 1  Covered
+
+ LINE       135
+ EXPRESSION (is_rtype | is_itype | is_load | is_store | is_branch | is_jalr | is_fence)
+             ----1---   ----2---   ---3---   ----4---   ----5----   ---6---   ----7---
+
+-1- -2- -3- -4- -5- -6- -7- Status
+ 0   0   0   0   0   0   0  Covered
+ 0   0   0   0   0   0   1  Not Covered
+ 0   0   0   0   0   1   0  Covered
+ 0   0   0   0   1   0   0  Covered
+ 0   0   0   1   0   0   0  Covered
+ 0   0   1   0   0   0   0  Covered
+ 0   1   0   0   0   0   0  Covered
+ 1   0   0   0   0   0   0  Covered
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : cu_assertions
                 Total Covered Percent 
-Totals          16    15      93.75   
-Total Bits      202   200     99.01   
-Total Bits 0->1 101   101     100.00  
-Total Bits 1->0 101   99      98.02   
+Totals          28    27      96.43   
+Total Bits      118   116     98.31   
+Total Bits 0->1 59    58      98.31   
+Total Bits 1->0 59    58      98.31   
+
+                            
+Ports          15 15 100.00 
+Port Bits      92 92 100.00 
+Port Bits 0->1 46 46 100.00 
+Port Bits 1->0 46 46 100.00 
 
                               
-Ports          16  15  93.75  
-Port Bits      202 200 99.01  
-Port Bits 0->1 101 101 100.00 
-Port Bits 1->0 101 99  98.02  
+Signals          13 12 92.31  
+Signal Bits      26 24 92.31  
+Signal Bits 0->1 13 12 92.31  
+Signal Bits 1->0 13 12 92.31  
 
 Port Details
-               Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk            Yes    Yes         Yes         INPUT     
-inst_out[1:0]  No     No          Yes         INPUT     
-inst_out[31:2] Yes    Yes         Yes         INPUT     
-op_code[6:0]   Yes    Yes         Yes         INPUT     
-fn_3[2:0]      Yes    Yes         Yes         INPUT     
-fn_7[6:0]      Yes    Yes         Yes         INPUT     
-rs_1[4:0]      Yes    Yes         Yes         INPUT     
-rs_2[4:0]      Yes    Yes         Yes         INPUT     
-rd[4:0]        Yes    Yes         Yes         INPUT     
-imm[31:7]      Yes    Yes         Yes         INPUT     
-zimm[4:0]      Yes    Yes         Yes         INPUT     
-csr_imm_sel    Yes    Yes         Yes         INPUT     
-illegal_inst   Yes    Yes         Yes         INPUT     
-ecall          Yes    Yes         Yes         INPUT     
-ebreak         Yes    Yes         Yes         INPUT     
-csr_enable     Yes    Yes         Yes         INPUT     
-mret           Yes    Yes         Yes         INPUT     
+                Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk             Yes    Yes         Yes         INPUT     
+op_code[6:0]    Yes    Yes         Yes         INPUT     
+fn_3[2:0]       Yes    Yes         Yes         INPUT     
+fn_7[6:0]       Yes    Yes         Yes         INPUT     
+op_code_id[6:0] Yes    Yes         Yes         INPUT     
+fn_3_id[2:0]    Yes    Yes         Yes         INPUT     
+result_src[2:0] Yes    Yes         Yes         INPUT     
+mem_wr          Yes    Yes         Yes         INPUT     
+mem_r           Yes    Yes         Yes         INPUT     
+alu_ctrl[5:0]   Yes    Yes         Yes         INPUT     
+alu_src         Yes    Yes         Yes         INPUT     
+reg_wr          Yes    Yes         Yes         INPUT     
+use_rs1         Yes    Yes         Yes         INPUT     
+use_rs2         Yes    Yes         Yes         INPUT     
+imm_src[2:0]    Yes    Yes         Yes         INPUT     
+
+Signal Details
+          Toggle Toggle 1->0 Toggle 0->1 
+is_rtype  Yes    Yes         Yes         
+is_itype  Yes    Yes         Yes         
+is_load   Yes    Yes         Yes         
+is_store  Yes    Yes         Yes         
+is_branch Yes    Yes         Yes         
+is_jal    Yes    Yes         Yes         
+is_jalr   Yes    Yes         Yes         
+is_lui    Yes    Yes         Yes         
+is_auipc  Yes    Yes         Yes         
+is_fence  No     No          No          
+is_valid  Yes    Yes         Yes         
+is_mext   Yes    Yes         Yes         
+uses_fn3  Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+Assert Coverage for Module : cu_assertions
+                 Total Attempted Percent Succeeded/Matched Percent 
+Assertions       0     0                 0                         
+Cover properties 11    11        100.00  10                90.91   
+Cover sequences  0     0                 0                         
+Total            11    11        100.00  10                90.91   
+
+
+
+-------------------------------------------------------------------------------
+
+Cover Directives for Properties: Details
+
+Name                Attempts Matches Incomplete 
+C01_STORE_SEEN      317      24      0          
+C02_BRANCH_SEEN     317      14      0          
+C03_MEM_MUT_SAFE    317      274     0          
+C04_MEXT_SEEN       317      33      0          
+C05_JAL_SEEN        317      19      0          
+C06_JALR_FN3_0_SEEN 317      14      0          
+C07_LUI_SEEN        317      20      0          
+C08_AUIPC_SEEN      317      27      0          
+C09_ILLEGAL_SEEN    317      65      0          
+C10_USE_RS2_SET     317      130     0          
+C11_FENCE_SEEN      317      0       0          
 
 
 -------------------------------------------------------------------------------
 ===============================================================================
-Module Instance : tb_top.dut.u_id_sva
+Module Instance : tb_top.dut.u_cu_sva
 ===============================================================================
 
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.01 --     --      99.01 --     --     --     
+ 94.13 --      93.18  98.31 --     --      90.91 
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.01 --     --      99.01 --     --     --     
+ 94.13 --      93.18  98.31 --     --      90.91 
 
 
 Module : 
 
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                         
- 99.01 --     --      99.01 --     --     --     InstructionDecoder_assertion 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
+ 94.13 --      93.18  98.31 --     --      90.91 cu_assertions 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 99.49 --     --      99.49 --     --     --     dut  
-
-
-Subtrees :
-
-
-no children
-----------------
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : DecodeStage
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.49 --     --      99.49 --     --     --     
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/stage_level/decode_stage/DecodeStage.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
- 99.49 --     --      99.49 --     --     --     tb_top.dut 
-
-
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : DecodeStage
-                Total Covered Percent 
-Totals          43    41      95.35   
-Total Bits      594   591     99.49   
-Total Bits 0->1 297   297     100.00  
-Total Bits 1->0 297   294     98.99   
-
-                              
-Ports          29  27  93.10  
-Port Bits      448 445 99.33  
-Port Bits 0->1 224 224 100.00 
-Port Bits 1->0 224 221 98.66  
-
-                                
-Signals          14  14  100.00 
-Signal Bits      146 146 100.00 
-Signal Bits 0->1 73  73  100.00 
-Signal Bits 1->0 73  73  100.00 
-
-Port Details
-                   Toggle Toggle 1->0 Toggle 0->1 Direction 
-instr_out[1:0]     No     No          Yes         INPUT     
-instr_out[31:2]    Yes    Yes         Yes         INPUT     
-result_ex[31:0]    Yes    Yes         Yes         INPUT     
-clk                Yes    Yes         Yes         INPUT     
-rst_n              No     No          Yes         INPUT     
-reg_wr_ie          Yes    Yes         Yes         INPUT     
-rd_ie[4:0]         Yes    Yes         Yes         INPUT     
-illegal_inst       Yes    Yes         Yes         OUTPUT    
-ecall              Yes    Yes         Yes         OUTPUT    
-ebreak             Yes    Yes         Yes         OUTPUT    
-csr_addr[11:0]     Yes    Yes         Yes         OUTPUT    
-funct3[2:0]        Yes    Yes         Yes         OUTPUT    
-zimm[4:0]          Yes    Yes         Yes         OUTPUT    
-csr_imm_sel        Yes    Yes         Yes         OUTPUT    
-csr_enable         Yes    Yes         Yes         OUTPUT    
-mret               Yes    Yes         Yes         OUTPUT    
-use_rs1            Yes    Yes         Yes         OUTPUT    
-use_rs2            Yes    Yes         Yes         OUTPUT    
-rd_id[4:0]         Yes    Yes         Yes         OUTPUT    
-op_code_id[6:0]    Yes    Yes         Yes         OUTPUT    
-fn_3_id[2:0]       Yes    Yes         Yes         OUTPUT    
-result_src_id[2:0] Yes    Yes         Yes         OUTPUT    
-mem_wr_id          Yes    Yes         Yes         OUTPUT    
-mem_r_id           Yes    Yes         Yes         OUTPUT    
-alu_ctrl_id[5:0]   Yes    Yes         Yes         OUTPUT    
-alu_src_id         Yes    Yes         Yes         OUTPUT    
-reg_wr_id          Yes    Yes         Yes         OUTPUT    
-rd_1_id[31:0]      Yes    Yes         Yes         OUTPUT    
-rd_2_id[31:0]      Yes    Yes         Yes         OUTPUT    
-imm_ex_id[31:0]    Yes    Yes         Yes         OUTPUT    
-
-Signal Details
-                Toggle Toggle 1->0 Toggle 0->1 
-op_code[6:0]    Yes    Yes         Yes         
-fn_3[2:0]       Yes    Yes         Yes         
-fn_7[6:0]       Yes    Yes         Yes         
-rs_1[4:0]       Yes    Yes         Yes         
-rs_2[4:0]       Yes    Yes         Yes         
-rd[4:0]         Yes    Yes         Yes         
-imm[31:7]       Yes    Yes         Yes         
-result_src[2:0] Yes    Yes         Yes         
-mem_wr          Yes    Yes         Yes         
-mem_r           Yes    Yes         Yes         
-alu_ctrl[5:0]   Yes    Yes         Yes         
-alu_src         Yes    Yes         Yes         
-reg_wr          Yes    Yes         Yes         
-imm_src[2:0]    Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.49 --     --      99.49 --     --     --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.53  98.58  98.77  99.53 --      95.74 100.00 
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
- 99.49 --     --      99.49 --     --     --     DecodeStage 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
---     --     --     --     --     --     --     tb_top 
-
-
-Subtrees :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
- 96.97  97.79  96.67 100.00 --      93.44 --     u_ControlUnit        
-100.00 100.00 --     100.00 --     100.00 --     u_ExtendUnit         
- 99.75 100.00 100.00  99.00 --     100.00 --     u_InstructionDecoder 
- 99.89 100.00 100.00  99.56 --     100.00 --     u_RegisterFile       
-100.00 --     100.00 100.00 --     --     100.00 u_cu_sva             
-100.00 --     --     100.00 --     --     100.00 u_eu_sva             
- 99.01 --     --      99.01 --     --     --     u_id_sva             
-
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : RegisterFile_assertion
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.56 --     --      99.56 --     --     --     
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/stage_level/decode_stage/../../block_level/reg_file/RegisterFile_assertion.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                                               
- 99.56 --     --      99.56 --     --     --     tb_top.dut.u_RegisterFile.u_RegisterFile_assertion 
-
-
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : RegisterFile_assertion
-                Total Covered Percent 
-Totals          9     8       88.89   
-Total Bits      228   227     99.56   
-Total Bits 0->1 114   114     100.00  
-Total Bits 1->0 114   113     99.12   
-
-                              
-Ports          9   8   88.89  
-Port Bits      228 227 99.56  
-Port Bits 0->1 114 114 100.00 
-Port Bits 1->0 114 113 99.12  
-
-Port Details
-          Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk       Yes    Yes         Yes         INPUT     
-rst_n     No     No          Yes         INPUT     
-reg_wr    Yes    Yes         Yes         INPUT     
-rs1[4:0]  Yes    Yes         Yes         INPUT     
-rs2[4:0]  Yes    Yes         Yes         INPUT     
-rd[4:0]   Yes    Yes         Yes         INPUT     
-wd[31:0]  Yes    Yes         Yes         INPUT     
-rd1[31:0] Yes    Yes         Yes         INPUT     
-rd2[31:0] Yes    Yes         Yes         INPUT     
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut.u_RegisterFile.u_RegisterFile_assertion
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.56 --     --      99.56 --     --     --     
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.56 --     --      99.56 --     --     --     
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                   
- 99.56 --     --      99.56 --     --     --     RegisterFile_assertion 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
- 99.89 100.00 100.00  99.56 --     100.00 --     u_RegisterFile 
+ 99.50 --     --      99.50 --     --     --     dut  
 
 
 Subtrees :
@@ -1392,7 +1386,7 @@ Since this is the module's only instance, the coverage report is the same as for
 Module : InstructionDecoder
 ===============================================================================
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.75 100.00 100.00  99.00 --     100.00 --     
+ 97.39  97.75  98.08  99.00 --      94.74 --     
 
 Source File(s) : 
 
@@ -1401,7 +1395,7 @@ Source File(s) :
 Module self-instances :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                            
- 99.75 100.00 100.00  99.00 --     100.00 --     tb_top.dut.u_InstructionDecoder 
+ 97.39  97.75  98.08  99.00 --      94.74 --     tb_top.dut.u_InstructionDecoder 
 
 
 
@@ -1409,8 +1403,8 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Line Coverage for Module : InstructionDecoder
 
              Line No.   Total   Covered  Percent
-TOTAL                       86       86   100.00
-ALWAYS             38       86       86   100.00
+TOTAL                       89       87    97.75
+ALWAYS             38       89       87    97.75
 
 37                          //----------------------------------------------------------
 38         1/1              op_code      = `OPCODE_DEFAULT;
@@ -1568,7 +1562,7 @@ ALWAYS             38       86       86   100.00
 190                         //----------------------------------------------------------
 191        1/1              else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
 192                     
-193        1/1          	fn_3 = inst_out[14:12];
+193        1/1                  fn_3 = inst_out[14:12];
 194        1/1                  rd   = inst_out[11:7];
 195                     
 196        1/1                  if(fn_3 == `FUNCT3_0) begin
@@ -1587,7 +1581,7 @@ ALWAYS             38       86       86   100.00
 208                                     fn_3==`FUNCT3_2 ||
 209                                     fn_3==`FUNCT3_3) begin
 210                     
-211                                 
+211                     
 212        1/1                      rs_1        = inst_out[19:15];
 213        1/1                      csr_enable  = 1'b1;
 214        1/1                      csr_imm_sel = 1'b0;
@@ -1610,17 +1604,26 @@ ALWAYS             38       86       86   100.00
 231                         end
 232                     
 233                         //----------------------------------------------------------
-234                         // Illegal Instruction
+234                         // FENCE
 235                         //----------------------------------------------------------
-236                         else begin
-237        1/1                  illegal_inst = 1'b1;
+236        1/1              else if (inst_out[6:0] == `OPCODE_FENCE) begin
+237                     
+238        0/1     ==>          op_code = inst_out[6:0];
+239        0/1     ==>          fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
+240                         end
+241                     
+242                         //----------------------------------------------------------
+243                         // Illegal Instruction
+244                         //----------------------------------------------------------
+245                         else begin
+246        1/1                  illegal_inst = 1'b1;
 
 -------------------------------------------------------------------------------
 Cond Coverage for Module : InstructionDecoder
 
                Total   Covered  Percent
-Conditions         50       50   100.00
-Logical            50       50   100.00
+Conditions         52       51    98.08
+Logical            52       51    98.08
 Non-Logical         0        0
 Event               0        0
 
@@ -1812,6 +1815,14 @@ Event               0        0
  0  Covered
  1  Covered
 
+ LINE       236
+ EXPRESSION (inst_out[6:0] == 7'b0001111)
+            --------------1--------------
+
+-1- Status
+ 0  Covered
+ 1  Not Covered
+
 -------------------------------------------------------------------------------
 Toggle Coverage for Module : InstructionDecoder
                 Total Covered Percent 
@@ -1849,8 +1860,8 @@ mret           Yes    Yes         Yes         OUTPUT
 -------------------------------------------------------------------------------
 Branch Coverage for Module : InstructionDecoder
          Line No. Total Covered Percent 
-Branches          18    18      100.00  
-IF       59       18    18      100.00  
+Branches          19    18      94.74   
+IF       59       19    18      94.74   
 
 
 59             if (inst_out[6:0] == `OPCODE_RTYPE) begin
@@ -2008,7 +2019,7 @@ IF       59       18    18      100.00
 191            else if (inst_out[6:0] == `OPCODE_SYSTEM) begin
                     -11-  
 192        
-193        	fn_3 = inst_out[14:12];
+193                fn_3 = inst_out[14:12];
 194                rd   = inst_out[11:7];
 195        
 196                if(fn_3 == `FUNCT3_0) begin
@@ -2036,7 +2047,7 @@ IF       59       18    18      100.00
 208                        fn_3==`FUNCT3_2 ||
 209                        fn_3==`FUNCT3_3) begin
 210        
-211                    
+211        
 212                    rs_1        = inst_out[19:15];
                        ==>
 213                    csr_enable  = 1'b1;
@@ -2063,33 +2074,45 @@ IF       59       18    18      100.00
 231            end
 232        
 233            //----------------------------------------------------------
-234            // Illegal Instruction
+234            // FENCE
 235            //----------------------------------------------------------
-236            else begin
-237                illegal_inst = 1'b1;
+236            else if (inst_out[6:0] == `OPCODE_FENCE) begin
+                    -18-  
+237        
+238                op_code = inst_out[6:0];
+                   ==>
+239                fn_3    = inst_out[14:12];   // 000 = FENCE, 001 = FENCE.I
+240            end
+241        
+242            //----------------------------------------------------------
+243            // Illegal Instruction
+244            //----------------------------------------------------------
+245            else begin
+246                illegal_inst = 1'b1;
                    ==>
 
 Branches:
 
--1- -2- -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- Status  
-1   -   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   1   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   1   1   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   1   0   -   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   1   -   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   1   -   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   1   -   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   1   -    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   1    -    -    -    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    1    -    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    0    1    -    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    0    0    1    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    1    0    0    0    -    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    1    -    Covered 
-0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    1    Covered 
-0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    0    Covered 
-0   0   0   0   -   0   0   0   0   0    0    -    -    -    -    -    -    Covered 
+-1- -2- -3- -4- -5- -6- -7- -8- -9- -10- -11- -12- -13- -14- -15- -16- -17- -18- Status      
+1   -   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered     
+0   1   -   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered     
+0   0   1   -   -   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered     
+0   0   0   1   1   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered     
+0   0   0   1   0   -   -   -   -   -    -    -    -    -    -    -    -    -    Covered     
+0   0   0   0   -   1   -   -   -   -    -    -    -    -    -    -    -    -    Covered     
+0   0   0   0   -   0   1   -   -   -    -    -    -    -    -    -    -    -    Covered     
+0   0   0   0   -   0   0   1   -   -    -    -    -    -    -    -    -    -    Covered     
+0   0   0   0   -   0   0   0   1   -    -    -    -    -    -    -    -    -    Covered     
+0   0   0   0   -   0   0   0   0   1    -    -    -    -    -    -    -    -    Covered     
+0   0   0   0   -   0   0   0   0   0    1    1    1    -    -    -    -    -    Covered     
+0   0   0   0   -   0   0   0   0   0    1    1    0    1    -    -    -    -    Covered     
+0   0   0   0   -   0   0   0   0   0    1    1    0    0    1    -    -    -    Covered     
+0   0   0   0   -   0   0   0   0   0    1    1    0    0    0    -    -    -    Covered     
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    1    -    -    Covered     
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    1    -    Covered     
+0   0   0   0   -   0   0   0   0   0    1    0    -    -    -    0    0    -    Covered     
+0   0   0   0   -   0   0   0   0   0    0    -    -    -    -    -    -    1    Not Covered 
+0   0   0   0   -   0   0   0   0   0    0    -    -    -    -    -    -    0    Covered     
 
 
 -------------------------------------------------------------------------------
@@ -2100,25 +2123,330 @@ Module Instance : tb_top.dut.u_InstructionDecoder
 Instance :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.75 100.00 100.00  99.00 --     100.00 --     
+ 97.39  97.75  98.08  99.00 --      94.74 --     
 
 
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 99.75 100.00 100.00  99.00 --     100.00 --     
+ 97.39  97.75  98.08  99.00 --      94.74 --     
 
 
 Module : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME               
- 99.75 100.00 100.00  99.00 --     100.00 --     InstructionDecoder 
+ 97.39  97.75  98.08  99.00 --      94.74 --     InstructionDecoder 
 
 
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 99.49 --     --      99.49 --     --     --     dut  
+ 99.50 --     --      99.50 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : InstructionDecoder_assertion
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.01 --     --      99.01 --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/stage_level/decode_stage/../../block_level/inst_decoder/InstructionDecoder_assertion.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
+ 99.01 --     --      99.01 --     --     --     tb_top.dut.u_id_sva 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : InstructionDecoder_assertion
+                Total Covered Percent 
+Totals          16    15      93.75   
+Total Bits      202   200     99.01   
+Total Bits 0->1 101   101     100.00  
+Total Bits 1->0 101   99      98.02   
+
+                              
+Ports          16  15  93.75  
+Port Bits      202 200 99.01  
+Port Bits 0->1 101 101 100.00 
+Port Bits 1->0 101 99  98.02  
+
+Port Details
+               Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk            Yes    Yes         Yes         INPUT     
+inst_out[1:0]  No     No          Yes         INPUT     
+inst_out[31:2] Yes    Yes         Yes         INPUT     
+op_code[6:0]   Yes    Yes         Yes         INPUT     
+fn_3[2:0]      Yes    Yes         Yes         INPUT     
+fn_7[6:0]      Yes    Yes         Yes         INPUT     
+rs_1[4:0]      Yes    Yes         Yes         INPUT     
+rs_2[4:0]      Yes    Yes         Yes         INPUT     
+rd[4:0]        Yes    Yes         Yes         INPUT     
+imm[31:7]      Yes    Yes         Yes         INPUT     
+zimm[4:0]      Yes    Yes         Yes         INPUT     
+csr_imm_sel    Yes    Yes         Yes         INPUT     
+illegal_inst   Yes    Yes         Yes         INPUT     
+ecall          Yes    Yes         Yes         INPUT     
+ebreak         Yes    Yes         Yes         INPUT     
+csr_enable     Yes    Yes         Yes         INPUT     
+mret           Yes    Yes         Yes         INPUT     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_id_sva
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.01 --     --      99.01 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.01 --     --      99.01 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                         
+ 99.01 --     --      99.01 --     --     --     InstructionDecoder_assertion 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
+ 99.50 --     --      99.50 --     --     --     dut  
+
+
+Subtrees :
+
+
+no children
+----------------
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : DecodeStage
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.50 --     --      99.50 --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/stage_level/decode_stage/DecodeStage.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME       
+ 99.50 --     --      99.50 --     --     --     tb_top.dut 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : DecodeStage
+                Total Covered Percent 
+Totals          44    42      95.45   
+Total Bits      596   593     99.50   
+Total Bits 0->1 298   298     100.00  
+Total Bits 1->0 298   295     98.99   
+
+                              
+Ports          30  28  93.33  
+Port Bits      450 447 99.33  
+Port Bits 0->1 225 225 100.00 
+Port Bits 1->0 225 222 98.67  
+
+                                
+Signals          14  14  100.00 
+Signal Bits      146 146 100.00 
+Signal Bits 0->1 73  73  100.00 
+Signal Bits 1->0 73  73  100.00 
+
+Port Details
+                   Toggle Toggle 1->0 Toggle 0->1 Direction 
+instr_out[1:0]     No     No          Yes         INPUT     
+instr_out[31:2]    Yes    Yes         Yes         INPUT     
+result_ex[31:0]    Yes    Yes         Yes         INPUT     
+clk                Yes    Yes         Yes         INPUT     
+rst_n              No     No          Yes         INPUT     
+reg_wr_ie          Yes    Yes         Yes         INPUT     
+reg_wr_commit      Yes    Yes         Yes         INPUT     
+rd_ie[4:0]         Yes    Yes         Yes         INPUT     
+illegal_inst       Yes    Yes         Yes         OUTPUT    
+ecall              Yes    Yes         Yes         OUTPUT    
+ebreak             Yes    Yes         Yes         OUTPUT    
+csr_addr[11:0]     Yes    Yes         Yes         OUTPUT    
+funct3[2:0]        Yes    Yes         Yes         OUTPUT    
+zimm[4:0]          Yes    Yes         Yes         OUTPUT    
+csr_imm_sel        Yes    Yes         Yes         OUTPUT    
+csr_enable         Yes    Yes         Yes         OUTPUT    
+mret               Yes    Yes         Yes         OUTPUT    
+use_rs1            Yes    Yes         Yes         OUTPUT    
+use_rs2            Yes    Yes         Yes         OUTPUT    
+rd_id[4:0]         Yes    Yes         Yes         OUTPUT    
+op_code_id[6:0]    Yes    Yes         Yes         OUTPUT    
+fn_3_id[2:0]       Yes    Yes         Yes         OUTPUT    
+result_src_id[2:0] Yes    Yes         Yes         OUTPUT    
+mem_wr_id          Yes    Yes         Yes         OUTPUT    
+mem_r_id           Yes    Yes         Yes         OUTPUT    
+alu_ctrl_id[5:0]   Yes    Yes         Yes         OUTPUT    
+alu_src_id         Yes    Yes         Yes         OUTPUT    
+reg_wr_id          Yes    Yes         Yes         OUTPUT    
+rd_1_id[31:0]      Yes    Yes         Yes         OUTPUT    
+rd_2_id[31:0]      Yes    Yes         Yes         OUTPUT    
+imm_ex_id[31:0]    Yes    Yes         Yes         OUTPUT    
+
+Signal Details
+                Toggle Toggle 1->0 Toggle 0->1 
+op_code[6:0]    Yes    Yes         Yes         
+fn_3[2:0]       Yes    Yes         Yes         
+fn_7[6:0]       Yes    Yes         Yes         
+rs_1[4:0]       Yes    Yes         Yes         
+rs_2[4:0]       Yes    Yes         Yes         
+rd[4:0]         Yes    Yes         Yes         
+imm[31:7]       Yes    Yes         Yes         
+result_src[2:0] Yes    Yes         Yes         
+mem_wr          Yes    Yes         Yes         
+mem_r           Yes    Yes         Yes         
+alu_ctrl[5:0]   Yes    Yes         Yes         
+alu_src         Yes    Yes         Yes         
+reg_wr          Yes    Yes         Yes         
+imm_src[2:0]    Yes    Yes         Yes         
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.50 --     --      99.50 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 94.68  95.14  95.32  99.42 --      88.54  95.00 
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME        
+ 99.50 --     --      99.50 --     --     --     DecodeStage 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME   
+--     --     --     --     --     --     --     tb_top 
+
+
+Subtrees :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                 
+ 92.72  93.48  93.55 100.00 --      83.87 --     u_ControlUnit        
+100.00 100.00 --     100.00 --     100.00 --     u_ExtendUnit         
+ 97.39  97.75  98.08  99.00 --      94.74 --     u_InstructionDecoder 
+ 99.89 100.00 100.00  99.56 --     100.00 --     u_RegisterFile       
+ 94.13 --      93.18  98.31 --     --      90.91 u_cu_sva             
+100.00 --     --     100.00 --     --     100.00 u_eu_sva             
+ 99.01 --     --      99.01 --     --     --     u_id_sva             
+
+
+
+-------------------------------------------------------------------------------
+Since this is the module's only instance, the coverage report is the same as for the module.
+===============================================================================
+Module : RegisterFile_assertion
+===============================================================================
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.56 --     --      99.56 --     --     --     
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/stage_level/decode_stage/../../block_level/reg_file/RegisterFile_assertion.sv
+
+Module self-instances :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                                               
+ 99.56 --     --      99.56 --     --     --     tb_top.dut.u_RegisterFile.u_RegisterFile_assertion 
+
+
+
+-------------------------------------------------------------------------------
+Toggle Coverage for Module : RegisterFile_assertion
+                Total Covered Percent 
+Totals          9     8       88.89   
+Total Bits      228   227     99.56   
+Total Bits 0->1 114   114     100.00  
+Total Bits 1->0 114   113     99.12   
+
+                              
+Ports          9   8   88.89  
+Port Bits      228 227 99.56  
+Port Bits 0->1 114 114 100.00 
+Port Bits 1->0 114 113 99.12  
+
+Port Details
+          Toggle Toggle 1->0 Toggle 0->1 Direction 
+clk       Yes    Yes         Yes         INPUT     
+rst_n     No     No          Yes         INPUT     
+reg_wr    Yes    Yes         Yes         INPUT     
+rs1[4:0]  Yes    Yes         Yes         INPUT     
+rs2[4:0]  Yes    Yes         Yes         INPUT     
+rd[4:0]   Yes    Yes         Yes         INPUT     
+wd[31:0]  Yes    Yes         Yes         INPUT     
+rd1[31:0] Yes    Yes         Yes         INPUT     
+rd2[31:0] Yes    Yes         Yes         INPUT     
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Module Instance : tb_top.dut.u_RegisterFile.u_RegisterFile_assertion
+===============================================================================
+
+Instance :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.56 --     --      99.56 --     --     --     
+
+
+Instance's subtree :
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 99.56 --     --      99.56 --     --     --     
+
+
+Module : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                   
+ 99.56 --     --      99.56 --     --     --     RegisterFile_assertion 
+
+
+Parent : 
+
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME           
+ 99.89 100.00 100.00  99.56 --     100.00 --     u_RegisterFile 
 
 
 Subtrees :
@@ -2330,7 +2658,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 99.49 --     --      99.49 --     --     --     dut  
+ 99.50 --     --      99.50 --     --     --     dut  
 
 
 Subtrees :
@@ -2465,7 +2793,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 99.49 --     --      99.49 --     --     --     dut  
+ 99.50 --     --      99.50 --     --     --     dut  
 
 
 Subtrees :
@@ -2531,15 +2859,15 @@ Total            9     9         100.00  9                 100.00
 Cover Directives for Properties: Details
 
 Name             Attempts Matches Incomplete 
-C01_I_TYPE_SEEN  317      182     0          
-C02_S_TYPE_SEEN  317      23      0          
-C03_B_TYPE_SEEN  317      17      0          
-C04_U_LUI_SEEN   317      17      0          
-C05_U_AUIPC_SEEN 317      16      0          
-C06_J_TYPE_SEEN  317      39      0          
-C07_JALR_SEEN    317      16      0          
-C08_SIGN_BIT_NEG 317      66      0          
-C09_SIGN_BIT_POS 317      244     0          
+C01_I_TYPE_SEEN  317      192     0          
+C02_S_TYPE_SEEN  317      24      0          
+C03_B_TYPE_SEEN  317      14      0          
+C04_U_LUI_SEEN   317      20      0          
+C05_U_AUIPC_SEEN 317      27      0          
+C06_J_TYPE_SEEN  317      19      0          
+C07_JALR_SEEN    317      14      0          
+C08_SIGN_BIT_NEG 317      58      0          
+C09_SIGN_BIT_POS 317      252     0          
 
 
 -------------------------------------------------------------------------------
@@ -2568,270 +2896,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME
 Parent : 
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 99.49 --     --      99.49 --     --     --     dut  
-
-
-Subtrees :
-
-
-no children
-----------------
-
-
--------------------------------------------------------------------------------
-Since this is the module's only instance, the coverage report is the same as for the module.
-===============================================================================
-Module : cu_assertions
-===============================================================================
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 --     100.00 100.00 --     --     100.00 
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/stage_level/decode_stage/../../block_level/control_unit/ControlUnit_assertion.sv
-
-Module self-instances :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                
-100.00 --     100.00 100.00 --     --     100.00 tb_top.dut.u_cu_sva 
-
-
-
--------------------------------------------------------------------------------
-Cond Coverage for Module : cu_assertions
-
-               Total   Covered  Percent
-Conditions         40       40   100.00
-Logical            40       40   100.00
-Non-Logical         0        0
-Event               0        0
-
- LINE       59
- EXPRESSION (op_code == 7'b0110011)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       60
- EXPRESSION (op_code == 7'b0010011)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       61
- EXPRESSION (op_code == 7'b0000011)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       62
- EXPRESSION (op_code == 7'b0100011)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       63
- EXPRESSION (op_code == 7'b1100011)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       64
- EXPRESSION (op_code == 7'b1101111)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       65
- EXPRESSION (op_code == 7'b1100111)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       66
- EXPRESSION (op_code == 7'b0110111)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       67
- EXPRESSION (op_code == 7'b0010111)
-            -----------1-----------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       68
- EXPRESSION (is_rtype | is_itype | is_load | is_store | is_branch | is_jal | is_jalr | is_lui | is_auipc)
-             ----1---   ----2---   ---3---   ----4---   ----5----   ---6--   ---7---   ---8--   ----9---
-
--1- -2- -3- -4- -5- -6- -7- -8- -9- Status
- 0   0   0   0   0   0   0   0   0  Covered
- 0   0   0   0   0   0   0   0   1  Covered
- 0   0   0   0   0   0   0   1   0  Covered
- 0   0   0   0   0   0   1   0   0  Covered
- 0   0   0   0   0   1   0   0   0  Covered
- 0   0   0   0   1   0   0   0   0  Covered
- 0   0   0   1   0   0   0   0   0  Covered
- 0   0   1   0   0   0   0   0   0  Covered
- 0   1   0   0   0   0   0   0   0  Covered
- 1   0   0   0   0   0   0   0   0  Covered
-
- LINE       70
- EXPRESSION (is_rtype && (fn_7 == 7'b1))
-             ----1---    -------2------
-
--1- -2- Status
- 0   1  Covered
- 1   0  Covered
- 1   1  Covered
-
- LINE       70
- SUB-EXPRESSION (fn_7 == 7'b1)
-                -------1------
-
--1- Status
- 0  Covered
- 1  Covered
-
- LINE       133
- EXPRESSION (is_rtype | is_itype | is_load | is_store | is_branch | is_jalr)
-             ----1---   ----2---   ---3---   ----4---   ----5----   ---6---
-
--1- -2- -3- -4- -5- -6- Status
- 0   0   0   0   0   0  Covered
- 0   0   0   0   0   1  Covered
- 0   0   0   0   1   0  Covered
- 0   0   0   1   0   0  Covered
- 0   0   1   0   0   0  Covered
- 0   1   0   0   0   0  Covered
- 1   0   0   0   0   0  Covered
-
--------------------------------------------------------------------------------
-Toggle Coverage for Module : cu_assertions
-                Total Covered Percent 
-Totals          27    27      100.00  
-Total Bits      116   116     100.00  
-Total Bits 0->1 58    58      100.00  
-Total Bits 1->0 58    58      100.00  
-
-                            
-Ports          15 15 100.00 
-Port Bits      92 92 100.00 
-Port Bits 0->1 46 46 100.00 
-Port Bits 1->0 46 46 100.00 
-
-                              
-Signals          12 12 100.00 
-Signal Bits      24 24 100.00 
-Signal Bits 0->1 12 12 100.00 
-Signal Bits 1->0 12 12 100.00 
-
-Port Details
-                Toggle Toggle 1->0 Toggle 0->1 Direction 
-clk             Yes    Yes         Yes         INPUT     
-op_code[6:0]    Yes    Yes         Yes         INPUT     
-fn_3[2:0]       Yes    Yes         Yes         INPUT     
-fn_7[6:0]       Yes    Yes         Yes         INPUT     
-op_code_id[6:0] Yes    Yes         Yes         INPUT     
-fn_3_id[2:0]    Yes    Yes         Yes         INPUT     
-result_src[2:0] Yes    Yes         Yes         INPUT     
-mem_wr          Yes    Yes         Yes         INPUT     
-mem_r           Yes    Yes         Yes         INPUT     
-alu_ctrl[5:0]   Yes    Yes         Yes         INPUT     
-alu_src         Yes    Yes         Yes         INPUT     
-reg_wr          Yes    Yes         Yes         INPUT     
-use_rs1         Yes    Yes         Yes         INPUT     
-use_rs2         Yes    Yes         Yes         INPUT     
-imm_src[2:0]    Yes    Yes         Yes         INPUT     
-
-Signal Details
-          Toggle Toggle 1->0 Toggle 0->1 
-is_rtype  Yes    Yes         Yes         
-is_itype  Yes    Yes         Yes         
-is_load   Yes    Yes         Yes         
-is_store  Yes    Yes         Yes         
-is_branch Yes    Yes         Yes         
-is_jal    Yes    Yes         Yes         
-is_jalr   Yes    Yes         Yes         
-is_lui    Yes    Yes         Yes         
-is_auipc  Yes    Yes         Yes         
-is_valid  Yes    Yes         Yes         
-is_mext   Yes    Yes         Yes         
-uses_fn3  Yes    Yes         Yes         
-
-
--------------------------------------------------------------------------------
-Assert Coverage for Module : cu_assertions
-                 Total Attempted Percent Succeeded/Matched Percent 
-Assertions       0     0                 0                         
-Cover properties 10    10        100.00  10                100.00  
-Cover sequences  0     0                 0                         
-Total            10    10        100.00  10                100.00  
-
-
-
--------------------------------------------------------------------------------
-
-Cover Directives for Properties: Details
-
-Name                Attempts Matches Incomplete 
-C01_STORE_SEEN      317      23      0          
-C02_BRANCH_SEEN     317      17      0          
-C03_MEM_MUT_SAFE    317      266     0          
-C04_MEXT_SEEN       317      21      0          
-C05_JAL_SEEN        317      39      0          
-C06_JALR_FN3_0_SEEN 317      16      0          
-C07_LUI_SEEN        317      17      0          
-C08_AUIPC_SEEN      317      16      0          
-C09_ILLEGAL_SEEN    317      67      0          
-C10_USE_RS2_SET     317      111     0          
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Module Instance : tb_top.dut.u_cu_sva
-===============================================================================
-
-Instance :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 --     100.00 100.00 --     --     100.00 
-
-
-Instance's subtree :
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
-100.00 --     100.00 100.00 --     --     100.00 
-
-
-Module : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME          
-100.00 --     100.00 100.00 --     --     100.00 cu_assertions 
-
-
-Parent : 
-
-SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 99.49 --     --      99.49 --     --     --     dut  
+ 99.50 --     --      99.50 --     --     --     dut  
 
 
 Subtrees :
@@ -2874,7 +2939,7 @@ SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT
 Instance's subtree :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
- 98.53  98.58  98.77  99.53 --      95.74 100.00 
+ 94.68  95.14  95.32  99.42 --      88.54  95.00 
 
 
 Module : 
@@ -2892,7 +2957,7 @@ none
 Subtrees :
 
 SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME 
- 98.53  98.58  98.77  99.53 --      95.74 100.00 dut  
+ 94.68  95.14  95.32  99.42 --      88.54  95.00 dut  
 
 
 

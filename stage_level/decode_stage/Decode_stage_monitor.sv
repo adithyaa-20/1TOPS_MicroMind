@@ -3,33 +3,28 @@
 //==========================================================================
 class decode_stage_monitor extends uvm_monitor;
     `uvm_component_utils(decode_stage_monitor)
-
     virtual decode_stage_if.MONITOR vif;
     uvm_analysis_port #(decode_stage_mon_item) ap;
-
     function new(string name, uvm_component parent);
         super.new(name, parent);
         ap = new("ap", this);
     endfunction
-
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
         if (!uvm_config_db#(virtual decode_stage_if.MONITOR)::get(this, "", "vif", vif))
             `uvm_fatal("MON", "virtual interface (decode_stage_if.MONITOR) not set")
     endfunction
-
     task run_phase(uvm_phase phase);
         decode_stage_mon_item item;
         wait (vif.rst_n === 1'b1);
         forever begin
             @(vif.mon_cb);
             item = decode_stage_mon_item::type_id::create("item");
-
-            item.instr_out = vif.mon_cb.instr_out;
-            item.result_ex = vif.mon_cb.result_ex;
-            item.reg_wr_ie = vif.mon_cb.reg_wr_ie;
-            item.rd_ie     = vif.mon_cb.rd_ie;
-
+            item.instr_out     = vif.mon_cb.instr_out;
+            item.result_ex     = vif.mon_cb.result_ex;
+            item.reg_wr_ie     = vif.mon_cb.reg_wr_ie;
+            item.reg_wr_commit = vif.mon_cb.reg_wr_commit;
+            item.rd_ie         = vif.mon_cb.rd_ie;
             item.illegal_inst  = vif.mon_cb.illegal_inst;
             item.ecall         = vif.mon_cb.ecall;
             item.ebreak        = vif.mon_cb.ebreak;
@@ -53,9 +48,7 @@ class decode_stage_monitor extends uvm_monitor;
             item.rd_1_id       = vif.mon_cb.rd_1_id;
             item.rd_2_id       = vif.mon_cb.rd_2_id;
             item.imm_ex_id     = vif.mon_cb.imm_ex_id;
-
             ap.write(item);
         end
     endtask
-
 endclass : decode_stage_monitor

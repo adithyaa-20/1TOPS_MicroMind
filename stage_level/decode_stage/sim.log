@@ -1,7 +1,7 @@
 Command: /home/tops/1TOPS_MicroMind/stage_level/decode_stage/./simv_decode_stage +UVM_TESTNAME=decode_stage_coverage_closure_test +ntb_random_seed=1 -cm line+cond+fsm+branch+tgl -cm_dir coverage_report -cm_name decode_stage_coverage_closure_test_seed1 -cm_hier ./cov.cfg -l sim.log
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Jul 23 10:49 2026
+Compiler version U-2023.03_Full64; Runtime version U-2023.03_Full64;  Sep  1 14:04 2026
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_root.svh(402) @ 0: reporter [UVM/RELNOTES] 
 ----------------------------------------------------------------
 UVM-1.2.Synopsys
@@ -103,7 +103,7 @@ UVM_INFO ../../block_level/common_riscv.sv/riscv_base_driver.sv(108) @ 295000: u
 UVM_INFO ../../block_level/common_riscv.sv/riscv_base_monitor.sv(108) @ 295000: uvm_test_top.env.cu_agt.mon [BASE_MON] Monitor uvm_test_top.env.cu_agt.mon sampled 30 transactions
 UVM_INFO ../../block_level/common_riscv.sv/riscv_base_driver.sv(108) @ 295000: uvm_test_top.env.eu_agent.drv [BASE_DRV] Driver uvm_test_top.env.eu_agent.drv sent 0 transactions
 UVM_INFO ../../block_level/common_riscv.sv/riscv_base_monitor.sv(108) @ 295000: uvm_test_top.env.eu_agent.mon [BASE_MON] Monitor uvm_test_top.env.eu_agent.mon sampled 30 transactions
-UVM_INFO Decode_stage_scoreboard.sv(153) @ 295000: uvm_test_top.env.sb [SB] decode_stage_scoreboard: checked=27 errors=0
+UVM_INFO Decode_stage_scoreboard.sv(175) @ 295000: uvm_test_top.env.sb [SB] decode_stage_scoreboard: checked=27 errors=0
 UVM_INFO /mnt/tools/Synopsys/vcs/vcs/U-2023.03/etc/uvm-1.2/base/uvm_report_catcher.svh(705) @ 295000: reporter [UVM/REPORT/CATCHER] 
 --- UVM Report catcher Summary ---
 
@@ -144,21 +144,22 @@ $finish at simulation time               295000
 "../../block_level/extend_unit/extend_unit_assertions.sv", 157: tb_top.dut.u_eu_sva.C07_JALR_SEEN, 30 attempts, 0 match
 "../../block_level/extend_unit/extend_unit_assertions.sv", 158: tb_top.dut.u_eu_sva.C08_SIGN_BIT_NEG, 30 attempts, 0 match
 "../../block_level/extend_unit/extend_unit_assertions.sv", 159: tb_top.dut.u_eu_sva.C09_SIGN_BIT_POS, 30 attempts, 29 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 287: tb_top.dut.u_cu_sva.C01_STORE_SEEN, 30 attempts, 0 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 288: tb_top.dut.u_cu_sva.C02_BRANCH_SEEN, 30 attempts, 0 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 289: tb_top.dut.u_cu_sva.C03_MEM_MUT_SAFE, 30 attempts, 28 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 290: tb_top.dut.u_cu_sva.C04_MEXT_SEEN, 30 attempts, 1 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 291: tb_top.dut.u_cu_sva.C05_JAL_SEEN, 30 attempts, 0 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 292: tb_top.dut.u_cu_sva.C06_JALR_FN3_0_SEEN, 30 attempts, 0 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 293: tb_top.dut.u_cu_sva.C07_LUI_SEEN, 30 attempts, 0 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 294: tb_top.dut.u_cu_sva.C08_AUIPC_SEEN, 30 attempts, 0 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 295: tb_top.dut.u_cu_sva.C09_ILLEGAL_SEEN, 30 attempts, 17 match
-"../../block_level/control_unit/ControlUnit_assertion.sv", 296: tb_top.dut.u_cu_sva.C10_USE_RS2_SET, 30 attempts, 9 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 289: tb_top.dut.u_cu_sva.C01_STORE_SEEN, 30 attempts, 0 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 290: tb_top.dut.u_cu_sva.C02_BRANCH_SEEN, 30 attempts, 0 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 291: tb_top.dut.u_cu_sva.C03_MEM_MUT_SAFE, 30 attempts, 28 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 292: tb_top.dut.u_cu_sva.C04_MEXT_SEEN, 30 attempts, 1 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 293: tb_top.dut.u_cu_sva.C05_JAL_SEEN, 30 attempts, 0 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 294: tb_top.dut.u_cu_sva.C06_JALR_FN3_0_SEEN, 30 attempts, 0 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 295: tb_top.dut.u_cu_sva.C07_LUI_SEEN, 30 attempts, 0 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 296: tb_top.dut.u_cu_sva.C08_AUIPC_SEEN, 30 attempts, 0 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 297: tb_top.dut.u_cu_sva.C09_ILLEGAL_SEEN, 30 attempts, 17 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 298: tb_top.dut.u_cu_sva.C10_USE_RS2_SET, 30 attempts, 9 match
+"../../block_level/control_unit/ControlUnit_assertion.sv", 299: tb_top.dut.u_cu_sva.C11_FENCE_SEEN, 30 attempts, 0 match
 
 ---------------------------------------------------------------------------
 VCS Coverage Metrics: during simulation line, cond, FSM, branch, tgl was monitored
 ---------------------------------------------------------------------------
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 295000 ps
-CPU Time:      0.240 seconds;       Data structure size:   0.8Mb
-Thu Jul 23 10:49:26 2026
+CPU Time:      0.230 seconds;       Data structure size:   0.8Mb
+Tue Sep  1 14:04:30 2026

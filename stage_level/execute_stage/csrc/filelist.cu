@@ -4,16 +4,16 @@ ifeq ($(LDVERSION), 0)
 endif
 
 ARCHIVE_OBJS=
-ARCHIVE_OBJS += _568463_archive_1.so
-_568463_archive_1.so : archive.32/_568463_archive_1.a
+ARCHIVE_OBJS += _2212936_archive_1.so
+_2212936_archive_1.so : archive.6/_2212936_archive_1.a
 	@$(AR) -s $<
-	@$(PIC_LD) -shared  -Bsymbolic $(LD_NORELAX_FLAG)  -o .//../work/simv.daidir//_568463_archive_1.so --whole-archive $< --no-whole-archive
+	@$(PIC_LD) -shared  -Bsymbolic $(LD_NORELAX_FLAG)  -o .//../work/simv.daidir//_2212936_archive_1.so --whole-archive $< --no-whole-archive
 	@rm -f $@
-	@ln -sf .//../work/simv.daidir//_568463_archive_1.so $@
+	@ln -sf .//../work/simv.daidir//_2212936_archive_1.so $@
 
 
 ARCHIVE_OBJS += _prev_archive_1.so
-_prev_archive_1.so : archive.32/_prev_archive_1.a
+_prev_archive_1.so : archive.6/_prev_archive_1.a
 	@$(AR) -s $<
 	@$(PIC_LD) -shared  -Bsymbolic $(LD_NORELAX_FLAG)  -o .//../work/simv.daidir//_prev_archive_1.so --whole-archive $< --no-whole-archive
 	@rm -f $@

@@ -17,9 +17,9 @@ module core_memory_subsystem
   // input  axi_lite_req_t   instr_req_i,
   // output axi_lite_resp_t  instr_resp_o,
 
-  // ── TODO (step 4): RISC-V core data bus ─────────────────────────
-  // input  axi_lite_req_t   data_req_i,
-  // output axi_lite_resp_t  data_resp_o,
+  // ── Verification-exposed data bus (RISC-V core TODO step 4 replaces this) ──
+  input  axi_lite_req_t   data_req_i,
+  output axi_lite_resp_t  data_resp_o,
 
   // ── APB bridge AXI-Lite master port — connects to peripheral_subsystem
   output axi_lite_req_t   apb_bridge_req_o,
@@ -32,9 +32,11 @@ module core_memory_subsystem
   axi_lite_req_t  [NUM_SLAVES-1:0]  mst_ports_req;
   axi_lite_resp_t [NUM_SLAVES-1:0]  mst_ports_resp;
 
-  // Core buses tied off until step 4
+  // Instruction bus tied off until step 4 (core not yet present)
   assign slv_ports_req[MST_IDX_INSTR_BUS] = '0;
-  assign slv_ports_req[MST_IDX_DATA_BUS]  = '0;
+  // Data bus exposed for verification / eventual core connection
+  assign slv_ports_req[MST_IDX_DATA_BUS]  = data_req_i;
+  assign data_resp_o                      = slv_ports_resp[MST_IDX_DATA_BUS];
 
   // APB bridge port exposed to soc_top
   assign apb_bridge_req_o                   = mst_ports_req[SLV_IDX_APB_BRIDGE];

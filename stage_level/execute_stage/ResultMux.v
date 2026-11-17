@@ -10,7 +10,7 @@ module ResultMux #(
     input  wire [WIDTH-1:0] imm_ex,
     input  wire [WIDTH-1:0] md_result,
     input  wire [WIDTH-1:0] csr_rdata,
-    input  wire [RESULT_SRC_WIDTH-1:0]       result_src_ie,  
+    input  wire [RESULT_SRC_WIDTH-1:0]       result_src_ie,
     output reg  [WIDTH-1:0] result
 );
 
@@ -28,3 +28,4 @@ always @(*) begin
 end
 
 endmodule
+

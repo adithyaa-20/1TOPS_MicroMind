@@ -61,4 +61,3 @@ class ex_axi_agent extends uvm_agent;
     endfunction
 
 endclass : ex_axi_agent
-

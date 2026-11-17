@@ -1,24 +1,22 @@
 `include "header.vh"
 
 module AluUnit #(
-    parameter WIDTH = 32
+    parameter WIDTH = 32,
+    parameter CTRL_WIDTH = 6
 )(
     input  wire [WIDTH-1:0] data_1,
     input  wire [WIDTH-1:0] data_2,
-    input  wire [5:0]       alu_ctrl,
+    input  wire [CTRL_WIDTH-1 :0]       alu_ctrl,
 
     output reg  [WIDTH-1:0] alu_result,
-    output reg              branch_taken,
-    output reg              misalign_load,
-    output reg              misalign_store
+    output reg              branch_taken
 );
 
 always @(*) begin
     // Default assignments
     alu_result   = {WIDTH{1'b0}};
     branch_taken = 1'b0;
-    misalign_load = 1'b0;
-    misalign_store = 1'b0;
+
 
     case (alu_ctrl)
 
@@ -73,10 +71,6 @@ always @(*) begin
         `ALU_LHU: begin
         // Calculate effective memory address
         alu_result = data_1 + data_2;
-
-        // Common alignment check
-        if (alu_result[1:0] != 2'b00)
-           misalign_load = 1'b1;
         end
 
        //=====================================
@@ -87,10 +81,6 @@ always @(*) begin
       `ALU_SW: begin
       // Calculate effective memory address
       alu_result = data_1 + data_2;
-
-      // Common alignment check
-       if (alu_result[1:0] != 2'b00)
-          misalign_store = 1'b1;
        end
 
         // =====================================
@@ -107,8 +97,7 @@ always @(*) begin
         // JALR
         // =====================================
         `ALU_JALR: begin
-            alu_result = (data_1 + data_2) &
-                         {{(WIDTH-1){1'b1}},1'b0};
+            alu_result = (data_1 + data_2);
         end
 
         // =====================================
@@ -128,8 +117,8 @@ always @(*) begin
         default: begin
             alu_result   = {WIDTH{1'b0}};
             branch_taken = 1'b0;
-	    misalign_load = 1'b0;
-	    misalign_store = 1'b0;
+
+
         end
 
     endcase

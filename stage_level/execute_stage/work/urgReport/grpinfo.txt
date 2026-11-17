@@ -67,11 +67,11 @@ NAME                COUNT AT LEAST NUMBER
 Covered bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 229065 1        
-auto[1] 2685   1        
-auto[2] 990    1        
-auto[3] 4926   1        
-auto[4] 10077  1        
+auto[0] 122511 1        
+auto[1] 1796   1        
+auto[2] 814    1        
+auto[3] 32501  1        
+auto[4] 68408  1        
 
 
 -------------------------------------------------------------------------------
@@ -89,8 +89,8 @@ Automatically Generated Bins for cp_trap
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 237666 1        
-auto[1] 10077  1        
+auto[0] 157622 1        
+auto[1] 68408  1        
 
 
 -------------------------------------------------------------------------------
@@ -108,8 +108,8 @@ Automatically Generated Bins for cp_mret
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 237726 1        
-auto[1] 10017  1        
+auto[0] 158597 1        
+auto[1] 67433  1        
 
 
 -------------------------------------------------------------------------------
@@ -144,12 +144,12 @@ cp_pc_src           cp_trap   cp_mret   COUNT AT LEAST NUMBER
 Covered bins
 
 cp_pc_src cp_trap cp_mret COUNT  AT LEAST 
-auto[0]   auto[0] auto[0] 229065 1        
-auto[1]   auto[0] auto[0] 2685   1        
-auto[2]   auto[0] auto[0] 990    1        
-auto[3]   auto[0] auto[1] 4926   1        
-auto[4]   auto[1] auto[0] 4986   1        
-auto[4]   auto[1] auto[1] 5091   1        
+auto[0]   auto[0] auto[0] 122511 1        
+auto[1]   auto[0] auto[0] 1796   1        
+auto[2]   auto[0] auto[0] 814    1        
+auto[3]   auto[0] auto[1] 32501  1        
+auto[4]   auto[1] auto[0] 33476  1        
+auto[4]   auto[1] auto[1] 34932  1        
 
 
 -------------------------------------------------------------------------------
@@ -215,11 +215,11 @@ NAME                COUNT AT LEAST NUMBER
 Covered bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 229065 1        
-auto[1] 2685   1        
-auto[2] 990    1        
-auto[3] 4926   1        
-auto[4] 10077  1        
+auto[0] 122511 1        
+auto[1] 1796   1        
+auto[2] 814    1        
+auto[3] 32501  1        
+auto[4] 68408  1        
 
 
 -------------------------------------------------------------------------------
@@ -237,8 +237,8 @@ Automatically Generated Bins for cp_trap
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 237666 1        
-auto[1] 10077  1        
+auto[0] 157622 1        
+auto[1] 68408  1        
 
 
 -------------------------------------------------------------------------------
@@ -256,8 +256,8 @@ Automatically Generated Bins for cp_mret
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 237726 1        
-auto[1] 10017  1        
+auto[0] 158597 1        
+auto[1] 67433  1        
 
 
 -------------------------------------------------------------------------------
@@ -292,12 +292,418 @@ cp_pc_src           cp_trap   cp_mret   COUNT AT LEAST NUMBER
 Covered bins
 
 cp_pc_src cp_trap cp_mret COUNT  AT LEAST 
-auto[0]   auto[0] auto[0] 229065 1        
-auto[1]   auto[0] auto[0] 2685   1        
-auto[2]   auto[0] auto[0] 990    1        
-auto[3]   auto[0] auto[1] 4926   1        
-auto[4]   auto[1] auto[0] 4986   1        
-auto[4]   auto[1] auto[1] 5091   1        
+auto[0]   auto[0] auto[0] 122511 1        
+auto[1]   auto[0] auto[0] 1796   1        
+auto[2]   auto[0] auto[0] 814    1        
+auto[3]   auto[0] auto[1] 32501  1        
+auto[4]   auto[1] auto[0] 33476  1        
+auto[4]   auto[1] auto[1] 34932  1        
+
+
+Group : ex_stage_pkg::ex_coverage::cg_mem
+
+===============================================================================
+Group : ex_stage_pkg::ex_coverage::cg_mem
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 89.58  89.58    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                              
+ 89.58 1      100    1        64           64            ExecuteStage_tb_top.me.obj.cg_mem 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   ex_stage_pkg::ex_coverage::cg_mem
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 13       0         13      100.00  
+Crosses   80       50        30      37.50   
+
+
+Variables for Group  ex_stage_pkg::ex_coverage::cg_mem
+
+
+VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mem_r  2        0         2       100.00  100  1      1        2                    
+cp_mem_wr 2        0         2       100.00  100  1      1        2                    
+cp_fn3    5        0         5       100.00  100  1      1        0                    
+cp_rresp  2        0         2       100.00  100  1      1        0                    
+cp_bresp  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  ex_stage_pkg::ex_coverage::cg_mem
+
+
+CROSS  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_mem 80       50        30      37.50   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_r
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_r
+
+
+Bins
+
+NAME    COUNT  AT LEAST 
+auto[0] 212493 1        
+auto[1] 13537  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_wr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_wr
+
+
+Bins
+
+NAME    COUNT  AT LEAST 
+auto[0] 215031 1        
+auto[1] 10999  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fn3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_fn3
+
+
+Bins
+
+NAME COUNT AT LEAST 
+w    50861 1        
+hu   25119 1        
+h    27254 1        
+bu   26358 1        
+b    29225 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rresp
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+fault 2901   1        
+okay  223129 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_bresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_bresp
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+fault 1377   1        
+okay  224653 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_mem
+
+
+Samples crossed: cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 80       50        30      37.50   50      
+
+
+Automatically Generated Cross Bins for cx_mem
+
+
+Element holes
+
+cp_mem_r  cp_mem_wr cp_fn3 cp_rresp cp_bresp COUNT AT LEAST NUMBER 
+[auto[0]] [auto[0]] *      [fault]  [fault]  --    --       5      
+[auto[0]] [auto[1]] *      [fault]  *        --    --       10     
+[auto[0]] [auto[1]] *      [okay]   [fault]  --    --       5      
+[auto[1]] *         *      [fault]  *        --    --       20     
+[auto[1]] *         *      [okay]   [fault]  --    --       10     
+
+
+Covered bins
+
+cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp COUNT AT LEAST 
+auto[0]  auto[0]   w      fault    okay     1333  1        
+auto[0]  auto[0]   w      okay     fault    535   1        
+auto[0]  auto[0]   w      okay     okay     43359 1        
+auto[0]  auto[0]   hu     fault    okay     252   1        
+auto[0]  auto[0]   hu     okay     fault    112   1        
+auto[0]  auto[0]   hu     okay     okay     22763 1        
+auto[0]  auto[0]   h      fault    okay     293   1        
+auto[0]  auto[0]   h      okay     fault    221   1        
+auto[0]  auto[0]   h      okay     okay     24519 1        
+auto[0]  auto[0]   bu     fault    okay     43    1        
+auto[0]  auto[0]   bu     okay     fault    22    1        
+auto[0]  auto[0]   bu     okay     okay     24358 1        
+auto[0]  auto[0]   b      fault    okay     56    1        
+auto[0]  auto[0]   b      okay     fault    43    1        
+auto[0]  auto[0]   b      okay     okay     26986 1        
+auto[0]  auto[1]   w      okay     okay     1288  1        
+auto[0]  auto[1]   hu     okay     okay     620   1        
+auto[0]  auto[1]   h      okay     okay     859   1        
+auto[0]  auto[1]   bu     okay     okay     626   1        
+auto[0]  auto[1]   b      okay     okay     784   1        
+auto[1]  auto[0]   w      okay     okay     3758  1        
+auto[1]  auto[0]   hu     okay     okay     724   1        
+auto[1]  auto[0]   h      okay     okay     698   1        
+auto[1]  auto[0]   bu     okay     okay     705   1        
+auto[1]  auto[0]   b      okay     okay     728   1        
+auto[1]  auto[1]   w      okay     okay     588   1        
+auto[1]  auto[1]   hu     okay     okay     648   1        
+auto[1]  auto[1]   h      okay     okay     664   1        
+auto[1]  auto[1]   bu     okay     okay     604   1        
+auto[1]  auto[1]   b      okay     okay     628   1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : ExecuteStage_tb_top.me.obj.cg_mem
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 89.58 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                              
+ 89.58  89.58    1      100    1        1            64           64                    ex_stage_pkg::ex_coverage::cg_mem 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   ExecuteStage_tb_top.me.obj.cg_mem
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 13       0         13      100.00  
+Crosses   80       50        30      37.50   
+
+
+Variables for Group Instance  ExecuteStage_tb_top.me.obj.cg_mem
+
+
+VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_mem_r  2        0         2       100.00  100  1      1        2                    
+cp_mem_wr 2        0         2       100.00  100  1      1        2                    
+cp_fn3    5        0         5       100.00  100  1      1        0                    
+cp_rresp  2        0         2       100.00  100  1      1        0                    
+cp_bresp  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  ExecuteStage_tb_top.me.obj.cg_mem
+
+
+CROSS  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_mem 80       50        30      37.50   100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_r
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_r
+
+
+Bins
+
+NAME    COUNT  AT LEAST 
+auto[0] 212493 1        
+auto[1] 13537  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_mem_wr
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_mem_wr
+
+
+Bins
+
+NAME    COUNT  AT LEAST 
+auto[0] 215031 1        
+auto[1] 10999  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_fn3
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for cp_fn3
+
+
+Bins
+
+NAME COUNT AT LEAST 
+w    50861 1        
+hu   25119 1        
+h    27254 1        
+bu   26358 1        
+b    29225 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_rresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_rresp
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+fault 2901   1        
+okay  223129 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_bresp
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for cp_bresp
+
+
+Bins
+
+NAME  COUNT  AT LEAST 
+fault 1377   1        
+okay  224653 1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_mem
+
+
+Samples crossed: cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 80       50        30      37.50   50      
+
+
+Automatically Generated Cross Bins for cx_mem
+
+
+Element holes
+
+cp_mem_r  cp_mem_wr cp_fn3 cp_rresp cp_bresp COUNT AT LEAST NUMBER 
+[auto[0]] [auto[0]] *      [fault]  [fault]  --    --       5      
+[auto[0]] [auto[1]] *      [fault]  *        --    --       10     
+[auto[0]] [auto[1]] *      [okay]   [fault]  --    --       5      
+[auto[1]] *         *      [fault]  *        --    --       20     
+[auto[1]] *         *      [okay]   [fault]  --    --       10     
+
+
+Covered bins
+
+cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp COUNT AT LEAST 
+auto[0]  auto[0]   w      fault    okay     1333  1        
+auto[0]  auto[0]   w      okay     fault    535   1        
+auto[0]  auto[0]   w      okay     okay     43359 1        
+auto[0]  auto[0]   hu     fault    okay     252   1        
+auto[0]  auto[0]   hu     okay     fault    112   1        
+auto[0]  auto[0]   hu     okay     okay     22763 1        
+auto[0]  auto[0]   h      fault    okay     293   1        
+auto[0]  auto[0]   h      okay     fault    221   1        
+auto[0]  auto[0]   h      okay     okay     24519 1        
+auto[0]  auto[0]   bu     fault    okay     43    1        
+auto[0]  auto[0]   bu     okay     fault    22    1        
+auto[0]  auto[0]   bu     okay     okay     24358 1        
+auto[0]  auto[0]   b      fault    okay     56    1        
+auto[0]  auto[0]   b      okay     fault    43    1        
+auto[0]  auto[0]   b      okay     okay     26986 1        
+auto[0]  auto[1]   w      okay     okay     1288  1        
+auto[0]  auto[1]   hu     okay     okay     620   1        
+auto[0]  auto[1]   h      okay     okay     859   1        
+auto[0]  auto[1]   bu     okay     okay     626   1        
+auto[0]  auto[1]   b      okay     okay     784   1        
+auto[1]  auto[0]   w      okay     okay     3758  1        
+auto[1]  auto[0]   hu     okay     okay     724   1        
+auto[1]  auto[0]   h      okay     okay     698   1        
+auto[1]  auto[0]   bu     okay     okay     705   1        
+auto[1]  auto[0]   b      okay     okay     728   1        
+auto[1]  auto[1]   w      okay     okay     588   1        
+auto[1]  auto[1]   hu     okay     okay     648   1        
+auto[1]  auto[1]   h      okay     okay     664   1        
+auto[1]  auto[1]   bu     okay     okay     604   1        
+auto[1]  auto[1]   b      okay     okay     628   1        
 
 
 Group : ex_stage_pkg::ex_coverage::cg_muldiv_special
@@ -365,10 +771,10 @@ User Defined Bins for cp_alu_ctrl
 Bins
 
 NAME COUNT AT LEAST 
-remu 2498  1        
-rem  2278  1        
-divu 2119  1        
-div  2606  1        
+remu 2848  1        
+rem  3494  1        
+divu 2935  1        
+div  3650  1        
 
 
 -------------------------------------------------------------------------------
@@ -386,8 +792,8 @@ Automatically Generated Bins for cp_divzero
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 246493 1        
-auto[1] 1250   1        
+auto[0] 224821 1        
+auto[1] 1209   1        
 
 
 -------------------------------------------------------------------------------
@@ -405,8 +811,8 @@ Automatically Generated Bins for cp_intmin_neg1
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 247666 1        
-auto[1] 77     1        
+auto[0] 225866 1        
+auto[1] 164    1        
 
 
 -------------------------------------------------------------------------------
@@ -424,8 +830,8 @@ Automatically Generated Bins for cp_op_zero
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 203508 1        
-auto[1] 44235  1        
+auto[0] 186184 1        
+auto[1] 39846  1        
 
 
 -------------------------------------------------------------------------------
@@ -443,8 +849,8 @@ Automatically Generated Bins for cp_op_allones
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 201136 1        
-auto[1] 46607  1        
+auto[0] 185709 1        
+auto[1] 40321  1        
 
 
 -------------------------------------------------------------------------------
@@ -477,16 +883,16 @@ cp_alu_ctrl cp_divzero cp_intmin_neg1 COUNT AT LEAST NUMBER
 Covered bins
 
 cp_alu_ctrl cp_divzero cp_intmin_neg1 COUNT AT LEAST 
-remu        auto[0]    auto[0]        2130  1        
-remu        auto[1]    auto[0]        368   1        
-rem         auto[0]    auto[0]        1903  1        
-rem         auto[0]    auto[1]        53    1        
-rem         auto[1]    auto[0]        322   1        
-divu        auto[0]    auto[0]        1870  1        
-divu        auto[1]    auto[0]        249   1        
-div         auto[0]    auto[0]        2271  1        
-div         auto[0]    auto[1]        24    1        
-div         auto[1]    auto[0]        311   1        
+remu        auto[0]    auto[0]        2567  1        
+remu        auto[1]    auto[0]        281   1        
+rem         auto[0]    auto[0]        3123  1        
+rem         auto[0]    auto[1]        100   1        
+rem         auto[1]    auto[0]        271   1        
+divu        auto[0]    auto[0]        2652  1        
+divu        auto[1]    auto[0]        283   1        
+div         auto[0]    auto[0]        3212  1        
+div         auto[0]    auto[1]        64    1        
+div         auto[1]    auto[0]        374   1        
 
 
 -------------------------------------------------------------------------------
@@ -548,10 +954,10 @@ User Defined Bins for cp_alu_ctrl
 Bins
 
 NAME COUNT AT LEAST 
-remu 2498  1        
-rem  2278  1        
-divu 2119  1        
-div  2606  1        
+remu 2848  1        
+rem  3494  1        
+divu 2935  1        
+div  3650  1        
 
 
 -------------------------------------------------------------------------------
@@ -569,8 +975,8 @@ Automatically Generated Bins for cp_divzero
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 246493 1        
-auto[1] 1250   1        
+auto[0] 224821 1        
+auto[1] 1209   1        
 
 
 -------------------------------------------------------------------------------
@@ -588,8 +994,8 @@ Automatically Generated Bins for cp_intmin_neg1
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 247666 1        
-auto[1] 77     1        
+auto[0] 225866 1        
+auto[1] 164    1        
 
 
 -------------------------------------------------------------------------------
@@ -607,8 +1013,8 @@ Automatically Generated Bins for cp_op_zero
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 203508 1        
-auto[1] 44235  1        
+auto[0] 186184 1        
+auto[1] 39846  1        
 
 
 -------------------------------------------------------------------------------
@@ -626,8 +1032,8 @@ Automatically Generated Bins for cp_op_allones
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 201136 1        
-auto[1] 46607  1        
+auto[0] 185709 1        
+auto[1] 40321  1        
 
 
 -------------------------------------------------------------------------------
@@ -660,16 +1066,16 @@ cp_alu_ctrl cp_divzero cp_intmin_neg1 COUNT AT LEAST NUMBER
 Covered bins
 
 cp_alu_ctrl cp_divzero cp_intmin_neg1 COUNT AT LEAST 
-remu        auto[0]    auto[0]        2130  1        
-remu        auto[1]    auto[0]        368   1        
-rem         auto[0]    auto[0]        1903  1        
-rem         auto[0]    auto[1]        53    1        
-rem         auto[1]    auto[0]        322   1        
-divu        auto[0]    auto[0]        1870  1        
-divu        auto[1]    auto[0]        249   1        
-div         auto[0]    auto[0]        2271  1        
-div         auto[0]    auto[1]        24    1        
-div         auto[1]    auto[0]        311   1        
+remu        auto[0]    auto[0]        2567  1        
+remu        auto[1]    auto[0]        281   1        
+rem         auto[0]    auto[0]        3123  1        
+rem         auto[0]    auto[1]        100   1        
+rem         auto[1]    auto[0]        271   1        
+divu        auto[0]    auto[0]        2652  1        
+divu        auto[1]    auto[0]        283   1        
+div         auto[0]    auto[0]        3212  1        
+div         auto[0]    auto[1]        64    1        
+div         auto[1]    auto[0]        374   1        
 
 
 Group : ex_stage_pkg::ex_coverage::cg_resultsrc
@@ -734,19 +1140,19 @@ User Defined Bins for cp_result_src
 Excluded/Illegal bins
 
 NAME     COUNT STATUS   
-unused_7 5930  Excluded 
+unused_7 20835 Excluded 
 
 
 Covered bins
 
-NAME     COUNT  AT LEAST 
-csr      6107   1        
-md       22597  1        
-imm      7375   1        
-pctarget 7033   1        
-pc4      8017   1        
-mem      9067   1        
-alu      181617 1        
+NAME     COUNT AT LEAST 
+csr      21875 1        
+md       25504 1        
+imm      22348 1        
+pctarget 20252 1        
+pc4      23155 1        
+mem      29245 1        
+alu      62816 1        
 
 
 -------------------------------------------------------------------------------
@@ -764,8 +1170,8 @@ Automatically Generated Bins for cp_md_busy
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 166641 1        
-auto[1] 81102  1        
+auto[0] 197757 1        
+auto[1] 28273  1        
 
 
 -------------------------------------------------------------------------------
@@ -783,21 +1189,21 @@ Automatically Generated Cross Bins for cx_resultsrc_mdbusy
 
 Bins
 
-cp_result_src cp_md_busy COUNT  AT LEAST 
-csr           auto[0]    4758   1        
-csr           auto[1]    1349   1        
-md            auto[0]    6778   1        
-md            auto[1]    15819  1        
-imm           auto[0]    5071   1        
-imm           auto[1]    2304   1        
-pctarget      auto[0]    4962   1        
-pctarget      auto[1]    2071   1        
-pc4           auto[0]    5693   1        
-pc4           auto[1]    2324   1        
-mem           auto[0]    6244   1        
-mem           auto[1]    2823   1        
-alu           auto[0]    128335 1        
-alu           auto[1]    53282  1        
+cp_result_src cp_md_busy COUNT AT LEAST 
+csr           auto[0]    19302 1        
+csr           auto[1]    2573  1        
+md            auto[0]    21366 1        
+md            auto[1]    4138  1        
+imm           auto[0]    19292 1        
+imm           auto[1]    3056  1        
+pctarget      auto[0]    18172 1        
+pctarget      auto[1]    2080  1        
+pc4           auto[0]    20761 1        
+pc4           auto[1]    2394  1        
+mem           auto[0]    26008 1        
+mem           auto[1]    3237  1        
+alu           auto[0]    53979 1        
+alu           auto[1]    8837  1        
 
 
 -------------------------------------------------------------------------------
@@ -856,19 +1262,19 @@ User Defined Bins for cp_result_src
 Excluded/Illegal bins
 
 NAME     COUNT STATUS   
-unused_7 5930  Excluded 
+unused_7 20835 Excluded 
 
 
 Covered bins
 
-NAME     COUNT  AT LEAST 
-csr      6107   1        
-md       22597  1        
-imm      7375   1        
-pctarget 7033   1        
-pc4      8017   1        
-mem      9067   1        
-alu      181617 1        
+NAME     COUNT AT LEAST 
+csr      21875 1        
+md       25504 1        
+imm      22348 1        
+pctarget 20252 1        
+pc4      23155 1        
+mem      29245 1        
+alu      62816 1        
 
 
 -------------------------------------------------------------------------------
@@ -886,8 +1292,8 @@ Automatically Generated Bins for cp_md_busy
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 166641 1        
-auto[1] 81102  1        
+auto[0] 197757 1        
+auto[1] 28273  1        
 
 
 -------------------------------------------------------------------------------
@@ -905,21 +1311,21 @@ Automatically Generated Cross Bins for cx_resultsrc_mdbusy
 
 Bins
 
-cp_result_src cp_md_busy COUNT  AT LEAST 
-csr           auto[0]    4758   1        
-csr           auto[1]    1349   1        
-md            auto[0]    6778   1        
-md            auto[1]    15819  1        
-imm           auto[0]    5071   1        
-imm           auto[1]    2304   1        
-pctarget      auto[0]    4962   1        
-pctarget      auto[1]    2071   1        
-pc4           auto[0]    5693   1        
-pc4           auto[1]    2324   1        
-mem           auto[0]    6244   1        
-mem           auto[1]    2823   1        
-alu           auto[0]    128335 1        
-alu           auto[1]    53282  1        
+cp_result_src cp_md_busy COUNT AT LEAST 
+csr           auto[0]    19302 1        
+csr           auto[1]    2573  1        
+md            auto[0]    21366 1        
+md            auto[1]    4138  1        
+imm           auto[0]    19292 1        
+imm           auto[1]    3056  1        
+pctarget      auto[0]    18172 1        
+pctarget      auto[1]    2080  1        
+pc4           auto[0]    20761 1        
+pc4           auto[1]    2394  1        
+mem           auto[0]    26008 1        
+mem           auto[1]    3237  1        
+alu           auto[0]    53979 1        
+alu           auto[1]    8837  1        
 
 
 Group : ex_stage_pkg::ex_coverage::cg_misalign
@@ -977,8 +1383,8 @@ Automatically Generated Bins for cp_misalign_load
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 243928 1        
-auto[1] 3815   1        
+auto[0] 223465 1        
+auto[1] 2565   1        
 
 
 -------------------------------------------------------------------------------
@@ -996,8 +1402,8 @@ Automatically Generated Bins for cp_misalign_store
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 245725 1        
-auto[1] 2018   1        
+auto[0] 224156 1        
+auto[1] 1874   1        
 
 
 -------------------------------------------------------------------------------
@@ -1015,8 +1421,8 @@ Automatically Generated Bins for cp_inst_misalign
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 247559 1        
-auto[1] 184    1        
+auto[0] 225522 1        
+auto[1] 508    1        
 
 
 -------------------------------------------------------------------------------
@@ -1068,8 +1474,8 @@ Automatically Generated Bins for cp_misalign_load
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 243928 1        
-auto[1] 3815   1        
+auto[0] 223465 1        
+auto[1] 2565   1        
 
 
 -------------------------------------------------------------------------------
@@ -1087,8 +1493,8 @@ Automatically Generated Bins for cp_misalign_store
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 245725 1        
-auto[1] 2018   1        
+auto[0] 224156 1        
+auto[1] 1874   1        
 
 
 -------------------------------------------------------------------------------
@@ -1106,8 +1512,8 @@ Automatically Generated Bins for cp_inst_misalign
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 247559 1        
-auto[1] 184    1        
+auto[0] 225522 1        
+auto[1] 508    1        
 
 
 Group : ex_stage_pkg::ex_coverage::cg_opcode
@@ -1172,16 +1578,16 @@ User Defined Bins for cp_opcode
 Bins
 
 NAME   COUNT AT LEAST 
-system 190   1        
-auipc  663   1        
-lui    661   1        
-jalr   1098  1        
-jal    660   1        
-branch 4612  1        
-store  9851  1        
-load   15336 1        
-i_type 148   1        
-r_type 41722 1        
+system 1325  1        
+auipc  918   1        
+lui    1170  1        
+jalr   1511  1        
+jal    1454  1        
+branch 2960  1        
+store  15234 1        
+load   25872 1        
+i_type 883   1        
+r_type 24681 1        
 
 
 -------------------------------------------------------------------------------
@@ -1199,14 +1605,14 @@ Automatically Generated Bins for cp_fn3
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 28460 1        
-auto[1] 30300 1        
-auto[2] 49007 1        
-auto[3] 27428 1        
-auto[4] 27991 1        
-auto[5] 29393 1        
-auto[6] 25360 1        
-auto[7] 29804 1        
+auto[0] 29225 1        
+auto[1] 27254 1        
+auto[2] 50861 1        
+auto[3] 22877 1        
+auto[4] 26358 1        
+auto[5] 25119 1        
+auto[6] 21576 1        
+auto[7] 22760 1        
 
 
 -------------------------------------------------------------------------------
@@ -1225,86 +1631,86 @@ Automatically Generated Cross Bins for cx_opcode_fn3
 Bins
 
 cp_opcode cp_fn3  COUNT AT LEAST 
-system    auto[0] 26    1        
-system    auto[1] 23    1        
-system    auto[2] 28    1        
-system    auto[3] 27    1        
-system    auto[4] 21    1        
-system    auto[5] 23    1        
-system    auto[6] 19    1        
-system    auto[7] 23    1        
-auipc     auto[0] 67    1        
-auipc     auto[1] 132   1        
-auipc     auto[2] 66    1        
-auipc     auto[3] 78    1        
-auipc     auto[4] 54    1        
-auipc     auto[5] 110   1        
-auipc     auto[6] 84    1        
-auipc     auto[7] 72    1        
-lui       auto[0] 89    1        
-lui       auto[1] 108   1        
-lui       auto[2] 69    1        
-lui       auto[3] 104   1        
-lui       auto[4] 74    1        
-lui       auto[5] 124   1        
-lui       auto[6] 59    1        
-lui       auto[7] 34    1        
-jalr      auto[0] 98    1        
-jalr      auto[1] 156   1        
-jalr      auto[2] 257   1        
-jalr      auto[3] 105   1        
-jalr      auto[4] 132   1        
-jalr      auto[5] 174   1        
-jalr      auto[6] 103   1        
-jalr      auto[7] 73    1        
-jal       auto[0] 96    1        
-jal       auto[1] 53    1        
-jal       auto[2] 75    1        
-jal       auto[3] 103   1        
-jal       auto[4] 73    1        
-jal       auto[5] 71    1        
-jal       auto[6] 108   1        
-jal       auto[7] 81    1        
-branch    auto[0] 681   1        
-branch    auto[1] 864   1        
-branch    auto[2] 10    1        
-branch    auto[3] 18    1        
-branch    auto[4] 646   1        
-branch    auto[5] 867   1        
-branch    auto[6] 612   1        
-branch    auto[7] 914   1        
-store     auto[0] 760   1        
-store     auto[1] 654   1        
-store     auto[2] 8337  1        
-store     auto[3] 14    1        
-store     auto[4] 18    1        
-store     auto[5] 22    1        
-store     auto[6] 26    1        
-store     auto[7] 20    1        
-load      auto[0] 454   1        
-load      auto[1] 385   1        
-load      auto[2] 13677 1        
-load      auto[3] 20    1        
-load      auto[4] 394   1        
-load      auto[5] 382   1        
-load      auto[6] 12    1        
-load      auto[7] 12    1        
-i_type    auto[0] 10    1        
-i_type    auto[1] 30    1        
-i_type    auto[2] 16    1        
-i_type    auto[3] 14    1        
-i_type    auto[4] 18    1        
-i_type    auto[5] 22    1        
-i_type    auto[6] 14    1        
-i_type    auto[7] 24    1        
-r_type    auto[0] 5017  1        
-r_type    auto[1] 5208  1        
-r_type    auto[2] 5240  1        
-r_type    auto[3] 5306  1        
-r_type    auto[4] 4670  1        
-r_type    auto[5] 5662  1        
-r_type    auto[6] 4897  1        
-r_type    auto[7] 5722  1        
+system    auto[0] 188   1        
+system    auto[1] 174   1        
+system    auto[2] 158   1        
+system    auto[3] 205   1        
+system    auto[4] 128   1        
+system    auto[5] 186   1        
+system    auto[6] 138   1        
+system    auto[7] 148   1        
+auipc     auto[0] 109   1        
+auipc     auto[1] 52    1        
+auipc     auto[2] 70    1        
+auipc     auto[3] 156   1        
+auipc     auto[4] 89    1        
+auipc     auto[5] 190   1        
+auipc     auto[6] 163   1        
+auipc     auto[7] 89    1        
+lui       auto[0] 146   1        
+lui       auto[1] 96    1        
+lui       auto[2] 174   1        
+lui       auto[3] 142   1        
+lui       auto[4] 138   1        
+lui       auto[5] 232   1        
+lui       auto[6] 106   1        
+lui       auto[7] 136   1        
+jalr      auto[0] 161   1        
+jalr      auto[1] 240   1        
+jalr      auto[2] 230   1        
+jalr      auto[3] 173   1        
+jalr      auto[4] 218   1        
+jalr      auto[5] 251   1        
+jalr      auto[6] 94    1        
+jalr      auto[7] 144   1        
+jal       auto[0] 217   1        
+jal       auto[1] 121   1        
+jal       auto[2] 240   1        
+jal       auto[3] 183   1        
+jal       auto[4] 227   1        
+jal       auto[5] 119   1        
+jal       auto[6] 215   1        
+jal       auto[7] 132   1        
+branch    auto[0] 388   1        
+branch    auto[1] 560   1        
+branch    auto[2] 55    1        
+branch    auto[3] 125   1        
+branch    auto[4] 397   1        
+branch    auto[5] 426   1        
+branch    auto[6] 455   1        
+branch    auto[7] 554   1        
+store     auto[0] 2727  1        
+store     auto[1] 2112  1        
+store     auto[2] 9645  1        
+store     auto[3] 98    1        
+store     auto[4] 158   1        
+store     auto[5] 158   1        
+store     auto[6] 174   1        
+store     auto[7] 162   1        
+load      auto[0] 1483  1        
+load      auto[1] 1707  1        
+load      auto[2] 20150 1        
+load      auto[3] 184   1        
+load      auto[4] 1183  1        
+load      auto[5] 1010  1        
+load      auto[6] 80    1        
+load      auto[7] 75    1        
+i_type    auto[0] 81    1        
+i_type    auto[1] 227   1        
+i_type    auto[2] 116   1        
+i_type    auto[3] 60    1        
+i_type    auto[4] 109   1        
+i_type    auto[5] 142   1        
+i_type    auto[6] 40    1        
+i_type    auto[7] 108   1        
+r_type    auto[0] 3014  1        
+r_type    auto[1] 3163  1        
+r_type    auto[2] 2928  1        
+r_type    auto[3] 3066  1        
+r_type    auto[4] 3229  1        
+r_type    auto[5] 3336  1        
+r_type    auto[6] 2821  1        
+r_type    auto[7] 3124  1        
 
 
 -------------------------------------------------------------------------------
@@ -1363,16 +1769,16 @@ User Defined Bins for cp_opcode
 Bins
 
 NAME   COUNT AT LEAST 
-system 190   1        
-auipc  663   1        
-lui    661   1        
-jalr   1098  1        
-jal    660   1        
-branch 4612  1        
-store  9851  1        
-load   15336 1        
-i_type 148   1        
-r_type 41722 1        
+system 1325  1        
+auipc  918   1        
+lui    1170  1        
+jalr   1511  1        
+jal    1454  1        
+branch 2960  1        
+store  15234 1        
+load   25872 1        
+i_type 883   1        
+r_type 24681 1        
 
 
 -------------------------------------------------------------------------------
@@ -1390,14 +1796,14 @@ Automatically Generated Bins for cp_fn3
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 28460 1        
-auto[1] 30300 1        
-auto[2] 49007 1        
-auto[3] 27428 1        
-auto[4] 27991 1        
-auto[5] 29393 1        
-auto[6] 25360 1        
-auto[7] 29804 1        
+auto[0] 29225 1        
+auto[1] 27254 1        
+auto[2] 50861 1        
+auto[3] 22877 1        
+auto[4] 26358 1        
+auto[5] 25119 1        
+auto[6] 21576 1        
+auto[7] 22760 1        
 
 
 -------------------------------------------------------------------------------
@@ -1416,86 +1822,86 @@ Automatically Generated Cross Bins for cx_opcode_fn3
 Bins
 
 cp_opcode cp_fn3  COUNT AT LEAST 
-system    auto[0] 26    1        
-system    auto[1] 23    1        
-system    auto[2] 28    1        
-system    auto[3] 27    1        
-system    auto[4] 21    1        
-system    auto[5] 23    1        
-system    auto[6] 19    1        
-system    auto[7] 23    1        
-auipc     auto[0] 67    1        
-auipc     auto[1] 132   1        
-auipc     auto[2] 66    1        
-auipc     auto[3] 78    1        
-auipc     auto[4] 54    1        
-auipc     auto[5] 110   1        
-auipc     auto[6] 84    1        
-auipc     auto[7] 72    1        
-lui       auto[0] 89    1        
-lui       auto[1] 108   1        
-lui       auto[2] 69    1        
-lui       auto[3] 104   1        
-lui       auto[4] 74    1        
-lui       auto[5] 124   1        
-lui       auto[6] 59    1        
-lui       auto[7] 34    1        
-jalr      auto[0] 98    1        
-jalr      auto[1] 156   1        
-jalr      auto[2] 257   1        
-jalr      auto[3] 105   1        
-jalr      auto[4] 132   1        
-jalr      auto[5] 174   1        
-jalr      auto[6] 103   1        
-jalr      auto[7] 73    1        
-jal       auto[0] 96    1        
-jal       auto[1] 53    1        
-jal       auto[2] 75    1        
-jal       auto[3] 103   1        
-jal       auto[4] 73    1        
-jal       auto[5] 71    1        
-jal       auto[6] 108   1        
-jal       auto[7] 81    1        
-branch    auto[0] 681   1        
-branch    auto[1] 864   1        
-branch    auto[2] 10    1        
-branch    auto[3] 18    1        
-branch    auto[4] 646   1        
-branch    auto[5] 867   1        
-branch    auto[6] 612   1        
-branch    auto[7] 914   1        
-store     auto[0] 760   1        
-store     auto[1] 654   1        
-store     auto[2] 8337  1        
-store     auto[3] 14    1        
-store     auto[4] 18    1        
-store     auto[5] 22    1        
-store     auto[6] 26    1        
-store     auto[7] 20    1        
-load      auto[0] 454   1        
-load      auto[1] 385   1        
-load      auto[2] 13677 1        
-load      auto[3] 20    1        
-load      auto[4] 394   1        
-load      auto[5] 382   1        
-load      auto[6] 12    1        
-load      auto[7] 12    1        
-i_type    auto[0] 10    1        
-i_type    auto[1] 30    1        
-i_type    auto[2] 16    1        
-i_type    auto[3] 14    1        
-i_type    auto[4] 18    1        
-i_type    auto[5] 22    1        
-i_type    auto[6] 14    1        
-i_type    auto[7] 24    1        
-r_type    auto[0] 5017  1        
-r_type    auto[1] 5208  1        
-r_type    auto[2] 5240  1        
-r_type    auto[3] 5306  1        
-r_type    auto[4] 4670  1        
-r_type    auto[5] 5662  1        
-r_type    auto[6] 4897  1        
-r_type    auto[7] 5722  1        
+system    auto[0] 188   1        
+system    auto[1] 174   1        
+system    auto[2] 158   1        
+system    auto[3] 205   1        
+system    auto[4] 128   1        
+system    auto[5] 186   1        
+system    auto[6] 138   1        
+system    auto[7] 148   1        
+auipc     auto[0] 109   1        
+auipc     auto[1] 52    1        
+auipc     auto[2] 70    1        
+auipc     auto[3] 156   1        
+auipc     auto[4] 89    1        
+auipc     auto[5] 190   1        
+auipc     auto[6] 163   1        
+auipc     auto[7] 89    1        
+lui       auto[0] 146   1        
+lui       auto[1] 96    1        
+lui       auto[2] 174   1        
+lui       auto[3] 142   1        
+lui       auto[4] 138   1        
+lui       auto[5] 232   1        
+lui       auto[6] 106   1        
+lui       auto[7] 136   1        
+jalr      auto[0] 161   1        
+jalr      auto[1] 240   1        
+jalr      auto[2] 230   1        
+jalr      auto[3] 173   1        
+jalr      auto[4] 218   1        
+jalr      auto[5] 251   1        
+jalr      auto[6] 94    1        
+jalr      auto[7] 144   1        
+jal       auto[0] 217   1        
+jal       auto[1] 121   1        
+jal       auto[2] 240   1        
+jal       auto[3] 183   1        
+jal       auto[4] 227   1        
+jal       auto[5] 119   1        
+jal       auto[6] 215   1        
+jal       auto[7] 132   1        
+branch    auto[0] 388   1        
+branch    auto[1] 560   1        
+branch    auto[2] 55    1        
+branch    auto[3] 125   1        
+branch    auto[4] 397   1        
+branch    auto[5] 426   1        
+branch    auto[6] 455   1        
+branch    auto[7] 554   1        
+store     auto[0] 2727  1        
+store     auto[1] 2112  1        
+store     auto[2] 9645  1        
+store     auto[3] 98    1        
+store     auto[4] 158   1        
+store     auto[5] 158   1        
+store     auto[6] 174   1        
+store     auto[7] 162   1        
+load      auto[0] 1483  1        
+load      auto[1] 1707  1        
+load      auto[2] 20150 1        
+load      auto[3] 184   1        
+load      auto[4] 1183  1        
+load      auto[5] 1010  1        
+load      auto[6] 80    1        
+load      auto[7] 75    1        
+i_type    auto[0] 81    1        
+i_type    auto[1] 227   1        
+i_type    auto[2] 116   1        
+i_type    auto[3] 60    1        
+i_type    auto[4] 109   1        
+i_type    auto[5] 142   1        
+i_type    auto[6] 40    1        
+i_type    auto[7] 108   1        
+r_type    auto[0] 3014  1        
+r_type    auto[1] 3163  1        
+r_type    auto[2] 2928  1        
+r_type    auto[3] 3066  1        
+r_type    auto[4] 3229  1        
+r_type    auto[5] 3336  1        
+r_type    auto[6] 2821  1        
+r_type    auto[7] 3124  1        
 
 
 Group : ex_stage_pkg::ex_coverage::cg_fwd
@@ -1560,8 +1966,8 @@ Automatically Generated Bins for cp_fw1
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 36275  1        
-auto[1] 211468 1        
+auto[0] 92040  1        
+auto[1] 133990 1        
 
 
 -------------------------------------------------------------------------------
@@ -1579,8 +1985,8 @@ Automatically Generated Bins for cp_fw2
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 35885  1        
-auto[1] 211858 1        
+auto[0] 93026  1        
+auto[1] 133004 1        
 
 
 -------------------------------------------------------------------------------
@@ -1598,11 +2004,11 @@ Automatically Generated Cross Bins for cx_fw
 
 Bins
 
-cp_fw1  cp_fw2  COUNT  AT LEAST 
-auto[0] auto[0] 15486  1        
-auto[0] auto[1] 20789  1        
-auto[1] auto[0] 20399  1        
-auto[1] auto[1] 191069 1        
+cp_fw1  cp_fw2  COUNT AT LEAST 
+auto[0] auto[0] 46096 1        
+auto[0] auto[1] 45944 1        
+auto[1] auto[0] 46930 1        
+auto[1] auto[1] 87060 1        
 
 
 -------------------------------------------------------------------------------
@@ -1661,8 +2067,8 @@ Automatically Generated Bins for cp_fw1
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 36275  1        
-auto[1] 211468 1        
+auto[0] 92040  1        
+auto[1] 133990 1        
 
 
 -------------------------------------------------------------------------------
@@ -1680,8 +2086,8 @@ Automatically Generated Bins for cp_fw2
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 35885  1        
-auto[1] 211858 1        
+auto[0] 93026  1        
+auto[1] 133004 1        
 
 
 -------------------------------------------------------------------------------
@@ -1699,497 +2105,11 @@ Automatically Generated Cross Bins for cx_fw
 
 Bins
 
-cp_fw1  cp_fw2  COUNT  AT LEAST 
-auto[0] auto[0] 15486  1        
-auto[0] auto[1] 20789  1        
-auto[1] auto[0] 20399  1        
-auto[1] auto[1] 191069 1        
-
-
-Group : ex_stage_pkg::ex_coverage::cg_mem
-
-===============================================================================
-Group : ex_stage_pkg::ex_coverage::cg_mem
-===============================================================================
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
-100.00 100.00    1      100    1        1            64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage_coverage.sv
-
-1 Instances:
-
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                              
-100.00 1      100    1        64           64            ExecuteStage_tb_top.me.obj.cg_mem 
-
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   ex_stage_pkg::ex_coverage::cg_mem
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 13       0         13      100.00  
-Crosses   80       0         80      100.00  
-
-
-Variables for Group  ex_stage_pkg::ex_coverage::cg_mem
-
-
-VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_mem_r  2        0         2       100.00  100  1      1        2                    
-cp_mem_wr 2        0         2       100.00  100  1      1        2                    
-cp_fn3    5        0         5       100.00  100  1      1        0                    
-cp_rresp  2        0         2       100.00  100  1      1        0                    
-cp_bresp  2        0         2       100.00  100  1      1        0                    
-
-
-Crosses for Group  ex_stage_pkg::ex_coverage::cg_mem
-
-
-CROSS  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_mem 80       0         80      100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_mem_r
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_mem_r
-
-
-Bins
-
-NAME    COUNT  AT LEAST 
-auto[0] 234115 1        
-auto[1] 13628  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_mem_wr
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_mem_wr
-
-
-Bins
-
-NAME    COUNT  AT LEAST 
-auto[0] 236744 1        
-auto[1] 10999  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_fn3
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 5        0         5       100.00  
-
-
-User Defined Bins for cp_fn3
-
-
-Bins
-
-NAME COUNT AT LEAST 
-w    49007 1        
-hu   29393 1        
-h    30300 1        
-bu   27991 1        
-b    28460 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_rresp
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_rresp
-
-
-Bins
-
-NAME  COUNT  AT LEAST 
-fault 44242  1        
-okay  203501 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_bresp
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_bresp
-
-
-Bins
-
-NAME  COUNT  AT LEAST 
-fault 50499  1        
-okay  197244 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_mem
-
-
-Samples crossed: cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 80       0         80      100.00          
-
-
-Automatically Generated Cross Bins for cx_mem
-
-
-Bins
-
-cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp COUNT AT LEAST 
-auto[0]  auto[0]   w      fault    fault    8079  1        
-auto[0]  auto[0]   w      fault    okay     7010  1        
-auto[0]  auto[0]   w      okay     fault    6331  1        
-auto[0]  auto[0]   w      okay     okay     21892 1        
-auto[0]  auto[0]   hu     fault    fault    995   1        
-auto[0]  auto[0]   hu     fault    okay     3001  1        
-auto[0]  auto[0]   hu     okay     fault    4212  1        
-auto[0]  auto[0]   hu     okay     okay     19193 1        
-auto[0]  auto[0]   h      fault    fault    926   1        
-auto[0]  auto[0]   h      fault    okay     1994  1        
-auto[0]  auto[0]   h      okay     fault    4681  1        
-auto[0]  auto[0]   h      okay     okay     20478 1        
-auto[0]  auto[0]   bu     fault    fault    776   1        
-auto[0]  auto[0]   bu     fault    okay     2649  1        
-auto[0]  auto[0]   bu     okay     fault    3451  1        
-auto[0]  auto[0]   bu     okay     okay     19180 1        
-auto[0]  auto[0]   b      fault    fault    779   1        
-auto[0]  auto[0]   b      fault    okay     2469  1        
-auto[0]  auto[0]   b      okay     fault    3742  1        
-auto[0]  auto[0]   b      okay     okay     19300 1        
-auto[0]  auto[1]   w      fault    fault    323   1        
-auto[0]  auto[1]   w      fault    okay     214   1        
-auto[0]  auto[1]   w      okay     fault    240   1        
-auto[0]  auto[1]   w      okay     okay     511   1        
-auto[0]  auto[1]   hu     fault    fault    18    1        
-auto[0]  auto[1]   hu     fault    okay     82    1        
-auto[0]  auto[1]   hu     okay     fault    91    1        
-auto[0]  auto[1]   hu     okay     okay     429   1        
-auto[0]  auto[1]   h      fault    fault    71    1        
-auto[0]  auto[1]   h      fault    okay     148   1        
-auto[0]  auto[1]   h      okay     fault    146   1        
-auto[0]  auto[1]   h      okay     okay     494   1        
-auto[0]  auto[1]   bu     fault    fault    22    1        
-auto[0]  auto[1]   bu     fault    okay     94    1        
-auto[0]  auto[1]   bu     okay     fault    97    1        
-auto[0]  auto[1]   bu     okay     okay     413   1        
-auto[0]  auto[1]   b      fault    fault    57    1        
-auto[0]  auto[1]   b      fault    okay     128   1        
-auto[0]  auto[1]   b      okay     fault    147   1        
-auto[0]  auto[1]   b      okay     okay     452   1        
-auto[1]  auto[0]   w      fault    fault    316   1        
-auto[1]  auto[0]   w      fault    okay     1969  1        
-auto[1]  auto[0]   w      okay     fault    208   1        
-auto[1]  auto[0]   w      okay     okay     1326  1        
-auto[1]  auto[0]   hu     fault    fault    34    1        
-auto[1]  auto[0]   hu     fault    okay     107   1        
-auto[1]  auto[0]   hu     okay     fault    105   1        
-auto[1]  auto[0]   hu     okay     okay     478   1        
-auto[1]  auto[0]   h      fault    fault    55    1        
-auto[1]  auto[0]   h      fault    okay     131   1        
-auto[1]  auto[0]   h      okay     fault    111   1        
-auto[1]  auto[0]   h      okay     okay     401   1        
-auto[1]  auto[0]   bu     fault    fault    29    1        
-auto[1]  auto[0]   bu     fault    okay     104   1        
-auto[1]  auto[0]   bu     okay     fault    145   1        
-auto[1]  auto[0]   bu     okay     okay     427   1        
-auto[1]  auto[0]   b      fault    fault    39    1        
-auto[1]  auto[0]   b      fault    okay     112   1        
-auto[1]  auto[0]   b      okay     fault    123   1        
-auto[1]  auto[0]   b      okay     okay     484   1        
-auto[1]  auto[1]   w      fault    fault    24    1        
-auto[1]  auto[1]   w      fault    okay     83    1        
-auto[1]  auto[1]   w      okay     fault    103   1        
-auto[1]  auto[1]   w      okay     okay     378   1        
-auto[1]  auto[1]   hu     fault    fault    25    1        
-auto[1]  auto[1]   hu     fault    okay     83    1        
-auto[1]  auto[1]   hu     okay     fault    101   1        
-auto[1]  auto[1]   hu     okay     okay     439   1        
-auto[1]  auto[1]   h      fault    fault    22    1        
-auto[1]  auto[1]   h      fault    okay     77    1        
-auto[1]  auto[1]   h      okay     fault    96    1        
-auto[1]  auto[1]   h      okay     okay     469   1        
-auto[1]  auto[1]   bu     fault    fault    23    1        
-auto[1]  auto[1]   bu     fault    okay     90    1        
-auto[1]  auto[1]   bu     okay     fault    91    1        
-auto[1]  auto[1]   bu     okay     okay     400   1        
-auto[1]  auto[1]   b      fault    fault    35    1        
-auto[1]  auto[1]   b      fault    okay     67    1        
-auto[1]  auto[1]   b      okay     fault    107   1        
-auto[1]  auto[1]   b      okay     okay     419   1        
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Group Instance : ExecuteStage_tb_top.me.obj.cg_mem
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Group:
-
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                              
-100.00 100.00    1      100    1        1            64           64                    ex_stage_pkg::ex_coverage::cg_mem 
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group Instance   ExecuteStage_tb_top.me.obj.cg_mem
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 13       0         13      100.00  
-Crosses   80       0         80      100.00  
-
-
-Variables for Group Instance  ExecuteStage_tb_top.me.obj.cg_mem
-
-
-VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_mem_r  2        0         2       100.00  100  1      1        2                    
-cp_mem_wr 2        0         2       100.00  100  1      1        2                    
-cp_fn3    5        0         5       100.00  100  1      1        0                    
-cp_rresp  2        0         2       100.00  100  1      1        0                    
-cp_bresp  2        0         2       100.00  100  1      1        0                    
-
-
-Crosses for Group Instance  ExecuteStage_tb_top.me.obj.cg_mem
-
-
-CROSS  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_mem 80       0         80      100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_mem_r
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_mem_r
-
-
-Bins
-
-NAME    COUNT  AT LEAST 
-auto[0] 234115 1        
-auto[1] 13628  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_mem_wr
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_mem_wr
-
-
-Bins
-
-NAME    COUNT  AT LEAST 
-auto[0] 236744 1        
-auto[1] 10999  1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_fn3
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 5        0         5       100.00  
-
-
-User Defined Bins for cp_fn3
-
-
-Bins
-
-NAME COUNT AT LEAST 
-w    49007 1        
-hu   29393 1        
-h    30300 1        
-bu   27991 1        
-b    28460 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_rresp
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_rresp
-
-
-Bins
-
-NAME  COUNT  AT LEAST 
-fault 44242  1        
-okay  203501 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_bresp
-
-
-CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
-User Defined Bins 2        0         2       100.00  
-
-
-User Defined Bins for cp_bresp
-
-
-Bins
-
-NAME  COUNT  AT LEAST 
-fault 50499  1        
-okay  197244 1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_mem
-
-
-Samples crossed: cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 80       0         80      100.00          
-
-
-Automatically Generated Cross Bins for cx_mem
-
-
-Bins
-
-cp_mem_r cp_mem_wr cp_fn3 cp_rresp cp_bresp COUNT AT LEAST 
-auto[0]  auto[0]   w      fault    fault    8079  1        
-auto[0]  auto[0]   w      fault    okay     7010  1        
-auto[0]  auto[0]   w      okay     fault    6331  1        
-auto[0]  auto[0]   w      okay     okay     21892 1        
-auto[0]  auto[0]   hu     fault    fault    995   1        
-auto[0]  auto[0]   hu     fault    okay     3001  1        
-auto[0]  auto[0]   hu     okay     fault    4212  1        
-auto[0]  auto[0]   hu     okay     okay     19193 1        
-auto[0]  auto[0]   h      fault    fault    926   1        
-auto[0]  auto[0]   h      fault    okay     1994  1        
-auto[0]  auto[0]   h      okay     fault    4681  1        
-auto[0]  auto[0]   h      okay     okay     20478 1        
-auto[0]  auto[0]   bu     fault    fault    776   1        
-auto[0]  auto[0]   bu     fault    okay     2649  1        
-auto[0]  auto[0]   bu     okay     fault    3451  1        
-auto[0]  auto[0]   bu     okay     okay     19180 1        
-auto[0]  auto[0]   b      fault    fault    779   1        
-auto[0]  auto[0]   b      fault    okay     2469  1        
-auto[0]  auto[0]   b      okay     fault    3742  1        
-auto[0]  auto[0]   b      okay     okay     19300 1        
-auto[0]  auto[1]   w      fault    fault    323   1        
-auto[0]  auto[1]   w      fault    okay     214   1        
-auto[0]  auto[1]   w      okay     fault    240   1        
-auto[0]  auto[1]   w      okay     okay     511   1        
-auto[0]  auto[1]   hu     fault    fault    18    1        
-auto[0]  auto[1]   hu     fault    okay     82    1        
-auto[0]  auto[1]   hu     okay     fault    91    1        
-auto[0]  auto[1]   hu     okay     okay     429   1        
-auto[0]  auto[1]   h      fault    fault    71    1        
-auto[0]  auto[1]   h      fault    okay     148   1        
-auto[0]  auto[1]   h      okay     fault    146   1        
-auto[0]  auto[1]   h      okay     okay     494   1        
-auto[0]  auto[1]   bu     fault    fault    22    1        
-auto[0]  auto[1]   bu     fault    okay     94    1        
-auto[0]  auto[1]   bu     okay     fault    97    1        
-auto[0]  auto[1]   bu     okay     okay     413   1        
-auto[0]  auto[1]   b      fault    fault    57    1        
-auto[0]  auto[1]   b      fault    okay     128   1        
-auto[0]  auto[1]   b      okay     fault    147   1        
-auto[0]  auto[1]   b      okay     okay     452   1        
-auto[1]  auto[0]   w      fault    fault    316   1        
-auto[1]  auto[0]   w      fault    okay     1969  1        
-auto[1]  auto[0]   w      okay     fault    208   1        
-auto[1]  auto[0]   w      okay     okay     1326  1        
-auto[1]  auto[0]   hu     fault    fault    34    1        
-auto[1]  auto[0]   hu     fault    okay     107   1        
-auto[1]  auto[0]   hu     okay     fault    105   1        
-auto[1]  auto[0]   hu     okay     okay     478   1        
-auto[1]  auto[0]   h      fault    fault    55    1        
-auto[1]  auto[0]   h      fault    okay     131   1        
-auto[1]  auto[0]   h      okay     fault    111   1        
-auto[1]  auto[0]   h      okay     okay     401   1        
-auto[1]  auto[0]   bu     fault    fault    29    1        
-auto[1]  auto[0]   bu     fault    okay     104   1        
-auto[1]  auto[0]   bu     okay     fault    145   1        
-auto[1]  auto[0]   bu     okay     okay     427   1        
-auto[1]  auto[0]   b      fault    fault    39    1        
-auto[1]  auto[0]   b      fault    okay     112   1        
-auto[1]  auto[0]   b      okay     fault    123   1        
-auto[1]  auto[0]   b      okay     okay     484   1        
-auto[1]  auto[1]   w      fault    fault    24    1        
-auto[1]  auto[1]   w      fault    okay     83    1        
-auto[1]  auto[1]   w      okay     fault    103   1        
-auto[1]  auto[1]   w      okay     okay     378   1        
-auto[1]  auto[1]   hu     fault    fault    25    1        
-auto[1]  auto[1]   hu     fault    okay     83    1        
-auto[1]  auto[1]   hu     okay     fault    101   1        
-auto[1]  auto[1]   hu     okay     okay     439   1        
-auto[1]  auto[1]   h      fault    fault    22    1        
-auto[1]  auto[1]   h      fault    okay     77    1        
-auto[1]  auto[1]   h      okay     fault    96    1        
-auto[1]  auto[1]   h      okay     okay     469   1        
-auto[1]  auto[1]   bu     fault    fault    23    1        
-auto[1]  auto[1]   bu     fault    okay     90    1        
-auto[1]  auto[1]   bu     okay     fault    91    1        
-auto[1]  auto[1]   bu     okay     okay     400   1        
-auto[1]  auto[1]   b      fault    fault    35    1        
-auto[1]  auto[1]   b      fault    okay     67    1        
-auto[1]  auto[1]   b      okay     fault    107   1        
-auto[1]  auto[1]   b      okay     okay     419   1        
+cp_fw1  cp_fw2  COUNT AT LEAST 
+auto[0] auto[0] 46096 1        
+auto[0] auto[1] 45944 1        
+auto[1] auto[0] 46930 1        
+auto[1] auto[1] 87060 1        
 
 
 Group : ex_stage_pkg::ex_coverage::cg_aluctrl
@@ -2253,76 +2173,76 @@ User Defined Bins for cp_alu_ctrl
 
 Excluded/Illegal bins
 
-NAME                COUNT  STATUS   
-illegal_reserved_00 154695 Excluded 
-illegal_reserved_0b 324    Excluded 
-illegal_reserved_0c 451    Excluded 
-illegal_reserved_0d 405    Excluded 
-illegal_reserved_0e 315    Excluded 
-illegal_reserved_0f 337    Excluded 
-illegal_reserved_10 401    Excluded 
-illegal_reserved_11 377    Excluded 
-illegal_reserved_12 336    Excluded 
-illegal_reserved_13 277    Excluded 
-illegal_reserved_14 325    Excluded 
-illegal_reserved_15 331    Excluded 
-illegal_reserved_16 355    Excluded 
-illegal_reserved_17 366    Excluded 
-illegal_reserved_18 348    Excluded 
-illegal_reserved_19 374    Excluded 
-illegal_reserved_1a 327    Excluded 
-illegal_reserved_1b 327    Excluded 
-illegal_reserved_1c 1005   Excluded 
-illegal_reserved_1d 1163   Excluded 
-illegal_reserved_1e 1053   Excluded 
-illegal_reserved_1f 1233   Excluded 
-illegal_reserved_20 1003   Excluded 
-illegal_reserved_21 1232   Excluded 
-illegal_reserved_22 381    Excluded 
-illegal_reserved_2b 295    Excluded 
-illegal_reserved_2c 357    Excluded 
-illegal_reserved_2d 371    Excluded 
-illegal_reserved_2e 365    Excluded 
-illegal_reserved_2f 316    Excluded 
-illegal_reserved_30 312    Excluded 
-illegal_reserved_31 367    Excluded 
-illegal_reserved_32 332    Excluded 
-illegal_reserved_33 328    Excluded 
-illegal_reserved_34 322    Excluded 
-illegal_reserved_35 371    Excluded 
-illegal_reserved_36 327    Excluded 
-illegal_reserved_37 346    Excluded 
-illegal_reserved_38 318    Excluded 
-illegal_reserved_39 348    Excluded 
-illegal_reserved_3a 345    Excluded 
-illegal_reserved_3b 406    Excluded 
-illegal_reserved_3c 363    Excluded 
-illegal_reserved_3d 345    Excluded 
-illegal_reserved_3e 329    Excluded 
-illegal_reserved_3f 357    Excluded 
+NAME                COUNT STATUS   
+illegal_reserved_00 26685 Excluded 
+illegal_reserved_0b 1503  Excluded 
+illegal_reserved_0c 1800  Excluded 
+illegal_reserved_0d 1717  Excluded 
+illegal_reserved_0e 1891  Excluded 
+illegal_reserved_0f 1985  Excluded 
+illegal_reserved_10 2264  Excluded 
+illegal_reserved_11 2004  Excluded 
+illegal_reserved_12 1522  Excluded 
+illegal_reserved_13 1542  Excluded 
+illegal_reserved_14 1692  Excluded 
+illegal_reserved_15 1647  Excluded 
+illegal_reserved_16 1569  Excluded 
+illegal_reserved_17 1581  Excluded 
+illegal_reserved_18 1552  Excluded 
+illegal_reserved_19 1750  Excluded 
+illegal_reserved_1a 1788  Excluded 
+illegal_reserved_1b 1483  Excluded 
+illegal_reserved_1c 2524  Excluded 
+illegal_reserved_1d 2518  Excluded 
+illegal_reserved_1e 2768  Excluded 
+illegal_reserved_1f 2644  Excluded 
+illegal_reserved_20 2809  Excluded 
+illegal_reserved_21 2700  Excluded 
+illegal_reserved_22 1433  Excluded 
+illegal_reserved_2b 2178  Excluded 
+illegal_reserved_2c 2468  Excluded 
+illegal_reserved_2d 2311  Excluded 
+illegal_reserved_2e 2255  Excluded 
+illegal_reserved_2f 2104  Excluded 
+illegal_reserved_30 2225  Excluded 
+illegal_reserved_31 2553  Excluded 
+illegal_reserved_32 2375  Excluded 
+illegal_reserved_33 2265  Excluded 
+illegal_reserved_34 2379  Excluded 
+illegal_reserved_35 2481  Excluded 
+illegal_reserved_36 2236  Excluded 
+illegal_reserved_37 2253  Excluded 
+illegal_reserved_38 1864  Excluded 
+illegal_reserved_39 2254  Excluded 
+illegal_reserved_3a 2286  Excluded 
+illegal_reserved_3b 2457  Excluded 
+illegal_reserved_3c 2510  Excluded 
+illegal_reserved_3d 2179  Excluded 
+illegal_reserved_3e 2033  Excluded 
+illegal_reserved_3f 2653  Excluded 
 
 
 Covered bins
 
 NAME   COUNT AT LEAST 
-remu   2498  1        
-rem    2278  1        
-divu   2119  1        
-div    2606  1        
-mulhsu 2471  1        
-mulhu  2553  1        
-mulh   2366  1        
-mul    2569  1        
-sra    1739  1        
-srl    1958  1        
-sll    2013  1        
-sltu   1677  1        
-slt    1621  1        
-xor_   1956  1        
-or_    1786  1        
-and_   1786  1        
-sub    1851  1        
-add    36935 1        
+remu   2848  1        
+rem    3494  1        
+divu   2935  1        
+div    3650  1        
+mulhsu 3242  1        
+mulhu  3500  1        
+mulh   2860  1        
+mul    4666  1        
+sra    2730  1        
+srl    3131  1        
+sll    3365  1        
+sltu   2626  1        
+slt    3079  1        
+xor_   2257  1        
+or_    2580  1        
+and_   2950  1        
+sub    2535  1        
+add    51892 1        
 
 
 -------------------------------------------------------------------------------
@@ -2340,8 +2260,8 @@ Automatically Generated Bins for cp_alu_src
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 122310 1        
-auto[1] 125433 1        
+auto[0] 124612 1        
+auto[1] 101418 1        
 
 
 -------------------------------------------------------------------------------
@@ -2360,42 +2280,42 @@ Automatically Generated Cross Bins for cx_aluctrl_alusrc
 Bins
 
 cp_alu_ctrl cp_alu_src COUNT AT LEAST 
-remu        auto[0]    542   1        
-remu        auto[1]    1956  1        
-rem         auto[0]    452   1        
-rem         auto[1]    1826  1        
-divu        auto[0]    498   1        
-divu        auto[1]    1621  1        
-div         auto[0]    707   1        
-div         auto[1]    1899  1        
-mulhsu      auto[0]    561   1        
-mulhsu      auto[1]    1910  1        
-mulhu       auto[0]    503   1        
-mulhu       auto[1]    2050  1        
-mulh        auto[0]    436   1        
-mulh        auto[1]    1930  1        
-mul         auto[0]    658   1        
-mul         auto[1]    1911  1        
-sra         auto[0]    539   1        
-sra         auto[1]    1200  1        
-srl         auto[0]    810   1        
-srl         auto[1]    1148  1        
-sll         auto[0]    772   1        
-sll         auto[1]    1241  1        
-sltu        auto[0]    368   1        
-sltu        auto[1]    1309  1        
-slt         auto[0]    565   1        
-slt         auto[1]    1056  1        
-xor_        auto[0]    828   1        
-xor_        auto[1]    1128  1        
-or_         auto[0]    672   1        
-or_         auto[1]    1114  1        
-and_        auto[0]    630   1        
-and_        auto[1]    1156  1        
-sub         auto[0]    695   1        
-sub         auto[1]    1156  1        
-add         auto[0]    25554 1        
-add         auto[1]    11381 1        
+remu        auto[0]    1444  1        
+remu        auto[1]    1404  1        
+rem         auto[0]    1480  1        
+rem         auto[1]    2014  1        
+divu        auto[0]    1417  1        
+divu        auto[1]    1518  1        
+div         auto[0]    1683  1        
+div         auto[1]    1967  1        
+mulhsu      auto[0]    1510  1        
+mulhsu      auto[1]    1732  1        
+mulhu       auto[0]    1923  1        
+mulhu       auto[1]    1577  1        
+mulh        auto[0]    1294  1        
+mulh        auto[1]    1566  1        
+mul         auto[0]    2263  1        
+mul         auto[1]    2403  1        
+sra         auto[0]    1075  1        
+sra         auto[1]    1655  1        
+srl         auto[0]    1460  1        
+srl         auto[1]    1671  1        
+sll         auto[0]    1389  1        
+sll         auto[1]    1976  1        
+sltu        auto[0]    1005  1        
+sltu        auto[1]    1621  1        
+slt         auto[0]    1226  1        
+slt         auto[1]    1853  1        
+xor_        auto[0]    818   1        
+xor_        auto[1]    1439  1        
+or_         auto[0]    1119  1        
+or_         auto[1]    1461  1        
+and_        auto[0]    1320  1        
+and_        auto[1]    1630  1        
+sub         auto[0]    1185  1        
+sub         auto[1]    1350  1        
+add         auto[0]    40233 1        
+add         auto[1]    11659 1        
 
 
 -------------------------------------------------------------------------------
@@ -2453,76 +2373,76 @@ User Defined Bins for cp_alu_ctrl
 
 Excluded/Illegal bins
 
-NAME                COUNT  STATUS   
-illegal_reserved_00 154695 Excluded 
-illegal_reserved_0b 324    Excluded 
-illegal_reserved_0c 451    Excluded 
-illegal_reserved_0d 405    Excluded 
-illegal_reserved_0e 315    Excluded 
-illegal_reserved_0f 337    Excluded 
-illegal_reserved_10 401    Excluded 
-illegal_reserved_11 377    Excluded 
-illegal_reserved_12 336    Excluded 
-illegal_reserved_13 277    Excluded 
-illegal_reserved_14 325    Excluded 
-illegal_reserved_15 331    Excluded 
-illegal_reserved_16 355    Excluded 
-illegal_reserved_17 366    Excluded 
-illegal_reserved_18 348    Excluded 
-illegal_reserved_19 374    Excluded 
-illegal_reserved_1a 327    Excluded 
-illegal_reserved_1b 327    Excluded 
-illegal_reserved_1c 1005   Excluded 
-illegal_reserved_1d 1163   Excluded 
-illegal_reserved_1e 1053   Excluded 
-illegal_reserved_1f 1233   Excluded 
-illegal_reserved_20 1003   Excluded 
-illegal_reserved_21 1232   Excluded 
-illegal_reserved_22 381    Excluded 
-illegal_reserved_2b 295    Excluded 
-illegal_reserved_2c 357    Excluded 
-illegal_reserved_2d 371    Excluded 
-illegal_reserved_2e 365    Excluded 
-illegal_reserved_2f 316    Excluded 
-illegal_reserved_30 312    Excluded 
-illegal_reserved_31 367    Excluded 
-illegal_reserved_32 332    Excluded 
-illegal_reserved_33 328    Excluded 
-illegal_reserved_34 322    Excluded 
-illegal_reserved_35 371    Excluded 
-illegal_reserved_36 327    Excluded 
-illegal_reserved_37 346    Excluded 
-illegal_reserved_38 318    Excluded 
-illegal_reserved_39 348    Excluded 
-illegal_reserved_3a 345    Excluded 
-illegal_reserved_3b 406    Excluded 
-illegal_reserved_3c 363    Excluded 
-illegal_reserved_3d 345    Excluded 
-illegal_reserved_3e 329    Excluded 
-illegal_reserved_3f 357    Excluded 
+NAME                COUNT STATUS   
+illegal_reserved_00 26685 Excluded 
+illegal_reserved_0b 1503  Excluded 
+illegal_reserved_0c 1800  Excluded 
+illegal_reserved_0d 1717  Excluded 
+illegal_reserved_0e 1891  Excluded 
+illegal_reserved_0f 1985  Excluded 
+illegal_reserved_10 2264  Excluded 
+illegal_reserved_11 2004  Excluded 
+illegal_reserved_12 1522  Excluded 
+illegal_reserved_13 1542  Excluded 
+illegal_reserved_14 1692  Excluded 
+illegal_reserved_15 1647  Excluded 
+illegal_reserved_16 1569  Excluded 
+illegal_reserved_17 1581  Excluded 
+illegal_reserved_18 1552  Excluded 
+illegal_reserved_19 1750  Excluded 
+illegal_reserved_1a 1788  Excluded 
+illegal_reserved_1b 1483  Excluded 
+illegal_reserved_1c 2524  Excluded 
+illegal_reserved_1d 2518  Excluded 
+illegal_reserved_1e 2768  Excluded 
+illegal_reserved_1f 2644  Excluded 
+illegal_reserved_20 2809  Excluded 
+illegal_reserved_21 2700  Excluded 
+illegal_reserved_22 1433  Excluded 
+illegal_reserved_2b 2178  Excluded 
+illegal_reserved_2c 2468  Excluded 
+illegal_reserved_2d 2311  Excluded 
+illegal_reserved_2e 2255  Excluded 
+illegal_reserved_2f 2104  Excluded 
+illegal_reserved_30 2225  Excluded 
+illegal_reserved_31 2553  Excluded 
+illegal_reserved_32 2375  Excluded 
+illegal_reserved_33 2265  Excluded 
+illegal_reserved_34 2379  Excluded 
+illegal_reserved_35 2481  Excluded 
+illegal_reserved_36 2236  Excluded 
+illegal_reserved_37 2253  Excluded 
+illegal_reserved_38 1864  Excluded 
+illegal_reserved_39 2254  Excluded 
+illegal_reserved_3a 2286  Excluded 
+illegal_reserved_3b 2457  Excluded 
+illegal_reserved_3c 2510  Excluded 
+illegal_reserved_3d 2179  Excluded 
+illegal_reserved_3e 2033  Excluded 
+illegal_reserved_3f 2653  Excluded 
 
 
 Covered bins
 
 NAME   COUNT AT LEAST 
-remu   2498  1        
-rem    2278  1        
-divu   2119  1        
-div    2606  1        
-mulhsu 2471  1        
-mulhu  2553  1        
-mulh   2366  1        
-mul    2569  1        
-sra    1739  1        
-srl    1958  1        
-sll    2013  1        
-sltu   1677  1        
-slt    1621  1        
-xor_   1956  1        
-or_    1786  1        
-and_   1786  1        
-sub    1851  1        
-add    36935 1        
+remu   2848  1        
+rem    3494  1        
+divu   2935  1        
+div    3650  1        
+mulhsu 3242  1        
+mulhu  3500  1        
+mulh   2860  1        
+mul    4666  1        
+sra    2730  1        
+srl    3131  1        
+sll    3365  1        
+sltu   2626  1        
+slt    3079  1        
+xor_   2257  1        
+or_    2580  1        
+and_   2950  1        
+sub    2535  1        
+add    51892 1        
 
 
 -------------------------------------------------------------------------------
@@ -2540,8 +2460,8 @@ Automatically Generated Bins for cp_alu_src
 Bins
 
 NAME    COUNT  AT LEAST 
-auto[0] 122310 1        
-auto[1] 125433 1        
+auto[0] 124612 1        
+auto[1] 101418 1        
 
 
 -------------------------------------------------------------------------------
@@ -2560,41 +2480,41 @@ Automatically Generated Cross Bins for cx_aluctrl_alusrc
 Bins
 
 cp_alu_ctrl cp_alu_src COUNT AT LEAST 
-remu        auto[0]    542   1        
-remu        auto[1]    1956  1        
-rem         auto[0]    452   1        
-rem         auto[1]    1826  1        
-divu        auto[0]    498   1        
-divu        auto[1]    1621  1        
-div         auto[0]    707   1        
-div         auto[1]    1899  1        
-mulhsu      auto[0]    561   1        
-mulhsu      auto[1]    1910  1        
-mulhu       auto[0]    503   1        
-mulhu       auto[1]    2050  1        
-mulh        auto[0]    436   1        
-mulh        auto[1]    1930  1        
-mul         auto[0]    658   1        
-mul         auto[1]    1911  1        
-sra         auto[0]    539   1        
-sra         auto[1]    1200  1        
-srl         auto[0]    810   1        
-srl         auto[1]    1148  1        
-sll         auto[0]    772   1        
-sll         auto[1]    1241  1        
-sltu        auto[0]    368   1        
-sltu        auto[1]    1309  1        
-slt         auto[0]    565   1        
-slt         auto[1]    1056  1        
-xor_        auto[0]    828   1        
-xor_        auto[1]    1128  1        
-or_         auto[0]    672   1        
-or_         auto[1]    1114  1        
-and_        auto[0]    630   1        
-and_        auto[1]    1156  1        
-sub         auto[0]    695   1        
-sub         auto[1]    1156  1        
-add         auto[0]    25554 1        
-add         auto[1]    11381 1        
+remu        auto[0]    1444  1        
+remu        auto[1]    1404  1        
+rem         auto[0]    1480  1        
+rem         auto[1]    2014  1        
+divu        auto[0]    1417  1        
+divu        auto[1]    1518  1        
+div         auto[0]    1683  1        
+div         auto[1]    1967  1        
+mulhsu      auto[0]    1510  1        
+mulhsu      auto[1]    1732  1        
+mulhu       auto[0]    1923  1        
+mulhu       auto[1]    1577  1        
+mulh        auto[0]    1294  1        
+mulh        auto[1]    1566  1        
+mul         auto[0]    2263  1        
+mul         auto[1]    2403  1        
+sra         auto[0]    1075  1        
+sra         auto[1]    1655  1        
+srl         auto[0]    1460  1        
+srl         auto[1]    1671  1        
+sll         auto[0]    1389  1        
+sll         auto[1]    1976  1        
+sltu        auto[0]    1005  1        
+sltu        auto[1]    1621  1        
+slt         auto[0]    1226  1        
+slt         auto[1]    1853  1        
+xor_        auto[0]    818   1        
+xor_        auto[1]    1439  1        
+or_         auto[0]    1119  1        
+or_         auto[1]    1461  1        
+and_        auto[0]    1320  1        
+and_        auto[1]    1630  1        
+sub         auto[0]    1185  1        
+sub         auto[1]    1350  1        
+add         auto[0]    40233 1        
+add         auto[1]    11659 1        
 
 

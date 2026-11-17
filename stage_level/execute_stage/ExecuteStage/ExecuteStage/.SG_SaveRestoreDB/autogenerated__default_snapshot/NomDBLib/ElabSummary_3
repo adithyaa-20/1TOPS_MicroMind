@@ -10,16 +10,18 @@ Elaborated Name: 'PcSrcCtrlUnit'
 
 Elaborated Name: 'AluUnit'
     (RTL Design Unit name: 'AluUnit', AluUnit.v:3)
-     Parameters (Total: 1)
-         WIDTH = 32 (default: 32)
+     Parameters (Total: 2)
+         WIDTH      = 32 (default: 32)
+         CTRL_WIDTH = 6 (default: 6)
      Instances (Total: 1): ExecuteStage.u_alu 
 
 ================================================================================
 
 Elaborated Name: 'LsbClear'
     (RTL Design Unit name: 'LsbClear', LsbClear.v:3)
-     Parameters (Total: 1)
-         WIDTH = 32 (default: 32)
+     Parameters (Total: 2)
+         WIDTH    = 32 (default: 32)
+         ALU_OP_W = 6 (default: 6)
      Instances (Total: 1): ExecuteStage.u_lsb_clear 
 
 ================================================================================
@@ -62,7 +64,7 @@ Elaborated Name: 'ResultMux'
 ================================================================================
 
 Elaborated Name: 'ExecuteStage'
-    (RTL Design Unit name: 'ExecuteStage', ExecuteStage.sv:27)
+    (RTL Design Unit name: 'ExecuteStage', ExecuteStage.sv:21)
      Parameters (Total: 11)
          DATA_WIDTH       = 32 (default: 32)
          ADDR_WIDTH       = 32 (default: 32)

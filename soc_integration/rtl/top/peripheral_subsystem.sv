@@ -24,7 +24,7 @@ module peripheral_subsystem
     parameter int unsigned DATA_WIDTH = 32,
     parameter int unsigned GPIO_WIDTH = 32,
     parameter int unsigned TIMER_CNT  = 2,
-    parameter int unsigned N_SOURCE   = 9,
+    parameter int unsigned N_SOURCE   = 10,
     parameter int unsigned N_TARGET   = 1,
     parameter int unsigned MAX_PRIO   = 7,
     parameter int unsigned STRB_WIDTH = DATA_WIDTH / 8

@@ -11,6 +11,11 @@
 // (e.g. TC-IF-020's Buffer_full is DUT-internal, not an
 // externally forceable signal), that's called out below instead
 // of silently faked.
+//
+// UPDATE 2026-08-18: added FetchStage_freeze_seq to cover the RTL
+// change that wires pc_freeze directly into InstructionFetchUnit
+// (previously it only reached Pc.v). See that class's header for
+// details and the timing assumption it's built on.
 //=============================================================
 `ifndef FETCHSTAGE_SEQ_SV
 `define FETCHSTAGE_SEQ_SV
@@ -553,5 +558,77 @@ class FetchStage_axi_protocol_viol_seq extends uvm_sequence #(FetchStage_seq_ite
     finish_item(item);
   endtask
 endclass : FetchStage_axi_protocol_viol_seq
+
+//-------------------------------------------------------------
+// Category K (added 2026-08-18): pc_freeze now reaches
+// InstructionFetchUnit directly (previously only Pc.v). This
+// sequence targets the new behavior specifically: freeze while the
+// IFU is idle (should suppress the next fetch's AR entirely), and
+// freeze while a fetch is already in flight (assumed to let that
+// one transaction complete -- see FetchStage_scoreboard.sv
+// SB_FREEZE_NEW_FETCH header note; retime this sequence if your
+// RTL's actual timing differs).
+//-------------------------------------------------------------
+class FetchStage_freeze_seq extends uvm_sequence #(FetchStage_seq_item);
+  `uvm_object_utils(FetchStage_freeze_seq)
+
+  rand bit          assert_during_inflight; // 1: freeze while an AR/response is outstanding
+  rand int unsigned freeze_cycles;
+  constraint c_fc { freeze_cycles inside {[3:8]}; }
+
+  function new(string name = "FetchStage_freeze_seq");
+    super.new(name);
+  endfunction
+
+  task body();
+    FetchStage_seq_item item;
+
+    // a few normal sequential fetches first, unfrozen
+    repeat (3) begin
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with {
+        pc_src == FetchStage_seq_item::PC_SRC_SEQ;
+        pc_freeze == 0; flush_i == 0; if_id_stall == 0; resp_latency == 0;
+      };
+      finish_item(item);
+    end
+
+    if (assert_during_inflight) begin
+      // kick a fetch with extra AXI latency so it is still
+      // outstanding when freeze asserts on the very next cycle
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with {
+        pc_src == FetchStage_seq_item::PC_SRC_SEQ;
+        pc_freeze == 0; resp_latency == 4;
+      };
+      finish_item(item);
+    end
+
+    // assert freeze; no new fetch should start while this holds
+    // (in-flight fetch above, if any, is expected to still complete)
+    repeat (freeze_cycles) begin
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with {
+        pc_src == FetchStage_seq_item::PC_SRC_SEQ;
+        pc_freeze == 1; flush_i == 0; if_id_stall == 0; resp_latency == 0;
+      };
+      finish_item(item);
+    end
+
+    // release freeze; fetching should resume from the held PC
+    repeat (4) begin
+      item = FetchStage_seq_item::type_id::create("item");
+      start_item(item);
+      item.randomize() with {
+        pc_src == FetchStage_seq_item::PC_SRC_SEQ;
+        pc_freeze == 0; flush_i == 0; if_id_stall == 0; resp_latency == 0;
+      };
+      finish_item(item);
+    end
+  endtask
+endclass : FetchStage_freeze_seq
 
 `endif

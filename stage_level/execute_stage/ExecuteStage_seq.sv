@@ -1,3 +1,4 @@
+
 //=====================================================================
 // ExecuteStage_seq -- Agent 1 (pipeline) sequence library (one class
 // per Section 5 TC-ID) plus Agent 2 (AXI4-Lite responder) profiles.
@@ -1464,7 +1465,18 @@ class ex_stress_muldiv_saturation_seq extends ex_base_seq;
                 `uvm_fatal("EX_SEQ", "randomize failed")
             finish_item(item);
             if (vif != null)
-                wait (vif.mon_cb.md_busy === 1'b0);
+                // FIX: md_busy alone races the load cycle -- md_busy is a
+                // REGISTERED MulDivUnit output that only asserts the cycle
+                // AFTER an op loads, so waiting on md_busy===0 alone can be
+                // satisfied immediately on the very load cycle of the op
+                // just issued (before md_busy has caught up to reflect it),
+                // letting the next item drive into EX during that op's
+                // load-cycle window (md_req=1, md_busy=0). No HazardUnit
+                // exists at this stage-level scope to catch that window in
+                // hardware (see HazardUnit.v's own `md_busy || md_req`
+                // stall condition, added for exactly this reason), so the
+                // sequence must enforce it itself here.
+                wait (vif.mon_cb.md_busy === 1'b0 && vif.mon_cb.md_req === 1'b0);
             else
                 idle_cycles(8); // fallback fixed drain if vif not hooked up
         end

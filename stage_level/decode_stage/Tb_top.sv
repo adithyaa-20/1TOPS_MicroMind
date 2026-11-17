@@ -1,4 +1,4 @@
- //==========================================================================
+//==========================================================================
 // tb_top.sv
 // Instantiates the real DecodeStage RTL (which internally instantiates
 // InstructionDecoder, ControlUnit, RegisterFile, ExtendUnit) and binds:
@@ -61,6 +61,7 @@ module tb_top;
         .clk           (clk),
         .rst_n         (rst_n),
         .reg_wr_ie     (ds_if.reg_wr_ie),
+        .reg_wr_commit (ds_if.reg_wr_commit),
         .rd_ie         (ds_if.rd_ie),
 
         .illegal_inst  (ds_if.illegal_inst),
@@ -133,10 +134,14 @@ module tb_top;
 
     // RegisterFile internals (write port is the true stage input;
     // read ports/data are internal to u_RegisterFile)
+    // NOTE: reg_wr is now gated by reg_wr_commit, NOT reg_wr_ie -
+    // reg_wr_ie is held across multi-cycle MUL/DIV/load-store stalls,
+    // reg_wr_commit is the single-cycle qualified write pulse that
+    // actually drives RegisterFile.reg_wr inside DecodeStage.sv.
     assign rf_if.rs1          = dut.rs_1;
     assign rf_if.rs2          = dut.rs_2;
     assign rf_if.rd           = dut.rd_ie;
-    assign rf_if.reg_wr       = dut.reg_wr_ie;
+    assign rf_if.reg_wr       = dut.reg_wr_commit;
     assign rf_if.wd           = dut.result_ex;
     assign rf_if.rd1          = dut.rd_1_id;
     assign rf_if.rd2          = dut.rd_2_id;

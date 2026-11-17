@@ -1,7 +1,21 @@
 ##Data Import Section
 
-read_file -type verilog ExecuteStage.sv
+read_file -type verilog ../../block_level/header_files/header.vh
 #BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:2
+read_file -type verilog PcSrcCtrlUnit.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:3
+read_file -type verilog AluUnit.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:4
+read_file -type verilog LsbClear.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:5
+read_file -type verilog DataBus_AXI4Lite.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:6
+read_file -type verilog MulDivUnit.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:7
+read_file -type verilog ResultMux.v
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:8
+read_file -type verilog ExecuteStage.sv
+#BackRefFile:/home/tops/1TOPS_MicroMind/stage_level/execute_stage/ExecuteStage.prj #LineNumber:9
 read_file -type sgdc ExecuteStage.sgdc
 
 ##Common Options Section

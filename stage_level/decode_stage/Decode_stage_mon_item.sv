@@ -5,13 +5,12 @@
 // reference-model comparison.
 //==========================================================================
 class decode_stage_mon_item extends uvm_sequence_item;
-
     // inputs (echoed back from what was actually seen on the bus)
     bit [31:0] instr_out;
     bit [31:0] result_ex;
     bit        reg_wr_ie;
+    bit        reg_wr_commit;
     bit [4:0]  rd_ie;
-
     // outputs
     bit        illegal_inst;
     bit        ecall;
@@ -36,11 +35,8 @@ class decode_stage_mon_item extends uvm_sequence_item;
     bit [31:0] rd_1_id;
     bit [31:0] rd_2_id;
     bit [31:0] imm_ex_id;
-
     `uvm_object_utils(decode_stage_mon_item)
-
     function new(string name = "decode_stage_mon_item");
         super.new(name);
     endfunction
-
 endclass : decode_stage_mon_item

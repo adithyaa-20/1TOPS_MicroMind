@@ -1,8 +1,20 @@
-Command: vcs -full64 -sverilog -timescale=1ns/1ps -debug_access+all +incdir+. core_memory_pkg.sv \
-imem_model.sv dmem_model.sv Riscvtop_connected.sv core_sanity_tb.sv -l compile.log \
-
+Command: vcs -full64 -sverilog -timescale=1ns/1ps -debug_access+all +incdir+. +incdir+/home/tops/1TOPS_MicroMind/stage_level/fetch_stage \
++incdir+/home/tops/1TOPS_MicroMind/stage_level/decode_stage +incdir+/home/tops/1TOPS_MicroMind/stage_level/execute_stage \
++incdir+/home/tops/1TOPS_MicroMind/block_level/header_files +incdir+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_if_id \
++incdir+/home/tops/1TOPS_MicroMind/block_level/pipe_reg_id_ie +incdir+/home/tops/1TOPS_MicroMind/block_level/csr_unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/trap_handler +incdir+/home/tops/1TOPS_MicroMind/block_level/inst_decoder \
++incdir+/home/tops/1TOPS_MicroMind/block_level/control_unit +incdir+/home/tops/1TOPS_MicroMind/block_level/reg_file \
++incdir+/home/tops/1TOPS_MicroMind/block_level/extend_unit +incdir+/home/tops/1TOPS_MicroMind/block_level/hazard-unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/pc +incdir+/home/tops/1TOPS_MicroMind/block_level/inst_fetch_unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/prefetch_buffer +incdir+/home/tops/1TOPS_MicroMind/block_level/pc_src_ctrl_unit \
++incdir+/home/tops/1TOPS_MicroMind/block_level/alu_unit +incdir+/home/tops/1TOPS_MicroMind/block_level/data_bus \
++incdir+/home/tops/1TOPS_MicroMind/block_level/lsb_clear +incdir+/home/tops/1TOPS_MicroMind/block_level/result_mux \
++incdir+/home/tops/1TOPS_MicroMind/block_level/mul_div_unit core_memory_pkg.sv imem_model.sv \
+dmem_model.sv PcSrcCtrlUnit.v DataBus_AXI4Lite.v MulDivUnit.v ResultMux.v /home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit.v \
+/home/tops/1TOPS_MicroMind/block_level/lsb_clear/LsbClear.v RiscvTop.sv core_sanity_tb.sv \
+-l compile.log
                          Chronologic VCS (TM)
-         Version U-2023.03_Full64 -- Mon Aug 10 10:57:26 2026
+         Version U-2023.03_Full64 -- Sun Nov 15 21:28:44 2026
 
                     Copyright (c) 1991 - 2023 Synopsys, Inc.
    This software and the associated documentation are proprietary to Synopsys,
@@ -25,9 +37,27 @@ Parsing included file 'header.vh'.
 Back to file 'core_memory_pkg.sv'.
 Parsing design file 'imem_model.sv'
 Parsing design file 'dmem_model.sv'
-Parsing design file 'Riscvtop_connected.sv'
+Parsing design file 'PcSrcCtrlUnit.v'
 Parsing included file 'header.vh'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'PcSrcCtrlUnit.v'.
+Parsing design file 'DataBus_AXI4Lite.v'
+Parsing included file 'header.vh'.
+Back to file 'DataBus_AXI4Lite.v'.
+Parsing design file 'MulDivUnit.v'
+Parsing included file 'header.vh'.
+Back to file 'MulDivUnit.v'.
+Parsing design file 'ResultMux.v'
+Parsing included file 'header.vh'.
+Back to file 'ResultMux.v'.
+Parsing design file '/home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit.v'
+Parsing included file 'header.vh'.
+Back to file '/home/tops/1TOPS_MicroMind/block_level/alu_unit/AluUnit.v'.
+Parsing design file '/home/tops/1TOPS_MicroMind/block_level/lsb_clear/LsbClear.v'
+Parsing included file 'header.vh'.
+Back to file '/home/tops/1TOPS_MicroMind/block_level/lsb_clear/LsbClear.v'.
+Parsing design file 'RiscvTop.sv'
+Parsing included file 'header.vh'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'FetchStage.sv'.
 Parsing included file 'header.vh'.
 Back to file 'FetchStage.sv'.
@@ -39,101 +69,46 @@ Parsing included file 'PrefetchBuffer.v'.
 Parsing included file 'header.vh'.
 Back to file 'PrefetchBuffer.v'.
 Back to file 'FetchStage.sv'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'IfIdRegister.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'DecodeStage.sv'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'IdIeRegister.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'ExecuteStage.sv'.
-Parsing included file 'header.vh'.
-Back to file 'ExecuteStage.sv'.
-Parsing included file 'PcSrcCtrlUnit.v'.
-Parsing included file 'header.vh'.
-Back to file 'PcSrcCtrlUnit.v'.
-Back to file 'ExecuteStage.sv'.
-Parsing included file 'AluUnit.v'.
-Parsing included file 'header.vh'.
-Back to file 'AluUnit.v'.
-Back to file 'ExecuteStage.sv'.
-Parsing included file 'DataBus_AXI4Lite.v'.
-Parsing included file 'header.vh'.
-Back to file 'DataBus_AXI4Lite.v'.
-Back to file 'ExecuteStage.sv'.
-Parsing included file 'LsbClear.v'.
-Parsing included file 'header.vh'.
-Back to file 'LsbClear.v'.
-Back to file 'ExecuteStage.sv'.
-Parsing included file 'ResultMux.v'.
-Parsing included file 'header.vh'.
-Back to file 'ResultMux.v'.
-Back to file 'ExecuteStage.sv'.
-Parsing included file 'MulDivUnit.v'.
-Parsing included file 'header.vh'.
-Back to file 'MulDivUnit.v'.
-Back to file 'ExecuteStage.sv'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'CsrUnit.v'.
 Parsing included file 'header.vh'.
 Back to file 'CsrUnit.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'TrapHandler.v'.
 Parsing included file 'header.vh'.
 Back to file 'TrapHandler.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'InstructionDecoder.v'.
 Parsing included file 'header.vh'.
 Back to file 'InstructionDecoder.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'ControlUnit.v'.
 Parsing included file 'header.vh'.
 Back to file 'ControlUnit.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'RegisterFile.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'ExtendUnit.v'.
 Parsing included file 'header.vh'.
 Back to file 'ExtendUnit.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing included file 'HazardUnit.v'.
 Parsing included file 'header.vh'.
 Back to file 'HazardUnit.v'.
-Back to file 'Riscvtop_connected.sv'.
+Back to file 'RiscvTop.sv'.
 Parsing design file 'core_sanity_tb.sv'
-Parsing included file 'test_arithmetic.sv'.
-Back to file 'core_sanity_tb.sv'.
-Parsing included file 'test_branches.sv'.
-Back to file 'core_sanity_tb.sv'.
-Parsing included file 'test_jumps.sv'.
-Back to file 'core_sanity_tb.sv'.
-Parsing included file 'test_load_store.sv'.
-Back to file 'core_sanity_tb.sv'.
-Parsing included file 'test_m_extension.sv'.
+Parsing included file 'header.vh'.
 Back to file 'core_sanity_tb.sv'.
 Top Level Modules:
        core_sanity_tb
-
-Warning-[AOUP] Attempt to override undefined parameter
-ExecuteStage.sv, 181
-  Attempting to override undefined parameter "OPCODE_WIDTH", will ignore it.
-
-
-Warning-[AOUP] Attempt to override undefined parameter
-ExecuteStage.sv, 181
-  Attempting to override undefined parameter "PC_SRC_WIDTH", will ignore it.
-
-
-Warning-[AOUP] Attempt to override undefined parameter
-ExecuteStage.sv, 196
-  Attempting to override undefined parameter "CTRL_WIDTH", will ignore it.
-
-
-Warning-[AOUP] Attempt to override undefined parameter
-ExecuteStage.sv, 289
-  Attempting to override undefined parameter "RESULT_SRC_WIDTH", will ignore 
-  it.
-
 TimeScale is 1 ns / 1 ps
 Starting vcs inline pass...
 
@@ -152,11 +127,11 @@ rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
 if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib -L/mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib \
--Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _569702_archive_1.so \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1   objs/amcQw_d.o   _1187210_archive_1.so \
 SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o rmar_llvm_0_0.o \
 -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile -luclinative /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_tls.o \
 -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive        _vcs_pli_stub_.o   \
 /mnt/tools/Synopsys/vcs/vcs/U-2023.03/linux64/lib/vcs_save_restore_new.o /mnt/tools/Synopsys/Verdi/verdi/U-2023.03-SP1//share/PLI/VCS/LINUX64/pli.a \
 -ldl  -lc -lm -lpthread -ldl 
 ../simv up to date
-CPU time: .323 seconds to compile + .142 seconds to elab + .106 seconds to link
+CPU time: .363 seconds to compile + .141 seconds to elab + .106 seconds to link

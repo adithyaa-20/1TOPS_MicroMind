@@ -309,12 +309,54 @@ always @(*) begin
             fn_3_id    = fn_3;
             alu_ctrl   = `ALU_JALR;
         end
-
-
         else begin
-             result_src = `RESULT_ALU;
-             alu_ctrl = `ALU_DEFAULT;
+            result_src = `RESULT_ALU;
+            alu_ctrl   = `ALU_DEFAULT;
         end
+    end
+
+    // SYSTEM (CSR instructions, ecall/ebreak/mret)
+    // FIX: this must be a top-level sibling of OPCODE_JALR, not nested
+    // inside it. It was previously written as an "else if" chained off
+    // the OPCODE_JALR branch, which made it unreachable dead code --
+    // op_code can't simultaneously equal OPCODE_JALR and OPCODE_SYSTEM.
+    // Every SYSTEM instruction (ecall/ebreak/mret/csrrw/csrrs/csrrc/...)
+    // was therefore falling through to the function defaults
+    // (op_code_id = OPCODE_DEFAULT, reg_wr = 0, result_src = RESULT_ALU),
+    // so CSR reads/writes never actually happened -- e.g. mepc/mtvec
+    // updates in the trap handler silently failed, causing the core to
+    // re-fault on the same PC forever after a trap.
+    else if (op_code == `OPCODE_SYSTEM) begin
+        op_code_id = op_code;
+        fn_3_id    = fn_3;
+
+        // CSRRW / CSRRS / CSRRC (register-source form)
+        if (fn_3 == `FUNCT3_1 || fn_3 == `FUNCT3_2 || fn_3 == `FUNCT3_3) begin
+            reg_wr     = 1'b1;
+            use_rs1    = 1'b1;
+            result_src = `RESULT_CSR;
+        end
+
+        // CSRRWI / CSRRSI / CSRRCI (immediate/zimm form)
+        else if (fn_3 == `FUNCT3_5 || fn_3 == `FUNCT3_6 || fn_3 == `FUNCT3_7) begin
+            reg_wr     = 1'b1;
+            use_rs1    = 1'b0;   // source is zimm, not a register -- must NOT trigger
+                                 // hazard-unit RAW/load-use stalls against rs1's field
+            result_src = `RESULT_CSR;
+        end
+
+        // fn_3 == FUNCT3_0: ecall / ebreak / mret -- no register destination,
+        // trap/mret handled entirely via TrapHandler/CsrUnit side channels
+        else begin
+            reg_wr     = 1'b0;
+            result_src = `RESULT_ALU;   // don't-care, no writeback occurs
+        end
+    end
+
+    // FENCE
+    else if (op_code == `OPCODE_FENCE) begin
+        op_code_id = op_code;
+        fn_3_id    = fn_3;
     end
 end
 

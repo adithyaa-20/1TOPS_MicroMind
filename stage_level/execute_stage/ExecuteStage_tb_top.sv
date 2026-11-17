@@ -4,6 +4,12 @@
 // Generates clk/rst_n, instantiates the two TB interfaces, binds the
 // DUT's flat port list to them, publishes the virtual interfaces to
 // uvm_config_db, and kicks off run_test().
+//
+// CHANGE (this revision): ExecuteStage's wrapper now has a new
+// top-level output, branch_taken_o. Connected it to the new
+// ex_if.branch_taken_o signal (see ExecuteStage_if.sv) so Agent 1's
+// monitor can sample it -- previously this port would have been left
+// dangling/unconnected once the wrapper added it.
 //=====================================================================
 `timescale 1ns/1ps
 
@@ -79,8 +85,8 @@ module ExecuteStage_tb_top;
         .trap_taken        (ex_if.trap_taken),
 
         // Forwarding
-        .fw_1 (ex_if.fw_1),
-        .fw_2 (ex_if.fw_2),
+        .fw_1_ie (ex_if.fw_1),
+        .fw_2_ie (ex_if.fw_2),
 
         // CSR read data
         .csr_rdata (ex_if.csr_rdata),
@@ -118,7 +124,10 @@ module ExecuteStage_tb_top;
         .load_fault              (ex_if.load_fault),
         .store_fault             (ex_if.store_fault),
         .md_busy                (ex_if.md_busy),
+        .md_req                 (ex_if.md_req),
+        .branch_taken_o          (ex_if.branch_taken_o),   // NEW: wrapper's new output
         .result                  (ex_if.result),
+
         .bad_address             (ex_if.bad_address),
         .misalign_load           (ex_if.misalign_load),
         .misalign_store          (ex_if.misalign_store)
@@ -147,4 +156,3 @@ module ExecuteStage_tb_top;
     end
 
 endmodule : ExecuteStage_tb_top
-

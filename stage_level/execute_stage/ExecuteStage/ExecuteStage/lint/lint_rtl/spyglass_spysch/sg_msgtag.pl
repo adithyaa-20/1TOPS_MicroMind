@@ -21,6 +21,6 @@ if(!defined $::spyInIspy || !$::spyInIspy)
 )
 );
 }
-spyMessageTagTestBenchmark(41,"./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass.vdb");
+spyMessageTagTestBenchmark(42,"./ExecuteStage/ExecuteStage/lint/lint_rtl/spyglass.vdb");
 
 1;

@@ -178,4 +178,3 @@ class ex_coverage extends uvm_subscriber #(ex_out_txn);
     endfunction
 
 endclass : ex_coverage
-

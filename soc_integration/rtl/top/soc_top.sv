@@ -17,15 +17,24 @@
 module soc_top
     import core_memory_pkg::*;
 #(
-    parameter int unsigned GPIO_WIDTH = 32
-    parameter int unsigned N_SOURCE = 9 
-    parameter int unsigned GPIO_WIDTH = 32
+    parameter int unsigned GPIO_WIDTH = 32,
+    parameter int unsigned N_SOURCE = 10 
 )
 (
     input  logic                   clk_i,
     input  logic                   rst_ni,
     input  logic                   test_i,
     input  logic                   rtc_i,
+
+    // ── Verification-exposed AXI-Lite data bus (core TODO step 4) ──
+    input  axi_lite_req_t          data_req_i,
+    output axi_lite_resp_t         data_resp_o,
+
+    // ── PLIC / CLINT (observed by VIP; core connects in step 4) ──
+    output logic                   plic_irq_o,
+    output logic [$clog2(N_SOURCE+1)-1:0] plic_irq_id_o,
+    output logic [1:0]             clint_timer_irq_o,
+    output logic [1:0]             clint_ipi_o,
 
     // ── UART ─────────────────────────────────────────────────────────
     input  logic                   uart_rx_i,
@@ -58,14 +67,6 @@ module soc_top
     axi_lite_resp_t apb_bridge_resp;
 
     // ----------------------------------------------------------------
-    // Interrupt wires — connect to RISC-V core in step 4
-    // ----------------------------------------------------------------
-    logic        plic_irq;
-    logic [3:0]  plic_irq_id;     // $clog2(N_SOURCE+1) = $clog2(9) = 4
-    logic [1:0]  clint_timer_irq;
-    logic [1:0]  clint_ipi;
-
-    // ----------------------------------------------------------------
     // 1. core_memory_subsystem
     //    Runs the AXI-Lite xbar.
     //    Exposes APB bridge port to connect to peripheral_subsystem.
@@ -78,9 +79,8 @@ module soc_top
         // TODO (step 4): connect RISC-V core instruction bus
         // .instr_req_i    ( core_instr_req   ),
         // .instr_resp_o   ( core_instr_resp  ),
-        // TODO (step 4): connect RISC-V core data bus
-        // .data_req_i     ( core_data_req    ),
-        // .data_resp_o    ( core_data_resp   ),
+        .data_req_i        ( data_req_i       ),
+        .data_resp_o       ( data_resp_o      ),
         .apb_bridge_req_o  ( apb_bridge_req   ),
         .apb_bridge_resp_i ( apb_bridge_resp  )
     );
@@ -126,11 +126,11 @@ module soc_top
         .i2c_sda_o         ( i2c_sda_o        ),
         .i2c_sda_oe_o      ( i2c_sda_oe_o     ),
         // PLIC — TODO (step 4): connect to RISC-V core
-        .plic_irq_o        ( plic_irq         ),
-        .plic_irq_id_o     ( plic_irq_id      ),
+        .plic_irq_o        ( plic_irq_o       ),
+        .plic_irq_id_o     ( plic_irq_id_o    ),
         // CLINT — TODO (step 4): connect to RISC-V core
-        .clint_timer_irq_o ( clint_timer_irq  ),
-        .clint_ipi_o       ( clint_ipi        )
+        .clint_timer_irq_o ( clint_timer_irq_o),
+        .clint_ipi_o       ( clint_ipi_o      )
     );
 
     // ----------------------------------------------------------------

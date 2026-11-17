@@ -1,11 +1,12 @@
 `include "header.vh"
 
 module AluUnit #(
-    parameter WIDTH = 32
+    parameter WIDTH = 32,
+    parameter CTRL_WIDTH = 6
 )(
     input  wire [WIDTH-1:0] data_1,
     input  wire [WIDTH-1:0] data_2,
-    input  wire [5:0]       alu_ctrl,
+    input  wire [CTRL_WIDTH-1:0]       alu_ctrl,
 
     output reg  [WIDTH-1:0] alu_result,
     output reg              branch_taken
@@ -15,7 +16,7 @@ always @(*) begin
     // Default assignments
     alu_result   = {WIDTH{1'b0}};
     branch_taken = 1'b0;
-
+    
 
     case (alu_ctrl)
 
@@ -116,11 +117,12 @@ always @(*) begin
         default: begin
             alu_result   = {WIDTH{1'b0}};
             branch_taken = 1'b0;
-
-
+	    
+	    
         end
 
     endcase
 end
 
 endmodule
+

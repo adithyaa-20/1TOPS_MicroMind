@@ -3,6 +3,7 @@ Pin,Direction,Range,Type,Reference Clock,Registered,Internally Synchronized,IO D
 alu_ctrl_ie,INPUT,[5:0],-,-,No,-,,,-
 alu_src_ie,INPUT,,-,-,No,-,,,-
 bad_address,OUTPUT,[31:0],-,-,No,-,,,-
+branch_taken_o,OUTPUT,,-,-,No,-,,,-
 clk,INPUT,,-,-,Yes,-,,,general 32-bit datapath width
 csr_rdata,INPUT,[31:0],-,-,No,-,,,--------------------------------...
 d_axi_araddr,OUTPUT,[31:0],-,-,Yes,-,,,--------------------------------...
@@ -23,8 +24,8 @@ d_axi_wready,INPUT,,-,-,No,-,,,-
 d_axi_wstrb,OUTPUT,[3:0],-,-,Yes,-,,,-
 d_axi_wvalid,OUTPUT,,-,-,Yes,-,,,-
 fn_3_ie,INPUT,[2:0],-,-,No,-,,,-
-fw_1,INPUT,,-,-,No,-,,,--------------------------------...
-fw_2,INPUT,,-,-,No,-,,,-
+fw_1_ie,INPUT,,-,-,No,-,,,--------------------------------...
+fw_2_ie,INPUT,,-,-,No,-,,,-
 imm_ex_ie,INPUT,[31:0],-,-,No,-,,,-
 inst_addr_misaligned,OUTPUT,,-,-,No,-,,,-
 inst_decoder_mret,INPUT,,-,-,No,-,,,--------------------------------...
@@ -32,6 +33,7 @@ jalr_pc,OUTPUT,[31:0],-,-,No,-,,,-
 load_data,OUTPUT,[31:0],-,-,Yes,-,,,-
 load_fault,OUTPUT,,-,-,Yes,-,,,-
 md_busy,OUTPUT,,-,-,Yes,-,,,-
+md_req,OUTPUT,,-,-,No,-,,,-
 mem_r_ie,INPUT,,-,-,No,-,,,-
 mem_wr_ie,INPUT,,-,-,No,-,,,-
 misalign_load,OUTPUT,,-,-,No,-,,,-

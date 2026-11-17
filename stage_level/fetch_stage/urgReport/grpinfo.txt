@@ -26,8 +26,8 @@ Summary for Group   if_stage_pkg::FetchStage_coverage::cg_pc_src_x_control
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 9        0         9       100.00  
-Crosses   20       0         20      100.00  
+Variables 11       0         11      100.00  
+Crosses   30       0         30      100.00  
 
 
 Variables for Group  if_stage_pkg::FetchStage_coverage::cg_pc_src_x_control
@@ -37,14 +37,16 @@ VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX C
 cp_pc_src 5        0         5       100.00  100  1      1        0                    
 cp_flush  2        0         2       100.00  100  1      1        2                    
 cp_stall  2        0         2       100.00  100  1      1        2                    
+cp_freeze 2        0         2       100.00  100  1      1        2                    
 
 
 Crosses for Group  if_stage_pkg::FetchStage_coverage::cg_pc_src_x_control
 
 
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_src_flush 10       0         10      100.00  100  1      1        0                     
-cx_src_stall 10       0         10      100.00  100  1      1        0                     
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_src_flush  10       0         10      100.00  100  1      1        0                     
+cx_src_stall  10       0         10      100.00  100  1      1        0                     
+cx_src_freeze 10       0         10      100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -66,7 +68,7 @@ trap   57    1
 mret   49    1        
 jalr   85    1        
 target 68    1        
-seq_   795   1        
+seq_   817   1        
 
 
 -------------------------------------------------------------------------------
@@ -84,7 +86,7 @@ Automatically Generated Bins for cp_flush
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 988   1        
+auto[0] 1010  1        
 auto[1] 66    1        
 
 
@@ -103,8 +105,27 @@ Automatically Generated Bins for cp_stall
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 667   1        
+auto[0] 689   1        
 auto[1] 387   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_freeze
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 577   1        
+auto[1] 499   1        
 
 
 -------------------------------------------------------------------------------
@@ -131,7 +152,7 @@ jalr      auto[0]  72    1
 jalr      auto[1]  13    1        
 target    auto[0]  61    1        
 target    auto[1]  7     1        
-seq_      auto[0]  758   1        
+seq_      auto[0]  780   1        
 seq_      auto[1]  37    1        
 
 
@@ -159,8 +180,36 @@ jalr      auto[0]  72    1
 jalr      auto[1]  13    1        
 target    auto[0]  56    1        
 target    auto[1]  12    1        
-seq_      auto[0]  452   1        
+seq_      auto[0]  474   1        
 seq_      auto[1]  343   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_src_freeze
+
+
+Samples crossed: cp_pc_src cp_freeze
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 10       0         10      100.00          
+
+
+Automatically Generated Cross Bins for cx_src_freeze
+
+
+Bins
+
+cp_pc_src cp_freeze COUNT AT LEAST 
+trap      auto[0]   23    1        
+trap      auto[1]   34    1        
+mret      auto[0]   26    1        
+mret      auto[1]   23    1        
+jalr      auto[0]   47    1        
+jalr      auto[1]   38    1        
+target    auto[0]   29    1        
+target    auto[1]   39    1        
+seq_      auto[0]   452   1        
+seq_      auto[1]   365   1        
 
 
 -------------------------------------------------------------------------------
@@ -185,8 +234,8 @@ Summary for Group Instance   FetchStage_tb_top.me.obj.cg_pc_src_x_control
 
 
 CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 9        0         9       100.00  
-Crosses   20       0         20      100.00  
+Variables 11       0         11      100.00  
+Crosses   30       0         30      100.00  
 
 
 Variables for Group Instance  FetchStage_tb_top.me.obj.cg_pc_src_x_control
@@ -196,14 +245,16 @@ VARIABLE  EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX C
 cp_pc_src 5        0         5       100.00  100  1      1        0                    
 cp_flush  2        0         2       100.00  100  1      1        2                    
 cp_stall  2        0         2       100.00  100  1      1        2                    
+cp_freeze 2        0         2       100.00  100  1      1        2                    
 
 
 Crosses for Group Instance  FetchStage_tb_top.me.obj.cg_pc_src_x_control
 
 
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_src_flush 10       0         10      100.00  100  1      1        0                     
-cx_src_stall 10       0         10      100.00  100  1      1        0                     
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_src_flush  10       0         10      100.00  100  1      1        0                     
+cx_src_stall  10       0         10      100.00  100  1      1        0                     
+cx_src_freeze 10       0         10      100.00  100  1      1        0                     
 
 
 -------------------------------------------------------------------------------
@@ -225,7 +276,7 @@ trap   57    1
 mret   49    1        
 jalr   85    1        
 target 68    1        
-seq_   795   1        
+seq_   817   1        
 
 
 -------------------------------------------------------------------------------
@@ -243,7 +294,7 @@ Automatically Generated Bins for cp_flush
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 988   1        
+auto[0] 1010  1        
 auto[1] 66    1        
 
 
@@ -262,8 +313,27 @@ Automatically Generated Bins for cp_stall
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 667   1        
+auto[0] 689   1        
 auto[1] 387   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_freeze
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 577   1        
+auto[1] 499   1        
 
 
 -------------------------------------------------------------------------------
@@ -290,7 +360,7 @@ jalr      auto[0]  72    1
 jalr      auto[1]  13    1        
 target    auto[0]  61    1        
 target    auto[1]  7     1        
-seq_      auto[0]  758   1        
+seq_      auto[0]  780   1        
 seq_      auto[1]  37    1        
 
 
@@ -318,8 +388,36 @@ jalr      auto[0]  72    1
 jalr      auto[1]  13    1        
 target    auto[0]  56    1        
 target    auto[1]  12    1        
-seq_      auto[0]  452   1        
+seq_      auto[0]  474   1        
 seq_      auto[1]  343   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_src_freeze
+
+
+Samples crossed: cp_pc_src cp_freeze
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 10       0         10      100.00          
+
+
+Automatically Generated Cross Bins for cx_src_freeze
+
+
+Bins
+
+cp_pc_src cp_freeze COUNT AT LEAST 
+trap      auto[0]   23    1        
+trap      auto[1]   34    1        
+mret      auto[0]   26    1        
+mret      auto[1]   23    1        
+jalr      auto[0]   47    1        
+jalr      auto[1]   38    1        
+target    auto[0]   29    1        
+target    auto[1]   39    1        
+seq_      auto[0]   452   1        
+seq_      auto[1]   365   1        
 
 
 Group : if_stage_pkg::FetchStage_coverage::cg_redirect_x_occ
@@ -384,7 +482,7 @@ Automatically Generated Bins for cp_redirect
 Bins
 
 NAME            COUNT AT LEAST 
-auto_RDR_NONE   824   1        
+auto_RDR_NONE   846   1        
 auto_RDR_TARGET 61    1        
 auto_RDR_JALR   72    1        
 auto_RDR_MRET   45    1        
@@ -406,9 +504,9 @@ Automatically Generated Bins for cp_buf_occ
 Bins
 
 NAME             COUNT AT LEAST 
-auto_BUF_EMPTY   768   1        
-auto_BUF_PARTIAL 133   1        
-auto_BUF_FULL    153   1        
+auto_BUF_EMPTY   786   1        
+auto_BUF_PARTIAL 159   1        
+auto_BUF_FULL    131   1        
 
 
 -------------------------------------------------------------------------------
@@ -427,20 +525,20 @@ Automatically Generated Cross Bins for cx_redirect_occ
 Bins
 
 cp_redirect     cp_buf_occ       COUNT AT LEAST 
-auto_RDR_NONE   auto_BUF_EMPTY   558   1        
-auto_RDR_NONE   auto_BUF_PARTIAL 121   1        
-auto_RDR_NONE   auto_BUF_FULL    145   1        
-auto_RDR_TARGET auto_BUF_EMPTY   58    1        
-auto_RDR_TARGET auto_BUF_PARTIAL 1     1        
+auto_RDR_NONE   auto_BUF_EMPTY   577   1        
+auto_RDR_NONE   auto_BUF_PARTIAL 146   1        
+auto_RDR_NONE   auto_BUF_FULL    123   1        
+auto_RDR_TARGET auto_BUF_EMPTY   57    1        
+auto_RDR_TARGET auto_BUF_PARTIAL 2     1        
 auto_RDR_TARGET auto_BUF_FULL    2     1        
-auto_RDR_JALR   auto_BUF_EMPTY   65    1        
-auto_RDR_JALR   auto_BUF_PARTIAL 5     1        
+auto_RDR_JALR   auto_BUF_EMPTY   67    1        
+auto_RDR_JALR   auto_BUF_PARTIAL 3     1        
 auto_RDR_JALR   auto_BUF_FULL    2     1        
-auto_RDR_MRET   auto_BUF_EMPTY   39    1        
-auto_RDR_MRET   auto_BUF_PARTIAL 4     1        
+auto_RDR_MRET   auto_BUF_EMPTY   38    1        
+auto_RDR_MRET   auto_BUF_PARTIAL 5     1        
 auto_RDR_MRET   auto_BUF_FULL    2     1        
-auto_RDR_TRAP   auto_BUF_EMPTY   48    1        
-auto_RDR_TRAP   auto_BUF_PARTIAL 2     1        
+auto_RDR_TRAP   auto_BUF_EMPTY   47    1        
+auto_RDR_TRAP   auto_BUF_PARTIAL 3     1        
 auto_RDR_TRAP   auto_BUF_FULL    2     1        
 
 
@@ -500,7 +598,7 @@ Automatically Generated Bins for cp_redirect
 Bins
 
 NAME            COUNT AT LEAST 
-auto_RDR_NONE   824   1        
+auto_RDR_NONE   846   1        
 auto_RDR_TARGET 61    1        
 auto_RDR_JALR   72    1        
 auto_RDR_MRET   45    1        
@@ -522,9 +620,9 @@ Automatically Generated Bins for cp_buf_occ
 Bins
 
 NAME             COUNT AT LEAST 
-auto_BUF_EMPTY   768   1        
-auto_BUF_PARTIAL 133   1        
-auto_BUF_FULL    153   1        
+auto_BUF_EMPTY   786   1        
+auto_BUF_PARTIAL 159   1        
+auto_BUF_FULL    131   1        
 
 
 -------------------------------------------------------------------------------
@@ -543,325 +641,21 @@ Automatically Generated Cross Bins for cx_redirect_occ
 Bins
 
 cp_redirect     cp_buf_occ       COUNT AT LEAST 
-auto_RDR_NONE   auto_BUF_EMPTY   558   1        
-auto_RDR_NONE   auto_BUF_PARTIAL 121   1        
-auto_RDR_NONE   auto_BUF_FULL    145   1        
-auto_RDR_TARGET auto_BUF_EMPTY   58    1        
-auto_RDR_TARGET auto_BUF_PARTIAL 1     1        
+auto_RDR_NONE   auto_BUF_EMPTY   577   1        
+auto_RDR_NONE   auto_BUF_PARTIAL 146   1        
+auto_RDR_NONE   auto_BUF_FULL    123   1        
+auto_RDR_TARGET auto_BUF_EMPTY   57    1        
+auto_RDR_TARGET auto_BUF_PARTIAL 2     1        
 auto_RDR_TARGET auto_BUF_FULL    2     1        
-auto_RDR_JALR   auto_BUF_EMPTY   65    1        
-auto_RDR_JALR   auto_BUF_PARTIAL 5     1        
+auto_RDR_JALR   auto_BUF_EMPTY   67    1        
+auto_RDR_JALR   auto_BUF_PARTIAL 3     1        
 auto_RDR_JALR   auto_BUF_FULL    2     1        
-auto_RDR_MRET   auto_BUF_EMPTY   39    1        
-auto_RDR_MRET   auto_BUF_PARTIAL 4     1        
+auto_RDR_MRET   auto_BUF_EMPTY   38    1        
+auto_RDR_MRET   auto_BUF_PARTIAL 5     1        
 auto_RDR_MRET   auto_BUF_FULL    2     1        
-auto_RDR_TRAP   auto_BUF_EMPTY   48    1        
-auto_RDR_TRAP   auto_BUF_PARTIAL 2     1        
+auto_RDR_TRAP   auto_BUF_EMPTY   47    1        
+auto_RDR_TRAP   auto_BUF_PARTIAL 3     1        
 auto_RDR_TRAP   auto_BUF_FULL    2     1        
-
-
-Group : if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
-
-===============================================================================
-Group : if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
-===============================================================================
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
-100.00 100.00    1      100    1        1            64           64            
-
-
-Source File(s) : 
-
-/home/tops/1TOPS_MicroMind/stage_level/fetch_stage/FetchStage_coverage.sv
-
-1 Instances:
-
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                         
-100.00 1      100    1        64           64            FetchStage_tb_top.me.obj.cg_buffer_x_control 
-
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group   if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 7        0         7       100.00  
-Crosses   12       0         12      100.00  
-
-
-Variables for Group  if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
-
-
-VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_buf_occ 3        0         3       100.00  100  1      1        0                    
-cp_flush   2        0         2       100.00  100  1      1        2                    
-cp_stall   2        0         2       100.00  100  1      1        2                    
-
-
-Crosses for Group  if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
-
-
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_occ_flush 6        0         6       100.00  100  1      1        0                     
-cx_occ_stall 6        0         6       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_buf_occ
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 3        0         3       100.00  
-
-
-Automatically Generated Bins for cp_buf_occ
-
-
-Bins
-
-NAME             COUNT AT LEAST 
-auto_BUF_EMPTY   768   1        
-auto_BUF_PARTIAL 133   1        
-auto_BUF_FULL    153   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_flush
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_flush
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-auto[0] 988   1        
-auto[1] 66    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_stall
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_stall
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-auto[0] 667   1        
-auto[1] 387   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_occ_flush
-
-
-Samples crossed: cp_buf_occ cp_flush
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 6        0         6       100.00          
-
-
-Automatically Generated Cross Bins for cx_occ_flush
-
-
-Bins
-
-cp_buf_occ       cp_flush COUNT AT LEAST 
-auto_BUF_EMPTY   auto[0]  707   1        
-auto_BUF_EMPTY   auto[1]  61    1        
-auto_BUF_PARTIAL auto[0]  131   1        
-auto_BUF_PARTIAL auto[1]  2     1        
-auto_BUF_FULL    auto[0]  150   1        
-auto_BUF_FULL    auto[1]  3     1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_occ_stall
-
-
-Samples crossed: cp_buf_occ cp_stall
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 6        0         6       100.00          
-
-
-Automatically Generated Cross Bins for cx_occ_stall
-
-
-Bins
-
-cp_buf_occ       cp_stall COUNT AT LEAST 
-auto_BUF_EMPTY   auto[0]  611   1        
-auto_BUF_EMPTY   auto[1]  157   1        
-auto_BUF_PARTIAL auto[0]  48    1        
-auto_BUF_PARTIAL auto[1]  85    1        
-auto_BUF_FULL    auto[0]  8     1        
-auto_BUF_FULL    auto[1]  145   1        
-
-
--------------------------------------------------------------------------------
-===============================================================================
-Group Instance : FetchStage_tb_top.me.obj.cg_buffer_x_control
-===============================================================================
-SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
-100.00 1      100    1        64           64            
-
-
-Group:
-
-SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                   
-100.00 100.00    1      100    1        1            64           64                    if_stage_pkg::FetchStage_coverage::cg_buffer_x_control 
-
-
-
--------------------------------------------------------------------------------
-
-Summary for Group Instance   FetchStage_tb_top.me.obj.cg_buffer_x_control
-
-
-
-CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
-Variables 7        0         7       100.00  
-Crosses   12       0         12      100.00  
-
-
-Variables for Group Instance  FetchStage_tb_top.me.obj.cg_buffer_x_control
-
-
-VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
-cp_buf_occ 3        0         3       100.00  100  1      1        0                    
-cp_flush   2        0         2       100.00  100  1      1        2                    
-cp_stall   2        0         2       100.00  100  1      1        2                    
-
-
-Crosses for Group Instance  FetchStage_tb_top.me.obj.cg_buffer_x_control
-
-
-CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
-cx_occ_flush 6        0         6       100.00  100  1      1        0                     
-cx_occ_stall 6        0         6       100.00  100  1      1        0                     
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_buf_occ
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 3        0         3       100.00  
-
-
-Automatically Generated Bins for cp_buf_occ
-
-
-Bins
-
-NAME             COUNT AT LEAST 
-auto_BUF_EMPTY   768   1        
-auto_BUF_PARTIAL 133   1        
-auto_BUF_FULL    153   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_flush
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_flush
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-auto[0] 988   1        
-auto[1] 66    1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Variable cp_stall
-
-
-CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
-Automatically Generated Bins 2        0         2       100.00  
-
-
-Automatically Generated Bins for cp_stall
-
-
-Bins
-
-NAME    COUNT AT LEAST 
-auto[0] 667   1        
-auto[1] 387   1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_occ_flush
-
-
-Samples crossed: cp_buf_occ cp_flush
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 6        0         6       100.00          
-
-
-Automatically Generated Cross Bins for cx_occ_flush
-
-
-Bins
-
-cp_buf_occ       cp_flush COUNT AT LEAST 
-auto_BUF_EMPTY   auto[0]  707   1        
-auto_BUF_EMPTY   auto[1]  61    1        
-auto_BUF_PARTIAL auto[0]  131   1        
-auto_BUF_PARTIAL auto[1]  2     1        
-auto_BUF_FULL    auto[0]  150   1        
-auto_BUF_FULL    auto[1]  3     1        
-
-
--------------------------------------------------------------------------------
-
-Summary for Cross cx_occ_stall
-
-
-Samples crossed: cp_buf_occ cp_stall
-CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
-Automatically Generated Cross Bins 6        0         6       100.00          
-
-
-Automatically Generated Cross Bins for cx_occ_stall
-
-
-Bins
-
-cp_buf_occ       cp_stall COUNT AT LEAST 
-auto_BUF_EMPTY   auto[0]  611   1        
-auto_BUF_EMPTY   auto[1]  157   1        
-auto_BUF_PARTIAL auto[0]  48    1        
-auto_BUF_PARTIAL auto[1]  85    1        
-auto_BUF_FULL    auto[0]  8     1        
-auto_BUF_FULL    auto[1]  145   1        
 
 
 Group : if_stage_pkg::FetchStage_coverage::cg_fault_x_timing
@@ -928,7 +722,7 @@ Automatically Generated Bins for cp_fault
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 1046  1        
+auto[0] 1068  1        
 auto[1] 8     1        
 
 
@@ -947,7 +741,7 @@ Automatically Generated Bins for cp_flush
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 988   1        
+auto[0] 1010  1        
 auto[1] 66    1        
 
 
@@ -966,7 +760,7 @@ Automatically Generated Bins for cp_stall
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 667   1        
+auto[0] 689   1        
 auto[1] 387   1        
 
 
@@ -988,7 +782,7 @@ Automatically Generated Cross Bins for cx_fault_flush
 Bins
 
 cp_fault cp_flush COUNT AT LEAST 
-auto[0]  auto[0]  980   1        
+auto[0]  auto[0]  1002  1        
 auto[0]  auto[1]  66    1        
 auto[1]  auto[0]  8     1        
 
@@ -1018,7 +812,7 @@ Automatically Generated Cross Bins for cx_fault_stall
 Bins
 
 cp_fault cp_stall COUNT AT LEAST 
-auto[0]  auto[0]  664   1        
+auto[0]  auto[0]  686   1        
 auto[0]  auto[1]  382   1        
 auto[1]  auto[0]  3     1        
 auto[1]  auto[1]  5     1        
@@ -1082,7 +876,7 @@ Automatically Generated Bins for cp_fault
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 1046  1        
+auto[0] 1068  1        
 auto[1] 8     1        
 
 
@@ -1101,7 +895,7 @@ Automatically Generated Bins for cp_flush
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 988   1        
+auto[0] 1010  1        
 auto[1] 66    1        
 
 
@@ -1120,7 +914,7 @@ Automatically Generated Bins for cp_stall
 Bins
 
 NAME    COUNT AT LEAST 
-auto[0] 667   1        
+auto[0] 689   1        
 auto[1] 387   1        
 
 
@@ -1142,7 +936,7 @@ Automatically Generated Cross Bins for cx_fault_flush
 Bins
 
 cp_fault cp_flush COUNT AT LEAST 
-auto[0]  auto[0]  980   1        
+auto[0]  auto[0]  1002  1        
 auto[0]  auto[1]  66    1        
 auto[1]  auto[0]  8     1        
 
@@ -1172,9 +966,403 @@ Automatically Generated Cross Bins for cx_fault_stall
 Bins
 
 cp_fault cp_stall COUNT AT LEAST 
-auto[0]  auto[0]  664   1        
+auto[0]  auto[0]  686   1        
 auto[0]  auto[1]  382   1        
 auto[1]  auto[0]  3     1        
 auto[1]  auto[1]  5     1        
+
+
+Group : if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
+
+===============================================================================
+Group : if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/tops/1TOPS_MicroMind/stage_level/fetch_stage/FetchStage_coverage.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                                         
+100.00 1      100    1        64           64            FetchStage_tb_top.me.obj.cg_buffer_x_control 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 9        0         9       100.00  
+Crosses   18       0         18      100.00  
+
+
+Variables for Group  if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
+
+
+VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_buf_occ 3        0         3       100.00  100  1      1        0                    
+cp_flush   2        0         2       100.00  100  1      1        2                    
+cp_stall   2        0         2       100.00  100  1      1        2                    
+cp_freeze  2        0         2       100.00  100  1      1        2                    
+
+
+Crosses for Group  if_stage_pkg::FetchStage_coverage::cg_buffer_x_control
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_occ_flush  6        0         6       100.00  100  1      1        0                     
+cx_occ_stall  6        0         6       100.00  100  1      1        0                     
+cx_occ_freeze 6        0         6       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_buf_occ
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 3        0         3       100.00  
+
+
+Automatically Generated Bins for cp_buf_occ
+
+
+Bins
+
+NAME             COUNT AT LEAST 
+auto_BUF_EMPTY   786   1        
+auto_BUF_PARTIAL 159   1        
+auto_BUF_FULL    131   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_flush
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_flush
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 1010  1        
+auto[1] 66    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_stall
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_stall
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 689   1        
+auto[1] 387   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_freeze
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 577   1        
+auto[1] 499   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_occ_flush
+
+
+Samples crossed: cp_buf_occ cp_flush
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for cx_occ_flush
+
+
+Bins
+
+cp_buf_occ       cp_flush COUNT AT LEAST 
+auto_BUF_EMPTY   auto[0]  725   1        
+auto_BUF_EMPTY   auto[1]  61    1        
+auto_BUF_PARTIAL auto[0]  157   1        
+auto_BUF_PARTIAL auto[1]  2     1        
+auto_BUF_FULL    auto[0]  128   1        
+auto_BUF_FULL    auto[1]  3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_occ_stall
+
+
+Samples crossed: cp_buf_occ cp_stall
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for cx_occ_stall
+
+
+Bins
+
+cp_buf_occ       cp_stall COUNT AT LEAST 
+auto_BUF_EMPTY   auto[0]  634   1        
+auto_BUF_EMPTY   auto[1]  152   1        
+auto_BUF_PARTIAL auto[0]  47    1        
+auto_BUF_PARTIAL auto[1]  112   1        
+auto_BUF_FULL    auto[0]  8     1        
+auto_BUF_FULL    auto[1]  123   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_occ_freeze
+
+
+Samples crossed: cp_buf_occ cp_freeze
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for cx_occ_freeze
+
+
+Bins
+
+cp_buf_occ       cp_freeze COUNT AT LEAST 
+auto_BUF_EMPTY   auto[0]   427   1        
+auto_BUF_EMPTY   auto[1]   359   1        
+auto_BUF_PARTIAL auto[0]   93    1        
+auto_BUF_PARTIAL auto[1]   66    1        
+auto_BUF_FULL    auto[0]   57    1        
+auto_BUF_FULL    auto[1]   74    1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : FetchStage_tb_top.me.obj.cg_buffer_x_control
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                                   
+100.00 100.00    1      100    1        1            64           64                    if_stage_pkg::FetchStage_coverage::cg_buffer_x_control 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   FetchStage_tb_top.me.obj.cg_buffer_x_control
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 9        0         9       100.00  
+Crosses   18       0         18      100.00  
+
+
+Variables for Group Instance  FetchStage_tb_top.me.obj.cg_buffer_x_control
+
+
+VARIABLE   EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+cp_buf_occ 3        0         3       100.00  100  1      1        0                    
+cp_flush   2        0         2       100.00  100  1      1        2                    
+cp_stall   2        0         2       100.00  100  1      1        2                    
+cp_freeze  2        0         2       100.00  100  1      1        2                    
+
+
+Crosses for Group Instance  FetchStage_tb_top.me.obj.cg_buffer_x_control
+
+
+CROSS         EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+cx_occ_flush  6        0         6       100.00  100  1      1        0                     
+cx_occ_stall  6        0         6       100.00  100  1      1        0                     
+cx_occ_freeze 6        0         6       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_buf_occ
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 3        0         3       100.00  
+
+
+Automatically Generated Bins for cp_buf_occ
+
+
+Bins
+
+NAME             COUNT AT LEAST 
+auto_BUF_EMPTY   786   1        
+auto_BUF_PARTIAL 159   1        
+auto_BUF_FULL    131   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_flush
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_flush
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 1010  1        
+auto[1] 66    1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_stall
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_stall
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 689   1        
+auto[1] 387   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable cp_freeze
+
+
+CATEGORY                     EXPECTED UNCOVERED COVERED PERCENT 
+Automatically Generated Bins 2        0         2       100.00  
+
+
+Automatically Generated Bins for cp_freeze
+
+
+Bins
+
+NAME    COUNT AT LEAST 
+auto[0] 577   1        
+auto[1] 499   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_occ_flush
+
+
+Samples crossed: cp_buf_occ cp_flush
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for cx_occ_flush
+
+
+Bins
+
+cp_buf_occ       cp_flush COUNT AT LEAST 
+auto_BUF_EMPTY   auto[0]  725   1        
+auto_BUF_EMPTY   auto[1]  61    1        
+auto_BUF_PARTIAL auto[0]  157   1        
+auto_BUF_PARTIAL auto[1]  2     1        
+auto_BUF_FULL    auto[0]  128   1        
+auto_BUF_FULL    auto[1]  3     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_occ_stall
+
+
+Samples crossed: cp_buf_occ cp_stall
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for cx_occ_stall
+
+
+Bins
+
+cp_buf_occ       cp_stall COUNT AT LEAST 
+auto_BUF_EMPTY   auto[0]  634   1        
+auto_BUF_EMPTY   auto[1]  152   1        
+auto_BUF_PARTIAL auto[0]  47    1        
+auto_BUF_PARTIAL auto[1]  112   1        
+auto_BUF_FULL    auto[0]  8     1        
+auto_BUF_FULL    auto[1]  123   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross cx_occ_freeze
+
+
+Samples crossed: cp_buf_occ cp_freeze
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for cx_occ_freeze
+
+
+Bins
+
+cp_buf_occ       cp_freeze COUNT AT LEAST 
+auto_BUF_EMPTY   auto[0]   427   1        
+auto_BUF_EMPTY   auto[1]   359   1        
+auto_BUF_PARTIAL auto[0]   93    1        
+auto_BUF_PARTIAL auto[1]   66    1        
+auto_BUF_FULL    auto[0]   57    1        
+auto_BUF_FULL    auto[1]   74    1        
 
 

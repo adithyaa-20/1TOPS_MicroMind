@@ -15,8 +15,8 @@ ExecuteStage,Top_Level,imm_ex_ie,INPUT,32,[31:0],-,-
 ExecuteStage,Top_Level,pc_next_ie,INPUT,32,[31:0],-,-
 ExecuteStage,Top_Level,inst_decoder_mret,INPUT,1,-,module port,--------------------------------...
 ExecuteStage,Top_Level,trap_taken,INPUT,1,-,-,-
-ExecuteStage,Top_Level,fw_1,INPUT,1,-,module port,--------------------------------...
-ExecuteStage,Top_Level,fw_2,INPUT,1,-,-,-
+ExecuteStage,Top_Level,fw_1_ie,INPUT,1,-,module port,--------------------------------...
+ExecuteStage,Top_Level,fw_2_ie,INPUT,1,-,-,-
 ExecuteStage,Top_Level,csr_rdata,INPUT,32,[31:0],module port,--------------------------------...
 ExecuteStage,Top_Level,d_axi_araddr,OUTPUT,32,[31:0],module port,--------------------------------...
 ExecuteStage,Top_Level,d_axi_arvalid,OUTPUT,1,-,-,-
@@ -44,6 +44,8 @@ ExecuteStage,Top_Level,stall_d,OUTPUT,1,-,-,-
 ExecuteStage,Top_Level,load_fault,OUTPUT,1,-,-,-
 ExecuteStage,Top_Level,store_fault,OUTPUT,1,-,-,-
 ExecuteStage,Top_Level,md_busy,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,md_req,OUTPUT,1,-,-,-
+ExecuteStage,Top_Level,branch_taken_o,OUTPUT,1,-,-,-
 ExecuteStage,Top_Level,result,OUTPUT,32,[31:0],-,-
 ExecuteStage,Top_Level,bad_address,OUTPUT,32,[31:0],-,-
 ExecuteStage,Top_Level,misalign_load,OUTPUT,1,-,-,-

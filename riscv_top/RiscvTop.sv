@@ -1,3 +1,4 @@
+
 // =====================================================================
 // RiscvTop -- packed AXI-Lite version
 //
@@ -9,6 +10,12 @@
 //   output axi_lite_resp_t  instr_resp_o,  -> RiscvTop.instr_resp_i
 //   input  axi_lite_req_t   data_req_i,    <- RiscvTop.data_req_o
 //   output axi_lite_resp_t  data_resp_o,   -> RiscvTop.data_resp_i
+//
+// NOTE: o_reg_wr/o_rd/o_result/o_pc below are debug/monitor taps added
+// for core_sanity_tb writeback scoreboarding. They are NOT part of the
+// core_memory_subsystem integration contract above -- if RiscvTop is
+// ever wired into the real SoC top, these four ports are safe to leave
+// unconnected/floating on the top-level instantiation.
 // =====================================================================
 
 
@@ -63,7 +70,16 @@ module RiscvTop
     // Data AXI4-Lite master (packed) -> core_memory_subsystem
     //-----------------------------------------------------------
     output axi_lite_req_t            data_req_o,
-    input  axi_lite_resp_t           data_resp_i
+    input  axi_lite_resp_t           data_resp_i,
+
+    //-----------------------------------------------------------
+    // Writeback observation (debug/monitor taps for TB scoreboarding
+    // -- not part of the core_memory_subsystem integration contract)
+    //-----------------------------------------------------------
+    output logic                     o_reg_wr,
+    output logic [RD_WIDTH-1:0]      o_rd,
+    output logic [DATA_WIDTH-1:0]    o_result,
+    output logic [PC_WIDTH-1:0]      o_pc
 );
 
     //=================================================================
@@ -123,6 +139,7 @@ module RiscvTop
     //=================================================================
     logic         illegal_inst, ecall, ebreak;
     logic [CSR_ADDR_WIDTH-1:0]  csr_addr;
+    logic [DATA_WIDTH-1:0] csr_rdata_ie;     // NEW
     logic [FUNC3_WIDTH-1:0]   funct3;
     logic [ZIMM_WIDTH-1:0]   zimm;
     logic         csr_imm_sel, csr_enable, mret;
@@ -146,10 +163,11 @@ module RiscvTop
     logic        mem_wr_ie, mem_r_ie;
     logic [ALU_CTRL_WIDTH-1:0]  alu_ctrl_ie;
     logic        alu_src_ie, reg_wr_ie;
+    logic        reg_wr_commit;
     logic [DATA_WIDTH-1:0] rd_1_ie, rd_2_ie;
     logic [RD_WIDTH-1:0]  rd_ie;
     logic [PC_WIDTH-1:0] pc_out_ie, pc_next_ie;
-    logic [DATA_WIDTH-1:0]	    imm_ex_ie;
+    logic [DATA_WIDTH-1:0]          imm_ex_ie;
 
     //=================================================================
     // EX outputs
@@ -161,7 +179,7 @@ module RiscvTop
     logic [DATA_WIDTH-1:0]   load_data;
     logic                    stall_d;
     logic                    load_fault, store_fault;
-    logic                    md_busy, branch_taken_o;
+    logic                    md_busy, branch_taken_o, md_req;
     logic [DATA_WIDTH-1:0]   result;
     logic [DATA_WIDTH-1:0]   bad_address;
     logic                    misalign_load;
@@ -175,7 +193,7 @@ module RiscvTop
     logic id_ie_flush, id_ie_stall;
     logic flush_i, flush_buffer;
     logic fw_1, fw_2;
-
+      logic fw_1_ie, fw_2_ie;
     //=================================================================
     // CSR / Trap
     //=================================================================
@@ -219,7 +237,7 @@ module RiscvTop
         .buffer_empty (buffer_empty_f),
 
         .flush_i      (flush_i),
-	.flush_buffer (flush_buffer),
+        .flush_buffer (flush_buffer),
         .i_axi_araddr (i_axi_araddr),
         .i_axi_arvalid(i_axi_arvalid),
         .i_axi_arready(i_axi_arready),
@@ -272,6 +290,7 @@ module RiscvTop
         .rst_n       (rst_n),
 
         .reg_wr_ie   (reg_wr_ie),
+        .reg_wr_commit (reg_wr_commit),   // NEW
         .rd_ie       (rd_ie),
 
         .illegal_inst (illegal_inst),
@@ -316,14 +335,16 @@ module RiscvTop
         .stall_d       (stall_d),
         .reg_wr        (reg_wr_ie),
         .mem_r         (mem_r_ie),
-        .buffer_empty  (buffer_empty_id_reg),
+        .buffer_empty  (buffer_empty_f),
         .use_rs1       (use_rs1),
         .use_rs2       (use_rs2),
         .md_busy       (md_busy),
+        .md_req        (md_req),      // NEW
         .branch_taken  (branch_taken_o),
         .trap_flush    (trap_flush),
         .pc_src        (pc_src),
-
+        .csr_enable    (csr_enable),
+        .csr_imm_sel   (csr_imm_sel),
         .pc_freeze     (pc_freeze),
         .if_id_flush   (if_id_flush),
         .if_id_stall   (if_id_stall),
@@ -333,7 +354,7 @@ module RiscvTop
         .flush_buffer  (flush_buffer),
         .fw_1          (fw_1),
         .fw_2          (fw_2)
-	
+
     );
 
     //=================================================================
@@ -358,9 +379,14 @@ module RiscvTop
         .rd_1_id       (rd_1_id),
         .rd_2_id       (rd_2_id),
         .rd_id         (rd_id),
+        .csr_rdata_id  (csr_rdata),
         .pc_out_id     (pc_out_id_reg),
+
+
         .imm_ex_id     (imm_ex_id),
         .pc_next_id    (pc_next_id_reg),
+        .fw_1_id       (fw_1),            // NEW
+        .fw_2_id       (fw_2),            // NEW
         .clk           (clk),
         .rst_n         (rst_n),
         .id_ie_flush   (id_ie_flush),
@@ -372,13 +398,18 @@ module RiscvTop
         .mem_r_ie      (mem_r_ie),
         .alu_ctrl_ie   (alu_ctrl_ie),
         .alu_src_ie    (alu_src_ie),
+
         .reg_wr_ie     (reg_wr_ie),
+        .reg_wr_commit (reg_wr_commit),   // NEW
         .rd_1_ie       (rd_1_ie),
         .rd_2_ie       (rd_2_ie),
         .rd_ie         (rd_ie),
+        .csr_rdata_ie  (csr_rdata_ie),
         .pc_out_ie     (pc_out_ie),
         .imm_ex_ie     (imm_ex_ie),
-        .pc_next_ie    (pc_next_ie)
+        .pc_next_ie    (pc_next_ie),
+        .fw_1_ie       (fw_1_ie),         // NEW
+        .fw_2_ie       (fw_2_ie)          // NEW
     );
 
     //=================================================================
@@ -410,9 +441,8 @@ module RiscvTop
         .inst_decoder_mret (mret),
         .trap_taken        (trap_taken),
 
-        .fw_1 (fw_1),
-        .fw_2 (fw_2),
-
+        .fw_1_ie (fw_1_ie),
+        .fw_2_ie (fw_2_ie),
         .csr_rdata (csr_rdata),
 
         .d_axi_araddr  (d_axi_araddr),
@@ -446,7 +476,8 @@ module RiscvTop
         .load_fault           (load_fault),
         .store_fault          (store_fault),
         .md_busy              (md_busy),
-	.branch_taken_o       (branch_taken_o),
+        .md_req               (md_req),      // NEW
+        .branch_taken_o       (branch_taken_o),
         .result               (result),
         .bad_address          (bad_address),
         .misalign_load        (misalign_load),
@@ -575,5 +606,13 @@ module RiscvTop
 
     assign d_axi_bresp   = data_resp_i.b.resp;
     assign d_axi_bvalid  = data_resp_i.b_valid;
+
+    //=================================================================
+    // Writeback observation taps (debug/monitor outputs for TB)
+    //=================================================================
+    assign o_reg_wr = reg_wr_commit;
+    assign o_rd     = rd_ie;
+    assign o_result  = result;
+    assign o_pc      = pc_out_ie;
 
 endmodule

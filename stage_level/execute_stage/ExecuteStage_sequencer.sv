@@ -20,4 +20,3 @@ class ex_axi_sequencer extends uvm_sequencer #(ex_axi_seq_item);
     endfunction
 
 endclass : ex_axi_sequencer
-

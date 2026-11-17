@@ -25,6 +25,9 @@ module DataBus_AXI4Lite #(
     output reg                     load_fault,
     output reg                     store_fault,
 
+    output wire                    misalign_load,
+    output wire                    misalign_store,
+
     //---------------------------------------------------------
     // AXI4-Lite Read Address Channel
     //---------------------------------------------------------
@@ -111,8 +114,40 @@ assign axi_bready = (state == WRITE_RESP);
 //---------------------------------------------------------
 // Pipeline Stall
 //---------------------------------------------------------
+// FIX (this revision): stall_d must stay asserted for exactly one
+// extra cycle after the AXI handshake completes, because load_data
+// is written via a nonblocking assignment on that same completing
+// edge and is therefore not actually valid/visible until the cycle
+// AFTER completion. Dropping stall_d on the completing cycle itself
+// (state != IDLE check alone, or a naive "release immediately on
+// rvalid&&rready" version) let the IE register advance one cycle too
+// early, so the writeback fired using the NEXT instruction's rd /
+// result_src_ie against a load_data that hadn't landed yet -- e.g.
+// LW x11 reading back 0x00000000 instead of the just-stored
+// 0x11223344.
+//
+// just_completed is a one-cycle-delayed pulse: it goes high the
+// cycle AFTER the handshake completes (i.e. exactly the cycle
+// load_data becomes valid and state has already rolled over to
+// IDLE). During that one cycle, the raw (state != IDLE) term is
+// false, but mem_r/mem_wr are still stale-true (IE hasn't advanced
+// yet) -- just_completed suppresses that stale term so stall_d can
+// finally drop, IE advances, and the correct writeback happens with
+// the now-valid load_data. On the cycle after that, just_completed
+// has decayed back to 0, so a genuinely new load/store dispatched by
+// the (now-advanced) IE register is stalled normally again.
+//---------------------------------------------------------
 
-assign stall_d = (state != IDLE);
+reg just_completed;
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+        just_completed <= 1'b0;
+    else
+        just_completed <= (state == READ_DATA  && axi_rvalid && axi_rready) ||
+                           (state == WRITE_RESP && axi_bvalid && axi_bready);
+end
+
+assign stall_d = (state != IDLE) || ((mem_r || mem_wr) && !just_completed);
 
 //---------------------------------------------------------
 // Write-path handshake look-ahead (avoids an extra cycle when
@@ -132,6 +167,9 @@ wire w_done_now  = w_hs_done  || (axi_wvalid  && axi_wready);
 
 wire misaligned = (mem_size[1]        && (alu_result[1:0] != 2'b00)) ||
                   ((mem_size == `MEM_SIZE_HALF) && alu_result[0]);
+
+assign misalign_load  = mem_r  && misaligned;
+assign misalign_store = mem_wr && misaligned;
 
 //---------------------------------------------------------
 // Byte-Lane / WSTRB Generation (combinational)
@@ -270,6 +308,19 @@ begin
     else
     begin
 
+        //--------------------------------------------------
+        // Default: load_fault / store_fault are 1-cycle pulses.
+        // Clear them every cycle here; the branches below
+        // re-assert 1'b1 only on the cycle a fault actually
+        // occurs (misaligned dispatch in IDLE, or an error
+        // response in READ_DATA / WRITE_RESP). Nonblocking
+        // assignment ordering means any re-assertion below
+        // overrides this default for the current edge.
+        //--------------------------------------------------
+
+        load_fault  <= 1'b0;
+        store_fault <= 1'b0;
+
         case(state)
 
         //---------------------------------------------------------
@@ -286,8 +337,24 @@ begin
             //------------------------------------------------
             // READ REQUEST
             //------------------------------------------------
+            // FIX: suppress dispatch on the just_completed cycle.
+            // On that cycle, mem_r/mem_wr/funct3/alu_result are
+            // still combinationally driven by the DEPARTING
+            // instruction (IE hasn't advanced yet this same
+            // cycle -- id_ie_stall only drops to 0 THIS cycle,
+            // the actual rotation into IE happens on the NEXT
+            // clock edge), so dispatching here launches a
+            // duplicate transaction using stale operands one
+            // slot too early. That phantom transaction then
+            // completes and gets committed under the NEXT
+            // instruction's rd, while the next instruction's own
+            // dispatch (one cycle later, once its fields are
+            // finally live) gets committed under the instruction
+            // AFTER that -- a one-slot rolling misattribution.
+            // Deferring dispatch by exactly this one cycle fixes
+            // it at the source.
 
-            if(mem_r)
+            if(mem_r && !just_completed)
             begin
 
                 if(misaligned)
@@ -301,8 +368,6 @@ begin
 
                     axi_araddr  <= alu_result;
                     axi_arvalid <= 1'b1;
-
-                    load_fault <= 1'b0;
 
                     // Latch load context for extraction once data returns
                     load_funct3_r  <= funct3;
@@ -318,7 +383,7 @@ begin
             // WRITE REQUEST
             //------------------------------------------------
 
-            else if(mem_wr)
+            else if(mem_wr && !just_completed)
             begin
 
                 if(misaligned)
@@ -335,8 +400,6 @@ begin
                     axi_wdata   <= wdata_gen;
                     axi_wstrb   <= wstrb_gen;
                     axi_wvalid  <= 1'b1;
-
-                    store_fault <= 1'b0;
 
                     aw_hs_done <= 1'b0;
                     w_hs_done  <= 1'b0;
@@ -383,7 +446,6 @@ begin
                 if(axi_rresp == `AXI_RESP_OKAY)
                 begin
                     load_data  <= load_value_ext;
-                    load_fault <= 1'b0;
                 end
                 //--------------------------------------------
                 // Read Error
@@ -457,7 +519,7 @@ begin
                 //--------------------------------------------
                 if(axi_bresp == `AXI_RESP_OKAY)
                 begin
-                    store_fault <= 1'b0;
+                    // store_fault already defaulted to 0 above
                 end
                 //--------------------------------------------
                 // Write Error
