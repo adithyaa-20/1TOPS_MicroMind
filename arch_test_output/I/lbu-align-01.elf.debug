@@ -1,0 +1,521 @@
+
+/home/tops/1TOPS_MicroMind/riscv-arch-test/work/rv32i_m/I/lbu-align-01.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text.init:
+
+00000000 <rvtest_entry_point>:
+
+.section .text.init
+.globl rvtest_entry_point
+rvtest_entry_point:
+RVMODEL_BOOT
+RVTEST_CODE_BEGIN
+   0:	feedc0b7          	lui	ra,0xfeedc
+   4:	ead08093          	addi	ra,ra,-339 # feedbead <_end+0xfecdbaa9>
+   8:	ff76e137          	lui	sp,0xff76e
+   c:	f5610113          	addi	sp,sp,-170 # ff76df56 <_end+0xff56db52>
+  10:	7fbb71b7          	lui	gp,0x7fbb7
+  14:	fab18193          	addi	gp,gp,-85 # 7fbb6fab <_end+0x7f9b6ba7>
+  18:	bfddb237          	lui	tp,0xbfddb
+  1c:	7d520213          	addi	tp,tp,2005 # bfddb7d5 <_end+0xbfbdb3d1>
+  20:	00000297          	auipc	t0,0x0
+  24:	0d828293          	addi	t0,t0,216 # f8 <rvtest_code_begin>
+  28:	00200317          	auipc	t1,0x200
+  2c:	1d830313          	addi	t1,t1,472 # 200200 <rvtest_data_begin>
+  30:	b7fbb3b7          	lui	t2,0xb7fbb
+  34:	6fa38393          	addi	t2,t2,1786 # b7fbb6fa <_end+0xb7dbb2f6>
+  38:	5bfde437          	lui	s0,0x5bfde
+  3c:	b7d40413          	addi	s0,s0,-1155 # 5bfddb7d <_end+0x5bddd779>
+  40:	adfef4b7          	lui	s1,0xadfef
+  44:	dbe48493          	addi	s1,s1,-578 # adfeedbe <_end+0xaddee9ba>
+  48:	56ff7537          	lui	a0,0x56ff7
+  4c:	6df50513          	addi	a0,a0,1759 # 56ff76df <_end+0x56df72db>
+  50:	ab7fc5b7          	lui	a1,0xab7fc
+  54:	b6f58593          	addi	a1,a1,-1169 # ab7fbb6f <_end+0xab5fb76b>
+  58:	d5bfe637          	lui	a2,0xd5bfe
+  5c:	db760613          	addi	a2,a2,-585 # d5bfddb7 <_end+0xd59fd9b3>
+  60:	eadff6b7          	lui	a3,0xeadff
+  64:	edb68693          	addi	a3,a3,-293 # eadfeedb <_end+0xeabfead7>
+  68:	f56ff737          	lui	a4,0xf56ff
+  6c:	76d70713          	addi	a4,a4,1901 # f56ff76d <_end+0xf54ff369>
+  70:	fab807b7          	lui	a5,0xfab80
+  74:	bb678793          	addi	a5,a5,-1098 # fab7fbb6 <_end+0xfa97f7b2>
+  78:	7d5c0837          	lui	a6,0x7d5c0
+  7c:	ddb80813          	addi	a6,a6,-549 # 7d5bfddb <_end+0x7d3bf9d7>
+  80:	beae08b7          	lui	a7,0xbeae0
+  84:	eed88893          	addi	a7,a7,-275 # beadfeed <_end+0xbe8dfae9>
+  88:	df570937          	lui	s2,0xdf570
+  8c:	f7690913          	addi	s2,s2,-138 # df56ff76 <_end+0xdf36fb72>
+  90:	6fab89b7          	lui	s3,0x6fab8
+  94:	fbb98993          	addi	s3,s3,-69 # 6fab7fbb <_end+0x6f8b7bb7>
+  98:	b7d5ca37          	lui	s4,0xb7d5c
+  9c:	fdda0a13          	addi	s4,s4,-35 # b7d5bfdd <_end+0xb7b5bbd9>
+  a0:	dbeaeab7          	lui	s5,0xdbeae
+  a4:	feea8a93          	addi	s5,s5,-18 # dbeadfee <_end+0xdbcadbea>
+  a8:	6df57b37          	lui	s6,0x6df57
+  ac:	ff7b0b13          	addi	s6,s6,-9 # 6df56ff7 <_end+0x6dd56bf3>
+  b0:	b6fabbb7          	lui	s7,0xb6fab
+  b4:	7fbb8b93          	addi	s7,s7,2043 # b6fab7fb <_end+0xb6dab3f7>
+  b8:	db7d6c37          	lui	s8,0xdb7d6
+  bc:	bfdc0c13          	addi	s8,s8,-1027 # db7d5bfd <_end+0xdb5d57f9>
+  c0:	edbebcb7          	lui	s9,0xedbeb
+  c4:	dfec8c93          	addi	s9,s9,-514 # edbeadfe <_end+0xed9ea9fa>
+  c8:	76df5d37          	lui	s10,0x76df5
+  cc:	6ffd0d13          	addi	s10,s10,1791 # 76df56ff <_end+0x76bf52fb>
+  d0:	bb6fbdb7          	lui	s11,0xbb6fb
+  d4:	b7fd8d93          	addi	s11,s11,-1153 # bb6fab7f <_end+0xbb4fa77b>
+  d8:	ddb7de37          	lui	t3,0xddb7d
+  dc:	5bfe0e13          	addi	t3,t3,1471 # ddb7d5bf <_end+0xdd97d1bb>
+  e0:	eedbfeb7          	lui	t4,0xeedbf
+  e4:	adfe8e93          	addi	t4,t4,-1313 # eedbeadf <_end+0xeebbe6db>
+  e8:	f76dff37          	lui	t5,0xf76df
+  ec:	56ff0f13          	addi	t5,t5,1391 # f76df56f <_end+0xf74df16b>
+  f0:	fbb70fb7          	lui	t6,0xfbb70
+  f4:	ab7f8f93          	addi	t6,t6,-1353 # fbb6fab7 <_end+0xfb96f6b3>
+
+000000f8 <rvtest_code_begin>:
+
+#ifdef TEST_CASE_1
+
+RVTEST_CASE(0,"//check ISA:=regex(.*32.*);check ISA:=regex(.*I.*);def TEST_CASE_1=True;",lbu-align)
+
+RVTEST_SIGBASE( x9,signature_x9_1)
+  f8:	00200497          	auipc	s1,0x200
+  fc:	11848493          	addi	s1,s1,280 # 200210 <begin_signature>
+
+00000100 <inst_0>:
+
+inst_0:
+// rs1 != rd, rs1==x20, rd==x31, ea_align == 0 and (imm_val % 4) == 0, imm_val > 0
+// opcode:lbu op1:x20; dest:x31; immval:0x20; align:0
+TEST_LOAD(x9,x15,0,x20,x31,0x20,0,lbu,0)
+ 100:	00200a17          	auipc	s4,0x200
+ 104:	0e0a0a13          	addi	s4,s4,224 # 2001e0 <fromhost+0xe0>
+ 108:	020a4f83          	lbu	t6,32(s4)
+ 10c:	00000013          	nop
+ 110:	00000013          	nop
+ 114:	01f4a023          	sw	t6,0(s1)
+
+00000118 <inst_1>:
+
+inst_1:
+// rs1 == rd, rs1==x22, rd==x22, ea_align == 0 and (imm_val % 4) == 1, 
+// opcode:lbu op1:x22; dest:x22; immval:0x9; align:0
+TEST_LOAD(x9,x15,0,x22,x22,0x9,4,lbu,0)
+ 118:	00200b17          	auipc	s6,0x200
+ 11c:	0dfb0b13          	addi	s6,s6,223 # 2001f7 <fromhost+0xf7>
+ 120:	009b4b03          	lbu	s6,9(s6)
+ 124:	00000013          	nop
+ 128:	00000013          	nop
+ 12c:	0164a223          	sw	s6,4(s1)
+
+00000130 <inst_2>:
+
+inst_2:
+// rs1==x7, rd==x13, ea_align == 0 and (imm_val % 4) == 2, imm_val < 0
+// opcode:lbu op1:x7; dest:x13; immval:-0xa; align:0
+TEST_LOAD(x9,x15,0,x7,x13,-0xa,8,lbu,0)
+ 130:	00200397          	auipc	t2,0x200
+ 134:	0da38393          	addi	t2,t2,218 # 20020a <rvtest_data_end+0x6>
+ 138:	ff63c683          	lbu	a3,-10(t2)
+ 13c:	00000013          	nop
+ 140:	00000013          	nop
+ 144:	00d4a423          	sw	a3,8(s1)
+
+00000148 <inst_3>:
+
+inst_3:
+// rs1==x17, rd==x14, ea_align == 0 and (imm_val % 4) == 3, 
+// opcode:lbu op1:x17; dest:x14; immval:-0x201; align:0
+TEST_LOAD(x9,x15,0,x17,x14,-0x201,12,lbu,0)
+ 148:	00200897          	auipc	a7,0x200
+ 14c:	2b988893          	addi	a7,a7,697 # 200401 <end_regstate+0x1>
+ 150:	dff8c703          	lbu	a4,-513(a7)
+ 154:	00000013          	nop
+ 158:	00000013          	nop
+ 15c:	00e4a623          	sw	a4,12(s1)
+
+00000160 <inst_4>:
+
+inst_4:
+// rs1==x2, rd==x4, ea_align == 2 and (imm_val % 4) == 0, 
+// opcode:lbu op1:x2; dest:x4; immval:0x400; align:2
+TEST_LOAD(x9,x15,0,x2,x4,0x400,16,lbu,2)
+ 160:	00200117          	auipc	sp,0x200
+ 164:	ca210113          	addi	sp,sp,-862 # 1ffe02 <self_loop+0x1ff9e6>
+ 168:	40014203          	lbu	tp,1024(sp)
+ 16c:	00000013          	nop
+ 170:	00000013          	nop
+ 174:	0044a823          	sw	tp,16(s1)
+
+00000178 <inst_5>:
+
+inst_5:
+// rs1==x13, rd==x28, ea_align == 2 and (imm_val % 4) == 1, 
+// opcode:lbu op1:x13; dest:x28; immval:0x9; align:2
+TEST_LOAD(x9,x15,0,x13,x28,0x9,20,lbu,2)
+ 178:	00200697          	auipc	a3,0x200
+ 17c:	08168693          	addi	a3,a3,129 # 2001f9 <fromhost+0xf9>
+ 180:	0096ce03          	lbu	t3,9(a3)
+ 184:	00000013          	nop
+ 188:	00000013          	nop
+ 18c:	01c4aa23          	sw	t3,20(s1)
+
+00000190 <inst_6>:
+
+inst_6:
+// rs1==x26, rd==x10, ea_align == 2 and (imm_val % 4) == 2, 
+// opcode:lbu op1:x26; dest:x10; immval:-0x6; align:2
+TEST_LOAD(x9,x15,0,x26,x10,-0x6,24,lbu,2)
+ 190:	00200d17          	auipc	s10,0x200
+ 194:	078d0d13          	addi	s10,s10,120 # 200208 <rvtest_data_end+0x4>
+ 198:	ffad4503          	lbu	a0,-6(s10)
+ 19c:	00000013          	nop
+ 1a0:	00000013          	nop
+ 1a4:	00a4ac23          	sw	a0,24(s1)
+
+000001a8 <inst_7>:
+
+inst_7:
+// rs1==x18, rd==x27, ea_align == 2 and (imm_val % 4) == 3, 
+// opcode:lbu op1:x18; dest:x27; immval:0x7ff; align:2
+TEST_LOAD(x9,x15,0,x18,x27,0x7ff,28,lbu,2)
+ 1a8:	00200917          	auipc	s2,0x200
+ 1ac:	85b90913          	addi	s2,s2,-1957 # 1ffa03 <self_loop+0x1ff5e7>
+ 1b0:	7ff94d83          	lbu	s11,2047(s2)
+ 1b4:	00000013          	nop
+ 1b8:	00000013          	nop
+ 1bc:	01b4ae23          	sw	s11,28(s1)
+
+000001c0 <inst_8>:
+
+inst_8:
+// rs1==x14, rd==x7, ea_align == 1 and (imm_val % 4) == 0, 
+// opcode:lbu op1:x14; dest:x7; immval:0x40; align:1
+TEST_LOAD(x9,x15,0,x14,x7,0x40,32,lbu,1)
+ 1c0:	00200717          	auipc	a4,0x200
+ 1c4:	00170713          	addi	a4,a4,1 # 2001c1 <fromhost+0xc1>
+ 1c8:	04074383          	lbu	t2,64(a4)
+ 1cc:	00000013          	nop
+ 1d0:	00000013          	nop
+ 1d4:	0274a023          	sw	t2,32(s1)
+
+000001d8 <inst_9>:
+
+inst_9:
+// rs1==x1, rd==x23, ea_align == 1 and (imm_val % 4) == 1, 
+// opcode:lbu op1:x1; dest:x23; immval:0x555; align:1
+TEST_LOAD(x9,x15,0,x1,x23,0x555,36,lbu,1)
+ 1d8:	00200097          	auipc	ra,0x200
+ 1dc:	ad408093          	addi	ra,ra,-1324 # 1ffcac <self_loop+0x1ff890>
+ 1e0:	5550cb83          	lbu	s7,1365(ra)
+ 1e4:	00000013          	nop
+ 1e8:	00000013          	nop
+ 1ec:	0374a223          	sw	s7,36(s1)
+
+000001f0 <inst_10>:
+
+inst_10:
+// rs1==x8, rd==x24, imm_val == 0, 
+// opcode:lbu op1:x8; dest:x24; immval:0x0; align:0
+TEST_LOAD(x9,x15,0,x8,x24,0x0,40,lbu,0)
+ 1f0:	00200417          	auipc	s0,0x200
+ 1f4:	01040413          	addi	s0,s0,16 # 200200 <rvtest_data_begin>
+ 1f8:	00044c03          	lbu	s8,0(s0)
+ 1fc:	00000013          	nop
+ 200:	00000013          	nop
+ 204:	0384a423          	sw	s8,40(s1)
+
+00000208 <inst_11>:
+
+inst_11:
+// rs1==x10, rd==x2, ea_align == 1 and (imm_val % 4) == 2, 
+// opcode:lbu op1:x10; dest:x2; immval:-0x6; align:1
+TEST_LOAD(x9,x15,0,x10,x2,-0x6,44,lbu,1)
+ 208:	00200517          	auipc	a0,0x200
+ 20c:	fff50513          	addi	a0,a0,-1 # 200207 <rvtest_data_end+0x3>
+ 210:	ffa54103          	lbu	sp,-6(a0)
+ 214:	00000013          	nop
+ 218:	00000013          	nop
+ 21c:	0224a623          	sw	sp,44(s1)
+
+00000220 <inst_12>:
+
+inst_12:
+// rs1==x24, rd==x30, ea_align == 1 and (imm_val % 4) == 3, 
+// opcode:lbu op1:x24; dest:x30; immval:-0x41; align:1
+TEST_LOAD(x9,x15,0,x24,x30,-0x41,48,lbu,1)
+ 220:	00200c17          	auipc	s8,0x200
+ 224:	022c0c13          	addi	s8,s8,34 # 200242 <begin_signature+0x32>
+ 228:	fbfc4f03          	lbu	t5,-65(s8)
+ 22c:	00000013          	nop
+ 230:	00000013          	nop
+ 234:	03e4a823          	sw	t5,48(s1)
+
+00000238 <inst_13>:
+
+inst_13:
+// rs1==x11, rd==x6, ea_align == 3 and (imm_val % 4) == 0, 
+// opcode:lbu op1:x11; dest:x6; immval:0x8; align:3
+TEST_LOAD(x9,x15,0,x11,x6,0x8,52,lbu,3)
+ 238:	00200597          	auipc	a1,0x200
+ 23c:	fc358593          	addi	a1,a1,-61 # 2001fb <fromhost+0xfb>
+ 240:	0085c303          	lbu	t1,8(a1)
+ 244:	00000013          	nop
+ 248:	00000013          	nop
+ 24c:	0264aa23          	sw	t1,52(s1)
+
+00000250 <inst_14>:
+
+inst_14:
+// rs1==x12, rd==x1, ea_align == 3 and (imm_val % 4) == 1, 
+// opcode:lbu op1:x12; dest:x1; immval:0x555; align:3
+TEST_LOAD(x9,x15,0,x12,x1,0x555,56,lbu,3)
+ 250:	00200617          	auipc	a2,0x200
+ 254:	a5e60613          	addi	a2,a2,-1442 # 1ffcae <self_loop+0x1ff892>
+ 258:	55564083          	lbu	ra,1365(a2)
+ 25c:	00000013          	nop
+ 260:	00000013          	nop
+ 264:	0214ac23          	sw	ra,56(s1)
+
+00000268 <inst_15>:
+
+inst_15:
+// rs1==x19, rd==x25, ea_align == 3 and (imm_val % 4) == 2, 
+// opcode:lbu op1:x19; dest:x25; immval:0x2; align:3
+TEST_LOAD(x9,x15,0,x19,x25,0x2,60,lbu,3)
+ 268:	00200997          	auipc	s3,0x200
+ 26c:	f9998993          	addi	s3,s3,-103 # 200201 <rvtest_data_begin+0x1>
+ 270:	0029cc83          	lbu	s9,2(s3)
+ 274:	00000013          	nop
+ 278:	00000013          	nop
+ 27c:	0394ae23          	sw	s9,60(s1)
+
+00000280 <inst_16>:
+
+inst_16:
+// rs1==x21, rd==x5, ea_align == 3 and (imm_val % 4) == 3, 
+// opcode:lbu op1:x21; dest:x5; immval:-0x101; align:3
+TEST_LOAD(x9,x15,0,x21,x5,-0x101,64,lbu,3)
+ 280:	00200a97          	auipc	s5,0x200
+ 284:	084a8a93          	addi	s5,s5,132 # 200304 <begin_regstate+0x4>
+ 288:	effac283          	lbu	t0,-257(s5)
+ 28c:	00000013          	nop
+ 290:	00000013          	nop
+ 294:	0454a023          	sw	t0,64(s1)
+
+00000298 <inst_17>:
+
+inst_17:
+// rs1==x28, rd==x20, 
+// opcode:lbu op1:x28; dest:x20; immval:-0x800; align:0
+TEST_LOAD(x9,x15,0,x28,x20,-0x800,68,lbu,0)
+ 298:	00200e17          	auipc	t3,0x200
+ 29c:	768e0e13          	addi	t3,t3,1896 # 200a00 <_end+0x5fc>
+ 2a0:	800e4a03          	lbu	s4,-2048(t3)
+ 2a4:	00000013          	nop
+ 2a8:	00000013          	nop
+ 2ac:	0544a223          	sw	s4,68(s1)
+
+000002b0 <inst_18>:
+
+inst_18:
+// rs1==x3, rd==x12, 
+// opcode:lbu op1:x3; dest:x12; immval:-0x800; align:0
+TEST_LOAD(x9,x15,0,x3,x12,-0x800,72,lbu,0)
+ 2b0:	00200197          	auipc	gp,0x200
+ 2b4:	75018193          	addi	gp,gp,1872 # 200a00 <_end+0x5fc>
+ 2b8:	8001c603          	lbu	a2,-2048(gp)
+ 2bc:	00000013          	nop
+ 2c0:	00000013          	nop
+ 2c4:	04c4a423          	sw	a2,72(s1)
+
+000002c8 <inst_19>:
+
+inst_19:
+// rs1==x6, rd==x16, 
+// opcode:lbu op1:x6; dest:x16; immval:-0x800; align:0
+TEST_LOAD(x9,x2,0,x6,x16,-0x800,76,lbu,0)
+ 2c8:	00200317          	auipc	t1,0x200
+ 2cc:	73830313          	addi	t1,t1,1848 # 200a00 <_end+0x5fc>
+ 2d0:	80034803          	lbu	a6,-2048(t1)
+ 2d4:	00000013          	nop
+ 2d8:	00000013          	nop
+ 2dc:	0504a623          	sw	a6,76(s1)
+RVTEST_SIGBASE( x1,signature_x1_0)
+ 2e0:	00200097          	auipc	ra,0x200
+ 2e4:	f8008093          	addi	ra,ra,-128 # 200260 <signature_x1_0>
+
+000002e8 <inst_20>:
+
+inst_20:
+// rs1==x15, rd==x21, 
+// opcode:lbu op1:x15; dest:x21; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x15,x21,-0x800,0,lbu,0)
+ 2e8:	00200797          	auipc	a5,0x200
+ 2ec:	71878793          	addi	a5,a5,1816 # 200a00 <_end+0x5fc>
+ 2f0:	8007ca83          	lbu	s5,-2048(a5)
+ 2f4:	00000013          	nop
+ 2f8:	00000013          	nop
+ 2fc:	0150a023          	sw	s5,0(ra)
+
+00000300 <inst_21>:
+
+inst_21:
+// rs1==x29, rd==x19, 
+// opcode:lbu op1:x29; dest:x19; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x29,x19,-0x800,4,lbu,0)
+ 300:	00200e97          	auipc	t4,0x200
+ 304:	700e8e93          	addi	t4,t4,1792 # 200a00 <_end+0x5fc>
+ 308:	800ec983          	lbu	s3,-2048(t4)
+ 30c:	00000013          	nop
+ 310:	00000013          	nop
+ 314:	0130a223          	sw	s3,4(ra)
+
+00000318 <inst_22>:
+
+inst_22:
+// rs1==x25, rd==x11, 
+// opcode:lbu op1:x25; dest:x11; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x25,x11,-0x800,8,lbu,0)
+ 318:	00200c97          	auipc	s9,0x200
+ 31c:	6e8c8c93          	addi	s9,s9,1768 # 200a00 <_end+0x5fc>
+ 320:	800cc583          	lbu	a1,-2048(s9)
+ 324:	00000013          	nop
+ 328:	00000013          	nop
+ 32c:	00b0a423          	sw	a1,8(ra)
+
+00000330 <inst_23>:
+
+inst_23:
+// rs1==x30, rd==x17, 
+// opcode:lbu op1:x30; dest:x17; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x30,x17,-0x800,12,lbu,0)
+ 330:	00200f17          	auipc	t5,0x200
+ 334:	6d0f0f13          	addi	t5,t5,1744 # 200a00 <_end+0x5fc>
+ 338:	800f4883          	lbu	a7,-2048(t5)
+ 33c:	00000013          	nop
+ 340:	00000013          	nop
+ 344:	0110a623          	sw	a7,12(ra)
+
+00000348 <inst_24>:
+
+inst_24:
+// rs1==x4, rd==x18, 
+// opcode:lbu op1:x4; dest:x18; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x4,x18,-0x800,16,lbu,0)
+ 348:	00200217          	auipc	tp,0x200
+ 34c:	6b820213          	addi	tp,tp,1720 # 200a00 <_end+0x5fc>
+ 350:	80024903          	lbu	s2,-2048(tp) # fffff800 <_end+0xffdff3fc>
+ 354:	00000013          	nop
+ 358:	00000013          	nop
+ 35c:	0120a823          	sw	s2,16(ra)
+
+00000360 <inst_25>:
+
+inst_25:
+// rs1==x5, rd==x9, 
+// opcode:lbu op1:x5; dest:x9; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x5,x9,-0x800,20,lbu,0)
+ 360:	00200297          	auipc	t0,0x200
+ 364:	6a028293          	addi	t0,t0,1696 # 200a00 <_end+0x5fc>
+ 368:	8002c483          	lbu	s1,-2048(t0)
+ 36c:	00000013          	nop
+ 370:	00000013          	nop
+ 374:	0090aa23          	sw	s1,20(ra)
+
+00000378 <inst_26>:
+
+inst_26:
+// rs1==x31, rd==x15, 
+// opcode:lbu op1:x31; dest:x15; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x31,x15,-0x800,24,lbu,0)
+ 378:	00200f97          	auipc	t6,0x200
+ 37c:	688f8f93          	addi	t6,t6,1672 # 200a00 <_end+0x5fc>
+ 380:	800fc783          	lbu	a5,-2048(t6)
+ 384:	00000013          	nop
+ 388:	00000013          	nop
+ 38c:	00f0ac23          	sw	a5,24(ra)
+
+00000390 <inst_27>:
+
+inst_27:
+// rs1==x16, rd==x26, 
+// opcode:lbu op1:x16; dest:x26; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x16,x26,-0x800,28,lbu,0)
+ 390:	00200817          	auipc	a6,0x200
+ 394:	67080813          	addi	a6,a6,1648 # 200a00 <_end+0x5fc>
+ 398:	80084d03          	lbu	s10,-2048(a6)
+ 39c:	00000013          	nop
+ 3a0:	00000013          	nop
+ 3a4:	01a0ae23          	sw	s10,28(ra)
+
+000003a8 <inst_28>:
+
+inst_28:
+// rs1==x27, rd==x8, 
+// opcode:lbu op1:x27; dest:x8; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x27,x8,-0x800,32,lbu,0)
+ 3a8:	00200d97          	auipc	s11,0x200
+ 3ac:	658d8d93          	addi	s11,s11,1624 # 200a00 <_end+0x5fc>
+ 3b0:	800dc403          	lbu	s0,-2048(s11)
+ 3b4:	00000013          	nop
+ 3b8:	00000013          	nop
+ 3bc:	0280a023          	sw	s0,32(ra)
+
+000003c0 <inst_29>:
+
+inst_29:
+// rs1==x9, rd==x0, 
+// opcode:lbu op1:x9; dest:x0; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x9,x0,-0x800,36,lbu,0)
+ 3c0:	00200497          	auipc	s1,0x200
+ 3c4:	64048493          	addi	s1,s1,1600 # 200a00 <_end+0x5fc>
+ 3c8:	8004c003          	lbu	zero,-2048(s1)
+ 3cc:	00000013          	nop
+ 3d0:	00000013          	nop
+ 3d4:	0200a223          	sw	zero,36(ra)
+
+000003d8 <inst_30>:
+
+inst_30:
+// rs1==x23, rd==x3, 
+// opcode:lbu op1:x23; dest:x3; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x23,x3,-0x800,40,lbu,0)
+ 3d8:	00200b97          	auipc	s7,0x200
+ 3dc:	628b8b93          	addi	s7,s7,1576 # 200a00 <_end+0x5fc>
+ 3e0:	800bc183          	lbu	gp,-2048(s7)
+ 3e4:	00000013          	nop
+ 3e8:	00000013          	nop
+ 3ec:	0230a423          	sw	gp,40(ra)
+
+000003f0 <inst_31>:
+
+inst_31:
+// rd==x29, 
+// opcode:lbu op1:x12; dest:x29; immval:-0x800; align:0
+TEST_LOAD(x1,x2,0,x12,x29,-0x800,44,lbu,0)
+ 3f0:	00200617          	auipc	a2,0x200
+ 3f4:	61060613          	addi	a2,a2,1552 # 200a00 <_end+0x5fc>
+ 3f8:	80064e83          	lbu	t4,-2048(a2)
+ 3fc:	00000013          	nop
+ 400:	00000013          	nop
+ 404:	03d0a623          	sw	t4,44(ra)
+ 408:	00000013          	nop
+ 40c:	00000013          	nop
+
+00000410 <rvtest_code_end>:
+#endif
+
+
+RVTEST_CODE_END
+RVMODEL_HALT
+ 410:	00100093          	li	ra,1
+
+00000414 <write_tohost>:
+ 414:	00200317          	auipc	t1,0x200
+ 418:	be132623          	sw	ra,-1044(t1) # 200000 <tohost>
+
+0000041c <self_loop>:
+ 41c:	0000006f          	j	41c <self_loop>
