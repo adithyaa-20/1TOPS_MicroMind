@@ -60,6 +60,16 @@ module soc_top
     output logic                   i2c_sda_oe_o
 );
 
+    // ── Reset synchronizer: async assert, sync deassert ──
+    logic rst_sync_n;
+
+    rst_sync u_rst_sync (
+        .clk_i  ( clk_i      ),
+        .rst_ni ( rst_ni     ),
+        .rst_no ( rst_sync_n )
+    );
+
+
     // ----------------------------------------------------------------
     // AXI-Lite signals — only connection between the two subsystems
     // ----------------------------------------------------------------
@@ -74,7 +84,7 @@ module soc_top
     // ----------------------------------------------------------------
     core_memory_subsystem i_core_mem (
         .clk_i             ( clk_i            ),
-        .rst_ni            ( rst_ni           ),
+        .rst_ni            ( rst_sync_n ),
         .test_i            ( test_i           ),
         // TODO (step 4): connect RISC-V core instruction bus
         // .instr_req_i    ( core_instr_req   ),
@@ -100,7 +110,7 @@ module soc_top
         .MAX_PRIO   ( 7          )
     ) i_periph (
         .clk_i             ( clk_i            ),
-        .rst_ni            ( rst_ni           ),
+        .rst_ni            ( rst_sync_n ),
         .testmode_i        ( test_i           ),
         .rtc_i             ( rtc_i            ),
         // AXI-Lite — direct from xbar APB bridge port
@@ -143,7 +153,7 @@ module soc_top
     // Step 2 — uncomment:
     // riscv_core i_core (
     //   .clk_i        ( clk_i              ),
-    //   .rst_ni       ( rst_ni             ),
+    //   .rst_ni       ( rst_sync_n         ),
     //   .test_i       ( test_i             ),
     //   .instr_req_o  ( core_instr_req     ),
     //   .instr_resp_i ( core_instr_resp    ),

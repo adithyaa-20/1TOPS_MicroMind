@@ -410,7 +410,7 @@ module peripheral_subsystem
     ) plic_i (
         .clk_i,
         .rst_ni,
-        .paddr_i    ( apb_paddr              ),
+        .paddr_i    ( 32'(apb_paddr[11:0])    ),
         .pwdata_i   ( apb_pwdata             ),
         .pwrite_i   ( apb_pwrite             ),
         .psel_i     ( apb_psel & sel_plic    ),
