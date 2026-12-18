@@ -19,10 +19,13 @@ package MasterVIPSlaveIPEnvPkg;
   `include "MasterVIPSlaveIPVirtualSequencer.sv"
   `include "MasterVIPSlaveIPScoreboard.sv"
   `include "MemMapDecodeChecker.sv"
-  `include "MasterVIPSlaveIPEnv.sv"
-  `include "SubsystemFunctionalCoverage.sv"
-
+  `include "IrqTransaction.sv"
+  `include "IrqMonitor.sv"
   `include "SubsystemInterruptCoverage.sv"
+  `include "SubsystemFunctionalCoverage.sv"
+  `include "SubsystemFieldCoverage.sv"
+  `include "MasterVIPSlaveIPEnv.sv"
+
 
 endpackage : MasterVIPSlaveIPEnvPkg
 

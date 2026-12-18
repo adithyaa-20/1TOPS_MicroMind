@@ -24,6 +24,11 @@ class MasterVIPSlaveIPEnv extends uvm_env;
   MasterVIPSlaveIPScoreboard masterVIPSlaveIPScoreboard;
   MemMapDecodeChecker memMapDecodeChecker;
 
+  // IRQ VIP (passive) and interrupt coverage
+  IrqMonitor irqMonitor;
+  SubsystemInterruptCoverage subsystemInterruptCoverage;
+  SubsystemFunctionalCoverage subsystemFunctionalCoverage;
+
   extern function new(string name = "MasterVIPSlaveIPEnv", uvm_component parent = null);
   extern virtual function void build_phase(uvm_phase phase);
   extern virtual function void connect_phase(uvm_phase phase);
@@ -65,6 +70,9 @@ function void MasterVIPSlaveIPEnv::build_phase(uvm_phase phase);
   
 
   memMapDecodeChecker = MemMapDecodeChecker::type_id::create("memMapDecodeChecker", this);
+  irqMonitor                 = IrqMonitor::type_id::create("irqMonitor", this);
+  subsystemInterruptCoverage = SubsystemInterruptCoverage::type_id::create("subsystemInterruptCoverage", this);
+  subsystemFunctionalCoverage = SubsystemFunctionalCoverage::type_id::create("subsystemFunctionalCoverage", this);
 
   // Create Memory Map Verification FIFOs
   memmap_write_addr_fifo = new("memmap_write_addr_fifo", this);
@@ -105,6 +113,13 @@ function void MasterVIPSlaveIPEnv::connect_phase(uvm_phase phase);
       memmap_read_addr_fifo.analysis_export);
   axi4LiteMasterEnv.axi4LiteMasterEnvReadDataAnalysisPort.connect(
       memmap_read_data_fifo.analysis_export);
+
+  // IRQ VIP monitor -> interrupt coverage
+  irqMonitor.irqAp.connect(subsystemInterruptCoverage.analysis_export);
+  axi4LiteMasterEnv.axi4LiteMasterEnvWriteAddressAnalysisPort.connect(subsystemFunctionalCoverage.wrAddrImp);
+  axi4LiteMasterEnv.axi4LiteMasterEnvWriteResponseAnalysisPort.connect(subsystemFunctionalCoverage.wrRespImp);
+  axi4LiteMasterEnv.axi4LiteMasterEnvReadAddressAnalysisPort.connect(subsystemFunctionalCoverage.rdAddrImp);
+  axi4LiteMasterEnv.axi4LiteMasterEnvReadDataAnalysisPort.connect(subsystemFunctionalCoverage.rdDataImp);
 
 endfunction : connect_phase
 

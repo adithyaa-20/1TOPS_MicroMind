@@ -1,13 +1,15 @@
 `ifndef SUBSYSTEMINTERRUPTCOVERAGE_INCLUDED_
 `define SUBSYSTEMINTERRUPTCOVERAGE_INCLUDED_
 
-// ── Samples intr_src[9:0] directly off the DUT boundary via a virtual
-//    interface handle set in build_phase — NOT an analysis-port subscriber,
-//    since interrupt sources are plain signals, not AVIP transactions.
-class SubsystemInterruptCoverage extends uvm_component;
+// Interrupt coverage. Now a subscriber of IrqMonitor: every IrqTransaction (a change on the
+// PLIC output or on any of the ten source lines) samples the covergroup. sample() is kept for
+// callers that only have the source lines.
+class SubsystemInterruptCoverage extends uvm_subscriber #(IrqTransaction);
   `uvm_component_utils(SubsystemInterruptCoverage)
 
   bit [9:0] intr_src_sample;
+  bit       irq_sample;
+  bit [3:0] irq_id_sample;
 
   covergroup interrupt_cg;
     option.per_instance = 1;
@@ -20,12 +22,13 @@ class SubsystemInterruptCoverage extends uvm_component;
     cp_timer0o: coverpoint intr_src_sample[7] { bins fired = {1}; } // timer0 overflow
     cp_timer1c: coverpoint intr_src_sample[8] { bins fired = {1}; } // timer1 compare
     cp_timer1o: coverpoint intr_src_sample[9] { bins fired = {1}; } // timer1 overflow
-    // Stretch goal per runbook: simultaneous multi-source combinations
     cp_simultaneous: coverpoint $countones(intr_src_sample) {
       bins none   = {0};
       bins single = {1};
       bins multi  = {[2:$]};
     }
+    // PLIC output: which source ID was presented to the core while irq was high
+    cp_plic_id: coverpoint irq_id_sample iff (irq_sample) { bins src_id[] = {[1:9]}; }
   endgroup : interrupt_cg
 
   function new(string name = "SubsystemInterruptCoverage", uvm_component parent = null);
@@ -33,9 +36,13 @@ class SubsystemInterruptCoverage extends uvm_component;
     interrupt_cg = new();
   endfunction : new
 
-  // ── Called once per clock (or per observed change) by the enclosing
-  //    virtual sequence / monitor driving Step 11's interrupt reference
-  //    model — wire this in once that model exists.
+  virtual function void write(IrqTransaction t);
+    intr_src_sample = t.intr_src;
+    irq_sample      = t.irq;
+    irq_id_sample   = t.irq_id;
+    interrupt_cg.sample();
+  endfunction : write
+
   function void sample(bit [9:0] intr_src_i);
     intr_src_sample = intr_src_i;
     interrupt_cg.sample();
