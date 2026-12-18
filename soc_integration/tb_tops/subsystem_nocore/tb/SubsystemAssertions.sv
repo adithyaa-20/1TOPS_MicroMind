@@ -37,27 +37,34 @@ module SubsystemAssertions
   assert property (p_ar_stable_until_ready)
     else `uvm_error("SVA_AR_STABILITY", "ar.addr/prot changed while arvalid high and arready low")
 
+  // Unmapped-write policy (checklist 6.7). Default: an unmapped write must return SLVERR or DECERR.
+  // +UNMAPPED_OKAY accepts OKAY for unmapped writes - use it only once the architect has defined that behaviour.
+  bit unmapped_okay_ok;
+  initial unmapped_okay_ok = $test$plusargs("UNMAPPED_OKAY");
+
   property p_write_addr_decoded_or_error;
+    logic [31:0] a;                                             // address latched at the AW handshake
     @(posedge clk_i) disable iff (!rst_ni)
-    (data_req_i.aw_valid && data_resp_o.aw_ready) |->
-      ##[1:$] (data_resp_o.b_valid) |->
-        ( (data_req_i.aw.addr inside {
-             [subsystem_addr_map_pkg::UART_R.lo  : subsystem_addr_map_pkg::UART_R.hi],
-             [subsystem_addr_map_pkg::GPIO_R.lo  : subsystem_addr_map_pkg::GPIO_R.hi],
-             [subsystem_addr_map_pkg::SPI_R.lo   : subsystem_addr_map_pkg::SPI_R.hi],
-             [subsystem_addr_map_pkg::I2C_R.lo   : subsystem_addr_map_pkg::I2C_R.hi],
-             [subsystem_addr_map_pkg::TIMER_R.lo : subsystem_addr_map_pkg::TIMER_R.hi],
-             [subsystem_addr_map_pkg::PLIC_R.lo  : subsystem_addr_map_pkg::PLIC_R.hi],
-             [subsystem_addr_map_pkg::CLINT_R.lo : subsystem_addr_map_pkg::CLINT_R.hi]
-           } && data_resp_o.b.resp == 2'b00)
-          || (data_resp_o.b.resp == 2'b10) || (data_resp_o.b.resp == 2'b11) );
+    ((data_req_i.aw_valid && data_resp_o.aw_ready), a = data_req_i.aw.addr)
+      |-> first_match(##[1:$] data_resp_o.b_valid)              // the response of THIS write (single outstanding write)
+      |-> ( ((a inside {
+               [subsystem_addr_map_pkg::UART_R.lo  : subsystem_addr_map_pkg::UART_R.hi],
+               [subsystem_addr_map_pkg::GPIO_R.lo  : subsystem_addr_map_pkg::GPIO_R.hi],
+               [subsystem_addr_map_pkg::SPI_R.lo   : subsystem_addr_map_pkg::SPI_R.hi],
+               [subsystem_addr_map_pkg::I2C_R.lo   : subsystem_addr_map_pkg::I2C_R.hi],
+               [subsystem_addr_map_pkg::TIMER_R.lo : subsystem_addr_map_pkg::TIMER_R.hi],
+               [subsystem_addr_map_pkg::PLIC_R.lo  : subsystem_addr_map_pkg::PLIC_R.hi],
+               [subsystem_addr_map_pkg::CLINT_R.lo : subsystem_addr_map_pkg::CLINT_R.hi]
+             }) && data_resp_o.b.resp == 2'b00)
+            || (data_resp_o.b.resp == 2'b10) || (data_resp_o.b.resp == 2'b11)
+            || (unmapped_okay_ok && data_resp_o.b.resp == 2'b00) );
   endproperty
   assert property (p_write_addr_decoded_or_error)
-    else `uvm_error("SVA_ADDR_DECODE", "write response was neither OKAY-in-range nor SLVERR-out-of-range")
+    else `uvm_error("SVA_ADDR_DECODE", $sformatf("write response resp=%0d is neither OKAY-in-range nor SLVERR/DECERR (unmapped OKAY accepted: %0b)", data_resp_o.b.resp, unmapped_okay_ok))
 
   property p_irq_id_in_range;
     @(posedge clk_i) disable iff (!rst_ni)
-    plic_irq_o |-> (plic_irq_id_o != 4'b0000) && (plic_irq_id_o <= N_SOURCE);
+    plic_irq_o |-> (plic_irq_id_o != 4'b0000) && (plic_irq_id_o <= N_SOURCE-1);
   endproperty
   assert property (p_irq_id_in_range)
     else `uvm_error("SVA_IRQ_ID_RANGE", "plic_irq_o asserted with irq_id 0 or out of N_SOURCE range")

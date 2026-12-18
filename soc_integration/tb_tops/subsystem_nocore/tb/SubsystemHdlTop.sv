@@ -23,6 +23,12 @@ module SubsystemHdlTop;
   // Verification-only APB decode interface
   memmap_decode_if memmap_if(clk_i);
 
+  // IRQ VIP observation point (interrupt side of the DUT)
+  irq_if      irq_vif(clk_i);
+  pin_if      pin_vif();
+  logic       plic_irq_w;
+  logic [3:0] plic_irq_id_w;
+
   initial begin
     $display("SUBSYSTEM_NOCORE_HDLTOP");
   end
@@ -64,7 +70,8 @@ module SubsystemHdlTop;
     // not here. BFM instantiation still required for monitor to exist:
     for (i = 0; i < NO_OF_WRITESLAVES; i++) begin : Axi4LiteSlaveAgentBFM
       Axi4LiteSlaveAgentBFM #(.ADDR_WIDTH(Axi4LiteWriteSlaveGlobalPkg::ADDRESS_WIDTH),
-                               .DATA_WIDTH(Axi4LiteWriteSlaveGlobalPkg::DATA_WIDTH))
+                               .DATA_WIDTH(Axi4LiteWriteSlaveGlobalPkg::DATA_WIDTH),
+                               .PASSIVE_MONITOR_ONLY(1'b1))
                                  axi4LiteSlaveAgentBFM(`AXI4LITE_SLAVEINTERFACE);
     end
   endgenerate
@@ -111,6 +118,16 @@ module SubsystemHdlTop;
   assign `AXI4LITE_MASTERREADINTERFACE.rdata    = data_resp.r.data;
   assign `AXI4LITE_MASTERREADINTERFACE.rresp    = data_resp.r.resp;
 
+  // DUT responses mirrored to the passive slave monitor
+  assign `AXI4LITE_SLAVEWRITEINTERFACE.awready = data_resp.aw_ready;
+  assign `AXI4LITE_SLAVEWRITEINTERFACE.wready  = data_resp.w_ready;
+  assign `AXI4LITE_SLAVEWRITEINTERFACE.bvalid  = data_resp.b_valid;
+  assign `AXI4LITE_SLAVEWRITEINTERFACE.bresp   = data_resp.b.resp;
+  assign `AXI4LITE_SLAVEREADINTERFACE.arready  = data_resp.ar_ready;
+  assign `AXI4LITE_SLAVEREADINTERFACE.rvalid   = data_resp.r_valid;
+  assign `AXI4LITE_SLAVEREADINTERFACE.rdata    = data_resp.r.data;
+  assign `AXI4LITE_SLAVEREADINTERFACE.rresp    = data_resp.r.resp;
+
   // ── Unused instruction bus — tied off per runbook Step 4 ────────────
   axi_lite_req_t  instr_req_tie;
   axi_lite_resp_t instr_resp_unused;
@@ -118,12 +135,17 @@ module SubsystemHdlTop;
 
   // ── Peripheral pin tie-offs / loopback (phases 1-5) ──────────────────
   logic         uart_rx_tie;
+  logic         rtc_tick = 1'b0;
+  logic [31:0]  gpio_out_w, gpio_txen_w;
+  logic         spi_sdo0_w;
+  always #250ns rtc_tick = ~rtc_tick;   // slow tick for CLINT MTIME
   logic [31:0]  gpio_in_tie;
   logic         spi_sdi0_tie;
   logic         i2c_scl_tie, i2c_sda_tie;
-  assign uart_rx_tie  = 1'b1;
-  assign gpio_in_tie  = '0;
-  assign spi_sdi0_tie = 1'b0;
+  initial uart_rx_tie = 1'b1;
+  assign gpio_in_tie = pin_vif.gpio_in;
+  assign pin_vif.gpio_out = gpio_out_w;
+  assign spi_sdi0_tie = spi_sdo0_w;   // MOSI looped to MISO
   assign i2c_scl_tie  = 1'b1;
   assign i2c_sda_tie  = 1'b1;
 
@@ -132,13 +154,13 @@ module SubsystemHdlTop;
     .clk_i             ( clk_i              ),
     .rst_ni            ( rst_ni             ),
     .test_i            ( 1'b0               ),
-    .rtc_i             ( 1'b0               ),
+    .rtc_i             ( rtc_tick           ),
 
     .data_req_i        ( data_req           ),
     .data_resp_o       ( data_resp          ),
 
-    .plic_irq_o        (                    ),
-    .plic_irq_id_o     (                    ),
+    .plic_irq_o        ( plic_irq_w ),
+    .plic_irq_id_o     ( plic_irq_id_w ),
     .clint_timer_irq_o (                    ),
     .clint_ipi_o       (                    ),
 
@@ -146,12 +168,12 @@ module SubsystemHdlTop;
     .uart_tx_o         (                    ),
 
     .gpio_in_i         ( gpio_in_tie        ),
-    .gpio_out_o        (                    ),
-    .gpio_tx_en_o      (                    ),
+    .gpio_out_o        ( gpio_out_w         ),
+    .gpio_tx_en_o      ( gpio_txen_w        ),
 
     .spi_clk_o         (                    ),
     .spi_csn0_o        (                    ),
-    .spi_sdo0_o        (                    ),
+    .spi_sdo0_o        ( spi_sdo0_w         ),
     .spi_sdi0_i        ( spi_sdi0_tie       ),
 
     .i2c_scl_i         ( i2c_scl_tie        ),
@@ -177,6 +199,14 @@ module SubsystemHdlTop;
     dut.i_periph.sel_gpio,
     dut.i_periph.sel_uart
   };
+
+  // IRQ VIP signals
+  assign irq_vif.rst_n    = rst_ni;
+  assign irq_vif.irq      = plic_irq_w;
+  assign irq_vif.irq_id   = plic_irq_id_w;
+  assign irq_vif.intr_src = dut.i_periph.intr_src;
+  assign irq_vif.clint_timer_irq = dut.i_periph.clint_timer_irq_o;
+  assign irq_vif.clint_ipi       = dut.i_periph.clint_ipi_o;
 
 endmodule : SubsystemHdlTop
 

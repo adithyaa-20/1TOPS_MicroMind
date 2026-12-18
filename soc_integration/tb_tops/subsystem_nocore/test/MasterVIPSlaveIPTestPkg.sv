@@ -28,6 +28,15 @@ package MasterVIPSlaveIPTestPkg;
   //including base_test for testing
   `include "MasterVIPSlaveIPBaseTest.sv"
   `include "SubsystemSmokeTest.sv"
+  `include "SubsystemRegTests.sv"
+  `include "SubsystemInterruptTest.sv"
+  `include "SubsystemMultiInterruptTest.sv"
+  `include "SubsystemPeripheralIsolationTest.sv"
+  `include "SubsystemStressTest.sv"
+  `include "SubsystemIrqNativeTest.sv"
+  `include "SubsystemMemDecodeTest.sv"
+  `include "SubsystemStressTest.sv"
+  `include "SubsystemIrqNativeTest.sv"
   `include "MasterVIPSlaveIPWriteTest.sv"
   `include "MasterVIPSlaveIPReadTest.sv"
   // DEFERRED per runbook Step 5/7-12 — re-enable when test file is written
@@ -37,6 +46,10 @@ package MasterVIPSlaveIPTestPkg;
 
 
 
+`include "SubsystemBridgeTest.sv"
+  `include "BridgeBackpressureTest.sv"
+  `include "SubsystemRandomDelayTest.sv"
+  `include "SubsystemConcurrentCheckTest.sv"
 endpackage : MasterVIPSlaveIPTestPkg
 
 `endif

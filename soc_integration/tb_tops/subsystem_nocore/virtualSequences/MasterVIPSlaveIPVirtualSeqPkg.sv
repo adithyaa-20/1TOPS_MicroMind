@@ -24,6 +24,9 @@ package MasterVIPSlaveIPVirtualSeqPkg;
   `include "MasterVIPSlaveIPVirtualReadSeq.sv"
   `include "MasterVIPSlaveIPVirtualWriteFollowedByReadSeq.sv"
   `include "MasterVIPSlaveIPVirtualOutstandingTransactionSeq.sv"
+  `include "BridgeBackpressureSeq.sv"
+  `include "SubsystemRandomDelaySeq1.sv"
+  `include "SubsystemConcurrentCheckSeq.sv"
 
 endpackage : MasterVIPSlaveIPVirtualSeqPkg
 

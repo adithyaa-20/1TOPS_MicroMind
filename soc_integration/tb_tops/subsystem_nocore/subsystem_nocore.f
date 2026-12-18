@@ -47,6 +47,10 @@
 /home/tops/1TOPS_MicroMind/soc_integration/rtl/peripherals/timer/apb_timer.sv
 /home/tops/1TOPS_MicroMind/soc_integration/rtl/peripherals/rv_plic/rtl/plic_apb_wrap.sv
 /home/tops/1TOPS_MicroMind/soc_integration/rtl/top/peripheral_subsystem.sv
+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/tc_clk_mux2_shim.sv
+/home/tops/1TOPS_MicroMind/soc_integration/rtl/common_cells/rstgen.sv
+/home/tops/1TOPS_MicroMind/soc_integration/rtl/common_cells/rstgen_bypass.sv
+/home/tops/1TOPS_MicroMind/soc_integration/rtl/top/rst_sync.sv
 /home/tops/1TOPS_MicroMind/soc_integration/rtl/top/soc_top.sv
 
 // ── AXI4-Lite AVIP base layer (order matches proven makefile) ────
@@ -78,6 +82,7 @@ ${AXI4LITE_SLAVE}/src/tb/Axi4LiteSlaveInterface.sv
 ${AXI4LITE_SLAVE}/src/axi4LiteSlaveEnv/Axi4LiteSlaveAgentBFM.sv
 
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/SubsystemAssertions.sv
+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/SubsystemBridgeAssertions.sv
 
 // ── Verification env / test packages (this project) ─────────────
 +incdir+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/env/
@@ -87,6 +92,8 @@ ${AXI4LITE_SLAVE}/src/axi4LiteSlaveEnv/Axi4LiteSlaveAgentBFM.sv
 +incdir+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/
 
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/memmap_decode_if.sv
+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/pin_if.sv
+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/irq_if.sv
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/env/MasterVIPSlaveIPEnvPkg.sv
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/virtualSequences/SubsystemVirtualSeqPkg.sv
 /home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/virtualSequences/MasterVIPSlaveIPVirtualSeqPkg.sv
@@ -169,3 +176,6 @@ ${AXI4LITE_SLAVE}/src/axi4LiteSlaveEnv/Axi4LiteSlaveAgentBFM.sv
 /home/tops/1TOPS_MicroMind/soc_integration/rtl/peripherals/clint/src/clint_reg_pkg.sv
 /home/tops/1TOPS_MicroMind/soc_integration/rtl/peripherals/clint/src/clint_reg_top.sv
 /home/tops/1TOPS_MicroMind/soc_integration/rtl/peripherals/clint/src/clint.sv
+
+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/SubsystemStrbChecker.sv
+/home/tops/1TOPS_MicroMind/soc_integration/tb_tops/subsystem_nocore/tb/SubsystemPinMonitor.sv

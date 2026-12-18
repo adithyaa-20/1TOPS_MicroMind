@@ -69,30 +69,6 @@ task SubsystemSmokeSeq::body();
     end
   end
 
-  // Unmapped address: expected to select no peripheral.
-  `uvm_info(get_type_name(), "Decode check unmapped gap addr=0x3000F000", UVM_LOW)
-
-  masterWriteSeq = Axi4LiteMasterWrite32bitsTransferSeq::type_id::create("gapWriteSeq");
-  if (!masterWriteSeq.randomize() with {
-    delayForAwvalidSeq < delayForWvalidSeq;
-    awaddrSeq == 32'h3000_F000;
-    wstrbSeq == 4'b1111;
-  })
-    `uvm_fatal(get_type_name(), "Gap write randomization failed")
-
-  masterWriteSeq.start(
-    p_sequencer.axi4LiteMasterVirtualSequencer.axi4LiteMasterWriteSequencer
-  );
-
-  masterReadSeq = Axi4LiteMasterRead32bitsTransferSeq::type_id::create("gapReadSeq");
-  if (!masterReadSeq.randomize() with {
-    araddrSeq == 32'h3000_F000;
-  })
-    `uvm_fatal(get_type_name(), "Gap read randomization failed")
-
-  masterReadSeq.start(
-    p_sequencer.axi4LiteMasterVirtualSequencer.axi4LiteMasterReadSequencer
-  );
 
 endtask : body
 
