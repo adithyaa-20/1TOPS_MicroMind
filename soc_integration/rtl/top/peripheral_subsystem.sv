@@ -241,7 +241,7 @@ module peripheral_subsystem
         end else begin
             apb_prdata  = '0;
             apb_pready  = 1'b1;
-            apb_pslverr = 1'b0;
+            apb_pslverr = 1'b1;
         end
     end
 
@@ -350,7 +350,7 @@ module peripheral_subsystem
         .spi_sdo2 (                       ),
         .spi_sdo3 (                       ),
         .spi_sdi0 ( spi_sdi0_i           ),
-        .spi_sdi1 ( 1'b0                 ),
+        .spi_sdi1 ( spi_sdi0_i                 ),
         .spi_sdi2 ( 1'b0                 ),
         .spi_sdi3 ( 1'b0                 )
     );
