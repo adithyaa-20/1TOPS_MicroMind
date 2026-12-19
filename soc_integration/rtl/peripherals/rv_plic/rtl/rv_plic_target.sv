@@ -53,7 +53,7 @@ if (ALGORITHM == "SEQUENTIAL") begin : gen_sequential
     for (int i = N_SOURCE-1 ; i >= 0 ; i--) begin
       if ((ip[i] & ie[i]) == 1'b1 && ({1'b0, prio[i]} >= max_prio)) begin
         max_prio = {1'b0, prio[i]};
-        irq_id_next = SRCW'(i+1);
+        irq_id_next = SRCW'(i);
         irq_next = 1'b1;
       end
     end // for i
@@ -111,7 +111,7 @@ end else if (ALGORITHM == "MATRIX") begin : gen_mat
       for (int i = N_SOURCE-1 ; i >= 0 ; i--) begin
         if (lod[i] == 1'b1) begin
           irq <= 1'b 1;
-          irq_id <= SRCW'(i + 1);
+          irq_id <= SRCW'(i);
         end
       end // for
     end else begin
