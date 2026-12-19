@@ -166,8 +166,8 @@ module I2cPinHook;
   end
 
   initial begin
-    force SubsystemHdlTop.dut.i2c_scl_i = scl_bus;
-    force SubsystemHdlTop.dut.i2c_sda_i = sda_bus;
+    if ($test$plusargs("PIN_HOOKS")) force SubsystemHdlTop.dut.i2c_scl_i = scl_bus;
+    if ($test$plusargs("PIN_HOOKS")) force SubsystemHdlTop.dut.i2c_sda_i = sda_bus;
     uvm_config_db#(virtual i2cpin_if)::set(null, "*", "i2cpin_vif", v);
   end
 endmodule

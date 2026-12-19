@@ -14,7 +14,7 @@ module UartPinHook;
   assign u.r_data = SubsystemHdlTop.dut.data_resp_o.r.data;
 
   initial begin
-    force SubsystemHdlTop.dut.uart_rx_i = u.rx;
+    if ($test$plusargs("PIN_HOOKS")) force SubsystemHdlTop.dut.uart_rx_i = u.rx;
     uvm_config_db#(virtual uartpin_if)::set(null, "*", "uartpin_vif", u);
   end
 endmodule

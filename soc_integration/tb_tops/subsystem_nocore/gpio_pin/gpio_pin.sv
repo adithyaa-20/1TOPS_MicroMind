@@ -115,7 +115,7 @@ module GpioPinHook;
   assign g.out = SubsystemHdlTop.dut.gpio_out_o;
   assign g.oe  = SubsystemHdlTop.dut.gpio_tx_en_o;
   initial begin
-    force SubsystemHdlTop.dut.gpio_in_i = g.in;
+    if ($test$plusargs("PIN_HOOKS")) force SubsystemHdlTop.dut.gpio_in_i = g.in;
     uvm_config_db#(virtual gpiopin_if)::set(null, "*", "gpio_vif", g);
   end
 endmodule

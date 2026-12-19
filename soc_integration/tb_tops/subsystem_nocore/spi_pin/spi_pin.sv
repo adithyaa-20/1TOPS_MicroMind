@@ -145,7 +145,7 @@ module SpiPinHook;
   end
 
   initial begin
-    force SubsystemHdlTop.dut.spi_sdi0_i = s.sdi;
+    if ($test$plusargs("PIN_HOOKS")) force SubsystemHdlTop.dut.spi_sdi0_i = s.sdi;
     uvm_config_db#(virtual spipin_if)::set(null, "*", "spipin_vif", s);
   end
 endmodule
