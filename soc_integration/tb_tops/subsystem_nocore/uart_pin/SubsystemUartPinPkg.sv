@@ -136,6 +136,7 @@ package SubsystemUartPinPkg;
       repeat (12) pat.push_back($urandom_range(0, 255));
 
       agt.bit_clks = 64;
+      #25us;   // wait for reset release before the first write
       w(IER, 0); w(MCR, 0);
       w(LCR, 'h83); w(DATA, 4); w(IER, 0);
       w(LCR, 'h03); w(FCR, 'h07);
