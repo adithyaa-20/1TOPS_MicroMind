@@ -1,0 +1,91 @@
+commit e39c5115  Sat Dec 19 06:30:52 IST 2026  simv=simv_all seeds=1 2 3
+uncommitted RTL files: 0
+TEST                               SEED  RESULT
+SubsystemSmokeTest                 1     PASS
+SubsystemSmokeTest                 2     PASS
+SubsystemSmokeTest                 3     PASS
+SubsystemRegisterAccessTest        1     PASS
+SubsystemRegisterAccessTest        2     PASS
+SubsystemRegisterAccessTest        3     PASS
+SubsystemFieldSweepTest            1     PASS
+SubsystemFieldSweepTest            2     PASS
+SubsystemFieldSweepTest            3     PASS
+SubsystemUseCaseTest               1     PASS
+SubsystemUseCaseTest               2     PASS
+SubsystemUseCaseTest               3     PASS
+SubsystemMemDecodeTest             1     PASS
+SubsystemMemDecodeTest             2     PASS
+SubsystemMemDecodeTest             3     PASS
+SubsystemBridgeTest                1     PASS
+SubsystemBridgeTest                2     PASS
+SubsystemBridgeTest                3     PASS
+BridgeBackpressureTest             1     PASS
+BridgeBackpressureTest             2     PASS
+BridgeBackpressureTest             3     PASS
+SubsystemRandomDelayTest           1     PASS
+SubsystemRandomDelayTest           2     PASS
+SubsystemRandomDelayTest           3     PASS
+SubsystemConcurrentCheckTest       1     PASS
+SubsystemConcurrentCheckTest       2     PASS
+SubsystemConcurrentCheckTest       3     PASS
+SubsystemIrqNativeTest             1     PASS
+SubsystemIrqNativeTest             2     PASS
+SubsystemIrqNativeTest             3     PASS
+SubsystemInterruptTest             1     PASS
+SubsystemInterruptTest             2     PASS
+SubsystemInterruptTest             3     PASS
+SubsystemMultiInterruptTest        1     PASS
+SubsystemMultiInterruptTest        2     PASS
+SubsystemMultiInterruptTest        3     PASS
+SubsystemPeripheralIsolationTest   1     PASS
+SubsystemPeripheralIsolationTest   2     PASS
+SubsystemPeripheralIsolationTest   3     PASS
+SubsystemStressTest                1     PASS
+SubsystemStressTest                2     PASS
+SubsystemStressTest                3     PASS
+SubsystemUartPinTest               1     PASS
+SubsystemUartPinTest               2     PASS
+SubsystemUartPinTest               3     PASS
+SubsystemUartIsrTest               1     PASS
+SubsystemUartIsrTest               2     PASS
+SubsystemUartIsrTest               3     PASS
+SubsystemGpioPinTest               1     PASS
+SubsystemGpioPinTest               2     PASS
+SubsystemGpioPinTest               3     PASS
+SubsystemSpiPinTest                1     PASS
+SubsystemSpiPinTest                2     PASS
+SubsystemSpiPinTest                3     PASS
+SubsystemI2cPinTest                1     PASS
+SubsystemI2cPinTest                2     PASS
+SubsystemI2cPinTest                3     PASS
+TOTAL: PASS=57 SKIPS=0 FAIL=0
+Dashboard
+
+Date: Sat Dec 19 06:37:10 2026
+
+User: tops
+
+Version: U-2023.03
+Command line: urg -dir reg_final2/cov.vdb -hier cov_hier.cfg -format both -report reg_final2/urg
+Number of tests: 57
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  ASSERT GROUP  
+ 86.25  76.79  95.72 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  ASSERT NAME                                                                                                                                                                                 
+ 90.00  90.00 SubsystemHdlTop.Axi4LiteMasterAgentBFM[0].axi4LiteMasterAgentBFM.Axi4LiteMasterReadAgentBFM[0].axi4LiteMasterReadAgentBFM.axi4LiteMasterReadMonitorBFM.READMASTER_ASSERTPROPERTY     
+ 54.35  54.35 SubsystemHdlTop.Axi4LiteMasterAgentBFM[0].axi4LiteMasterAgentBFM.Axi4LiteMasterReadAgentBFM[0].axi4LiteMasterReadAgentBFM.axi4LiteMasterReadMonitorBFM.READMASTER_COVERPROPERTY      
+ 92.31  92.31 SubsystemHdlTop.Axi4LiteMasterAgentBFM[0].axi4LiteMasterAgentBFM.Axi4LiteMasterWriteAgentBFM[0].axi4LiteMasterWriteAgentBFM.axi4LiteMasterWriteMonitorBFM.WRITEMASTER_ASSERTPROPERTY 
+ 72.73  72.73 SubsystemHdlTop.Axi4LiteMasterAgentBFM[0].axi4LiteMasterAgentBFM.Axi4LiteMasterWriteAgentBFM[0].axi4LiteMasterWriteAgentBFM.axi4LiteMasterWriteMonitorBFM.WRITEMASTER_COVERPROPERTY  
+ 90.00  90.00 SubsystemHdlTop.Axi4LiteSlaveAgentBFM[0].axi4LiteSlaveAgentBFM.Axi4LiteSlaveReadAgentBFM[0].axi4LiteSlaveReadAgentBFM.axi4LiteSlaveReadMonitorBFM.READSLAVE_ASSERTPROPERTY           
+ 52.17  52.17 SubsystemHdlTop.Axi4LiteSlaveAgentBFM[0].axi4LiteSlaveAgentBFM.Axi4LiteSlaveReadAgentBFM[0].axi4LiteSlaveReadAgentBFM.axi4LiteSlaveReadMonitorBFM.READSLAVE_COVERPROPERTY            
+ 92.86  92.86 SubsystemHdlTop.Axi4LiteSlaveAgentBFM[0].axi4LiteSlaveAgentBFM.Axi4LiteSlaveWriteAgentBFM[0].axi4LiteSlaveWriteAgentBFM.axi4LiteSlaveWriteMonitorBFM.WRITESLAVE_ASSERTPROPERTY       
+ 72.00  72.00 SubsystemHdlTop.Axi4LiteSlaveAgentBFM[0].axi4LiteSlaveAgentBFM.Axi4LiteSlaveWriteAgentBFM[0].axi4LiteSlaveWriteAgentBFM.axi4LiteSlaveWriteMonitorBFM.WRITESLAVE_COVERPROPERTY        
+ 62.18  62.18 SubsystemHdlTop.dut.i_core_mem.i_core_mem_xbar                                                                                                                                       
+100.00 100.00 SubsystemHdlTop.dut.i_periph.clint_i.i_clint.i_clint_reg_top                                                                                                                         
+100.00 100.00 SubsystemHdlTop.dut.i_periph.gpio_i.i_gpio.i_gpio                                                                                                                                    
